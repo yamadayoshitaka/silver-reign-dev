@@ -1,17 +1,10 @@
-# SILVER REIGN — The Strategist's Chronicle
-新DEV開発正本。設定→コンパイル→独立3D成果物→STAGE→PROD。
+# SILVER REIGN — 再構築開始
 
-## 作業開始順
-1. [AGENTS.md](AGENTS.md)
-2. [CHECKPOINT](docs/CHECKPOINT.md)
-3. [統合設計](docs/design/DETAIL-DESIGN.md)
-4. [実装台帳](docs/TASKS.md)
-5. [資産マップ](docs/RESOURCE-MAP.md)
+旧リポジトリ内の全ファイルを削除し、壁打ち内容→外部設計JSON→同一IDの操作可能モック→レビュー→内部設計の順で再開。
 
-## 新チャットへの指示
-`yamadayoshitaka/silver-reign-dev` の main にある AGENTS.md と CHECKPOINT を読み、設計に従って次の実装をまとめて進める。即時モード維持。実装優先。終了時にCHECKPOINT更新。旧環境・マネキン変更禁止。
+現状: 初期メニューの再構築初稿。**承認済み画面0、3D実装0**。旧DEV・DEV2・マネキンには触れない。
 
-現状：設計初期化のみ。ゲーム未実装・未公開。
-
-## 最新優先契約
-まず control/checkpoint.json、docs/design/00-file-contract.md、control/design-index.json、control/file-index.json、control/tasks.json を確認。旧75件は廃止。工程数は内部設計確定後。データ種別追加は data/catalog/master-types.json、変更は control/changes/ と schemas/change.schema.json で管理。旧記述と矛盾する場合は最新契約を優先。
+- 正本: `design/external.json`
+- 動作モック: `mock/index.html`
+- 各画面の外部設計IDとモック画面IDは1対1で対応させる。
+- 未設計・未承認の画面や3D表示を実装済みと呼ばない。

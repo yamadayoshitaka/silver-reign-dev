@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "project": "SILVER REIGN",
+  "status": "restarting",
+  "rules": [
+    "壁打ち内容を先に外部設計へ反映",
+    "画面IDとモックIDは一致",
+    "操作と遷移が確認できるまで画面完成としない",
+    "外部設計承認前の実ゲーム実装は禁止",
+    "2D保存データを唯一の正本とし3Dはそこから生成",
+    "旧DEV・DEV2・マネキン変更禁止"
+  ],
+  "idConvention": {
+    "separator": "-",
+    "escape": "二重ハイフンで文字としてのハイフンを表す（詳細規則は壁打ち再確認後確定）"
+  },
+  "screens": [
+    {
+      "id": "EX-00-MENU",
+      "name": "開発メニュー",
+      "status": "draft",
+      "mock": "mock/index.html",
+      "approval": "pending",
+      "items": [
+        {
+          "id": "EX-00-MENU-WORLD",
+          "label": "世界管理",
+          "target": "EX-01-WORLD",
+          "status": "planned"
+        },
+        {
+          "id": "EX-00-MENU-OBJECTS",
+          "label": "オブジェクト一覧",
+          "target": "EX-02-OBJECTS",
+          "status": "planned"
+        },
+        {
+          "id": "EX-00-MENU-BUILDINGS",
+          "label": "建造物スタジオ",
+          "target": "EX-03-BUILDINGS",
+          "status": "planned"
+        },
+        {
+          "id": "EX-00-MENU-AUDIO",
+          "label": "音源管理Studio",
+          "target": "EX-04-AUDIO",
+          "status": "planned"
+        },
+        {
+          "id": "EX-00-MENU-GENERATOR",
+          "label": "共通3D生成スタジオ",
+          "target": "EX-05-GENERATOR",
+          "status": "planned"
+        }
+      ]
+    }
+  ],
+  "reviewPending": [
+    "正式メニューの壁打ち内容との照合",
+    "画面遷移・名称のユーザー承認"
+  ]
+}
