@@ -160,6 +160,10 @@
     {
       "path": "docs/design/external/mockups/EX-01-world-edit.svg",
       "status": "defined"
+    },
+    {
+      "path": "docs/design/external/mockups/EX-01-continent-list.svg",
+      "status": "defined"
     }
   ],
   "plannedDirectories": [
