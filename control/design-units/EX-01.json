@@ -93,24 +93,94 @@
       "id": "EX-01-WORLD-DETAIL",
       "sectionId": "EX-01",
       "name": "WORLD-DETAIL",
-      "status": "planned",
+      "status": "draft",
       "artifacts": [
         {
           "kind": "mock",
           "path": "mock/engine/worlds.js",
           "status": "created"
+        },
+        {
+          "kind": "svg",
+          "path": "docs/design/external/mockups/EX-01-world-detail.svg",
+          "status": "created"
+        },
+        {
+          "kind": "markdown",
+          "path": "docs/design/external/EX-01-world.md",
+          "status": "draft"
         }
       ],
       "checks": {
-        "layout": "pending",
-        "fields": "pending",
-        "operations": "pending",
-        "transitions": "pending",
-        "validation": "pending",
+        "layout": "draft",
+        "fields": "draft",
+        "operations": "draft",
+        "transitions": "draft",
+        "validation": "draft",
         "renderReview": "pending",
         "approval": "pending"
       },
-      "dependencies": []
+      "dependencies": [
+        "EX-00-DETAIL",
+        "EX-01-WORLD-LIST"
+      ],
+      "layout": {
+        "desktop": "detail with continents and history",
+        "mobile": "stacked",
+        "sourceIds": [
+          "EX-00-DETAIL"
+        ]
+      },
+      "fields": [
+        {
+          "id": "EX-01-WORLD-DETAIL-UI-ID"
+        },
+        {
+          "id": "EX-01-WORLD-DETAIL-UI-NAME"
+        },
+        {
+          "id": "EX-01-WORLD-DETAIL-UI-REVISION"
+        },
+        {
+          "id": "EX-01-WORLD-DETAIL-UI-DESCRIPTION"
+        },
+        {
+          "id": "EX-01-WORLD-DETAIL-UI-CONTINENTS"
+        },
+        {
+          "id": "EX-01-WORLD-DETAIL-UI-HISTORY"
+        }
+      ],
+      "operations": [],
+      "transitions": [
+        {
+          "id": "EX-01-WORLD-DETAIL-TR-BACK",
+          "targetId": "EX-01-WORLD-LIST"
+        },
+        {
+          "id": "EX-01-WORLD-DETAIL-TR-EDIT",
+          "targetId": "EX-01-WORLD-EDIT"
+        },
+        {
+          "id": "EX-01-WORLD-DETAIL-TR-CONTINENTS",
+          "targetId": "EX-01-CONTINENT-LIST"
+        },
+        {
+          "id": "EX-01-WORLD-DETAIL-TR-DELETE",
+          "targetId": "EX-00-CONFIRM"
+        }
+      ],
+      "validation": [
+        {
+          "id": "EX-01-WORLD-DETAIL-SP-NOTFOUND-001",
+          "rule": "不正ID・削除済みの区別"
+        },
+        {
+          "id": "EX-01-WORLD-DETAIL-SP-ERROR-001",
+          "rule": "取得失敗時は再試行、編集不可"
+        }
+      ],
+      "evidenceCommit": "f2b6605a38f56c2a5ed344aebff7ac7520bb358e"
     },
     {
       "id": "EX-01-WORLD-EDIT",
