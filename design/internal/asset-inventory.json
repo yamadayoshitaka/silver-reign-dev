@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "status": "verified-partial-inventory",
+  "purpose": "DD-01 actual-file audit, not exhaustive repository inventory",
+  "verifiedFiles": [
+    {
+      "path": "design/internal/work-items.json",
+      "blobSha": "82343866fd7852ae92285e2f4961e2b57f6b8c43",
+      "exists": true,
+      "kind": "json",
+      "references": [
+        "design/internal/DATA-ASSET-INVENTORY-SPEC.md"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 7372
+    },
+    {
+      "path": "design/internal/DATA-ASSET-INVENTORY-SPEC.md",
+      "blobSha": "25ab53a70f79fd31e03844e62593c7b1c9e418db",
+      "exists": true,
+      "kind": "document",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 2886
+    },
+    {
+      "path": "prototype/data-driven/stage-core.mjs",
+      "blobSha": "b8dc3acba2dd0e2279e64169afdbe8d8b5f4fe0f",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "design/map2d.json",
+        "design/map3d.json"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 3083
+    },
+    {
+      "path": "design/map2d.json",
+      "blobSha": "edb989f0d7c03219a3b6ff5bef4ffb9f645663f4",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 3947
+    },
+    {
+      "path": "design/map3d.json",
+      "blobSha": "fd76bfa88f86f85f843198c90039c2363a973efc",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 3146
+    },
+    {
+      "path": "design/objects.json",
+      "blobSha": "118f3d43b219831c74b4d119702080304857d92f",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 7468
+    },
+    {
+      "path": "design/id-traceability.json",
+      "blobSha": "85aa431e124b69168926d64289a063fcd68cd20a",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 3330
+    },
+    {
+      "path": "design/review-open-issues.json",
+      "blobSha": "2a9aa0ee9165b0af380912ed0a12d034c2e55852",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 3256
+    }
+  ],
+  "notVerified": [
+    "GLB paths",
+    "textures",
+    "audio assets",
+    "full repository tree"
+  ],
+  "rules": [
+    "never record sample paths as existing",
+    "update paths and dependency links on every change",
+    "verify file existence and current blob SHA before completion"
+  ]
+}
