@@ -464,18 +464,92 @@
       "id": "EX-01-CONTINENT-EDIT",
       "sectionId": "EX-01",
       "name": "CONTINENT-EDIT",
-      "status": "planned",
-      "artifacts": [],
+      "status": "draft",
+      "artifacts": [
+        {
+          "kind": "svg",
+          "path": "docs/design/external/mockups/EX-01-continent-edit.svg",
+          "status": "created"
+        },
+        {
+          "kind": "markdown",
+          "path": "docs/design/external/EX-01-world.md",
+          "status": "draft"
+        }
+      ],
       "checks": {
-        "layout": "pending",
-        "fields": "pending",
-        "operations": "pending",
-        "transitions": "pending",
-        "validation": "pending",
+        "layout": "draft",
+        "fields": "draft",
+        "operations": "draft",
+        "transitions": "draft",
+        "validation": "draft",
         "renderReview": "pending",
         "approval": "pending"
       },
-      "dependencies": []
+      "dependencies": [
+        "EX-00-EDIT",
+        "EX-00-CONFIRM",
+        "EX-01-CONTINENT-DETAIL"
+      ],
+      "layout": {
+        "desktop": "form",
+        "mobile": "stacked",
+        "sourceIds": [
+          "EX-00-EDIT"
+        ]
+      },
+      "fields": [
+        {
+          "id": "EX-01-CONTINENT-EDIT-UI-WORLD-ID"
+        },
+        {
+          "id": "EX-01-CONTINENT-EDIT-UI-ID"
+        },
+        {
+          "id": "EX-01-CONTINENT-EDIT-UI-NAME"
+        },
+        {
+          "id": "EX-01-CONTINENT-EDIT-UI-DESCRIPTION"
+        },
+        {
+          "id": "EX-01-CONTINENT-EDIT-UI-REVISION"
+        }
+      ],
+      "operations": [
+        {
+          "id": "EX-01-CONTINENT-EDIT-FN-VALIDATE-SP-INPUT-001",
+          "rule": "必須・形式・最大長・親子整合"
+        }
+      ],
+      "transitions": [
+        {
+          "id": "EX-01-CONTINENT-EDIT-TR-CONFIRM",
+          "targetId": "EX-00-CONFIRM"
+        },
+        {
+          "id": "EX-01-CONTINENT-EDIT-TR-CANCEL",
+          "targetId": "EX-01-CONTINENT-DETAIL"
+        }
+      ],
+      "validation": [
+        {
+          "id": "EX-01-CONTINENT-EDIT-SP-NOTFOUND-001",
+          "rule": "親世界不存在は保存禁止"
+        },
+        {
+          "id": "EX-01-CONTINENT-EDIT-SP-CONFLICT-001",
+          "rule": "版競合は上書き禁止"
+        },
+        {
+          "id": "EX-01-CONTINENT-EDIT-SP-ERROR-001",
+          "rule": "保存失敗時入力保持"
+        },
+        {
+          "id": "EX-01-CONTINENT-EDIT-SP-AUTH-001",
+          "rule": "親世界編集権限を確認"
+        }
+      ],
+      "evidenceCommit": "9c62aebeba92cf2d6e535eb97f91b31ec998ec89"
     },
     {
       "id": "EX-01-STAGE-LIST",
