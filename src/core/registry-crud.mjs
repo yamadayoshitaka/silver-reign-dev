@@ -5,7 +5,7 @@ const copy=v=>structuredClone(v);
 const refIds=record=>Array.isArray(record.references)?record.references.map(r=>typeof r==="string"?r:r?.targetId):[];
 const validate=(state)=>{if(!state||!Array.isArray(state.records))fail("INVALID_STATE","records required");const ids=new Set();for(const r of state.records){if(!r||typeof r.id!=="string"||!r.id||ids.has(r.id)||!Number.isSafeInteger(r.version)||r.version<1)fail("INVALID_RECORD","invalid or duplicate record");ids.add(r.id);validateRecordShape(r)}for(const r of state.records)for(const id of refIds(r))if(!ids.has(id))fail("BROKEN_REFERENCE",r.id+" -> "+id);return true};
 const validateRecordShape=(r)=>{
- if(typeof r.kind!=="string"||!r.kind)fail("INVALID_RECORD_KIND","kind required");
+ if(r.kind!==undefined&&(typeof r.kind!=="string"||!r.kind))fail("INVALID_RECORD_KIND","kind must be nonempty when supplied");
  if(r.references!==undefined&&(!Array.isArray(r.references)||r.references.some(ref=>!(typeof ref==="string"&&ref||ref&&typeof ref==="object"&&typeof ref.targetId==="string"&&ref.targetId))))fail("INVALID_REFERENCES","references must be IDs or targetId objects");
  if(r.kind==="stage-instance"){
   if(typeof r.stageId!=="string"||!r.stageId||typeof r.masterId!=="string"||!r.masterId||!Number.isSafeInteger(r.masterVersion)||r.masterVersion<1)fail("INVALID_INSTANCE","stageId, masterId, masterVersion required");
