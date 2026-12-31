@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "MIG-DEV2-ERINDOR-CANONICAL-01",
+  "source": {
+    "repository": "yamadayoshitaka/hai-gin-rpg",
+    "branch": "dev2",
+    "commitSha": "8b5e61d4a1d666e6760ead6352ba95ca0b3680f3",
+    "policy": "Read-only archived data; copied without byte changes. No runtime access to source repository."
+  },
+  "qualityStatus": "migration-candidate",
+  "license": {
+    "status": "project-authored-geographic-data; third-party asset rights not yet verified",
+    "formalAssetAdoptionAllowed": false
+  },
+  "sourceFiles": [
+    {
+      "sourcePath": "dev2/erindor-800-sectors.json",
+      "localPath": "data/migration/dev2-erindor/erindor-800-sectors.json",
+      "blobSha": "84547086514a20bc7ff87ecb0ff62cafd7f8325c",
+      "bytes": 54684,
+      "role": "sector-grid",
+      "count": 800
+    },
+    {
+      "sourcePath": "dev2/erindor-natural-base-placements.json",
+      "localPath": "data/migration/dev2-erindor/erindor-natural-base-placements.json",
+      "blobSha": "57edde1cb2a5114fea30c81b5bfd3610d581efd0",
+      "bytes": 3301100,
+      "role": "canonical-terrain-and-layer-definitions",
+      "counts": {
+        "basePlacements": 800,
+        "surfaceMaterialPlacements": 800,
+        "layer3Definitions": 3019,
+        "forestDefinitions": 3010,
+        "naturePatternDefinitions": 9
+      }
+    },
+    {
+      "sourcePath": "dev2/erindor-stage-road-network.json",
+      "localPath": "data/migration/dev2-erindor/erindor-stage-road-network.json",
+      "blobSha": "a044bdf7abba3e74838faa6c468ac5e981659f6c",
+      "bytes": 68527,
+      "role": "canonical-provisional-road-network",
+      "counts": {
+        "roads": 105,
+        "junctionStages": 86
+      }
+    },
+    {
+      "sourcePath": "dev2/erindor-location-route-coordinate-registry.json",
+      "localPath": "data/migration/dev2-erindor/erindor-location-route-coordinate-registry.json",
+      "blobSha": "1d5edead2df4f802bb1be0254001b882afea3867",
+      "bytes": 16602,
+      "role": "original-story-coordinates-untransformed",
+      "counts": {
+        "locations": 35,
+        "routes": 13
+      }
+    }
+  ],
+  "worldGeometry": {
+    "coordinateSystem": "WORLD_XZ_METERS",
+    "originX": 0,
+    "originZ": 0,
+    "positiveX": "east",
+    "positiveZ": "south",
+    "columns": 40,
+    "rows": 20,
+    "sectorSizeMeters": 256,
+    "sharedVertices": {
+      "width": 41,
+      "depth": 21,
+      "cornerOrder": "NW_NE_SE_SW"
+    },
+    "runtimeSubdivisionsPerSector": 8,
+    "runtimeCoast": {
+      "shorelineFadeStart": 0.76,
+      "shorelineFadeEnd": 0.98,
+      "beachBelowSeaMeters": 1.2,
+      "beachElevationRangeMeters": 3.6,
+      "inlandBlendStart": 0.55,
+      "inlandBlendEnd": 0.78,
+      "islandPlateauRadius": 0.45,
+      "islandFadeRadius": 1.15
+    },
+    "runtimeInterpolation": "bounded-catmull-rom",
+    "triangleDiagonal": "NE-SW"
+  },
+  "behaviorEvidence": [
+    {
+      "path": "dev2/objects/base-placement-2d.html",
+      "blobSha": "191661e8d079123ffb14d0b3feba401316c69c29",
+      "role": "canonical 2D sources"
+    },
+    {
+      "path": "dev2/ui/terrain-layer-runtime.mjs",
+      "blobSha": "fe35c3b6c31df5fc246fa311ee30d47ccc0ee81e",
+      "role": "coast and interpolation reference; not migrated code"
+    },
+    {
+      "path": "dev2/ui/walk-coordinates.mjs",
+      "blobSha": "c584c2324edf2074b20ce10ba2f206cf12d5197c",
+      "role": "XZ origin, dimensions and directions reference; not migrated code"
+    },
+    {
+      "path": "dev2/ui/terrain-triangle-height.mjs",
+      "blobSha": "0378fe9337ce2d3763d824508c2dc74f46d9eda8",
+      "role": "triangle diagonal reference; not migrated code"
+    },
+    {
+      "path": "qa/dev2-restored-forest-road-contract.test.mjs",
+      "blobSha": "b66ef692e237d104c99fd18a12602717dbd67cc7",
+      "role": "800 bases and 3010 lightweight forest placements regression anchor"
+    },
+    {
+      "path": "dev2/objects/registry.json",
+      "blobSha": "e7f48960e64d068eee5622e8a792a6cd7045be01",
+      "role": "35 registered object entries; used materials, forest, patterns and guardrail are not formally approved"
+    }
+  ],
+  "excludedAlternative": {
+    "branch": "dev2-objects",
+    "commitSha": "17004b6ac882340f3015f41182e2df24be8df4bd",
+    "path": "dev2/erindor-natural-base-placements.json",
+    "blobSha": "9cd81234f6b1f14380c91e2922ff50d5634f2ee9",
+    "reason": "Identical shared heights/coast and 3010 forest placement IDs, but all forest asset references changed to unapproved volumetric broadleaf/conifer candidates; missing 9 canonical mixed-pattern placements. Candidate source retained in original repository; not canonical saved map."
+  },
+  "migrationRules": [
+    "Preserve old sector, base, surface, placement, road and story IDs without silent replacement.",
+    "Old base definition identifier remains archived; new base must be registered separately.",
+    "Do not render unapproved third-party layer-2, layer-3 or guardrail asset references in formal placement.",
+    "Story locations are in a separate original coordinate frame; do not place them on the 800-cell world without a validated transform.",
+    "The raw shared grid is preserved; derive coastline elevations and subdivided geometry without altering the source.",
+    "The old program code is provenance only; new runtime depends on this local migrated data."
+  ],
+  "testSpawn": {
+    "stageId": "ERD-STAGE-001",
+    "probeMeters": 1,
+    "minimumHeightAboveSeaMeters": 0.5,
+    "maxSlopeDegrees": 40
+  },
+  "forestAssetId": "ERD_FOREST_TEXTURE_CLUSTER_V1"
+}

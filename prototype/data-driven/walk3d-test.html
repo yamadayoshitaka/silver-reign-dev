@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SILVER REIGN 第1層歩行検証</title>
+<style>body{margin:0;background:#10151c;color:#eee;font:14px system-ui}header{padding:8px 12px}#viewport{position:relative;height:calc(100dvh - 65px);min-height:250px;overflow:hidden}canvas{display:block}#status{color:#ddd}</style></head>
+<body><header><strong>第1層歩行検証（正式公開対象外）</strong><div id="status" role="status">保存済み移行候補を確認中</div></header><main id="viewport" aria-label="3D第1層歩行検証"></main>
+<script type="module">
+import * as THREE from "https://esm.sh/three@0.170.0";
+import {importDev2Erindor} from "../../src/core/dev2-erindor-import.mjs";
+import {mountWalk3D} from "../../src/viewer/walk3d-preview.mjs";
+const status=document.getElementById("status");
+const load=async path=>{const res=await fetch(new URL(path,import.meta.url),{cache:"no-store"});if(!res.ok)throw Error("読み込み失敗: "+path);return res.json()};
+try{
+ const stage=await load("../../data/migration/erindor-test-stage.json");
+ const [runtime,uiMaster,eventBindings,bases,sectors,roads,locations,manifest]=await Promise.all([
+  load("../../design/walk3d-runtime-masters.json"),load("../../design/ui-atomic-masters.json"),load("../../design/event-program-bindings.json"),
+  ...["bases","sectors","roads","locations","manifest"].map(k=>load("../../"+stage.sourceFiles[k]))
+ ]);
+ const data=importDev2Erindor({bases,sectors,roads,locations,manifest});
+ mountWalk3D({container:document.getElementById("viewport"),THREE,stage:{...stage,heightfield:data.heightfield,spawn:data.spawn},runtime,uiMaster,eventBindings,storage:localStorage,onError:e=>{status.textContent=e.message},onState:({attackEvent})=>{if(attackEvent)status.textContent="攻撃イベント受信（正式キャラ・モーション未接続）"}});
+ status.textContent="エリンドル保存移行候補・第1層のみ。テスト用コライダーで歩行を検証";
+}catch(e){status.textContent=e.message;console.error(e)}
+</script></body></html>

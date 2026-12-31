@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "status": "test-only",
+  "baseMaster": {
+    "id": "BASE-ERINDOR-L1-TEST",
+    "layer1MasterId": "L1-ERINDOR-GRID-TEST",
+    "physicsPolicyId": "PHYS-L1-WALK-TEST",
+    "optimizationPolicyId": "OPT-L1-WALK-TEST",
+    "qualityStatus": "test-only"
+  },
+  "layer1Master": {
+    "id": "L1-ERINDOR-GRID-TEST",
+    "kind": "heightfield",
+    "qualityStatus": "test-only",
+    "debugMaterial": {
+      "color": 6583371,
+      "roughness": 1
+    }
+  },
+  "physicsPolicy": {
+    "id": "PHYS-L1-WALK-TEST",
+    "speed": 3.2,
+    "gravity": 9.81,
+    "radius": 0.32,
+    "height": 1.75,
+    "skinWidth": 0.02,
+    "maxSlopeDegrees": 35,
+    "maxStepHeight": 0.3,
+    "snapDistance": 0.2,
+    "maxSubstep": 0.12,
+    "maxFrameSeconds": 0.1
+  },
+  "optimizationPolicy": {
+    "id": "OPT-L1-WALK-TEST",
+    "maxPixelRatio": 1.5,
+    "maxFrameSeconds": 0.1,
+    "frustumCulling": true
+  },
+  "cameraPolicy": {
+    "id": "CAM-WALK-TEST",
+    "offset": [
+      0,
+      3.5,
+      6
+    ],
+    "fov": 65,
+    "near": 0.1,
+    "far": 12000
+  },
+  "testActor": {
+    "id": "ACTOR-L1-COLLIDER-FIXTURE",
+    "qualityStatus": "test-only",
+    "characterMasterId": null,
+    "color": 15108676
+  },
+  "events": {
+    "frame": "EVT-WALK-FRAME",
+    "motion": "EVT-WALK-MOTION",
+    "optimization": "EVT-WALK-OPTIMIZE",
+    "camera": "EVT-WALK-CAMERA"
+  },
+  "programs": [
+    {
+      "id": "PGM-WALK-PHYSICS",
+      "handlerKey": "walk.physics"
+    },
+    {
+      "id": "PGM-WALK-MOTION",
+      "handlerKey": "walk.motion"
+    },
+    {
+      "id": "PGM-WALK-OPTIMIZATION",
+      "handlerKey": "walk.optimize"
+    },
+    {
+      "id": "PGM-WALK-CAMERA",
+      "handlerKey": "walk.camera"
+    }
+  ],
+  "eventBindings": [
+    {
+      "id": "EVT-WALK-FRAME",
+      "programId": "PGM-WALK-PHYSICS"
+    },
+    {
+      "id": "EVT-WALK-MOTION",
+      "programId": "PGM-WALK-MOTION"
+    },
+    {
+      "id": "EVT-WALK-OPTIMIZE",
+      "programId": "PGM-WALK-OPTIMIZATION"
+    },
+    {
+      "id": "EVT-WALK-CAMERA",
+      "programId": "PGM-WALK-CAMERA"
+    }
+  ]
+}

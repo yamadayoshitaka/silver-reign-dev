@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "characters": [
+    {
+      "id": "ERD_COMMANDER_FEMALE_001",
+      "name": "女司令官（検査用）",
+      "category": "person",
+      "role": "commander",
+      "status": "prototype_registered_not_quality_approved",
+      "model": {
+        "source": "assets/game/characters/test/commander-female/master.glb",
+        "published": "../assets/game/characters/test/commander-female/master.glb",
+        "format": "glb",
+        "clipInspection": "runtime",
+        "localForwardHeadingDeg": 180,
+        "forwardCalibration": "existing_test_glb_local_positive_Z_from_r25_profile; runtime visual confirmation required"
+      },
+      "actionMaster": "./objects/action-master.json",
+      "requestedActions": [
+        "idle",
+        "walk",
+        "run",
+        "combat_idle",
+        "combat_walk",
+        "slash_down",
+        "slash_diag",
+        "thrust",
+        "sword_guard",
+        "parry",
+        "arena_evade",
+        "hit_react",
+        "down",
+        "recover",
+        "draw_sword",
+        "sheathe_sword",
+        "jump_slash",
+        "fall",
+        "land",
+        "swim",
+        "swim_tread",
+        "dive",
+        "drown"
+      ],
+      "actionBindingPolicy": "only_exact_clip_names_present_in_GLTF; otherwise no fake animation",
+      "controller": "third_person_joystick",
+      "camera": "follow_behind",
+      "notes": "DEV2 is separate: copy P245 mesh/face/hair/skeleton/embedded animation only. Ignore all equipment and legacy runtime. Existing test GLB is fallback, not P245.",
+      "faceSource": {
+        "preferredFile": "commander-female_P245_ACTION_REVIEW.glb",
+        "origin": "face-regression-viewer v1.8 (browser-local registration)",
+        "status": "pending_exact_P245_GLB_binary",
+        "rule": "Do not assert current published GLB has same face; replace only after exact P245 GLB supplied and checked"
+      },
+      "importPolicy": {
+        "mode": "copy_only",
+        "sourceProject": "legacy_face_regression_P245",
+        "targetProject": "DEV2",
+        "preserveSource": true,
+        "include": [
+          "character_mesh",
+          "face",
+          "hair",
+          "skeleton",
+          "skinning",
+          "embedded_animation_clips"
+        ],
+        "exclude": [
+          "equipment",
+          "weapons",
+          "armor_equipment_definitions",
+          "equipment_ui",
+          "equipment_inventory",
+          "legacy_runtime",
+          "legacy_viewer_code"
+        ],
+        "status": "pending_exact_P245_GLB_binary",
+        "fallbackModelIsNotP245": true,
+        "actionSource": "existing_dev2_action_master",
+        "playback": "clip_presence_required"
+      },
+      "temporaryMotionInspection": {
+        "sourceModel": "assets/game/characters/test/commander-female/master.glb",
+        "generatedModel": "./objects/map-studio/models/commander-female.glb",
+        "report": "./characters/commander-motion-report.json",
+        "actionIds": [
+          "fall",
+          "land",
+          "down",
+          "recover",
+          "swim",
+          "dive",
+          "drown",
+          "swim_tread"
+        ],
+        "status": "candidate_only_requires_generated_GLB_and_runtime_clip",
+        "sourceSHA256": "59e40394d82d5dfba2526889e0c25379af1114f42a31348ea1e6129c1363deb9",
+        "generatedGLBSHA256": "71fac5161cda09f91e4eab76e2014e83bc0b843ab4c6853f443e099aa60df99e",
+        "commonMotionMaster": "./objects/motion-master.json",
+        "mode": "shared_bone_tracks_exact_joint_match_only"
+      }
+    }
+  ]
+}

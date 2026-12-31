@@ -1,0 +1,125 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {resolveGameplayOverlay, loadGameplayOverlay, saveGameplayOverlayOverrides, mountGameplayOverlay} from "../src/ui/atomic-gameplay-overlay.mjs";
+
+const config = JSON.parse(readFileSync(new URL("../design/ui-atomic-masters.json", import.meta.url), "utf8"));
+const bindings = JSON.parse(readFileSync(new URL("../design/event-program-bindings.json", import.meta.url), "utf8"));
+
+test("composition resolves exactly two controls; defaults originate only in atomic master", () => {
+  const copy = structuredClone(config);
+  copy.atomicMasters[0].defaults.diameterPx = 150;
+  copy.placements.test.overrides = {"UI-GAME-LEVER": {leftPercent: 25}};
+  const t = resolveGameplayOverlay(copy, bindings, "test");
+  const p = resolveGameplayOverlay(copy, bindings, "production");
+  assert.equal(t.controls.length, 2);
+  assert.equal(t.controls[0].geometry.diameterPx, 150);
+  assert.equal(t.controls[0].geometry.leftPercent, 25);
+  assert.equal(p.controls[0].geometry.leftPercent, 12);
+  assert.equal(p.controls[0].geometry.diameterPx, 150);
+  assert.equal(t.controls[0].eventId, bindings.events[0].id);
+  assert.notEqual(t.placementId, p.placementId);
+  assert.notEqual(t.storageKey, p.storageKey);
+});
+
+test("persist only test override values and reject corrupt or cross-environment storage", () => {
+  const map = new Map();
+  const storage = {getItem: key => map.get(key) ?? null, setItem: (key, value) => map.set(key, value)};
+  const saved = saveGameplayOverlayOverrides(config, bindings, "test", {"UI-GAME-LEVER": {diameterPx: 160}}, storage);
+  assert.deepEqual(JSON.parse(map.get(saved.storageKey)).overrides, {"UI-GAME-LEVER": {diameterPx: 160}});
+  assert.equal(loadGameplayOverlay(config, bindings, "test", storage).controls[0].geometry.diameterPx, 160);
+  assert.equal(loadGameplayOverlay(config, bindings, "production", storage).controls[0].geometry.diameterPx, 112);
+  const prod = resolveGameplayOverlay(config, bindings, "production");
+  map.set(prod.storageKey, map.get(saved.storageKey));
+  assert.equal(loadGameplayOverlay(config, bindings, "production", storage).controls[0].geometry.diameterPx, 112);
+  map.set(saved.storageKey, "{broken");
+  assert.equal(loadGameplayOverlay(config, bindings, "test", storage).controls[0].geometry.diameterPx, 112);
+});
+
+test("reject duplicate, missing, invalid geometry and arbitrary key overrides", () => {
+  const duplicate = structuredClone(config);
+  duplicate.compositions[0].componentIds[1] = duplicate.compositions[0].componentIds[0];
+  assert.throws(() => resolveGameplayOverlay(duplicate, bindings, "test"), /distinct/);
+  const missing = structuredClone(config);
+  missing.compositions[0].componentIds[0] = "INVALID";
+  assert.throws(() => resolveGameplayOverlay(missing, bindings, "test"), /master/);
+  const ambiguous = structuredClone(bindings);
+  ambiguous.events.push({...ambiguous.events[0], id:"another-event"});
+  assert.throws(() => resolveGameplayOverlay(config, ambiguous, "test"), /Ambiguous/);
+  assert.throws(() => resolveGameplayOverlay(config, {...bindings, events:[]}, "test"), /Missing gameplay event/);
+  for (const override of [
+    {"UI-GAME-LEVER": {eventId:"INVALID"}},
+    {"UI-GAME-LEVER": {diameterPx:-2}},
+    {"UI-GAME-LEVER": {deadZone:1}},
+    {"UI-GAME-LEVER": {leftPercent:101}},
+    {"INVALID": {diameterPx:2}}
+  ]) assert.throws(() => resolveGameplayOverlay(config, bindings, "test", override), /Invalid/);
+});
+
+class FakeNode {
+  constructor(document, tagName) {
+    this.ownerDocument = document;
+    this.tagName = tagName;
+    this.children = [];
+    this.style = {};
+    this.dataset = {};
+    this.events = new Map();
+    this.captured = new Set();
+  }
+  appendChild(node) {this.children.push(node); node.parent = this}
+  remove() {this.parent.children = this.parent.children.filter(node => node !== this)}
+  setAttribute(key,value) {this[key] = value}
+  addEventListener(type, listener) {this.events.set(type, listener)}
+  removeEventListener(type, listener) {if (this.events.get(type) === listener) this.events.delete(type)}
+  fire(type, event={}) {this.events.get(type)?.(event)}
+  getBoundingClientRect() {return {left:0, top:0, width:100, height:100}}
+  setPointerCapture(id) {this.captured.add(id)}
+  hasPointerCapture(id) {return this.captured.has(id)}
+  releasePointerCapture(id) {this.captured.delete(id)}
+}
+const fakeHost = () => {
+  const document = {createElement: name => new FakeNode(document, name)};
+  document.defaultView = new FakeNode(document, "window");
+  return new FakeNode(document, "host");
+};
+
+test("mount only the registered lever and attack; dispatch via remapped programs; release and dispose stop movement", async () => {
+  const container = fakeHost();
+  const changed = structuredClone(bindings);
+  changed.programs[0].id = "CUSTOM-DRIVE";
+  changed.programs[0].handlerKey = "custom.drive";
+  changed.events[0].id = "CUSTOM-EVENT";
+  changed.events[0].programId = "CUSTOM-DRIVE";
+  const log = [];
+  const runtime = mountGameplayOverlay({container, masterConfig:config, eventBindings:changed,
+    handlers:{"custom.drive": event => log.push(event), "combat.attack":event => log.push(event)}});
+  const [overlay] = container.children;
+  const [lever, attack] = overlay.children;
+  assert.equal(overlay.children.length, 2);
+  assert.equal(lever.dataset.uiMasterId, "UI-GAME-LEVER");
+  assert.equal(attack.textContent, "攻撃");
+  assert.match(lever.style.width, /112px/);
+  lever.fire("pointerdown", {pointerId:1,clientX:100,clientY:50});
+  lever.fire("pointermove", {pointerId:2,clientX:0,clientY:50}); // different finger ignored
+  attack.fire("click");
+  lever.fire("pointercancel", {pointerId:1});
+  await Promise.resolve();
+  assert.equal(log.length, 3);
+  assert.equal(log[0].programId, "CUSTOM-DRIVE");
+  assert.equal(log[0].eventId, "CUSTOM-EVENT");
+  assert.deepEqual(log[0].payload, {x:1, y:0, strength:1});
+  assert.deepEqual(log[1].payload, {pressed:true});
+  assert.deepEqual(log[2].payload, {x:0,y:0,strength:0});
+  lever.fire("pointerdown", {pointerId:1,clientX:50,clientY:0});
+  runtime.dispose();
+  runtime.dispose();
+  assert.deepEqual(log.at(-1).payload, {x:0,y:0,strength:0});
+  assert.equal(container.children.length, 0);
+  assert.equal(lever.events.size, 0);
+});
+
+test("mount fails before adding DOM when a registered program handler is missing", () => {
+  const container = fakeHost();
+  assert.throws(() => mountGameplayOverlay({container, masterConfig:config, eventBindings:bindings, handlers:{}}), /Missing gameplay handler/);
+  assert.equal(container.children.length, 0);
+});

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "stageId": "STAGE-ERINDOR-L1-MIGRATION-TEST",
+  "revision": 1,
+  "qualityStatus": "test-only",
+  "baseMasterId": "BASE-ERINDOR-L1-TEST",
+  "sourceFiles": {
+    "bases": "data/migration/dev2-erindor/erindor-natural-base-placements.json",
+    "sectors": "data/migration/dev2-erindor/erindor-800-sectors.json",
+    "roads": "data/migration/dev2-erindor/erindor-stage-road-network.json",
+    "locations": "data/migration/dev2-erindor/erindor-location-route-coordinate-registry.json",
+    "manifest": "data/migration/dev2-erindor/source-manifest.json"
+  },
+  "note": "Immutable 2D migration test snapshot. Original placement coordinates remain unchanged. No formal asset substitution or 3D editing."
+}

@@ -1,0 +1,803 @@
+{
+  "schemaVersion": 1,
+  "id": "MIGRATION-DEV2-CHARACTER-AUDIO",
+  "source": {
+    "repository": "yamadayoshitaka/hai-gin-rpg",
+    "branch": "dev2",
+    "commitSha": "8b5e61d4a1d666e6760ead6352ba95ca0b3680f3",
+    "readOnly": true
+  },
+  "disposition": "migration-candidates-not-runtime-masters",
+  "formalPlacementAllowed": false,
+  "sourceSnapshots": [
+    {
+      "sourcePath": "dev2/characters/character-master.json",
+      "sourceBlobSha": "eb943e4b6db86659db8ec5ec794c96277eaed3c3",
+      "localPath": "data/migration/dev2-character-audio/source/character-master.json",
+      "hashVerified": true,
+      "disposition": "source-reference-only"
+    },
+    {
+      "sourcePath": "dev2/objects/action-master.json",
+      "sourceBlobSha": "2bb63c89ad4c489b9b0bae14fc33647341ac4106",
+      "localPath": "data/migration/dev2-character-audio/source/action-master.json",
+      "hashVerified": true,
+      "disposition": "source-reference-only"
+    },
+    {
+      "sourcePath": "dev2/objects/motion-master.json",
+      "sourceBlobSha": "12ef9ad5c8125ff6a8ddff5ea363088e5c1bca84",
+      "localPath": "data/migration/dev2-character-audio/source/motion-master.json",
+      "hashVerified": true,
+      "disposition": "source-reference-only"
+    },
+    {
+      "sourcePath": "dev2/objects/bgm-master.json",
+      "sourceBlobSha": "7aee418bedfc402241e18b8e68e0178aaa9021c3",
+      "localPath": "data/migration/dev2-character-audio/source/bgm-master.json",
+      "hashVerified": true,
+      "disposition": "source-reference-only"
+    },
+    {
+      "sourcePath": "dev2/objects/instance-audio-bindings.json",
+      "sourceBlobSha": "60692795b01a58fa507aee7b23c04e7bb5c39a43",
+      "localPath": "data/migration/dev2-character-audio/source/instance-audio-bindings.json",
+      "hashVerified": true,
+      "disposition": "source-reference-only"
+    },
+    {
+      "sourcePath": "dev2/objects/stage-bgm-bindings.json",
+      "sourceBlobSha": "0db6fef7784ca3c1fd126937eb082232129181c4",
+      "localPath": "data/migration/dev2-character-audio/source/stage-bgm-bindings.json",
+      "hashVerified": true,
+      "disposition": "source-reference-only"
+    },
+    {
+      "sourcePath": "dev2/characters/commander-control-bindings.json",
+      "sourceBlobSha": "c52d4ef217ab01d44cac1643e0a7c05b75cce36a",
+      "localPath": "data/migration/dev2-character-audio/source/commander-control-bindings.json",
+      "hashVerified": true,
+      "disposition": "source-reference-only"
+    },
+    {
+      "sourcePath": "dev2/assets/audio/battle/STAGE_LICENSES.md",
+      "sourceBlobSha": "83e45406ad34ecb0da653b3f19347c781ac147e2",
+      "localPath": "data/migration/dev2-character-audio/source/STAGE_LICENSES.md",
+      "hashVerified": true,
+      "disposition": "source-reference-only"
+    }
+  ],
+  "tracks": [
+    {
+      "oldId": "BGM_FIELD",
+      "proposedNewId": "BGM_FIELD",
+      "sourcePath": "dev2/assets/audio/battle/forest.ogg",
+      "sourceBlobSha": "c4b021c1d0d2a9ed2944284d872f2e4f467c92df",
+      "localPath": "assets/migration/dev2-character-audio/forest.ogg",
+      "sha256": "3cb573bdd9ea449f8851d3249fa1ec1a8d0d843cbabcdfb060e97a3c132f0cde",
+      "bytes": 3174513,
+      "title": "Fairy Battles",
+      "author": "MintoDog",
+      "license": "CC0-1.0",
+      "licenseEvidencePath": "data/migration/dev2-character-audio/source/STAGE_LICENSES.md",
+      "licenseVerifiedInSourceRegistry": true,
+      "commercialUseInSourceRegistry": true,
+      "redistributionAllowedInSourceRegistry": true,
+      "sourceLicenseIndependentReview": "not-performed",
+      "qualityStatus": "candidate-byte-and-full-decode-verified-device-playback-pending",
+      "formalPlacementAllowed": false,
+      "media": {
+        "codec": "vorbis",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "durationSeconds": 97.333333
+      },
+      "verification": {
+        "gitBlobMatches": true,
+        "ffprobeMetadata": true,
+        "ffmpegFullDecode": true
+      }
+    },
+    {
+      "oldId": "BGM_COAST",
+      "proposedNewId": "BGM_COAST",
+      "sourcePath": "dev2/assets/audio/battle/coast.ogg",
+      "sourceBlobSha": "7884c81770f391e63d4976c4fcc4eaa65a23b835",
+      "localPath": "assets/migration/dev2-character-audio/coast.ogg",
+      "sha256": "615c102a7bb04dea274f694658997a551a18536503f3c0587d6245218dac924f",
+      "bytes": 4657629,
+      "title": "Fairy Adventure",
+      "author": "MintoDog",
+      "license": "CC0-1.0",
+      "licenseEvidencePath": "data/migration/dev2-character-audio/source/STAGE_LICENSES.md",
+      "licenseVerifiedInSourceRegistry": true,
+      "commercialUseInSourceRegistry": true,
+      "redistributionAllowedInSourceRegistry": true,
+      "sourceLicenseIndependentReview": "not-performed",
+      "qualityStatus": "candidate-byte-and-full-decode-verified-device-playback-pending",
+      "formalPlacementAllowed": false,
+      "media": {
+        "codec": "vorbis",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "durationSeconds": 144
+      },
+      "verification": {
+        "gitBlobMatches": true,
+        "ffprobeMetadata": true,
+        "ffmpegFullDecode": true
+      }
+    },
+    {
+      "oldId": "BGM_SNOW",
+      "proposedNewId": "BGM_SNOW",
+      "sourcePath": "dev2/assets/audio/battle/snow.mp3",
+      "sourceBlobSha": "757210f6c87ed89359b0634f2dcef5b0cb5be4f2",
+      "localPath": "assets/migration/dev2-character-audio/snow.mp3",
+      "sha256": "dde7bd4f10bde031800ba8e22151fad591b7c13e1c9ae51920341b4e4ae37be5",
+      "bytes": 4646747,
+      "title": "Battle Theme",
+      "author": "Wolfgang_",
+      "license": "CC0-1.0",
+      "licenseEvidencePath": "data/migration/dev2-character-audio/source/STAGE_LICENSES.md",
+      "licenseVerifiedInSourceRegistry": true,
+      "commercialUseInSourceRegistry": true,
+      "redistributionAllowedInSourceRegistry": true,
+      "sourceLicenseIndependentReview": "not-performed",
+      "qualityStatus": "candidate-byte-and-full-decode-verified-device-playback-pending",
+      "formalPlacementAllowed": false,
+      "media": {
+        "codec": "mp3",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "durationSeconds": 116.117475
+      },
+      "verification": {
+        "gitBlobMatches": true,
+        "ffprobeMetadata": true,
+        "ffmpegFullDecode": true
+      }
+    }
+  ],
+  "continentBgm": {
+    "oldContinentId": "ERINDOR_CONTINENT",
+    "proposedNewContinentId": "ERINDOR_CONTINENT",
+    "oldBgmId": "BGM_FIELD",
+    "proposedNewBgmId": "BGM_FIELD",
+    "stages": [
+      {
+        "oldId": "ERINDOR_FIELD",
+        "proposedNewId": "ERINDOR_FIELD",
+        "bgmId": "BGM_FIELD"
+      },
+      {
+        "oldId": "ERINDOR_COAST",
+        "proposedNewId": "ERINDOR_COAST",
+        "bgmId": "BGM_COAST"
+      },
+      {
+        "oldId": "ERINDOR_SNOW",
+        "proposedNewId": "ERINDOR_SNOW",
+        "bgmId": "BGM_SNOW"
+      }
+    ],
+    "sectorStagesAuthoritative": false,
+    "inheritance": "unassigned sectors inherit the continent's registered source BGM",
+    "status": "source-assignment-provisional; preserve exact association pending admission; no approximate track substitution"
+  },
+  "characters": [
+    {
+      "oldId": "ERD_COMMANDER_FEMALE_001",
+      "proposedNewId": "ERD_COMMANDER_FEMALE_001",
+      "name": "女司令官（検査用）",
+      "qualityStatus": "pending-exact-P245-binary",
+      "preferredFile": "commander-female_P245_ACTION_REVIEW.glb",
+      "sourceOrigin": "face-regression-viewer v1.8 (browser-local registration)",
+      "sourceBlobSha": null,
+      "localPath": null,
+      "license": "unverified",
+      "formalPlacementAllowed": false,
+      "requestedActions": [
+        "idle",
+        "walk",
+        "run",
+        "combat_idle",
+        "combat_walk",
+        "slash_down",
+        "slash_diag",
+        "thrust",
+        "sword_guard",
+        "parry",
+        "arena_evade",
+        "hit_react",
+        "down",
+        "recover",
+        "draw_sword",
+        "sheathe_sword",
+        "jump_slash",
+        "fall",
+        "land",
+        "swim",
+        "swim_tread",
+        "dive",
+        "drown"
+      ],
+      "importPolicy": {
+        "mode": "copy_only",
+        "sourceProject": "legacy_face_regression_P245",
+        "targetProject": "DEV2",
+        "preserveSource": true,
+        "include": [
+          "character_mesh",
+          "face",
+          "hair",
+          "skeleton",
+          "skinning",
+          "embedded_animation_clips"
+        ],
+        "exclude": [
+          "equipment",
+          "weapons",
+          "armor_equipment_definitions",
+          "equipment_ui",
+          "equipment_inventory",
+          "legacy_runtime",
+          "legacy_viewer_code"
+        ],
+        "status": "pending_exact_P245_GLB_binary",
+        "fallbackModelIsNotP245": true,
+        "actionSource": "existing_dev2_action_master",
+        "playback": "clip_presence_required"
+      },
+      "registeredFallback": {
+        "sourcePath": "assets/game/characters/test/commander-female/master.glb",
+        "sourceBlobSha": "a7be1ba9c0f8f9f20e2a1d6bccb0d94206257520",
+        "sourceSHA256Claim": "59e40394d82d5dfba2526889e0c25379af1114f42a31348ea1e6129c1363deb9",
+        "headerSizeBytes": 23987968,
+        "generatedPath": "dev2/objects/map-studio/models/commander-female.glb",
+        "generatedBlobSha": "a7be1ba9c0f8f9f20e2a1d6bccb0d94206257520",
+        "isP245": false,
+        "qualityStatus": "unapproved-test-fallback-not-copied",
+        "fullBinaryVerified": false,
+        "notes": "Source master explicitly forbids identifying this fallback as P245; no substitution in New DEV. Partial connector retrieval only; no skinning/clip or license acceptance."
+      }
+    }
+  ],
+  "actionMapping": [
+    {
+      "oldId": "sit",
+      "proposedNewId": "sit",
+      "clipBinding": null,
+      "category": "interaction",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "stand",
+      "proposedNewId": "stand",
+      "clipBinding": null,
+      "category": "interaction",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "lift",
+      "proposedNewId": "lift",
+      "clipBinding": null,
+      "category": "manipulation",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "place",
+      "proposedNewId": "place",
+      "clipBinding": null,
+      "category": "manipulation",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "drag",
+      "proposedNewId": "drag",
+      "clipBinding": null,
+      "category": "manipulation",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "push",
+      "proposedNewId": "push",
+      "clipBinding": null,
+      "category": "manipulation",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "throw",
+      "proposedNewId": "throw",
+      "clipBinding": null,
+      "category": "manipulation",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "strike",
+      "proposedNewId": "strike",
+      "clipBinding": null,
+      "category": "combat",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "open",
+      "proposedNewId": "open",
+      "clipBinding": null,
+      "category": "interaction",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "close",
+      "proposedNewId": "close",
+      "clipBinding": null,
+      "category": "interaction",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "inspect",
+      "proposedNewId": "inspect",
+      "clipBinding": null,
+      "category": "inspection",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "select_floor",
+      "proposedNewId": "select_floor",
+      "clipBinding": null,
+      "category": "interaction",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "combat_idle",
+      "proposedNewId": "combat_idle",
+      "clipBinding": "combat_idle",
+      "category": "combat_motion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "combat_walk",
+      "proposedNewId": "combat_walk",
+      "clipBinding": "combat_walk",
+      "category": "combat_motion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "idle",
+      "proposedNewId": "idle",
+      "clipBinding": "idle",
+      "category": "locomotion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "walk",
+      "proposedNewId": "walk",
+      "clipBinding": "walk",
+      "category": "locomotion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "run",
+      "proposedNewId": "run",
+      "clipBinding": "run",
+      "category": "locomotion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "slash_down",
+      "proposedNewId": "slash_down",
+      "clipBinding": "slash_down",
+      "category": "combat_motion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "slash_diag",
+      "proposedNewId": "slash_diag",
+      "clipBinding": "slash_diag",
+      "category": "combat_motion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "thrust",
+      "proposedNewId": "thrust",
+      "clipBinding": "thrust",
+      "category": "combat_motion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "sword_guard",
+      "proposedNewId": "sword_guard",
+      "clipBinding": "sword_guard",
+      "category": "combat_motion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "parry",
+      "proposedNewId": "parry",
+      "clipBinding": "parry",
+      "category": "combat_motion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "arena_evade",
+      "proposedNewId": "arena_evade",
+      "clipBinding": "arena_evade",
+      "category": "combat_motion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "hit_react",
+      "proposedNewId": "hit_react",
+      "clipBinding": "hit_react",
+      "category": "combat_motion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "down",
+      "proposedNewId": "down",
+      "clipBinding": "down",
+      "category": "combat_motion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "recover",
+      "proposedNewId": "recover",
+      "clipBinding": "recover",
+      "category": "combat_motion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "draw_sword",
+      "proposedNewId": "draw_sword",
+      "clipBinding": "draw_sword",
+      "category": "combat_motion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "sheathe_sword",
+      "proposedNewId": "sheathe_sword",
+      "clipBinding": "sheathe_sword",
+      "category": "combat_motion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "jump_slash",
+      "proposedNewId": "jump_slash",
+      "clipBinding": "jump_slash",
+      "category": "combat_motion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "toggle_water_audio",
+      "proposedNewId": "toggle_water_audio",
+      "clipBinding": null,
+      "category": "audio",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "set_walk_speed",
+      "proposedNewId": "set_walk_speed",
+      "clipBinding": null,
+      "category": "locomotion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "reload_map_viewer",
+      "proposedNewId": "reload_map_viewer",
+      "clipBinding": null,
+      "category": "navigation",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "start_walk_test",
+      "proposedNewId": "start_walk_test",
+      "clipBinding": null,
+      "category": "locomotion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "select_test_avatar",
+      "proposedNewId": "select_test_avatar",
+      "clipBinding": null,
+      "category": "inspection",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "open_map_editor",
+      "proposedNewId": "open_map_editor",
+      "clipBinding": null,
+      "category": "navigation",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "hierarchy_add",
+      "proposedNewId": "hierarchy_add",
+      "clipBinding": null,
+      "category": "world_hierarchy",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "hierarchy_save",
+      "proposedNewId": "hierarchy_save",
+      "clipBinding": null,
+      "category": "world_hierarchy",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "hierarchy_export",
+      "proposedNewId": "hierarchy_export",
+      "clipBinding": null,
+      "category": "world_hierarchy",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "hierarchy_import",
+      "proposedNewId": "hierarchy_import",
+      "clipBinding": null,
+      "category": "world_hierarchy",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "open_compiled_map",
+      "proposedNewId": "open_compiled_map",
+      "clipBinding": null,
+      "category": "navigation",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "map_editor_toggle_edit_lock",
+      "proposedNewId": "map_editor_toggle_edit_lock",
+      "clipBinding": null,
+      "category": "map_editor",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "map_editor_category",
+      "proposedNewId": "map_editor_category",
+      "clipBinding": null,
+      "category": "map_editor",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "map_editor_asset",
+      "proposedNewId": "map_editor_asset",
+      "clipBinding": null,
+      "category": "map_editor",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "map_editor_mode",
+      "proposedNewId": "map_editor_mode",
+      "clipBinding": null,
+      "category": "map_editor",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "map_editor_transform",
+      "proposedNewId": "map_editor_transform",
+      "clipBinding": null,
+      "category": "map_editor",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "map_editor_cell",
+      "proposedNewId": "map_editor_cell",
+      "clipBinding": null,
+      "category": "map_editor",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "map_editor_undo",
+      "proposedNewId": "map_editor_undo",
+      "clipBinding": null,
+      "category": "map_editor",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "map_editor_save",
+      "proposedNewId": "map_editor_save",
+      "clipBinding": null,
+      "category": "map_editor",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "map_editor_preview",
+      "proposedNewId": "map_editor_preview",
+      "clipBinding": null,
+      "category": "map_editor",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "map_editor_clear",
+      "proposedNewId": "map_editor_clear",
+      "clipBinding": null,
+      "category": "map_editor",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "map_editor_export_map",
+      "proposedNewId": "map_editor_export_map",
+      "clipBinding": null,
+      "category": "map_editor",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "open_nature_review",
+      "proposedNewId": "open_nature_review",
+      "clipBinding": null,
+      "category": "navigation",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "export_nature_review",
+      "proposedNewId": "export_nature_review",
+      "clipBinding": null,
+      "category": "object_review",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "fall",
+      "proposedNewId": "fall",
+      "clipBinding": "fall",
+      "category": "locomotion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "land",
+      "proposedNewId": "land",
+      "clipBinding": "land",
+      "category": "locomotion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "swim",
+      "proposedNewId": "swim",
+      "clipBinding": "swim",
+      "category": "locomotion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "drown",
+      "proposedNewId": "drown",
+      "clipBinding": "drown",
+      "category": "locomotion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "dive",
+      "proposedNewId": "dive",
+      "clipBinding": "dive",
+      "category": "locomotion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "swim_tread",
+      "proposedNewId": "swim_tread",
+      "clipBinding": "swim_tread",
+      "category": "locomotion",
+      "qualityStatus": "candidate",
+      "formalPlacementAllowed": false
+    }
+  ],
+  "motionMapping": [
+    {
+      "oldId": "swim",
+      "proposedNewId": "swim",
+      "actionId": "swim",
+      "clipBinding": "swim",
+      "rigProfile": "DEV2_COMMANDER_BONE_NAMES_V1",
+      "qualityStatus": "candidate-exact-rig-and-actual-clip-not-verified",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "swim_tread",
+      "proposedNewId": "swim_tread",
+      "actionId": "swim_tread",
+      "clipBinding": "swim_tread",
+      "rigProfile": "DEV2_COMMANDER_BONE_NAMES_V1",
+      "qualityStatus": "candidate-exact-rig-and-actual-clip-not-verified",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "dive",
+      "proposedNewId": "dive",
+      "actionId": "dive",
+      "clipBinding": "dive",
+      "rigProfile": "DEV2_COMMANDER_BONE_NAMES_V1",
+      "qualityStatus": "candidate-exact-rig-and-actual-clip-not-verified",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "slash_down",
+      "proposedNewId": "slash_down",
+      "actionId": "slash_down",
+      "clipBinding": "slash_down",
+      "rigProfile": "DEV2_COMMANDER_BONE_NAMES_V1",
+      "qualityStatus": "candidate-exact-rig-and-actual-clip-not-verified",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "slash_diag",
+      "proposedNewId": "slash_diag",
+      "actionId": "slash_diag",
+      "clipBinding": "slash_diag",
+      "rigProfile": "DEV2_COMMANDER_BONE_NAMES_V1",
+      "qualityStatus": "candidate-exact-rig-and-actual-clip-not-verified",
+      "formalPlacementAllowed": false
+    },
+    {
+      "oldId": "thrust",
+      "proposedNewId": "thrust",
+      "actionId": "thrust",
+      "clipBinding": "thrust",
+      "rigProfile": "DEV2_COMMANDER_BONE_NAMES_V1",
+      "qualityStatus": "candidate-exact-rig-and-actual-clip-not-verified",
+      "formalPlacementAllowed": false
+    }
+  ],
+  "unresolved": [
+    "Exact P245 GLB original may be browser-local rather than tracked in DEV2; require authorized binary and source license or ownership evidence.",
+    "Source test model is not P245; no runtime fallback.",
+    "Validate exact rig/skin/bone names, idle/walk/attack clip presence and contact, visual quality and Pixel 8a before admission.",
+    "Device playback and stage/sector assignment approval remain pending; audio copies are not registered for formal runtime playback."
+  ],
+  "separateFromRuntime": true
+}

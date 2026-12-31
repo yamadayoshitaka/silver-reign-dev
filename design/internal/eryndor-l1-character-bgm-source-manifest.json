@@ -82,5 +82,8 @@
     "characterGlbMigration": false,
     "bgmBinaryMigration": false,
     "ciVerified": false
-  }
+  },
+  "status": "superseded-regional-candidate-not-canonical",
+  "canonicalReplacement": "data/migration/dev2-erindor/source-manifest.json",
+  "characterAudioReplacement": "data/migration/dev2-character-audio/source-manifest.json"
 }

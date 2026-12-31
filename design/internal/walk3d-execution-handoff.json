@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "WALK3D-EXECUTION-HANDOFF-V1",
   "mode": "sol-medium",
-  "status": "prepared-not-executed",
+  "status": "executing-test-branch",
   "scope": "3D terrain display and character walking",
   "estimatedWorkItems": 24,
   "completedWorkItems": 0,
@@ -57,5 +57,5 @@
     "src/core/terrain-layer1.mjs",
     "src/core/event-dispatcher.mjs"
   ],
-  "notes": "This handoff file is a preparation artifact only. It does not certify functionality or CI."
+  "notes": "Implementation and source migration candidates on dev-walk3d; no completion until CI and ledger evidence. Formal character and L2/L3 approval remain pending."
 }
