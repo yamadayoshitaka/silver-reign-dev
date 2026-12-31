@@ -1487,6 +1487,18 @@
       ],
       "verifiedBy": "local Git blob hash",
       "contentLength": 8300
+    },
+    {
+      "path": ".github/workflows/walk3d-test-build.yml",
+      "blobSha": "a76995e4b511b012ede54e1a09ffcd46e4a09646",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "scripts/validate-internal-inventory.mjs",
+        "scripts/audit-inventory-coverage.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1158
     }
   ],
   "notVerified": [
@@ -8046,6 +8058,36 @@
         "result": "success",
         "scope": "core inventory and suite validation"
       }
+    },
+    {
+      "assetId": "FILE-140",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": ".github/workflows/walk3d-test-build.yml",
+      "exists": true,
+      "blobSha": "a76995e4b511b012ede54e1a09ffcd46e4a09646",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW"
+      ],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1158
+      },
+      "changeHistory": [
+        {
+          "event": "registered-new-file",
+          "date": "2027-01-01",
+          "blobSha": "a76995e4b511b012ede54e1a09ffcd46e4a09646"
+        }
+      ],
+      "license": "project-code-or-design; no new third-party asset",
+      "qualityStatus": "test-stage-or-design",
+      "testResult": "CI-pending",
+      "ciRunId": 53037574508
     }
   ]
 }
