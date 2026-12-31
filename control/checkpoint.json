@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "phase": "external-design",
+  "phase": "management-foundation",
   "status": "in_progress",
-  "next": "EX-01 世界管理：世界・大陸・ステージ一覧/詳細/編集の個別SVG、遷移、項目・操作・検証仕様を作成",
+  "next": "管理CLIの実行検証、更新・履歴・回帰検出実装。外部設計カーソルは保持",
   "implementation": "not_started",
   "taskCount": null,
   "externalDesign": "control/external-design.json",
@@ -14,5 +14,6 @@
   "structuredDesignMigration": "in_progress",
   "nextUnitId": "EX-01-WORLD-LIST",
   "idContract": "docs/design/00-id-contract.md",
-  "idContractStatus": "draft"
+  "idContractStatus": "draft",
+  "management": "control/management.json"
 }
