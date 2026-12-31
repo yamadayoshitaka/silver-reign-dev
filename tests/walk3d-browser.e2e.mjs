@@ -60,6 +60,9 @@ try{
   const edge=destination==="EX-01-WORLD-DETAIL"?"EX-01-WORLD-LIST-UI-BTN-OPEN":destination==="EX-01-CONTINENT-LIST"?"EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS":destination==="EX-01-CONTINENT-DETAIL"?"EX-01-CONTINENT-LIST-UI-BTN-OPEN":destination==="EX-01-STAGE-LIST"?"EX-01-CONTINENT-DETAIL-UI-BTN-STAGES":destination==="EX-01-STAGE-DETAIL"?"EX-01-STAGE-LIST-UI-BTN-OPEN":"EX-01-STAGE-DETAIL-UI-BTN-MAP2D";
   await page.locator('[id="'+edge+'"]').click();
  }
+ await page.waitForFunction(()=>document.querySelector("#EX-01-MAP2D-EDIT-UI-PNL-MIGRATED svg")?.querySelectorAll("rect").length===800,null,{timeout:30000});
+ assert.equal(await page.locator("#EX-01-MAP2D-EDIT-UI-PNL-MIGRATED svg rect").count(),800);
+ assert.match(await page.locator("#EX-01-MAP2D-EDIT-UI-PNL-MIGRATED p").textContent(),/800区画/);
  await page.locator("#EX-01-MAP2D-EDIT-UI-BTN-MIGRATED-3D").waitFor({state:"visible"});
  await page.waitForFunction(()=>!document.querySelector("#EX-01-MAP2D-EDIT-UI-BTN-MIGRATED-3D").disabled);
  await page.locator("#EX-01-MAP2D-EDIT-UI-BTN-MIGRATED-3D").click();
