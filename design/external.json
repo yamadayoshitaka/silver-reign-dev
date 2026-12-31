@@ -95,5 +95,11 @@
   "reviewPending": [
     "正式メニューの壁打ち内容との照合",
     "画面遷移・名称のユーザー承認"
-  ]
+  ],
+  "screenInventory": {
+    "path": "design/screens.json",
+    "count": 24,
+    "status": "draft",
+    "approval": "pending"
+  }
 }
