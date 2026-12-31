@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "d868f705c0ab158cde298364da97e828d1ed2f93",
+      "blobSha": "945fe1b600e0060910bfd8d4b6a18bf36d09e35b",
       "exists": true,
       "kind": "document",
       "references": [
@@ -184,7 +184,7 @@
         "tests/registry-store.test.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1530
+      "contentLength": 1563
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -469,7 +469,7 @@
     },
     {
       "path": "src/ui/registry-management-page.mjs",
-      "blobSha": "bf5d6dc1cb27c7d215d3267b5745b7b5a3d54c4d",
+      "blobSha": "2518df6339964d41b6f61a7f2b94217debc4d9e0",
       "exists": true,
       "kind": "code",
       "references": [
@@ -477,7 +477,7 @@
         "src/ui/registry-delete-panel.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2371
+      "contentLength": 3300
     },
     {
       "path": "tests/registry-management-page.test.mjs",
@@ -492,14 +492,15 @@
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
-      "blobSha": "c682fbe299e135232e1c03289cde8f53077130b5",
+      "blobSha": "06419bff306620faa4e393fb6e4772060308db92",
       "exists": true,
       "kind": "code",
       "references": [
-        "src/core/registry-crud.mjs"
+        "src/core/registry-crud.mjs",
+        "src/ui/registry-transfer.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 609
+      "contentLength": 933
     },
     {
       "path": "prototype/data-driven/registry.html",
@@ -524,6 +525,29 @@
       ],
       "verifiedBy": "GitHub fetch_file",
       "contentLength": 1211
+    },
+    {
+      "path": "src/ui/registry-transfer.mjs",
+      "blobSha": "0b55ceb052600238454a1c2b524f47c6d8cfdbfc",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/core/registry-crud.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1639
+    },
+    {
+      "path": "tests/registry-transfer.test.mjs",
+      "blobSha": "abdd5fcafa64ccc3b79f16ecf7b926dd0fed307a",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/ui/registry-transfer.mjs",
+        "src/ui/browser-registry-store.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1283
     }
   ],
   "notVerified": [
@@ -775,6 +799,11 @@
           "targetId": "FILE-047",
           "relation": "imported-by",
           "required": true
+        },
+        {
+          "targetId": "FILE-050",
+          "relation": "imported-by",
+          "required": true
         }
       ],
       "externalDesignIds": [],
@@ -996,7 +1025,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "d868f705c0ab158cde298364da97e828d1ed2f93",
+      "blobSha": "945fe1b600e0060910bfd8d4b6a18bf36d09e35b",
       "version": 1,
       "dependencies": [
         {
@@ -1014,7 +1043,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1530
+        "contentLength": 1563
       },
       "changeHistory": []
     },
@@ -1736,7 +1765,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/registry-management-page.mjs",
       "exists": true,
-      "blobSha": "bf5d6dc1cb27c7d215d3267b5745b7b5a3d54c4d",
+      "blobSha": "2518df6339964d41b6f61a7f2b94217debc4d9e0",
       "version": 1,
       "dependencies": [
         {
@@ -1765,7 +1794,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2371
+        "contentLength": 3300
       },
       "changeHistory": []
     },
@@ -1798,11 +1827,16 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/browser-registry-store.mjs",
       "exists": true,
-      "blobSha": "c682fbe299e135232e1c03289cde8f53077130b5",
+      "blobSha": "06419bff306620faa4e393fb6e4772060308db92",
       "version": 1,
       "dependencies": [
         {
           "targetId": "FILE-009",
+          "relation": "imports",
+          "required": true
+        },
+        {
+          "targetId": "FILE-050",
           "relation": "imports",
           "required": true
         }
@@ -1817,12 +1851,17 @@
           "targetId": "FILE-049",
           "relation": "imported-by",
           "required": true
+        },
+        {
+          "targetId": "FILE-051",
+          "relation": "imported-by",
+          "required": true
         }
       ],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 609
+        "contentLength": 933
       },
       "changeHistory": []
     },
@@ -1885,6 +1924,68 @@
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 1211
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-050",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/ui/registry-transfer.mjs",
+      "exists": true,
+      "blobSha": "0b55ceb052600238454a1c2b524f47c6d8cfdbfc",
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-009",
+          "relation": "imports",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-051",
+          "relation": "imported-by",
+          "required": true
+        },
+        {
+          "targetId": "FILE-047",
+          "relation": "imported-by",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1639
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-051",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/registry-transfer.test.mjs",
+      "exists": true,
+      "blobSha": "abdd5fcafa64ccc3b79f16ecf7b926dd0fed307a",
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-050",
+          "relation": "imports",
+          "required": true
+        },
+        {
+          "targetId": "FILE-047",
+          "relation": "imports",
+          "required": true
+        }
+      ],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1283
       },
       "changeHistory": []
     }
