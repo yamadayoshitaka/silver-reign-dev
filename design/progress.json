@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 9,
+  "completed": 10,
   "total": 24,
-  "activeStep": 10,
+  "activeStep": 11,
   "approval": "pending",
   "evidence": [
     {
@@ -59,6 +59,12 @@
       "artifact": "design/map3d.json + design/screens.json + mock/index.html",
       "commit": "626f242a97bdf511839ba05ba9ff532cf3eafdf8",
       "note": "2D保存revisionからの読取専用3D派生仕様、UI5件・操作2件・例外4件を設計。モックは保存済み2D参照デモで実3D描画なし"
+    },
+    {
+      "step": 10,
+      "artifact": "design/objects.json + design/screens.json + mock/index.html",
+      "commit": "8c720bf7bccf8350756bf702374570c25f468daf",
+      "note": "オブジェクト4画面、UI19件、共通マスタ参照・品質ゲート・例外4件を設計。検索デモを追加。実マスタ連携は未実装"
     }
   ],
   "rules": [
