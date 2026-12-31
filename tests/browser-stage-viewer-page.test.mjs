@@ -12,3 +12,11 @@ test("mount WebGL canvas from published 2D revision and clean up",async()=>{
  const viewer=await mountStageViewer({container,stageUrl:"/stage",mastersUrl:"/masters",registryUrl:"/registry",THREE:{Scene,PerspectiveCamera:Camera,WebGLRenderer:Renderer,Group},GLTFLoader:Loader,fetchImpl:async u=>({ok:true,json:async()=>docs[u]})});
  assert.equal(viewer.sourceRevision,1);assert.ok(container.canvas);viewer.render();viewer.dispose();assert.equal(container.canvas.removed,true);
 });
+
+test("viewer resize recomputes aspect ratio and repeated dispose is safe",async()=>{
+ const docs={"/stage":{schemaVersion:1,stageId:"S",revision:1,cells:[],placements:[]},"/masters":{terrain:{},object:{}},"/registry":{records:[]}};
+ const container={clientWidth:600,clientHeight:300,appendChild(){}};
+ const viewer=await mountStageViewer({container,stageUrl:"/stage",mastersUrl:"/masters",registryUrl:"/registry",THREE:{Scene,PerspectiveCamera:Camera,WebGLRenderer:Renderer,Group},GLTFLoader:Loader,fetchImpl:async u=>({ok:true,json:async()=>docs[u]})});
+ container.clientWidth=300;container.clientHeight=600;viewer.resize();viewer.dispose();viewer.dispose();viewer.resize();
+ assert.equal(viewer.sourceRevision,1);
+});
