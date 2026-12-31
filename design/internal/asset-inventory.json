@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "9cf0419dc9dbe819477ca39b6c479cf2f5a81095",
+      "blobSha": "89713e2212e989d115c8432558be86d05b813e64",
       "exists": true,
       "kind": "document",
       "references": [
@@ -184,7 +184,7 @@
         "tests/registry-store.test.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1452
+      "contentLength": 1492
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -466,6 +466,29 @@
       ],
       "verifiedBy": "GitHub fetch_file",
       "contentLength": 1568
+    },
+    {
+      "path": "src/ui/registry-management-page.mjs",
+      "blobSha": "bf5d6dc1cb27c7d215d3267b5745b7b5a3d54c4d",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/ui/registry-controller.mjs",
+        "src/ui/registry-delete-panel.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 2371
+    },
+    {
+      "path": "tests/registry-management-page.test.mjs",
+      "blobSha": "a5a30227d0b1f2d8647e06401bb563a818a14a5d",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/ui/registry-management-page.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1357
     }
   ],
   "notVerified": [
@@ -933,7 +956,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "9cf0419dc9dbe819477ca39b6c479cf2f5a81095",
+      "blobSha": "89713e2212e989d115c8432558be86d05b813e64",
       "version": 1,
       "dependencies": [
         {
@@ -951,7 +974,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1452
+        "contentLength": 1492
       },
       "changeHistory": []
     },
@@ -1579,6 +1602,11 @@
           "targetId": "FILE-042",
           "relation": "imported-by",
           "required": true
+        },
+        {
+          "targetId": "FILE-045",
+          "relation": "imported-by",
+          "required": true
         }
       ],
       "externalDesignIds": [],
@@ -1625,6 +1653,11 @@
           "targetId": "FILE-044",
           "relation": "imported-by",
           "required": true
+        },
+        {
+          "targetId": "FILE-045",
+          "relation": "imported-by",
+          "required": true
         }
       ],
       "externalDesignIds": [],
@@ -1654,6 +1687,63 @@
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 1568
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-045",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/ui/registry-management-page.mjs",
+      "exists": true,
+      "blobSha": "bf5d6dc1cb27c7d215d3267b5745b7b5a3d54c4d",
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-041",
+          "relation": "imports",
+          "required": true
+        },
+        {
+          "targetId": "FILE-043",
+          "relation": "imports",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-046",
+          "relation": "imported-by",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 2371
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-046",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/registry-management-page.test.mjs",
+      "exists": true,
+      "blobSha": "a5a30227d0b1f2d8647e06401bb563a818a14a5d",
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-045",
+          "relation": "imports",
+          "required": true
+        }
+      ],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1357
       },
       "changeHistory": []
     }
