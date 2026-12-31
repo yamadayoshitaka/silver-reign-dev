@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "id": "EX-12-L2-HD-PROFILE",
+  "status": "target-not-verified",
+  "externalDesignIds": [
+    "EX-12-L2",
+    "EX-01-MAP2D-EDIT",
+    "EX-01-MAP3D-PREVIEW"
+  ],
+  "baseRelationship": "baseMasterId -> L1 geometry/physics; L2 materialMasterId independent; L3 objects independent",
+  "sourceOfTruth": "saved 2D revision",
+  "target": "HD-equivalent photoreal terrain PBR on Pixel 8a class; quality subject to actual asset and device tests",
+  "materialChannels": {
+    "required": [
+      "baseColor",
+      "normal",
+      "roughness",
+      "ambientOcclusion"
+    ],
+    "optional": [
+      "height",
+      "metallic"
+    ],
+    "colorSpace": {
+      "baseColor": "sRGB",
+      "normal": "linear",
+      "roughness": "linear",
+      "ambientOcclusion": "linear",
+      "height": "linear",
+      "metallic": "linear"
+    }
+  },
+  "profiles": {
+    "near": {
+      "targetTextureResolution": 2048
+    },
+    "mid": {
+      "targetTextureResolution": 1024
+    },
+    "far": {
+      "targetTextureResolution": 512
+    }
+  },
+  "rules": [
+    "Tile seamlessly across adjacent cells; synchronize UV scale and normals",
+    "Avoid repeated obvious texture patterns; deterministic UV rotation/variation per saved instance",
+    "Use mipmaps and compressed GPU textures when supported; never assume compression available",
+    "Triplanar projection or slope-based material blending for cliffs and steep terrain",
+    "Blend terrain boundaries with registered material masks; do not change L1 collider or Elindor coordinates",
+    "Reject missing/unapproved/unlicensed material assets; never silently substitute another terrain type",
+    "No unregistered master IDs; material updates invalidate only derived scene cache"
+  ],
+  "terrainTypes": [
+    {
+      "terrainDesignId": "EX-12-TERRAIN-01",
+      "name": "草原",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-02",
+      "name": "土",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-03",
+      "name": "砂",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-04",
+      "name": "岩",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-05",
+      "name": "石畳",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-06",
+      "name": "雪",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-07",
+      "name": "水辺",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-08",
+      "name": "川",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-09",
+      "name": "滝",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-10",
+      "name": "道",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-11",
+      "name": "畑",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-12",
+      "name": "森林床",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-13",
+      "name": "崖",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-14",
+      "name": "山",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-15",
+      "name": "砂利",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    },
+    {
+      "terrainDesignId": "EX-12-TERRAIN-16",
+      "name": "泥",
+      "materialMasterId": null,
+      "texturePaths": {},
+      "qualityStatus": "asset-pending"
+    }
+  ],
+  "acceptance": [
+    "Each of 16 terrain types has a verified real material master and texture paths/hashes/license",
+    "Visual checks: no obvious tiling, stretched UV, hard seams or flat-looking surfaces at near view",
+    "2D save revision resolves same L2 master version deterministically in 3D",
+    "Pixel 8a real-device frame time, GPU memory and texture upload measured before declaring HD pass"
+  ],
+  "implementationStatus": {
+    "realTexturesCreated": 0,
+    "materialsRegistered": 0,
+    "rendererIntegrated": false,
+    "deviceValidated": false
+  },
+  "releasePolicy": "No release or work-item completion from this design-only profile"
+}
