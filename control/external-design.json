@@ -4,7 +4,7 @@
   "drafts": 1,
   "approved": 0,
   "total": 19,
-  "svgCount": 7,
+  "svgCount": 8,
   "sections": [
     {
       "id": "EX-00",
@@ -102,13 +102,14 @@
       "status": "planned"
     }
   ],
-  "lastEvidenceCommit": "7b6d0675c2f09d5c08df79e6a2e80aee08a32c99",
-  "next": "EX-01 世界詳細",
+  "lastEvidenceCommit": "5ff0dbf833078dab15454dd5f8672cfc508f9af8",
+  "next": "EX-01 世界編集",
   "reviewPending": [
     "EX-00 SVG実レンダリング未確認",
     "共通項目詳細レビュー",
     "全画面整合性監査",
-    "EX-01-WORLD-LIST 描画・承認"
+    "EX-01-WORLD-LIST 描画・承認",
+    "EX-01-WORLD-DETAIL 描画・承認"
   ],
   "rules": [
     "つ＝現在フェーズの実作業継続",
@@ -122,5 +123,5 @@
   "designUnitDirectory": "control/design-units/",
   "designUnitSchema": "schemas/design-unit.schema.json",
   "structuredDesignMigration": "in_progress",
-  "nextUnitId": "EX-01-WORLD-DETAIL"
+  "nextUnitId": "EX-01-WORLD-EDIT"
 }
