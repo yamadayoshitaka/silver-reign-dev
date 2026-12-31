@@ -5,10 +5,11 @@ export function createRegistryController({document,schema,store,container,onChan
  async function edit(record){
   const values=record??{};
   const form=createRegistryForm({document,schema,values,onSubmit:async input=>{
+   try{
    const {id:submittedId,...patch}=input;
    if(record&&submittedId!==record.id)throw Error("record ID cannot change");
    const op=record?{type:"update",id:record.id,expectedVersion:record.version,patch}:{type:"create",record:input};
-   try{const result=await store.apply(op);onChange({ok:true,result})}
+   const result=await store.apply(op);onChange({ok:true,result})
    catch(error){onChange({ok:false,error})}
   }});
   container.appendChild(form.element);
