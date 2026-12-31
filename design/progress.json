@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 19,
+  "completed": 20,
   "total": 24,
-  "activeStep": 20,
+  "activeStep": 21,
   "approval": "pending",
   "evidence": [
     {
@@ -119,6 +119,12 @@
       "artifact": "design/mock-consistency-audit.json + design/generator-quality.json + design/screens.json",
       "commit": "85da589fb0f559997aac4b2920b17552341b61cc",
       "note": "25画面・UI120件・遷移24本・メニュー5件を静的整合監査。生成ジョブ導線のUI定義欠落1件を修正し静的エラー0件。ブラウザ実行テスト未実施"
+    },
+    {
+      "step": 20,
+      "artifact": "design/interaction-test-report.json + mock/index.html",
+      "commit": "cdda5eccd4d7564ad36c6c8c43d64a651d4b77c3",
+      "note": "画面・UI・遷移・入力・異常系の静的検証15/15件。2D変更後の3D遷移禁止と不正数値入力拒否を修正。ブラウザ実行/CI未検証のため実操作品質ゲートは保留"
     }
   ],
   "rules": [
