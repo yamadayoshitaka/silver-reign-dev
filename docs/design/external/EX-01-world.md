@@ -142,3 +142,26 @@ EX-01-WORLD-LISTから世界IDを受け取る。取得・権限判定は共通�
 |EX-01-STAGE-LIST-SP-ERROR-001|取得失敗|0件と区別して再試行|
 |EX-01-STAGE-LIST-SP-AUTH-001|権限|閲覧と新規追加を分離|
 検証：親世界・大陸整合、他大陸混入防止、検索・ページング、0件、取得失敗、権限不足、スマホ幅。描画・承認は未実施。
+
+## EX-01-STAGE-DETAIL ステージ詳細（初稿）
+![ステージ詳細](mockups/EX-01-stage-detail.svg)
+親世界ID・大陸ID・ステージIDの組で取得し、所属不一致を拒否する。表示は読取専用で、区画・配置オブジェクト等はマスタ参照から集計する。未登録オブジェクトの直接表示は禁止。
+|仕様ID|項目・操作|仕様|
+|---|---|---|
+|EX-01-STAGE-DETAIL-UI-WORLD-ID|親世界ID|必須、読取専用|
+|EX-01-STAGE-DETAIL-UI-CONTINENT-ID|親大陸ID|必須、読取専用|
+|EX-01-STAGE-DETAIL-UI-ID|ステージID|読取専用|
+|EX-01-STAGE-DETAIL-UI-NAME|名称|読取専用|
+|EX-01-STAGE-DETAIL-UI-STATUS|状態|共通状態マスタ値|
+|EX-01-STAGE-DETAIL-UI-REVISION|版|競合検知用|
+|EX-01-STAGE-DETAIL-UI-DESCRIPTION|説明|未設定は空欄|
+|EX-01-STAGE-DETAIL-UI-COMPOSITION|区画・配置概要|登録済みマスタ参照から件数集計|
+|EX-01-STAGE-DETAIL-UI-HISTORY|変更履歴・参照|削除可否と依存を表示|
+|EX-01-STAGE-DETAIL-TR-BACK|ステージ一覧|親IDと検索条件維持|
+|EX-01-STAGE-DETAIL-TR-EDIT|編集|親ID・ステージID・版を引継ぐ|
+|EX-01-STAGE-DETAIL-TR-COMPOSITION|構成確認|ステージIDを渡しEX-02編集導線へ|
+|EX-01-STAGE-DETAIL-TR-DELETE|削除確認|参照があれば削除不可|
+|EX-01-STAGE-DETAIL-SP-NOTFOUND-001|対象なし|親子不整合・削除済み・不正IDを区別|
+|EX-01-STAGE-DETAIL-SP-ERROR-001|取得失敗|再試行可能、編集不可|
+|EX-01-STAGE-DETAIL-SP-AUTH-001|権限|閲覧・編集・削除権限を分離|
+検証：3階層ID整合、構成0件、未登録マスタ混入防止、参照削除制約、権限、取得失敗、スマホ幅。描画・承認は未実施。
