@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 12,
+  "completed": 13,
   "total": 24,
-  "activeStep": 13,
+  "activeStep": 14,
   "approval": "pending",
   "evidence": [
     {
@@ -77,6 +77,12 @@
       "artifact": "design/terrain-pbr.json + design/external.json + mock/index.html",
       "commit": "9d2e737cca7f818519b28d1829ca28f1017fd390",
       "note": "16地形・3層・PBR・森林/街道ASSY・LOD/品質ゲートを設計。2Dモックで仕様参照可能。実描画・実機品質検証なし"
+    },
+    {
+      "step": 13,
+      "artifact": "design/characters-actions.json + design/screens.json + mock/index.html",
+      "commit": "8ffc9f80d4e2b0f81cb58c3ab233ca838377a0b4",
+      "note": "人物骨格・モーション・アクション14種、状態遷移9件、UI3件を設計。実クリップ未登録の閲覧モック追加。人物・モーション実装なし"
     }
   ],
   "rules": [
