@@ -370,6 +370,17 @@
       ],
       "verifiedBy": "GitHub fetch_file",
       "contentLength": 1618
+    },
+    {
+      "path": "prototype/data-driven/viewer.html",
+      "blobSha": "ed796987c0015f31e8bc226db3393a31c7006b54",
+      "exists": true,
+      "kind": "ui",
+      "references": [
+        "src/viewer/browser-stage-viewer-page.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1507
     }
   ],
   "notVerified": [
@@ -1285,6 +1296,11 @@
           "targetId": "FILE-035",
           "relation": "imported-by",
           "required": true
+        },
+        {
+          "targetId": "FILE-036",
+          "relation": "imported-by",
+          "required": true
         }
       ],
       "externalDesignIds": [],
@@ -1314,6 +1330,29 @@
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 1618
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-036",
+      "kind": "ui",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "prototype/data-driven/viewer.html",
+      "exists": true,
+      "blobSha": "ed796987c0015f31e8bc226db3393a31c7006b54",
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-034",
+          "relation": "imports",
+          "required": true
+        }
+      ],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1507
       },
       "changeHistory": []
     }
