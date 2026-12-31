@@ -649,18 +649,102 @@
       "id": "EX-01-STAGE-DETAIL",
       "sectionId": "EX-01",
       "name": "STAGE-DETAIL",
-      "status": "planned",
-      "artifacts": [],
+      "status": "draft",
+      "artifacts": [
+        {
+          "kind": "svg",
+          "path": "docs/design/external/mockups/EX-01-stage-detail.svg",
+          "status": "created"
+        },
+        {
+          "kind": "markdown",
+          "path": "docs/design/external/EX-01-world.md",
+          "status": "draft"
+        }
+      ],
       "checks": {
-        "layout": "pending",
-        "fields": "pending",
-        "operations": "pending",
-        "transitions": "pending",
-        "validation": "pending",
+        "layout": "draft",
+        "fields": "draft",
+        "operations": "draft",
+        "transitions": "draft",
+        "validation": "draft",
         "renderReview": "pending",
         "approval": "pending"
       },
-      "dependencies": []
+      "dependencies": [
+        "EX-00-DETAIL",
+        "EX-01-STAGE-LIST"
+      ],
+      "layout": {
+        "desktop": "detail with composition and history",
+        "mobile": "stacked",
+        "sourceIds": [
+          "EX-00-DETAIL"
+        ]
+      },
+      "fields": [
+        {
+          "id": "EX-01-STAGE-DETAIL-UI-WORLD-ID"
+        },
+        {
+          "id": "EX-01-STAGE-DETAIL-UI-CONTINENT-ID"
+        },
+        {
+          "id": "EX-01-STAGE-DETAIL-UI-ID"
+        },
+        {
+          "id": "EX-01-STAGE-DETAIL-UI-NAME"
+        },
+        {
+          "id": "EX-01-STAGE-DETAIL-UI-STATUS"
+        },
+        {
+          "id": "EX-01-STAGE-DETAIL-UI-REVISION"
+        },
+        {
+          "id": "EX-01-STAGE-DETAIL-UI-DESCRIPTION"
+        },
+        {
+          "id": "EX-01-STAGE-DETAIL-UI-COMPOSITION"
+        },
+        {
+          "id": "EX-01-STAGE-DETAIL-UI-HISTORY"
+        }
+      ],
+      "operations": [],
+      "transitions": [
+        {
+          "id": "EX-01-STAGE-DETAIL-TR-BACK",
+          "targetId": "EX-01-STAGE-LIST"
+        },
+        {
+          "id": "EX-01-STAGE-DETAIL-TR-EDIT",
+          "targetId": "EX-01-STAGE-EDIT"
+        },
+        {
+          "id": "EX-01-STAGE-DETAIL-TR-COMPOSITION",
+          "targetId": "EX-02"
+        },
+        {
+          "id": "EX-01-STAGE-DETAIL-TR-DELETE",
+          "targetId": "EX-00-CONFIRM"
+        }
+      ],
+      "validation": [
+        {
+          "id": "EX-01-STAGE-DETAIL-SP-NOTFOUND-001",
+          "rule": "3階層親子ID不整合を拒否"
+        },
+        {
+          "id": "EX-01-STAGE-DETAIL-SP-ERROR-001",
+          "rule": "取得失敗時は編集不可"
+        },
+        {
+          "id": "EX-01-STAGE-DETAIL-SP-AUTH-001",
+          "rule": "閲覧・編集・削除権限を分離"
+        }
+      ],
+      "evidenceCommit": "0bdae33bc8fa89eaa564b0b8f982960ef7f0a255"
     },
     {
       "id": "EX-01-STAGE-EDIT",
