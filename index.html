@@ -12,7 +12,7 @@ try{
  for(const item of items){
   if(!item.uiId||!item.label||!item.destination)throw new Error("メニュー定義が不完全です");
   const link=document.createElement("a");link.id=item.uiId;
-  link.href="./mock/index.html#"+encodeURIComponent(item.uiId);
+  link.href="./ui/screen.html?screen="+encodeURIComponent(item.destination);
   link.textContent=item.label;
   link.dataset.designId=item.id;link.dataset.actionId=item.actionId;
   fragment.append(link);
