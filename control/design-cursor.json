@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activeSectionId": "EX-01",
-  "activeUnitId": "EX-01-CONTINENT-LIST",
+  "activeUnitId": "EX-01-CONTINENT-DETAIL",
   "activeCheck": "layout",
   "unitFile": "control/design-units/EX-01.json",
   "previousSectionId": "EX-00",
@@ -15,7 +15,8 @@
     "EX-00-ERROR",
     "EX-01-WORLD-LIST",
     "EX-01-WORLD-DETAIL",
-    "EX-01-WORLD-EDIT"
+    "EX-01-WORLD-EDIT",
+    "EX-01-CONTINENT-LIST"
   ],
-  "lastEvidenceCommit": "3d304375fc765ef8483ada25cae45c634974f76d"
+  "lastEvidenceCommit": "ad35d0f7ca7c0f3f0bbf077042bdd87523c79f68"
 }
