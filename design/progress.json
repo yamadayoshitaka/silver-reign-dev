@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 8,
+  "completed": 9,
   "total": 24,
-  "activeStep": 9,
+  "activeStep": 10,
   "approval": "pending",
   "evidence": [
     {
@@ -53,6 +53,12 @@
       "artifact": "design/map2d.json + design/screens.json + mock/index.html",
       "commit": "6c027cae9c0923b5a91b16b903d9e8879d9d59c7",
       "note": "2D正本・保存契約・UI11件・操作4件・例外4件を設計し一時デモモック追加。実保存・マスタ検証・3D生成は未実装"
+    },
+    {
+      "step": 9,
+      "artifact": "design/map3d.json + design/screens.json + mock/index.html",
+      "commit": "626f242a97bdf511839ba05ba9ff532cf3eafdf8",
+      "note": "2D保存revisionからの読取専用3D派生仕様、UI5件・操作2件・例外4件を設計。モックは保存済み2D参照デモで実3D描画なし"
     }
   ],
   "rules": [
