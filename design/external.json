@@ -33,7 +33,9 @@
             "REQ-004"
           ],
           "navigation": "pending-screen-design",
-          "approval": "pending"
+          "approval": "pending",
+          "uiId": "EX-00-MENU-UI-BTN-WORLD",
+          "actionId": "EX-00-MENU-ACT-SELECT-WORLD"
         },
         {
           "id": "EX-00-MENU-OBJECTS",
@@ -46,7 +48,9 @@
             "REQ-009"
           ],
           "navigation": "pending-screen-design",
-          "approval": "pending"
+          "approval": "pending",
+          "uiId": "EX-00-MENU-UI-BTN-OBJECTS",
+          "actionId": "EX-00-MENU-ACT-SELECT-OBJECTS"
         },
         {
           "id": "EX-00-MENU-BUILDINGS",
@@ -58,7 +62,9 @@
             "REQ-006"
           ],
           "navigation": "pending-screen-design",
-          "approval": "pending"
+          "approval": "pending",
+          "uiId": "EX-00-MENU-UI-BTN-BUILDINGS",
+          "actionId": "EX-00-MENU-ACT-SELECT-BUILDINGS"
         },
         {
           "id": "EX-00-MENU-AUDIO",
@@ -70,7 +76,9 @@
             "REQ-007"
           ],
           "navigation": "pending-screen-design",
-          "approval": "pending"
+          "approval": "pending",
+          "uiId": "EX-00-MENU-UI-BTN-AUDIO",
+          "actionId": "EX-00-MENU-ACT-SELECT-AUDIO"
         },
         {
           "id": "EX-00-MENU-GENERATOR",
@@ -82,13 +90,92 @@
             "REQ-008"
           ],
           "navigation": "pending-screen-design",
-          "approval": "pending"
+          "approval": "pending",
+          "uiId": "EX-00-MENU-UI-BTN-GENERATOR",
+          "actionId": "EX-00-MENU-ACT-SELECT-GENERATOR"
         }
       ],
       "reviewNotes": [
         "メニュー5項目は現時点の候補。初期壁打ちとの完全照合未了",
         "項目順序・名称・画面遷移は未承認",
         "各項目を選択すると外部設計IDと要件IDを表示するモックを先行作成"
+      ],
+      "uiElements": [
+        {
+          "uiId": "EX-00-MENU-UI-NAV-MAIN",
+          "type": "NAV",
+          "role": "メニュー領域",
+          "requirementIds": [
+            "REQ-001",
+            "REQ-011"
+          ]
+        },
+        {
+          "uiId": "EX-00-MENU-UI-PNL-DETAIL",
+          "type": "PNL",
+          "role": "選択項目の設計情報表示",
+          "requirementIds": [
+            "REQ-001",
+            "REQ-011"
+          ]
+        },
+        {
+          "uiId": "EX-00-MENU-UI-BTN-WORLD",
+          "type": "BTN",
+          "role": "世界管理",
+          "actionId": "EX-00-MENU-ACT-SELECT-WORLD",
+          "requirementIds": [
+            "REQ-003",
+            "REQ-004"
+          ],
+          "target": "EX-01-WORLD",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-00-MENU-UI-BTN-OBJECTS",
+          "type": "BTN",
+          "role": "オブジェクト一覧",
+          "actionId": "EX-00-MENU-ACT-SELECT-OBJECTS",
+          "requirementIds": [
+            "REQ-005",
+            "REQ-009"
+          ],
+          "target": "EX-02-OBJECTS",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-00-MENU-UI-BTN-BUILDINGS",
+          "type": "BTN",
+          "role": "建造物スタジオ",
+          "actionId": "EX-00-MENU-ACT-SELECT-BUILDINGS",
+          "requirementIds": [
+            "REQ-006"
+          ],
+          "target": "EX-03-BUILDINGS",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-00-MENU-UI-BTN-AUDIO",
+          "type": "BTN",
+          "role": "音源管理Studio",
+          "actionId": "EX-00-MENU-ACT-SELECT-AUDIO",
+          "requirementIds": [
+            "REQ-007"
+          ],
+          "target": "EX-04-AUDIO",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-00-MENU-UI-BTN-GENERATOR",
+          "type": "BTN",
+          "role": "共通3D生成スタジオ",
+          "actionId": "EX-00-MENU-ACT-SELECT-GENERATOR",
+          "requirementIds": [
+            "REQ-008"
+          ],
+          "target": "EX-05-GENERATOR",
+          "approval": "pending"
+        }
       ]
     }
   ],
@@ -101,5 +188,25 @@
     "count": 24,
     "status": "draft",
     "approval": "pending"
+  },
+  "uiIdConvention": {
+    "format": "<screenId>-UI-<type>-<name>",
+    "types": [
+      "BTN",
+      "INP",
+      "SEL",
+      "TXT",
+      "PNL",
+      "NAV",
+      "LBL"
+    ],
+    "rules": [
+      "screenIdを必ず先頭に含める",
+      "同一画面内でUI IDを重複させない",
+      "UI要素は画面ID・要件ID・操作IDに紐付ける",
+      "表示文言やDOM順序が変わってもIDを変えない",
+      "既存IDの再利用禁止。削除はdeprecated管理",
+      "実DOMのidと設計JSONのuiIdを一致させる"
+    ]
   }
 }
