@@ -7,3 +7,6 @@
 
 ## 外部設計フェーズの再開
 control/checkpoint.json → control/external-design.json → docs/design/external/INDEX.md → 対象EX設計書の順で読む。「つ」は現在フェーズの作業継続であり実装開始ではない。毎回、設計本文・SVG・遷移図・外部設計状態・全体索引・チェックポイントを更新。初稿と承認を分離。過去チャットの閲覧を前提にしない。
+
+## 設計単位IDによる再開
+control/design-cursor.json の activeUnitId / activeCheck を最初に確認。control/design-units/EX-xx.json に画面単位の状態・項目・操作・遷移・検証・成果物パスを記録。新規画面はIDを先に登録し、実際に作成した成果物だけ状態更新。JSONを構造化設計正本とし、Markdown/SVGは対応する閲覧成果物。既存Markdownからの詳細移行は未完了なので照合する。次の単位へ移る前にカーソル・証跡・未完了チェックを更新。
