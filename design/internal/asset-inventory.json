@@ -120,7 +120,7 @@
     },
     {
       "path": "scripts/validate-internal-inventory.mjs",
-      "blobSha": "46de32081cc03013256d3f2e8c23c899de4ca1d2",
+      "blobSha": "451b32b6bd602183d9a8b926c6e1668a200a58fb",
       "exists": true,
       "kind": "code",
       "references": [
@@ -128,7 +128,7 @@
         "design/internal/asset-inventory.json"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2398
+      "contentLength": 3065
     },
     {
       "path": "tests/registry-crud.test.mjs",
@@ -1238,8 +1238,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/validate-internal-inventory.mjs",
       "exists": true,
-      "blobSha": "46de32081cc03013256d3f2e8c23c899de4ca1d2",
-      "version": 2,
+      "blobSha": "451b32b6bd602183d9a8b926c6e1668a200a58fb",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-011",
@@ -1257,13 +1257,18 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2398
+        "contentLength": 3065
       },
       "changeHistory": [
         {
           "date": "2027-01-01",
           "reason": "Validate external design IDs and trace 2D/3D code",
           "blobSha": "46de32081cc03013256d3f2e8c23c899de4ca1d2"
+        },
+        {
+          "date": "2027-01-01",
+          "reason": "Fail CI when verifiedFiles and records disagree on paths, hashes or byte lengths",
+          "blobSha": "451b32b6bd602183d9a8b926c6e1668a200a58fb"
         }
       ]
     },

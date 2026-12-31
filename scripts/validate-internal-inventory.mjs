@@ -20,6 +20,20 @@ for(const record of records){
  }
 }
 let failures=graphFailures;
+// DD-02: both inventory views must describe exactly the same real files and blob bytes.
+const verified=new Map();
+for(const entry of inventory.verifiedFiles??[]){
+ if(verified.has(entry.path)){console.error("DUPLICATE_VERIFIED_PATH",entry.path);failures++}
+ verified.set(entry.path,entry);
+}
+for(const record of records){
+ const entry=verified.get(record.path);
+ if(!entry||entry.blobSha!==record.blobSha||entry.contentLength!==record.contentMetadata?.contentLength){
+  console.error("INVENTORY_VIEW_MISMATCH",record.path);failures++;
+ }
+}
+for(const path of verified.keys())if(!records.some(r=>r.path===path)){console.error("ORPHAN_VERIFIED_FILE",path);failures++}
+
 const screens=JSON.parse(await readFile(resolve(root,"design/screens.json"),"utf8"));
 const screenIds=new Set(screens.screens.map(s=>s.id));
 for(const record of records)for(const id of record.externalDesignIds){if(!screenIds.has(id)){console.error("UNKNOWN_EXTERNAL_DESIGN_ID",record.path,id);failures++}}
