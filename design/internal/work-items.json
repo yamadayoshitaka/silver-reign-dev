@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "status": "planned-not-implemented",
   "approval": "pending",
   "goal": "Common CRUD and dependency-safe instance-driven 2D to 3D",
@@ -9,21 +9,24 @@
     {
       "id": "DD-01",
       "sequence": 1,
-      "title": "現行設計/ID/既存コード監査",
-      "acceptance": "既存ファイルとの衝突なし、7件未承認を維持",
+      "title": "現状監査",
+      "acceptance": "既存設計・コード・実ファイル一覧とSHAを確認",
+      "inventoryRequired": "実在パス、現在の参照、外部設計ID、監査結果",
       "status": "not-started",
       "dependsOn": [],
       "evidence": {
         "commit": null,
         "tests": null,
-        "ciRunId": null
+        "ciRunId": null,
+        "inventoryRecordIds": []
       }
     },
     {
       "id": "DD-02",
       "sequence": 2,
-      "title": "内部設計・フォルダ/インスタンス参照仕様",
-      "acceptance": "各マスタ・インスタンスの正本/参照元/書込者を確定",
+      "title": "内部データ台帳正本",
+      "acceptance": "資産・マスタ・インスタンス台帳JSONと実パス検証規則を構築",
+      "inventoryRequired": "各レコードのID/種別/実パス/参照/版/変更履歴",
       "status": "not-started",
       "dependsOn": [
         "DD-01"
@@ -31,14 +34,16 @@
       "evidence": {
         "commit": null,
         "tests": null,
-        "ciRunId": null
+        "ciRunId": null,
+        "inventoryRecordIds": []
       }
     },
     {
       "id": "DD-03",
       "sequence": 3,
-      "title": "JSON Schema/registry-index",
-      "acceptance": "全登録種別の検証・追加拡張を共通化",
+      "title": "データ種別とスキーマ",
+      "acceptance": "マスタ種別、必須項目、参照定義をJSON Schema化",
+      "inventoryRequired": "schemaファイル実パス、対象データ型、参照制約",
       "status": "not-started",
       "dependsOn": [
         "DD-02"
@@ -46,14 +51,16 @@
       "evidence": {
         "commit": null,
         "tests": null,
-        "ciRunId": null
+        "ciRunId": null,
+        "inventoryRecordIds": []
       }
     },
     {
       "id": "DD-04",
       "sequence": 4,
-      "title": "共通CRUD repositoryと永続化",
-      "acceptance": "再起動後もデータ保持、CAS競合検出",
+      "title": "共通永続CRUD",
+      "acceptance": "登録・参照・更新・削除と競合制御を共通実装",
+      "inventoryRequired": "DB/保存先パス、キー、版、トランザクション、API",
       "status": "not-started",
       "dependsOn": [
         "DD-03"
@@ -61,46 +68,52 @@
       "evidence": {
         "commit": null,
         "tests": null,
-        "ciRunId": null
+        "ciRunId": null,
+        "inventoryRecordIds": []
       }
     },
     {
       "id": "DD-05",
       "sequence": 5,
-      "title": "依存グラフ・削除拒否・更新影響",
-      "acceptance": "参照あり削除不可、影響一覧を表示",
+      "title": "依存度判定・削除計画",
+      "acceptance": "逆参照・影響表示・付替え・確認・原子的削除",
+      "inventoryRequired": "削除対象ID、参照元ID/パス、依存度、処理履歴",
       "status": "not-started",
       "dependsOn": [
-        "DD-03",
         "DD-04"
       ],
       "evidence": {
         "commit": null,
         "tests": null,
-        "ciRunId": null
+        "ciRunId": null,
+        "inventoryRecordIds": []
       }
     },
     {
       "id": "DD-06",
       "sequence": 6,
-      "title": "汎用スキーマ駆動管理UI",
-      "acceptance": "登録/更新/削除に個別コード変更不要",
+      "title": "スキーマ駆動管理画面",
+      "acceptance": "データ型追加時に個別UIコード変更不要",
+      "inventoryRequired": "画面ID、UI ID、スキーマ参照、操作API",
       "status": "not-started",
       "dependsOn": [
+        "DD-03",
         "DD-04",
         "DD-05"
       ],
       "evidence": {
         "commit": null,
         "tests": null,
-        "ciRunId": null
+        "ciRunId": null,
+        "inventoryRecordIds": []
       }
     },
     {
       "id": "DD-07",
       "sequence": 7,
-      "title": "2DインスタンスCRUD・revision保存",
-      "acceptance": "ステージ正本に保存、未保存は3D非反映",
+      "title": "2Dステージ・インスタンスCRUD",
+      "acceptance": "マスタ参照で配置、更新、削除、revision保存",
+      "inventoryRequired": "stageId、instanceId、masterId/version、座標、保存パス",
       "status": "not-started",
       "dependsOn": [
         "DD-04",
@@ -109,14 +122,16 @@
       "evidence": {
         "commit": null,
         "tests": null,
-        "ciRunId": null
+        "ciRunId": null,
+        "inventoryRecordIds": []
       }
     },
     {
       "id": "DD-08",
       "sequence": 8,
-      "title": "宣言的geometry/material/GLBレンダラ",
-      "acceptance": "形状追加はマスタ/アセット追加のみ",
+      "title": "宣言的3Dアセット解決",
+      "acceptance": "geometry/material/GLBをマスタ定義から解決",
+      "inventoryRequired": "GLB実パス、内部ノード、材質スロット、ハッシュ、参照元",
       "status": "not-started",
       "dependsOn": [
         "DD-03"
@@ -124,14 +139,16 @@
       "evidence": {
         "commit": null,
         "tests": null,
-        "ciRunId": null
+        "ciRunId": null,
+        "inventoryRecordIds": []
       }
     },
     {
       "id": "DD-09",
       "sequence": 9,
-      "title": "保存済み2D→実3D描画",
-      "acceptance": "同じrevisionとマスタ版で決定的結果",
+      "title": "保存2Dから3D表示",
+      "acceptance": "保存revisionと版固定マスタのみから描画",
+      "inventoryRequired": "scene入力ID、revision、参照資産パス、派生キャッシュ",
       "status": "not-started",
       "dependsOn": [
         "DD-07",
@@ -140,14 +157,16 @@
       "evidence": {
         "commit": null,
         "tests": null,
-        "ciRunId": null
+        "ciRunId": null,
+        "inventoryRecordIds": []
       }
     },
     {
       "id": "DD-10",
       "sequence": 10,
-      "title": "仮マスタを共通CRUDで登録",
-      "acceptance": "手書きデータ投入なし、監査記録あり",
+      "title": "仮データの正式登録",
+      "acceptance": "共通CRUD経由で地形・材質・形状・オブジェクト登録",
+      "inventoryRequired": "登録した全レコード・実GLB等のパス・版・参照",
       "status": "not-started",
       "dependsOn": [
         "DD-06",
@@ -156,29 +175,34 @@
       "evidence": {
         "commit": null,
         "tests": null,
-        "ciRunId": null
+        "ciRunId": null,
+        "inventoryRecordIds": []
       }
     },
     {
       "id": "DD-11",
       "sequence": 11,
-      "title": "仮マスタ更新・参照削除拒否",
-      "acceptance": "更新差分/版/影響/削除禁止確認",
+      "title": "マスタ更新・削除実証",
+      "acceptance": "変更影響・依存度別削除・付替え・履歴を試験",
+      "inventoryRequired": "更新前後値、依存一覧、削除結果、監査ログ",
       "status": "not-started",
       "dependsOn": [
-        "DD-10"
+        "DD-10",
+        "DD-05"
       ],
       "evidence": {
         "commit": null,
         "tests": null,
-        "ciRunId": null
+        "ciRunId": null,
+        "inventoryRecordIds": []
       }
     },
     {
       "id": "DD-12",
       "sequence": 12,
-      "title": "仮インスタンス配置・更新・削除",
-      "acceptance": "配置とマスタの削除を区別",
+      "title": "配置インスタンスCRUD実証",
+      "acceptance": "複数個体を配置・更新・削除しマスタと区別",
+      "inventoryRequired": "個体IDごとの座標・参照・保存revision",
       "status": "not-started",
       "dependsOn": [
         "DD-07",
@@ -187,14 +211,16 @@
       "evidence": {
         "commit": null,
         "tests": null,
-        "ciRunId": null
+        "ciRunId": null,
+        "inventoryRecordIds": []
       }
     },
     {
       "id": "DD-13",
       "sequence": 13,
-      "title": "3D反映・回帰/性能/スマホ",
-      "acceptance": "実ブラウザとAndroid、CI証跡",
+      "title": "E2E・Android・CI",
+      "acceptance": "実3D表示とデータ保全をブラウザ/スマホ/CIで検証",
+      "inventoryRequired": "テストファイル実パス、CI run ID、結果、変更SHA",
       "status": "not-started",
       "dependsOn": [
         "DD-09",
@@ -204,14 +230,16 @@
       "evidence": {
         "commit": null,
         "tests": null,
-        "ciRunId": null
+        "ciRunId": null,
+        "inventoryRecordIds": []
       }
     },
     {
       "id": "DD-14",
       "sequence": 14,
-      "title": "外部設計7件レビューと承認ゲート",
-      "acceptance": "ユーザー決定を勝手に承認扱いしない",
+      "title": "未承認事項のレビュー",
+      "acceptance": "外部設計7件を個別判断し承認ゲート確認",
+      "inventoryRequired": "決定者・根拠・承認状態・関連データID",
       "status": "not-started",
       "dependsOn": [
         "DD-13"
@@ -219,14 +247,15 @@
       "evidence": {
         "commit": null,
         "tests": null,
-        "ciRunId": null
+        "ciRunId": null,
+        "inventoryRecordIds": []
       }
     }
   ],
   "parallelGroups": [
     [
       "DD-03",
-      "DD-07 design only"
+      "DD-02 inventory validation"
     ],
     [
       "DD-05",
@@ -234,8 +263,40 @@
     ],
     [
       "DD-10",
-      "DD-12 after gates"
+      "DD-12 after prerequisites"
     ]
   ],
-  "releaseGate": "All work items verified, external design approved, CI and Android checks passed"
+  "releaseGate": "All 14 work items verified; external design review explicitly approved; real CI and Android checks pass",
+  "completionPolicy": {
+    "required": [
+      "real functional implementation",
+      "acceptance tests executed",
+      "verified CI run when CI is required",
+      "actual path/ID/content/reference/dependency/version recorded in machine-readable internal inventory",
+      "inventory and actual files consistency checked",
+      "commit SHA recorded"
+    ],
+    "noCreditFor": [
+      "planning only",
+      "documentation only",
+      "unexecuted tests",
+      "sample data not registered through CRUD"
+    ]
+  },
+  "inventorySourceOfTruth": "design/internal/asset-inventory.json",
+  "inventoryPolicy": {
+    "onCreate": "record real path and content metadata, references, versions, source external design IDs",
+    "onUpdate": "update changed fields/hash/version and reverse dependency impact",
+    "onDelete": "dependency-tier assessment, approved rebind/cascade if necessary, tombstone and audit",
+    "glbRequired": [
+      "real repository path",
+      "file hash",
+      "node names",
+      "meshes",
+      "material slots",
+      "LOD",
+      "object master IDs",
+      "referencing instance IDs"
+    ]
+  }
 }
