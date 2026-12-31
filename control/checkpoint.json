@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "phase": "file-contract",
+  "status": "in_progress",
+  "next": "ファイル契約・索引・カタログの整合性確認後、分割内部設計を確定",
+  "implementation": "not_started",
+  "taskCount": null
+}
