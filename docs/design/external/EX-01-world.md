@@ -122,3 +122,23 @@ EX-01-WORLD-LISTから世界IDを受け取る。取得・権限判定は共通�
 |EX-01-CONTINENT-EDIT-SP-ERROR-001|保存失敗|入力保持・再試行|
 |EX-01-CONTINENT-EDIT-SP-AUTH-001|権限|親世界の編集権限を確認|
 検証：新規・編集、親世界欠落、世界ID改変不可、空白・長さ超過、取消、版競合、保存失敗、スマホ幅。描画・承認は未実施。
+
+## EX-01-STAGE-LIST ステージ一覧（初稿）
+![ステージ一覧](mockups/EX-01-stage-list.svg)
+親世界ID・大陸IDを受け取り、該当大陸所属のステージだけ表示する。親ID不一致や権限不足時は操作禁止。取得・ページング・権限は共通サービス経由。
+|仕様ID|項目・操作|仕様|
+|---|---|---|
+|EX-01-STAGE-LIST-UI-WORLD-ID|親世界ID|必須、読取専用|
+|EX-01-STAGE-LIST-UI-CONTINENT-ID|親大陸ID|必須、世界への所属を検証|
+|EX-01-STAGE-LIST-UI-ID|ステージID|読取専用、検索対象|
+|EX-01-STAGE-LIST-UI-NAME|ステージ名|検索対象|
+|EX-01-STAGE-LIST-UI-STATUS|状態|下書き・設定済み等をマスタ値で表示|
+|EX-01-STAGE-LIST-FN-SEARCH-SP-INPUT-001|検索|親大陸内でID・名称部分一致|
+|EX-01-STAGE-LIST-FN-PAGE-SP-NAV-001|ページング|検索変更で先頭へ、件数共通設定|
+|EX-01-STAGE-LIST-TR-CONTINENT|大陸詳細|世界ID・大陸IDを保持|
+|EX-01-STAGE-LIST-TR-DETAIL|ステージ詳細|世界・大陸・ステージIDを渡す|
+|EX-01-STAGE-LIST-TR-CREATE|新規ステージ|親IDを固定して編集画面へ|
+|EX-01-STAGE-LIST-SP-NOTFOUND-001|親なし|世界・大陸の不存在または不整合を区別|
+|EX-01-STAGE-LIST-SP-ERROR-001|取得失敗|0件と区別して再試行|
+|EX-01-STAGE-LIST-SP-AUTH-001|権限|閲覧と新規追加を分離|
+検証：親世界・大陸整合、他大陸混入防止、検索・ページング、0件、取得失敗、権限不足、スマホ幅。描画・承認は未実施。
