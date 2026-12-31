@@ -2,6 +2,7 @@
 import {buildTerrainLayer1} from "../core/terrain-layer1.mjs";
 import {spawnTerrainActor,stepTerrainActor} from "../core/terrain-locomotion.mjs";
 import {createEventDispatcher} from "../core/event-dispatcher.mjs";
+import {loadRegisteredWalkCharacter} from "./registered-walk-character.mjs";
 import {mountGameplayOverlay} from "../ui/atomic-gameplay-overlay.mjs";
 export function makeTerrainMesh(THREE,layer,materialMaster){
  const geometry=new THREE.BufferGeometry();
@@ -11,7 +12,7 @@ export function makeTerrainMesh(THREE,layer,materialMaster){
  const material=new THREE.MeshStandardMaterial(materialMaster.debugMaterial);
  const mesh=new THREE.Mesh(geometry,material);return {mesh,dispose(){geometry.dispose();material.dispose()}};
 }
-export function mountWalk3D({container,THREE,stage,runtime,uiMaster,eventBindings,storage,requestFrame=requestAnimationFrame,cancelFrame=cancelAnimationFrame,onError=console.error,onState=()=>{},bgmPlayer=null}){
+export async function mountWalk3D({container,THREE,stage,runtime,uiMaster,eventBindings,storage,requestFrame=requestAnimationFrame,cancelFrame=cancelAnimationFrame,onError=console.error,onState=()=>{},bgmPlayer=null,characterProfile=null,GLTFLoader=null,assetBaseUrl=""}){
  if(runtime?.status!=="test-only"||runtime.testActor?.qualityStatus!=="test-only"||stage?.qualityStatus!=="test-only"||!Number.isSafeInteger(stage.revision)||stage.revision<1)throw Error("Only a saved test stage may enter the isolated preview");
  const {baseMaster,layer1Master,physicsPolicy:p,optimizationPolicy:o,cameraPolicy:c,testActor}=runtime;
  if(baseMaster.layer1MasterId!==layer1Master.id||baseMaster.physicsPolicyId!==p.id||baseMaster.optimizationPolicyId!==o.id||stage.baseMasterId!==baseMaster.id)throw Error("Missing base master reference");
@@ -22,7 +23,9 @@ export function mountWalk3D({container,THREE,stage,runtime,uiMaster,eventBinding
  const terrain=makeTerrainMesh(THREE,layer,layer1Master);scene.add(terrain.mesh);
  const actorGeo=new THREE.CapsuleGeometry(p.radius,p.height-2*p.radius,4,8);
  const actorMat=new THREE.MeshStandardMaterial({color:testActor.color});
- const actor=new THREE.Mesh(actorGeo,actorMat);scene.add(actor);
+ const actor=new THREE.Mesh(actorGeo,actorMat);
+ let registeredCharacter=null;
+ try{if(characterProfile){registeredCharacter=await loadRegisteredWalkCharacter({THREE,GLTFLoader,scene,...characterProfile,assetBaseUrl})}else scene.add(actor)}catch(error){terrain.dispose();actorGeo.dispose();actorMat.dispose();renderer.dispose();bgmPlayer?.dispose();throw error}
  scene.add(new THREE.HemisphereLight(0xffffff,0x384635,2));
  const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(1,3,2);scene.add(light);
  container.appendChild(renderer.domElement);
@@ -30,7 +33,7 @@ export function mountWalk3D({container,THREE,stage,runtime,uiMaster,eventBinding
  const eventDispatch=createEventDispatcher({events:runtime.eventBindings,programs:runtime.programs,handlers:{
   "walk.audio":()=>bgmPlayer?.start(),
   "walk.physics":({payload})=>{state=stepTerrainActor(layer.collider,state,input,payload.dt,p)},
-  "walk.motion":()=>{actor.position.set(state.x,state.footY+p.height/2,state.z);actor.rotation.y=state.yaw},
+  "walk.motion":({payload})=>{if(registeredCharacter)registeredCharacter.update(state,payload.dt);else {actor.position.set(state.x,state.footY+p.height/2,state.z);actor.rotation.y=state.yaw}},
   "walk.optimize":()=>{renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio||1,o.maxPixelRatio));terrain.mesh.frustumCulled=o.frustumCulling;resize()},
   "walk.camera":()=>{camera.position.set(state.x+c.offset[0],state.footY+c.offset[1],state.z+c.offset[2]);camera.lookAt(state.x,state.footY+p.height*0.7,state.z)}
  }});
@@ -38,7 +41,7 @@ export function mountWalk3D({container,THREE,stage,runtime,uiMaster,eventBinding
  const overlay=mountGameplayOverlay({container,masterConfig:uiMaster,eventBindings,environment:"test",storage,onError,handlers:{
   "movement.analog":({payload})=>{input={x:payload.x,y:payload.y};if(payload.strength>0)startBgm()},
   // No actual attack clip or damage target until a verified character master is available.
-  "combat.attack":()=>{startBgm();onState({state,attackEvent:true,attackImplemented:false})}
+  "combat.attack":()=>{startBgm();onState({state,attackEvent:true,attackImplemented:registeredCharacter?.attack()??false,motionId:registeredCharacter?.getActiveMotionId()??null})}
  }});
  const observer=typeof ResizeObserver==="function"?new ResizeObserver(resize):null;observer?.observe(container);
  const loop=async now=>{
@@ -46,13 +49,13 @@ export function mountWalk3D({container,THREE,stage,runtime,uiMaster,eventBinding
   try{
    const dt=previous===null?0:Math.min(o.maxFrameSeconds,Math.max(0,(now-previous)/1000));previous=now;
    await eventDispatch(runtime.events.frame,{dt});
-   await eventDispatch(runtime.events.motion);
+   await eventDispatch(runtime.events.motion,{dt});
    await eventDispatch(runtime.events.camera);
    if(disposed)return;
-   renderer.render(scene,camera);onState({state,attackImplemented:false});frame=requestFrame(loop);
+   renderer.render(scene,camera);onState({state,attackImplemented:!!registeredCharacter,motionId:registeredCharacter?.getActiveMotionId()??null});frame=requestFrame(loop);
   }catch(e){dispose();onError(e);}
  };
- function dispose(){if(disposed)return;disposed=true;if(frame!==null)cancelFrame(frame);observer?.disconnect();overlay.dispose();bgmPlayer?.dispose();terrain.dispose();actorGeo.dispose();actorMat.dispose();renderer.dispose();renderer.domElement.remove()}
+ function dispose(){if(disposed)return;disposed=true;if(frame!==null)cancelFrame(frame);observer?.disconnect();overlay.dispose();registeredCharacter?.dispose();bgmPlayer?.dispose();terrain.dispose();actorGeo.dispose();actorMat.dispose();renderer.dispose();renderer.domElement.remove()}
  eventDispatch(runtime.events.optimization).then(()=>{if(!disposed)frame=requestFrame(loop)}).catch(e=>{dispose();onError(e)});
  return {sourceRevision:stage.revision,getState:()=>({...state}),dispose};
 }

@@ -1,0 +1,28 @@
+{
+  "schemaVersion":1,
+  "qualityStatus":"test-only",
+  "characterMaster":{
+    "id":"CHAR-DEV2-R53-INSPECTION-ONLY",
+    "modelId":"MODEL-DEV2-R53-INSPECTION",
+    "qualityStatus":"test-only",
+    "scale":1,
+    "footOriginY":-0.001,
+    "forwardYawRadians":0,
+    "fadeSeconds":0.12,
+    "motionIds":{"idle":"MOT-DEV2-R53-IDLE","walk":"MOT-DEV2-R53-WALK","attack":"MOT-DEV2-R53-SLASH-DOWN"}
+  },
+  "modelAsset":{
+    "id":"MODEL-DEV2-R53-INSPECTION",
+    "assetPath":"assets/migration/dev2-character-audio/dev2-inspection-body.glb",
+    "blobSha":"a7be1ba9c0f8f9f20e2a1d6bccb0d94206257520",
+    "qualityStatus":"test-only",
+    "formalPlacementAllowed":false,
+    "isP245":false
+  },
+  "motionMasters":[
+    {"id":"MOT-DEV2-R53-IDLE","modelId":"MODEL-DEV2-R53-INSPECTION","clipName":"idle","qualityStatus":"test-only","loop":true,"rootMotionPolicy":"in-place"},
+    {"id":"MOT-DEV2-R53-WALK","modelId":"MODEL-DEV2-R53-INSPECTION","clipName":"walk","qualityStatus":"test-only","loop":true,"rootMotionPolicy":"in-place"},
+    {"id":"MOT-DEV2-R53-SLASH-DOWN","modelId":"MODEL-DEV2-R53-INSPECTION","clipName":"slash_down","qualityStatus":"test-only","loop":false,"rootMotionPolicy":"in-place"}
+  ],
+  "sourceNote":"DEV2 R53 existing rejected inspection candidate, explicitly not P245. Optional test preview only. Model and clips preserved byte-exact; never used as formal P245 substitute. +Z forward inferred from rest toe direction; actual visual review pending."
+}

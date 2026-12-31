@@ -2,12 +2,14 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SILVER REIGN 第1層歩行検証</title>
 <style>body{margin:0;background:#10151c;color:#eee;font:14px system-ui}header{padding:8px 12px}#viewport{position:relative;height:calc(100dvh - 65px);min-height:250px;overflow:hidden}canvas{display:block}#status{color:#ddd}</style></head>
 <body><header><strong>第1層歩行検証（正式公開対象外）</strong><div id="status" role="status">保存済み移行候補を確認中</div></header><main id="viewport" aria-label="3D第1層歩行検証"></main>
+<script type="importmap">{"imports":{"three":"https://esm.sh/three@0.170.0"}}</script>
 <script type="module">
 import * as THREE from "https://esm.sh/three@0.170.0";
 import {importDev2Erindor} from "../../src/core/dev2-erindor-import.mjs";
 import {resolveTestContinentBgm,createTestBgmPlayer} from "../../src/core/test-continent-bgm.mjs";
 import {mountWalk3D} from "../../src/viewer/walk3d-preview.mjs";
 const status=document.getElementById("status");
+const inspection=new URLSearchParams(location.search).get("actor")==="dev2-inspection";
 const load=async path=>{const res=await fetch(new URL(path,import.meta.url),{cache:"no-store"});if(!res.ok)throw Error("読み込み失敗: "+path);return res.json()};
 try{
  const stage=await load("../../data/migration/erindor-test-stage.json");
@@ -18,7 +20,9 @@ try{
  const data=importDev2Erindor({bases,sectors,roads,locations,manifest});
  const audioManifest=await load("../../"+stage.audioManifest);
  const bgmPlayer=createTestBgmPlayer({track:resolveTestContinentBgm(audioManifest,stage.continentId),rootUrl:new URL("../../",import.meta.url),volume:runtime.audioPolicy.volume});
- mountWalk3D({bgmPlayer,container:document.getElementById("viewport"),THREE,stage:{...stage,heightfield:data.heightfield,spawn:data.spawn},runtime,uiMaster,eventBindings,storage:localStorage,onError:e=>{status.textContent=e.message},onState:({state,attackEvent})=>{const d=document.getElementById("viewport").dataset;d.actorX=state.x;d.actorZ=state.z;d.grounded=state.grounded;if(attackEvent){d.attackEvent="received";status.textContent="攻撃イベント受信（正式キャラ・モーション未接続）"}}});
- status.textContent="エリンドル保存移行候補・第1層のみ。テスト用コライダーで歩行を検証";
+ const characterProfile=inspection?await load("../../design/walk3d-inspection-character.json"):null;
+ const GLTFLoader=inspection?(await import("https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js")).GLTFLoader:null;
+ await mountWalk3D({characterProfile,GLTFLoader,assetBaseUrl:"../../",bgmPlayer,container:document.getElementById("viewport"),THREE,stage:{...stage,heightfield:data.heightfield,spawn:data.spawn},runtime,uiMaster,eventBindings,storage:localStorage,onError:e=>{status.textContent=e.message},onState:({state,attackEvent,attackImplemented,motionId})=>{const d=document.getElementById("viewport").dataset;d.actorX=state.x;d.actorZ=state.z;d.grounded=state.grounded;d.motionId=motionId??"";if(attackEvent){d.attackEvent="received";d.attackImplemented=attackImplemented;status.textContent=attackImplemented?"検査用人物：実攻撃モーション再生":"攻撃イベント受信（正式キャラ・モーション未接続）"}}});
+ status.textContent=inspection?"DEV2検査用全身人物（P245ではない・正式採用禁止）で歩行を検証":"エリンドル保存移行候補・第1層のみ。テスト用コライダーで歩行を検証";
 }catch(e){status.textContent=e.message;console.error(e)}
 </script></body></html>

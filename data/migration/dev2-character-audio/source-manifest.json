@@ -190,7 +190,7 @@
       "oldId": "ERD_COMMANDER_FEMALE_001",
       "proposedNewId": "ERD_COMMANDER_FEMALE_001",
       "name": "女司令官（検査用）",
-      "qualityStatus": "pending-exact-P245-binary",
+      "qualityStatus": "exact-P245-face-source-verified-full-body-and-rig-pending",
       "preferredFile": "commander-female_P245_ACTION_REVIEW.glb",
       "sourceOrigin": "face-regression-viewer v1.8 (browser-local registration)",
       "sourceBlobSha": null,
@@ -244,7 +244,7 @@
           "legacy_runtime",
           "legacy_viewer_code"
         ],
-        "status": "pending_exact_P245_GLB_binary",
+        "status": "exact_face_only_GLB_verified_not_playable",
         "fallbackModelIsNotP245": true,
         "actionSource": "existing_dev2_action_master",
         "playback": "clip_presence_required"
@@ -257,9 +257,65 @@
         "generatedPath": "dev2/objects/map-studio/models/commander-female.glb",
         "generatedBlobSha": "a7be1ba9c0f8f9f20e2a1d6bccb0d94206257520",
         "isP245": false,
-        "qualityStatus": "unapproved-test-fallback-not-copied",
-        "fullBinaryVerified": false,
-        "notes": "Source master explicitly forbids identifying this fallback as P245; no substitution in New DEV. Partial connector retrieval only; no skinning/clip or license acceptance."
+        "qualityStatus": "source-archive-inspection-only-not-P245",
+        "fullBinaryVerified": true,
+        "notes": "R53 rejected production candidate, existing inspection asset. Exact source binary verified, separately registered only for optional test, never P245 ID.",
+        "localPath": "assets/migration/dev2-character-audio/dev2-inspection-body.glb",
+        "bytes": 23987968,
+        "meshCount": 424,
+        "nodeCount": 1031,
+        "skins": 17,
+        "jointsPerSkin": 163,
+        "animations": 51,
+        "embeddedImages": 11,
+        "externalUris": false,
+        "formalPlacementAllowed": false,
+        "inspectionProfile": "design/walk3d-inspection-character.json",
+        "inspectionProfileId": "CHAR-DEV2-R53-INSPECTION-ONLY",
+        "sourceManifestPath": "assets/game/characters/test/commander-female/manifest.json",
+        "sourceManifestBlobSha": "746f9f574091b8d551607ab64cf1fd813c7bce8f",
+        "rootMotionAudit": {
+          "clips": [
+            "idle",
+            "walk",
+            "slash_down",
+            "slash_diag",
+            "thrust"
+          ],
+          "primaryRootNodeIndex": 1025,
+          "horizontalDisplacementMeters": 0,
+          "horizontalRangeMeters": 0,
+          "forwardEvidence": "rest toe vector +Z; visual verification pending"
+        }
+      },
+      "faceSource": {
+        "sourceType": "user-saved-project-file",
+        "sourceFile": "RPGゲーム①/commander-female_P245_ACTION_REVIEW.glb",
+        "duplicateSameBytes": true,
+        "bytes": 36392452,
+        "sha256": "253cfb495ef342eff161b90a78f960c826cd53f3fc044a094f88ab7279acb8c8",
+        "gitBlobSha": "13e3cd3b1ee2a1785ff9c888a0266d4a646bfb37",
+        "localPath": "assets/migration/dev2-character-audio/commander-female_P245_ACTION_REVIEW.glb",
+        "qualityStatus": "source-archive-face-only-not-playable",
+        "meshCount": 26,
+        "skinCount": 0,
+        "jointCount": 0,
+        "animationCount": 20,
+        "animationType": "facial-morph-weights-only",
+        "boundsMeters": {
+          "min": [
+            -0.11322,
+            -0.11041,
+            -0.12318
+          ],
+          "max": [
+            0.11269,
+            0.22408,
+            0.10131
+          ]
+        },
+        "embeddedLicense": null,
+        "formalPlacementAllowed": false
       }
     }
   ],
@@ -794,8 +850,8 @@
     }
   ],
   "unresolved": [
-    "Exact P245 GLB original may be browser-local rather than tracked in DEV2; require authorized binary and source license or ownership evidence.",
-    "Source test model is not P245; no runtime fallback.",
+    "Exact P245 face GLB found in two byte-identical user saved project files. Head-only 26 meshes, 0 skins/joints and 20 facial morph animations. Full body rig, playable locomotion and rights verification remain pending.",
+    "Source R53 test model is not P245. Optional test profile only, separate ID and no formal fallback.",
     "Validate exact rig/skin/bone names, idle/walk/attack clip presence and contact, visual quality and Pixel 8a before admission.",
     "Device playback and stage/sector assignment approval remain pending; audio copies are not registered for formal runtime playback."
   ],

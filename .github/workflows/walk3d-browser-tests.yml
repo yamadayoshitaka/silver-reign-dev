@@ -6,6 +6,7 @@ on:
       - 'data/migration/**'
       - 'assets/migration/**'
       - 'design/walk3d-runtime-masters.json'
+      - 'design/walk3d-inspection-character.json'
       - 'design/ui-atomic-masters.json'
       - 'design/event-program-bindings.json'
       - 'src/**'

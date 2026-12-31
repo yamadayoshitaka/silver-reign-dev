@@ -20,6 +20,12 @@ try{
  const play=HTMLMediaElement.prototype.play;
  HTMLMediaElement.prototype.play=function(){return play.call(this).then(value=>{window.__walkBgmPlayback="playing";return value},error=>{window.__walkBgmPlayback=error.message;throw error});};
  });
+ await page.route("https://esm.sh/three@0.170.0/examples/jsm/**",route=>{
+ const prefix="https://esm.sh/three@0.170.0/examples/jsm/";
+ const path=route.request().url().slice(prefix.length);
+ if(!/^[a-zA-Z0-9_./-]+$/.test(path)||path.split("/").includes(".."))return route.abort();
+ return route.fulfill({status:200,contentType:"text/javascript",body:readFileSync(join(threeDir,"../examples/jsm",path),"utf8"),headers:{"Access-Control-Allow-Origin":"*"}});
+ });
  let audioRequested=false;page.on("request",r=>{if(r.url().endsWith("/assets/migration/dev2-character-audio/forest.ogg"))audioRequested=true});
  await page.goto("http://127.0.0.1:8765/prototype/data-driven/walk3d-test.html");
  const viewport=page.locator("#viewport");
@@ -45,4 +51,18 @@ try{
  await page.waitForFunction(()=>window.__walkBgmPlayback==="playing",null,{timeout:15000});
  assert.deepEqual(pageErrors,[]);
  console.log("E2E PASS: real WebGL canvas, source terrain, lever walk/stop, attack event, BGM request");
+ // Explicitly opt into the existing DEV2 inspection model, never the unresolved P245 identity.
+ await page.goto("http://127.0.0.1:8765/prototype/data-driven/walk3d-test.html?actor=dev2-inspection");
+ await page.waitForFunction(()=>document.querySelector("#viewport").dataset.motionId==="MOT-DEV2-R53-IDLE",null,{timeout:60000});
+ assert.ok((await page.locator("#status").textContent()).includes("P245ではない"));
+ const bodyLever=page.locator('[data-ui-master-id="UI-GAME-LEVER"]'), b=await bodyLever.boundingBox();
+ await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2,b.y+b.height*.05);
+ await page.waitForFunction(()=>document.querySelector("#viewport").dataset.motionId==="MOT-DEV2-R53-WALK",null,{timeout:20000});
+ await page.mouse.up();
+ await page.waitForFunction(()=>document.querySelector("#viewport").dataset.motionId==="MOT-DEV2-R53-IDLE",null,{timeout:20000});
+ await page.locator('[data-ui-master-id="UI-GAME-ATTACK"]').click();
+ await page.waitForFunction(()=>document.querySelector("#viewport").dataset.motionId==="MOT-DEV2-R53-SLASH-DOWN",null,{timeout:15000});
+ assert.equal(await viewport.getAttribute("data-attack-implemented"),"true");
+ assert.deepEqual(pageErrors,[]);
+ console.log("E2E PASS: DEV2 inspection-only skinned GLB loaded, exact idle/walk/attack clips; not P245");
 }finally{await browser.close()}
