@@ -46,6 +46,27 @@ def validate(nodes, root):
 def ready(nodes):
     return [k for k,n in sorted(nodes.items()) if n["status"] in {"planned","in_progress"} and all(d in nodes and nodes[d]["status"] in DONE for d in refs(n))]
 
+def parallel_plan(nodes):
+    """Conservative batches: undeclared write scope runs alone."""
+    batches = []
+    for key in ready(nodes):
+        n = nodes[key]
+        writes = n.get("writePaths", [])
+        scope = set(writes) | {"control/design-units/"+n.get("sectionId",key)+".json"}
+        if not writes:
+            batches.append({"ids":[key],"paths":sorted(scope),"exclusive":True})
+            continue
+        def overlap(a,b):
+            return a==b or a.startswith(b.rstrip("/")+"/") or b.startswith(a.rstrip("/")+"/")
+        for batch in batches:
+            if not batch["exclusive"] and not any(overlap(a,b) for a in scope for b in batch["paths"]):
+                batch["ids"].append(key)
+                batch["paths"]=sorted(set(batch["paths"])|scope)
+                break
+        else:
+            batches.append({"ids":[key],"paths":sorted(scope),"exclusive":False})
+    return batches
+
 def impact(nodes, key):
     if key not in nodes: raise ValueError("unknown ID: " + key)
     seen = {key}
@@ -90,7 +111,7 @@ def update_unit(root, key, expected, patch):
         if key not in nodes: raise ValueError("unknown ID")
         old = nodes[key]
         if old.get("revision", 0) != expected: raise ValueError("revision conflict")
-        allowed = {"status","checks","artifacts","dependencies","dependsOnIds","sourceIds","parentId","evidenceCommit","fields","operations","transitions","layout","validation"}
+        allowed = {"status","checks","artifacts","dependencies","dependsOnIds","sourceIds","parentId","evidenceCommit","fields","operations","transitions","layout","validation","writePaths"}
         if set(patch)-allowed: raise ValueError("unsupported patch keys")
         new = {**old, **patch, "revision":expected+1}
         new["history"] = old.get("history",[]) + [{"revision":expected+1,"changes":{k:{"before":old.get(k),"after":v} for k,v in patch.items()}}]
@@ -145,7 +166,7 @@ def main():
         if not a.baseline: p.error("--baseline required")
         result = {"regressions": regression(json.loads(a.baseline.read_text(encoding="utf-8")),snapshot(nodes,a.root))}
         print(json.dumps(result,ensure_ascii=False,indent=2)); return int(bool(result["regressions"]))
-    elif a.command == "next": result = {"ready":ready(nodes)}
+    elif a.command == "next": result = {"ready":ready(nodes),"parallelBatches":parallel_plan(nodes)}
     elif a.command == "impact": result = {"affected":impact(nodes,a.id)}
     elif a.command == "status": result = {s:sum(n["status"]==s for n in nodes.values()) for s in sorted({n["status"] for n in nodes.values()})}
     else:
