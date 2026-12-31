@@ -32,10 +32,11 @@
             "REQ-003",
             "REQ-004"
           ],
-          "navigation": "pending-screen-design",
+          "navigation": "draft-navigation",
           "approval": "pending",
           "uiId": "EX-00-MENU-UI-BTN-WORLD",
-          "actionId": "EX-00-MENU-ACT-SELECT-WORLD"
+          "actionId": "EX-00-MENU-ACT-SELECT-WORLD",
+          "destination": "EX-01-WORLD-LIST"
         },
         {
           "id": "EX-00-MENU-OBJECTS",
@@ -47,10 +48,11 @@
             "REQ-005",
             "REQ-009"
           ],
-          "navigation": "pending-screen-design",
+          "navigation": "draft-navigation",
           "approval": "pending",
           "uiId": "EX-00-MENU-UI-BTN-OBJECTS",
-          "actionId": "EX-00-MENU-ACT-SELECT-OBJECTS"
+          "actionId": "EX-00-MENU-ACT-SELECT-OBJECTS",
+          "destination": "EX-02-OBJECT-LIST"
         },
         {
           "id": "EX-00-MENU-BUILDINGS",
@@ -61,10 +63,11 @@
           "requirementIds": [
             "REQ-006"
           ],
-          "navigation": "pending-screen-design",
+          "navigation": "draft-navigation",
           "approval": "pending",
           "uiId": "EX-00-MENU-UI-BTN-BUILDINGS",
-          "actionId": "EX-00-MENU-ACT-SELECT-BUILDINGS"
+          "actionId": "EX-00-MENU-ACT-SELECT-BUILDINGS",
+          "destination": "EX-03-BUILDING-LIST"
         },
         {
           "id": "EX-00-MENU-AUDIO",
@@ -75,10 +78,11 @@
           "requirementIds": [
             "REQ-007"
           ],
-          "navigation": "pending-screen-design",
+          "navigation": "draft-navigation",
           "approval": "pending",
           "uiId": "EX-00-MENU-UI-BTN-AUDIO",
-          "actionId": "EX-00-MENU-ACT-SELECT-AUDIO"
+          "actionId": "EX-00-MENU-ACT-SELECT-AUDIO",
+          "destination": "EX-04-AUDIO-LIST"
         },
         {
           "id": "EX-00-MENU-GENERATOR",
@@ -89,10 +93,11 @@
           "requirementIds": [
             "REQ-008"
           ],
-          "navigation": "pending-screen-design",
+          "navigation": "draft-navigation",
           "approval": "pending",
           "uiId": "EX-00-MENU-UI-BTN-GENERATOR",
-          "actionId": "EX-00-MENU-ACT-SELECT-GENERATOR"
+          "actionId": "EX-00-MENU-ACT-SELECT-GENERATOR",
+          "destination": "EX-05-GENERATOR"
         }
       ],
       "reviewNotes": [
@@ -185,7 +190,7 @@
   ],
   "screenInventory": {
     "path": "design/screens.json",
-    "count": 24,
+    "count": 25,
     "status": "draft",
     "approval": "pending"
   },
@@ -208,5 +213,11 @@
       "既存IDの再利用禁止。削除はdeprecated管理",
       "実DOMのidと設計JSONのuiIdを一致させる"
     ]
+  },
+  "navigation": {
+    "path": "design/navigation.json",
+    "transitions": 24,
+    "status": "draft",
+    "approval": "pending"
   }
 }
