@@ -13,3 +13,13 @@ test("generic management screen lists registered masters and opens create/edit/d
  await page.showDelete(state.records[0]);assert.equal(page.review.children.length,1);
  await page.refresh();assert.equal(page.list.children.length,2);
 });
+
+test("registry import requires explicit approval and retains prior snapshot",async()=>{
+ const state={records:[{id:"OLD",version:1,references:[]}],tombstones:[]};
+ let imported=0;const store={async read(){return state},async apply(){},async exportSnapshot(){return JSON.stringify(state)},async importSnapshot(json){imported++;state.records=JSON.parse(json).records}};
+ const page=await mountRegistryManagementPage({document:doc,container:{appendChild(){}},schema:{properties:{id:{type:"string"}}},store});
+ const transfer=page.element.children[1],input=transfer.children[0],approval=transfer.children[2].children[0],importButton=transfer.children[3],backup=transfer.children[4];
+ input.value=JSON.stringify({records:[{id:"NEW",version:1,references:[]}],tombstones:[]});
+ await importButton.handler();assert.equal(imported,0);assert.equal(state.records[0].id,"OLD");
+ approval.checked=true;await importButton.handler();assert.equal(imported,1);assert.equal(state.records[0].id,"NEW");assert.match(backup.value,/OLD/);assert.equal(approval.checked,false);
+});
