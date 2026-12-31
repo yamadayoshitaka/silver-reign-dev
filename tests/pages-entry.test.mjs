@@ -34,7 +34,8 @@ test("every menu link resolves to a declared destination and matching navigation
  const design=JSON.parse(await readFile(new URL("../design/external.json",import.meta.url),"utf8"));
  const navigation=JSON.parse(await readFile(new URL("../design/navigation.json",import.meta.url),"utf8"));
  const menu=design.screens.find(s=>s.id==="EX-00-MENU");
- const screenIds=new Set(design.screens.map(s=>s.id));
+ const screenInventory=JSON.parse(await readFile(new URL("../design/screens.json",import.meta.url),"utf8"));
+ const screenIds=new Set(screenInventory.screens.map(s=>s.id));
  const ids=new Set(),orders=new Set();
  for(const item of menu.items){
   assert.ok(item.id&&item.uiId&&item.actionId&&item.label&&item.destination);
