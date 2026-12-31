@@ -13,3 +13,14 @@ test("concurrent writes from independent store instances do not lose records",as
   assert.equal(new Set(records.map(r=>r.id)).size,12);
  }finally{await rm(dir,{recursive:true,force:true})}
 });
+
+test("concurrent separate Node processes preserve every registry write",async()=>{
+ const {execFile}=await import("node:child_process");
+ const {promisify}=await import("node:util");
+ const run=promisify(execFile),dir=await mkdtemp(join(tmpdir(),"sr-reg-process-"));
+ try{
+  const file=join(dir,"registry.json"),moduleUrl=new URL("../src/core/registry-store.mjs",import.meta.url).href;
+  await Promise.all(Array.from({length:5},(_,i)=>run(process.execPath,["--input-type=module","-e",`import {createRegistryStore} from ${JSON.stringify(moduleUrl)};await createRegistryStore(${JSON.stringify(file)}).apply({type:"create",record:{id:"PROC-${i}",references:[]}})`])));
+  assert.equal((await createRegistryStore(file).read()).records.length,5);
+ }finally{await rm(dir,{recursive:true,force:true})}
+});
