@@ -1,6 +1,6 @@
-import unittest, tempfile
+import unittest, tempfile, json
 from pathlib import Path
-from devctl import ready, impact, validate, regression
+from devctl import ready, impact, validate, regression, update_unit
 def node(status="planned", deps=None):
     return {"status":status,"dependencies":deps or [],"artifacts":[]}
 class GraphTests(unittest.TestCase):
@@ -18,4 +18,13 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(len(regression(before,after)),3)
     def test_unchanged(self):
         self.assertEqual(regression({},{}),[])
+    def test_update_revision(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            folder=root/"control/design-units"; folder.mkdir(parents=True)
+            p=folder/"EX-01.json"
+            p.write_text(json.dumps({"units":[{"id":"EX-01-A","sectionId":"EX-01",**node()}]}))
+            self.assertEqual(update_unit(root,"EX-01-A",0,{"status":"in_progress"})["revision"],1)
+            with self.assertRaises(ValueError): update_unit(root,"EX-01-A",0,{"status":"draft"})
+            self.assertEqual(len(json.loads(p.read_text())["units"][0]["history"]),1)
 if __name__ == "__main__": unittest.main()
