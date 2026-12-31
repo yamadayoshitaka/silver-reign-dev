@@ -4,6 +4,7 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
  if(!THREE||!GLTFLoader||!scene||!plan||plan.sourceRevision<1)throw Error("valid saved scene and Three.js adapter required");
  const loader=new GLTFLoader();
  const created=[];
+ const pending=[];
  const load=(url)=>new Promise((resolve,reject)=>loader.load(url,resolve,undefined,reject));
  try{
   for(const object of plan.objects??[]){
@@ -14,8 +15,9 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
    root.rotation.y=transform.rotation??0;
    for(const geometry of object.geometry??[]){
     const path=geometry.assetPath;
-    if(!/^(?!\/)(?!.*(?:^|\/)\.\.\/)[\w./-]+\.glb$/i.test(path))throw Error("unsafe or invalid registered GLB path: "+path);
+    if(typeof path!=="string"||!path.endsWith(".glb")||path.startsWith("/")||path.split("/").some(part=>part===".."||part==="."||!part)||!/^[a-zA-Z0-9_./-]+$/.test(path))throw Error("unsafe or invalid registered GLB path: "+path);
     const gltf=await load(assetBaseUrl+path);
+    pending.push(gltf.scene);
     root.add(gltf.scene);
    }
    scene.add(root);
