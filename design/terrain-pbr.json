@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "approval": "pending",
+  "scope": "terrain-three-layer-and-pbr",
+  "requirements": [
+    "REQ-003",
+    "REQ-004",
+    "REQ-005",
+    "REQ-009"
+  ],
+  "screenIds": [
+    "EX-01-MAP2D-EDIT",
+    "EX-01-MAP3D-PREVIEW",
+    "EX-02-OBJECT-LIST"
+  ],
+  "sourceOfTruth": "saved 2D map revision only",
+  "terrainTypes": [
+    {
+      "id": "EX-12-TERRAIN-01",
+      "name": "草原",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-02",
+      "name": "土",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-03",
+      "name": "砂",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-04",
+      "name": "岩",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-05",
+      "name": "石畳",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-06",
+      "name": "雪",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-07",
+      "name": "水辺",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-08",
+      "name": "川",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-09",
+      "name": "滝",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-10",
+      "name": "道",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-11",
+      "name": "畑",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-12",
+      "name": "森林床",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-13",
+      "name": "崖",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-14",
+      "name": "山",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-15",
+      "name": "砂利",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-12-TERRAIN-16",
+      "name": "泥",
+      "masterId": "required registered terrain master ID",
+      "approval": "pending"
+    }
+  ],
+  "layers": [
+    {
+      "id": "EX-12-L1",
+      "name": "地形形状・物理",
+      "data": [
+        "heightfield",
+        "slope",
+        "supportSurface",
+        "collider",
+        "seamProfile"
+      ],
+      "rules": [
+        "隣接セルの境界頂点・法線を一致",
+        "崖・砂浜・海底の支持面と衝突を地形正本に従わせる"
+      ]
+    },
+    {
+      "id": "EX-12-L2",
+      "name": "PBR表面",
+      "data": [
+        "materialMasterId",
+        "albedo",
+        "normal",
+        "roughness",
+        "metallic",
+        "ao",
+        "uvScale"
+      ],
+      "rules": [
+        "HD品質目標とモバイル用テクスチャ予算を両立",
+        "地形形状とUV境界を同期",
+        "マスタ未登録の材質は使用不可"
+      ]
+    },
+    {
+      "id": "EX-12-L3",
+      "name": "立体植生・オブジェクト",
+      "data": [
+        "registeredObjectId",
+        "instanceId",
+        "transform",
+        "lodPolicy",
+        "density",
+        "assemblyId"
+      ],
+      "rules": [
+        "草・花・岩・木・柵・街道・ガードレールを登録済みオブジェクトから配置",
+        "森林はインスタンシングと近中遠LOD",
+        "道路・森林・柵の干渉を検査"
+      ]
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "EX-12-ASSY-FOREST",
+      "name": "森林",
+      "composition": "広葉70%・針葉30%の暫定設計、群生3〜8、葉512px",
+      "masterRequired": true
+    },
+    {
+      "id": "EX-12-ASSY-ROAD",
+      "name": "街道とガードレール",
+      "composition": "曲線・勾配・道幅・柵の干渉判定を共通化",
+      "masterRequired": true
+    }
+  ],
+  "rendering": {
+    "mobileTarget": "Android Pixel 8a class; budgets require measured validation",
+    "lod": "near/mid/far with distance thresholds to be benchmarked",
+    "instances": "share geometry and material when possible",
+    "texture": "PBR textures with mipmaps and compressed formats when supported",
+    "qualityGate": "HD appearance + frame time + memory + seam checks; no unverified pass"
+  },
+  "actions": [
+    {
+      "id": "EX-12-ACT-SELECT-TERRAIN",
+      "screenId": "EX-01-MAP2D-EDIT",
+      "triggerUiId": "EX-01-MAP2D-EDIT-UI-SEL-OBJECT",
+      "effect": "choose registered base terrain, edit 2D draft"
+    },
+    {
+      "id": "EX-12-ACT-SAVE-2D",
+      "screenId": "EX-01-MAP2D-EDIT",
+      "triggerUiId": "EX-01-MAP2D-EDIT-UI-BTN-SAVE",
+      "effect": "validate all L1/L2/L3 references and persist 2D revision"
+    },
+    {
+      "id": "EX-12-ACT-PREVIEW-3D",
+      "screenId": "EX-01-MAP2D-EDIT",
+      "triggerUiId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW",
+      "effect": "derive 3D from saved revision only"
+    }
+  ],
+  "errors": [
+    {
+      "id": "EX-12-ERR-MASTER",
+      "behavior": "未登録マスタIDの配置と描画を拒否"
+    },
+    {
+      "id": "EX-12-ERR-SEAM",
+      "behavior": "境界継ぎ目・法線不連続を品質ゲートで検出"
+    },
+    {
+      "id": "EX-12-ERR-OVERLAP",
+      "behavior": "森林・道路・柵の干渉を検出"
+    },
+    {
+      "id": "EX-12-ERR-PERF",
+      "behavior": "メモリ・フレーム時間の基準超過は品質未合格"
+    }
+  ],
+  "acceptance": [
+    "16地形種すべてが登録済みマスタIDに紐付く",
+    "L1/L2/L3が2D保存リビジョンと一致",
+    "未登録オブジェクト・材質を描画しない",
+    "継ぎ目・干渉・LOD・PBR・性能を実機検証してから品質合格"
+  ],
+  "limitations": "仕様のみ。HDテクスチャ、地形メッシュ、実3D描画、性能測定は未実装"
+}
