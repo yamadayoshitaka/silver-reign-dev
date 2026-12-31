@@ -680,7 +680,28 @@
           "type": "BTN",
           "label": "2D編集へ戻る",
           "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-PNL-PHYSICS-SPEC",
+          "type": "PNL",
+          "label": "物理仕様",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-SEL-PHYSICS-CASE",
+          "type": "SEL",
+          "label": "確認ケース",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-TXT-PHYSICS-STATUS",
+          "type": "TXT",
+          "label": "実装状態",
+          "approval": "pending"
         }
+      ],
+      "relatedDesignRefs": [
+        "design/physics.json"
       ]
     },
     {
