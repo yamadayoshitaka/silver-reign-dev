@@ -1507,6 +1507,14 @@
       "kind": "code",
       "references": [],
       "verifiedBy": "GitHub tree"
+    },
+    {
+      "path": "design/screen-layouts.json",
+      "blobSha": "af40ff4fcb4cce5c6bad0299551ed0574b17dde1",
+      "exists": true,
+      "kind": "design",
+      "references": [],
+      "verifiedBy": "GitHub tree"
     }
   ],
   "notVerified": [
@@ -8120,6 +8128,33 @@
       ],
       "license": "project-code",
       "qualityStatus": "test-stage-or-design"
+    },
+    {
+      "assetId": "FILE-142",
+      "kind": "design",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/screen-layouts.json",
+      "exists": true,
+      "blobSha": "af40ff4fcb4cce5c6bad0299551ed0574b17dde1",
+      "version": 1,
+      "dependencies": [
+        "design/screens.json",
+        "design/navigation.json"
+      ],
+      "dependents": [],
+      "externalDesignIds": [
+        "EX-00-MENU"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "registered-new-file",
+          "date": "2027-01-01",
+          "blobSha": "af40ff4fcb4cce5c6bad0299551ed0574b17dde1"
+        }
+      ],
+      "license": "project-code",
+      "qualityStatus": "design-draft"
     }
   ]
 }
