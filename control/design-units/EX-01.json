@@ -555,18 +555,95 @@
       "id": "EX-01-STAGE-LIST",
       "sectionId": "EX-01",
       "name": "STAGE-LIST",
-      "status": "planned",
-      "artifacts": [],
+      "status": "draft",
+      "artifacts": [
+        {
+          "kind": "svg",
+          "path": "docs/design/external/mockups/EX-01-stage-list.svg",
+          "status": "created"
+        },
+        {
+          "kind": "markdown",
+          "path": "docs/design/external/EX-01-world.md",
+          "status": "draft"
+        }
+      ],
       "checks": {
-        "layout": "pending",
-        "fields": "pending",
-        "operations": "pending",
-        "transitions": "pending",
-        "validation": "pending",
+        "layout": "draft",
+        "fields": "draft",
+        "operations": "draft",
+        "transitions": "draft",
+        "validation": "draft",
         "renderReview": "pending",
         "approval": "pending"
       },
-      "dependencies": []
+      "dependencies": [
+        "EX-00-LIST",
+        "EX-01-CONTINENT-DETAIL"
+      ],
+      "layout": {
+        "desktop": "table",
+        "mobile": "stacked",
+        "sourceIds": [
+          "EX-00-LIST"
+        ]
+      },
+      "fields": [
+        {
+          "id": "EX-01-STAGE-LIST-UI-WORLD-ID"
+        },
+        {
+          "id": "EX-01-STAGE-LIST-UI-CONTINENT-ID"
+        },
+        {
+          "id": "EX-01-STAGE-LIST-UI-ID"
+        },
+        {
+          "id": "EX-01-STAGE-LIST-UI-NAME"
+        },
+        {
+          "id": "EX-01-STAGE-LIST-UI-STATUS"
+        }
+      ],
+      "operations": [
+        {
+          "id": "EX-01-STAGE-LIST-FN-SEARCH-SP-INPUT-001",
+          "rule": "親大陸内でID・名称部分一致"
+        },
+        {
+          "id": "EX-01-STAGE-LIST-FN-PAGE-SP-NAV-001",
+          "rule": "検索変更で先頭、件数共通設定"
+        }
+      ],
+      "transitions": [
+        {
+          "id": "EX-01-STAGE-LIST-TR-CONTINENT",
+          "targetId": "EX-01-CONTINENT-DETAIL"
+        },
+        {
+          "id": "EX-01-STAGE-LIST-TR-DETAIL",
+          "targetId": "EX-01-STAGE-DETAIL"
+        },
+        {
+          "id": "EX-01-STAGE-LIST-TR-CREATE",
+          "targetId": "EX-01-STAGE-EDIT"
+        }
+      ],
+      "validation": [
+        {
+          "id": "EX-01-STAGE-LIST-SP-NOTFOUND-001",
+          "rule": "親世界・大陸不存在と不整合を区別"
+        },
+        {
+          "id": "EX-01-STAGE-LIST-SP-ERROR-001",
+          "rule": "0件と取得失敗を区別"
+        },
+        {
+          "id": "EX-01-STAGE-LIST-SP-AUTH-001",
+          "rule": "閲覧と追加の権限分離"
+        }
+      ],
+      "evidenceCommit": "67c19024c4543b75e2c74e1492bf02bbf4af2537"
     },
     {
       "id": "EX-01-STAGE-DETAIL",
