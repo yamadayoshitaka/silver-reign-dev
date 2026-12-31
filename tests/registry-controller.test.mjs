@@ -16,6 +16,6 @@ test("versioned update and deletion flow through store",async()=>{
  const ui=createRegistryController({document:doc,schema,store,container:{appendChild(){}},onChange:()=>{}});
  const record={id:"A",name:"Old",version:4};const form=await ui.edit(record);form.inputs.get("name").value="New";
  await form.element.handler({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));
- assert.equal(ops[0].type,"update");assert.equal(ops[0].expectedVersion,4);assert.equal(ops[0].patch.name,"New");
+ assert.equal(ops[0].type,"update");assert.equal(ops[0].expectedVersion,4);assert.equal(ops[0].patch.name,"New");assert.equal(Object.hasOwn(ops[0].patch,"id"),false);
  await ui.remove(record,{confirmImpact:true,replacements:[]});assert.equal(ops[1].type,"delete");assert.equal(ops[1].expectedVersion,4);
 });
