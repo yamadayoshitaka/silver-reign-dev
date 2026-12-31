@@ -316,5 +316,12 @@
     "status": "static-consistency-passed",
     "approval": "pending",
     "browserRuntimeTested": false
+  },
+  "interactionTests": {
+    "path": "design/interaction-test-report.json",
+    "status": "static-tests-passed-runtime-pending",
+    "testCount": 15,
+    "passedStatic": 15,
+    "browserRuntimeTested": false
   }
 }
