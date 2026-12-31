@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {renderRegisteredScene} from "../src/viewer/render-scene-three.mjs";
+class Group{constructor(){this.children=[];this.position={set:(...v)=>this.xyz=v};this.rotation={};}add(x){this.children.push(x)}}
+class Loader{load(path,resolve){resolve({scene:{path}})}}
+test("generic Three adapter attaches registered GLB instance with 2D-derived transform",async()=>{
+ const scene={children:[],add(x){this.children.push(x)},remove(x){this.children=this.children.filter(v=>v!==x)}};
+ const plan={sourceRevision:2,objects:[{instanceId:"I-1",transform:{x:4,z:6,rotation:0.5,elevation:2},geometry:[{assetPath:"assets/models/rock.glb"}]}]};
+ const result=await renderRegisteredScene({THREE:{Group},GLTFLoader:Loader,scene,plan});
+ assert.equal(result.sourceRevision,2);assert.deepEqual(scene.children[0].xyz,[4,2,6]);assert.equal(scene.children[0].rotation.y,0.5);assert.equal(scene.children[0].children[0].path,"assets/models/rock.glb");
+ result.dispose();assert.equal(scene.children.length,0);
+});
+test("rejects unsafe paths and leaves scene unchanged",async()=>{
+ const scene={children:[],add(x){this.children.push(x)},remove(x){this.children=this.children.filter(v=>v!==x)}};
+ await assert.rejects(renderRegisteredScene({THREE:{Group},GLTFLoader:Loader,scene,plan:{sourceRevision:1,objects:[{instanceId:"I",geometry:[{assetPath:"../secret.glb"}]}]}}),/unsafe/);
+ assert.equal(scene.children.length,0);
+});
