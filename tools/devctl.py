@@ -1,5 +1,5 @@
 """Read-only development graph CLI; Python 3.10+, no dependencies."""
-import argparse, json, re, hashlib, subprocess
+import argparse, json, re, hashlib, subprocess, os, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,13 +80,51 @@ def regression(before, after):
         if set(n["refs"])-set(m["refs"]): errors.append(k+" dependency removed")
     return errors
 
+def update_unit(root, key, expected, patch):
+    """Single-file atomic update; history lives in the same transaction."""
+    lock = root / "control/.devctl.lock"
+    fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    try:
+        os.close(fd)
+        nodes = load(root)
+        if key not in nodes: raise ValueError("unknown ID")
+        old = nodes[key]
+        if old.get("revision", 0) != expected: raise ValueError("revision conflict")
+        allowed = {"status","checks","artifacts","dependencies","dependsOnIds","sourceIds","parentId","evidenceCommit","fields","operations","transitions","layout","validation"}
+        if set(patch)-allowed: raise ValueError("unsupported patch keys")
+        new = {**old, **patch, "revision":expected+1}
+        new["history"] = old.get("history",[]) + [{"revision":expected+1,"changes":{k:{"before":old.get(k),"after":v} for k,v in patch.items()}}]
+        nodes[key] = new
+        errors = validate(nodes,root)
+        if errors: raise ValueError("; ".join(errors))
+        path = root / "control/design-units" / (old["sectionId"]+".json")
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["units"] = [new if n["id"]==key else n for n in data["units"]]
+        tmp = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",dir=path.parent,delete=False) as f:
+                tmp = Path(f.name)
+                json.dump(data,f,ensure_ascii=False,indent=2)
+                f.flush(); os.fsync(f.fileno())
+            os.replace(tmp,path)
+        finally:
+            if tmp and tmp.exists(): tmp.unlink()
+        return {"id":key,"revision":new["revision"]}
+    finally:
+        lock.unlink()
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["validate","next","impact","status","resume","snapshot","regression"])
+    p.add_argument("command", choices=["validate","next","impact","status","resume","snapshot","regression","update"])
     p.add_argument("id", nargs="?")
     p.add_argument("--baseline", type=Path)
+    p.add_argument("--patch", type=Path)
+    p.add_argument("--revision", type=int)
     p.add_argument("--root", type=Path, default=ROOT)
     a = p.parse_args()
+    if a.command == "update":
+        if not a.id or a.patch is None or a.revision is None: p.error("update requires ID --patch --revision")
+        print(json.dumps(update_unit(a.root,a.id,a.revision,json.loads(a.patch.read_text(encoding="utf-8"))),ensure_ascii=False)); return 0
     nodes = load(a.root)
     errors = validate(nodes,a.root)
     if errors:
