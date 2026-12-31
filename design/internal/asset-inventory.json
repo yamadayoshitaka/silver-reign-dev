@@ -91,14 +91,14 @@
     },
     {
       "path": "src/core/registry-store.mjs",
-      "blobSha": "c71e17c19417a82e8354a956b220829c01a64092",
+      "blobSha": "186d1c3496bc81ee0f21933c44e8671203a1b97b",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/registry-crud.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2096
+      "contentLength": 2994
     },
     {
       "path": "src/core/inventory-integrity.mjs",
@@ -154,14 +154,14 @@
     },
     {
       "path": "tests/registry-store.test.mjs",
-      "blobSha": "ae16d9f075acc5c3a75bc3eee55225d1b211f363",
+      "blobSha": "0f8bd14601892cc046a74d5910bd0c8a9434c019",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/registry-store.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3331
+      "contentLength": 4448
     },
     {
       "path": "tests/inventory-integrity.test.mjs",
@@ -819,8 +819,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registry-store.mjs",
       "exists": true,
-      "blobSha": "c71e17c19417a82e8354a956b220829c01a64092",
-      "version": 1,
+      "blobSha": "186d1c3496bc81ee0f21933c44e8671203a1b97b",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-009",
@@ -843,9 +843,15 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2096
+        "contentLength": 2994
       },
-      "changeHistory": []
+      "changeHistory": [
+        {
+          "date": "2027-01-01",
+          "reason": "DD-04 orphan lock recovery",
+          "blobSha": "186d1c3496bc81ee0f21933c44e8671203a1b97b"
+        }
+      ]
     },
     {
       "assetId": "FILE-011",
@@ -973,8 +979,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registry-store.test.mjs",
       "exists": true,
-      "blobSha": "ae16d9f075acc5c3a75bc3eee55225d1b211f363",
-      "version": 1,
+      "blobSha": "0f8bd14601892cc046a74d5910bd0c8a9434c019",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-010",
@@ -992,9 +998,15 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3331
+        "contentLength": 4448
       },
-      "changeHistory": []
+      "changeHistory": [
+        {
+          "date": "2027-01-01",
+          "reason": "DD-04 orphan lock recovery",
+          "blobSha": "0f8bd14601892cc046a74d5910bd0c8a9434c019"
+        }
+      ]
     },
     {
       "assetId": "FILE-017",
