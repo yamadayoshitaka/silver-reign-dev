@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 6,
+  "completed": 7,
   "total": 24,
-  "activeStep": 7,
+  "activeStep": 8,
   "approval": "pending",
   "evidence": [
     {
@@ -41,6 +41,12 @@
       "artifact": "design/common-ui.json + design/navigation.json + mock/index.html",
       "commit": "5f88b0188f386103b5282f1aaf54cdbc7fc68535",
       "note": "共通UI仕様と操作ID管理を追加。24遷移UI IDの一意性と参照一致を検証。ブラウザ実機試験・承認は未実施"
+    },
+    {
+      "step": 7,
+      "artifact": "design/world-management.json + design/screens.json + mock/index.html",
+      "commit": "bf0684fec4cb77f433e3913bc6e567ec002ec081",
+      "note": "世界・大陸・ステージ9画面、UI部品27件、階層導線と例外4種を設計。JSON参照整合性確認、実画面/保存は未実装"
     }
   ],
   "rules": [
