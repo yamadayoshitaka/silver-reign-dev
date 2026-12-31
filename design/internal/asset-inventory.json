@@ -91,5 +91,6 @@
     "never record sample paths as existing",
     "update paths and dependency links on every change",
     "verify file existence and current blob SHA before completion"
-  ]
+  ],
+  "lastVerification": "GitHub current default branch"
 }
