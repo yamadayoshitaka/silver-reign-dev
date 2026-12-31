@@ -23,3 +23,12 @@ test("rejects embedded traversal and dot-segments in registered GLB path",async(
   assert.equal(scene.children.length,0);
  }
 });
+
+test("registered PBR material is applied to loaded GLB meshes",async()=>{
+ const mesh={isMesh:true,material:null};
+ const THREE={Group:class{constructor(){this.position={set(){}};this.rotation={};this.children=[]}add(x){this.children.push(x)}},MeshStandardMaterial:class{constructor(props){Object.assign(this,props)}}};
+ const GLTFLoader=class{load(url,resolve){resolve({scene:{traverse(fn){fn(mesh)}}})}};
+ const scene={added:[],add(x){this.added.push(x)},remove(){}};
+ await renderRegisteredScene({THREE,GLTFLoader,scene,plan:{sourceRevision:1,objects:[{instanceId:"i",geometry:[{assetPath:"assets/models/registered.glb"}],materials:[{id:"M",pbr:{color:"#aabbcc",metalness:0.3,roughness:0.7}}]}]}});
+ assert.equal(mesh.material.color,"#aabbcc");assert.equal(mesh.material.metalness,0.3);assert.equal(mesh.material.roughness,0.7);
+});
