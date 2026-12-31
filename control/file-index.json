@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "path": "docs/design/00-file-contract.md",
+      "status": "defined"
+    },
+    {
+      "path": "control/checkpoint.json",
+      "status": "defined"
+    },
+    {
+      "path": "control/tasks.json",
+      "status": "defined"
+    },
+    {
+      "path": "control/design-index.json",
+      "status": "defined"
+    },
+    {
+      "path": "data/catalog/master-types.json",
+      "status": "defined"
+    },
+    {
+      "path": "schemas/change.schema.json",
+      "status": "defined"
+    },
+    {
+      "path": "control/file-index.json",
+      "status": "defined"
+    },
+    {
+      "path": "AGENTS.md",
+      "status": "defined"
+    },
+    {
+      "path": "README.md",
+      "status": "defined"
+    },
+    {
+      "path": "docs/design/DETAIL-DESIGN.md",
+      "status": "defined"
+    },
+    {
+      "path": "docs/CHECKPOINT.md",
+      "status": "defined"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "status": "defined"
+    },
+    {
+      "path": "docs/RESOURCE-MAP.md",
+      "status": "defined"
+    }
+  ],
+  "plannedDirectories": [
+    "schemas/masters/",
+    "data/masters/",
+    "data/worlds/",
+    "data/catalog/migrations/",
+    "control/changes/",
+    "assets/",
+    "core/",
+    "studio/",
+    "editor/",
+    "compiler/",
+    "runtime/",
+    "tools/",
+    "dist/"
+  ]
+}
