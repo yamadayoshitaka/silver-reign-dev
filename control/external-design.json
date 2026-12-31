@@ -4,7 +4,7 @@
   "drafts": 1,
   "approved": 0,
   "total": 19,
-  "svgCount": 12,
+  "svgCount": 13,
   "sections": [
     {
       "id": "EX-00",
@@ -102,8 +102,8 @@
       "status": "planned"
     }
   ],
-  "lastEvidenceCommit": "6309cff016c9ea16d34b2c9b7ab2b57b026bfd2b",
-  "next": "EX-01 ステージ一覧",
+  "lastEvidenceCommit": "d9c55004f3e02ac2ea65edc0ab7ad77db9d4da65",
+  "next": "EX-01 ステージ詳細",
   "reviewPending": [
     "EX-00 SVG実レンダリング未確認",
     "共通項目詳細レビュー",
@@ -113,7 +113,8 @@
     "EX-01-WORLD-EDIT 描画・承認",
     "EX-01-CONTINENT-LIST 描画・承認",
     "EX-01-CONTINENT-DETAIL 描画・承認",
-    "EX-01-CONTINENT-EDIT 描画・承認"
+    "EX-01-CONTINENT-EDIT 描画・承認",
+    "EX-01-STAGE-LIST 描画・承認"
   ],
   "rules": [
     "つ＝現在フェーズの実作業継続",
@@ -127,5 +128,5 @@
   "designUnitDirectory": "control/design-units/",
   "designUnitSchema": "schemas/design-unit.schema.json",
   "structuredDesignMigration": "in_progress",
-  "nextUnitId": "EX-01-STAGE-LIST"
+  "nextUnitId": "EX-01-STAGE-DETAIL"
 }
