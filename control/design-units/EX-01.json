@@ -186,24 +186,90 @@
       "id": "EX-01-WORLD-EDIT",
       "sectionId": "EX-01",
       "name": "WORLD-EDIT",
-      "status": "planned",
+      "status": "draft",
       "artifacts": [
         {
           "kind": "mock",
           "path": "mock/engine/worlds.js",
           "status": "created"
+        },
+        {
+          "kind": "svg",
+          "path": "docs/design/external/mockups/EX-01-world-edit.svg",
+          "status": "created"
+        },
+        {
+          "kind": "markdown",
+          "path": "docs/design/external/EX-01-world.md",
+          "status": "draft"
         }
       ],
       "checks": {
-        "layout": "pending",
-        "fields": "pending",
-        "operations": "pending",
-        "transitions": "pending",
-        "validation": "pending",
+        "layout": "draft",
+        "fields": "draft",
+        "operations": "draft",
+        "transitions": "draft",
+        "validation": "draft",
         "renderReview": "pending",
         "approval": "pending"
       },
-      "dependencies": []
+      "dependencies": [
+        "EX-00-EDIT",
+        "EX-00-CONFIRM",
+        "EX-01-WORLD-DETAIL"
+      ],
+      "layout": {
+        "desktop": "form",
+        "mobile": "stacked",
+        "sourceIds": [
+          "EX-00-EDIT"
+        ]
+      },
+      "fields": [
+        {
+          "id": "EX-01-WORLD-EDIT-UI-ID"
+        },
+        {
+          "id": "EX-01-WORLD-EDIT-UI-NAME"
+        },
+        {
+          "id": "EX-01-WORLD-EDIT-UI-DESCRIPTION"
+        },
+        {
+          "id": "EX-01-WORLD-EDIT-UI-REVISION"
+        }
+      ],
+      "operations": [
+        {
+          "id": "EX-01-WORLD-EDIT-FN-VALIDATE-SP-INPUT-001",
+          "rule": "必須・最大長・形式をスキーマで検証"
+        }
+      ],
+      "transitions": [
+        {
+          "id": "EX-01-WORLD-EDIT-TR-CONFIRM",
+          "targetId": "EX-00-CONFIRM"
+        },
+        {
+          "id": "EX-01-WORLD-EDIT-TR-CANCEL",
+          "targetId": "EX-01-WORLD-DETAIL"
+        }
+      ],
+      "validation": [
+        {
+          "id": "EX-01-WORLD-EDIT-SP-CONFLICT-001",
+          "rule": "版不一致で保存禁止"
+        },
+        {
+          "id": "EX-01-WORLD-EDIT-SP-ERROR-001",
+          "rule": "保存失敗時入力保持"
+        },
+        {
+          "id": "EX-01-WORLD-EDIT-SP-AUTH-001",
+          "rule": "権限不足時保存不可"
+        }
+      ],
+      "evidenceCommit": "16b202869faab987a150813fd5a55cca23b2a313"
     },
     {
       "id": "EX-01-CONTINENT-LIST",
