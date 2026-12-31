@@ -98,6 +98,45 @@
           "uiId": "EX-00-MENU-UI-BTN-GENERATOR",
           "actionId": "EX-00-MENU-ACT-SELECT-GENERATOR",
           "destination": "EX-05-GENERATOR"
+        },
+        {
+          "id": "EX-00-MENU-UI",
+          "label": "UI管理",
+          "target": "EX-06-UI-LIST",
+          "status": "planned",
+          "order": 6,
+          "requirementIds": [],
+          "navigation": "standalone-screen",
+          "approval": "pending",
+          "uiId": "EX-00-MENU-UI-BTN-UI",
+          "actionId": "EX-00-MENU-ACT-SELECT-UI",
+          "destination": "EX-06-UI-LIST"
+        },
+        {
+          "id": "EX-00-MENU-BINDINGS",
+          "label": "割り当て管理",
+          "target": "EX-07-BINDINGS-LIST",
+          "status": "planned",
+          "order": 7,
+          "requirementIds": [],
+          "navigation": "standalone-screen",
+          "approval": "pending",
+          "uiId": "EX-00-MENU-UI-BTN-BINDINGS",
+          "actionId": "EX-00-MENU-ACT-SELECT-BINDINGS",
+          "destination": "EX-07-BINDINGS-LIST"
+        },
+        {
+          "id": "EX-00-MENU-CHARACTERS",
+          "label": "キャラクター管理",
+          "target": "EX-08-CHARACTER-LIST",
+          "status": "planned",
+          "order": 8,
+          "requirementIds": [],
+          "navigation": "standalone-screen",
+          "approval": "pending",
+          "uiId": "EX-00-MENU-UI-BTN-CHARACTERS",
+          "actionId": "EX-00-MENU-ACT-SELECT-CHARACTERS",
+          "destination": "EX-08-CHARACTER-LIST"
         }
       ],
       "reviewNotes": [
