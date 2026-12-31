@@ -25,6 +25,29 @@ jobs:
           mkdir -p "$RUNNER_TEMP/walk3d-test"
           cp -a index.html mock prototype src data assets design "$RUNNER_TEMP/walk3d-test/"
           printf 'SILVER REIGN / dev-walk3d / isolated test build / %s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/walk3d-test/TEST-BUILD.txt"
+      - name: Verify packaged 2D and 3D entrypoints and imported sectors
+        env:
+          PACKAGE_DIR: ${{ runner.temp }}/walk3d-test
+        run: |
+          node --input-type=module <<'NODE'
+          import { existsSync, readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const root=process.env.PACKAGE_DIR;
+          for(const p of ['index.html','mock/index.html','prototype/data-driven/walk3d-test.html','data/migration/erindor-test-stage.json','data/migration/dev2-erindor/source-manifest.json']){
+            if(!existsSync(join(root,p)))throw Error('Missing package entrypoint: '+p);
+          }
+          const stage=JSON.parse(readFileSync(join(root,'data/migration/erindor-test-stage.json')));
+          const manifest=JSON.parse(readFileSync(join(root,'data/migration/dev2-erindor/source-manifest.json')));
+          for(const p of Object.values(stage.sourceFiles))if(!existsSync(join(root,p)))throw Error('Missing imported source: '+p);
+          const sectors=JSON.parse(readFileSync(join(root,stage.sourceFiles.sectors)));
+          if(sectors.sectors.length!==manifest.worldGeometry.columns*manifest.worldGeometry.rows)throw Error('Sector count mismatch');
+          console.log('Verified test package:',sectors.sectors.length,'sectors, 2D/3D entrypoints and source references');
+          NODE
+      - name: Include local preview instructions
+        env:
+          PACKAGE_DIR: ${{ runner.temp }}/walk3d-test
+        run: |
+          printf '%s\n' 'SILVER REIGN - isolated dev-walk3d test package' 'This is a static site, not an APK. Extract and serve over HTTP; opening index.html via file:// may block fetch.' 'Example: python3 -m http.server 8000 --directory .' 'Open http://localhost:8000/ on the serving device.' 'For Android, use an HTTP server reachable on your local network; no production Pages deployment is performed.' > "$PACKAGE_DIR/README-TEST.txt"
       - name: Upload test package without production deployment
         uses: actions/upload-artifact@v4
         with:
