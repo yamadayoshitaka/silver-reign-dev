@@ -1,0 +1,37 @@
+// Generic L1 terrain mesh and collider from registered saved 2D heightfields.
+// The exact Eryndor source heightfield must be imported separately; no fabricated geography.
+export function buildTerrainLayer1({baseMaster, heightfield, revision, policy = {}}) {
+  if (!baseMaster?.id || !Number.isInteger(revision) || revision < 0) throw new Error("Invalid base master or saved revision");
+  const {width, depth, heights, cellSizeMeters = 5, originX = 0, originZ = 0} = heightfield ?? {};
+  if (!Number.isInteger(width) || !Number.isInteger(depth) || width < 2 || depth < 2 || width * depth > 4_000_000) throw new Error("Invalid heightfield dimensions");
+  if (!Array.isArray(heights) || heights.length !== width * depth || !heights.every(Number.isFinite)) throw new Error("Invalid heightfield elevations");
+  if (!(cellSizeMeters > 0) || !Number.isFinite(cellSizeMeters) || !Number.isFinite(originX) || !Number.isFinite(originZ)) throw new Error("Invalid terrain scale");
+  const vertices = [], triangles = [];
+  for (let z = 0; z < depth; z++) for (let x = 0; x < width; x++) vertices.push([originX + x * cellSizeMeters, heights[z * width + x], originZ + z * cellSizeMeters]);
+  for (let z = 0; z < depth - 1; z++) for (let x = 0; x < width - 1; x++) {
+    const a = z * width + x, b = a + 1, c = a + width, d = c + 1;
+    triangles.push([a,c,b],[b,c,d]);
+  }
+  return {baseMasterId:baseMaster.id, revision, vertices, triangles,
+    collider:{type:"heightfield", width, depth, heights:[...heights], cellSizeMeters, originX, originZ},
+    physicsPolicyId:policy.physicsPolicyId ?? "PHYS-BASE-CHARACTER-CONTROLLER-V1"};
+}
+export function sampleTerrainHeight(collider,x,z) {
+  if (collider?.type !== "heightfield") throw new Error("Missing heightfield collider");
+  const {width,depth,heights,cellSizeMeters,originX,originZ} = collider;
+  const fx=(x-originX)/cellSizeMeters, fz=(z-originZ)/cellSizeMeters;
+  if (!Number.isFinite(fx)||!Number.isFinite(fz)||fx<0||fz<0||fx>width-1||fz>depth-1) return null;
+  const ix=Math.min(Math.floor(fx),width-2), iz=Math.min(Math.floor(fz),depth-2);
+  const tx=fx-ix,tz=fz-iz;
+  const a=heights[iz*width+ix],b=heights[iz*width+ix+1],c=heights[(iz+1)*width+ix],d=heights[(iz+1)*width+ix+1];
+  // Match the same diagonal as the rendered mesh, avoiding ground penetration from mismatched interpolation.
+  return tx+tz<=1 ? a+(b-a)*tx+(c-a)*tz : d+(c-d)*(1-tx)+(b-d)*(1-tz);
+}
+export function resolveGroundContact({collider,x,z,footY,skinWidth=0.02,maxSnapDown=0.2}) {
+  const groundY=sampleTerrainHeight(collider,x,z);
+  if(groundY===null) return {grounded:false,footY,reason:"outside-heightfield"};
+  if (![footY,skinWidth,maxSnapDown].every(Number.isFinite)||skinWidth<0||maxSnapDown<0) throw new Error("Invalid contact parameters");
+  if(footY<groundY+skinWidth) return {grounded:true,footY:groundY+skinWidth,penetrationResolved:true};
+  if(footY-groundY<=maxSnapDown+skinWidth) return {grounded:true,footY:groundY+skinWidth,penetrationResolved:false};
+  return {grounded:false,footY,reason:"airborne"};
+}
