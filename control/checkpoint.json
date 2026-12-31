@@ -2,19 +2,27 @@
   "schemaVersion": 1,
   "phase": "external-design",
   "status": "in_progress",
-  "next": "EX-01-WORLD-LIST 外部設計・画面SVG・仕様ID定義",
+  "next": "EX-01-WORLD-DETAIL 外部設計・SVG・仕様ID",
   "implementation": "not_started",
   "taskCount": null,
   "externalDesign": "control/external-design.json",
   "externalIndex": "docs/design/external/INDEX.md",
-  "lastEvidenceCommit": "b9f3cabf4eaba7d45bdc2966ad74e5536d3cfc5",
+  "lastEvidenceCommit": "7b6d0675c2f09d5c08df79e6a2e80aee08a32c99",
   "designCursor": "control/design-cursor.json",
   "designUnitDirectory": "control/design-units/",
   "designUnitSchema": "schemas/design-unit.schema.json",
   "structuredDesignMigration": "in_progress",
-  "nextUnitId": "EX-01-WORLD-LIST",
+  "nextUnitId": "EX-01-WORLD-DETAIL",
   "idContract": "docs/design/00-id-contract.md",
   "idContractStatus": "draft",
   "management": "control/management.json",
-  "managementVerificationRunId": 53010529286
+  "managementVerificationRunId": 53010529286,
+  "lastChanges": [
+    "世界一覧SVG・仕様10項目・構造化JSON登録"
+  ],
+  "unresolved": [
+    "世界一覧描画・承認未実施",
+    "残り8画面"
+  ],
+  "verification": "成果物コミット確認済み、CI未確認"
 }
