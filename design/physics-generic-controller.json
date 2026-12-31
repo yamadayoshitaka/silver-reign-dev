@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "status": "design-only-not-implemented",
+  "id": "PHYS-BASE-CHARACTER-CONTROLLER-V1",
+  "externalDesignIds": [
+    "EX-12-L1",
+    "EX-12-L3"
+  ],
+  "purpose": "Reusable collision-safe locomotion for character, NPC, enemy and moving actors on L1 terrain and registered L3 solid objects",
+  "geometry": {
+    "actorCollider": "capsule",
+    "worldColliders": "registered heightfield, convex, static mesh and primitives",
+    "contact": "sweep tests + penetration recovery + ground probing",
+    "groundNormal": "derive from actual contact geometry, never L2 normal maps"
+  },
+  "movementPipeline": [
+    "resolve actor collider and collision mask from registered masters",
+    "sweep requested displacement against L1/L3 colliders using continuous collision detection",
+    "project allowable movement onto contact plane; slide along walls",
+    "apply step-up/step-down constraints and ground snapping only when grounded",
+    "separate penetration along contact normal with bounded correction",
+    "classify grounded, airborne or sliding using contact normal and slope threshold",
+    "apply gravity and collision response, update authoritative transform"
+  ],
+  "parameters": {
+    "capsuleRadius": "actor master value",
+    "capsuleHeight": "actor master value",
+    "skinWidth": "actor master value",
+    "maxWalkableSlopeDegrees": "locomotion policy value",
+    "maxStepHeight": "locomotion policy value",
+    "groundSnapDistance": "locomotion policy value",
+    "gravity": "physics policy value",
+    "maxSubstepDistance": "physics policy value",
+    "collisionLayerMask": "actor policy value"
+  },
+  "invariants": [
+    "No collider penetrates terrain after physics step beyond approved epsilon",
+    "Slope behavior is based on contact normals and actual L1 geometry",
+    "Terrain geometry and collider share the same height/elevation source",
+    "Never teleport to terrain height during free fall or jump",
+    "Moving platforms and L3 solids use the same contact resolution contract",
+    "If terrain collision data is missing, fail safe; do not assume flat ground",
+    "Physics settings are data-driven but algorithms are shared code"
+  ],
+  "regressionTests": [
+    "ascending and descending slope without clipping",
+    "walkable slope versus sliding slope",
+    "wall collision and tangential sliding",
+    "step height limit",
+    "jump and land without ground snapping in air",
+    "high-speed movement tunnel prevention",
+    "L1 seam crossing without falling through",
+    "moving platform contact",
+    "L3 obstacle and assembly-part collision",
+    "2D saved revision yields deterministic collider placement"
+  ],
+  "verification": {
+    "implementation": false,
+    "automatedTests": false,
+    "ciRunId": null,
+    "deviceVerified": false
+  },
+  "releaseGate": "Not complete until implementation, acceptance, CI, and inventory evidence are verified"
+}
