@@ -6,6 +6,8 @@ on:
       - 'tests/**'
       - 'prototype/data-driven/**'
       - 'schemas/**'
+      - 'design/internal/asset-inventory.json'
+      - 'scripts/validate-internal-inventory.mjs'
       - '.github/workflows/data-driven-core-tests.yml'
   workflow_dispatch:
 permissions:
@@ -19,5 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify actual file paths and hashes in internal design
+        run: node scripts/validate-internal-inventory.mjs
       - name: Test data-driven CRUD and inventory
         run: node --test tests/inventory-integrity.test.mjs tests/registry-crud.test.mjs tests/registry-id-reuse.test.mjs tests/registry-store.test.mjs prototype/data-driven/stage-core.test.mjs
