@@ -49,7 +49,7 @@ test("orphaned process lock recovers after owner exits",async()=>{
  try{
   const path=join(dir,"registry.json");
   const url=new URL("../src/core/registry-store.mjs",import.meta.url).href;
-  const code=`import {withFileLock} from ${JSON.stringify(url)};await withFileLock(${JSON.stringify(path)},()=>new Promise(()=>{}));`;
+  const code=`import {withFileLock} from ${JSON.stringify(url)};await withFileLock(${JSON.stringify(path)},()=>new Promise(()=>setInterval(()=>{},1000)));`;
   const child=spawn(process.execPath,["--input-type=module","-e",code],{stdio:"ignore"});
   let locked=false;
   for(let i=0;i<100;i++){try{await stat(path+".lock/owner.json");locked=true;break}catch{await new Promise(r=>setTimeout(r,20))}}

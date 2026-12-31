@@ -91,14 +91,14 @@
     },
     {
       "path": "src/core/registry-store.mjs",
-      "blobSha": "186d1c3496bc81ee0f21933c44e8671203a1b97b",
+      "blobSha": "95eef819291303c486d4a691c02e9acf6f36afa0",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/registry-crud.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2994
+      "contentLength": 2905
     },
     {
       "path": "src/core/inventory-integrity.mjs",
@@ -154,14 +154,14 @@
     },
     {
       "path": "tests/registry-store.test.mjs",
-      "blobSha": "0f8bd14601892cc046a74d5910bd0c8a9434c019",
+      "blobSha": "c7d44754022e53887c5ac888398290755955d1e3",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/registry-store.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4448
+      "contentLength": 4470
     },
     {
       "path": "tests/inventory-integrity.test.mjs",
@@ -819,8 +819,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registry-store.mjs",
       "exists": true,
-      "blobSha": "186d1c3496bc81ee0f21933c44e8671203a1b97b",
-      "version": 2,
+      "blobSha": "95eef819291303c486d4a691c02e9acf6f36afa0",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-009",
@@ -843,13 +843,18 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2994
+        "contentLength": 2905
       },
       "changeHistory": [
         {
           "date": "2027-01-01",
           "reason": "DD-04 orphan lock recovery",
           "blobSha": "186d1c3496bc81ee0f21933c44e8671203a1b97b"
+        },
+        {
+          "date": "2027-01-01",
+          "reason": "CI regression fix: preserve unknown lock owner and keep child process alive",
+          "blobSha": "95eef819291303c486d4a691c02e9acf6f36afa0"
         }
       ]
     },
@@ -979,8 +984,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registry-store.test.mjs",
       "exists": true,
-      "blobSha": "0f8bd14601892cc046a74d5910bd0c8a9434c019",
-      "version": 2,
+      "blobSha": "c7d44754022e53887c5ac888398290755955d1e3",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-010",
@@ -998,13 +1003,18 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4448
+        "contentLength": 4470
       },
       "changeHistory": [
         {
           "date": "2027-01-01",
           "reason": "DD-04 orphan lock recovery",
           "blobSha": "0f8bd14601892cc046a74d5910bd0c8a9434c019"
+        },
+        {
+          "date": "2027-01-01",
+          "reason": "CI regression fix: preserve unknown lock owner and keep child process alive",
+          "blobSha": "c7d44754022e53887c5ac888398290755955d1e3"
         }
       ]
     },
