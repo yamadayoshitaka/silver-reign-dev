@@ -275,18 +275,92 @@
       "id": "EX-01-CONTINENT-LIST",
       "sectionId": "EX-01",
       "name": "CONTINENT-LIST",
-      "status": "planned",
-      "artifacts": [],
+      "status": "draft",
+      "artifacts": [
+        {
+          "kind": "svg",
+          "path": "docs/design/external/mockups/EX-01-continent-list.svg",
+          "status": "created"
+        },
+        {
+          "kind": "markdown",
+          "path": "docs/design/external/EX-01-world.md",
+          "status": "draft"
+        }
+      ],
       "checks": {
-        "layout": "pending",
-        "fields": "pending",
-        "operations": "pending",
-        "transitions": "pending",
-        "validation": "pending",
+        "layout": "draft",
+        "fields": "draft",
+        "operations": "draft",
+        "transitions": "draft",
+        "validation": "draft",
         "renderReview": "pending",
         "approval": "pending"
       },
-      "dependencies": []
+      "dependencies": [
+        "EX-00-LIST",
+        "EX-01-WORLD-DETAIL"
+      ],
+      "layout": {
+        "desktop": "table",
+        "mobile": "stacked",
+        "sourceIds": [
+          "EX-00-LIST"
+        ]
+      },
+      "fields": [
+        {
+          "id": "EX-01-CONTINENT-LIST-UI-WORLD-ID"
+        },
+        {
+          "id": "EX-01-CONTINENT-LIST-UI-ID"
+        },
+        {
+          "id": "EX-01-CONTINENT-LIST-UI-NAME"
+        },
+        {
+          "id": "EX-01-CONTINENT-LIST-UI-PLACEMENT"
+        }
+      ],
+      "operations": [
+        {
+          "id": "EX-01-CONTINENT-LIST-FN-SEARCH-SP-INPUT-001",
+          "rule": "親世界内でID・名称部分一致"
+        },
+        {
+          "id": "EX-01-CONTINENT-LIST-FN-PAGE-SP-NAV-001",
+          "rule": "検索変更時先頭、件数共通設定"
+        }
+      ],
+      "transitions": [
+        {
+          "id": "EX-01-CONTINENT-LIST-TR-WORLD",
+          "targetId": "EX-01-WORLD-DETAIL"
+        },
+        {
+          "id": "EX-01-CONTINENT-LIST-TR-DETAIL",
+          "targetId": "EX-01-CONTINENT-DETAIL"
+        },
+        {
+          "id": "EX-01-CONTINENT-LIST-TR-CREATE",
+          "targetId": "EX-01-CONTINENT-EDIT"
+        }
+      ],
+      "validation": [
+        {
+          "id": "EX-01-CONTINENT-LIST-SP-NOTFOUND-001",
+          "rule": "親世界なしは操作禁止"
+        },
+        {
+          "id": "EX-01-CONTINENT-LIST-SP-ERROR-001",
+          "rule": "0件と取得失敗を区別"
+        },
+        {
+          "id": "EX-01-CONTINENT-LIST-SP-AUTH-001",
+          "rule": "閲覧と追加の権限を分離"
+        }
+      ],
+      "evidenceCommit": "5e98904d1766686395c01763fbcb406784ac2aa3"
     },
     {
       "id": "EX-01-CONTINENT-DETAIL",
