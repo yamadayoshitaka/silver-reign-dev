@@ -6,10 +6,28 @@ ROOT = Path(__file__).resolve().parents[1]
 ID = re.compile(r"(?:[A-Z0-9]|%2D|%25)+(?:-(?:[A-Z0-9]|%2D|%25)+)+")
 DONE = {"verified", "approved"}
 
+def encode_segment(value):
+    if not isinstance(value,str) or not re.fullmatch(r"[A-Z0-9%-]+",value):
+        raise ValueError("invalid segment")
+    return value.replace("%","%25").replace("-","%2D")
+
+def decode_id(value):
+    if not ID.fullmatch(value): raise ValueError("invalid ID")
+    return [re.sub(r"%2D|%25",lambda m: "-" if m.group()=="%2D" else "%",s) for s in value.split("-")]
+
+def make_id(*segments):
+    if len(segments)<2: raise ValueError("at least two segments required")
+    return "-".join(encode_segment(s) for s in segments)
+
 def load(root):
     nodes = {}
     for path in sorted((root / "control/design-units").glob("*.json")):
-        for n in json.loads(path.read_text(encoding="utf-8"))["units"]:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data.get("schemaVersion") != 1 or data.get("sectionId") != path.stem:
+            raise ValueError("invalid section file: "+str(path))
+        for n in data["units"]:
+            if n.get("sectionId") != path.stem or not n["id"].startswith(path.stem+"-"):
+                raise ValueError("section mismatch: "+n["id"])
             key = n["id"]
             if key in nodes:
                 raise ValueError("duplicate: " + key)
@@ -23,6 +41,8 @@ def validate(nodes, root):
     errors = []
     for k,n in nodes.items():
         if not ID.fullmatch(k): errors.append("invalid ID: " + k)
+        if n.get("status") not in {"planned","in_progress","draft","verified","approved"}: errors.append(k+" invalid status")
+        if n.get("parentId") and not k.startswith(n["parentId"]+"-"): errors.append(k+" parent hierarchy mismatch")
         for d in refs(n):
             if d not in nodes: errors.append(k + " missing reference " + d)
         for a in n.get("artifacts", []):
