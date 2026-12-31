@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "status": "configured-not-device-verified",
+  "designId": "EX-01-GAMEPLAY-CONTROLS",
+  "scope": "gameplay-overlay",
+  "allowedControls": [
+    "movement-lever",
+    "attack-button"
+  ],
+  "environments": {
+    "test": {
+      "persist": true,
+      "storageKey": "silver-reign:ui:gameplay:test:v1",
+      "controls": {
+        "movementLever": {
+          "id": "UI-GAME-LEVER",
+          "enabled": true,
+          "anchor": "bottom-left",
+          "leftPercent": 12,
+          "bottomPercent": 12,
+          "diameterPx": 112,
+          "deadZone": 0.15,
+          "analog": true
+        },
+        "attackButton": {
+          "id": "UI-GAME-ATTACK",
+          "enabled": true,
+          "anchor": "bottom-right",
+          "rightPercent": 10,
+          "bottomPercent": 12,
+          "diameterPx": 76,
+          "actionId": "ACT-ATTACK"
+        }
+      }
+    },
+    "production": {
+      "persist": true,
+      "storageKey": "silver-reign:ui:gameplay:production:v1",
+      "controls": {
+        "movementLever": {
+          "id": "UI-GAME-LEVER",
+          "enabled": true,
+          "anchor": "bottom-left",
+          "leftPercent": 12,
+          "bottomPercent": 12,
+          "diameterPx": 112,
+          "deadZone": 0.15,
+          "analog": true
+        },
+        "attackButton": {
+          "id": "UI-GAME-ATTACK",
+          "enabled": true,
+          "anchor": "bottom-right",
+          "rightPercent": 10,
+          "bottomPercent": 12,
+          "diameterPx": 76,
+          "actionId": "ACT-ATTACK"
+        }
+      }
+    }
+  },
+  "rules": [
+    "Only movement lever and attack button are rendered; HP, radar and other HUD controls are not part of this scope",
+    "Test and production settings are persisted independently and cannot overwrite each other",
+    "Input position is clamped to safe viewport bounds; mobile touch and mouse/pointer supported",
+    "Lever outputs normalized movement vector and magnitude; attack outputs one press event",
+    "Configuration can be changed without per-screen code changes"
+  ],
+  "verification": {
+    "uiRuntimeIntegrated": false,
+    "deviceTested": false,
+    "ciPassed": false
+  }
+}
