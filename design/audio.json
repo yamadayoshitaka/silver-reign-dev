@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "approval": "pending",
+  "requirements": [
+    "REQ-005",
+    "REQ-009"
+  ],
+  "screens": [
+    {
+      "id": "EX-04-AUDIO-LIST",
+      "uiElements": [
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-INP-SEARCH",
+          "type": "INP",
+          "label": "音源検索",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-SEL-TYPE",
+          "type": "SEL",
+          "label": "種別",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-PNL-RESULTS",
+          "type": "PNL",
+          "label": "音源一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "label": "詳細へ",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "id": "EX-04-AUDIO-DETAIL",
+      "uiElements": [
+        {
+          "uiId": "EX-04-AUDIO-DETAIL-UI-PNL-METADATA",
+          "type": "PNL",
+          "label": "ライセンス・音源情報",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-DETAIL-UI-BTN-PREVIEW",
+          "type": "BTN",
+          "label": "試聴デモ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND",
+          "type": "BTN",
+          "label": "紐付け画面へ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-DETAIL-UI-TXT-STATUS",
+          "type": "TXT",
+          "label": "状態",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "id": "EX-04-AUDIO-BIND",
+      "uiElements": [
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-SEL-TARGET",
+          "type": "SEL",
+          "label": "紐付け先",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-SEL-AUDIO",
+          "type": "SEL",
+          "label": "登録音源",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-SEL-EVENT",
+          "type": "SEL",
+          "label": "再生イベント",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-INP-GAIN",
+          "type": "INP",
+          "label": "音量",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-BTN-SAVE",
+          "type": "BTN",
+          "label": "紐付け保存",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-TXT-ERROR",
+          "type": "TXT",
+          "label": "検証結果",
+          "approval": "pending"
+        }
+      ]
+    }
+  ],
+  "master": {
+    "entityId": "immutable audio master ID",
+    "fields": [
+      "id",
+      "name",
+      "type",
+      "assetRef",
+      "format",
+      "durationSeconds",
+      "licenseId",
+      "commercialUseAllowed",
+      "attribution",
+      "loopPoints",
+      "qualityStatus",
+      "version"
+    ],
+    "types": [
+      {
+        "id": "EX-14-AUDIO-TYPE-BGM",
+        "name": "BGM"
+      },
+      {
+        "id": "EX-14-AUDIO-TYPE-SFX",
+        "name": "効果音"
+      },
+      {
+        "id": "EX-14-AUDIO-TYPE-AMBIENT",
+        "name": "環境音"
+      },
+      {
+        "id": "EX-14-AUDIO-TYPE-VOICE",
+        "name": "音声"
+      }
+    ],
+    "licenseGate": "商用利用許諾とクレジット条件を確認し未確認音源を実ゲームに組み込まない"
+  },
+  "bindings": [
+    {
+      "id": "EX-14-BIND-STAGE-BGM",
+      "target": "registered stage ID",
+      "event": "stage-enter",
+      "audioType": "BGM",
+      "policy": "stage-scoped loop and transition"
+    },
+    {
+      "id": "EX-14-BIND-BUILDING-BGM",
+      "target": "registered building ID",
+      "event": "building-enter",
+      "audioType": "BGM",
+      "policy": "override stage BGM then restore on exit"
+    },
+    {
+      "id": "EX-14-BIND-ACTION-SFX",
+      "target": "registered action or material event ID",
+      "event": "action event",
+      "audioType": "SFX",
+      "policy": "sync to registered motion event"
+    },
+    {
+      "id": "EX-14-BIND-ENVIRONMENT",
+      "target": "registered environment area ID",
+      "event": "environment active",
+      "audioType": "AMBIENT",
+      "policy": "area-dependent ambience"
+    }
+  ],
+  "actions": [
+    {
+      "id": "EX-04-AUDIO-LIST-ACT-SEARCH",
+      "triggerUiId": "EX-04-AUDIO-LIST-UI-INP-SEARCH",
+      "effect": "filter registered audio entries"
+    },
+    {
+      "id": "EX-04-AUDIO-DETAIL-ACT-PREVIEW",
+      "triggerUiId": "EX-04-AUDIO-DETAIL-UI-BTN-PREVIEW",
+      "effect": "preview permitted registered asset; mock only shows metadata"
+    },
+    {
+      "id": "EX-04-AUDIO-BIND-ACT-SAVE",
+      "triggerUiId": "EX-04-AUDIO-BIND-UI-BTN-SAVE",
+      "effect": "validate registered target, audio, event and license before binding"
+    }
+  ],
+  "errors": [
+    {
+      "id": "EX-14-ERR-MISSING-AUDIO",
+      "behavior": "未登録音源を再生・紐付け禁止"
+    },
+    {
+      "id": "EX-14-ERR-LICENSE",
+      "behavior": "商用利用・帰属条件未確認なら使用禁止"
+    },
+    {
+      "id": "EX-14-ERR-MISSING-TARGET",
+      "behavior": "存在しないステージ・建物・アクションIDへの紐付け禁止"
+    },
+    {
+      "id": "EX-14-ERR-LOAD",
+      "behavior": "読み込み失敗は無音フォールバックとエラー通知、画面処理は継続"
+    },
+    {
+      "id": "EX-14-ERR-AUTOPLAY",
+      "behavior": "ブラウザ再生制限時はユーザー操作後に再試行"
+    }
+  ],
+  "mockData": [
+    {
+      "id": "DEMO-AUDIO-001",
+      "name": "森の環境音（設計用）",
+      "type": "AMBIENT",
+      "licenseStatus": "unverified",
+      "playable": false
+    },
+    {
+      "id": "DEMO-AUDIO-002",
+      "name": "ステージBGM（設計用）",
+      "type": "BGM",
+      "licenseStatus": "unverified",
+      "playable": false
+    }
+  ],
+  "acceptance": [
+    "ステージ・建物・アクションから音源マスタへの参照をIDで追跡可能",
+    "音源読み込み失敗時も画面操作可能",
+    "ライセンス未確認の音源を実再生しない",
+    "モックは実音源再生や永続紐付けを装わない"
+  ],
+  "limitations": "音源ファイル・BGM再生・永続保存・実ステージ接続は未実装"
+}
