@@ -18,7 +18,8 @@ jobs:
       - name: Verify navigation and source inventory
         run: |
           node --test tests/pages-entry.test.mjs
-          node scripts/audit-internal-inventory.mjs
+          node scripts/validate-internal-inventory.mjs
+          node scripts/audit-inventory-coverage.mjs
       - name: Assemble read-only test site
         run: |
           mkdir -p "$RUNNER_TEMP/walk3d-test"
