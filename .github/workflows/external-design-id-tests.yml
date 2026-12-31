@@ -1,0 +1,20 @@
+name: External design ID codec checks
+on:
+  push:
+    paths:
+      - 'design/id-codec.mjs'
+      - 'tests/id-codec.test.mjs'
+      - '.github/workflows/external-design-id-tests.yml'
+  workflow_dispatch:
+jobs:
+  id-codec:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run ID codec regression tests
+        run: node --test tests/id-codec.test.mjs
