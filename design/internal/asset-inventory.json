@@ -551,7 +551,7 @@
     },
     {
       "path": "index.html",
-      "blobSha": "197c18129f4de44e3bceb058543e19497e189333",
+      "blobSha": "f30602e3f4ea99014203db08eaa03790ec15540e",
       "exists": true,
       "kind": "ui",
       "references": [
@@ -560,18 +560,18 @@
         "prototype/data-driven/viewer.html"
       ],
       "verifiedBy": "GitHub create_blob",
-      "contentLength": 1945
+      "contentLength": 2620
     },
     {
       "path": "tests/pages-entry.test.mjs",
-      "blobSha": "3d6b6439c66ed6b01f4fd03cabec7e6775646fce",
+      "blobSha": "badd18b634a2493458ce2d9c646b9eb15ce7cbe3",
       "exists": true,
       "kind": "code",
       "references": [
         "index.html"
       ],
       "verifiedBy": "GitHub create_blob",
-      "contentLength": 1275
+      "contentLength": 1527
     },
     {
       "path": ".github/workflows/pages.yml",
@@ -2061,14 +2061,14 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "index.html",
       "exists": true,
-      "blobSha": "197c18129f4de44e3bceb058543e19497e189333",
-      "version": 3,
+      "blobSha": "f30602e3f4ea99014203db08eaa03790ec15540e",
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1945
+        "contentLength": 2620
       },
       "changeHistory": [
         {
@@ -2080,6 +2080,11 @@
           "date": "2027-01-01",
           "reason": "Five-menu navigation with external design IDs",
           "blobSha": "197c18129f4de44e3bceb058543e19497e189333"
+        },
+        {
+          "date": "2027-01-01",
+          "reason": "Render home navigation from external-design JSON rather than hardcoded menu labels",
+          "blobSha": "f30602e3f4ea99014203db08eaa03790ec15540e"
         }
       ]
     },
@@ -2089,14 +2094,14 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/pages-entry.test.mjs",
       "exists": true,
-      "blobSha": "3d6b6439c66ed6b01f4fd03cabec7e6775646fce",
-      "version": 3,
+      "blobSha": "badd18b634a2493458ce2d9c646b9eb15ce7cbe3",
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1275
+        "contentLength": 1527
       },
       "changeHistory": [
         {
@@ -2108,6 +2113,11 @@
           "date": "2027-01-01",
           "reason": "Five-menu navigation with external design IDs",
           "blobSha": "3d6b6439c66ed6b01f4fd03cabec7e6775646fce"
+        },
+        {
+          "date": "2027-01-01",
+          "reason": "Render home navigation from external-design JSON rather than hardcoded menu labels",
+          "blobSha": "badd18b634a2493458ce2d9c646b9eb15ce7cbe3"
         }
       ]
     },
