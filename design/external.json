@@ -330,5 +330,15 @@
     "checks": 9,
     "deviceTested": false,
     "approval": "pending"
+  },
+  "idTraceability": {
+    "path": "design/id-traceability.json",
+    "status": "draft-pending-review",
+    "approval": "pending"
+  },
+  "finalDesignAudit": {
+    "path": "design/final-design-audit.json",
+    "status": "static-traceability-reviewed-approval-pending",
+    "blockingGaps": 5
   }
 }
