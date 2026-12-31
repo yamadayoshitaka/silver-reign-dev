@@ -165,3 +165,24 @@ EX-01-WORLD-LISTから世界IDを受け取る。取得・権限判定は共通�
 |EX-01-STAGE-DETAIL-SP-ERROR-001|取得失敗|再試行可能、編集不可|
 |EX-01-STAGE-DETAIL-SP-AUTH-001|権限|閲覧・編集・削除権限を分離|
 検証：3階層ID整合、構成0件、未登録マスタ混入防止、参照削除制約、権限、取得失敗、スマホ幅。描画・承認は未実施。
+
+## EX-01-STAGE-EDIT ステージ編集（初稿）
+![ステージ編集](mockups/EX-01-stage-edit.svg)
+新規・既存編集で共通画面を使用。親世界ID・大陸IDは必須かつ変更不可。ステージIDは新規時に共通ID発行サービスで採番し、編集時は変更不可。ステージ構成（区画・配置）はEX-02の専用編集画面で扱い、本画面から直接更新しない。
+|仕様ID|項目・操作|仕様|
+|---|---|---|
+|EX-01-STAGE-EDIT-UI-WORLD-ID|親世界ID|必須・固定、存在と権限を確認|
+|EX-01-STAGE-EDIT-UI-CONTINENT-ID|親大陸ID|必須・固定、世界への所属を確認|
+|EX-01-STAGE-EDIT-UI-ID|ステージID|新規採番、編集時読取専用|
+|EX-01-STAGE-EDIT-UI-NAME|ステージ名|必須、空白のみ不可|
+|EX-01-STAGE-EDIT-UI-DESCRIPTION|説明|任意、最大長はスキーマ定義|
+|EX-01-STAGE-EDIT-UI-STATUS|状態|共通状態マスタ参照、許可遷移のみ|
+|EX-01-STAGE-EDIT-UI-REVISION|版|楽観ロックに使用|
+|EX-01-STAGE-EDIT-FN-VALIDATE-SP-INPUT-001|入力検証|必須・形式・最大長・親子整合・状態遷移|
+|EX-01-STAGE-EDIT-TR-CONFIRM|変更確認|差分・参照影響を表示、確定まで保存しない|
+|EX-01-STAGE-EDIT-TR-CANCEL|取消|入力破棄、元画面へ戻る|
+|EX-01-STAGE-EDIT-SP-NOTFOUND-001|親なし|世界・大陸の不整合や削除済みを区別|
+|EX-01-STAGE-EDIT-SP-CONFLICT-001|版競合|上書き禁止、再読込を案内|
+|EX-01-STAGE-EDIT-SP-ERROR-001|保存失敗|入力保持・再試行|
+|EX-01-STAGE-EDIT-SP-AUTH-001|権限|親大陸に対する編集権限必須|
+検証：新規・編集、3階層ID整合、空欄・長さ超過、状態不正遷移、取消、版競合、保存失敗、スマホ幅。描画・承認は未実施。
