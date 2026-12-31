@@ -1,6 +1,6 @@
-import unittest, tempfile, json
+import unittest, tempfile, json, os, socket
 from pathlib import Path
-from devctl import ready, impact, validate, regression, update_unit, resume_state, parallel_plan
+from devctl import ready, impact, validate, regression, update_unit, resume_state, parallel_plan, recover_lock
 def node(status="planned", deps=None):
     return {"status":status,"dependencies":deps or [],"artifacts":[]}
 class GraphTests(unittest.TestCase):
@@ -36,4 +36,11 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(batches[0]["ids"],["EX-A","EX-C"])
         self.assertEqual(batches[1]["ids"],["EX-B"])
         self.assertTrue(batches[2]["exclusive"])
+    def test_live_lock(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); (root/"control").mkdir()
+            lock=root/"control/.devctl.lock"
+            lock.write_text(json.dumps({"pid":os.getpid(),"host":socket.gethostname()}))
+            with self.assertRaises(ValueError): recover_lock(root)
+            self.assertTrue(lock.exists())
 if __name__ == "__main__": unittest.main()
