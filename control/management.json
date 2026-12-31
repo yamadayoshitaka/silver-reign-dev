@@ -47,6 +47,6 @@
       "status": "partial"
     }
   ],
-  "next": "実行検証、カーソル同期、ロック復旧、全体索引整合",
+  "next": "異常終了時ロック復旧、履歴強化、ID検証、実行テスト",
   "verification": "not_run"
 }
