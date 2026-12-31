@@ -5,42 +5,42 @@
   "startScreenId": "EX-00-MENU",
   "edges": [
     {
-      "id": "EX-00-MENU-NAV-01",
+      "id": "EX-00-MENU-NAV-WORLD",
       "from": "EX-00-MENU",
       "to": "EX-01-WORLD-LIST",
-      "triggerUiId": "EX-00-MENU-UI-BTN-01",
+      "triggerUiId": "EX-00-MENU-UI-BTN-WORLD",
       "status": "draft",
       "approval": "pending"
     },
     {
-      "id": "EX-00-MENU-NAV-02",
+      "id": "EX-00-MENU-NAV-OBJECTS",
       "from": "EX-00-MENU",
       "to": "EX-02-OBJECT-LIST",
-      "triggerUiId": "EX-00-MENU-UI-BTN-02",
+      "triggerUiId": "EX-00-MENU-UI-BTN-OBJECTS",
       "status": "draft",
       "approval": "pending"
     },
     {
-      "id": "EX-00-MENU-NAV-03",
+      "id": "EX-00-MENU-NAV-BUILDINGS",
       "from": "EX-00-MENU",
       "to": "EX-03-BUILDING-LIST",
-      "triggerUiId": "EX-00-MENU-UI-BTN-03",
+      "triggerUiId": "EX-00-MENU-UI-BTN-BUILDINGS",
       "status": "draft",
       "approval": "pending"
     },
     {
-      "id": "EX-00-MENU-NAV-04",
+      "id": "EX-00-MENU-NAV-AUDIO",
       "from": "EX-00-MENU",
       "to": "EX-04-AUDIO-LIST",
-      "triggerUiId": "EX-00-MENU-UI-BTN-04",
+      "triggerUiId": "EX-00-MENU-UI-BTN-AUDIO",
       "status": "draft",
       "approval": "pending"
     },
     {
-      "id": "EX-00-MENU-NAV-05",
+      "id": "EX-00-MENU-NAV-GENERATOR",
       "from": "EX-00-MENU",
       "to": "EX-05-GENERATOR",
-      "triggerUiId": "EX-00-MENU-UI-BTN-05",
+      "triggerUiId": "EX-00-MENU-UI-BTN-GENERATOR",
       "status": "draft",
       "approval": "pending"
     },
