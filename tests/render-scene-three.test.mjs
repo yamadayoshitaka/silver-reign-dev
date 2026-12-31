@@ -41,3 +41,12 @@ test("generated PBR resources are disposed exactly once",async()=>{
  const handle=await renderRegisteredScene({THREE,GLTFLoader,scene,plan:{sourceRevision:1,objects:[{instanceId:"i",geometry:[{assetPath:"assets/models/registered.glb"}],materials:[{id:"m",pbr:{}}]}]}});
  handle.dispose();handle.dispose();assert.equal(disposed,1);
 });
+
+test("partial GLB failure disposes created PBR resources and rolls back all scene roots",async()=>{
+ let disposed=0,loads=0,removed=0;
+ const THREE={Group:class{constructor(){this.position={set(){}};this.rotation={}}add(){}},MeshStandardMaterial:class{dispose(){disposed++}}};
+ const GLTFLoader=class{load(url,ok,progress,fail){loads++;if(loads===2)fail(Error("asset unavailable"));else ok({scene:{traverse(fn){fn({isMesh:true})}}})}};
+ const scene={add(){},remove(){removed++}};
+ await assert.rejects(renderRegisteredScene({THREE,GLTFLoader,scene,plan:{sourceRevision:1,objects:[{instanceId:"i",geometry:[{assetPath:"assets/models/one.glb"},{assetPath:"assets/models/two.glb"}],materials:[{id:"m",pbr:{}}]}]}}),/asset unavailable/);
+ assert.equal(disposed,1);assert.equal(removed,1);
+});
