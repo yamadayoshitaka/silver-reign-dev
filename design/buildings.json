@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "approval": "pending",
+  "requirements": [
+    "REQ-005",
+    "REQ-006",
+    "REQ-009"
+  ],
+  "screens": [
+    {
+      "id": "EX-03-BUILDING-LIST",
+      "uiElements": [
+        {
+          "uiId": "EX-03-BUILDING-LIST-UI-PNL-RESULTS",
+          "type": "PNL",
+          "label": "建造物一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-03-BUILDING-LIST-UI-INP-SEARCH",
+          "type": "INP",
+          "label": "建造物検索",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-03-BUILDING-LIST-UI-BTN-EDIT",
+          "type": "BTN",
+          "label": "編集",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "id": "EX-03-BUILDING-EDIT",
+      "uiElements": [
+        {
+          "uiId": "EX-03-BUILDING-EDIT-UI-INP-NAME",
+          "type": "INP",
+          "label": "建造物名",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-03-BUILDING-EDIT-UI-SEL-BASE",
+          "type": "SEL",
+          "label": "登録済みベース",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-03-BUILDING-EDIT-UI-PNL-PARTS",
+          "type": "PNL",
+          "label": "構成部品",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-03-BUILDING-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "label": "保存",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-03-BUILDING-EDIT-UI-BTN-ASSY",
+          "type": "BTN",
+          "label": "ASSY編集",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-03-BUILDING-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "label": "検証結果",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "id": "EX-03-ASSY-EDIT",
+      "uiElements": [
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-PNL-TREE",
+          "type": "PNL",
+          "label": "部品階層",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-SEL-PART",
+          "type": "SEL",
+          "label": "登録済み部品",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-INP-MASS",
+          "type": "INP",
+          "label": "質量",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-INP-JOINT",
+          "type": "INP",
+          "label": "接合設定",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-BTN-ADD",
+          "type": "BTN",
+          "label": "追加",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-BTN-REMOVE",
+          "type": "BTN",
+          "label": "削除",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "label": "保存",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "label": "検証結果",
+          "approval": "pending"
+        }
+      ]
+    }
+  ],
+  "entities": {
+    "building": {
+      "id": "immutable building master ID",
+      "baseObjectId": "registered base object ID",
+      "assemblyId": "registered assembly ID",
+      "qualityStatus": "pending/approved/rejected",
+      "version": "integer"
+    },
+    "assembly": {
+      "id": "immutable ASSY ID",
+      "rootPartId": "registered object/part ID",
+      "parts": "array of stable part instance IDs and registered part master IDs",
+      "connections": "parent-child edges with joint type, mass and material action refs",
+      "version": "integer"
+    }
+  },
+  "rules": [
+    "建造物は登録済みベース・部品・材質のみを参照",
+    "ASSY部品は各自の質量・当たり判定・材質アクションを参照可能",
+    "破壊単位は配置インスタンスではなく材質アクション。配置個体は状態を保持",
+    "接合と重力は部品単位で評価する設計とし、未登録モーションを暗黙生成しない",
+    "ASSY循環参照・孤立部品・重複部品インスタンスIDは禁止",
+    "品質未合格の建造物・ASSYは2D配置不可",
+    "2D保存が配置正本で3D直接配置は禁止"
+  ],
+  "actions": [
+    {
+      "id": "EX-03-BUILDING-EDIT-ACT-SAVE",
+      "triggerUiId": "EX-03-BUILDING-EDIT-UI-BTN-SAVE",
+      "effect": "validate registered base and assembly before versioned save"
+    },
+    {
+      "id": "EX-03-ASSY-EDIT-ACT-ADD",
+      "triggerUiId": "EX-03-ASSY-EDIT-UI-BTN-ADD",
+      "effect": "add registered part reference to draft"
+    },
+    {
+      "id": "EX-03-ASSY-EDIT-ACT-SAVE",
+      "triggerUiId": "EX-03-ASSY-EDIT-UI-BTN-SAVE",
+      "effect": "validate acyclic tree, part refs, joints and mass before save"
+    }
+  ],
+  "errors": [
+    {
+      "id": "EX-03-ERR-UNKNOWN-PART",
+      "behavior": "未登録部品参照を拒否"
+    },
+    {
+      "id": "EX-03-ERR-CYCLE",
+      "behavior": "循環参照を拒否"
+    },
+    {
+      "id": "EX-03-ERR-MASS",
+      "behavior": "負質量・無効値を拒否"
+    },
+    {
+      "id": "EX-03-ERR-QUALITY",
+      "behavior": "品質未合格の配置を拒否"
+    }
+  ],
+  "mockData": {
+    "buildings": [
+      {
+        "id": "DEMO-BUILDING-001",
+        "name": "デモ用見張り台",
+        "status": "mock-only"
+      }
+    ],
+    "parts": [
+      {
+        "id": "DEMO-PART-001",
+        "name": "柱（デモ）"
+      },
+      {
+        "id": "DEMO-PART-002",
+        "name": "屋根（デモ）"
+      }
+    ]
+  },
+  "limitations": "設計モック用仮データのみ。実マスタ保存、物理演算、破壊、3D生成は未実装"
+}
