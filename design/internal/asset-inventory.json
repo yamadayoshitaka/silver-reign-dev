@@ -82,12 +82,12 @@
     },
     {
       "path": "src/core/registry-crud.mjs",
-      "blobSha": "0684bec9ec681f353e7491781006e5505c199043",
+      "blobSha": "17a81b5f571670f2a832fde36375347a1d8401ec",
       "exists": true,
       "kind": "code",
       "references": [],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4336
+      "contentLength": 5431
     },
     {
       "path": "src/core/registry-store.mjs",
@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "91143997a83bae863b40c47fbb6c9441375ba249",
+      "blobSha": "1b3d63350fb11c2f3dc220556a476458eb99d7bc",
       "exists": true,
       "kind": "document",
       "references": [
@@ -184,11 +184,11 @@
         "tests/registry-store.test.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 992
+      "contentLength": 1022
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
-      "blobSha": "9aa7a2b86db5af149c5ffb57c0ba5a3b116ce3f4",
+      "blobSha": "aa07d6324a46124c8a3417b2bd3d4921c3cc8a05",
       "exists": true,
       "kind": "code",
       "references": [
@@ -196,7 +196,7 @@
         "src/core/registry-crud.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2100
+      "contentLength": 2180
     },
     {
       "path": "schemas/registry-record.schema.json",
@@ -226,6 +226,17 @@
       ],
       "verifiedBy": "GitHub fetch_file",
       "contentLength": 1333
+    },
+    {
+      "path": "tests/registry-shape.test.mjs",
+      "blobSha": "7c2befd1ff89ab248d94ca4f6faa95ca0bc03f98",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/core/registry-crud.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1237
     }
   ],
   "notVerified": [
@@ -418,7 +429,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registry-crud.mjs",
       "exists": true,
-      "blobSha": "0684bec9ec681f353e7491781006e5505c199043",
+      "blobSha": "17a81b5f571670f2a832fde36375347a1d8401ec",
       "version": 1,
       "dependencies": [],
       "dependents": [
@@ -446,12 +457,17 @@
           "targetId": "FILE-022",
           "relation": "imported-by",
           "required": true
+        },
+        {
+          "targetId": "FILE-023",
+          "relation": "imported-by",
+          "required": true
         }
       ],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4336
+        "contentLength": 5431
       },
       "changeHistory": []
     },
@@ -667,7 +683,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "91143997a83bae863b40c47fbb6c9441375ba249",
+      "blobSha": "1b3d63350fb11c2f3dc220556a476458eb99d7bc",
       "version": 1,
       "dependencies": [
         {
@@ -685,7 +701,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 992
+        "contentLength": 1022
       },
       "changeHistory": []
     },
@@ -695,7 +711,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registry-lifecycle.test.mjs",
       "exists": true,
-      "blobSha": "9aa7a2b86db5af149c5ffb57c0ba5a3b116ce3f4",
+      "blobSha": "aa07d6324a46124c8a3417b2bd3d4921c3cc8a05",
       "version": 1,
       "dependencies": [
         {
@@ -713,7 +729,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2100
+        "contentLength": 2180
       },
       "changeHistory": []
     },
@@ -771,6 +787,29 @@
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 1333
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-023",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/registry-shape.test.mjs",
+      "exists": true,
+      "blobSha": "7c2befd1ff89ab248d94ca4f6faa95ca0bc03f98",
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-009",
+          "relation": "imports",
+          "required": true
+        }
+      ],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1237
       },
       "changeHistory": []
     }
