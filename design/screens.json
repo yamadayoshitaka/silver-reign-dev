@@ -693,11 +693,15 @@
         "REQ-005",
         "REQ-009"
       ],
-      "status": "inventory-draft",
+      "status": "objects-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "filter",
+        "select",
+        "inspect-status"
+      ],
       "transitions": [
         {
           "transitionId": "EX-02-OBJECT-LIST-NAV-OPEN",
@@ -706,7 +710,34 @@
           "status": "draft"
         }
       ],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "uiElements": [
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-INP-SEARCH",
+          "type": "INP",
+          "label": "検索",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-SEL-CATEGORY",
+          "type": "SEL",
+          "label": "分類",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-PNL-RESULTS",
+          "type": "PNL",
+          "label": "登録済みオブジェクト一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "label": "詳細を開く",
+          "approval": "pending"
+        }
+      ],
+      "designRef": "design/objects.json"
     },
     {
       "id": "EX-02-OBJECT-DETAIL",
@@ -718,11 +749,14 @@
         "REQ-005",
         "REQ-009"
       ],
-      "status": "inventory-draft",
+      "status": "objects-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "read",
+        "inspect-master-links"
+      ],
       "transitions": [
         {
           "transitionId": "EX-02-OBJECT-DETAIL-NAV-EDIT",
@@ -737,7 +771,34 @@
           "status": "draft"
         }
       ],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "uiElements": [
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-PNL-SUMMARY",
+          "type": "PNL",
+          "label": "詳細",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-PNL-LINKS",
+          "type": "PNL",
+          "label": "材質・動作・音源の参照",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-BTN-EDIT",
+          "type": "BTN",
+          "label": "編集",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS",
+          "type": "BTN",
+          "label": "部品構成",
+          "approval": "pending"
+        }
+      ],
+      "designRef": "design/objects.json"
     },
     {
       "id": "EX-02-OBJECT-EDIT",
@@ -749,13 +810,62 @@
         "REQ-005",
         "REQ-009"
       ],
-      "status": "inventory-draft",
+      "status": "objects-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "validate",
+        "update-draft",
+        "submit-for-review"
+      ],
       "transitions": [],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "uiElements": [
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-INP-NAME",
+          "type": "INP",
+          "label": "名称",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-SEL-TYPE",
+          "type": "SEL",
+          "label": "種類",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-SEL-MATERIAL",
+          "type": "SEL",
+          "label": "材質マスタ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-SEL-ACTION",
+          "type": "SEL",
+          "label": "アクションマスタ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-SEL-AUDIO",
+          "type": "SEL",
+          "label": "音源マスタ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "label": "保存",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "label": "検証結果",
+          "approval": "pending"
+        }
+      ],
+      "designRef": "design/objects.json"
     },
     {
       "id": "EX-02-PARTS",
@@ -767,13 +877,43 @@
         "REQ-005",
         "REQ-009"
       ],
-      "status": "inventory-draft",
+      "status": "objects-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "inspect-assembly",
+        "link-components"
+      ],
       "transitions": [],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "uiElements": [
+        {
+          "uiId": "EX-02-PARTS-UI-PNL-PARTS",
+          "type": "PNL",
+          "label": "部品一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-PARTS-UI-BTN-ADD",
+          "type": "BTN",
+          "label": "部品追加",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-PARTS-UI-BTN-REMOVE",
+          "type": "BTN",
+          "label": "部品解除",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-PARTS-UI-TXT-STATUS",
+          "type": "TXT",
+          "label": "検証状態",
+          "approval": "pending"
+        }
+      ],
+      "designRef": "design/objects.json"
     },
     {
       "id": "EX-03-BUILDING-LIST",
