@@ -104,6 +104,10 @@
     {
       "path": "control/design-cursor.json",
       "status": "defined"
+    },
+    {
+      "path": "docs/design/00-id-contract.md",
+      "status": "defined"
     }
   ],
   "plannedDirectories": [
