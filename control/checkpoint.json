@@ -12,5 +12,7 @@
   "designUnitDirectory": "control/design-units/",
   "designUnitSchema": "schemas/design-unit.schema.json",
   "structuredDesignMigration": "in_progress",
-  "nextUnitId": "EX-01-WORLD-LIST"
+  "nextUnitId": "EX-01-WORLD-LIST",
+  "idContract": "docs/design/00-id-contract.md",
+  "idContractStatus": "draft"
 }
