@@ -47,6 +47,6 @@
       "status": "partial"
     }
   ],
-  "next": "異常終了時ロック復旧、履歴強化、ID検証、実行テスト",
+  "next": "階層ID・依存・JSON整合性強化、実行検証。ロック復旧は同一ホストの終了PIDのみ",
   "verification": "not_run"
 }
