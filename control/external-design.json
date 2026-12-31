@@ -116,5 +116,10 @@
     "旧環境変更禁止、マネキン制作別枠",
     "即時モード維持",
     "画面・メニュー・操作・遷移データ駆動"
-  ]
+  ],
+  "designCursor": "control/design-cursor.json",
+  "designUnitDirectory": "control/design-units/",
+  "designUnitSchema": "schemas/design-unit.schema.json",
+  "structuredDesignMigration": "in_progress",
+  "nextUnitId": "EX-01-WORLD-LIST"
 }
