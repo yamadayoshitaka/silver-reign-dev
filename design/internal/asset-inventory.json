@@ -406,12 +406,12 @@
     },
     {
       "path": "src/ui/registry-form.mjs",
-      "blobSha": "2aa171df85ffeb3cf5774a43fdb21e354ff45e07",
+      "blobSha": "a48abb731cd88669cc973b700d703a342131bd77",
       "exists": true,
       "kind": "code",
       "references": [],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3280
+      "contentLength": 3292
     },
     {
       "path": "tests/registry-form.test.mjs",
@@ -426,7 +426,7 @@
     },
     {
       "path": "src/ui/registry-controller.mjs",
-      "blobSha": "fe8f64d75ad34b061755b85c90ab75a693641c02",
+      "blobSha": "f3df19b0fddcae693590588e2fb30d1e0d3a4036",
       "exists": true,
       "kind": "code",
       "references": [
@@ -434,7 +434,7 @@
         "src/core/registry-crud.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2187
+      "contentLength": 2190
     },
     {
       "path": "tests/registry-controller.test.mjs",
@@ -1572,7 +1572,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/registry-form.mjs",
       "exists": true,
-      "blobSha": "2aa171df85ffeb3cf5774a43fdb21e354ff45e07",
+      "blobSha": "a48abb731cd88669cc973b700d703a342131bd77",
       "version": 1,
       "dependencies": [],
       "dependents": [
@@ -1590,7 +1590,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3280
+        "contentLength": 3292
       },
       "changeHistory": []
     },
@@ -1623,7 +1623,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/registry-controller.mjs",
       "exists": true,
-      "blobSha": "fe8f64d75ad34b061755b85c90ab75a693641c02",
+      "blobSha": "f3df19b0fddcae693590588e2fb30d1e0d3a4036",
       "version": 1,
       "dependencies": [
         {
@@ -1652,7 +1652,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2187
+        "contentLength": 2190
       },
       "changeHistory": []
     },
