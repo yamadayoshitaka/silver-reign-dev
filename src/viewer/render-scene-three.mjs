@@ -21,6 +21,7 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
     const gltf=await load(assetBaseUrl+path);
     if(object.materials?.length){
      const pbr=object.materials[0].pbr??{};
+     for(const key of ["metalness","roughness","opacity"])if(pbr[key]!==undefined&&(typeof pbr[key]!=="number"||!Number.isFinite(pbr[key])||pbr[key]<0||pbr[key]>1))throw Error("invalid registered PBR "+key);
      const material=new THREE.MeshStandardMaterial({
       ...(pbr.color!==undefined?{color:pbr.color}:{}),
       ...(pbr.metalness!==undefined?{metalness:pbr.metalness}:{}),
