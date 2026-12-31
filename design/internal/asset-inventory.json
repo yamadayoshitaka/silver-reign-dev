@@ -564,14 +564,14 @@
     },
     {
       "path": "tests/pages-entry.test.mjs",
-      "blobSha": "badd18b634a2493458ce2d9c646b9eb15ce7cbe3",
+      "blobSha": "7574b7faa7ad140794eddf97a28c2c73cfb16eda",
       "exists": true,
       "kind": "code",
       "references": [
         "index.html"
       ],
       "verifiedBy": "GitHub create_blob",
-      "contentLength": 1527
+      "contentLength": 1970
     },
     {
       "path": ".github/workflows/pages.yml",
@@ -590,8 +590,8 @@
       "kind": "ui",
       "references": [],
       "verifiedBy": "GitHub create_blob",
-      "blobSha": "bd88fcdfb0b905c4f4250a8dbd12418c3f4e81fc",
-      "contentLength": 21377
+      "blobSha": "ec6ac23c788ad8482353255c7bd69d20ac9ebddf",
+      "contentLength": 21431
     }
   ],
   "notVerified": [
@@ -2094,14 +2094,14 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/pages-entry.test.mjs",
       "exists": true,
-      "blobSha": "badd18b634a2493458ce2d9c646b9eb15ce7cbe3",
-      "version": 4,
+      "blobSha": "7574b7faa7ad140794eddf97a28c2c73cfb16eda",
+      "version": 5,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1527
+        "contentLength": 1970
       },
       "changeHistory": [
         {
@@ -2118,6 +2118,11 @@
           "date": "2027-01-01",
           "reason": "Render home navigation from external-design JSON rather than hardcoded menu labels",
           "blobSha": "badd18b634a2493458ce2d9c646b9eb15ce7cbe3"
+        },
+        {
+          "date": "2027-01-01",
+          "reason": "Open mock destination screen directly from Pages menu deep link",
+          "blobSha": "7574b7faa7ad140794eddf97a28c2c73cfb16eda"
         }
       ]
     },
@@ -2144,22 +2149,27 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock/index.html",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 21377
+        "contentLength": 21431
       },
       "changeHistory": [
         {
           "date": "2027-01-01",
           "reason": "Five-menu navigation with external design IDs",
           "blobSha": "bd88fcdfb0b905c4f4250a8dbd12418c3f4e81fc"
+        },
+        {
+          "date": "2027-01-01",
+          "reason": "Open mock destination screen directly from Pages menu deep link",
+          "blobSha": "ec6ac23c788ad8482353255c7bd69d20ac9ebddf"
         }
       ],
-      "blobSha": "bd88fcdfb0b905c4f4250a8dbd12418c3f4e81fc"
+      "blobSha": "ec6ac23c788ad8482353255c7bd69d20ac9ebddf"
     }
   ]
 }
