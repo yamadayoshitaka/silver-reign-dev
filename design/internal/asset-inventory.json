@@ -282,23 +282,23 @@
     },
     {
       "path": "src/viewer/render-scene-three.mjs",
-      "blobSha": "d6b3463914c3d6ef53fc2377857e9d48dee724ad",
+      "blobSha": "02a5056484c1e296a8ebd2ad63cefcbe187fb211",
       "exists": true,
       "kind": "code",
       "references": [],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1970
+      "contentLength": 2142
     },
     {
       "path": "tests/render-scene-three.test.mjs",
-      "blobSha": "b1f50accd1d9a5de04048c404da14a93fd7511d7",
+      "blobSha": "c2ab2b53ee299e6b2ebbeda7b284cdd389b78a50",
       "exists": true,
       "kind": "code",
       "references": [
         "src/viewer/render-scene-three.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2838
+      "contentLength": 3470
     },
     {
       "path": "src/viewer/load-saved-stage-scene.mjs",
@@ -1279,7 +1279,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/render-scene-three.mjs",
       "exists": true,
-      "blobSha": "d6b3463914c3d6ef53fc2377857e9d48dee724ad",
+      "blobSha": "02a5056484c1e296a8ebd2ad63cefcbe187fb211",
       "version": 1,
       "dependencies": [],
       "dependents": [
@@ -1302,7 +1302,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1970
+        "contentLength": 2142
       },
       "changeHistory": []
     },
@@ -1312,7 +1312,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/render-scene-three.test.mjs",
       "exists": true,
-      "blobSha": "b1f50accd1d9a5de04048c404da14a93fd7511d7",
+      "blobSha": "c2ab2b53ee299e6b2ebbeda7b284cdd389b78a50",
       "version": 1,
       "dependencies": [
         {
@@ -1325,7 +1325,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2838
+        "contentLength": 3470
       },
       "changeHistory": []
     },
