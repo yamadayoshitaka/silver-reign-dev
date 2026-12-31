@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "status": "design-proposed-not-implemented",
+  "approval": "user-direction-confirmed",
+  "externalDesignIds": [
+    "EX-12-L1",
+    "EX-12-L2",
+    "EX-12-L3",
+    "EX-01-MAP2D-EDIT",
+    "EX-01-MAP3D-PREVIEW"
+  ],
+  "architecture": {
+    "baseMaster": "Stable base master ID and registered layer references; no hard-coded terrain-specific rules",
+    "baseRuntime": "Shared optimizer and physics engine executes versioned policy records",
+    "sourceOfTruth": "Saved 2D stage revision; 3D is derived and read-only",
+    "layerOwnership": {
+      "L1": "terrain shape, support surface and ground collider",
+      "L2": "PBR material appearance and optional material-physics reference",
+      "L3": "object/assembly meshes, colliders, mass, joints and damage profiles"
+    }
+  },
+  "optimization": {
+    "policyMasterId": "OPT-MOBILE-HD-V1",
+    "configurationDriven": true,
+    "parameters": {
+      "nearTextureMax": 2048,
+      "midTextureMax": 1024,
+      "farTextureMax": 512,
+      "mipmaps": true,
+      "preferGpuCompression": "KTX2/Basis when supported",
+      "reuseTextureAndGeometryByAssetId": true,
+      "frustumCulling": true,
+      "occlusionCulling": "when validated",
+      "lodByDistance": true,
+      "instanceIdenticalMeshes": true,
+      "streamOnlyRequiredMaterials": true
+    },
+    "pipeline": [
+      "resolve approved registered assets and referenced policy",
+      "validate real paths, license, dimensions and material slots",
+      "derive LOD and texture variants in build process; keep source asset unchanged",
+      "deduplicate materials and meshes by stable asset hash",
+      "emit versioned manifest keyed by stage revision and policy version",
+      "benchmark actual GPU memory, frame time and visual seams; fail quality gate if outside approved budget"
+    ],
+    "limits": "Texture thresholds are initial targets, not proof of Pixel 8a performance"
+  },
+  "collision": {
+    "policyMasterId": "PHYS-BASE-V1",
+    "configurationDriven": true,
+    "ownership": "Common base runtime resolves L1 ground and L3 component collider masters; base does not replace collider geometry",
+    "colliderShapes": [
+      "box",
+      "sphere",
+      "capsule",
+      "convex-hull",
+      "static-triangle-mesh",
+      "heightfield"
+    ],
+    "rules": [
+      "Collider references are required for solid registered objects; decorative non-solid objects explicitly opt out",
+      "Static terrain heightfield and support surface originate from L1; do not infer collision from L2 textures",
+      "L3 registered master defines collider shapes; stage instance provides transform",
+      "ASSY part colliders, mass, material and joints are individually registered; aggregate contacts in shared physics engine",
+      "Mass, friction, restitution, break threshold and gravity scale come from versioned material/physics policies",
+      "Broadphase uses spatial partitioning; narrowphase uses registered shapes; apply collision masks/layers",
+      "Destruction updates collider state and dependent assembly constraints deterministically",
+      "Never auto-accept unapproved, missing or dangling references"
+    ],
+    "testGates": [
+      "L1 terrain slope and seam collision regression",
+      "L3 solid/non-solid and collider transform regression",
+      "ASSY component mass, joint and destruction regression",
+      "2D revision and physics scene determinism",
+      "Pixel 8a performance and memory benchmark"
+    ]
+  },
+  "releaseGate": "Design record only; no runtime or quality completion credit"
+}
