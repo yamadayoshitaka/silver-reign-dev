@@ -11,9 +11,12 @@ export function buildSceneRenderPlan(scene,registry){
   if(!record||record.kind!==expected)fail("MISSING_MASTER",id);
   return record;
  };
+ const instanceIds=new Set();
  const objects=(scene.objects??[]).map(p=>{
   const object=resolveMaster(p.masterId,"object");
-  if(typeof p.instanceId!=="string"||!p.instanceId)fail("INVALID_INSTANCE","instance ID required");
+  if(typeof p.instanceId!=="string"||!p.instanceId||instanceIds.has(p.instanceId))fail("INVALID_INSTANCE","unique instance ID required");
+  instanceIds.add(p.instanceId);
+  if(!p.transform||!["x","z","rotation","elevation"].every(k=>typeof p.transform[k]==="number"&&Number.isFinite(p.transform[k])))fail("INVALID_TRANSFORM","finite saved transform required");
   if(object.qualityStatus!=="approved")fail("UNAPPROVED_MASTER",object.id);
   const refs=(object.references??[]).map(r=>records.get(typeof r==="string"?r:r.targetId));
   if(refs.some(x=>!x))fail("BROKEN_REFERENCE",object.id);
