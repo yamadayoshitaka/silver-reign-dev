@@ -4,7 +4,7 @@
   "drafts": 1,
   "approved": 0,
   "total": 19,
-  "svgCount": 6,
+  "svgCount": 7,
   "sections": [
     {
       "id": "EX-00",
@@ -102,12 +102,13 @@
       "status": "planned"
     }
   ],
-  "lastEvidenceCommit": "b9f3cabf4eaba7d45bdc2966ad74e5536d3cfc5",
-  "next": "EX-01 世界管理：世界・大陸・ステージ一覧/詳細/編集の個別SVG、遷移、項目・操作・検証仕様を作成",
+  "lastEvidenceCommit": "7b6d0675c2f09d5c08df79e6a2e80aee08a32c99",
+  "next": "EX-01 世界詳細",
   "reviewPending": [
     "EX-00 SVG実レンダリング未確認",
     "共通項目詳細レビュー",
-    "全画面整合性監査"
+    "全画面整合性監査",
+    "EX-01-WORLD-LIST 描画・承認"
   ],
   "rules": [
     "つ＝現在フェーズの実作業継続",
@@ -121,5 +122,5 @@
   "designUnitDirectory": "control/design-units/",
   "designUnitSchema": "schemas/design-unit.schema.json",
   "structuredDesignMigration": "in_progress",
-  "nextUnitId": "EX-01-WORLD-LIST"
+  "nextUnitId": "EX-01-WORLD-DETAIL"
 }
