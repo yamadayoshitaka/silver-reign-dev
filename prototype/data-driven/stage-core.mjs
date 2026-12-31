@@ -14,9 +14,13 @@ export function validateStage(stage, masters) {
       || !Array.isArray(stage.cells) || !Array.isArray(stage.placements))
     fail("MAP2D-ERR-INVALID", "invalid stage contract");
   const ids = new Set();
+  const cells = new Set();
   for (const cell of stage.cells) {
     if (!cell || !finite(cell.x) || !finite(cell.z) || typeof cell.baseId !== "string")
       fail("MAP2D-ERR-INVALID", "invalid cell");
+    const cellKey = JSON.stringify([cell.x, cell.z]);
+    if (cells.has(cellKey)) fail("MAP2D-ERR-INVALID", "duplicate terrain cell");
+    cells.add(cellKey);
     if (!own(masters.terrain ?? {}, cell.baseId))
       fail("MAP2D-ERR-UNREGISTERED", "unknown terrain master: " + cell.baseId);
   }
