@@ -57,13 +57,13 @@
     "src/core/terrain-layer1.mjs",
     "src/core/event-dispatcher.mjs"
   ],
-  "notes": "Test-only L1 actual Chromium walking verified. Exact P245 head archive verified. Separate optional R53 inspection body and actual motion test pending CI; never substitute P245. No production release.",
+  "notes": "Test-only L1 actual Chromium walking and optional DEV2 R53 skinned idle/walk/attack verified. Exact P245 head source archived; full P245 body/rig unresolved. No formal replacement or production release.",
   "workItemLedger": "design/internal/walk3d-work-items.json",
   "lastVerifiedCI": {
-    "runId": 53034036440,
-    "commitSha": "d2663e1602a35020b552a5f0ea3a6752829e20ab",
+    "runId": 53034704524,
+    "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
     "result": "success",
-    "browserRunId": 53034036431,
+    "browserRunId": 53034704471,
     "browserResult": "success"
   }
 }

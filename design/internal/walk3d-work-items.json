@@ -24,10 +24,10 @@
         "ciRunId": 53033150885,
         "result": "success",
         "latestCoverage": {
-          "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
-          "ciRunId": 53033748026,
-          "registered": 134,
-          "scope": 134
+          "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
+          "ciRunId": 53034704524,
+          "registered": 139,
+          "scope": 139
         }
       }
     },
@@ -273,68 +273,122 @@
           "data/migration/dev2-character-audio/source-manifest.json",
           "assets/migration/dev2-character-audio/commander-female_P245_ACTION_REVIEW.glb"
         ],
-        "inventoryRecordIds": [],
-        "notes": "Exact head source archive, not a full character. No skin or locomotion clips, no approval or completion credit."
+        "inventoryRecordIds": [
+          "FILE-089",
+          "FILE-135"
+        ],
+        "notes": "Exact head source archive, not a full character. No skin or locomotion clips, no approval or completion credit.",
+        "inspectionVerification": {
+          "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
+          "coreCiRunId": 53034704524,
+          "browserCiRunId": 53034704471,
+          "result": "success",
+          "scope": "P245 face source hash and R53 optional skinned test motion; full P245 body unresolved"
+        }
       }
     },
     {
       "id": "WALK-15",
       "title": "骨格・スキニングの検証",
       "acceptance": "実GLBと骨格名、ウェイト・関節可動",
-      "status": "inspection-only-adapter-pending-actual-ci; formal-P245-pending",
+      "status": "inspection-test-verified-formal-P245-pending",
       "evidence": {
         "paths": [
           "design/walk3d-inspection-character.json",
           "src/viewer/registered-walk-character.mjs",
           "tests/registered-walk-character.test.mjs"
         ],
-        "inventoryRecordIds": [],
-        "notes": "Independent DEV2 R53 inspection-only model. P245 full body not supplied; formal completion not counted."
+        "inventoryRecordIds": [
+          "FILE-137",
+          "FILE-138",
+          "FILE-139"
+        ],
+        "notes": "Independent DEV2 R53 inspection-only model. P245 full body not supplied; formal completion not counted.",
+        "inspectionVerification": {
+          "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
+          "coreCiRunId": 53034704524,
+          "browserCiRunId": 53034704471,
+          "result": "success",
+          "scope": "P245 face source hash and R53 optional skinned test motion; full P245 body unresolved"
+        }
       }
     },
     {
       "id": "WALK-16",
       "title": "待機・歩行クリップ登録",
       "acceptance": "実モーションと共通マスタの参照整合性",
-      "status": "inspection-only-adapter-pending-actual-ci; formal-P245-pending",
+      "status": "inspection-test-verified-formal-P245-pending",
       "evidence": {
         "paths": [
           "design/walk3d-inspection-character.json",
           "src/viewer/registered-walk-character.mjs",
           "tests/registered-walk-character.test.mjs"
         ],
-        "inventoryRecordIds": [],
-        "notes": "Independent DEV2 R53 inspection-only model. P245 full body not supplied; formal completion not counted."
+        "inventoryRecordIds": [
+          "FILE-137",
+          "FILE-138",
+          "FILE-139"
+        ],
+        "notes": "Independent DEV2 R53 inspection-only model. P245 full body not supplied; formal completion not counted.",
+        "inspectionVerification": {
+          "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
+          "coreCiRunId": 53034704524,
+          "browserCiRunId": 53034704471,
+          "result": "success",
+          "scope": "P245 face source hash and R53 optional skinned test motion; full P245 body unresolved"
+        }
       }
     },
     {
       "id": "WALK-17",
       "title": "アクションイベントで人物を駆動",
       "acceptance": "歩行・待機と入力、状態遷移、足滑り確認",
-      "status": "inspection-only-adapter-pending-actual-ci; formal-P245-pending",
+      "status": "inspection-test-verified-formal-P245-pending",
       "evidence": {
         "paths": [
           "design/walk3d-inspection-character.json",
           "src/viewer/registered-walk-character.mjs",
           "tests/registered-walk-character.test.mjs"
         ],
-        "inventoryRecordIds": [],
-        "notes": "Independent DEV2 R53 inspection-only model. P245 full body not supplied; formal completion not counted."
+        "inventoryRecordIds": [
+          "FILE-137",
+          "FILE-138",
+          "FILE-139"
+        ],
+        "notes": "Independent DEV2 R53 inspection-only model. P245 full body not supplied; formal completion not counted.",
+        "inspectionVerification": {
+          "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
+          "coreCiRunId": 53034704524,
+          "browserCiRunId": 53034704471,
+          "result": "success",
+          "scope": "P245 face source hash and R53 optional skinned test motion; full P245 body unresolved"
+        }
       }
     },
     {
       "id": "WALK-18",
       "title": "攻撃クリップと攻撃ボタン",
       "acceptance": "実クリップ再生、歩行中動作、登録イベント",
-      "status": "inspection-only-adapter-pending-actual-ci; formal-P245-pending",
+      "status": "inspection-test-verified-formal-P245-pending",
       "evidence": {
         "paths": [
           "design/walk3d-inspection-character.json",
           "src/viewer/registered-walk-character.mjs",
           "tests/registered-walk-character.test.mjs"
         ],
-        "inventoryRecordIds": [],
-        "notes": "Independent DEV2 R53 inspection-only model. P245 full body not supplied; formal completion not counted."
+        "inventoryRecordIds": [
+          "FILE-137",
+          "FILE-138",
+          "FILE-139"
+        ],
+        "notes": "Independent DEV2 R53 inspection-only model. P245 full body not supplied; formal completion not counted.",
+        "inspectionVerification": {
+          "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
+          "coreCiRunId": 53034704524,
+          "browserCiRunId": 53034704471,
+          "result": "success",
+          "scope": "P245 face source hash and R53 optional skinned test motion; full P245 body unresolved"
+        }
       }
     },
     {
@@ -417,6 +471,28 @@
       "commitSha": "d2663e1602a35020b552a5f0ea3a6752829e20ab",
       "result": "success",
       "scope": "finalized initial L1 test snapshot and additional actual source terrain regression"
+    },
+    {
+      "runId": 53034704524,
+      "browserRunId": 53034704471,
+      "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
+      "result": "success",
+      "scope": "120 core tests; actual WebGL + inspection-only R53 skinned idle/walk/attack, P245 face raw blob archived"
     }
-  ]
+  ],
+  "inspectionSubgates": {
+    "status": "success-test-only",
+    "characterId": "CHAR-DEV2-R53-INSPECTION-ONLY",
+    "modelBlobSha": "a7be1ba9c0f8f9f20e2a1d6bccb0d94206257520",
+    "actualClips": [
+      "idle",
+      "walk",
+      "slash_down"
+    ],
+    "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
+    "coreCiRunId": 53034704524,
+    "browserCiRunId": 53034704471,
+    "formalP245ProgressCredit": 0,
+    "reason": "Separate non-P245 original DEV2 inspection body, not formally approved or device tested."
+  }
 }

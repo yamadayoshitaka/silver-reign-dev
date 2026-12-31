@@ -15,9 +15,9 @@
       "status": "in-progress",
       "dependsOn": [],
       "evidence": {
-        "commit": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
-        "tests": "134/134 tracked files validated; recorded reverse graph and screen IDs pass; exhaustive functional/data dependency audit remains",
-        "ciRunId": 53033748026,
+        "commit": "18233a51f51508b3ed07e773249a2fdc966853d7",
+        "tests": "139/139 tracked files validated; recorded reverse graph and screen IDs pass; exhaustive functional/data dependency audit remains",
+        "ciRunId": 53034704524,
         "inventoryRecordIds": [
           "FILE-013",
           "FILE-055"
@@ -30,14 +30,14 @@
       "title": "内部データ台帳正本",
       "acceptance": "資産・マスタ・インスタンス台帳JSONと実パス検証規則を構築",
       "inventoryRequired": "各レコードのID/種別/実パス/参照/版/変更履歴",
-      "status": "not-started",
+      "status": "in-progress",
       "dependsOn": [
         "DD-01"
       ],
       "evidence": {
-        "commit": null,
-        "tests": null,
-        "ciRunId": null,
+        "commit": "18233a51f51508b3ed07e773249a2fdc966853d7",
+        "tests": "139 file records; source asset/migration provenance and CI recorded; full formal asset/master/instance registry still pending",
+        "ciRunId": 53034704524,
         "inventoryRecordIds": []
       }
     },
