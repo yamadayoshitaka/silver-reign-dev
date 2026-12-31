@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 21,
+  "completed": 22,
   "total": 24,
-  "activeStep": 22,
+  "activeStep": 23,
   "approval": "pending",
   "evidence": [
     {
@@ -131,6 +131,12 @@
       "artifact": "mock/index.html + design/mobile-usability-audit.json",
       "commit": "3fd75c47568049d2a5a563aa815c01a50015b861",
       "note": "レスポンシブCSS、44pxタッチ領域、長文折返し、フォーカス表示、未保存離脱確認を実装。静的9/9確認。実機・ブラウザの表示と操作性は未検証"
+    },
+    {
+      "step": 22,
+      "artifact": "design/id-traceability.json + design/final-design-audit.json",
+      "commit": "75036eada788558f004b6ffc213bea3414ac1d11",
+      "note": "画面25・UI120・遷移24・要件12の静的参照監査合格。ID依存契約を追加。正式メニュー未承認、SPEC採番不足、エスケープ規則未承認、実操作/CI未検証、旧DEV2範囲差分の5課題は保留"
     }
   ],
   "rules": [
