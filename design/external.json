@@ -18,7 +18,7 @@
     {
       "id": "EX-00-MENU",
       "name": "開発メニュー",
-      "status": "draft",
+      "status": "menu-proposal",
       "mock": "mock/index.html",
       "approval": "pending",
       "items": [
@@ -26,32 +26,69 @@
           "id": "EX-00-MENU-WORLD",
           "label": "世界管理",
           "target": "EX-01-WORLD",
-          "status": "planned"
+          "status": "planned",
+          "order": 1,
+          "requirementIds": [
+            "REQ-003",
+            "REQ-004"
+          ],
+          "navigation": "pending-screen-design",
+          "approval": "pending"
         },
         {
           "id": "EX-00-MENU-OBJECTS",
           "label": "オブジェクト一覧",
           "target": "EX-02-OBJECTS",
-          "status": "planned"
+          "status": "planned",
+          "order": 2,
+          "requirementIds": [
+            "REQ-005",
+            "REQ-009"
+          ],
+          "navigation": "pending-screen-design",
+          "approval": "pending"
         },
         {
           "id": "EX-00-MENU-BUILDINGS",
           "label": "建造物スタジオ",
           "target": "EX-03-BUILDINGS",
-          "status": "planned"
+          "status": "planned",
+          "order": 3,
+          "requirementIds": [
+            "REQ-006"
+          ],
+          "navigation": "pending-screen-design",
+          "approval": "pending"
         },
         {
           "id": "EX-00-MENU-AUDIO",
           "label": "音源管理Studio",
           "target": "EX-04-AUDIO",
-          "status": "planned"
+          "status": "planned",
+          "order": 4,
+          "requirementIds": [
+            "REQ-007"
+          ],
+          "navigation": "pending-screen-design",
+          "approval": "pending"
         },
         {
           "id": "EX-00-MENU-GENERATOR",
           "label": "共通3D生成スタジオ",
           "target": "EX-05-GENERATOR",
-          "status": "planned"
+          "status": "planned",
+          "order": 5,
+          "requirementIds": [
+            "REQ-008"
+          ],
+          "navigation": "pending-screen-design",
+          "approval": "pending"
         }
+      ],
+      "reviewNotes": [
+        "メニュー5項目は現時点の候補。初期壁打ちとの完全照合未了",
+        "項目順序・名称・画面遷移は未承認",
+        "各項目を選択すると外部設計IDと要件IDを表示するモックを先行作成"
       ]
     }
   ],
