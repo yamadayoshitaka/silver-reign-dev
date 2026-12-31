@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "yamadayoshitaka/hai-gin-rpg",
+  "sourceReadOnly": true,
+  "sourceRefs": [
+    {
+      "ref": "dev2-objects",
+      "commit": "17004b6ac882340f3015f41182e2df24be8df4bd",
+      "role": "object registry and candidate discovery"
+    },
+    {
+      "ref": "dev2",
+      "commit": "8b5e61d4a1d666e6760ead6352ba95ca0b3680f3",
+      "role": "integrated DEV2 comparison"
+    }
+  ],
+  "policy": {
+    "preserveSource": true,
+    "preserveElindor": true,
+    "allowRuntimeSourceReference": false,
+    "defaultClassification": "quality-pending",
+    "requireLicenseVerification": true,
+    "requireDependencyVerification": true,
+    "requireQualityApproval": true,
+    "forbidPlacementUntilApproved": true,
+    "deleteReferencedAssets": false
+  },
+  "sourceRegistries": [
+    {
+      "path": "dev2/objects/registry.json",
+      "ref": "dev2-objects",
+      "status": "located",
+      "sourceMasterPath": "data/map-studio/objects.json",
+      "sourceMasterBlob": "5f9d85f9ed63ddab5dcf2d5921d42e053b2517e2"
+    }
+  ],
+  "idMappings": [],
+  "candidates": [
+    {
+      "oldId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "newId": null,
+      "sourceRef": "dev2-objects",
+      "sourceRegistry": "dev2/objects/registry.json",
+      "sourcePath": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/candidate.glb",
+      "classification": "quality-pending",
+      "qualityEvidence": "source registry marks approved=false and photorealApproved=false",
+      "license": "unverified",
+      "copied": false,
+      "placementAllowed": false
+    }
+  ],
+  "audit": {
+    "status": "partial",
+    "note": "No source binaries copied; no candidate approved; branch and registry checks only."
+  }
+}
