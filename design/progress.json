@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 2,
+  "completed": 3,
   "total": 24,
-  "activeStep": 3,
+  "activeStep": 4,
   "approval": "pending",
   "evidence": [
     {
@@ -17,6 +17,12 @@
       "artifact": "design/requirements.json",
       "commit": "c9f0390302b5db8e9e5764da714c87bde1b7436d",
       "note": "要件12件、受入条件12件、保留4件、ID重複なし。承認は未実施"
+    },
+    {
+      "step": 3,
+      "artifact": "design/external.json + mock/index.html",
+      "commit": "ff80d1f0bc2491dab914dd5c7f3463a938fac0c1",
+      "note": "メニュー候補5項目を順序・要件ID付きでJSON/モック同期。名称・遷移は未承認"
     }
   ],
   "rules": [
