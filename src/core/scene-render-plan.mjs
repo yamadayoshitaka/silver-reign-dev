@@ -5,6 +5,7 @@ export function buildSceneRenderPlan(scene,registry){
  if(!scene||!Number.isSafeInteger(scene.sourceRevision)||scene.sourceRevision<1)fail("UNSAVED_SCENE","saved stage revision required");
  if(!registry||!Array.isArray(registry.records))fail("INVALID_REGISTRY","registry records required");
  const records=new Map(registry.records.map(r=>[r.id,r]));
+ if(records.size!==registry.records.length)fail("DUPLICATE_MASTER","duplicate registry master IDs");
  const resolveMaster=(id,expected)=>{
   const record=records.get(id);
   if(!record||record.kind!==expected)fail("MISSING_MASTER",id);
@@ -12,6 +13,7 @@ export function buildSceneRenderPlan(scene,registry){
  };
  const objects=(scene.objects??[]).map(p=>{
   const object=resolveMaster(p.masterId,"object");
+  if(typeof p.instanceId!=="string"||!p.instanceId)fail("INVALID_INSTANCE","instance ID required");
   if(object.qualityStatus!=="approved")fail("UNAPPROVED_MASTER",object.id);
   const refs=(object.references??[]).map(r=>records.get(typeof r==="string"?r:r.targetId));
   if(refs.some(x=>!x))fail("BROKEN_REFERENCE",object.id);
