@@ -2,27 +2,28 @@
   "schemaVersion": 1,
   "phase": "external-design",
   "status": "in_progress",
-  "next": "EX-01-STAGE-EDIT 外部設計・SVG・仕様ID",
+  "next": "EX-01全9画面の整合・描画レビューと承認待ち",
   "implementation": "not_started",
   "taskCount": null,
   "externalDesign": "control/external-design.json",
   "externalIndex": "docs/design/external/INDEX.md",
-  "lastEvidenceCommit": "20c271dea91dce94810ba8de2874bcb0c8a198bc",
+  "lastEvidenceCommit": "29bf18d3cc1af488194ed3a3d6eea250c07f6db7",
   "designCursor": "control/design-cursor.json",
   "designUnitDirectory": "control/design-units/",
   "designUnitSchema": "schemas/design-unit.schema.json",
   "structuredDesignMigration": "in_progress",
-  "nextUnitId": "EX-01-STAGE-EDIT",
+  "nextUnitId": "EX-01-WORLD-LIST",
   "idContract": "docs/design/00-id-contract.md",
   "idContractStatus": "draft",
   "management": "control/management.json",
   "managementVerificationRunId": 53010529286,
   "lastChanges": [
-    "ステージ詳細SVG・仕様・構造化JSON登録"
+    "ステージ編集SVG・仕様・構造化JSON登録",
+    "EX-01全9画面の初稿登録完了"
   ],
   "unresolved": [
-    "EX-01初稿8画面の描画レビュー・承認未完了",
-    "ステージ編集1画面未着手",
+    "EX-01全9画面の描画レビュー・承認未完了",
+    "公開モックは世界画面のみ。大陸・ステージ操作モック未実装",
     "公開モック実操作未検証"
   ],
   "verification": "GitHub Pages Actions deploy成功 run 53012829128。モック実操作は未検証"
