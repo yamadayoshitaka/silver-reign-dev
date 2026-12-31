@@ -750,18 +750,98 @@
       "id": "EX-01-STAGE-EDIT",
       "sectionId": "EX-01",
       "name": "STAGE-EDIT",
-      "status": "planned",
-      "artifacts": [],
+      "status": "draft",
+      "artifacts": [
+        {
+          "kind": "svg",
+          "path": "docs/design/external/mockups/EX-01-stage-edit.svg",
+          "status": "created"
+        },
+        {
+          "kind": "markdown",
+          "path": "docs/design/external/EX-01-world.md",
+          "status": "draft"
+        }
+      ],
       "checks": {
-        "layout": "pending",
-        "fields": "pending",
-        "operations": "pending",
-        "transitions": "pending",
-        "validation": "pending",
+        "layout": "draft",
+        "fields": "draft",
+        "operations": "draft",
+        "transitions": "draft",
+        "validation": "draft",
         "renderReview": "pending",
         "approval": "pending"
       },
-      "dependencies": []
+      "dependencies": [
+        "EX-00-EDIT",
+        "EX-00-CONFIRM",
+        "EX-01-STAGE-DETAIL"
+      ],
+      "layout": {
+        "desktop": "form",
+        "mobile": "stacked",
+        "sourceIds": [
+          "EX-00-EDIT"
+        ]
+      },
+      "fields": [
+        {
+          "id": "EX-01-STAGE-EDIT-UI-WORLD-ID"
+        },
+        {
+          "id": "EX-01-STAGE-EDIT-UI-CONTINENT-ID"
+        },
+        {
+          "id": "EX-01-STAGE-EDIT-UI-ID"
+        },
+        {
+          "id": "EX-01-STAGE-EDIT-UI-NAME"
+        },
+        {
+          "id": "EX-01-STAGE-EDIT-UI-DESCRIPTION"
+        },
+        {
+          "id": "EX-01-STAGE-EDIT-UI-STATUS"
+        },
+        {
+          "id": "EX-01-STAGE-EDIT-UI-REVISION"
+        }
+      ],
+      "operations": [
+        {
+          "id": "EX-01-STAGE-EDIT-FN-VALIDATE-SP-INPUT-001",
+          "rule": "必須・形式・最大長・親子整合・状態遷移"
+        }
+      ],
+      "transitions": [
+        {
+          "id": "EX-01-STAGE-EDIT-TR-CONFIRM",
+          "targetId": "EX-00-CONFIRM"
+        },
+        {
+          "id": "EX-01-STAGE-EDIT-TR-CANCEL",
+          "targetId": "EX-01-STAGE-DETAIL"
+        }
+      ],
+      "validation": [
+        {
+          "id": "EX-01-STAGE-EDIT-SP-NOTFOUND-001",
+          "rule": "親世界・大陸不存在または不整合は保存禁止"
+        },
+        {
+          "id": "EX-01-STAGE-EDIT-SP-CONFLICT-001",
+          "rule": "版競合は上書き禁止"
+        },
+        {
+          "id": "EX-01-STAGE-EDIT-SP-ERROR-001",
+          "rule": "保存失敗時入力保持"
+        },
+        {
+          "id": "EX-01-STAGE-EDIT-SP-AUTH-001",
+          "rule": "親大陸の編集権限を確認"
+        }
+      ],
+      "evidenceCommit": "0c1966207a0aac4d5b71981cc74d620034800742"
     }
   ]
 }
