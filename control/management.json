@@ -47,6 +47,6 @@
       "status": "partial"
     }
   ],
-  "next": "実行検証、原子的更新・変更履歴・競合防止",
+  "next": "実行検証、カーソル同期、ロック復旧、全体索引整合",
   "verification": "not_run"
 }
