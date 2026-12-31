@@ -176,6 +176,10 @@
     {
       "path": "docs/design/external/mockups/EX-01-stage-list.svg",
       "status": "defined"
+    },
+    {
+      "path": "docs/design/external/mockups/EX-01-stage-detail.svg",
+      "status": "defined"
     }
   ],
   "plannedDirectories": [
