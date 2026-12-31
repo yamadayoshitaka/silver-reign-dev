@@ -219,5 +219,10 @@
     "transitions": 24,
     "status": "draft",
     "approval": "pending"
+  },
+  "commonUi": {
+    "path": "design/common-ui.json",
+    "status": "draft",
+    "approval": "pending"
   }
 }
