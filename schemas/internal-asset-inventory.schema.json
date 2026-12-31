@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Internal asset inventory",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "records"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "required": [
+        "targetId",
+        "relation",
+        "required"
+      ],
+      "properties": {
+        "targetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "assetId",
+        "kind",
+        "repository",
+        "path",
+        "exists",
+        "dependencies",
+        "dependents",
+        "externalDesignIds",
+        "lifecycleStatus"
+      ],
+      "properties": {
+        "assetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "glb",
+            "texture",
+            "audio",
+            "json",
+            "master-record",
+            "stage-instance",
+            "assembly-part",
+            "schema",
+            "code",
+            "document"
+          ]
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+"
+        },
+        "exists": {
+          "type": "boolean"
+        },
+        "blobSha": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "dependents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "externalDesignIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lifecycleStatus": {
+          "enum": [
+            "draft",
+            "active",
+            "deprecated",
+            "deleted"
+          ]
+        },
+        "contentMetadata": {
+          "type": "object"
+        },
+        "changeHistory": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}
