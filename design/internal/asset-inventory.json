@@ -551,26 +551,27 @@
     },
     {
       "path": "index.html",
-      "blobSha": "988588e4c344d4ae5b4b03f1229f0a395d5a6a73",
+      "blobSha": "68cf0380cf549fc74a0bef843f7b41f8d73085b0",
       "exists": true,
       "kind": "ui",
       "references": [
+        "mock/index.html",
         "prototype/data-driven/registry.html",
         "prototype/data-driven/viewer.html"
       ],
       "verifiedBy": "GitHub create_blob",
-      "contentLength": 1180
+      "contentLength": 1287
     },
     {
       "path": "tests/pages-entry.test.mjs",
-      "blobSha": "df078468562558ae01ccb35e1562dced27026804",
+      "blobSha": "718f00097917f9dd04b3c57baec009b6aaf8f3f4",
       "exists": true,
       "kind": "code",
       "references": [
         "index.html"
       ],
       "verifiedBy": "GitHub create_blob",
-      "contentLength": 676
+      "contentLength": 716
     },
     {
       "path": ".github/workflows/pages.yml",
@@ -2051,16 +2052,22 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "index.html",
       "exists": true,
-      "blobSha": "988588e4c344d4ae5b4b03f1229f0a395d5a6a73",
-      "version": 1,
+      "blobSha": "68cf0380cf549fc74a0bef843f7b41f8d73085b0",
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1180
+        "contentLength": 1287
       },
-      "changeHistory": []
+      "changeHistory": [
+        {
+          "date": "2027-01-01",
+          "reason": "Link actual external-design mock from Pages entry",
+          "blobSha": "68cf0380cf549fc74a0bef843f7b41f8d73085b0"
+        }
+      ]
     },
     {
       "assetId": "FILE-053",
@@ -2068,16 +2075,22 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/pages-entry.test.mjs",
       "exists": true,
-      "blobSha": "df078468562558ae01ccb35e1562dced27026804",
-      "version": 1,
+      "blobSha": "718f00097917f9dd04b3c57baec009b6aaf8f3f4",
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 676
+        "contentLength": 716
       },
-      "changeHistory": []
+      "changeHistory": [
+        {
+          "date": "2027-01-01",
+          "reason": "Link actual external-design mock from Pages entry",
+          "blobSha": "718f00097917f9dd04b3c57baec009b6aaf8f3f4"
+        }
+      ]
     },
     {
       "assetId": "FILE-054",
