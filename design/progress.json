@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 7,
+  "completed": 8,
   "total": 24,
-  "activeStep": 8,
+  "activeStep": 9,
   "approval": "pending",
   "evidence": [
     {
@@ -47,6 +47,12 @@
       "artifact": "design/world-management.json + design/screens.json + mock/index.html",
       "commit": "bf0684fec4cb77f433e3913bc6e567ec002ec081",
       "note": "世界・大陸・ステージ9画面、UI部品27件、階層導線と例外4種を設計。JSON参照整合性確認、実画面/保存は未実装"
+    },
+    {
+      "step": 8,
+      "artifact": "design/map2d.json + design/screens.json + mock/index.html",
+      "commit": "6c027cae9c0923b5a91b16b903d9e8879d9d59c7",
+      "note": "2D正本・保存契約・UI11件・操作4件・例外4件を設計し一時デモモック追加。実保存・マスタ検証・3D生成は未実装"
     }
   ],
   "rules": [
