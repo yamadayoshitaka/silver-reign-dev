@@ -32,3 +32,16 @@ test("duplicate 2D terrain cells are rejected without creating a saved revision"
   assert.equal(await loadSavedStage(path),null);
  }finally{await rm(dir,{recursive:true,force:true})}
 });
+
+test("concurrent stage commits across Node processes accept one revision only",async()=>{
+ const {execFile}=await import("node:child_process"),{promisify}=await import("node:util");
+ const run=promisify(execFile),dir=await mkdtemp(join(tmpdir(),"sr-stage-process-"));
+ try{
+  const path=join(dir,"stage.json"),moduleUrl=new URL("../src/core/stage-store.mjs",import.meta.url).href;
+  const draft={schemaVersion:1,stageId:"S",revision:0,cells:[{x:0,z:0,baseId:"BASE-GRASS"}],placements:[]};
+  const code=`import {commitStage} from ${JSON.stringify(moduleUrl)};await commitStage(${JSON.stringify(path)},${JSON.stringify(draft)},${JSON.stringify(masters)})`;
+  const results=await Promise.allSettled(Array.from({length:4},()=>run(process.execPath,["--input-type=module","-e",code])));
+  assert.equal(results.filter(x=>x.status==="fulfilled").length,1);
+  assert.equal((await loadSavedStage(path)).revision,1);
+ }finally{await rm(dir,{recursive:true,force:true})}
+});
