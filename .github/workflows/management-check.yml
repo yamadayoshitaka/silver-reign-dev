@@ -24,5 +24,8 @@ jobs:
       - run: python tools/devctl.py next
       - run: python tools/devctl.py resume
       - run: |
+          python tools/devctl.py handoff > /tmp/handoff.json
+          python -c 'import json; d=json.load(open("/tmp/handoff.json")); assert d["phase"]; assert d["externalDesign"]["activeUnitId"] == "EX-01-WORLD-LIST" or d["externalDesign"]["activeUnitId"] in d["externalDesign"]["ready"] or not d["externalDesign"]["ready"]'
+      - run: |
           python tools/devctl.py snapshot > /tmp/management-baseline.json
           python tools/devctl.py regression --baseline /tmp/management-baseline.json
