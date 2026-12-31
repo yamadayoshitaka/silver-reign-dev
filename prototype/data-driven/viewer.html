@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SILVER REIGN 保存済み2D → 3Dビューア</title>
+<style>body{margin:0;background:#10151c;color:#eee;font:15px system-ui}header{padding:12px 16px}main{height:calc(100dvh - 100px);min-height:300px}#viewport{height:100%;width:100%}#status{font-size:13px;color:#cbd5e1}code{color:#9ed7ff}</style></head>
+<body><header><strong>保存済み2D → 3Dビューア</strong><div id="status" role="status">保存データを確認中</div></header><main><div id="viewport" aria-label="3Dステージ表示"></div></main>
+<script type="module">
+import * as THREE from "https://esm.sh/three@0.170.0";
+import {GLTFLoader} from "https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js";
+import {mountStageViewer} from "../../src/viewer/browser-stage-viewer-page.mjs";
+const params=new URLSearchParams(location.search),status=document.getElementById("status");
+const stageUrl=params.get("stage"),mastersUrl=params.get("masters"),registryUrl=params.get("registry");
+if(!stageUrl||!mastersUrl||!registryUrl){status.textContent="stage / masters / registry の保存済みJSON URLを指定してください。デモデータは自動生成しません。"}
+else{
+ try{
+  const viewer=await mountStageViewer({container:document.getElementById("viewport"),stageUrl,mastersUrl,registryUrl,THREE,GLTFLoader,assetBaseUrl:params.get("assets")??""});
+  status.textContent="保存済みリビジョン "+viewer.sourceRevision+" を表示中";
+ }catch(e){status.textContent="読み込み失敗: "+e.message;console.error(e)}
+}
+</script></body></html>
