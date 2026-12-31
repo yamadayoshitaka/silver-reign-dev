@@ -7,5 +7,10 @@
   "taskCount": null,
   "externalDesign": "control/external-design.json",
   "externalIndex": "docs/design/external/INDEX.md",
-  "lastEvidenceCommit": "b9f3cabf4eaba7d45bdc2966ad74e5536d3cfc5"
+  "lastEvidenceCommit": "b9f3cabf4eaba7d45bdc2966ad74e5536d3cfc5",
+  "designCursor": "control/design-cursor.json",
+  "designUnitDirectory": "control/design-units/",
+  "designUnitSchema": "schemas/design-unit.schema.json",
+  "structuredDesignMigration": "in_progress",
+  "nextUnitId": "EX-01-WORLD-LIST"
 }
