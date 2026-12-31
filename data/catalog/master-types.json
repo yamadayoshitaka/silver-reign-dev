@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "types": [
+    {
+      "kind": "worlds",
+      "recordPath": "data/masters/worlds/{id}.json",
+      "schemaPath": "schemas/masters/worlds.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "continents",
+      "recordPath": "data/masters/continents/{id}.json",
+      "schemaPath": "schemas/masters/continents.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "stages",
+      "recordPath": "data/masters/stages/{id}.json",
+      "schemaPath": "schemas/masters/stages.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "bases",
+      "recordPath": "data/masters/bases/{id}.json",
+      "schemaPath": "schemas/masters/bases.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "geometry",
+      "recordPath": "data/masters/geometry/{id}.json",
+      "schemaPath": "schemas/masters/geometry.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "materials",
+      "recordPath": "data/masters/materials/{id}.json",
+      "schemaPath": "schemas/masters/materials.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "objects",
+      "recordPath": "data/masters/objects/{id}.json",
+      "schemaPath": "schemas/masters/objects.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "assemblies",
+      "recordPath": "data/masters/assemblies/{id}.json",
+      "schemaPath": "schemas/masters/assemblies.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "models",
+      "recordPath": "data/masters/models/{id}.json",
+      "schemaPath": "schemas/masters/models.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "skeletons",
+      "recordPath": "data/masters/skeletons/{id}.json",
+      "schemaPath": "schemas/masters/skeletons.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "motions",
+      "recordPath": "data/masters/motions/{id}.json",
+      "schemaPath": "schemas/masters/motions.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "actions",
+      "recordPath": "data/masters/actions/{id}.json",
+      "schemaPath": "schemas/masters/actions.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "physics",
+      "recordPath": "data/masters/physics/{id}.json",
+      "schemaPath": "schemas/masters/physics.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "audio",
+      "recordPath": "data/masters/audio/{id}.json",
+      "schemaPath": "schemas/masters/audio.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "audio-bindings",
+      "recordPath": "data/masters/audio-bindings/{id}.json",
+      "schemaPath": "schemas/masters/audio-bindings.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "ui",
+      "recordPath": "data/masters/ui/{id}.json",
+      "schemaPath": "schemas/masters/ui.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "inputs",
+      "recordPath": "data/masters/inputs/{id}.json",
+      "schemaPath": "schemas/masters/inputs.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "control-bindings",
+      "recordPath": "data/masters/control-bindings/{id}.json",
+      "schemaPath": "schemas/masters/control-bindings.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "environments",
+      "recordPath": "data/masters/environments/{id}.json",
+      "schemaPath": "schemas/masters/environments.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "render-profiles",
+      "recordPath": "data/masters/render-profiles/{id}.json",
+      "schemaPath": "schemas/masters/render-profiles.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    },
+    {
+      "kind": "assets",
+      "recordPath": "data/masters/assets/{id}.json",
+      "schemaPath": "schemas/masters/assets.schema.json",
+      "status": "planned",
+      "operations": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "list"
+      ],
+      "references": null,
+      "ui": null
+    }
+  ]
+}
