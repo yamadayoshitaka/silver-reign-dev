@@ -22,3 +22,13 @@ test("saved 2D revision is sole source of 3D and stale saves conflict",async()=>
   assert.equal((await loadSavedStage(path)).revision,2);
  }finally{await rm(dir,{recursive:true,force:true})}
 });
+
+test("duplicate 2D terrain cells are rejected without creating a saved revision",async()=>{
+ const dir=await mkdtemp(join(tmpdir(),"sr-duplicate-stage-"));
+ try{
+  const path=join(dir,"stage.json");
+  const draft={schemaVersion:1,stageId:"S",revision:0,cells:[{x:0,z:0,baseId:"BASE-GRASS"},{x:0,z:0,baseId:"BASE-GRASS"}],placements:[]};
+  await assert.rejects(commitStage(path,draft,masters),{code:"MAP2D-ERR-INVALID"});
+  assert.equal(await loadSavedStage(path),null);
+ }finally{await rm(dir,{recursive:true,force:true})}
+});
