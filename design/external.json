@@ -280,5 +280,12 @@
     "approval": "pending",
     "screenCount": 3,
     "actualAudioPlaybackImplemented": false
+  },
+  "physics": {
+    "path": "design/physics.json",
+    "status": "draft",
+    "approval": "pending",
+    "rules": 6,
+    "actualPhysicsImplemented": false
   }
 }
