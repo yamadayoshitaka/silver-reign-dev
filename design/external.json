@@ -273,5 +273,12 @@
     "approval": "pending",
     "actionCount": 14,
     "realMotionClipsRegistered": 0
+  },
+  "audio": {
+    "path": "design/audio.json",
+    "status": "draft",
+    "approval": "pending",
+    "screenCount": 3,
+    "actualAudioPlaybackImplemented": false
   }
 }
