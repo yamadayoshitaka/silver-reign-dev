@@ -1,7 +1,7 @@
 // DD-04: durable JSON store adapter for Node; transaction persisted via temp + rename.
-// Single-process write serialization. Multi-process locking is not provided.
+// Serialize all store instances sharing a path in this Node process. Multi-process locking is not provided.
 import {readFile,writeFile,rename,mkdir,unlink} from "node:fs/promises";
-import {dirname,basename,join} from "node:path";
+import {dirname,basename,join,resolve} from "node:path";
 import {randomUUID} from "node:crypto";
 import {transact,RegistryError} from "./registry-crud.mjs";
 export async function openRegistry(filePath){
@@ -10,10 +10,12 @@ export async function openRegistry(filePath){
  catch(error){if(error.code!=="ENOENT")throw error;state={records:[],tombstones:[]}}
  return state;
 }
+const sharedQueues=new Map();
 export function createRegistryStore(filePath){
- let queue=Promise.resolve();
+ const key=resolve(filePath);
  async function apply(op){
-  const task=queue.then(async()=>{
+  const previous=sharedQueues.get(key)??Promise.resolve();
+  const task=previous.catch(()=>{}).then(async()=>{
    const current=await openRegistry(filePath);
    const {state,result}=transact(current,op);
    if(op.type==="read")return result;
@@ -23,8 +25,9 @@ export function createRegistryStore(filePath){
    catch(error){await unlink(tmp).catch(()=>{});throw error}
    return result;
   });
-  queue=task.catch(()=>{});
-  return task;
+  const settled=task.catch(()=>{});
+  sharedQueues.set(key,settled);
+  try{return await task}finally{if(sharedQueues.get(key)===settled)sharedQueues.delete(key)}
  }
  return {apply,read:()=>openRegistry(filePath)};
 }
