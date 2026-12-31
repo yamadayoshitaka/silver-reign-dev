@@ -224,5 +224,11 @@
     "path": "design/common-ui.json",
     "status": "draft",
     "approval": "pending"
+  },
+  "worldManagement": {
+    "path": "design/world-management.json",
+    "status": "draft",
+    "approval": "pending",
+    "screenCount": 9
   }
 }
