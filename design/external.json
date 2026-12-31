@@ -340,5 +340,11 @@
     "path": "design/final-design-audit.json",
     "status": "static-traceability-reviewed-approval-pending",
     "blockingGaps": 5
+  },
+  "reviewOpenIssues": {
+    "path": "design/review-open-issues.json",
+    "status": "review-prepared-awaiting-user-decisions",
+    "openCount": 7,
+    "approval": "pending"
   }
 }
