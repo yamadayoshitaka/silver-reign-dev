@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 10,
+  "completed": 11,
   "total": 24,
-  "activeStep": 11,
+  "activeStep": 12,
   "approval": "pending",
   "evidence": [
     {
@@ -65,6 +65,12 @@
       "artifact": "design/objects.json + design/screens.json + mock/index.html",
       "commit": "8c720bf7bccf8350756bf702374570c25f468daf",
       "note": "オブジェクト4画面、UI19件、共通マスタ参照・品質ゲート・例外4件を設計。検索デモを追加。実マスタ連携は未実装"
+    },
+    {
+      "step": 11,
+      "artifact": "design/buildings.json + design/screens.json + mock/index.html",
+      "commit": "becb214192e1e08754c49e516a2e1abc9b072dc7",
+      "note": "建造物・ASSY3画面、UI17件、操作3件、部品質量・材質・接合・循環防止を設計。デモ部品追加/削除を追加。実保存・物理は未実装"
     }
   ],
   "rules": [
