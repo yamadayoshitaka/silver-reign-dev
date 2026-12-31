@@ -584,7 +584,7 @@
     },
     {
       "path": "index.html",
-      "blobSha": "f30602e3f4ea99014203db08eaa03790ec15540e",
+      "blobSha": "11a84a7a89fde50284374d157ebeb469c7b9f24e",
       "exists": true,
       "kind": "ui",
       "references": [
@@ -597,7 +597,7 @@
     },
     {
       "path": "tests/pages-entry.test.mjs",
-      "blobSha": "7a01cf3d68f0261aa635f80a46c346eff327fac4",
+      "blobSha": "6a1a2c8e63a22809500e3dbefa3041236109c1e3",
       "exists": true,
       "kind": "code",
       "references": [
@@ -1499,6 +1499,14 @@
       ],
       "verifiedBy": "GitHub fetch_file",
       "contentLength": 3079
+    },
+    {
+      "path": "ui/screen.html",
+      "blobSha": "440f8f3628868b9a3d1fd0ad8144a016ec4c43b1",
+      "exists": true,
+      "kind": "code",
+      "references": [],
+      "verifiedBy": "GitHub tree"
     }
   ],
   "notVerified": [
@@ -3790,7 +3798,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "index.html",
       "exists": true,
-      "blobSha": "f30602e3f4ea99014203db08eaa03790ec15540e",
+      "blobSha": "11a84a7a89fde50284374d157ebeb469c7b9f24e",
       "version": 4,
       "dependencies": [],
       "dependents": [],
@@ -3832,7 +3840,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/pages-entry.test.mjs",
       "exists": true,
-      "blobSha": "7a01cf3d68f0261aa635f80a46c346eff327fac4",
+      "blobSha": "6a1a2c8e63a22809500e3dbefa3041236109c1e3",
       "version": 7,
       "dependencies": [],
       "dependents": [
@@ -8088,6 +8096,30 @@
       "qualityStatus": "test-stage-or-design",
       "testResult": "CI-pending",
       "ciRunId": 53037574508
+    },
+    {
+      "assetId": "FILE-141",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "ui/screen.html",
+      "exists": true,
+      "blobSha": "440f8f3628868b9a3d1fd0ad8144a016ec4c43b1",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [
+        "EX-00-MENU"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "registered-new-file",
+          "date": "2027-01-01",
+          "blobSha": "440f8f3628868b9a3d1fd0ad8144a016ec4c43b1"
+        }
+      ],
+      "license": "project-code",
+      "qualityStatus": "test-stage-or-design"
     }
   ]
 }
