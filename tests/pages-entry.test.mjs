@@ -17,7 +17,7 @@ test("root menu is generated from external design IDs and order",async()=>{
  const html=await readFile(root,"utf8");
  const design=JSON.parse(await readFile(new URL("../design/external.json",import.meta.url),"utf8"));
  const menu=design.screens.find(screen=>screen.id==="EX-00-MENU");
- assert.equal(menu.items.length,5);
+ assert.equal(menu.items.length,8);
  assert.equal(new Set(menu.items.map(item=>item.uiId)).size,5);
  assert.ok(html.includes('fetch("./design/external.json"'));
  assert.ok(html.includes('link.id=item.uiId'));
