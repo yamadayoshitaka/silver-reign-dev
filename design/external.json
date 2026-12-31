@@ -258,5 +258,13 @@
     "approval": "pending",
     "screenCount": 3,
     "actualPhysicsImplemented": false
+  },
+  "terrainPbr": {
+    "path": "design/terrain-pbr.json",
+    "status": "draft",
+    "approval": "pending",
+    "terrainTypes": 16,
+    "layerCount": 3,
+    "actualRenderingImplemented": false
   }
 }
