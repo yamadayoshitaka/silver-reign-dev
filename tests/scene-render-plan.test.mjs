@@ -10,3 +10,9 @@ test("unapproved master is not rendered",()=>assert.throws(()=>buildSceneRenderP
 
 test("duplicate master IDs cannot silently override registered assets",()=>assert.throws(()=>buildSceneRenderPlan(scene,{records:[...registry.records,{...registry.records[2],assetPath:"assets/models/other.glb"}]}),{code:"DUPLICATE_MASTER"}));
 test("scene objects require a stable instance ID",()=>assert.throws(()=>buildSceneRenderPlan({...scene,objects:[{...scene.objects[0],instanceId:""}]},registry),{code:"INVALID_INSTANCE"}));
+
+test("duplicate scene instance IDs cannot alias two rendered objects",()=>assert.throws(()=>buildSceneRenderPlan({...scene,objects:[scene.objects[0],{...scene.objects[0]}]},registry),{code:"INVALID_INSTANCE"}));
+test("nonfinite and absent saved transforms cannot enter renderer",()=>{
+ assert.throws(()=>buildSceneRenderPlan({...scene,objects:[{...scene.objects[0],transform:{x:Infinity,z:2,rotation:0,elevation:0}}]},registry),{code:"INVALID_TRANSFORM"});
+ assert.throws(()=>buildSceneRenderPlan({...scene,objects:[{...scene.objects[0],transform:null}]},registry),{code:"INVALID_TRANSFORM"});
+});
