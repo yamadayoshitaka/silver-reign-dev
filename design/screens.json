@@ -54,33 +54,33 @@
       "operations": [],
       "transitions": [
         {
-          "transitionId": "EX-00-MENU-NAV-01",
+          "transitionId": "EX-00-MENU-NAV-WORLD",
           "to": "EX-01-WORLD-LIST",
-          "triggerUiId": "EX-00-MENU-UI-BTN-01",
+          "triggerUiId": "EX-00-MENU-UI-BTN-WORLD",
           "status": "draft"
         },
         {
-          "transitionId": "EX-00-MENU-NAV-02",
+          "transitionId": "EX-00-MENU-NAV-OBJECTS",
           "to": "EX-02-OBJECT-LIST",
-          "triggerUiId": "EX-00-MENU-UI-BTN-02",
+          "triggerUiId": "EX-00-MENU-UI-BTN-OBJECTS",
           "status": "draft"
         },
         {
-          "transitionId": "EX-00-MENU-NAV-03",
+          "transitionId": "EX-00-MENU-NAV-BUILDINGS",
           "to": "EX-03-BUILDING-LIST",
-          "triggerUiId": "EX-00-MENU-UI-BTN-03",
+          "triggerUiId": "EX-00-MENU-UI-BTN-BUILDINGS",
           "status": "draft"
         },
         {
-          "transitionId": "EX-00-MENU-NAV-04",
+          "transitionId": "EX-00-MENU-NAV-AUDIO",
           "to": "EX-04-AUDIO-LIST",
-          "triggerUiId": "EX-00-MENU-UI-BTN-04",
+          "triggerUiId": "EX-00-MENU-UI-BTN-AUDIO",
           "status": "draft"
         },
         {
-          "transitionId": "EX-00-MENU-NAV-05",
+          "transitionId": "EX-00-MENU-NAV-GENERATOR",
           "to": "EX-05-GENERATOR",
-          "triggerUiId": "EX-00-MENU-UI-BTN-05",
+          "triggerUiId": "EX-00-MENU-UI-BTN-GENERATOR",
           "status": "draft"
         }
       ],
@@ -96,11 +96,14 @@
         "REQ-003",
         "REQ-004"
       ],
-      "status": "inventory-draft",
+      "status": "world-management-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "list",
+        "select"
+      ],
       "transitions": [
         {
           "transitionId": "EX-01-WORLD-LIST-NAV-OPEN",
@@ -109,7 +112,22 @@
           "status": "draft"
         }
       ],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "uiElements": [
+        {
+          "uiId": "EX-01-WORLD-LIST-UI-PNL-LIST",
+          "type": "PNL",
+          "role": "一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-WORLD-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "role": "詳細を開く",
+          "approval": "pending"
+        }
+      ],
+      "designRef": "design/world-management.json"
     },
     {
       "id": "EX-01-WORLD-DETAIL",
@@ -121,11 +139,14 @@
         "REQ-003",
         "REQ-004"
       ],
-      "status": "inventory-draft",
+      "status": "world-management-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "read",
+        "navigate"
+      ],
       "transitions": [
         {
           "transitionId": "EX-01-WORLD-DETAIL-NAV-EDIT",
@@ -140,7 +161,28 @@
           "status": "draft"
         }
       ],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "uiElements": [
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-PNL-DETAIL",
+          "type": "PNL",
+          "role": "詳細",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-BTN-EDIT",
+          "type": "BTN",
+          "role": "編集",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS",
+          "type": "BTN",
+          "role": "下位階層",
+          "approval": "pending"
+        }
+      ],
+      "designRef": "design/world-management.json"
     },
     {
       "id": "EX-01-WORLD-EDIT",
@@ -152,13 +194,45 @@
         "REQ-003",
         "REQ-004"
       ],
-      "status": "inventory-draft",
+      "status": "world-management-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "update",
+        "validate",
+        "save",
+        "cancel"
+      ],
       "transitions": [],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "uiElements": [
+        {
+          "uiId": "EX-01-WORLD-EDIT-UI-INP-NAME",
+          "type": "INP",
+          "role": "名称",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-WORLD-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "role": "保存",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-WORLD-EDIT-UI-BTN-CANCEL",
+          "type": "BTN",
+          "role": "取消",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-WORLD-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "role": "入力エラー",
+          "approval": "pending"
+        }
+      ],
+      "designRef": "design/world-management.json"
     },
     {
       "id": "EX-01-CONTINENT-LIST",
@@ -170,11 +244,14 @@
         "REQ-003",
         "REQ-004"
       ],
-      "status": "inventory-draft",
+      "status": "world-management-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "list",
+        "select"
+      ],
       "transitions": [
         {
           "transitionId": "EX-01-CONTINENT-LIST-NAV-OPEN",
@@ -183,7 +260,22 @@
           "status": "draft"
         }
       ],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "uiElements": [
+        {
+          "uiId": "EX-01-CONTINENT-LIST-UI-PNL-LIST",
+          "type": "PNL",
+          "role": "一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "role": "詳細を開く",
+          "approval": "pending"
+        }
+      ],
+      "designRef": "design/world-management.json"
     },
     {
       "id": "EX-01-CONTINENT-DETAIL",
@@ -195,11 +287,14 @@
         "REQ-003",
         "REQ-004"
       ],
-      "status": "inventory-draft",
+      "status": "world-management-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "read",
+        "navigate"
+      ],
       "transitions": [
         {
           "transitionId": "EX-01-CONTINENT-DETAIL-NAV-EDIT",
@@ -214,7 +309,28 @@
           "status": "draft"
         }
       ],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "uiElements": [
+        {
+          "uiId": "EX-01-CONTINENT-DETAIL-UI-PNL-DETAIL",
+          "type": "PNL",
+          "role": "詳細",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT",
+          "type": "BTN",
+          "role": "編集",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES",
+          "type": "BTN",
+          "role": "下位階層",
+          "approval": "pending"
+        }
+      ],
+      "designRef": "design/world-management.json"
     },
     {
       "id": "EX-01-CONTINENT-EDIT",
@@ -226,13 +342,45 @@
         "REQ-003",
         "REQ-004"
       ],
-      "status": "inventory-draft",
+      "status": "world-management-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "update",
+        "validate",
+        "save",
+        "cancel"
+      ],
       "transitions": [],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "uiElements": [
+        {
+          "uiId": "EX-01-CONTINENT-EDIT-UI-INP-NAME",
+          "type": "INP",
+          "role": "名称",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "role": "保存",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-EDIT-UI-BTN-CANCEL",
+          "type": "BTN",
+          "role": "取消",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "role": "入力エラー",
+          "approval": "pending"
+        }
+      ],
+      "designRef": "design/world-management.json"
     },
     {
       "id": "EX-01-STAGE-LIST",
@@ -244,11 +392,14 @@
         "REQ-003",
         "REQ-004"
       ],
-      "status": "inventory-draft",
+      "status": "world-management-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "list",
+        "select"
+      ],
       "transitions": [
         {
           "transitionId": "EX-01-STAGE-LIST-NAV-OPEN",
@@ -257,7 +408,22 @@
           "status": "draft"
         }
       ],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "uiElements": [
+        {
+          "uiId": "EX-01-STAGE-LIST-UI-PNL-LIST",
+          "type": "PNL",
+          "role": "一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "role": "詳細を開く",
+          "approval": "pending"
+        }
+      ],
+      "designRef": "design/world-management.json"
     },
     {
       "id": "EX-01-STAGE-DETAIL",
@@ -269,11 +435,14 @@
         "REQ-003",
         "REQ-004"
       ],
-      "status": "inventory-draft",
+      "status": "world-management-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "read",
+        "navigate"
+      ],
       "transitions": [
         {
           "transitionId": "EX-01-STAGE-DETAIL-NAV-EDIT",
@@ -288,7 +457,28 @@
           "status": "draft"
         }
       ],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "uiElements": [
+        {
+          "uiId": "EX-01-STAGE-DETAIL-UI-PNL-DETAIL",
+          "type": "PNL",
+          "role": "詳細",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-DETAIL-UI-BTN-EDIT",
+          "type": "BTN",
+          "role": "編集",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D",
+          "type": "BTN",
+          "role": "下位階層",
+          "approval": "pending"
+        }
+      ],
+      "designRef": "design/world-management.json"
     },
     {
       "id": "EX-01-STAGE-EDIT",
@@ -300,13 +490,45 @@
         "REQ-003",
         "REQ-004"
       ],
-      "status": "inventory-draft",
+      "status": "world-management-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "update",
+        "validate",
+        "save",
+        "cancel"
+      ],
       "transitions": [],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "uiElements": [
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-INP-NAME",
+          "type": "INP",
+          "role": "名称",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "role": "保存",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-BTN-CANCEL",
+          "type": "BTN",
+          "role": "取消",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "role": "入力エラー",
+          "approval": "pending"
+        }
+      ],
+      "designRef": "design/world-management.json"
     },
     {
       "id": "EX-01-MAP2D-EDIT",
