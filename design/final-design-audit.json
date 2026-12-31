@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "step": 22,
+  "status": "static-traceability-reviewed-approval-pending",
+  "approval": "pending",
+  "counts": {
+    "screens": 25,
+    "ui": 120,
+    "navigation": 24,
+    "requirements": 12,
+    "designModules": 14
+  },
+  "checks": {
+    "screenIdsUnique": true,
+    "uiIdsUnique": true,
+    "requirementsLinked": true,
+    "navigationValid": true,
+    "externalModuleRefsPresent": true,
+    "traceabilityContractPresent": true
+  },
+  "openGaps": [
+    {
+      "id": "AUDIT-22-01",
+      "severity": "blocking-approval",
+      "text": "正式メニュー5項目・画面25件の壁打ち照合と承認が未完了"
+    },
+    {
+      "id": "AUDIT-22-02",
+      "severity": "blocking-approval",
+      "text": "仕様ID SPEC と機能IDの詳細採番が未完了"
+    },
+    {
+      "id": "AUDIT-22-03",
+      "severity": "blocking-approval",
+      "text": "ハイフンエスケープの厳密な文法・移行規則が未承認"
+    },
+    {
+      "id": "AUDIT-22-04",
+      "severity": "quality-gate",
+      "text": "ブラウザ・スマホ実操作、CIの実行証跡がない"
+    },
+    {
+      "id": "AUDIT-22-05",
+      "severity": "scope",
+      "text": "旧DEV2仕様と新DEV採用範囲の差分確定が未完了"
+    }
+  ],
+  "limitations": "Static cross-reference audit only; no real browser/CI test, user approval or game implementation",
+  "next": "Step23 open-issue review and approval checklist; step24 may not declare full external-design acceptance until blocking gaps close"
+}
