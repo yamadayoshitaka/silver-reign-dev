@@ -639,13 +639,49 @@
         "REQ-003",
         "REQ-004"
       ],
-      "status": "inventory-draft",
+      "status": "map3d-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "EX-01-MAP3D-PREVIEW-ACT-RELOAD",
+        "EX-01-MAP3D-PREVIEW-ACT-BACK2D"
+      ],
       "transitions": [],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "designRef": "design/map3d.json",
+      "uiElements": [
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-PNL-SCENE",
+          "type": "PNL",
+          "label": "3D派生表示領域",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-TXT-REVISION",
+          "type": "TXT",
+          "label": "2D保存リビジョン",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-TXT-STATUS",
+          "type": "TXT",
+          "label": "読込状態",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-BTN-RELOAD",
+          "type": "BTN",
+          "label": "保存済み2Dから再読込",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-BTN-BACK2D",
+          "type": "BTN",
+          "label": "2D編集へ戻る",
+          "approval": "pending"
+        }
+      ]
     },
     {
       "id": "EX-02-OBJECT-LIST",
