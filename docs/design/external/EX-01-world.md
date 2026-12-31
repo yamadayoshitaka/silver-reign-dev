@@ -103,3 +103,22 @@ EX-01-WORLD-LISTから世界IDを受け取る。取得・権限判定は共通�
 |EX-01-CONTINENT-DETAIL-SP-ERROR-001|取得失敗|再試行可能、編集不可|
 |EX-01-CONTINENT-DETAIL-SP-AUTH-001|権限|編集・削除権限を分離|
 検証：親子ID整合、所属ステージ0件・複数、削除参照制約、権限、取得失敗、スマホ幅。描画・承認は未実施。
+
+## EX-01-CONTINENT-EDIT 大陸編集（初稿）
+![大陸編集](mockups/EX-01-continent-edit.svg)
+新規・既存編集で共通画面を使用。親世界IDは必須かつ変更不可。大陸IDは新規時に共通ID発行サービスで採番し、編集時は変更不可。保存は確認画面を経由し、UIから直接更新しない。
+|仕様ID|項目・操作|仕様|
+|---|---|---|
+|EX-01-CONTINENT-EDIT-UI-WORLD-ID|親世界ID|必須・変更不可、親存在と権限を確認|
+|EX-01-CONTINENT-EDIT-UI-ID|大陸ID|新規時採番、編集時読取専用|
+|EX-01-CONTINENT-EDIT-UI-NAME|大陸名|必須、空白のみ不可|
+|EX-01-CONTINENT-EDIT-UI-DESCRIPTION|説明|任意、最大長はスキーマ定義|
+|EX-01-CONTINENT-EDIT-UI-REVISION|版|更新競合検知に使用|
+|EX-01-CONTINENT-EDIT-FN-VALIDATE-SP-INPUT-001|入力検証|必須・形式・最大長・親子整合|
+|EX-01-CONTINENT-EDIT-TR-CONFIRM|確認へ|変更差分・所属ステージへの影響を表示|
+|EX-01-CONTINENT-EDIT-TR-CANCEL|取消|入力を破棄し元画面へ|
+|EX-01-CONTINENT-EDIT-SP-NOTFOUND-001|親世界なし|新規・編集とも保存禁止|
+|EX-01-CONTINENT-EDIT-SP-CONFLICT-001|版競合|上書き禁止、再読込を案内|
+|EX-01-CONTINENT-EDIT-SP-ERROR-001|保存失敗|入力保持・再試行|
+|EX-01-CONTINENT-EDIT-SP-AUTH-001|権限|親世界の編集権限を確認|
+検証：新規・編集、親世界欠落、世界ID改変不可、空白・長さ超過、取消、版競合、保存失敗、スマホ幅。描画・承認は未実施。
