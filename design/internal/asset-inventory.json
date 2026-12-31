@@ -551,7 +551,7 @@
     },
     {
       "path": "index.html",
-      "blobSha": "68cf0380cf549fc74a0bef843f7b41f8d73085b0",
+      "blobSha": "197c18129f4de44e3bceb058543e19497e189333",
       "exists": true,
       "kind": "ui",
       "references": [
@@ -560,18 +560,18 @@
         "prototype/data-driven/viewer.html"
       ],
       "verifiedBy": "GitHub create_blob",
-      "contentLength": 1287
+      "contentLength": 1945
     },
     {
       "path": "tests/pages-entry.test.mjs",
-      "blobSha": "718f00097917f9dd04b3c57baec009b6aaf8f3f4",
+      "blobSha": "3d6b6439c66ed6b01f4fd03cabec7e6775646fce",
       "exists": true,
       "kind": "code",
       "references": [
         "index.html"
       ],
       "verifiedBy": "GitHub create_blob",
-      "contentLength": 716
+      "contentLength": 1275
     },
     {
       "path": ".github/workflows/pages.yml",
@@ -583,6 +583,15 @@
       ],
       "verifiedBy": "GitHub create_blob",
       "contentLength": 675
+    },
+    {
+      "path": "mock/index.html",
+      "exists": true,
+      "kind": "ui",
+      "references": [],
+      "verifiedBy": "GitHub create_blob",
+      "blobSha": "bd88fcdfb0b905c4f4250a8dbd12418c3f4e81fc",
+      "contentLength": 21377
     }
   ],
   "notVerified": [
@@ -2052,20 +2061,25 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "index.html",
       "exists": true,
-      "blobSha": "68cf0380cf549fc74a0bef843f7b41f8d73085b0",
-      "version": 2,
+      "blobSha": "197c18129f4de44e3bceb058543e19497e189333",
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1287
+        "contentLength": 1945
       },
       "changeHistory": [
         {
           "date": "2027-01-01",
           "reason": "Link actual external-design mock from Pages entry",
           "blobSha": "68cf0380cf549fc74a0bef843f7b41f8d73085b0"
+        },
+        {
+          "date": "2027-01-01",
+          "reason": "Five-menu navigation with external design IDs",
+          "blobSha": "197c18129f4de44e3bceb058543e19497e189333"
         }
       ]
     },
@@ -2075,20 +2089,25 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/pages-entry.test.mjs",
       "exists": true,
-      "blobSha": "718f00097917f9dd04b3c57baec009b6aaf8f3f4",
-      "version": 2,
+      "blobSha": "3d6b6439c66ed6b01f4fd03cabec7e6775646fce",
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 716
+        "contentLength": 1275
       },
       "changeHistory": [
         {
           "date": "2027-01-01",
           "reason": "Link actual external-design mock from Pages entry",
           "blobSha": "718f00097917f9dd04b3c57baec009b6aaf8f3f4"
+        },
+        {
+          "date": "2027-01-01",
+          "reason": "Five-menu navigation with external design IDs",
+          "blobSha": "3d6b6439c66ed6b01f4fd03cabec7e6775646fce"
         }
       ]
     },
@@ -2108,6 +2127,29 @@
         "contentLength": 675
       },
       "changeHistory": []
+    },
+    {
+      "assetId": "FILE-055",
+      "kind": "ui",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "mock/index.html",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 21377
+      },
+      "changeHistory": [
+        {
+          "date": "2027-01-01",
+          "reason": "Five-menu navigation with external design IDs",
+          "blobSha": "bd88fcdfb0b905c4f4250a8dbd12418c3f4e81fc"
+        }
+      ],
+      "blobSha": "bd88fcdfb0b905c4f4250a8dbd12418c3f4e81fc"
     }
   ]
 }

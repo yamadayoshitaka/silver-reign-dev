@@ -12,3 +12,5 @@ test("Pages root has a valid navigation entry point",async()=>{
   assert.ok((await readFile(new URL("../"+path,import.meta.url),"utf8")).includes("<html"));
  }
 });
+
+test("root menu mirrors external design and deep links",async()=>{const html=await readFile(root,"utf8");const design=JSON.parse(await readFile(new URL("../design/external.json",import.meta.url),"utf8"));for(const item of design.screens[0].items){assert.ok(html.includes('id="'+item.uiId+'"'));assert.ok(html.includes('#'+item.uiId+'"'));assert.ok(html.includes(item.label));}assert.equal(design.screens[0].items.length,5);const mock=await readFile(new URL("../mock/index.html",import.meta.url),"utf8");assert.ok(mock.includes("location.hash.slice(1)"));});
