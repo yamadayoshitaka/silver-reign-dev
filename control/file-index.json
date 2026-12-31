@@ -172,6 +172,10 @@
     {
       "path": "docs/design/external/mockups/EX-01-continent-edit.svg",
       "status": "defined"
+    },
+    {
+      "path": "docs/design/external/mockups/EX-01-stage-list.svg",
+      "status": "defined"
     }
   ],
   "plannedDirectories": [
