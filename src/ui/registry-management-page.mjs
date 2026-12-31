@@ -4,7 +4,15 @@ import {mountDeleteReview} from "./registry-delete-panel.mjs";
 export async function mountRegistryManagementPage({document,container,schema,store}){
  if(!document?.createElement||!container?.appendChild||!store?.read||!store?.apply)throw Error("document, container and CRUD store required");
  const root=document.createElement("section"),status=document.createElement("p"),list=document.createElement("div"),editor=document.createElement("div"),review=document.createElement("div");
- root.appendChild(status);root.appendChild(list);root.appendChild(editor);root.appendChild(review);container.appendChild(root);
+ root.appendChild(status);
+ if(store.exportSnapshot&&store.importSnapshot){
+  const transfer=document.createElement("section"),data=document.createElement("textarea"),exportButton=document.createElement("button"),importButton=document.createElement("button");
+  data.placeholder="マスタ台帳JSONのバックアップ / 復元";data.rows=8;
+  exportButton.type="button";exportButton.textContent="JSONを書き出す";exportButton.addEventListener("click",async()=>{try{data.value=await store.exportSnapshot();status.textContent="JSONを書き出しました"}catch(error){status.textContent=error.message}});
+  importButton.type="button";importButton.textContent="JSONを読み込む（既存台帳を置換）";importButton.addEventListener("click",async()=>{try{await store.importSnapshot(data.value);await refresh();status.textContent="JSONを読み込みました"}catch(error){status.textContent=error.message}});
+  transfer.appendChild(data);transfer.appendChild(exportButton);transfer.appendChild(importButton);root.appendChild(transfer);
+ }
+ root.appendChild(list);root.appendChild(editor);root.appendChild(review);container.appendChild(root);
  const clear=node=>{while(node.firstChild)node.removeChild(node.firstChild)};
  const controller=createRegistryController({document,schema,store,container:editor,onChange:async event=>{status.textContent=event.ok?"保存しました":String(event.error?.message??"操作失敗");if(event.ok)await refresh()}});
  async function showEditor(record=null){clear(editor);return controller.edit(record)}
