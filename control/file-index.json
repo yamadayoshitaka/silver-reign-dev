@@ -180,6 +180,10 @@
     {
       "path": "docs/design/external/mockups/EX-01-stage-detail.svg",
       "status": "defined"
+    },
+    {
+      "path": "docs/design/external/mockups/EX-01-stage-edit.svg",
+      "status": "defined"
     }
   ],
   "plannedDirectories": [
