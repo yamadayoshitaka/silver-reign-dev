@@ -8,11 +8,12 @@ export function validateSnapshot(state){
  if(!state||!Array.isArray(state.records)||!Array.isArray(state.tombstones))throw Error("invalid registry snapshot");
  const ids=new Set();
  for(const record of state.records){
-  if(!record||typeof record.id!=="string"||!record.id||ids.has(record.id)||typeof record.kind!=="string"||!record.kind||!Array.isArray(record.references)||!Number.isSafeInteger(record.version)||record.version<1)throw Error("invalid registry record");
+  if(!record||typeof record.id!=="string"||!record.id||ids.has(record.id)||!Number.isSafeInteger(record.version)||record.version<1)throw Error("invalid registry record");
   ids.add(record.id);
  }
  for(const record of state.records){
-  for(const ref of record.references){
+  if(record.references!==undefined&&!Array.isArray(record.references))throw Error("invalid references: "+record.id);
+  for(const ref of record.references??[]){
    const id=typeof ref==="string"?ref:ref?.targetId;
    if(!ids.has(id))throw Error("broken registry reference: "+record.id+" -> "+id);
   }
