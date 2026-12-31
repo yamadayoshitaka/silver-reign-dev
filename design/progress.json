@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "plan": "external-design-24",
+  "completed": 1,
+  "total": 24,
+  "activeStep": 2,
+  "approval": "pending",
+  "evidence": [
+    {
+      "step": 1,
+      "artifact": "design/wall-discussion-recovery.json",
+      "commit": "2a40a2e1378d999d7aa97be07a12c21ae4a22621",
+      "note": "12項目整理、正式メニュー照合など4件保留"
+    }
+  ],
+  "rules": [
+    "実コミット・検証証跡がない工程を加算しない",
+    "壁打ち→外部設計JSON→操作可能モックを同期",
+    "外部設計のユーザー承認を自動で行わない"
+  ]
+}
