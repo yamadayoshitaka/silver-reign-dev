@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "status": "configured-not-integrated",
+  "id": "UI-ATOMIC-MASTERS-V1",
+  "architecture": "atomic master -> composition/base -> placement -> rendered 3D UI",
+  "atomicMasters": [
+    {
+      "id": "UI-GAME-LEVER",
+      "type": "analog-stick",
+      "defaults": {
+        "anchor": "bottom-left",
+        "leftPercent": 12,
+        "bottomPercent": 12,
+        "diameterPx": 112,
+        "deadZone": 0.15
+      },
+      "actionId": "ACT-MOVE"
+    },
+    {
+      "id": "UI-GAME-ATTACK",
+      "type": "action-button",
+      "defaults": {
+        "anchor": "bottom-right",
+        "rightPercent": 10,
+        "bottomPercent": 12,
+        "diameterPx": 76
+      },
+      "actionId": "ACT-ATTACK"
+    }
+  ],
+  "compositions": [
+    {
+      "id": "UI-COMPOSITION-GAMEPLAY",
+      "componentIds": [
+        "UI-GAME-LEVER",
+        "UI-GAME-ATTACK"
+      ]
+    }
+  ],
+  "placements": {
+    "test": {
+      "id": "UI-SCREEN-GAMEPLAY-TEST",
+      "compositionId": "UI-COMPOSITION-GAMEPLAY",
+      "overrides": {}
+    },
+    "production": {
+      "id": "UI-SCREEN-GAMEPLAY-PRODUCTION",
+      "compositionId": "UI-COMPOSITION-GAMEPLAY",
+      "overrides": {}
+    }
+  },
+  "rules": [
+    "Atomic master owns standard size, anchor, deadzone and action reference",
+    "Placement owns only screen-specific overrides, never copies defaults",
+    "Renderer resolves masters by stable IDs; missing and duplicate IDs fail validation",
+    "Test and production placements are independent; no environment cross-write",
+    "Only movement lever and attack button are registered",
+    "All L1 terrain, L2 materials, L3 objects, character, audio and collision components follow same master -> composition -> instance -> render contract"
+  ],
+  "integration": {
+    "renderer": false,
+    "uiMasterCrud": false,
+    "deviceValidated": false,
+    "ciPassed": false
+  }
+}
