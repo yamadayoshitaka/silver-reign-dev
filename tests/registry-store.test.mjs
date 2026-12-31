@@ -24,3 +24,20 @@ test("concurrent separate Node processes preserve every registry write",async()=
   assert.equal((await createRegistryStore(file).read()).records.length,5);
  }finally{await rm(dir,{recursive:true,force:true})}
 });
+
+test("registry lock cannot be stolen while a separate writer owns it",async()=>{
+ const {mkdir,utimes}=await import("node:fs/promises");
+ const dir=await mkdtemp(join(tmpdir(),"sr-reg-locked-"));
+ try{
+  const file=join(dir,"registry.json"),lock=file+".lock";
+  await mkdir(lock);
+  const old=new Date(Date.now()-120000);await utimes(lock,old,old);
+  const store=createRegistryStore(file);
+  const pending=store.apply({type:"create",record:{id:"LOCKED",references:[]}});
+  await new Promise(resolve=>setTimeout(resolve,100));
+  assert.equal((await store.read()).records.length,0);
+  await rm(lock,{recursive:true,force:true});
+  await pending;
+  assert.equal((await store.read()).records.length,1);
+ }finally{await rm(dir,{recursive:true,force:true})}
+});
