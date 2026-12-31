@@ -132,6 +132,30 @@
     {
       "path": "docs/design/external/mockups/EX-01-world-list.svg",
       "status": "defined"
+    },
+    {
+      "path": "docs/design/external/mockups/EX-01-world-detail.svg",
+      "status": "defined"
+    },
+    {
+      "path": "mock/index.html",
+      "status": "defined"
+    },
+    {
+      "path": "mock/data/worlds.json",
+      "status": "defined"
+    },
+    {
+      "path": "mock/engine/worlds.js",
+      "status": "defined"
+    },
+    {
+      "path": "mock/README.md",
+      "status": "defined"
+    },
+    {
+      "path": ".github/workflows/mock-pages.yml",
+      "status": "defined"
     }
   ],
   "plannedDirectories": [
