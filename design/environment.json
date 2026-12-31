@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "approval": "pending",
+  "requirements": [
+    "REQ-003",
+    "REQ-004",
+    "REQ-009"
+  ],
+  "screenId": "EX-01-STAGE-EDIT",
+  "calendar": {
+    "name": "星環暦",
+    "daysPerYear": 360,
+    "daysPerWeek": 6,
+    "hoursPerDay": 24,
+    "stepMinutes": 5,
+    "months": "暫定未確定。360日を満たす月構成は要レビュー"
+  },
+  "weather": [
+    {
+      "id": "EX-16-WEATHER-CLEAR",
+      "name": "晴れ"
+    },
+    {
+      "id": "EX-16-WEATHER-RAIN",
+      "name": "雨"
+    },
+    {
+      "id": "EX-16-WEATHER-SNOW",
+      "name": "雪"
+    },
+    {
+      "id": "EX-16-WEATHER-THUNDER",
+      "name": "雷雨"
+    }
+  ],
+  "seasons": [
+    {
+      "id": "EX-16-SEASON-SPRING",
+      "name": "春"
+    },
+    {
+      "id": "EX-16-SEASON-SUMMER",
+      "name": "夏"
+    },
+    {
+      "id": "EX-16-SEASON-AUTUMN",
+      "name": "秋"
+    },
+    {
+      "id": "EX-16-SEASON-WINTER",
+      "name": "冬"
+    }
+  ],
+  "environmentFields": [
+    "stageId",
+    "calendarDay",
+    "hour",
+    "minute",
+    "seasonId",
+    "weatherId",
+    "temperatureC",
+    "cloudCover",
+    "precipitation",
+    "snowDepth",
+    "sunDirection",
+    "moonPhase",
+    "starsVisible",
+    "revision"
+  ],
+  "rules": [
+    "ステージ環境設定は登録済みステージIDを参照し2D保存データと整合",
+    "時刻・天候・季節は見た目の第2/3層と音源イベントに参照を渡す",
+    "積雪は地形・植生のPBR表面設定を上書き可能だが登録済み材質のみ使用",
+    "昼夜照度は夜間でも移動・UI視認性を確保し実機で調整",
+    "晴・雨・雪・雷雨の遷移はステージごとの許可条件と天候マスタに従う",
+    "5分刻みの時刻進行はゲーム内時間の仕様であり現実時間との比率は未承認"
+  ],
+  "uiElements": [
+    {
+      "uiId": "EX-01-STAGE-EDIT-UI-SEL-WEATHER",
+      "type": "SEL",
+      "label": "天候",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-STAGE-EDIT-UI-INP-HOUR",
+      "type": "INP",
+      "label": "時刻",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-STAGE-EDIT-UI-SEL-SEASON",
+      "type": "SEL",
+      "label": "季節",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-STAGE-EDIT-UI-PNL-ENVIRONMENT",
+      "type": "PNL",
+      "label": "環境設定",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-STAGE-EDIT-UI-TXT-ENV-STATUS",
+      "type": "TXT",
+      "label": "環境状態",
+      "approval": "pending"
+    }
+  ],
+  "actions": [
+    {
+      "id": "EX-16-ACT-SET-WEATHER",
+      "triggerUiId": "EX-01-STAGE-EDIT-UI-SEL-WEATHER",
+      "effect": "draft stage weather master selection"
+    },
+    {
+      "id": "EX-16-ACT-SET-HOUR",
+      "triggerUiId": "EX-01-STAGE-EDIT-UI-INP-HOUR",
+      "effect": "draft stage time in 24-hour range"
+    },
+    {
+      "id": "EX-16-ACT-SET-SEASON",
+      "triggerUiId": "EX-01-STAGE-EDIT-UI-SEL-SEASON",
+      "effect": "draft season selection"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "EX-16-ERR-WEATHER",
+      "behavior": "未登録天候IDは拒否"
+    },
+    {
+      "id": "EX-16-ERR-TIME",
+      "behavior": "0〜23時以外と5分刻み外の時刻を拒否"
+    },
+    {
+      "id": "EX-16-ERR-STAGE",
+      "behavior": "ステージ参照不明なら環境保存不可"
+    },
+    {
+      "id": "EX-16-ERR-VISIBILITY",
+      "behavior": "夜間照度の視認性検証未合格は公開不可"
+    }
+  ],
+  "acceptance": [
+    "暦360日・6日週・24時間・5分刻みの仕様が追跡可能",
+    "天候4種・季節4種に一意のIDを付与",
+    "ステージ・地形PBR・音源イベントとの連携契約を定義",
+    "夜間の視認性とモバイル負荷を品質ゲートで検証"
+  ],
+  "limitations": "設計のみ。実際の昼夜照明・天候描画・音源連携・時間進行・永続保存は未実装"
+}
