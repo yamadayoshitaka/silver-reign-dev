@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-pending-review",
+  "approval": "pending",
+  "purpose": "external-design ID hierarchy and internal design traceability",
+  "separator": "-",
+  "escapeRule": {
+    "literalHyphen": "--",
+    "decode": "parse double hyphen as one literal hyphen before token splitting",
+    "approval": "pending",
+    "note": "Existing IDs use semantic hyphens and are grandfathered; do not bulk rename without migration mapping"
+  },
+  "levels": [
+    {
+      "level": "screen",
+      "format": "EX-<area>-<screen>",
+      "example": "EX-01-MAP2D-EDIT"
+    },
+    {
+      "level": "ui",
+      "format": "<screenId>-UI-<type>-<semanticKey>",
+      "example": "EX-01-MAP2D-EDIT-UI-BTN-SAVE"
+    },
+    {
+      "level": "action",
+      "format": "<screenId>-ACT-<verb>-<semanticKey>",
+      "example": "EX-01-MAP2D-EDIT-ACT-SAVE-STAGE"
+    },
+    {
+      "level": "specification",
+      "format": "<screenId>-SPEC-<category>-<semanticKey>",
+      "example": "EX-01-MAP2D-EDIT-SPEC-DATA-SAVE"
+    },
+    {
+      "level": "internalImplementation",
+      "format": "IN-<externalDesignId>-<component>",
+      "example": "IN-EX-01-MAP2D-EDIT-SPEC-DATA-SAVE-PERSISTENCE"
+    },
+    {
+      "level": "test",
+      "format": "TEST-<externalDesignId>-<case>",
+      "example": "TEST-EX-01-MAP2D-EDIT-SPEC-DATA-SAVE-UNSAVED"
+    }
+  ],
+  "dependencyContract": {
+    "requiredFields": [
+      "id",
+      "externalDesignId",
+      "requirementIds",
+      "sourcePath",
+      "status"
+    ],
+    "rules": [
+      "Internal implementations and tests must reference a real externalDesignId",
+      "Screen, UI, action and specification IDs must be stable and unique",
+      "When renaming an ID, maintain an explicit old-to-new migration map",
+      "Never treat a provisional external design as approved",
+      "A test pass must include execution evidence and a CI run ID if CI is claimed"
+    ]
+  },
+  "knownGaps": [
+    "Most specifications still exist as JSON records without individual SPEC IDs",
+    "Some screen operations are human-readable labels or heterogeneous action IDs; normalize during internal design",
+    "Formal escape grammar and ID migration rules require user review",
+    "All 25 screens and 5 menu entries remain provisional"
+  ],
+  "limitations": "ID contract only; not evidence of completed internal design or actual test execution"
+}
