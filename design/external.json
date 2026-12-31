@@ -323,5 +323,12 @@
     "testCount": 15,
     "passedStatic": 15,
     "browserRuntimeTested": false
+  },
+  "mobileUsability": {
+    "path": "design/mobile-usability-audit.json",
+    "status": "static-mobile-checks-passed-device-pending",
+    "checks": 9,
+    "deviceTested": false,
+    "approval": "pending"
   }
 }
