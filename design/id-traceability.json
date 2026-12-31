@@ -6,9 +6,34 @@
   "separator": "-",
   "escapeRule": {
     "literalHyphen": "--",
-    "decode": "parse double hyphen as one literal hyphen before token splitting",
     "approval": "pending",
-    "note": "Existing IDs use semantic hyphens and are grandfathered; do not bulk rename without migration mapping"
+    "grammar": "For NEW encoded semantic segments only: segment := (A-Z|0-9|_ | '--')+; '-' is hierarchy delimiter; '--' encodes a literal hyphen within one segment. Existing IDs are legacy opaque IDs and MUST NOT be decoded by this grammar.",
+    "ambiguityPolicy": "Legacy ID strings are never split with the new codec. New segments are encoded separately then joined; decoding greedily consumes '--' before '-' and preserves all other characters.",
+    "migration": "Maintain an explicit oldId -> newId map. No silent renaming of existing screen/UI/action IDs.",
+    "examples": [
+      {
+        "segments": [
+          "MAP2D",
+          "SAVE-STAGE"
+        ],
+        "encoded": "MAP2D-SAVE--STAGE"
+      },
+      {
+        "segments": [
+          "A-B",
+          "C"
+        ],
+        "encoded": "A--B-C"
+      },
+      {
+        "segments": [
+          "A",
+          "B-C"
+        ],
+        "encoded": "A-B--C"
+      }
+    ],
+    "note": "No current legacy IDs renamed; proposal remains unapproved"
   },
   "levels": [
     {
