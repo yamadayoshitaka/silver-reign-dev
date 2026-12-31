@@ -34,6 +34,6 @@ export function createRegistryForm({document,schema,values={},onSubmit}){
   label.appendChild(input);form.appendChild(label);inputs.set(field.name,input);
  }
  const submit=document.createElement("button");submit.type="submit";submit.textContent="保存";form.appendChild(submit);
- form.addEventListener("submit",event=>{event.preventDefault();const raw={};for(const field of fields){const input=inputs.get(field.name);raw[field.name]=field.type==="boolean"?input.checked:input.value}onSubmit(parseRegistryForm(fields,raw))});
+ form.addEventListener("submit",async event=>{event.preventDefault();const raw={};for(const field of fields){const input=inputs.get(field.name);raw[field.name]=field.type==="boolean"?input.checked:input.value}await onSubmit(parseRegistryForm(fields,raw))});
  return {element:form,fields,inputs};
 }
