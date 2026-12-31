@@ -19,5 +19,19 @@ export function createRegistryController({document,schema,store,container,onChan
   try{const result=await store.apply({type:"delete",id:record.id,expectedVersion:record.version,confirmImpact,replacements,protectedApproval,recoveryPlan});onChange({ok:true,result});return result}
   catch(error){onChange({ok:false,error});throw error}
  }
- return {edit,remove,read:()=>store.read()};
+ async function inspectRemoval(record){
+  if(!record?.id)throw Error("record ID required");
+  const state=await store.read();
+  const {inspectDelete}=await import("../core/registry-crud.mjs");
+  return inspectDelete(state,record.id);
+ }
+ async function removeWithReview(record,review){
+  if(typeof review!=="function")throw Error("review callback required");
+  const impact=await inspectRemoval(record);
+  const decision=await review(impact);
+  if(!decision?.approved)return {cancelled:true,impact};
+  if(impact.dependents.length&&!Array.isArray(decision.replacements))throw Error("dependency plan required");
+  return remove(record,{confirmImpact:true,replacements:decision.replacements??[],protectedApproval:!!decision.protectedApproval,recoveryPlan:decision.recoveryPlan??""});
+ }
+ return {edit,remove,inspectRemoval,removeWithReview,read:()=>store.read()};
 }
