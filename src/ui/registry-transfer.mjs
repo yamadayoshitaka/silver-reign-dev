@@ -1,5 +1,5 @@
 // DD-04/06: explicit portable registry snapshot; validate before replacing stored state.
-import {transact} from "../core/registry-crud.mjs";
+import {validateRegistryState} from "../core/registry-crud.mjs";
 export function exportRegistrySnapshot(state){
  validateSnapshot(state);
  return JSON.stringify({format:"silver-reign-registry",schemaVersion:1,registry:state},null,2)+"\n";
@@ -24,7 +24,7 @@ export function validateSnapshot(state){
   tombstones.add(tombstone.id);
  }
  // Reuse CRUD validation for typed record and master constraints.
- for(const record of state.records)transact(state,{type:"read",id:record.id});
+ validateRegistryState(state);
  return true;
 }
 export function importRegistrySnapshot(json){
