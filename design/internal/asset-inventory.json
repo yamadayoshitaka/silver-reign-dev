@@ -599,8 +599,8 @@
       "kind": "code",
       "references": [],
       "verifiedBy": "GitHub create_blob",
-      "blobSha": "373502e997e8b40b0d904d44eb93fc59d9cb02b5",
-      "contentLength": 1028
+      "blobSha": "4cd7c72b97332d591170cc39dca78b6242c0a437",
+      "contentLength": 977
     },
     {
       "path": ".github/workflows/external-design-id-tests.yml",
@@ -637,6 +637,231 @@
       "references": [],
       "verifiedBy": "GitHub recursive tree",
       "contentLength": 875
+    },
+    {
+      "path": "README.md",
+      "blobSha": "7509a899d70c7bb5d8979c816fe07222f2701714",
+      "exists": true,
+      "kind": "document",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 570
+    },
+    {
+      "path": "design/audio.json",
+      "blobSha": "3a93bc43bb63d9ebd554d2cee0f4bdde6e5e757d",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 6371
+    },
+    {
+      "path": "design/buildings.json",
+      "blobSha": "09598e4a6973ffe6329a61fe69bb0237685e145b",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 5789
+    },
+    {
+      "path": "design/characters-actions.json",
+      "blobSha": "edf73d7592cf211a5fd829e7eb4def8ad4e487b6",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 6217
+    },
+    {
+      "path": "design/common-ui.json",
+      "blobSha": "7f17fc7cff6efcc57ecea5343caf64c20260a28d",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 9694
+    },
+    {
+      "path": "design/environment.json",
+      "blobSha": "a6c73a571feb4a787569ae7fe9eb614694e94df4",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 3952
+    },
+    {
+      "path": "design/external-design-gate.json",
+      "blobSha": "8e794bf8bb55c776652be879a648bfce6b95c691",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 2443
+    },
+    {
+      "path": "design/external.json",
+      "blobSha": "a837c85ca34b5287642f0189bbb00a1abf1162a3",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 10381
+    },
+    {
+      "path": "design/final-design-audit.json",
+      "blobSha": "9c349a43a1539ac261f1f45dc625e4a3ee75aaaa",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 1529
+    },
+    {
+      "path": "design/function-spec-catalog.json",
+      "blobSha": "19e0de6b0622534bffcfc55e7e39a1f019fdb98e",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 32529
+    },
+    {
+      "path": "design/generator-quality.json",
+      "blobSha": "533450a9b2c948330c4a49c6d866aa6cb0491cca",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 6871
+    },
+    {
+      "path": "design/id-codec.mjs",
+      "blobSha": "d35aadfda7381227c6eae34a265b3c80ddb0234c",
+      "exists": true,
+      "kind": "code",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 1229
+    },
+    {
+      "path": "design/interaction-test-report.json",
+      "blobSha": "9475f6181a478b792eee585be75156c29060369f",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 2449
+    },
+    {
+      "path": "design/internal/README.md",
+      "blobSha": "36c8d445a741bce8c61ab2a17dfe8b4e299b35ec",
+      "exists": true,
+      "kind": "document",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 9797
+    },
+    {
+      "path": "design/mobile-usability-audit.json",
+      "blobSha": "22ae240651d3ff4dabe5a16e34fd0b2bc7dd3866",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 1789
+    },
+    {
+      "path": "design/mock-consistency-audit.json",
+      "blobSha": "0b1750ad3d7e57e23712ae5b9413b9297e65d0aa",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 991
+    },
+    {
+      "path": "design/mock-coverage.json",
+      "blobSha": "7dcfecd4cd69583ca9803b2bf308f76204094aab",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 1442
+    },
+    {
+      "path": "design/navigation.json",
+      "blobSha": "679088892d800b2c5e2bc8e9e784499edf4b86f0",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 6207
+    },
+    {
+      "path": "design/physics.json",
+      "blobSha": "660ba738bcd6f4b797883043f54904fd4f871f73",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 4269
+    },
+    {
+      "path": "design/progress.json",
+      "blobSha": "9215e5aaba2120aa1e459f0989f38b8272b6f509",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 8766
+    },
+    {
+      "path": "design/requirements.json",
+      "blobSha": "8a6114db32769af597d43005bed7661ee97488c0",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 7767
+    },
+    {
+      "path": "design/screens.json",
+      "blobSha": "cff8e39211a58a4c94be5648cb9ba7109fb05924",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 42310
+    },
+    {
+      "path": "design/terrain-pbr.json",
+      "blobSha": "c4c49aa1a4be8916aab79f4b71e9dc2cc81e7630",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 6696
+    },
+    {
+      "path": "design/wall-discussion-recovery.json",
+      "blobSha": "4d9cba1675bd872d8e977f7758e08f8c254dc7c2",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 4294
+    },
+    {
+      "path": "design/world-management.json",
+      "blobSha": "eccc587ade604b80c378561598180e7ed71f788f",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 8126
     }
   ],
   "notVerified": [
@@ -2243,13 +2468,13 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/audit-inventory-coverage.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1028
+        "contentLength": 977
       },
       "changeHistory": [
         {
@@ -2261,9 +2486,14 @@
           "date": "2027-01-01",
           "reason": "Make DD-01 tracked-file audit mandatory and register all missing implementation files",
           "blobSha": "373502e997e8b40b0d904d44eb93fc59d9cb02b5"
+        },
+        {
+          "date": "2027-01-01",
+          "reason": "Extend audit to all tracked repository files except self-referential inventory",
+          "blobSha": "4cd7c72b97332d591170cc39dca78b6242c0a437"
         }
       ],
-      "blobSha": "373502e997e8b40b0d904d44eb93fc59d9cb02b5"
+      "blobSha": "4cd7c72b97332d591170cc39dca78b6242c0a437"
     },
     {
       "assetId": "FILE-057",
@@ -2330,6 +2560,431 @@
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 875
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-061",
+      "kind": "document",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "README.md",
+      "exists": true,
+      "blobSha": "7509a899d70c7bb5d8979c816fe07222f2701714",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 570
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-062",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/audio.json",
+      "exists": true,
+      "blobSha": "3a93bc43bb63d9ebd554d2cee0f4bdde6e5e757d",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 6371
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-063",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/buildings.json",
+      "exists": true,
+      "blobSha": "09598e4a6973ffe6329a61fe69bb0237685e145b",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 5789
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-064",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/characters-actions.json",
+      "exists": true,
+      "blobSha": "edf73d7592cf211a5fd829e7eb4def8ad4e487b6",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 6217
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-065",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/common-ui.json",
+      "exists": true,
+      "blobSha": "7f17fc7cff6efcc57ecea5343caf64c20260a28d",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 9694
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-066",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/environment.json",
+      "exists": true,
+      "blobSha": "a6c73a571feb4a787569ae7fe9eb614694e94df4",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 3952
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-067",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/external-design-gate.json",
+      "exists": true,
+      "blobSha": "8e794bf8bb55c776652be879a648bfce6b95c691",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 2443
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-068",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/external.json",
+      "exists": true,
+      "blobSha": "a837c85ca34b5287642f0189bbb00a1abf1162a3",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 10381
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-069",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/final-design-audit.json",
+      "exists": true,
+      "blobSha": "9c349a43a1539ac261f1f45dc625e4a3ee75aaaa",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1529
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-070",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/function-spec-catalog.json",
+      "exists": true,
+      "blobSha": "19e0de6b0622534bffcfc55e7e39a1f019fdb98e",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 32529
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-071",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/generator-quality.json",
+      "exists": true,
+      "blobSha": "533450a9b2c948330c4a49c6d866aa6cb0491cca",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 6871
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-072",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/id-codec.mjs",
+      "exists": true,
+      "blobSha": "d35aadfda7381227c6eae34a265b3c80ddb0234c",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1229
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-073",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/interaction-test-report.json",
+      "exists": true,
+      "blobSha": "9475f6181a478b792eee585be75156c29060369f",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 2449
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-074",
+      "kind": "document",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/README.md",
+      "exists": true,
+      "blobSha": "36c8d445a741bce8c61ab2a17dfe8b4e299b35ec",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 9797
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-075",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/mobile-usability-audit.json",
+      "exists": true,
+      "blobSha": "22ae240651d3ff4dabe5a16e34fd0b2bc7dd3866",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1789
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-076",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/mock-consistency-audit.json",
+      "exists": true,
+      "blobSha": "0b1750ad3d7e57e23712ae5b9413b9297e65d0aa",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 991
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-077",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/mock-coverage.json",
+      "exists": true,
+      "blobSha": "7dcfecd4cd69583ca9803b2bf308f76204094aab",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1442
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-078",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/navigation.json",
+      "exists": true,
+      "blobSha": "679088892d800b2c5e2bc8e9e784499edf4b86f0",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 6207
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-079",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/physics.json",
+      "exists": true,
+      "blobSha": "660ba738bcd6f4b797883043f54904fd4f871f73",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 4269
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-080",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/progress.json",
+      "exists": true,
+      "blobSha": "9215e5aaba2120aa1e459f0989f38b8272b6f509",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 8766
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-081",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/requirements.json",
+      "exists": true,
+      "blobSha": "8a6114db32769af597d43005bed7661ee97488c0",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 7767
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-082",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/screens.json",
+      "exists": true,
+      "blobSha": "cff8e39211a58a4c94be5648cb9ba7109fb05924",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 42310
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-083",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/terrain-pbr.json",
+      "exists": true,
+      "blobSha": "c4c49aa1a4be8916aab79f4b71e9dc2cc81e7630",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 6696
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-084",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/wall-discussion-recovery.json",
+      "exists": true,
+      "blobSha": "4d9cba1675bd872d8e977f7758e08f8c254dc7c2",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 4294
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-085",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/world-management.json",
+      "exists": true,
+      "blobSha": "eccc587ade604b80c378561598180e7ed71f788f",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 8126
       },
       "changeHistory": []
     }
