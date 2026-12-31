@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-pending-review",
+  "source": "design/screens.json",
+  "startScreenId": "EX-00-MENU",
+  "edges": [
+    {
+      "id": "EX-00-MENU-NAV-01",
+      "from": "EX-00-MENU",
+      "to": "EX-01-WORLD-LIST",
+      "triggerUiId": "EX-00-MENU-UI-BTN-01",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-00-MENU-NAV-02",
+      "from": "EX-00-MENU",
+      "to": "EX-02-OBJECT-LIST",
+      "triggerUiId": "EX-00-MENU-UI-BTN-02",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-00-MENU-NAV-03",
+      "from": "EX-00-MENU",
+      "to": "EX-03-BUILDING-LIST",
+      "triggerUiId": "EX-00-MENU-UI-BTN-03",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-00-MENU-NAV-04",
+      "from": "EX-00-MENU",
+      "to": "EX-04-AUDIO-LIST",
+      "triggerUiId": "EX-00-MENU-UI-BTN-04",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-00-MENU-NAV-05",
+      "from": "EX-00-MENU",
+      "to": "EX-05-GENERATOR",
+      "triggerUiId": "EX-00-MENU-UI-BTN-05",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-01-WORLD-LIST-NAV-OPEN",
+      "from": "EX-01-WORLD-LIST",
+      "to": "EX-01-WORLD-DETAIL",
+      "triggerUiId": "EX-01-WORLD-LIST-UI-BTN-OPEN",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-01-WORLD-DETAIL-NAV-EDIT",
+      "from": "EX-01-WORLD-DETAIL",
+      "to": "EX-01-WORLD-EDIT",
+      "triggerUiId": "EX-01-WORLD-DETAIL-UI-BTN-EDIT",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-01-WORLD-DETAIL-NAV-CONTINENTS",
+      "from": "EX-01-WORLD-DETAIL",
+      "to": "EX-01-CONTINENT-LIST",
+      "triggerUiId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-01-CONTINENT-LIST-NAV-OPEN",
+      "from": "EX-01-CONTINENT-LIST",
+      "to": "EX-01-CONTINENT-DETAIL",
+      "triggerUiId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-01-CONTINENT-DETAIL-NAV-EDIT",
+      "from": "EX-01-CONTINENT-DETAIL",
+      "to": "EX-01-CONTINENT-EDIT",
+      "triggerUiId": "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-01-CONTINENT-DETAIL-NAV-STAGES",
+      "from": "EX-01-CONTINENT-DETAIL",
+      "to": "EX-01-STAGE-LIST",
+      "triggerUiId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-01-STAGE-LIST-NAV-OPEN",
+      "from": "EX-01-STAGE-LIST",
+      "to": "EX-01-STAGE-DETAIL",
+      "triggerUiId": "EX-01-STAGE-LIST-UI-BTN-OPEN",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-01-STAGE-DETAIL-NAV-EDIT",
+      "from": "EX-01-STAGE-DETAIL",
+      "to": "EX-01-STAGE-EDIT",
+      "triggerUiId": "EX-01-STAGE-DETAIL-UI-BTN-EDIT",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-01-STAGE-DETAIL-NAV-MAP2D",
+      "from": "EX-01-STAGE-DETAIL",
+      "to": "EX-01-MAP2D-EDIT",
+      "triggerUiId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-01-MAP2D-EDIT-NAV-PREVIEW",
+      "from": "EX-01-MAP2D-EDIT",
+      "to": "EX-01-MAP3D-PREVIEW",
+      "triggerUiId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-02-OBJECT-LIST-NAV-OPEN",
+      "from": "EX-02-OBJECT-LIST",
+      "to": "EX-02-OBJECT-DETAIL",
+      "triggerUiId": "EX-02-OBJECT-LIST-UI-BTN-OPEN",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-02-OBJECT-DETAIL-NAV-EDIT",
+      "from": "EX-02-OBJECT-DETAIL",
+      "to": "EX-02-OBJECT-EDIT",
+      "triggerUiId": "EX-02-OBJECT-DETAIL-UI-BTN-EDIT",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-02-OBJECT-DETAIL-NAV-PARTS",
+      "from": "EX-02-OBJECT-DETAIL",
+      "to": "EX-02-PARTS",
+      "triggerUiId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-03-BUILDING-LIST-NAV-EDIT",
+      "from": "EX-03-BUILDING-LIST",
+      "to": "EX-03-BUILDING-EDIT",
+      "triggerUiId": "EX-03-BUILDING-LIST-UI-BTN-EDIT",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-03-BUILDING-EDIT-NAV-ASSY",
+      "from": "EX-03-BUILDING-EDIT",
+      "to": "EX-03-ASSY-EDIT",
+      "triggerUiId": "EX-03-BUILDING-EDIT-UI-BTN-ASSY",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-04-AUDIO-LIST-NAV-OPEN",
+      "from": "EX-04-AUDIO-LIST",
+      "to": "EX-04-AUDIO-DETAIL",
+      "triggerUiId": "EX-04-AUDIO-LIST-UI-BTN-OPEN",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-04-AUDIO-DETAIL-NAV-BIND",
+      "from": "EX-04-AUDIO-DETAIL",
+      "to": "EX-04-AUDIO-BIND",
+      "triggerUiId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-05-GENERATOR-NAV-JOBS",
+      "from": "EX-05-GENERATOR",
+      "to": "EX-05-JOBS",
+      "triggerUiId": "EX-05-GENERATOR-UI-BTN-JOBS",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-05-JOBS-NAV-QUALITY",
+      "from": "EX-05-JOBS",
+      "to": "EX-05-QUALITY",
+      "triggerUiId": "EX-05-JOBS-UI-BTN-QUALITY",
+      "status": "draft",
+      "approval": "pending"
+    }
+  ],
+  "guardRules": [
+    {
+      "id": "NAV-GUARD-001",
+      "from": "EX-01-MAP2D-EDIT",
+      "to": "EX-01-MAP3D-PREVIEW",
+      "condition": "2D保存済みかつ参照マスタID登録済み",
+      "status": "proposed"
+    },
+    {
+      "id": "NAV-GUARD-002",
+      "condition": "未作成画面への遷移は設計プレビューに限定",
+      "status": "active-in-mock"
+    }
+  ],
+  "validation": {
+    "screenCount": 25,
+    "transitionCount": 24,
+    "allEndpointsExist": true,
+    "uniqueTransitionIds": true
+  },
+  "approval": "pending"
+}
