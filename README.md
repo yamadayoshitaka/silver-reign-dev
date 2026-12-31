@@ -12,3 +12,6 @@
 `yamadayoshitaka/silver-reign-dev` の main にある AGENTS.md と CHECKPOINT を読み、設計に従って次の実装をまとめて進める。即時モード維持。実装優先。終了時にCHECKPOINT更新。旧環境・マネキン変更禁止。
 
 現状：設計初期化のみ。ゲーム未実装・未公開。
+
+## 最新優先契約
+まず control/checkpoint.json、docs/design/00-file-contract.md、control/design-index.json、control/file-index.json、control/tasks.json を確認。旧75件は廃止。工程数は内部設計確定後。データ種別追加は data/catalog/master-types.json、変更は control/changes/ と schemas/change.schema.json で管理。旧記述と矛盾する場合は最新契約を優先。
