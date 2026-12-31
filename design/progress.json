@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 1,
+  "completed": 2,
   "total": 24,
-  "activeStep": 2,
+  "activeStep": 3,
   "approval": "pending",
   "evidence": [
     {
@@ -11,6 +11,12 @@
       "artifact": "design/wall-discussion-recovery.json",
       "commit": "2a40a2e1378d999d7aa97be07a12c21ae4a22621",
       "note": "12項目整理、正式メニュー照合など4件保留"
+    },
+    {
+      "step": 2,
+      "artifact": "design/requirements.json",
+      "commit": "c9f0390302b5db8e9e5764da714c87bde1b7436d",
+      "note": "要件12件、受入条件12件、保留4件、ID重複なし。承認は未実施"
     }
   ],
   "rules": [
