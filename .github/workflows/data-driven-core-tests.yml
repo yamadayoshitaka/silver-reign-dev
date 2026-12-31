@@ -24,4 +24,4 @@ jobs:
       - name: Verify actual file paths and hashes in internal design
         run: node scripts/validate-internal-inventory.mjs
       - name: Test data-driven CRUD and inventory
-        run: node --test tests/inventory-integrity.test.mjs tests/registry-crud.test.mjs tests/registry-id-reuse.test.mjs tests/registry-store.test.mjs tests/registry-lifecycle.test.mjs tests/registry-guardrails.test.mjs tests/registry-shape.test.mjs prototype/data-driven/stage-core.test.mjs
+        run: node --test tests/inventory-integrity.test.mjs tests/registry-crud.test.mjs tests/registry-id-reuse.test.mjs tests/registry-store.test.mjs tests/registry-lifecycle.test.mjs tests/registry-guardrails.test.mjs tests/registry-shape.test.mjs tests/stage-store.test.mjs prototype/data-driven/stage-core.test.mjs
