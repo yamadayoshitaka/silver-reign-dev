@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "ccad1185c5d1ad77dd58c76edd4f72752e50d609",
+      "blobSha": "f3d94f4af10af4a937713da95230a99cd385ea87",
       "exists": true,
       "kind": "document",
       "references": [
@@ -184,7 +184,7 @@
         "tests/registry-store.test.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1049
+      "contentLength": 1082
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -259,6 +259,26 @@
       ],
       "verifiedBy": "GitHub fetch_file",
       "contentLength": 1405
+    },
+    {
+      "path": "src/core/scene-render-plan.mjs",
+      "blobSha": "291a51dfefa32e477f1cdea405b73fde813b330c",
+      "exists": true,
+      "kind": "code",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1740
+    },
+    {
+      "path": "tests/scene-render-plan.test.mjs",
+      "blobSha": "360390579554171391611e020475cb8f42c12b1d",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/core/scene-render-plan.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1390
     }
   ],
   "notVerified": [
@@ -711,7 +731,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "ccad1185c5d1ad77dd58c76edd4f72752e50d609",
+      "blobSha": "f3d94f4af10af4a937713da95230a99cd385ea87",
       "version": 1,
       "dependencies": [
         {
@@ -729,7 +749,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1049
+        "contentLength": 1082
       },
       "changeHistory": []
     },
@@ -890,6 +910,52 @@
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 1405
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-026",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/core/scene-render-plan.mjs",
+      "exists": true,
+      "blobSha": "291a51dfefa32e477f1cdea405b73fde813b330c",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-027",
+          "relation": "imported-by",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1740
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-027",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/scene-render-plan.test.mjs",
+      "exists": true,
+      "blobSha": "360390579554171391611e020475cb8f42c12b1d",
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-026",
+          "relation": "imports",
+          "required": true
+        }
+      ],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1390
       },
       "changeHistory": []
     }
