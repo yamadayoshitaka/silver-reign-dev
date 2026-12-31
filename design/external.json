@@ -244,5 +244,12 @@
     "status": "draft",
     "approval": "pending",
     "actual3dRendererImplemented": false
+  },
+  "objectRegistry": {
+    "path": "design/objects.json",
+    "status": "draft",
+    "approval": "pending",
+    "screenCount": 4,
+    "actualMasterConnected": false
   }
 }
