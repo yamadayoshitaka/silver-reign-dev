@@ -230,5 +230,12 @@
     "未登録オブジェクト・材質を描画しない",
     "継ぎ目・干渉・LOD・PBR・性能を実機検証してから品質合格"
   ],
-  "limitations": "仕様のみ。HDテクスチャ、地形メッシュ、実3D描画、性能測定は未実装"
+  "limitations": "仕様のみ。HDテクスチャ、地形メッシュ、実3D描画、性能測定は未実装",
+  "mockUi": {
+    "screenId": "EX-01-MAP2D-EDIT",
+    "uiId": "EX-01-MAP2D-EDIT-UI-PNL-TERRAIN-SPEC",
+    "type": "PNL",
+    "purpose": "地形16種と三層PBR設計の参照",
+    "approval": "pending"
+  }
 }
