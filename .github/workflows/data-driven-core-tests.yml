@@ -20,4 +20,4 @@ jobs:
         with:
           node-version: '22'
       - name: Test data-driven CRUD and inventory
-        run: node --test tests/inventory-integrity.test.mjs tests/registry-crud.test.mjs tests/registry-id-reuse.test.mjs prototype/data-driven/stage-core.test.mjs
+        run: node --test tests/inventory-integrity.test.mjs tests/registry-crud.test.mjs tests/registry-id-reuse.test.mjs tests/registry-store.test.mjs prototype/data-driven/stage-core.test.mjs
