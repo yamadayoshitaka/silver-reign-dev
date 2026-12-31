@@ -91,7 +91,7 @@
     },
     {
       "path": "src/core/registry-store.mjs",
-      "blobSha": "95eef819291303c486d4a691c02e9acf6f36afa0",
+      "blobSha": "33eb0833577882b87889e133c949ae40f31f7486",
       "exists": true,
       "kind": "code",
       "references": [
@@ -1873,7 +1873,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registry-store.mjs",
       "exists": true,
-      "blobSha": "95eef819291303c486d4a691c02e9acf6f36afa0",
+      "blobSha": "33eb0833577882b87889e133c949ae40f31f7486",
       "version": 3,
       "dependencies": [
         {
