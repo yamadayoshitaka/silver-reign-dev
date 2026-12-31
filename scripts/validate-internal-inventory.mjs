@@ -1,0 +1,13 @@
+// Validate machine-readable internal design against actual repository files.
+import {readFile,stat} from "node:fs/promises";
+import {resolve} from "node:path";
+import {createHash} from "node:crypto";
+import {validateInventory} from "../src/core/inventory-integrity.mjs";
+const root=resolve(import.meta.dirname,"..");
+const inventory=JSON.parse(await readFile(resolve(root,"design/internal/asset-inventory.json"),"utf8"));
+const records=inventory.records??(inventory.verifiedFiles??[]).map((r,i)=>({assetId:"FILE-"+String(i+1).padStart(3,"0"),kind:r.kind==="document"?"document":r.kind,repository:"yamadayoshitaka/silver-reign-dev",path:r.path,exists:r.exists,blobSha:r.blobSha,dependencies:[],dependents:[],externalDesignIds:[],lifecycleStatus:"active"}));
+const validated=validateInventory({schemaVersion:1,records});
+let failures=0;
+for(const r of records){if(!r.exists)continue;try{const path=resolve(root,r.path);if(!path.startsWith(root+"/"))throw Error("outside repository");const file=await readFile(path);const blob=createHash("sha1").update("blob "+file.length+"\0").update(file).digest("hex");if(blob!==r.blobSha){console.error("STALE_BLOB_SHA",r.path,r.blobSha,blob);failures++}else console.log("OK",r.path)}catch(e){console.error("MISSING_OR_INVALID",r.path,e.message);failures++}}
+console.log("inventory records",validated.recordCount,"failures",failures);
+if(failures)process.exitCode=1;
