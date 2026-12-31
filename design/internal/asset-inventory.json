@@ -1490,7 +1490,7 @@
     },
     {
       "path": ".github/workflows/walk3d-test-build.yml",
-      "blobSha": "a76995e4b511b012ede54e1a09ffcd46e4a09646",
+      "blobSha": "3e6821e7f121c893c82e31b443a62ff61da60efc",
       "exists": true,
       "kind": "code",
       "references": [
@@ -8065,7 +8065,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/walk3d-test-build.yml",
       "exists": true,
-      "blobSha": "a76995e4b511b012ede54e1a09ffcd46e4a09646",
+      "blobSha": "3e6821e7f121c893c82e31b443a62ff61da60efc",
       "version": 1,
       "dependencies": [],
       "dependents": [],
@@ -8074,9 +8074,7 @@
         "EX-01-MAP3D-PREVIEW"
       ],
       "lifecycleStatus": "active",
-      "contentMetadata": {
-        "contentLength": 1158
-      },
+      "contentMetadata": {},
       "changeHistory": [
         {
           "event": "registered-new-file",
