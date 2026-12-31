@@ -1,5 +1,5 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const status=document.querySelector('#status'),canvas=document.querySelector('#scene');
 try{
 const response=await fetch('./data/stage-3d.json');if(!response.ok)throw Error('テストJSONの取得に失敗');
