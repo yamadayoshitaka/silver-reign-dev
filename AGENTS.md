@@ -10,3 +10,5 @@ control/checkpoint.json → control/external-design.json → docs/design/externa
 
 ## 設計単位IDによる再開
 control/design-cursor.json の activeUnitId / activeCheck を最初に確認。control/design-units/EX-xx.json に画面単位の状態・項目・操作・遷移・検証・成果物パスを記録。新規画面はIDを先に登録し、実際に作成した成果物だけ状態更新。JSONを構造化設計正本とし、Markdown/SVGは対応する閲覧成果物。既存Markdownからの詳細移行は未完了なので照合する。次の単位へ移る前にカーソル・証跡・未完了チェックを更新。
+
+階層コード契約 docs/design/00-id-contract.md を遵守。外部仕様から内部設計・実装・テスト・保守まで明示ID依存を保持。既存ID移行と検証は未完了。
