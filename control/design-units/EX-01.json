@@ -366,18 +366,99 @@
       "id": "EX-01-CONTINENT-DETAIL",
       "sectionId": "EX-01",
       "name": "CONTINENT-DETAIL",
-      "status": "planned",
-      "artifacts": [],
+      "status": "draft",
+      "artifacts": [
+        {
+          "kind": "svg",
+          "path": "docs/design/external/mockups/EX-01-continent-detail.svg",
+          "status": "created"
+        },
+        {
+          "kind": "markdown",
+          "path": "docs/design/external/EX-01-world.md",
+          "status": "draft"
+        }
+      ],
       "checks": {
-        "layout": "pending",
-        "fields": "pending",
-        "operations": "pending",
-        "transitions": "pending",
-        "validation": "pending",
+        "layout": "draft",
+        "fields": "draft",
+        "operations": "draft",
+        "transitions": "draft",
+        "validation": "draft",
         "renderReview": "pending",
         "approval": "pending"
       },
-      "dependencies": []
+      "dependencies": [
+        "EX-00-DETAIL",
+        "EX-01-CONTINENT-LIST"
+      ],
+      "layout": {
+        "desktop": "detail with stages and history",
+        "mobile": "stacked",
+        "sourceIds": [
+          "EX-00-DETAIL"
+        ]
+      },
+      "fields": [
+        {
+          "id": "EX-01-CONTINENT-DETAIL-UI-WORLD-ID"
+        },
+        {
+          "id": "EX-01-CONTINENT-DETAIL-UI-ID"
+        },
+        {
+          "id": "EX-01-CONTINENT-DETAIL-UI-NAME"
+        },
+        {
+          "id": "EX-01-CONTINENT-DETAIL-UI-PLACEMENT"
+        },
+        {
+          "id": "EX-01-CONTINENT-DETAIL-UI-REVISION"
+        },
+        {
+          "id": "EX-01-CONTINENT-DETAIL-UI-DESCRIPTION"
+        },
+        {
+          "id": "EX-01-CONTINENT-DETAIL-UI-STAGES"
+        },
+        {
+          "id": "EX-01-CONTINENT-DETAIL-UI-HISTORY"
+        }
+      ],
+      "operations": [],
+      "transitions": [
+        {
+          "id": "EX-01-CONTINENT-DETAIL-TR-BACK",
+          "targetId": "EX-01-CONTINENT-LIST"
+        },
+        {
+          "id": "EX-01-CONTINENT-DETAIL-TR-EDIT",
+          "targetId": "EX-01-CONTINENT-EDIT"
+        },
+        {
+          "id": "EX-01-CONTINENT-DETAIL-TR-STAGES",
+          "targetId": "EX-01-STAGE-LIST"
+        },
+        {
+          "id": "EX-01-CONTINENT-DETAIL-TR-DELETE",
+          "targetId": "EX-00-CONFIRM"
+        }
+      ],
+      "validation": [
+        {
+          "id": "EX-01-CONTINENT-DETAIL-SP-NOTFOUND-001",
+          "rule": "親子ID不一致・削除済みを区別"
+        },
+        {
+          "id": "EX-01-CONTINENT-DETAIL-SP-ERROR-001",
+          "rule": "取得失敗時は編集不可"
+        },
+        {
+          "id": "EX-01-CONTINENT-DETAIL-SP-AUTH-001",
+          "rule": "編集と削除の権限分離"
+        }
+      ],
+      "evidenceCommit": "2a04c64717a5d9c223dd4579a7e599814a788a13"
     },
     {
       "id": "EX-01-CONTINENT-EDIT",
