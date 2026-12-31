@@ -23,9 +23,9 @@ test("root menu is generated from external design IDs and order",async()=>{
  assert.ok(html.includes('link.id=item.uiId'));
  assert.ok(html.includes('link.textContent=item.label'));
  assert.ok(html.includes('sort((a,b)=>a.order-b.order)'));
- assert.ok(html.includes('encodeURIComponent(item.uiId)'));
+ assert.ok(html.includes('encodeURIComponent(item.destination)'));
  const mock=await readFile(new URL("../mock/index.html",import.meta.url),"utf8");
- assert.ok(mock.includes("location.hash.slice(1)"));
+ assert.ok(mock.includes("location.hash.slice(1)"));\n const standalone=await readFile(new URL("../ui/screen.html",import.meta.url),"utf8");\n assert.ok(standalone.includes("new URLSearchParams(location.search)"));
 });
 
 test("deep links open the destination screen without an intermediate click",async()=>{const mock=await readFile(new URL("../mock/index.html",import.meta.url),"utf8");assert.ok(mock.includes("document.getElementById(item.uiId+'-OPEN')?.click()"));const design=JSON.parse(await readFile(new URL("../design/external.json",import.meta.url),"utf8"));for(const item of design.screens[0].items){assert.ok(item.destination);assert.ok(item.uiId);}});
