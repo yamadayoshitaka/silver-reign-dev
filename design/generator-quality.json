@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "approval": "pending",
+  "screens": [
+    {
+      "id": "EX-05-GENERATOR",
+      "uiElements": [
+        {
+          "uiId": "EX-05-GENERATOR-UI-SEL-TYPE",
+          "type": "SEL",
+          "label": "生成対象",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-GENERATOR-UI-SEL-MASTER",
+          "type": "SEL",
+          "label": "登録候補マスタ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-GENERATOR-UI-BTN-QUEUE",
+          "type": "BTN",
+          "label": "生成要求",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-GENERATOR-UI-PNL-CONFIG",
+          "type": "PNL",
+          "label": "品質・LOD設定",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-GENERATOR-UI-TXT-STATUS",
+          "type": "TXT",
+          "label": "状態",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "id": "EX-05-JOBS",
+      "uiElements": [
+        {
+          "uiId": "EX-05-JOBS-UI-PNL-QUEUE",
+          "type": "PNL",
+          "label": "ジョブ一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-JOBS-UI-SEL-STATE",
+          "type": "SEL",
+          "label": "状態フィルタ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-JOBS-UI-BTN-RETRY",
+          "type": "BTN",
+          "label": "失敗ジョブ再試行",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-JOBS-UI-BTN-QUALITY",
+          "type": "BTN",
+          "label": "品質審査へ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-JOBS-UI-TXT-LOG",
+          "type": "TXT",
+          "label": "ジョブログ",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "id": "EX-05-QUALITY",
+      "uiElements": [
+        {
+          "uiId": "EX-05-QUALITY-UI-PNL-REPORT",
+          "type": "PNL",
+          "label": "品質レポート",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-QUALITY-UI-SEL-CANDIDATE",
+          "type": "SEL",
+          "label": "候補選択",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-QUALITY-UI-BTN-APPROVE",
+          "type": "BTN",
+          "label": "合格判定",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-QUALITY-UI-BTN-REJECT",
+          "type": "BTN",
+          "label": "不合格判定",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-QUALITY-UI-TXT-STATUS",
+          "type": "TXT",
+          "label": "判定状態",
+          "approval": "pending"
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    "REQ-005",
+    "REQ-009",
+    "REQ-010"
+  ],
+  "inputContract": {
+    "source": "registered candidate master ID, source asset refs and explicit version",
+    "noDirectPlacement": true,
+    "onlyApprovedFor2DPlacement": true
+  },
+  "pipeline": [
+    {
+      "id": "EX-17-PIPE-VALIDATE",
+      "name": "登録ID・ライセンス・入力検証"
+    },
+    {
+      "id": "EX-17-PIPE-GENERATE",
+      "name": "モデル/テクスチャ生成"
+    },
+    {
+      "id": "EX-17-PIPE-PBR",
+      "name": "PBR/UV/法線検証"
+    },
+    {
+      "id": "EX-17-PIPE-LOD",
+      "name": "LOD・メッシュ・テクスチャ最適化"
+    },
+    {
+      "id": "EX-17-PIPE-GLB",
+      "name": "GLB書出しと再読込"
+    },
+    {
+      "id": "EX-17-PIPE-QA",
+      "name": "画質・性能・形状・ライセンス品質審査"
+    },
+    {
+      "id": "EX-17-PIPE-REGISTER",
+      "name": "合格候補のみマスタ登録・配置解禁"
+    }
+  ],
+  "jobStateMachine": [
+    "queued",
+    "running",
+    "generated",
+    "qa-pending",
+    "approved",
+    "rejected",
+    "failed"
+  ],
+  "jobRecordFields": [
+    "jobId",
+    "sourceMasterId",
+    "candidateVersion",
+    "pipelineStepId",
+    "status",
+    "startedAt",
+    "finishedAt",
+    "artifactRefs",
+    "qualityReportId",
+    "retryCount",
+    "commitSha",
+    "ciRunId"
+  ],
+  "qualityGates": [
+    {
+      "id": "EX-17-QA-GEOMETRY",
+      "criteria": "閉じた/妥当なメッシュ、法線、UV、スケールと当たり判定"
+    },
+    {
+      "id": "EX-17-QA-PBR",
+      "criteria": "HD基準のPBR材質、UV/法線、テクスチャ欠落なし"
+    },
+    {
+      "id": "EX-17-QA-LOD",
+      "criteria": "近中遠LOD、インスタンス互換、距離切替の視覚検査"
+    },
+    {
+      "id": "EX-17-QA-PERFORMANCE",
+      "criteria": "Pixel 8a相当の実機FPS・メモリ・描画負荷。数値閾値は測定後確定"
+    },
+    {
+      "id": "EX-17-QA-LICENSE",
+      "criteria": "商用利用可・出典/帰属条件を証跡付きで確認"
+    },
+    {
+      "id": "EX-17-QA-INTEGRATION",
+      "criteria": "2D保存→3D派生、参照整合、回帰テストとCI成功"
+    }
+  ],
+  "actions": [
+    {
+      "id": "EX-05-GENERATOR-ACT-QUEUE",
+      "triggerUiId": "EX-05-GENERATOR-UI-BTN-QUEUE",
+      "effect": "validate request and enqueue candidate; mock cannot execute jobs"
+    },
+    {
+      "id": "EX-05-JOBS-ACT-RETRY",
+      "triggerUiId": "EX-05-JOBS-UI-BTN-RETRY",
+      "effect": "retry failed job with bounded retry policy"
+    },
+    {
+      "id": "EX-05-QUALITY-ACT-APPROVE",
+      "triggerUiId": "EX-05-QUALITY-UI-BTN-APPROVE",
+      "effect": "approve only after all quality gates pass and human review"
+    },
+    {
+      "id": "EX-05-QUALITY-ACT-REJECT",
+      "triggerUiId": "EX-05-QUALITY-UI-BTN-REJECT",
+      "effect": "reject candidate and block registration"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "EX-17-ERR-INPUT",
+      "behavior": "未登録候補・不正入力を拒否"
+    },
+    {
+      "id": "EX-17-ERR-GENERATION",
+      "behavior": "生成失敗はログと再試行回数を保存"
+    },
+    {
+      "id": "EX-17-ERR-QUALITY",
+      "behavior": "品質不合格の候補を2D配置不可にする"
+    },
+    {
+      "id": "EX-17-ERR-CI",
+      "behavior": "CI失敗なら登録・公開を拒否"
+    },
+    {
+      "id": "EX-17-ERR-LICENSE",
+      "behavior": "ライセンス未確認なら生成物を配置禁止"
+    }
+  ],
+  "acceptance": [
+    "3画面・全UI・アクションが階層IDで追跡可能",
+    "生成ジョブの各状態と失敗時の扱いを定義",
+    "6品質ゲート全通過後のみマスタ登録",
+    "品質基準を緩和せず人手判定を残す",
+    "実機検証前に品質合格を主張しない"
+  ],
+  "limitations": "外部設計とデモUIのみ。Blender/生成ジョブ/GLB生成/CI実行/実機審査は未実装"
+}
