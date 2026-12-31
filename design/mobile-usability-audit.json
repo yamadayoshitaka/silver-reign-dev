@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "step": 21,
+  "status": "static-mobile-checks-passed-device-pending",
+  "approval": "pending",
+  "checks": [
+    {
+      "id": "viewport",
+      "name": "viewport meta",
+      "result": "pass-static"
+    },
+    {
+      "id": "touch",
+      "name": "44px minimum touch targets",
+      "result": "pass-static"
+    },
+    {
+      "id": "responsive",
+      "name": "480px mobile breakpoint",
+      "result": "pass-static"
+    },
+    {
+      "id": "wrap",
+      "name": "long text wraps",
+      "result": "pass-static"
+    },
+    {
+      "id": "pre",
+      "name": "pre blocks wrap",
+      "result": "pass-static"
+    },
+    {
+      "id": "focus",
+      "name": "visible keyboard focus",
+      "result": "pass-static"
+    },
+    {
+      "id": "motion",
+      "name": "reduced motion support",
+      "result": "pass-static"
+    },
+    {
+      "id": "confirm",
+      "name": "unsaved 2D exit confirmation",
+      "result": "pass-static"
+    },
+    {
+      "id": "3d",
+      "name": "dirty 2D blocks 3D preview",
+      "result": "pass-static"
+    }
+  ],
+  "passed": 9,
+  "total": 9,
+  "deviceProfiles": [
+    {
+      "name": "Android portrait",
+      "widthCssPx": 360,
+      "status": "not-tested"
+    },
+    {
+      "name": "Android landscape",
+      "widthCssPx": 800,
+      "status": "not-tested"
+    },
+    {
+      "name": "Pixel 8a",
+      "status": "not-tested"
+    }
+  ],
+  "limitations": [
+    "CSS and event-handler source inspected only; no browser layout screenshots, touch gestures or real device test",
+    "44px targets are specified but actual rendered geometry was not measured",
+    "No performance, FPS, input latency or accessibility audit on device"
+  ],
+  "next": "Actual mobile browser testing remains required; step 22 final traceability audit"
+}
