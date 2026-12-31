@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "7fef23dafcdf36d38900ddcce34110d7a972eaf2",
+      "blobSha": "ee2a86d982b3b2572e16d4c0483fdfdb3b129911",
       "exists": true,
       "kind": "document",
       "references": [
@@ -184,7 +184,7 @@
         "tests/registry-store.test.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1255
+      "contentLength": 1291
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -381,6 +381,17 @@
       ],
       "verifiedBy": "GitHub fetch_file",
       "contentLength": 1507
+    },
+    {
+      "path": "tests/viewer-page-contract.test.mjs",
+      "blobSha": "2c5eb3d807bb92bb17e9dea1a7c27887ca4a8f27",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "prototype/data-driven/viewer.html"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 832
     }
   ],
   "notVerified": [
@@ -838,7 +849,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "7fef23dafcdf36d38900ddcce34110d7a972eaf2",
+      "blobSha": "ee2a86d982b3b2572e16d4c0483fdfdb3b129911",
       "version": 1,
       "dependencies": [
         {
@@ -856,7 +867,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1255
+        "contentLength": 1291
       },
       "changeHistory": []
     },
@@ -1348,11 +1359,40 @@
           "required": true
         }
       ],
-      "dependents": [],
+      "dependents": [
+        {
+          "targetId": "FILE-037",
+          "relation": "tested-by",
+          "required": true
+        }
+      ],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 1507
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-037",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/viewer-page-contract.test.mjs",
+      "exists": true,
+      "blobSha": "2c5eb3d807bb92bb17e9dea1a7c27887ca4a8f27",
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-036",
+          "relation": "tests",
+          "required": true
+        }
+      ],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 832
       },
       "changeHistory": []
     }
