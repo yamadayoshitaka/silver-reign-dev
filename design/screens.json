@@ -1123,11 +1123,13 @@
       "requirementIds": [
         "REQ-007"
       ],
-      "status": "inventory-draft",
+      "status": "audio-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "EX-04-AUDIO-LIST-ACT-SEARCH"
+      ],
       "transitions": [
         {
           "transitionId": "EX-04-AUDIO-LIST-NAV-OPEN",
@@ -1136,7 +1138,34 @@
           "status": "draft"
         }
       ],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "designRef": "design/audio.json",
+      "uiElements": [
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-INP-SEARCH",
+          "type": "INP",
+          "label": "音源検索",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-SEL-TYPE",
+          "type": "SEL",
+          "label": "種別",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-PNL-RESULTS",
+          "type": "PNL",
+          "label": "音源一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "label": "詳細へ",
+          "approval": "pending"
+        }
+      ]
     },
     {
       "id": "EX-04-AUDIO-DETAIL",
@@ -1147,11 +1176,13 @@
       "requirementIds": [
         "REQ-007"
       ],
-      "status": "inventory-draft",
+      "status": "audio-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "EX-04-AUDIO-DETAIL-ACT-PREVIEW"
+      ],
       "transitions": [
         {
           "transitionId": "EX-04-AUDIO-DETAIL-NAV-BIND",
@@ -1160,7 +1191,34 @@
           "status": "draft"
         }
       ],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "designRef": "design/audio.json",
+      "uiElements": [
+        {
+          "uiId": "EX-04-AUDIO-DETAIL-UI-PNL-METADATA",
+          "type": "PNL",
+          "label": "ライセンス・音源情報",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-DETAIL-UI-BTN-PREVIEW",
+          "type": "BTN",
+          "label": "試聴デモ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND",
+          "type": "BTN",
+          "label": "紐付け画面へ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-DETAIL-UI-TXT-STATUS",
+          "type": "TXT",
+          "label": "状態",
+          "approval": "pending"
+        }
+      ]
     },
     {
       "id": "EX-04-AUDIO-BIND",
@@ -1171,13 +1229,54 @@
       "requirementIds": [
         "REQ-007"
       ],
-      "status": "inventory-draft",
+      "status": "audio-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "EX-04-AUDIO-BIND-ACT-SAVE"
+      ],
       "transitions": [],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "designRef": "design/audio.json",
+      "uiElements": [
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-SEL-TARGET",
+          "type": "SEL",
+          "label": "紐付け先",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-SEL-AUDIO",
+          "type": "SEL",
+          "label": "登録音源",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-SEL-EVENT",
+          "type": "SEL",
+          "label": "再生イベント",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-INP-GAIN",
+          "type": "INP",
+          "label": "音量",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-BTN-SAVE",
+          "type": "BTN",
+          "label": "紐付け保存",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-TXT-ERROR",
+          "type": "TXT",
+          "label": "検証結果",
+          "approval": "pending"
+        }
+      ]
     },
     {
       "id": "EX-05-GENERATOR",
