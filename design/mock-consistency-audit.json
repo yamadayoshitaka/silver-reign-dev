@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "step": 19,
+  "status": "static-consistency-passed",
+  "approval": "pending",
+  "screenCount": 25,
+  "declaredUiCount": 120,
+  "navigationEdgeCount": 24,
+  "menuEntryCount": 5,
+  "checks": {
+    "uniqueScreenIds": true,
+    "uniqueUiIds": true,
+    "validNavigationAndTriggers": true,
+    "menuDestinationsValid": true,
+    "generatorUiSynchronized": true,
+    "missingControlsRenderedByMock": true,
+    "navigationHandlersWired": true,
+    "browserRuntimeTested": false
+  },
+  "fixed": [
+    {
+      "id": "EX-05-GENERATOR-UI-BTN-JOBS",
+      "problem": "navigation trigger missing from screen and generator spec",
+      "resolution": "added to both source design and screen inventory"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Static ID/route validation only; no browser runtime or Android device verification",
+    "UI operations beyond demo behavior and real 3D generation remain unimplemented",
+    "Menu and screen inventory remain unapproved"
+  ]
+}
