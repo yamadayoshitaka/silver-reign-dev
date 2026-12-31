@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "approval": "pending",
+  "screenId": "EX-01-MAP2D-EDIT",
+  "requirements": [
+    "REQ-003",
+    "REQ-004",
+    "REQ-005",
+    "REQ-009"
+  ],
+  "sourceOfTruth": "persisted-2d-stage-map",
+  "dataContract": {
+    "stageId": "required stable stage master ID",
+    "revision": "monotonically increasing integer",
+    "cells": "array of coordinates and registered base IDs",
+    "placements": "array of stable instance IDs, registered object IDs, x/z, rotation, elevation and optional layer parameters",
+    "schemaVersion": 1
+  },
+  "layers": [
+    {
+      "id": "L1",
+      "name": "地形形状・物理",
+      "masterRequired": true
+    },
+    {
+      "id": "L2",
+      "name": "PBR表面",
+      "masterRequired": true
+    },
+    {
+      "id": "L3",
+      "name": "立体配置物",
+      "masterRequired": true
+    }
+  ],
+  "uiElements": [
+    {
+      "uiId": "EX-01-MAP2D-EDIT-UI-PNL-GRID",
+      "type": "PNL",
+      "label": "区画グリッド",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP2D-EDIT-UI-SEL-OBJECT",
+      "type": "SEL",
+      "label": "登録済みオブジェクト選択",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP2D-EDIT-UI-INP-X",
+      "type": "INP",
+      "label": "X座標",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP2D-EDIT-UI-INP-Z",
+      "type": "INP",
+      "label": "Z座標",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP2D-EDIT-UI-INP-ROTATION",
+      "type": "INP",
+      "label": "回転角",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP2D-EDIT-UI-INP-ELEVATION",
+      "type": "INP",
+      "label": "標高",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP2D-EDIT-UI-BTN-PLACE",
+      "type": "BTN",
+      "label": "配置",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP2D-EDIT-UI-BTN-REMOVE",
+      "type": "BTN",
+      "label": "削除",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP2D-EDIT-UI-BTN-SAVE",
+      "type": "BTN",
+      "label": "保存",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW",
+      "type": "BTN",
+      "label": "3Dプレビュー",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP2D-EDIT-UI-TXT-STATUS",
+      "type": "TXT",
+      "label": "保存・検証状態",
+      "approval": "pending"
+    }
+  ],
+  "actions": [
+    {
+      "id": "EX-01-MAP2D-EDIT-ACT-PLACE",
+      "triggerUiId": "EX-01-MAP2D-EDIT-UI-BTN-PLACE",
+      "preconditions": [
+        "valid coordinates",
+        "registered master ID",
+        "editable stage"
+      ],
+      "effect": "draft placement only"
+    },
+    {
+      "id": "EX-01-MAP2D-EDIT-ACT-REMOVE",
+      "triggerUiId": "EX-01-MAP2D-EDIT-UI-BTN-REMOVE",
+      "effect": "draft removal only"
+    },
+    {
+      "id": "EX-01-MAP2D-EDIT-ACT-SAVE",
+      "triggerUiId": "EX-01-MAP2D-EDIT-UI-BTN-SAVE",
+      "preconditions": [
+        "all IDs registered",
+        "no duplicate instance IDs",
+        "revision matches server"
+      ],
+      "effect": "atomic stage-map commit; increment revision; invalidate derived 3D cache"
+    },
+    {
+      "id": "EX-01-MAP2D-EDIT-ACT-PREVIEW",
+      "triggerUiId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW",
+      "preconditions": [
+        "saved revision exists",
+        "all referenced master IDs registered"
+      ],
+      "effect": "derive 3D solely from saved 2D revision; no direct 3D edits"
+    }
+  ],
+  "errors": [
+    {
+      "id": "MAP2D-ERR-UNREGISTERED",
+      "behavior": "未登録マスタIDの配置・保存を拒否"
+    },
+    {
+      "id": "MAP2D-ERR-CONFLICT",
+      "behavior": "保存リビジョン競合は上書き禁止"
+    },
+    {
+      "id": "MAP2D-ERR-UNSAVED",
+      "behavior": "未保存編集では3D反映せず保存案内"
+    },
+    {
+      "id": "MAP2D-ERR-INVALID",
+      "behavior": "座標・角度・標高・重複IDの検証エラー"
+    }
+  ],
+  "acceptance": [
+    "保存前の変更は3Dに反映しない",
+    "保存後は同じrevisionから決定的に3D生成",
+    "未登録IDを配置・保存・3D生成に通さない",
+    "保存失敗時に旧revisionを維持"
+  ],
+  "mockLimitations": "ブラウザ内の一時状態のみ。永続保存・マスタ接続・実3D生成は未実装"
+}
