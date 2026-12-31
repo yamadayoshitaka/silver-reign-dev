@@ -79,6 +79,112 @@
       "references": [],
       "verifiedBy": "GitHub fetch_file",
       "contentLength": 3256
+    },
+    {
+      "path": "src/core/registry-crud.mjs",
+      "blobSha": "4c2389ba710c5bb8612533bbf0b7510fb3ad33e9",
+      "exists": true,
+      "kind": "code",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 3867
+    },
+    {
+      "path": "src/core/registry-store.mjs",
+      "blobSha": "cb4c5ed9130c2adf480cad20d7bbc47296af2619",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/core/registry-crud.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1293
+    },
+    {
+      "path": "src/core/inventory-integrity.mjs",
+      "blobSha": "d7db52c2598ed1784a19044dfaca0712232df840",
+      "exists": true,
+      "kind": "code",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1892
+    },
+    {
+      "path": "schemas/internal-asset-inventory.schema.json",
+      "blobSha": "33f34bcc0443a06879f0cf69b286c4aeccba4f03",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 2679
+    },
+    {
+      "path": "scripts/validate-internal-inventory.mjs",
+      "blobSha": "72580afde1144499faed8a2cb431a32f3b6811ab",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/core/inventory-integrity.mjs",
+        "design/internal/asset-inventory.json"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1403
+    },
+    {
+      "path": "tests/registry-crud.test.mjs",
+      "blobSha": "33125343370ef4a8b298efb1f1be97e4eb3609ca",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/core/registry-crud.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 2116
+    },
+    {
+      "path": "tests/registry-id-reuse.test.mjs",
+      "blobSha": "db9f538c66ce5cc09008a458f25a37c65329e454",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/core/registry-crud.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 627
+    },
+    {
+      "path": "tests/registry-store.test.mjs",
+      "blobSha": "0bf774f56e21925722ec7f9ff49f49e4e98d849d",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/core/registry-store.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1202
+    },
+    {
+      "path": "tests/inventory-integrity.test.mjs",
+      "blobSha": "db9286571e577161348cba91105c7990ae2fb6c1",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/core/inventory-integrity.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1324
+    },
+    {
+      "path": ".github/workflows/data-driven-core-tests.yml",
+      "blobSha": "456ea97b8fdcc464840d7a5ce03975afb719d72a",
+      "exists": true,
+      "kind": "document",
+      "references": [
+        "scripts/validate-internal-inventory.mjs",
+        "tests/registry-store.test.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 923
     }
   ],
   "notVerified": [
