@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "step": 20,
+  "status": "static-tests-passed-runtime-pending",
+  "approval": "pending",
+  "testCases": [
+    {
+      "id": "T20-01",
+      "name": "25画面ID重複なし",
+      "result": "pass-static"
+    },
+    {
+      "id": "T20-02",
+      "name": "UI ID重複なし",
+      "result": "pass-static"
+    },
+    {
+      "id": "T20-03",
+      "name": "24遷移の始点・終点有効",
+      "result": "pass-static"
+    },
+    {
+      "id": "T20-04",
+      "name": "遷移ボタンのIDと画面定義整合",
+      "result": "pass-static"
+    },
+    {
+      "id": "T20-05",
+      "name": "遷移と共通UIアクションの参照整合",
+      "result": "pass-static"
+    },
+    {
+      "id": "T20-06",
+      "name": "画面描画時に宣言UIを生成",
+      "result": "pass-static"
+    },
+    {
+      "id": "T20-07",
+      "name": "入力欄の変更ハンドラ定義",
+      "result": "pass-static"
+    },
+    {
+      "id": "T20-08",
+      "name": "選択欄の変更ハンドラ定義",
+      "result": "pass-static"
+    },
+    {
+      "id": "T20-09",
+      "name": "2D未保存なら3D遷移拒否",
+      "result": "pass-static"
+    },
+    {
+      "id": "T20-10",
+      "name": "2D変更後の保存フラグ管理",
+      "result": "pass-static"
+    },
+    {
+      "id": "T20-11",
+      "name": "座標の空値・非有限値拒否",
+      "result": "pass-static"
+    },
+    {
+      "id": "T20-12",
+      "name": "音源未登録時の再生不可メッセージ",
+      "result": "pass-static"
+    },
+    {
+      "id": "T20-13",
+      "name": "生成要求は実ジョブを起動しない",
+      "result": "pass-static"
+    },
+    {
+      "id": "T20-14",
+      "name": "品質審査は証跡なしに合格不可",
+      "result": "pass-static"
+    },
+    {
+      "id": "T20-15",
+      "name": "画面からメニューへ戻る",
+      "result": "pass-static"
+    }
+  ],
+  "passed": 15,
+  "total": 15,
+  "limitations": [
+    "GitHub上のHTML・JSONの静的検証のみ。ブラウザでのクリック・入力・描画テストは未実行",
+    "実データ永続保存・3D生成・音声再生は対象外",
+    "テストコードのCI実行は未確認"
+  ],
+  "fixes": [
+    "2D保存後に変更がある場合の3D遷移拒否",
+    "2D座標に空値・非有限値がある場合の配置拒否"
+  ],
+  "next": "Browser automation and mobile testing required before runtime quality gate"
+}
