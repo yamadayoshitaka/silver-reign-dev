@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-pending-approval",
+  "scope": "all-25-screen-proposals",
+  "uiIdFormat": "<screenId>-UI-<type>-<semanticKey>",
+  "actionIdFormat": "<screenId>-ACT-<verb>-<semanticKey>",
+  "types": {
+    "BTN": "button",
+    "INP": "input",
+    "SEL": "select",
+    "TXT": "text",
+    "PNL": "panel",
+    "NAV": "navigation",
+    "LBL": "label"
+  },
+  "behavior": {
+    "button": {
+      "keyboard": [
+        "Enter",
+        "Space"
+      ],
+      "touchTargetMinCssPx": 44,
+      "disabledDuringSubmit": true
+    },
+    "input": {
+      "labelRequired": true,
+      "validation": "on-blur-and-submit",
+      "errorReference": "aria-describedby"
+    },
+    "navigation": {
+      "targetMustExist": true,
+      "backReturnsToPreviousScreen": true,
+      "unbuiltScreens": "design-preview-only"
+    },
+    "status": {
+      "loading": "aria-live polite",
+      "error": "visible and accessible",
+      "unsavedChanges": "confirm-before-leaving"
+    },
+    "responsive": {
+      "mobileFirst": true,
+      "avoidHorizontalScroll": true
+    }
+  },
+  "commonControls": [
+    {
+      "suffix": "UI-BTN-BACK-MENU",
+      "type": "BTN",
+      "action": "return-menu",
+      "scope": "non-menu-screens",
+      "requirementIds": [
+        "REQ-001",
+        "REQ-011"
+      ]
+    },
+    {
+      "suffix": "UI-PNL-CONTENT",
+      "type": "PNL",
+      "action": null,
+      "scope": "all-screens",
+      "requirementIds": [
+        "REQ-001"
+      ]
+    }
+  ],
+  "navigationControls": [
+    {
+      "uiId": "EX-00-MENU-UI-BTN-WORLD",
+      "screenId": "EX-00-MENU",
+      "transitionId": "EX-00-MENU-NAV-WORLD",
+      "targetScreenId": "EX-01-WORLD-LIST",
+      "actionId": "EX-00-MENU-ACT-NAV-EX-01-WORLD-LIST",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-00-MENU-UI-BTN-OBJECTS",
+      "screenId": "EX-00-MENU",
+      "transitionId": "EX-00-MENU-NAV-OBJECTS",
+      "targetScreenId": "EX-02-OBJECT-LIST",
+      "actionId": "EX-00-MENU-ACT-NAV-EX-02-OBJECT-LIST",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-00-MENU-UI-BTN-BUILDINGS",
+      "screenId": "EX-00-MENU",
+      "transitionId": "EX-00-MENU-NAV-BUILDINGS",
+      "targetScreenId": "EX-03-BUILDING-LIST",
+      "actionId": "EX-00-MENU-ACT-NAV-EX-03-BUILDING-LIST",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-00-MENU-UI-BTN-AUDIO",
+      "screenId": "EX-00-MENU",
+      "transitionId": "EX-00-MENU-NAV-AUDIO",
+      "targetScreenId": "EX-04-AUDIO-LIST",
+      "actionId": "EX-00-MENU-ACT-NAV-EX-04-AUDIO-LIST",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-00-MENU-UI-BTN-GENERATOR",
+      "screenId": "EX-00-MENU",
+      "transitionId": "EX-00-MENU-NAV-GENERATOR",
+      "targetScreenId": "EX-05-GENERATOR",
+      "actionId": "EX-00-MENU-ACT-NAV-EX-05-GENERATOR",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-01-WORLD-LIST-UI-BTN-OPEN",
+      "screenId": "EX-01-WORLD-LIST",
+      "transitionId": "EX-01-WORLD-LIST-NAV-OPEN",
+      "targetScreenId": "EX-01-WORLD-DETAIL",
+      "actionId": "EX-01-WORLD-LIST-ACT-NAV-EX-01-WORLD-DETAIL",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-01-WORLD-DETAIL-UI-BTN-EDIT",
+      "screenId": "EX-01-WORLD-DETAIL",
+      "transitionId": "EX-01-WORLD-DETAIL-NAV-EDIT",
+      "targetScreenId": "EX-01-WORLD-EDIT",
+      "actionId": "EX-01-WORLD-DETAIL-ACT-NAV-EX-01-WORLD-EDIT",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS",
+      "screenId": "EX-01-WORLD-DETAIL",
+      "transitionId": "EX-01-WORLD-DETAIL-NAV-CONTINENTS",
+      "targetScreenId": "EX-01-CONTINENT-LIST",
+      "actionId": "EX-01-WORLD-DETAIL-ACT-NAV-EX-01-CONTINENT-LIST",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN",
+      "screenId": "EX-01-CONTINENT-LIST",
+      "transitionId": "EX-01-CONTINENT-LIST-NAV-OPEN",
+      "targetScreenId": "EX-01-CONTINENT-DETAIL",
+      "actionId": "EX-01-CONTINENT-LIST-ACT-NAV-EX-01-CONTINENT-DETAIL",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT",
+      "screenId": "EX-01-CONTINENT-DETAIL",
+      "transitionId": "EX-01-CONTINENT-DETAIL-NAV-EDIT",
+      "targetScreenId": "EX-01-CONTINENT-EDIT",
+      "actionId": "EX-01-CONTINENT-DETAIL-ACT-NAV-EX-01-CONTINENT-EDIT",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES",
+      "screenId": "EX-01-CONTINENT-DETAIL",
+      "transitionId": "EX-01-CONTINENT-DETAIL-NAV-STAGES",
+      "targetScreenId": "EX-01-STAGE-LIST",
+      "actionId": "EX-01-CONTINENT-DETAIL-ACT-NAV-EX-01-STAGE-LIST",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-01-STAGE-LIST-UI-BTN-OPEN",
+      "screenId": "EX-01-STAGE-LIST",
+      "transitionId": "EX-01-STAGE-LIST-NAV-OPEN",
+      "targetScreenId": "EX-01-STAGE-DETAIL",
+      "actionId": "EX-01-STAGE-LIST-ACT-NAV-EX-01-STAGE-DETAIL",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-01-STAGE-DETAIL-UI-BTN-EDIT",
+      "screenId": "EX-01-STAGE-DETAIL",
+      "transitionId": "EX-01-STAGE-DETAIL-NAV-EDIT",
+      "targetScreenId": "EX-01-STAGE-EDIT",
+      "actionId": "EX-01-STAGE-DETAIL-ACT-NAV-EX-01-STAGE-EDIT",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D",
+      "screenId": "EX-01-STAGE-DETAIL",
+      "transitionId": "EX-01-STAGE-DETAIL-NAV-MAP2D",
+      "targetScreenId": "EX-01-MAP2D-EDIT",
+      "actionId": "EX-01-STAGE-DETAIL-ACT-NAV-EX-01-MAP2D-EDIT",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW",
+      "screenId": "EX-01-MAP2D-EDIT",
+      "transitionId": "EX-01-MAP2D-EDIT-NAV-PREVIEW",
+      "targetScreenId": "EX-01-MAP3D-PREVIEW",
+      "actionId": "EX-01-MAP2D-EDIT-ACT-NAV-EX-01-MAP3D-PREVIEW",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-02-OBJECT-LIST-UI-BTN-OPEN",
+      "screenId": "EX-02-OBJECT-LIST",
+      "transitionId": "EX-02-OBJECT-LIST-NAV-OPEN",
+      "targetScreenId": "EX-02-OBJECT-DETAIL",
+      "actionId": "EX-02-OBJECT-LIST-ACT-NAV-EX-02-OBJECT-DETAIL",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-02-OBJECT-DETAIL-UI-BTN-EDIT",
+      "screenId": "EX-02-OBJECT-DETAIL",
+      "transitionId": "EX-02-OBJECT-DETAIL-NAV-EDIT",
+      "targetScreenId": "EX-02-OBJECT-EDIT",
+      "actionId": "EX-02-OBJECT-DETAIL-ACT-NAV-EX-02-OBJECT-EDIT",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS",
+      "screenId": "EX-02-OBJECT-DETAIL",
+      "transitionId": "EX-02-OBJECT-DETAIL-NAV-PARTS",
+      "targetScreenId": "EX-02-PARTS",
+      "actionId": "EX-02-OBJECT-DETAIL-ACT-NAV-EX-02-PARTS",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-03-BUILDING-LIST-UI-BTN-EDIT",
+      "screenId": "EX-03-BUILDING-LIST",
+      "transitionId": "EX-03-BUILDING-LIST-NAV-EDIT",
+      "targetScreenId": "EX-03-BUILDING-EDIT",
+      "actionId": "EX-03-BUILDING-LIST-ACT-NAV-EX-03-BUILDING-EDIT",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-03-BUILDING-EDIT-UI-BTN-ASSY",
+      "screenId": "EX-03-BUILDING-EDIT",
+      "transitionId": "EX-03-BUILDING-EDIT-NAV-ASSY",
+      "targetScreenId": "EX-03-ASSY-EDIT",
+      "actionId": "EX-03-BUILDING-EDIT-ACT-NAV-EX-03-ASSY-EDIT",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-04-AUDIO-LIST-UI-BTN-OPEN",
+      "screenId": "EX-04-AUDIO-LIST",
+      "transitionId": "EX-04-AUDIO-LIST-NAV-OPEN",
+      "targetScreenId": "EX-04-AUDIO-DETAIL",
+      "actionId": "EX-04-AUDIO-LIST-ACT-NAV-EX-04-AUDIO-DETAIL",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND",
+      "screenId": "EX-04-AUDIO-DETAIL",
+      "transitionId": "EX-04-AUDIO-DETAIL-NAV-BIND",
+      "targetScreenId": "EX-04-AUDIO-BIND",
+      "actionId": "EX-04-AUDIO-DETAIL-ACT-NAV-EX-04-AUDIO-BIND",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-05-GENERATOR-UI-BTN-JOBS",
+      "screenId": "EX-05-GENERATOR",
+      "transitionId": "EX-05-GENERATOR-NAV-JOBS",
+      "targetScreenId": "EX-05-JOBS",
+      "actionId": "EX-05-GENERATOR-ACT-NAV-EX-05-JOBS",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "uiId": "EX-05-JOBS-UI-BTN-QUALITY",
+      "screenId": "EX-05-JOBS",
+      "transitionId": "EX-05-JOBS-NAV-QUALITY",
+      "targetScreenId": "EX-05-QUALITY",
+      "actionId": "EX-05-JOBS-ACT-NAV-EX-05-QUALITY",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "status": "draft"
+    }
+  ],
+  "checks": {
+    "uniqueNavigationControlIds": true,
+    "allTargetsKnown": true
+  },
+  "approval": "pending"
+}
