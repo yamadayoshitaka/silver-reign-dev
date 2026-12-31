@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "sectionId": "EX-01",
+  "units": [
+    {
+      "id": "EX-01-WORLD-LIST",
+      "sectionId": "EX-01",
+      "name": "WORLD-LIST",
+      "status": "planned",
+      "artifacts": [],
+      "checks": {
+        "layout": "pending",
+        "fields": "pending",
+        "operations": "pending",
+        "transitions": "pending",
+        "validation": "pending",
+        "renderReview": "pending",
+        "approval": "pending"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "EX-01-WORLD-DETAIL",
+      "sectionId": "EX-01",
+      "name": "WORLD-DETAIL",
+      "status": "planned",
+      "artifacts": [],
+      "checks": {
+        "layout": "pending",
+        "fields": "pending",
+        "operations": "pending",
+        "transitions": "pending",
+        "validation": "pending",
+        "renderReview": "pending",
+        "approval": "pending"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "EX-01-WORLD-EDIT",
+      "sectionId": "EX-01",
+      "name": "WORLD-EDIT",
+      "status": "planned",
+      "artifacts": [],
+      "checks": {
+        "layout": "pending",
+        "fields": "pending",
+        "operations": "pending",
+        "transitions": "pending",
+        "validation": "pending",
+        "renderReview": "pending",
+        "approval": "pending"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "EX-01-CONTINENT-LIST",
+      "sectionId": "EX-01",
+      "name": "CONTINENT-LIST",
+      "status": "planned",
+      "artifacts": [],
+      "checks": {
+        "layout": "pending",
+        "fields": "pending",
+        "operations": "pending",
+        "transitions": "pending",
+        "validation": "pending",
+        "renderReview": "pending",
+        "approval": "pending"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "EX-01-CONTINENT-DETAIL",
+      "sectionId": "EX-01",
+      "name": "CONTINENT-DETAIL",
+      "status": "planned",
+      "artifacts": [],
+      "checks": {
+        "layout": "pending",
+        "fields": "pending",
+        "operations": "pending",
+        "transitions": "pending",
+        "validation": "pending",
+        "renderReview": "pending",
+        "approval": "pending"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "EX-01-CONTINENT-EDIT",
+      "sectionId": "EX-01",
+      "name": "CONTINENT-EDIT",
+      "status": "planned",
+      "artifacts": [],
+      "checks": {
+        "layout": "pending",
+        "fields": "pending",
+        "operations": "pending",
+        "transitions": "pending",
+        "validation": "pending",
+        "renderReview": "pending",
+        "approval": "pending"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "EX-01-STAGE-LIST",
+      "sectionId": "EX-01",
+      "name": "STAGE-LIST",
+      "status": "planned",
+      "artifacts": [],
+      "checks": {
+        "layout": "pending",
+        "fields": "pending",
+        "operations": "pending",
+        "transitions": "pending",
+        "validation": "pending",
+        "renderReview": "pending",
+        "approval": "pending"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "EX-01-STAGE-DETAIL",
+      "sectionId": "EX-01",
+      "name": "STAGE-DETAIL",
+      "status": "planned",
+      "artifacts": [],
+      "checks": {
+        "layout": "pending",
+        "fields": "pending",
+        "operations": "pending",
+        "transitions": "pending",
+        "validation": "pending",
+        "renderReview": "pending",
+        "approval": "pending"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "EX-01-STAGE-EDIT",
+      "sectionId": "EX-01",
+      "name": "STAGE-EDIT",
+      "status": "planned",
+      "artifacts": [],
+      "checks": {
+        "layout": "pending",
+        "fields": "pending",
+        "operations": "pending",
+        "transitions": "pending",
+        "validation": "pending",
+        "renderReview": "pending",
+        "approval": "pending"
+      },
+      "dependencies": []
+    }
+  ]
+}
