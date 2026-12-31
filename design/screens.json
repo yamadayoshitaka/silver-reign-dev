@@ -540,11 +540,16 @@
         "REQ-003",
         "REQ-004"
       ],
-      "status": "inventory-draft",
+      "status": "map2d-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "EX-01-MAP2D-EDIT-ACT-PLACE",
+        "EX-01-MAP2D-EDIT-ACT-REMOVE",
+        "EX-01-MAP2D-EDIT-ACT-SAVE",
+        "EX-01-MAP2D-EDIT-ACT-PREVIEW"
+      ],
       "transitions": [
         {
           "transitionId": "EX-01-MAP2D-EDIT-NAV-PREVIEW",
@@ -553,7 +558,76 @@
           "status": "draft"
         }
       ],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "designRef": "design/map2d.json",
+      "uiElements": [
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-PNL-GRID",
+          "type": "PNL",
+          "label": "区画グリッド",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-SEL-OBJECT",
+          "type": "SEL",
+          "label": "登録済みオブジェクト選択",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-INP-X",
+          "type": "INP",
+          "label": "X座標",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-INP-Z",
+          "type": "INP",
+          "label": "Z座標",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-INP-ROTATION",
+          "type": "INP",
+          "label": "回転角",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-INP-ELEVATION",
+          "type": "INP",
+          "label": "標高",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-BTN-PLACE",
+          "type": "BTN",
+          "label": "配置",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-BTN-REMOVE",
+          "type": "BTN",
+          "label": "削除",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "label": "保存",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW",
+          "type": "BTN",
+          "label": "3Dプレビュー",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-TXT-STATUS",
+          "type": "TXT",
+          "label": "保存・検証状態",
+          "approval": "pending"
+        }
+      ]
     },
     {
       "id": "EX-01-MAP3D-PREVIEW",
