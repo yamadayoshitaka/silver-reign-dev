@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "945fe1b600e0060910bfd8d4b6a18bf36d09e35b",
+      "blobSha": "d7a67190251c4746301acb7e8123d77eb4e66e30",
       "exists": true,
       "kind": "document",
       "references": [
@@ -184,7 +184,7 @@
         "tests/registry-store.test.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1563
+      "contentLength": 1687
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -592,6 +592,15 @@
       "verifiedBy": "GitHub create_blob",
       "blobSha": "ec6ac23c788ad8482353255c7bd69d20ac9ebddf",
       "contentLength": 21431
+    },
+    {
+      "path": "scripts/audit-inventory-coverage.mjs",
+      "exists": true,
+      "kind": "code",
+      "references": [],
+      "verifiedBy": "GitHub create_blob",
+      "blobSha": "1191ea6eb8323cb6003f184a910398f45576d3d8",
+      "contentLength": 1006
     }
   ],
   "notVerified": [
@@ -1091,8 +1100,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "945fe1b600e0060910bfd8d4b6a18bf36d09e35b",
-      "version": 1,
+      "blobSha": "d7a67190251c4746301acb7e8123d77eb4e66e30",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-013",
@@ -1109,9 +1118,15 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1563
+        "contentLength": 1687
       },
-      "changeHistory": []
+      "changeHistory": [
+        {
+          "date": "2027-01-01",
+          "reason": "Add DD-01 Git-tracked source coverage audit to CI",
+          "blobSha": "d7a67190251c4746301acb7e8123d77eb4e66e30"
+        }
+      ]
     },
     {
       "assetId": "FILE-019",
@@ -2180,6 +2195,29 @@
         }
       ],
       "blobSha": "ec6ac23c788ad8482353255c7bd69d20ac9ebddf"
+    },
+    {
+      "assetId": "FILE-056",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "scripts/audit-inventory-coverage.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1006
+      },
+      "changeHistory": [
+        {
+          "date": "2027-01-01",
+          "reason": "Add DD-01 Git-tracked source coverage audit to CI",
+          "blobSha": "1191ea6eb8323cb6003f184a910398f45576d3d8"
+        }
+      ],
+      "blobSha": "1191ea6eb8323cb6003f184a910398f45576d3d8"
     }
   ]
 }
