@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 22,
+  "completed": 23,
   "total": 24,
-  "activeStep": 23,
+  "activeStep": 24,
   "approval": "pending",
   "evidence": [
     {
@@ -137,6 +137,12 @@
       "artifact": "design/id-traceability.json + design/final-design-audit.json",
       "commit": "75036eada788558f004b6ffc213bea3414ac1d11",
       "note": "画面25・UI120・遷移24・要件12の静的参照監査合格。ID依存契約を追加。正式メニュー未承認、SPEC採番不足、エスケープ規則未承認、実操作/CI未検証、旧DEV2範囲差分の5課題は保留"
+    },
+    {
+      "step": 23,
+      "artifact": "design/review-open-issues.json + design/external.json",
+      "commit": "4c1da2785ae42f3d11dffe4e1b48ca749e558ba6",
+      "note": "未解決事項7件を決定台帳に統合、担当・必要判断・根拠を明記。解決0件、外部設計未承認。工程24で合格判定を偽装しない"
     }
   ],
   "rules": [
