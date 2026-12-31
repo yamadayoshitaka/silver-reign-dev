@@ -36,7 +36,7 @@
     },
     {
       "id": "MG-09",
-      "status": "planned"
+      "status": "partial"
     },
     {
       "id": "MG-10",
@@ -47,6 +47,6 @@
       "status": "partial"
     }
   ],
-  "next": "CLI実行検証、更新・履歴・回帰検出実装",
+  "next": "実行検証、原子的更新・変更履歴・競合防止",
   "verification": "not_run"
 }
