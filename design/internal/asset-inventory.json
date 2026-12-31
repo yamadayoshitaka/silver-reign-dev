@@ -469,7 +469,7 @@
     },
     {
       "path": "src/ui/registry-management-page.mjs",
-      "blobSha": "2518df6339964d41b6f61a7f2b94217debc4d9e0",
+      "blobSha": "c25aefa4948cd4e9ede2f8854967f03e0e9cdcf2",
       "exists": true,
       "kind": "code",
       "references": [
@@ -477,18 +477,18 @@
         "src/ui/registry-delete-panel.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3300
+      "contentLength": 3839
     },
     {
       "path": "tests/registry-management-page.test.mjs",
-      "blobSha": "a5a30227d0b1f2d8647e06401bb563a818a14a5d",
+      "blobSha": "3843ccf166c983ef1b2b5779d924e1761e8b8eb9",
       "exists": true,
       "kind": "code",
       "references": [
         "src/ui/registry-management-page.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1357
+      "contentLength": 2416
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
@@ -1765,7 +1765,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/registry-management-page.mjs",
       "exists": true,
-      "blobSha": "2518df6339964d41b6f61a7f2b94217debc4d9e0",
+      "blobSha": "c25aefa4948cd4e9ede2f8854967f03e0e9cdcf2",
       "version": 1,
       "dependencies": [
         {
@@ -1794,7 +1794,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3300
+        "contentLength": 3839
       },
       "changeHistory": []
     },
@@ -1804,7 +1804,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registry-management-page.test.mjs",
       "exists": true,
-      "blobSha": "a5a30227d0b1f2d8647e06401bb563a818a14a5d",
+      "blobSha": "3843ccf166c983ef1b2b5779d924e1761e8b8eb9",
       "version": 1,
       "dependencies": [
         {
@@ -1817,7 +1817,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1357
+        "contentLength": 2416
       },
       "changeHistory": []
     },
