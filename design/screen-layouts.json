@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-awaiting-visual-approval",
+  "source": "design/screens.json",
+  "designPrinciples": [
+    "各メニュー項目は独立URLの画面へ遷移",
+    "設計ID・ファイルパス・要件IDを通常画面へ羅列しない",
+    "登録済み実データを表示しデモ素材は実素材と混同しない",
+    "2D保存が3Dの唯一の正本",
+    "全UIはスキーマ駆動でイベント/プログラムIDへ紐付け",
+    "未承認・未接続の操作を動作済みと表示しない",
+    "変更・削除時は参照整合性・影響範囲を検証"
+  ],
+  "common": {
+    "layout": "mobile-first",
+    "theme": "navy",
+    "header": [
+      "戻る",
+      "画面名"
+    ],
+    "footer": [
+      "メニューへ"
+    ],
+    "touchTargetMinPx": 44,
+    "displayPolicy": "ユーザーには日本語名と状態を表示。設計ID・内部パスは詳細の開発者情報へ隔離",
+    "states": [
+      "loading",
+      "empty",
+      "error",
+      "ready"
+    ],
+    "readOnlyUntilApproved": true
+  },
+  "screens": [
+    {
+      "screenId": "EX-00-MENU",
+      "title": "開発メニュー",
+      "route": "index.html",
+      "sections": [
+        "8機能の大きなメニューカード",
+        "公開・テスト環境の区別"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-00-MENU-UI-BTN-WORLD",
+          "nextScreenId": "EX-01-WORLD-LIST"
+        },
+        {
+          "triggerUiId": "EX-00-MENU-UI-BTN-OBJECTS",
+          "nextScreenId": "EX-02-OBJECT-LIST"
+        },
+        {
+          "triggerUiId": "EX-00-MENU-UI-BTN-BUILDINGS",
+          "nextScreenId": "EX-03-BUILDING-LIST"
+        },
+        {
+          "triggerUiId": "EX-00-MENU-UI-BTN-AUDIO",
+          "nextScreenId": "EX-04-AUDIO-LIST"
+        },
+        {
+          "triggerUiId": "EX-00-MENU-UI-BTN-GENERATOR",
+          "nextScreenId": "EX-05-GENERATOR"
+        },
+        {
+          "triggerUiId": "EX-00-MENU-UI-BTN-UI",
+          "nextScreenId": "EX-06-UI-LIST"
+        },
+        {
+          "triggerUiId": "EX-00-MENU-UI-BTN-BINDINGS",
+          "nextScreenId": "EX-07-BINDINGS-LIST"
+        },
+        {
+          "triggerUiId": "EX-00-MENU-UI-BTN-CHARACTERS",
+          "nextScreenId": "EX-08-CHARACTER-LIST"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-WORLD-LIST",
+      "title": "世界一覧",
+      "route": "ui/screen.html?screen=EX-01-WORLD-LIST",
+      "sections": [
+        "検索・絞り込み",
+        "一覧カード",
+        "選択して詳細へ"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-01-WORLD-LIST-UI-BTN-OPEN",
+          "nextScreenId": "EX-01-WORLD-DETAIL"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-WORLD-DETAIL",
+      "title": "世界詳細",
+      "route": "ui/screen.html?screen=EX-01-WORLD-DETAIL",
+      "sections": [
+        "選択項目の概要",
+        "関連項目",
+        "編集/次画面へ"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-01-WORLD-DETAIL-UI-BTN-EDIT",
+          "nextScreenId": "EX-01-WORLD-EDIT"
+        },
+        {
+          "triggerUiId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS",
+          "nextScreenId": "EX-01-CONTINENT-LIST"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-WORLD-EDIT",
+      "title": "世界編集",
+      "route": "ui/screen.html?screen=EX-01-WORLD-EDIT",
+      "sections": [
+        "編集対象の概要",
+        "編集フォーム",
+        "変更差分と保存確認"
+      ],
+      "actions": [],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-CONTINENT-LIST",
+      "title": "大陸一覧",
+      "route": "ui/screen.html?screen=EX-01-CONTINENT-LIST",
+      "sections": [
+        "検索・絞り込み",
+        "一覧カード",
+        "選択して詳細へ"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN",
+          "nextScreenId": "EX-01-CONTINENT-DETAIL"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-CONTINENT-DETAIL",
+      "title": "大陸詳細",
+      "route": "ui/screen.html?screen=EX-01-CONTINENT-DETAIL",
+      "sections": [
+        "選択項目の概要",
+        "関連項目",
+        "編集/次画面へ"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT",
+          "nextScreenId": "EX-01-CONTINENT-EDIT"
+        },
+        {
+          "triggerUiId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES",
+          "nextScreenId": "EX-01-STAGE-LIST"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-CONTINENT-EDIT",
+      "title": "大陸編集",
+      "route": "ui/screen.html?screen=EX-01-CONTINENT-EDIT",
+      "sections": [
+        "編集対象の概要",
+        "編集フォーム",
+        "変更差分と保存確認"
+      ],
+      "actions": [],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-STAGE-LIST",
+      "title": "ステージ一覧",
+      "route": "ui/screen.html?screen=EX-01-STAGE-LIST",
+      "sections": [
+        "検索・絞り込み",
+        "一覧カード",
+        "選択して詳細へ"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-01-STAGE-LIST-UI-BTN-OPEN",
+          "nextScreenId": "EX-01-STAGE-DETAIL"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-STAGE-DETAIL",
+      "title": "ステージ詳細",
+      "route": "ui/screen.html?screen=EX-01-STAGE-DETAIL",
+      "sections": [
+        "選択項目の概要",
+        "関連項目",
+        "編集/次画面へ"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-01-STAGE-DETAIL-UI-BTN-EDIT",
+          "nextScreenId": "EX-01-STAGE-EDIT"
+        },
+        {
+          "triggerUiId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D",
+          "nextScreenId": "EX-01-MAP2D-EDIT"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-STAGE-EDIT",
+      "title": "ステージ編集",
+      "route": "ui/screen.html?screen=EX-01-STAGE-EDIT",
+      "sections": [
+        "編集対象の概要",
+        "編集フォーム",
+        "変更差分と保存確認"
+      ],
+      "actions": [],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-MAP2D-EDIT",
+      "title": "2D区画編集",
+      "route": "ui/screen.html?screen=EX-01-MAP2D-EDIT",
+      "sections": [
+        "800区画マップ",
+        "区画選択",
+        "登録済みベース・オブジェクト配置",
+        "配置座標・回転・標高",
+        "保存と変更履歴",
+        "保存済みデータから3Dへ"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW",
+          "nextScreenId": "EX-01-MAP3D-PREVIEW"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-MAP3D-PREVIEW",
+      "title": "3Dプレビュー",
+      "route": "ui/screen.html?screen=EX-01-MAP3D-PREVIEW",
+      "sections": [
+        "3D描画キャンバス",
+        "HP・レーダー・左スティック・攻撃",
+        "読み込んだ2D保存版表示",
+        "描画・音源・物理状態"
+      ],
+      "actions": [],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-02-OBJECT-LIST",
+      "title": "オブジェクト一覧",
+      "route": "ui/screen.html?screen=EX-02-OBJECT-LIST",
+      "sections": [
+        "ベース/オブジェクト/ASSY/人物のカテゴリ",
+        "画像付き素材カード",
+        "検索・品質状態・配置可否"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-02-OBJECT-LIST-UI-BTN-OPEN",
+          "nextScreenId": "EX-02-OBJECT-DETAIL"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-02-OBJECT-DETAIL",
+      "title": "オブジェクト詳細",
+      "route": "ui/screen.html?screen=EX-02-OBJECT-DETAIL",
+      "sections": [
+        "3Dプレビュー",
+        "第1層形状・第2層PBR・第3層構成",
+        "動作・音源・物理の参照",
+        "品質・承認状態"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-02-OBJECT-DETAIL-UI-BTN-EDIT",
+          "nextScreenId": "EX-02-OBJECT-EDIT"
+        },
+        {
+          "triggerUiId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS",
+          "nextScreenId": "EX-02-PARTS"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-02-OBJECT-EDIT",
+      "title": "オブジェクト編集",
+      "route": "ui/screen.html?screen=EX-02-OBJECT-EDIT",
+      "sections": [
+        "登録済みマスタ選択",
+        "名称・分類・参照ID",
+        "依存確認",
+        "保存・削除前の参照保護"
+      ],
+      "actions": [],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-02-PARTS",
+      "title": "部品構成",
+      "route": "ui/screen.html?screen=EX-02-PARTS",
+      "sections": [
+        "部品ツリー",
+        "各部品の材質・質量・コライダー",
+        "アクション・音源割り当て"
+      ],
+      "actions": [],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-03-BUILDING-LIST",
+      "title": "建造物一覧",
+      "route": "ui/screen.html?screen=EX-03-BUILDING-LIST",
+      "sections": [
+        "建造物カード",
+        "検索・品質状態",
+        "編集へ"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-03-BUILDING-LIST-UI-BTN-EDIT",
+          "nextScreenId": "EX-03-BUILDING-EDIT"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-03-BUILDING-EDIT",
+      "title": "建造物編集",
+      "route": "ui/screen.html?screen=EX-03-BUILDING-EDIT",
+      "sections": [
+        "3Dプレビュー",
+        "部品構成",
+        "材質・物理・配置条件"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-03-BUILDING-EDIT-UI-BTN-ASSY",
+          "nextScreenId": "EX-03-ASSY-EDIT"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-03-ASSY-EDIT",
+      "title": "ASSY構成編集",
+      "route": "ui/screen.html?screen=EX-03-ASSY-EDIT",
+      "sections": [
+        "ASSY階層ツリー",
+        "部品追加・削除",
+        "質量・接続・干渉検証"
+      ],
+      "actions": [],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-04-AUDIO-LIST",
+      "title": "音源一覧",
+      "route": "ui/screen.html?screen=EX-04-AUDIO-LIST",
+      "sections": [
+        "BGM/効果音/環境音タブ",
+        "音源カード",
+        "試聴・検索・ライセンス"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-04-AUDIO-LIST-UI-BTN-OPEN",
+          "nextScreenId": "EX-04-AUDIO-DETAIL"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-04-AUDIO-DETAIL",
+      "title": "音源詳細",
+      "route": "ui/screen.html?screen=EX-04-AUDIO-DETAIL",
+      "sections": [
+        "試聴",
+        "音源メタデータ",
+        "ライセンス",
+        "使用箇所"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND",
+          "nextScreenId": "EX-04-AUDIO-BIND"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-04-AUDIO-BIND",
+      "title": "音源紐付け",
+      "route": "ui/screen.html?screen=EX-04-AUDIO-BIND",
+      "sections": [
+        "対象エリア/建造物/イベント選択",
+        "音源選択",
+        "紐付け検証"
+      ],
+      "actions": [],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-05-GENERATOR",
+      "title": "生成設定",
+      "route": "ui/screen.html?screen=EX-05-GENERATOR",
+      "sections": [
+        "生成対象選択",
+        "第1層/第2層/第3層設定",
+        "品質・最適化条件",
+        "実行前確認"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-05-GENERATOR-UI-BTN-JOBS",
+          "nextScreenId": "EX-05-JOBS"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-05-JOBS",
+      "title": "生成ジョブ一覧",
+      "route": "ui/screen.html?screen=EX-05-JOBS",
+      "sections": [
+        "生成ジョブ一覧",
+        "実行状態・ログ",
+        "再実行"
+      ],
+      "actions": [
+        {
+          "triggerUiId": "EX-05-JOBS-UI-BTN-QUALITY",
+          "nextScreenId": "EX-05-QUALITY"
+        }
+      ],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-05-QUALITY",
+      "title": "品質検証",
+      "route": "ui/screen.html?screen=EX-05-QUALITY",
+      "sections": [
+        "モデルプレビュー",
+        "品質ゲート",
+        "ポリゴン・LOD・テクスチャ・ライセンス"
+      ],
+      "actions": [],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-06-UI-LIST",
+      "title": "UI管理",
+      "route": "ui/screen.html?screen=EX-06-UI-LIST",
+      "sections": [
+        "画面一覧",
+        "UI部品配置プレビュー",
+        "位置・大きさ・表示条件",
+        "UI ID・イベント紐付け",
+        "端末サイズ別プレビュー"
+      ],
+      "actions": [],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-07-BINDINGS-LIST",
+      "title": "割り当て管理",
+      "route": "ui/screen.html?screen=EX-07-BINDINGS-LIST",
+      "sections": [
+        "対象選択：UI/キャラ/ステージ/オブジェクト",
+        "イベント→プログラム→アクションの対応表",
+        "モーション・BGM・効果音紐付け",
+        "参照整合性・未割当・循環依存チェック"
+      ],
+      "actions": [],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-08-CHARACTER-LIST",
+      "title": "キャラクター管理",
+      "route": "ui/screen.html?screen=EX-08-CHARACTER-LIST",
+      "sections": [
+        "人物カードと3Dプレビュー",
+        "骨格・スキニング互換性",
+        "待機/歩行/攻撃/泳ぎモーション一覧",
+        "アクション・音源割り当て",
+        "検証用と正式承認の区別"
+      ],
+      "actions": [],
+      "implementationStatus": "layout-design-only",
+      "approval": "pending"
+    }
+  ],
+  "acceptance": [
+    "28画面すべてが独立URLで開く",
+    "8メニューすべてが正しい画面へ遷移",
+    "スマホ幅で横スクロールが生じない",
+    "各画面からメニューへ戻れる",
+    "未実装操作は無効化し理由を明示",
+    "UIとデータ・イベント・プログラムの参照が追跡できる"
+  ]
+}
