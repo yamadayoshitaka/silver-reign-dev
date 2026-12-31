@@ -15,3 +15,11 @@ test("rejects unsafe paths and leaves scene unchanged",async()=>{
  await assert.rejects(renderRegisteredScene({THREE:{Group},GLTFLoader:Loader,scene,plan:{sourceRevision:1,objects:[{instanceId:"I",geometry:[{assetPath:"../secret.glb"}]}]}}),/unsafe/);
  assert.equal(scene.children.length,0);
 });
+
+test("rejects embedded traversal and dot-segments in registered GLB path",async()=>{
+ for(const path of ["assets/../secret.glb","assets/./tree.glb","assets//tree.glb","/assets/tree.glb"]){
+  const scene={children:[],add(x){this.children.push(x)},remove(x){this.children=this.children.filter(v=>v!==x)}};
+  await assert.rejects(renderRegisteredScene({THREE:{Group},GLTFLoader:Loader,scene,plan:{sourceRevision:1,objects:[{instanceId:"I",geometry:[{assetPath:path}]}]}}),/unsafe/);
+  assert.equal(scene.children.length,0);
+ }
+});
