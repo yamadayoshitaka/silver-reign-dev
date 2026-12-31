@@ -23,6 +23,6 @@ test("actual persistent CRUD: material -> object -> stage instance, update and d
   await db.apply({type:"delete",id:"OBJ-TREE",expectedVersion:2,confirmImpact:true,replacements:[{dependentId:"INST-TREE-001",action:"delete"}]});
   const saved=await createRegistryStore(file).read();
   assert.deepEqual(saved.records.map(x=>x.id),["MAT-STONE"]);
-  assert.deepEqual(saved.tombstones.map(x=>x.id),["MAT-WOOD","OBJ-TREE"]);
+  assert.deepEqual(saved.tombstones.map(x=>x.id),["MAT-WOOD","INST-TREE-001","OBJ-TREE"]);
  }finally{await rm(dir,{recursive:true,force:true})}
 });
