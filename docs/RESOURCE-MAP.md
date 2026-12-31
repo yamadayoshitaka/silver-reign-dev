@@ -2,3 +2,4 @@
 新正本: yamadayoshitaka/silver-reign-dev (main確認済み)。移送先: silver-reign-stage, silver-reign-prod（ユーザー作成報告、接続未確認）。
 旧移植元: yamadayoshitaka/hai-gin-rpg。候補 ref: dev2, dev2-base-editor-20261231, dev2-release-integration-20261231。候補パス: dev2/index.html, dev2/objects/registry.json, dev2/objects/registry.html, dev2/objects/base-placement-2d.html, dev2/objects/base-3d.html, dev2/objects/base-sector-runtime.mjs, dev2/objects/audio-management.html, dev2/ui/ui-master.html, dev2/control-action-bindings.html, dev2/action-management.html, dev2/environment-management.html, docs/design/DETAIL-DESIGN.md, docs/design/CHECKPOINT.md。過去情報に基づく候補であり最新の存在・内容・ライセンスは移植時に確認。旧マネキン制作ラインは変更禁止。
 新ディレクトリ予定: masters/, worlds/, assets/, engine/, editor/, studio/, viewer/, tools/, build/（成果物管理方式は実装時確定）。移植ごとに元ref/パス/ハッシュ/ライセンス/新パスを記録。旧URLへの実行時依存禁止。
+上記旧ソースパスは資産所在調査の手掛かりのみ。コード・設定・世界データの移植禁止。許可対象はGLB・効果音・汎用マネキン成果物のみ。
