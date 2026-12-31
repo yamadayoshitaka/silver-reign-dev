@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "approval": "pending",
+  "requirements": [
+    "REQ-004",
+    "REQ-005",
+    "REQ-009"
+  ],
+  "references": [
+    "design/terrain-pbr.json",
+    "design/buildings.json",
+    "design/characters-actions.json",
+    "design/map3d.json"
+  ],
+  "screenId": "EX-01-MAP3D-PREVIEW",
+  "rules": [
+    {
+      "id": "EX-15-PHYS-GRAVITY",
+      "name": "重力・支持面",
+      "input": "registered collider and terrain L1 support surface",
+      "behavior": "fall when unsupported; collision and mass from registered masters"
+    },
+    {
+      "id": "EX-15-PHYS-FALL",
+      "name": "落下・着地",
+      "input": "height delta, velocity, material",
+      "behavior": "fall → land → down/recover; thresholds subject to tuning"
+    },
+    {
+      "id": "EX-15-PHYS-SWIM",
+      "name": "泳ぎ・浮力",
+      "input": "water surface, depth, buoyancy",
+      "behavior": "walk → swim when depth threshold; water collision independent of render"
+    },
+    {
+      "id": "EX-15-PHYS-DIVE",
+      "name": "潜水・溺死",
+      "input": "oxygen/HP timers",
+      "behavior": "provisional 25s HP decrease, 30s drowning; requires review"
+    },
+    {
+      "id": "EX-15-PHYS-DESTRUCTION",
+      "name": "材質別破壊",
+      "input": "registered material action ID",
+      "behavior": "break behavior determined by material, not placement instance"
+    },
+    {
+      "id": "EX-15-PHYS-ASSEMBLY",
+      "name": "ASSY部品物理",
+      "input": "per-part mass, joint, collider, material ID",
+      "behavior": "apply gravity and constraint per component; no floating unanchored part"
+    }
+  ],
+  "uiElements": [
+    {
+      "uiId": "EX-01-MAP3D-PREVIEW-UI-PNL-PHYSICS-SPEC",
+      "type": "PNL",
+      "label": "物理仕様",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP3D-PREVIEW-UI-SEL-PHYSICS-CASE",
+      "type": "SEL",
+      "label": "確認ケース",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP3D-PREVIEW-UI-TXT-PHYSICS-STATUS",
+      "type": "TXT",
+      "label": "実装状態",
+      "approval": "pending"
+    }
+  ],
+  "materialActionContract": {
+    "masterId": "registered material action ID",
+    "fields": [
+      "materialId",
+      "actionId",
+      "fractureProfileId",
+      "soundEventId",
+      "debrisMassPolicy",
+      "qualityStatus"
+    ],
+    "invariant": "material controls fracture behavior; placement instance stores per-instance damage/state"
+  },
+  "waterContract": {
+    "surface": "L1 terrain water body master and saved 2D stage revision",
+    "stateMachine": [
+      "WALK",
+      "SWIM",
+      "DIVE",
+      "DROWN"
+    ],
+    "provisionalTimers": {
+      "hpDrainAfterSeconds": 25,
+      "drownAfterSeconds": 30,
+      "approval": "pending"
+    },
+    "invariant": "buoyancy and oxygen logic must use registered physics profile, not visual water color"
+  },
+  "collisionContract": {
+    "coordinateSystem": "north -Z, east +X (provisional)",
+    "supportSurface": "L1 mesh/collider from saved 2D",
+    "mass": "per ASSY component",
+    "joints": "registered constraints; no implicit anchors"
+  },
+  "exceptions": [
+    {
+      "id": "EX-15-ERR-NO-COLLIDER",
+      "behavior": "支持面・コライダー未登録なら安全側に停止し診断表示"
+    },
+    {
+      "id": "EX-15-ERR-INVALID-MASS",
+      "behavior": "負値・NaN質量を拒否"
+    },
+    {
+      "id": "EX-15-ERR-UNREGISTERED-MATERIAL",
+      "behavior": "材質アクション未登録の破壊を拒否"
+    },
+    {
+      "id": "EX-15-ERR-WATER",
+      "behavior": "水域情報欠損で泳ぎ・潜水遷移を実行しない"
+    },
+    {
+      "id": "EX-15-ERR-JOINT",
+      "behavior": "ASSY接合が不正なら物理開始前に拒否"
+    }
+  ],
+  "acceptance": [
+    "落下・着地・ダウン・復帰が登録済みアクションIDに接続",
+    "泳ぎ・潜水・溺死が水深とタイマー条件に接続",
+    "ASSY部品が個別の質量・重力・接合制約を持つ",
+    "破壊は材質マスタのアクションを参照",
+    "2D保存正本と3D物理形状の一致を実機検証"
+  ],
+  "limitations": "設計・閲覧モックのみ。実物理エンジン・破壊・水中処理・アクション再生は未実装"
+}
