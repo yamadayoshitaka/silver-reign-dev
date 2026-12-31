@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "approval": "pending",
+  "requirements": [
+    "REQ-002",
+    "REQ-005",
+    "REQ-009"
+  ],
+  "masterRegistry": {
+    "canonicalSource": "data/map-studio/objects.json (legacy DEV2 convention; path must be verified in new repo before implementation)",
+    "entityId": "immutable object master ID",
+    "fields": [
+      "id",
+      "name",
+      "category",
+      "layer",
+      "geometryRef",
+      "pbrMaterialId",
+      "assemblyId",
+      "colliderId",
+      "actionIds",
+      "motionIds",
+      "audioIds",
+      "qualityStatus",
+      "approvalStatus",
+      "version"
+    ],
+    "references": [
+      "material-master",
+      "action-master",
+      "motion-master",
+      "audio-master",
+      "assembly-master"
+    ],
+    "registrationGate": "placement requires registered and quality-approved master; no implicit asset or direct 3D creation",
+    "versioning": "stable ID and explicit version; no ID reuse"
+  },
+  "screens": [
+    {
+      "id": "EX-02-OBJECT-LIST",
+      "functions": [
+        "filter",
+        "select",
+        "inspect-status"
+      ],
+      "controls": [
+        [
+          "INP",
+          "SEARCH",
+          "検索"
+        ],
+        [
+          "SEL",
+          "CATEGORY",
+          "分類"
+        ],
+        [
+          "PNL",
+          "RESULTS",
+          "登録済みオブジェクト一覧"
+        ],
+        [
+          "BTN",
+          "OPEN",
+          "詳細を開く"
+        ]
+      ],
+      "uiElements": [
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-INP-SEARCH",
+          "type": "INP",
+          "label": "検索",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-SEL-CATEGORY",
+          "type": "SEL",
+          "label": "分類",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-PNL-RESULTS",
+          "type": "PNL",
+          "label": "登録済みオブジェクト一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "label": "詳細を開く",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "id": "EX-02-OBJECT-DETAIL",
+      "functions": [
+        "read",
+        "inspect-master-links"
+      ],
+      "controls": [
+        [
+          "PNL",
+          "SUMMARY",
+          "詳細"
+        ],
+        [
+          "PNL",
+          "LINKS",
+          "材質・動作・音源の参照"
+        ],
+        [
+          "BTN",
+          "EDIT",
+          "編集"
+        ],
+        [
+          "BTN",
+          "PARTS",
+          "部品構成"
+        ]
+      ],
+      "uiElements": [
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-PNL-SUMMARY",
+          "type": "PNL",
+          "label": "詳細",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-PNL-LINKS",
+          "type": "PNL",
+          "label": "材質・動作・音源の参照",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-BTN-EDIT",
+          "type": "BTN",
+          "label": "編集",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS",
+          "type": "BTN",
+          "label": "部品構成",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "id": "EX-02-OBJECT-EDIT",
+      "functions": [
+        "validate",
+        "update-draft",
+        "submit-for-review"
+      ],
+      "controls": [
+        [
+          "INP",
+          "NAME",
+          "名称"
+        ],
+        [
+          "SEL",
+          "TYPE",
+          "種類"
+        ],
+        [
+          "SEL",
+          "MATERIAL",
+          "材質マスタ"
+        ],
+        [
+          "SEL",
+          "ACTION",
+          "アクションマスタ"
+        ],
+        [
+          "SEL",
+          "AUDIO",
+          "音源マスタ"
+        ],
+        [
+          "BTN",
+          "SAVE",
+          "保存"
+        ],
+        [
+          "TXT",
+          "ERROR",
+          "検証結果"
+        ]
+      ],
+      "uiElements": [
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-INP-NAME",
+          "type": "INP",
+          "label": "名称",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-SEL-TYPE",
+          "type": "SEL",
+          "label": "種類",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-SEL-MATERIAL",
+          "type": "SEL",
+          "label": "材質マスタ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-SEL-ACTION",
+          "type": "SEL",
+          "label": "アクションマスタ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-SEL-AUDIO",
+          "type": "SEL",
+          "label": "音源マスタ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "label": "保存",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "label": "検証結果",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "id": "EX-02-PARTS",
+      "functions": [
+        "inspect-assembly",
+        "link-components"
+      ],
+      "controls": [
+        [
+          "PNL",
+          "PARTS",
+          "部品一覧"
+        ],
+        [
+          "BTN",
+          "ADD",
+          "部品追加"
+        ],
+        [
+          "BTN",
+          "REMOVE",
+          "部品解除"
+        ],
+        [
+          "TXT",
+          "STATUS",
+          "検証状態"
+        ]
+      ],
+      "uiElements": [
+        {
+          "uiId": "EX-02-PARTS-UI-PNL-PARTS",
+          "type": "PNL",
+          "label": "部品一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-PARTS-UI-BTN-ADD",
+          "type": "BTN",
+          "label": "部品追加",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-PARTS-UI-BTN-REMOVE",
+          "type": "BTN",
+          "label": "部品解除",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-PARTS-UI-TXT-STATUS",
+          "type": "TXT",
+          "label": "検証状態",
+          "approval": "pending"
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "EX-02-ACT-FILTER",
+      "screenId": "EX-02-OBJECT-LIST",
+      "triggerUiId": "EX-02-OBJECT-LIST-UI-INP-SEARCH",
+      "effect": "filter registered master entries"
+    },
+    {
+      "id": "EX-02-ACT-VALIDATE",
+      "screenId": "EX-02-OBJECT-EDIT",
+      "triggerUiId": "EX-02-OBJECT-EDIT-UI-BTN-SAVE",
+      "effect": "validate master references, unique ID and quality gate before commit"
+    },
+    {
+      "id": "EX-02-ACT-ADD-PART",
+      "screenId": "EX-02-PARTS",
+      "triggerUiId": "EX-02-PARTS-UI-BTN-ADD",
+      "effect": "add registered part reference to draft assembly"
+    }
+  ],
+  "errors": [
+    {
+      "id": "EX-02-ERR-UNKNOWN-ID",
+      "behavior": "未登録オブジェクトIDは選択・配置不可"
+    },
+    {
+      "id": "EX-02-ERR-REFERENCE",
+      "behavior": "存在しない材質・動作・音源・部品参照は保存拒否"
+    },
+    {
+      "id": "EX-02-ERR-QUALITY",
+      "behavior": "品質未合格オブジェクトは2D配置不可"
+    },
+    {
+      "id": "EX-02-ERR-DUPLICATE",
+      "behavior": "マスタID重複は保存拒否"
+    }
+  ],
+  "mockData": [
+    {
+      "id": "DEMO-REGISTERED-OBJECT",
+      "name": "サンプル樹木（設計デモ）",
+      "category": "nature",
+      "qualityStatus": "demo-only",
+      "approvalStatus": "pending"
+    }
+  ],
+  "limitations": "mockData is not an actual registered asset; persistence and placement integration not implemented"
+}
