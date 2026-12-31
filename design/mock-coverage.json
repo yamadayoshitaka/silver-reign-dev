@@ -30,7 +30,7 @@
     "EX-05-JOBS",
     "EX-05-QUALITY"
   ],
-  "declaredUiCount": 119,
+  "declaredUiCount": 120,
   "navigationEdgeCount": 24,
   "checks": {
     "uniqueScreenIds": true,
@@ -42,5 +42,6 @@
     "menuStartsPreview": true
   },
   "scope": "Each declared screen can be opened through existing menu/links and missing UI components receive demo-only controls. Specialized mock flows remain provisional; no browser, mobile or runtime test executed.",
-  "next": "Step 19 verify all JSON-to-mock ID mappings and identify discrepancies"
+  "next": "Step 19 verify all JSON-to-mock ID mappings and identify discrepancies",
+  "consistencyAudit": "design/mock-consistency-audit.json"
 }
