@@ -45,3 +45,20 @@ EX-01-WORLD-LISTから世界IDを受け取る。取得・権限判定は共通�
 |EX-01-WORLD-DETAIL-SP-NOTFOUND-001|対象なし|削除済み・不正IDを区別して一覧へ戻す|
 |EX-01-WORLD-DETAIL-SP-ERROR-001|読込失敗|再試行可能、編集不可|
 検証：既存/不正ID、権限、履歴なし、参照あり削除、スマホ幅、検索条件維持。画面描画と承認は未検証。
+
+## EX-01-WORLD-EDIT 世界編集（初稿）
+![世界編集](mockups/EX-01-world-edit.svg)
+新規登録と既存編集で共通画面を使用。世界IDは新規時に共通ID発行サービスで発行し、編集時は変更不可。保存処理は共通サービスを経由し、UIに直接データ更新処理を持たせない。
+|仕様ID|項目・操作|仕様|
+|---|---|---|
+|EX-01-WORLD-EDIT-UI-ID|世界ID|新規は発行、編集は読取専用|
+|EX-01-WORLD-EDIT-UI-NAME|世界名|必須、空白のみ不可|
+|EX-01-WORLD-EDIT-UI-DESCRIPTION|説明|任意、長さはマスタ定義に従う|
+|EX-01-WORLD-EDIT-UI-REVISION|版|編集時の競合検知に使用|
+|EX-01-WORLD-EDIT-FN-VALIDATE-SP-INPUT-001|入力検証|必須・最大長・禁止形式をスキーマで判定|
+|EX-01-WORLD-EDIT-TR-CONFIRM|確認へ|差分・参照影響を表示、確定まで保存しない|
+|EX-01-WORLD-EDIT-TR-CANCEL|取消|変更を破棄して元画面へ戻る|
+|EX-01-WORLD-EDIT-SP-CONFLICT-001|競合|版不一致で保存禁止、再読込案内|
+|EX-01-WORLD-EDIT-SP-ERROR-001|保存失敗|入力内容を保持し再試行可能|
+|EX-01-WORLD-EDIT-SP-AUTH-001|権限|編集権限を確認し不足時は保存不可|
+検証：新規・編集、空欄・空白・長さ超過、取消、権限不足、版競合、保存失敗時入力保持、スマホ幅。描画と承認は未実施。
