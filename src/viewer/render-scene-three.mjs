@@ -16,6 +16,16 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
     const path=geometry.assetPath;
     if(typeof path!=="string"||!path.endsWith(".glb")||path.startsWith("/")||path.split("/").some(part=>part===".."||part==="."||!part)||!/^[a-zA-Z0-9_./-]+$/.test(path))throw Error("unsafe or invalid registered GLB path: "+path);
     const gltf=await load(assetBaseUrl+path);
+    if(object.materials?.length){
+     const pbr=object.materials[0].pbr??{};
+     const material=new THREE.MeshStandardMaterial({
+      ...(pbr.color!==undefined?{color:pbr.color}:{}),
+      ...(pbr.metalness!==undefined?{metalness:pbr.metalness}:{}),
+      ...(pbr.roughness!==undefined?{roughness:pbr.roughness}:{}),
+      ...(pbr.opacity!==undefined?{opacity:pbr.opacity,transparent:pbr.opacity<1}:{})
+     });
+     gltf.scene.traverse?.(node=>{if(node.isMesh)node.material=material});
+    }
     root.add(gltf.scene);
    }
    scene.add(root);
