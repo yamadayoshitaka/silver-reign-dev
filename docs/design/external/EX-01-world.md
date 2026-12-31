@@ -62,3 +62,22 @@ EX-01-WORLD-LISTから世界IDを受け取る。取得・権限判定は共通�
 |EX-01-WORLD-EDIT-SP-ERROR-001|保存失敗|入力内容を保持し再試行可能|
 |EX-01-WORLD-EDIT-SP-AUTH-001|権限|編集権限を確認し不足時は保存不可|
 検証：新規・編集、空欄・空白・長さ超過、取消、権限不足、版競合、保存失敗時入力保持、スマホ幅。描画と承認は未実施。
+
+## EX-01-CONTINENT-LIST 大陸一覧（初稿）
+![大陸一覧](mockups/EX-01-continent-list.svg)
+世界詳細から世界IDを受け取り、その世界に属する大陸のみ表示する。世界未選択の大陸追加は不可。画面の行・メニュー・操作は外部設計IDで管理し、データ取得と権限判定は共通サービスを利用する。
+|仕様ID|項目・操作|仕様|
+|---|---|---|
+|EX-01-CONTINENT-LIST-UI-WORLD-ID|親世界ID|必須、遷移時に引継ぐ|
+|EX-01-CONTINENT-LIST-UI-ID|大陸ID|読取専用、検索対象|
+|EX-01-CONTINENT-LIST-UI-NAME|大陸名|検索対象|
+|EX-01-CONTINENT-LIST-UI-PLACEMENT|配置状態|未配置・配置済みを区別|
+|EX-01-CONTINENT-LIST-FN-SEARCH-SP-INPUT-001|検索|親世界内でID・名称部分一致、空欄は全件|
+|EX-01-CONTINENT-LIST-FN-PAGE-SP-NAV-001|ページング|検索変更で先頭へ、件数は共通設定|
+|EX-01-CONTINENT-LIST-TR-WORLD|世界詳細|親世界IDを維持|
+|EX-01-CONTINENT-LIST-TR-DETAIL|大陸詳細|世界ID・大陸IDを渡す|
+|EX-01-CONTINENT-LIST-TR-CREATE|大陸新規|世界IDを渡す、編集権限必須|
+|EX-01-CONTINENT-LIST-SP-NOTFOUND-001|親世界なし|無効ID・削除済みは一覧操作禁止|
+|EX-01-CONTINENT-LIST-SP-ERROR-001|取得失敗|0件と区別して再試行表示|
+|EX-01-CONTINENT-LIST-SP-AUTH-001|権限|閲覧と追加の権限を分離|
+検証：親世界ID必須、他世界の大陸混入防止、検索・ページング、0件、取得失敗、権限不足、スマホ幅。描画・承認は未検証。
