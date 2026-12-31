@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "approval": "pending",
+  "screenId": "EX-01-MAP3D-PREVIEW",
+  "requirements": [
+    "REQ-004",
+    "REQ-005",
+    "REQ-009"
+  ],
+  "input": {
+    "source": "persisted-2d-stage-map",
+    "schema": "design/map2d.json",
+    "required": [
+      "stageId",
+      "revision",
+      "cells",
+      "placements"
+    ],
+    "masterLookups": [
+      "terrain",
+      "surfacePbr",
+      "object",
+      "assembly",
+      "material",
+      "motion",
+      "audio"
+    ]
+  },
+  "pipeline": [
+    {
+      "id": "EX-01-MAP3D-SPEC-READ",
+      "operation": "read saved stageId/revision; never use unsaved editor state"
+    },
+    {
+      "id": "EX-01-MAP3D-SPEC-VALIDATE",
+      "operation": "reject unknown master IDs, invalid coordinates and revision mismatches"
+    },
+    {
+      "id": "EX-01-MAP3D-SPEC-RESOLVE",
+      "operation": "resolve L1/L2/L3 registered master references"
+    },
+    {
+      "id": "EX-01-MAP3D-SPEC-BUILD",
+      "operation": "derive meshes, transforms and collision deterministically; no manual 3D placement"
+    },
+    {
+      "id": "EX-01-MAP3D-SPEC-OPTIMIZE",
+      "operation": "instance reusable geometry and apply LOD/texture budgets for mobile"
+    },
+    {
+      "id": "EX-01-MAP3D-SPEC-PRESENT",
+      "operation": "render read-only 3D view with source revision visible"
+    }
+  ],
+  "uiElements": [
+    {
+      "uiId": "EX-01-MAP3D-PREVIEW-UI-PNL-SCENE",
+      "type": "PNL",
+      "label": "3D派生表示領域",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP3D-PREVIEW-UI-TXT-REVISION",
+      "type": "TXT",
+      "label": "2D保存リビジョン",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP3D-PREVIEW-UI-TXT-STATUS",
+      "type": "TXT",
+      "label": "読込状態",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP3D-PREVIEW-UI-BTN-RELOAD",
+      "type": "BTN",
+      "label": "保存済み2Dから再読込",
+      "approval": "pending"
+    },
+    {
+      "uiId": "EX-01-MAP3D-PREVIEW-UI-BTN-BACK2D",
+      "type": "BTN",
+      "label": "2D編集へ戻る",
+      "approval": "pending"
+    }
+  ],
+  "actions": [
+    {
+      "id": "EX-01-MAP3D-PREVIEW-ACT-RELOAD",
+      "triggerUiId": "EX-01-MAP3D-PREVIEW-UI-BTN-RELOAD",
+      "effect": "reload saved 2D revision only"
+    },
+    {
+      "id": "EX-01-MAP3D-PREVIEW-ACT-BACK2D",
+      "triggerUiId": "EX-01-MAP3D-PREVIEW-UI-BTN-BACK2D",
+      "effect": "return to 2D editor without changing authoritative data"
+    }
+  ],
+  "invariants": [
+    "3Dは2D保存済みrevisionのみ参照",
+    "未保存の編集は3Dに反映しない",
+    "未登録マスタは生成拒否",
+    "3D直接編集・配置・保存は禁止",
+    "同一revisionと同一マスタ版は同一配置結果"
+  ],
+  "errors": [
+    {
+      "id": "MAP3D-ERR-NOSAVE",
+      "behavior": "保存済み2Dが無ければ生成不可"
+    },
+    {
+      "id": "MAP3D-ERR-UNKNOWN-MASTER",
+      "behavior": "不明なマスタIDを検出して生成拒否"
+    },
+    {
+      "id": "MAP3D-ERR-STALE",
+      "behavior": "revision変更を検知したら旧キャッシュを無効化"
+    },
+    {
+      "id": "MAP3D-ERR-RENDER",
+      "behavior": "描画失敗は2Dデータを変更せずエラー表示"
+    }
+  ],
+  "mockMode": "saved-demo-revision-summary-only; no WebGL/GLB",
+  "acceptance": [
+    "保存前の変更は表示結果に影響しない",
+    "保存後のリビジョンが3D表示に明示される",
+    "未登録IDを拒否する",
+    "3Dから2D正本を変更できない"
+  ]
+}
