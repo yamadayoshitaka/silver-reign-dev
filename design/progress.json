@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 11,
+  "completed": 12,
   "total": 24,
-  "activeStep": 12,
+  "activeStep": 13,
   "approval": "pending",
   "evidence": [
     {
@@ -71,6 +71,12 @@
       "artifact": "design/buildings.json + design/screens.json + mock/index.html",
       "commit": "becb214192e1e08754c49e516a2e1abc9b072dc7",
       "note": "建造物・ASSY3画面、UI17件、操作3件、部品質量・材質・接合・循環防止を設計。デモ部品追加/削除を追加。実保存・物理は未実装"
+    },
+    {
+      "step": 12,
+      "artifact": "design/terrain-pbr.json + design/external.json + mock/index.html",
+      "commit": "9d2e737cca7f818519b28d1829ca28f1017fd390",
+      "note": "16地形・3層・PBR・森林/街道ASSY・LOD/品質ゲートを設計。2Dモックで仕様参照可能。実描画・実機品質検証なし"
     }
   ],
   "rules": [
