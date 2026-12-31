@@ -2,27 +2,29 @@
   "schemaVersion": 1,
   "phase": "external-design",
   "status": "in_progress",
-  "next": "EX-01-WORLD-DETAIL 外部設計・SVG・仕様ID",
+  "next": "EX-01-WORLD-EDIT 外部設計・SVG・仕様ID",
   "implementation": "not_started",
   "taskCount": null,
   "externalDesign": "control/external-design.json",
   "externalIndex": "docs/design/external/INDEX.md",
-  "lastEvidenceCommit": "7b6d0675c2f09d5c08df79e6a2e80aee08a32c99",
+  "lastEvidenceCommit": "5ff0dbf833078dab15454dd5f8672cfc508f9af8",
   "designCursor": "control/design-cursor.json",
   "designUnitDirectory": "control/design-units/",
   "designUnitSchema": "schemas/design-unit.schema.json",
   "structuredDesignMigration": "in_progress",
-  "nextUnitId": "EX-01-WORLD-DETAIL",
+  "nextUnitId": "EX-01-WORLD-EDIT",
   "idContract": "docs/design/00-id-contract.md",
   "idContractStatus": "draft",
   "management": "control/management.json",
   "managementVerificationRunId": 53010529286,
   "lastChanges": [
-    "世界一覧SVG・仕様10項目・構造化JSON登録"
+    "世界詳細SVG・仕様・構造化JSON登録",
+    "確認用モックPages CI成功 run 53012829128"
   ],
   "unresolved": [
-    "世界一覧描画・承認未実施",
-    "残り8画面"
+    "EX-01世界一覧・詳細の描画レビュー・承認未完了",
+    "世界編集ほか7画面未着手",
+    "公開URLのブラウザ実動作未検証"
   ],
-  "verification": "成果物コミット確認済み、CI未確認"
+  "verification": "GitHub Pages Actions deploy成功 run 53012829128。モック実操作は未検証"
 }
