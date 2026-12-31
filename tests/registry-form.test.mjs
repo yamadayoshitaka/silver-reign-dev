@@ -9,3 +9,12 @@ test("form renders controls from schema and submits typed record",()=>{
  let submitted;const ui=createRegistryForm({document:doc,schema,onSubmit:x=>submitted=x});
  assert.equal(ui.inputs.size,4);ui.inputs.get("id").value="A";ui.inputs.get("count").value="2";ui.inputs.get("references").value="[]";ui.element.handler({preventDefault(){}});assert.equal(submitted.count,2);assert.deepEqual(submitted.references,[]);
 });
+
+test("invalid JSON form submission reports error without calling CRUD",async()=>{
+ const doc={createElement(tag){return {tagName:tag,children:[],appendChild(x){this.children.push(x)},addEventListener(name,fn){this.handler=fn},value:"",checked:false}}};
+ let error,submitted=false;
+ const ui=createRegistryForm({document:doc,schema,onSubmit:()=>{submitted=true},onError:e=>{error=e}});
+ ui.inputs.get("id").value="A";ui.inputs.get("count").value="1";ui.inputs.get("references").value="{";
+ await ui.element.handler({preventDefault(){}});
+ assert.equal(submitted,false);assert.match(error.message,/invalid JSON field/);
+});
