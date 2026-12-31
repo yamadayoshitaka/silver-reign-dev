@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "status": "configured-not-ui-integrated",
+  "programs": [
+    {
+      "id": "PGM-MOVEMENT-ANALOG",
+      "handlerKey": "movement.analog",
+      "defaults": {
+        "normalize": true
+      }
+    },
+    {
+      "id": "PGM-COMBAT-ATTACK",
+      "handlerKey": "combat.attack",
+      "defaults": {
+        "mode": "primary"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "EVT-LEVER-MOVE",
+      "sourceUiMasterId": "UI-GAME-LEVER",
+      "programId": "PGM-MOVEMENT-ANALOG",
+      "parameters": {}
+    },
+    {
+      "id": "EVT-ATTACK-PRESS",
+      "sourceUiMasterId": "UI-GAME-ATTACK",
+      "programId": "PGM-COMBAT-ATTACK",
+      "parameters": {}
+    }
+  ],
+  "rules": [
+    "UI emits only event IDs and payloads",
+    "Dispatcher resolves program IDs via registry, not per-control switch statements",
+    "Handler keys map to trusted pre-registered code; never evaluate code strings from JSON",
+    "Validate duplicate IDs, missing dependencies, parameter schema and allowed event source",
+    "Event-to-program mapping changes do not require editing UI code"
+  ],
+  "verification": {
+    "runtimeDispatcherImplemented": true,
+    "uiConnected": false,
+    "testsPassed": false,
+    "ciPassed": false
+  }
+}
