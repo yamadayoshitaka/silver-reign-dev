@@ -346,5 +346,12 @@
     "status": "review-prepared-awaiting-user-decisions",
     "openCount": 7,
     "approval": "pending"
+  },
+  "finalAcceptance": {
+    "path": "design/external-design-gate.json",
+    "decision": "FAIL_EXTERNAL_DESIGN_APPROVAL",
+    "approved": false,
+    "internalDesignAuthorized": false,
+    "openDecisions": 7
   }
 }
