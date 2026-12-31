@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "step": 24,
+  "status": "gate-evaluated-not-approved",
+  "decision": "FAIL_EXTERNAL_DESIGN_APPROVAL",
+  "decisionReason": "Seven open review decisions remain; browser/device/CI execution evidence absent",
+  "designMilestonesEvaluated": 24,
+  "designMilestonesPrepared": 24,
+  "externalDesignApproved": false,
+  "internalDesignAuthorized": false,
+  "sourceOfTruth": {
+    "repository": "yamadayoshitaka/silver-reign-dev",
+    "externalDesign": "design/external.json",
+    "screenInventory": "design/screens.json",
+    "navigation": "design/navigation.json",
+    "requirements": "design/requirements.json",
+    "uiIdContract": "design/id-traceability.json",
+    "reviewRegister": "design/review-open-issues.json"
+  },
+  "handoff": {
+    "type": "conditional-handoff-not-implementation-start",
+    "entryConditions": [
+      "Close seven review items with explicit evidence and decisions",
+      "Confirm menu and screen names/order against original brainstorming",
+      "Finalize function/spec/error IDs and escape grammar",
+      "Complete browser and Android interaction tests with execution records",
+      "Verify CI run and link its run ID before claiming pass",
+      "Explicitly approve external design"
+    ],
+    "nextWork": [
+      "Resolve REVIEW-23-01 through REVIEW-23-07",
+      "Re-run cross-file ID and navigation audit after changes",
+      "Update external-design approval status only after acceptance",
+      "Create internal design entries referencing stable externalDesignId only after approval"
+    ],
+    "prohibited": [
+      "No change to old DEV, DEV2 or mannequin repos",
+      "No unapproved assets placed in 2D or 3D",
+      "No claim of actual GLB generation, runtime tests, CI success or final approval without evidence"
+    ]
+  },
+  "staticEvidence": {
+    "screens": 25,
+    "ui": 120,
+    "navigation": 24,
+    "requirements": 12,
+    "staticInteractionChecks": "15/15",
+    "staticMobileChecks": "9/9"
+  },
+  "openDecisions": 7,
+  "approvalGates": {
+    "staticReferences": "pass",
+    "originalBrainstormingReconciliation": "pending",
+    "formalIdGrammar": "pending",
+    "functionAndSpecIds": "pending",
+    "runtimeBrowserTests": "not-run",
+    "androidTests": "not-run",
+    "ciVerification": "not-confirmed",
+    "userApproval": "pending"
+  },
+  "note": "Completion of the 24th planning milestone means a decision record was produced, not that external design was accepted."
+}
