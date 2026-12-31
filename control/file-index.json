@@ -108,6 +108,22 @@
     {
       "path": "docs/design/00-id-contract.md",
       "status": "defined"
+    },
+    {
+      "path": "tools/devctl.py",
+      "status": "defined"
+    },
+    {
+      "path": "tools/test_devctl.py",
+      "status": "defined"
+    },
+    {
+      "path": "docs/design/00-management-cli.md",
+      "status": "defined"
+    },
+    {
+      "path": "control/management.json",
+      "status": "defined"
     }
   ],
   "plannedDirectories": [
