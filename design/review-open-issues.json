@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "step": 23,
+  "status": "review-prepared-awaiting-user-decisions",
+  "approval": "pending",
+  "sourceRefs": [
+    "design/final-design-audit.json",
+    "design/requirements.json",
+    "design/screens.json",
+    "design/id-traceability.json"
+  ],
+  "decisionRegister": [
+    {
+      "id": "REVIEW-23-01",
+      "priority": "blocking",
+      "subject": "正式メニューと画面一覧",
+      "current": "5メニュー/25画面は仮案",
+      "decisionNeeded": "初回壁打ちとの全件照合・名称・順序・導線の確定",
+      "evidence": "OPEN-001 / AUDIT-22-01",
+      "owner": "user+design",
+      "status": "open"
+    },
+    {
+      "id": "REVIEW-23-02",
+      "priority": "blocking",
+      "subject": "世界名・階層",
+      "current": "世界管理の名称・階層は仮定義",
+      "decisionNeeded": "エリンドル等の世界名と世界→大陸→ステージ構成を照合",
+      "evidence": "OPEN-002",
+      "owner": "user+design",
+      "status": "open"
+    },
+    {
+      "id": "REVIEW-23-03",
+      "priority": "blocking",
+      "subject": "機能・仕様・例外ID",
+      "current": "画面25/UI120/遷移24は照合済み、SPEC/機能の詳細ID不足",
+      "decisionNeeded": "画面別の機能・仕様・例外ID採番と内部設計依存の追跡",
+      "evidence": "OPEN-003 / AUDIT-22-02",
+      "owner": "design",
+      "status": "open"
+    },
+    {
+      "id": "REVIEW-23-04",
+      "priority": "blocking",
+      "subject": "IDエスケープ文法",
+      "current": "ハイフン区切り、--エスケープは提案段階",
+      "decisionNeeded": "曖昧な連続ハイフンを排除する正式文法・移行マップ・レビュー",
+      "evidence": "AUDIT-22-03",
+      "owner": "design+user",
+      "status": "open"
+    },
+    {
+      "id": "REVIEW-23-05",
+      "priority": "blocking",
+      "subject": "新DEVの採用範囲",
+      "current": "旧DEV/DEV2/マネキン変更禁止",
+      "decisionNeeded": "旧DEV2からコピー採用する仕様と不採用仕様の差分確定",
+      "evidence": "OPEN-004 / AUDIT-22-05",
+      "owner": "user+design",
+      "status": "open"
+    },
+    {
+      "id": "REVIEW-23-06",
+      "priority": "quality-gate",
+      "subject": "ブラウザ/スマホ/CIの実行証跡",
+      "current": "静的テストのみ",
+      "decisionNeeded": "実ブラウザ操作、Androidタッチ操作、CI実行IDの検証",
+      "evidence": "AUDIT-22-04",
+      "owner": "implementation",
+      "status": "open"
+    },
+    {
+      "id": "REVIEW-23-07",
+      "priority": "blocking",
+      "subject": "共通エラー・確認画面",
+      "current": "画面一覧の例外・確認画面が未採番",
+      "decisionNeeded": "25画面に追加すべき共通画面の確定とID採番",
+      "evidence": "design/screens.json unresolved",
+      "owner": "design",
+      "status": "open"
+    }
+  ],
+  "reviewOutcome": {
+    "items": 7,
+    "closed": 0,
+    "open": 7,
+    "externalDesignApproval": "not-approved",
+    "step24Gate": "must-not-declare-approved-until-blockers-closed"
+  },
+  "rules": [
+    "Do not infer user approval from completed design milestones",
+    "Do not modify legacy DEV, DEV2 or mannequin repositories",
+    "Only record CI success when a real run ID and result exist",
+    "Retain all unresolved items for the next review and internal-design handoff"
+  ]
+}
