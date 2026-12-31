@@ -164,6 +164,10 @@
     {
       "path": "docs/design/external/mockups/EX-01-continent-list.svg",
       "status": "defined"
+    },
+    {
+      "path": "docs/design/external/mockups/EX-01-continent-detail.svg",
+      "status": "defined"
     }
   ],
   "plannedDirectories": [
