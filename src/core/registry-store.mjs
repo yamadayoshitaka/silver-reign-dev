@@ -3,6 +3,7 @@
 import {readFile,writeFile,rename,mkdir,unlink,rmdir} from "node:fs/promises";
 import {dirname,basename,join,resolve} from "node:path";
 import {randomUUID} from "node:crypto";
+import {hostname} from "node:os";
 import {transact,RegistryError} from "./registry-crud.mjs";
 export async function openRegistry(filePath){
  let state;
@@ -17,7 +18,7 @@ async function recoverOrphan(lock){
   return false;
  }
  if(info){
-  if(info.hostname!==process.env.HOSTNAME||!Number.isSafeInteger(info.pid)||info.pid<=0)return false;
+  if(info.hostname!==hostname()||!Number.isSafeInteger(info.pid)||info.pid<=0)return false;
   try{process.kill(info.pid,0);return false}catch(e){if(e.code!=="ESRCH")return false}
   if(Date.now()-info.createdAt<2000)return false;
   await unlink(owner).catch(()=>{});
@@ -30,7 +31,7 @@ export async function withFileLock(key,work){
  for(;;){
   try{
    await mkdir(lock);
-   try{await writeFile(join(lock,"owner.json"),JSON.stringify({pid:process.pid,hostname:process.env.HOSTNAME,createdAt:Date.now()}),{flag:"wx"})}
+   try{await writeFile(join(lock,"owner.json"),JSON.stringify({pid:process.pid,hostname:hostname(),createdAt:Date.now()}),{flag:"wx"})}
    catch(e){await rmdir(lock).catch(()=>{});throw e}
    break;
   }catch(e){
