@@ -47,6 +47,12 @@
       "status": "partial"
     }
   ],
-  "next": "Python実行検証・実データ検証・引き継ぎ模擬",
-  "verification": "not_run"
+  "next": "独立再開模擬、完了証跡の厳格化、管理フェーズと外部設計フェーズの切替検証",
+  "verification": {
+    "status": "success",
+    "runId": 53010407693,
+    "jobId": 164138530622,
+    "commit": "7bd26f861cec5bd03a2c595a50b23564831d544a",
+    "scope": "initial CLI tests and actual design data"
+  }
 }
