@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 18,
+  "completed": 19,
   "total": 24,
-  "activeStep": 19,
+  "activeStep": 20,
   "approval": "pending",
   "evidence": [
     {
@@ -113,6 +113,12 @@
       "artifact": "mock/index.html + design/mock-coverage.json + design/external.json",
       "commit": "43de58038d79547fbabf2edff75d178eb847a4f2",
       "note": "全25画面の宣言UI119件に対する操作確認用の汎用モックを追加。画面ID・UI ID・遷移24本を静的検証。ブラウザ動作・スマホ実機・実データ連携は未検証"
+    },
+    {
+      "step": 19,
+      "artifact": "design/mock-consistency-audit.json + design/generator-quality.json + design/screens.json",
+      "commit": "85da589fb0f559997aac4b2920b17552341b61cc",
+      "note": "25画面・UI120件・遷移24本・メニュー5件を静的整合監査。生成ジョブ導線のUI定義欠落1件を修正し静的エラー0件。ブラウザ実行テスト未実施"
     }
   ],
   "rules": [
