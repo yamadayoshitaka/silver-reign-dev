@@ -1,4 +1,4 @@
-"""Read-only development graph CLI; Python 3.10+, no dependencies."""
+"""Development graph CLI; Python 3.10+, no dependencies."""
 import argparse, json, re, hashlib, subprocess, os, tempfile, socket, datetime
 from pathlib import Path
 
@@ -49,7 +49,7 @@ def validate(nodes, root):
             p = (root / a["path"]).resolve()
             if not p.is_relative_to(root.resolve()): errors.append(k + " unsafe path")
             elif a["status"] != "planned" and not p.is_file(): errors.append(k + " missing artifact " + a["path"])
-        if n["status"] in DONE and (not n.get("evidenceCommit") or any(v not in {"verified","approved","not_applicable"} for v in n.get("checks", {}).values()) or not n.get("artifacts")):
+        if n["status"] in DONE and (not re.fullmatch(r"[0-9a-f]{40}",n.get("evidenceCommit") or "") or not n.get("checks") or any(a.get("status")!="verified" for a in n.get("artifacts",[])) or any(v not in {"verified","approved","not_applicable"} for v in n.get("checks", {}).values()) or not n.get("artifacts")):
             errors.append(k + " incomplete evidence")
     visiting, visited = set(), set()
     def visit(k):
@@ -183,9 +183,17 @@ def recover_lock(root):
     lock.unlink()
     return {"recovered":True,"owner":owner}
 
+def handoff(root,nodes):
+    checkpoint=json.loads((root/"control/checkpoint.json").read_text(encoding="utf-8"))
+    cursor=json.loads((root/"control/design-cursor.json").read_text(encoding="utf-8"))
+    result={"phase":checkpoint["phase"],"next":checkpoint.get("next"),"externalDesign":resume_state(nodes,cursor)}
+    if checkpoint["phase"]=="management-foundation":
+        result["management"]=json.loads((root/"control/management.json").read_text(encoding="utf-8"))
+    return result
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["validate","next","impact","status","resume","snapshot","regression","update","recover-lock"])
+    p.add_argument("command", choices=["validate","next","impact","status","resume","snapshot","regression","update","recover-lock","handoff"])
     p.add_argument("id", nargs="?")
     p.add_argument("--baseline", type=Path)
     p.add_argument("--patch", type=Path)
@@ -202,6 +210,7 @@ def main():
     if errors:
         print(json.dumps({"errors":errors},ensure_ascii=False)); return 1
     if a.command == "validate": result = {"valid":True,"units":len(nodes)}
+    elif a.command == "handoff": result = handoff(a.root,nodes)
     elif a.command == "snapshot": result = snapshot(nodes,a.root)
     elif a.command == "regression":
         if not a.baseline: p.error("--baseline required")
