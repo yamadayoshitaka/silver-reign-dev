@@ -251,5 +251,12 @@
     "approval": "pending",
     "screenCount": 4,
     "actualMasterConnected": false
+  },
+  "buildingAssembly": {
+    "path": "design/buildings.json",
+    "status": "draft",
+    "approval": "pending",
+    "screenCount": 3,
+    "actualPhysicsImplemented": false
   }
 }
