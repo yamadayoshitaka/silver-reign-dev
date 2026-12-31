@@ -4,7 +4,7 @@ export function createRegistryController({document,schema,store,container,onChan
  if(!store?.apply||!container?.appendChild)throw Error("CRUD store and container required");
  async function edit(record){
   const values=record??{};
-  const form=createRegistryForm({document,schema,values,onSubmit:async input=>{
+  const form=createRegistryForm({document,schema,values,onError:error=>onChange({ok:false,error}),onSubmit:async input=>{
    try{
    const {id:submittedId,...patch}=input;
    if(record&&submittedId!==record.id)throw Error("record ID cannot change");
