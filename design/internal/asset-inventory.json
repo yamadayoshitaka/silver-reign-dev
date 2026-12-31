@@ -623,7 +623,7 @@
       "kind": "ui",
       "references": [],
       "verifiedBy": "GitHub create_blob",
-      "blobSha": "ec6ac23c788ad8482353255c7bd69d20ac9ebddf",
+      "blobSha": "42fec96945325d0bc025d1743ddbe89f8f54c379",
       "contentLength": 21431
     },
     {
@@ -1427,7 +1427,7 @@
     },
     {
       "path": "tests/walk3d-browser.e2e.mjs",
-      "blobSha": "db6a28af0f8f6995aa9cd6ebd3f360ed391a62c5",
+      "blobSha": "fc29d9122a27342d90fab6d74a9a36d354340e9e",
       "exists": true,
       "kind": "code",
       "references": [
