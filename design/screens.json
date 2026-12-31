@@ -498,7 +498,10 @@
         "update",
         "validate",
         "save",
-        "cancel"
+        "cancel",
+        "EX-16-ACT-SET-WEATHER",
+        "EX-16-ACT-SET-HOUR",
+        "EX-16-ACT-SET-SEASON"
       ],
       "transitions": [],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
@@ -526,9 +529,42 @@
           "type": "TXT",
           "role": "入力エラー",
           "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-SEL-WEATHER",
+          "type": "SEL",
+          "label": "天候",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-INP-HOUR",
+          "type": "INP",
+          "label": "時刻",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-SEL-SEASON",
+          "type": "SEL",
+          "label": "季節",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-PNL-ENVIRONMENT",
+          "type": "PNL",
+          "label": "環境設定",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-TXT-ENV-STATUS",
+          "type": "TXT",
+          "label": "環境状態",
+          "approval": "pending"
         }
       ],
-      "designRef": "design/world-management.json"
+      "designRef": "design/world-management.json",
+      "relatedDesignRefs": [
+        "design/environment.json"
+      ]
     },
     {
       "id": "EX-01-MAP2D-EDIT",
