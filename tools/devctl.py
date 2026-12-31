@@ -1,5 +1,5 @@
 """Read-only development graph CLI; Python 3.10+, no dependencies."""
-import argparse, json, re, hashlib, subprocess, os, tempfile
+import argparse, json, re, hashlib, subprocess, os, tempfile, socket, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,7 +106,9 @@ def update_unit(root, key, expected, patch):
     lock = root / "control/.devctl.lock"
     fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     try:
-        os.close(fd)
+        with os.fdopen(fd,"w",encoding="utf-8") as f:
+            json.dump({"pid":os.getpid(),"host":socket.gethostname(),"created":datetime.datetime.now(datetime.timezone.utc).isoformat()},f)
+            f.flush(); os.fsync(f.fileno())
         nodes = load(root)
         if key not in nodes: raise ValueError("unknown ID")
         old = nodes[key]
@@ -114,7 +116,7 @@ def update_unit(root, key, expected, patch):
         allowed = {"status","checks","artifacts","dependencies","dependsOnIds","sourceIds","parentId","evidenceCommit","fields","operations","transitions","layout","validation","writePaths"}
         if set(patch)-allowed: raise ValueError("unsupported patch keys")
         new = {**old, **patch, "revision":expected+1}
-        new["history"] = old.get("history",[]) + [{"revision":expected+1,"changes":{k:{"before":old.get(k),"after":v} for k,v in patch.items()}}]
+        new["history"] = old.get("history",[]) + [{"revision":expected+1,"timestamp":datetime.datetime.now(datetime.timezone.utc).isoformat(),"changes":{k:{"before":old.get(k),"after":v} for k,v in patch.items()}}]
         nodes[key] = new
         errors = validate(nodes,root)
         if errors: raise ValueError("; ".join(errors))
@@ -144,15 +146,34 @@ def resume_state(nodes, cursor):
     check = next((k for k,v in checks.items() if v=="pending"),None)
     return {"activeUnitId":key,"activeSectionId":unit.get("sectionId") if unit else None,"activeCheck":check,"unit":unit,"ready":candidates,"reviewPending":[k for k,n in sorted(nodes.items()) if n["status"]=="draft"]}
 
+def recover_lock(root):
+    lock = root / "control/.devctl.lock"
+    if not lock.exists(): return {"recovered":False,"reason":"no lock"}
+    # Never remove malformed, remote-host, or live locks automatically.
+    raw = lock.read_bytes()
+    owner = json.loads(raw)
+    if owner["host"] != socket.gethostname(): raise ValueError("remote lock; manual review required")
+    pid = owner["pid"]
+    if not isinstance(pid,int) or pid<=0: raise ValueError("invalid lock owner")
+    try: os.kill(pid,0)
+    except ProcessLookupError: pass
+    except PermissionError: raise ValueError("cannot verify lock owner")
+    else: raise ValueError("lock owner still alive")
+    if lock.read_bytes()!=raw: raise ValueError("lock changed")
+    lock.unlink()
+    return {"recovered":True,"owner":owner}
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["validate","next","impact","status","resume","snapshot","regression","update"])
+    p.add_argument("command", choices=["validate","next","impact","status","resume","snapshot","regression","update","recover-lock"])
     p.add_argument("id", nargs="?")
     p.add_argument("--baseline", type=Path)
     p.add_argument("--patch", type=Path)
     p.add_argument("--revision", type=int)
     p.add_argument("--root", type=Path, default=ROOT)
     a = p.parse_args()
+    if a.command == "recover-lock":
+        print(json.dumps(recover_lock(a.root),ensure_ascii=False)); return 0
     if a.command == "update":
         if not a.id or a.patch is None or a.revision is None: p.error("update requires ID --patch --revision")
         print(json.dumps(update_unit(a.root,a.id,a.revision,json.loads(a.patch.read_text(encoding="utf-8"))),ensure_ascii=False)); return 0
