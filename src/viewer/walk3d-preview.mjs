@@ -11,7 +11,7 @@ export function makeTerrainMesh(THREE,layer,materialMaster){
  const material=new THREE.MeshStandardMaterial(materialMaster.debugMaterial);
  const mesh=new THREE.Mesh(geometry,material);return {mesh,dispose(){geometry.dispose();material.dispose()}};
 }
-export function mountWalk3D({container,THREE,stage,runtime,uiMaster,eventBindings,storage,requestFrame=requestAnimationFrame,cancelFrame=cancelAnimationFrame,onError=console.error,onState=()=>{}}){
+export function mountWalk3D({container,THREE,stage,runtime,uiMaster,eventBindings,storage,requestFrame=requestAnimationFrame,cancelFrame=cancelAnimationFrame,onError=console.error,onState=()=>{},bgmPlayer=null}){
  if(runtime?.status!=="test-only"||runtime.testActor?.qualityStatus!=="test-only"||stage?.qualityStatus!=="test-only"||!Number.isSafeInteger(stage.revision)||stage.revision<1)throw Error("Only a saved test stage may enter the isolated preview");
  const {baseMaster,layer1Master,physicsPolicy:p,optimizationPolicy:o,cameraPolicy:c,testActor}=runtime;
  if(baseMaster.layer1MasterId!==layer1Master.id||baseMaster.physicsPolicyId!==p.id||baseMaster.optimizationPolicyId!==o.id||stage.baseMasterId!==baseMaster.id)throw Error("Missing base master reference");
@@ -28,15 +28,17 @@ export function mountWalk3D({container,THREE,stage,runtime,uiMaster,eventBinding
  container.appendChild(renderer.domElement);
  const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};
  const eventDispatch=createEventDispatcher({events:runtime.eventBindings,programs:runtime.programs,handlers:{
+  "walk.audio":()=>bgmPlayer?.start(),
   "walk.physics":({payload})=>{state=stepTerrainActor(layer.collider,state,input,payload.dt,p)},
   "walk.motion":()=>{actor.position.set(state.x,state.footY+p.height/2,state.z);actor.rotation.y=state.yaw},
   "walk.optimize":()=>{renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio||1,o.maxPixelRatio));terrain.mesh.frustumCulled=o.frustumCulling;resize()},
   "walk.camera":()=>{camera.position.set(state.x+c.offset[0],state.footY+c.offset[1],state.z+c.offset[2]);camera.lookAt(state.x,state.footY+p.height*0.7,state.z)}
  }});
+ const startBgm=()=>{if(bgmPlayer)void eventDispatch(runtime.events.audio).catch(onError)};
  const overlay=mountGameplayOverlay({container,masterConfig:uiMaster,eventBindings,environment:"test",storage,onError,handlers:{
-  "movement.analog":({payload})=>{input={x:payload.x,y:payload.y}},
+  "movement.analog":({payload})=>{input={x:payload.x,y:payload.y};if(payload.strength>0)startBgm()},
   // No actual attack clip or damage target until a verified character master is available.
-  "combat.attack":()=>onState({state,attackEvent:true,attackImplemented:false})
+  "combat.attack":()=>{startBgm();onState({state,attackEvent:true,attackImplemented:false})}
  }});
  const observer=typeof ResizeObserver==="function"?new ResizeObserver(resize):null;observer?.observe(container);
  const loop=async now=>{
@@ -50,7 +52,7 @@ export function mountWalk3D({container,THREE,stage,runtime,uiMaster,eventBinding
    renderer.render(scene,camera);onState({state,attackImplemented:false});frame=requestFrame(loop);
   }catch(e){dispose();onError(e);}
  };
- function dispose(){if(disposed)return;disposed=true;if(frame!==null)cancelFrame(frame);observer?.disconnect();overlay.dispose();terrain.dispose();actorGeo.dispose();actorMat.dispose();renderer.dispose();renderer.domElement.remove()}
+ function dispose(){if(disposed)return;disposed=true;if(frame!==null)cancelFrame(frame);observer?.disconnect();overlay.dispose();bgmPlayer?.dispose();terrain.dispose();actorGeo.dispose();actorMat.dispose();renderer.dispose();renderer.domElement.remove()}
  eventDispatch(runtime.events.optimization).then(()=>{if(!disposed)frame=requestFrame(loop)}).catch(e=>{dispose();onError(e)});
  return {sourceRevision:stage.revision,getState:()=>({...state}),dispose};
 }

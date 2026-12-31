@@ -11,5 +11,7 @@
     "locations": "data/migration/dev2-erindor/erindor-location-route-coordinate-registry.json",
     "manifest": "data/migration/dev2-erindor/source-manifest.json"
   },
-  "note": "Immutable 2D migration test snapshot. Original placement coordinates remain unchanged. No formal asset substitution or 3D editing."
+  "note": "Immutable 2D migration test snapshot. Original placement coordinates remain unchanged. No formal asset substitution or 3D editing.",
+  "continentId": "ERINDOR_CONTINENT",
+  "audioManifest": "data/migration/dev2-character-audio/source-manifest.json"
 }

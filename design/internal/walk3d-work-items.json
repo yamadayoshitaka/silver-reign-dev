@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "scope": "3D walking milestone, separate from DD-01..14",
+  "branch": "dev-walk3d",
+  "total": 24,
+  "completed": 10,
+  "releaseAllowed": false,
+  "workItems": [
+    {
+      "id": "WALK-01",
+      "title": "ファイル台帳の網羅とSHA検証",
+      "acceptance": "129/129ファイル、両台帳の整合性",
+      "status": "complete",
+      "evidence": {
+        "paths": [
+          "scripts/validate-internal-inventory.mjs",
+          "scripts/audit-inventory-coverage.mjs"
+        ],
+        "inventoryRecordIds": [
+          "FILE-013",
+          "FILE-056"
+        ],
+        "commitSha": "d0bcd20b9ed35b64c94ce05d1b6183c8bc9e395c",
+        "ciRunId": 53033150885,
+        "result": "success"
+      }
+    },
+    {
+      "id": "WALK-02",
+      "title": "エリンドル正本の読取専用コピー",
+      "acceptance": "4原本Git blob SHA一致",
+      "status": "complete",
+      "evidence": {
+        "paths": [
+          "tests/dev2-erindor-import.test.mjs",
+          "data/migration/dev2-erindor/source-manifest.json"
+        ],
+        "inventoryRecordIds": [
+          "FILE-124",
+          "FILE-102"
+        ],
+        "commitSha": "d0bcd20b9ed35b64c94ce05d1b6183c8bc9e395c",
+        "ciRunId": 53033150885,
+        "result": "success"
+      }
+    },
+    {
+      "id": "WALK-03",
+      "title": "区画・街道・森林ID保持",
+      "acceptance": "800区画、105街道、3010森林・9追加配置、ID重複なし",
+      "status": "complete",
+      "evidence": {
+        "paths": [
+          "tests/dev2-erindor-import.test.mjs",
+          "src/core/dev2-erindor-import.mjs"
+        ],
+        "inventoryRecordIds": [
+          "FILE-124",
+          "FILE-115"
+        ],
+        "commitSha": "d0bcd20b9ed35b64c94ce05d1b6183c8bc9e395c",
+        "ciRunId": 53033150885,
+        "result": "success"
+      }
+    },
+    {
+      "id": "WALK-04",
+      "title": "大陸標高・海岸・島のL1導出",
+      "acceptance": "保存グリッドから51,681頂点、旧参考標高サンプル一致",
+      "status": "complete",
+      "evidence": {
+        "paths": [
+          "tests/dev2-erindor-import.test.mjs",
+          "src/core/dev2-erindor-import.mjs"
+        ],
+        "inventoryRecordIds": [
+          "FILE-124",
+          "FILE-115"
+        ],
+        "commitSha": "d0bcd20b9ed35b64c94ce05d1b6183c8bc9e395c",
+        "ciRunId": 53033150885,
+        "result": "success"
+      }
+    },
+    {
+      "id": "WALK-05",
+      "title": "第1層共有形状とコライダー",
+      "acceptance": "描画・衝突が同一三角形、破損データ拒否",
+      "status": "complete",
+      "evidence": {
+        "paths": [
+          "tests/terrain-layer1.test.mjs",
+          "tests/walk3d-preview.test.mjs"
+        ],
+        "inventoryRecordIds": [
+          "FILE-127",
+          "FILE-129"
+        ],
+        "commitSha": "d0bcd20b9ed35b64c94ce05d1b6183c8bc9e395c",
+        "ciRunId": 53033150885,
+        "result": "success"
+      }
+    },
+    {
+      "id": "WALK-06",
+      "title": "共通傾斜歩行",
+      "acceptance": "上り下り・急斜面・端・地面貫通回帰",
+      "status": "complete",
+      "evidence": {
+        "paths": [
+          "tests/terrain-locomotion.test.mjs",
+          "src/core/terrain-locomotion.mjs"
+        ],
+        "inventoryRecordIds": [
+          "FILE-128",
+          "FILE-118"
+        ],
+        "commitSha": "d0bcd20b9ed35b64c94ce05d1b6183c8bc9e395c",
+        "ciRunId": 53033150885,
+        "result": "success"
+      }
+    },
+    {
+      "id": "WALK-07",
+      "title": "重力と空中状態",
+      "acceptance": "地面への強制スナップなし、落下着地",
+      "status": "complete",
+      "evidence": {
+        "paths": [
+          "tests/terrain-locomotion.test.mjs",
+          "src/core/terrain-locomotion.mjs"
+        ],
+        "inventoryRecordIds": [
+          "FILE-128",
+          "FILE-118"
+        ],
+        "commitSha": "d0bcd20b9ed35b64c94ce05d1b6183c8bc9e395c",
+        "ciRunId": 53033150885,
+        "result": "success"
+      }
+    },
+    {
+      "id": "WALK-08",
+      "title": "原子UIマスタと環境分離",
+      "acceptance": "2部品のみ、配置上書き保存分離、無効参照拒否",
+      "status": "complete",
+      "evidence": {
+        "paths": [
+          "tests/atomic-gameplay-overlay.test.mjs",
+          "design/ui-atomic-masters.json"
+        ],
+        "inventoryRecordIds": [
+          "FILE-122",
+          "FILE-112"
+        ],
+        "commitSha": "d0bcd20b9ed35b64c94ce05d1b6183c8bc9e395c",
+        "ciRunId": 53033150885,
+        "result": "success"
+      }
+    },
+    {
+      "id": "WALK-09",
+      "title": "イベント・プログラム接続",
+      "acceptance": "レバー・攻撃イベント再割当、停止・破棄",
+      "status": "complete",
+      "evidence": {
+        "paths": [
+          "tests/atomic-gameplay-overlay.test.mjs",
+          "tests/event-dispatcher.test.mjs"
+        ],
+        "inventoryRecordIds": [
+          "FILE-122",
+          "FILE-125"
+        ],
+        "commitSha": "d0bcd20b9ed35b64c94ce05d1b6183c8bc9e395c",
+        "ciRunId": 53033150885,
+        "result": "success"
+      }
+    },
+    {
+      "id": "WALK-10",
+      "title": "大陸BGM候補コピー",
+      "acceptance": "3音源と8原本のSHA、大陸ID紐付け保持",
+      "status": "complete",
+      "evidence": {
+        "paths": [
+          "tests/dev2-audio-migration.test.mjs",
+          "data/migration/dev2-character-audio/source-manifest.json"
+        ],
+        "inventoryRecordIds": [
+          "FILE-123",
+          "FILE-089"
+        ],
+        "commitSha": "d0bcd20b9ed35b64c94ce05d1b6183c8bc9e395c",
+        "ciRunId": 53033150885,
+        "result": "success"
+      }
+    },
+    {
+      "id": "WALK-11",
+      "title": "BGMテスト再生接続",
+      "acceptance": "大陸ID解決、ユーザー操作で再生、停止、正式採用禁止",
+      "status": "implemented-pending-ci",
+      "evidence": {
+        "paths": [
+          "tests/test-continent-bgm.test.mjs",
+          "src/core/test-continent-bgm.mjs"
+        ],
+        "inventoryRecordIds": []
+      }
+    },
+    {
+      "id": "WALK-12",
+      "title": "第1層実WebGL表示",
+      "acceptance": "実ブラウザで描画、保存スナップショット読み込み",
+      "status": "implemented-pending-browser",
+      "evidence": {
+        "paths": [
+          "tests/walk3d-browser.e2e.mjs",
+          "prototype/data-driven/walk3d-test.html"
+        ],
+        "inventoryRecordIds": [
+          "FILE-114"
+        ]
+      }
+    },
+    {
+      "id": "WALK-13",
+      "title": "実ブラウザ歩行・停止・攻撃イベント",
+      "acceptance": "レバー上下左右、解除停止、攻撃イベント実操作",
+      "status": "implemented-pending-browser",
+      "evidence": {
+        "paths": [
+          "tests/walk3d-browser.e2e.mjs"
+        ],
+        "inventoryRecordIds": []
+      }
+    },
+    {
+      "id": "WALK-14",
+      "title": "P245人物原本の特定・取得",
+      "acceptance": "正本GLBとSHA、利用条件確認、別物への置換なし",
+      "status": "blocked-source",
+      "evidence": {
+        "paths": [],
+        "inventoryRecordIds": []
+      }
+    },
+    {
+      "id": "WALK-15",
+      "title": "骨格・スキニングの検証",
+      "acceptance": "実GLBと骨格名、ウェイト・関節可動",
+      "status": "pending",
+      "evidence": {
+        "paths": [],
+        "inventoryRecordIds": []
+      }
+    },
+    {
+      "id": "WALK-16",
+      "title": "待機・歩行クリップ登録",
+      "acceptance": "実モーションと共通マスタの参照整合性",
+      "status": "pending",
+      "evidence": {
+        "paths": [],
+        "inventoryRecordIds": []
+      }
+    },
+    {
+      "id": "WALK-17",
+      "title": "アクションイベントで人物を駆動",
+      "acceptance": "歩行・待機と入力、状態遷移、足滑り確認",
+      "status": "pending",
+      "evidence": {
+        "paths": [],
+        "inventoryRecordIds": []
+      }
+    },
+    {
+      "id": "WALK-18",
+      "title": "攻撃クリップと攻撃ボタン",
+      "acceptance": "実クリップ再生、歩行中動作、登録イベント",
+      "status": "pending",
+      "evidence": {
+        "paths": [],
+        "inventoryRecordIds": []
+      }
+    },
+    {
+      "id": "WALK-19",
+      "title": "2D保存から3D更新",
+      "acceptance": "正式編集マスタ保存版と派生地形の更新をE2E検証",
+      "status": "pending",
+      "evidence": {
+        "paths": [],
+        "inventoryRecordIds": []
+      }
+    },
+    {
+      "id": "WALK-20",
+      "title": "カメラとワールド座標同期",
+      "acceptance": "4方向・斜め・カメラ移動の実操作回帰",
+      "status": "pending",
+      "evidence": {
+        "paths": [],
+        "inventoryRecordIds": []
+      }
+    },
+    {
+      "id": "WALK-21",
+      "title": "共通最適化イベント",
+      "acceptance": "設定変更による表示負荷調整と計測",
+      "status": "pending",
+      "evidence": {
+        "paths": [],
+        "inventoryRecordIds": []
+      }
+    },
+    {
+      "id": "WALK-22",
+      "title": "L1の統合回帰・衝突拡張契約",
+      "acceptance": "3層登録コライダーと共通物理の接続・回帰",
+      "status": "pending",
+      "evidence": {
+        "paths": [],
+        "inventoryRecordIds": []
+      }
+    },
+    {
+      "id": "WALK-23",
+      "title": "Android実機性能",
+      "acceptance": "Pixel 8a相当端末でフレーム時間・メモリ・入力・音源評価",
+      "status": "pending",
+      "evidence": {
+        "paths": [],
+        "inventoryRecordIds": []
+      }
+    },
+    {
+      "id": "WALK-24",
+      "title": "歩行統合品質ゲート",
+      "acceptance": "正式キャラ・正本・各受入条件・CI・台帳全確認、公開は別承認",
+      "status": "pending",
+      "evidence": {
+        "paths": [],
+        "inventoryRecordIds": []
+      }
+    }
+  ]
+}

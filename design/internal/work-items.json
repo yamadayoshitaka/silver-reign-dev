@@ -12,13 +12,16 @@
       "title": "現状監査",
       "acceptance": "既存設計・コード・実ファイル一覧とSHAを確認",
       "inventoryRequired": "実在パス、現在の参照、外部設計ID、監査結果",
-      "status": "not-started",
+      "status": "in-progress",
       "dependsOn": [],
       "evidence": {
-        "commit": null,
-        "tests": null,
-        "ciRunId": null,
-        "inventoryRecordIds": []
+        "commit": "d0bcd20b9ed35b64c94ce05d1b6183c8bc9e395c",
+        "tests": "129/129 Git tracked file paths, SHA and recorded reverse relationships pass; exhaustive external-ID/functional dependency audit remains",
+        "ciRunId": 53033150885,
+        "inventoryRecordIds": [
+          "FILE-013",
+          "FILE-055"
+        ]
       }
     },
     {

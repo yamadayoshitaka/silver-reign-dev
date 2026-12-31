@@ -1,0 +1,35 @@
+name: Isolated walk3d browser validation
+on:
+  push:
+    branches: [dev-walk3d]
+    paths:
+      - 'data/migration/**'
+      - 'assets/migration/**'
+      - 'design/**'
+      - 'src/**'
+      - 'prototype/data-driven/**'
+      - 'tests/**'
+      - '.github/workflows/walk3d-browser-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/dev-walk3d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser test dependencies
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 three@0.170.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Exercise WebGL and controls without publishing
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/sr-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          node tests/walk3d-browser.e2e.mjs

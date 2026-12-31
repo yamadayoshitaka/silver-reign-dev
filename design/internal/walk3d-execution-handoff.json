@@ -5,7 +5,7 @@
   "status": "executing-test-branch",
   "scope": "3D terrain display and character walking",
   "estimatedWorkItems": 24,
-  "completedWorkItems": 0,
+  "completedWorkItems": 10,
   "executionPolicy": {
     "trigger": "User explicitly says つ or asks to execute",
     "noWorkUntilTriggered": true,
@@ -57,5 +57,11 @@
     "src/core/terrain-layer1.mjs",
     "src/core/event-dispatcher.mjs"
   ],
-  "notes": "Implementation and source migration candidates on dev-walk3d; no completion until CI and ledger evidence. Formal character and L2/L3 approval remain pending."
+  "notes": "Implementation and source migration candidates on dev-walk3d; no completion until CI and ledger evidence. Formal character and L2/L3 approval remain pending.",
+  "workItemLedger": "design/internal/walk3d-work-items.json",
+  "lastVerifiedCI": {
+    "commitSha": "d0bcd20b9ed35b64c94ce05d1b6183c8bc9e395c",
+    "runId": 53033150885,
+    "result": "success"
+  }
 }

@@ -57,7 +57,8 @@
     "frame": "EVT-WALK-FRAME",
     "motion": "EVT-WALK-MOTION",
     "optimization": "EVT-WALK-OPTIMIZE",
-    "camera": "EVT-WALK-CAMERA"
+    "camera": "EVT-WALK-CAMERA",
+    "audio": "EVT-WALK-AUDIO-START"
   },
   "programs": [
     {
@@ -75,6 +76,10 @@
     {
       "id": "PGM-WALK-CAMERA",
       "handlerKey": "walk.camera"
+    },
+    {
+      "id": "PGM-WALK-AUDIO",
+      "handlerKey": "walk.audio"
     }
   ],
   "eventBindings": [
@@ -93,6 +98,15 @@
     {
       "id": "EVT-WALK-CAMERA",
       "programId": "PGM-WALK-CAMERA"
+    },
+    {
+      "id": "EVT-WALK-AUDIO-START",
+      "programId": "PGM-WALK-AUDIO"
     }
-  ]
+  ],
+  "audioPolicy": {
+    "id": "AUDIO-CONTINENT-TEST",
+    "volume": 0.45,
+    "qualityStatus": "test-only"
+  }
 }
