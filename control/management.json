@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "phase": "management-foundation",
+  "features": [
+    {
+      "id": "MG-01",
+      "status": "partial"
+    },
+    {
+      "id": "MG-02",
+      "status": "partial"
+    },
+    {
+      "id": "MG-03",
+      "status": "partial"
+    },
+    {
+      "id": "MG-04",
+      "status": "partial"
+    },
+    {
+      "id": "MG-05",
+      "status": "partial"
+    },
+    {
+      "id": "MG-06",
+      "status": "partial"
+    },
+    {
+      "id": "MG-07",
+      "status": "partial"
+    },
+    {
+      "id": "MG-08",
+      "status": "partial"
+    },
+    {
+      "id": "MG-09",
+      "status": "planned"
+    },
+    {
+      "id": "MG-10",
+      "status": "partial"
+    },
+    {
+      "id": "MG-11",
+      "status": "partial"
+    }
+  ],
+  "next": "CLI実行検証、更新・履歴・回帰検出実装",
+  "verification": "not_run"
+}
