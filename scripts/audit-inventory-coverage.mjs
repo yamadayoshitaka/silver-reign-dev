@@ -9,4 +9,4 @@ const scope=tracked.filter(p=>/^(src\/|tests\/|schemas\/|scripts\/|prototype\/da
 const missing=scope.filter(p=>!paths.has(p));
 const report={trackedScope:scope.length,registered:scope.length-missing.length,missing};
 console.log("DD-01 AUDIT",JSON.stringify(report,null,2));
-if(missing.length)console.warn("DD-01 INCOMPLETE: unregistered tracked files",missing.length);
+if(missing.length){console.error("DD-01 INCOMPLETE: unregistered tracked files",missing.length);process.exitCode=1;}

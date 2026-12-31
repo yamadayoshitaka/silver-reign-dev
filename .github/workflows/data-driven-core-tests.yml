@@ -9,7 +9,7 @@ on:
       - 'prototype/data-driven/**'
       - 'schemas/**'
       - 'design/internal/asset-inventory.json'
-      - 'scripts/validate-internal-inventory.mjs'
+      - 'scripts/**'
       - '.github/workflows/data-driven-core-tests.yml'
   workflow_dispatch:
 permissions:

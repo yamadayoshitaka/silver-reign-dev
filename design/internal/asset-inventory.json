@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "d7a67190251c4746301acb7e8123d77eb4e66e30",
+      "blobSha": "a3f1b51f9b734cf81b20da15f10e9b824d2dcc6f",
       "exists": true,
       "kind": "document",
       "references": [
@@ -184,7 +184,7 @@
         "tests/registry-store.test.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1687
+      "contentLength": 1658
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -599,8 +599,44 @@
       "kind": "code",
       "references": [],
       "verifiedBy": "GitHub create_blob",
-      "blobSha": "1191ea6eb8323cb6003f184a910398f45576d3d8",
-      "contentLength": 1006
+      "blobSha": "373502e997e8b40b0d904d44eb93fc59d9cb02b5",
+      "contentLength": 1028
+    },
+    {
+      "path": ".github/workflows/external-design-id-tests.yml",
+      "blobSha": "cf1ffdd2133c60af02f4f56fa9ac98aa9c319ac9",
+      "exists": true,
+      "kind": "code",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 503
+    },
+    {
+      "path": "prototype/data-driven/README.md",
+      "blobSha": "29eb23b3bd822ee8845dd32cab95201107b5c28c",
+      "exists": true,
+      "kind": "document",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 766
+    },
+    {
+      "path": "prototype/data-driven/stage-core.test.mjs",
+      "blobSha": "f8305fd7cc66d83b3c95729e65e7b38de29099f3",
+      "exists": true,
+      "kind": "code",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 1867
+    },
+    {
+      "path": "tests/id-codec.test.mjs",
+      "blobSha": "0ad9262d5e9d5e61a470e1715dee0d5ba6fd75f1",
+      "exists": true,
+      "kind": "code",
+      "references": [],
+      "verifiedBy": "GitHub recursive tree",
+      "contentLength": 875
     }
   ],
   "notVerified": [
@@ -1100,8 +1136,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "d7a67190251c4746301acb7e8123d77eb4e66e30",
-      "version": 2,
+      "blobSha": "a3f1b51f9b734cf81b20da15f10e9b824d2dcc6f",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-013",
@@ -1118,13 +1154,18 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1687
+        "contentLength": 1658
       },
       "changeHistory": [
         {
           "date": "2027-01-01",
           "reason": "Add DD-01 Git-tracked source coverage audit to CI",
           "blobSha": "d7a67190251c4746301acb7e8123d77eb4e66e30"
+        },
+        {
+          "date": "2027-01-01",
+          "reason": "Make DD-01 tracked-file audit mandatory and register all missing implementation files",
+          "blobSha": "a3f1b51f9b734cf81b20da15f10e9b824d2dcc6f"
         }
       ]
     },
@@ -2202,22 +2243,95 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/audit-inventory-coverage.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1006
+        "contentLength": 1028
       },
       "changeHistory": [
         {
           "date": "2027-01-01",
           "reason": "Add DD-01 Git-tracked source coverage audit to CI",
           "blobSha": "1191ea6eb8323cb6003f184a910398f45576d3d8"
+        },
+        {
+          "date": "2027-01-01",
+          "reason": "Make DD-01 tracked-file audit mandatory and register all missing implementation files",
+          "blobSha": "373502e997e8b40b0d904d44eb93fc59d9cb02b5"
         }
       ],
-      "blobSha": "1191ea6eb8323cb6003f184a910398f45576d3d8"
+      "blobSha": "373502e997e8b40b0d904d44eb93fc59d9cb02b5"
+    },
+    {
+      "assetId": "FILE-057",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": ".github/workflows/external-design-id-tests.yml",
+      "exists": true,
+      "blobSha": "cf1ffdd2133c60af02f4f56fa9ac98aa9c319ac9",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 503
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-058",
+      "kind": "document",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "prototype/data-driven/README.md",
+      "exists": true,
+      "blobSha": "29eb23b3bd822ee8845dd32cab95201107b5c28c",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 766
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-059",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "prototype/data-driven/stage-core.test.mjs",
+      "exists": true,
+      "blobSha": "f8305fd7cc66d83b3c95729e65e7b38de29099f3",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1867
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-060",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/id-codec.test.mjs",
+      "exists": true,
+      "blobSha": "0ad9262d5e9d5e61a470e1715dee0d5ba6fd75f1",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 875
+      },
+      "changeHistory": []
     }
   ]
 }
