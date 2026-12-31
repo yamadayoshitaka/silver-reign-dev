@@ -1,6 +1,6 @@
 // DD-04: durable JSON store adapter for Node; transaction persisted via temp + rename.
 // Serialize all store instances sharing a path in this Node process. Cross-process writes use an exclusive lock directory.
-import {readFile,writeFile,rename,mkdir,unlink,rmdir,stat} from "node:fs/promises";
+import {readFile,writeFile,rename,mkdir,unlink,rmdir} from "node:fs/promises";
 import {dirname,basename,join,resolve} from "node:path";
 import {randomUUID} from "node:crypto";
 import {transact,RegistryError} from "./registry-crud.mjs";
@@ -19,7 +19,6 @@ async function withFileLock(key,work){
   try{await mkdir(lock);break}
   catch(error){
    if(error.code!=="EEXIST")throw error;
-   try{const info=await stat(lock);if(Date.now()-info.mtimeMs>60000){await rmdir(lock).catch(()=>{});continue}}catch(e){if(e.code!=="ENOENT")throw e}
    if(Date.now()>deadline)throw new RegistryError("LOCK_TIMEOUT","registry lock timed out");
    await wait(25);
   }
