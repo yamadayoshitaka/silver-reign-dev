@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "status": "planned-not-implemented",
+  "approval": "pending",
+  "goal": "Common CRUD and dependency-safe instance-driven 2D to 3D",
+  "total": 14,
+  "completed": 0,
+  "workItems": [
+    {
+      "id": "DD-01",
+      "sequence": 1,
+      "title": "現行設計/ID/既存コード監査",
+      "acceptance": "既存ファイルとの衝突なし、7件未承認を維持",
+      "status": "not-started",
+      "dependsOn": [],
+      "evidence": {
+        "commit": null,
+        "tests": null,
+        "ciRunId": null
+      }
+    },
+    {
+      "id": "DD-02",
+      "sequence": 2,
+      "title": "内部設計・フォルダ/インスタンス参照仕様",
+      "acceptance": "各マスタ・インスタンスの正本/参照元/書込者を確定",
+      "status": "not-started",
+      "dependsOn": [
+        "DD-01"
+      ],
+      "evidence": {
+        "commit": null,
+        "tests": null,
+        "ciRunId": null
+      }
+    },
+    {
+      "id": "DD-03",
+      "sequence": 3,
+      "title": "JSON Schema/registry-index",
+      "acceptance": "全登録種別の検証・追加拡張を共通化",
+      "status": "not-started",
+      "dependsOn": [
+        "DD-02"
+      ],
+      "evidence": {
+        "commit": null,
+        "tests": null,
+        "ciRunId": null
+      }
+    },
+    {
+      "id": "DD-04",
+      "sequence": 4,
+      "title": "共通CRUD repositoryと永続化",
+      "acceptance": "再起動後もデータ保持、CAS競合検出",
+      "status": "not-started",
+      "dependsOn": [
+        "DD-03"
+      ],
+      "evidence": {
+        "commit": null,
+        "tests": null,
+        "ciRunId": null
+      }
+    },
+    {
+      "id": "DD-05",
+      "sequence": 5,
+      "title": "依存グラフ・削除拒否・更新影響",
+      "acceptance": "参照あり削除不可、影響一覧を表示",
+      "status": "not-started",
+      "dependsOn": [
+        "DD-03",
+        "DD-04"
+      ],
+      "evidence": {
+        "commit": null,
+        "tests": null,
+        "ciRunId": null
+      }
+    },
+    {
+      "id": "DD-06",
+      "sequence": 6,
+      "title": "汎用スキーマ駆動管理UI",
+      "acceptance": "登録/更新/削除に個別コード変更不要",
+      "status": "not-started",
+      "dependsOn": [
+        "DD-04",
+        "DD-05"
+      ],
+      "evidence": {
+        "commit": null,
+        "tests": null,
+        "ciRunId": null
+      }
+    },
+    {
+      "id": "DD-07",
+      "sequence": 7,
+      "title": "2DインスタンスCRUD・revision保存",
+      "acceptance": "ステージ正本に保存、未保存は3D非反映",
+      "status": "not-started",
+      "dependsOn": [
+        "DD-04",
+        "DD-05"
+      ],
+      "evidence": {
+        "commit": null,
+        "tests": null,
+        "ciRunId": null
+      }
+    },
+    {
+      "id": "DD-08",
+      "sequence": 8,
+      "title": "宣言的geometry/material/GLBレンダラ",
+      "acceptance": "形状追加はマスタ/アセット追加のみ",
+      "status": "not-started",
+      "dependsOn": [
+        "DD-03"
+      ],
+      "evidence": {
+        "commit": null,
+        "tests": null,
+        "ciRunId": null
+      }
+    },
+    {
+      "id": "DD-09",
+      "sequence": 9,
+      "title": "保存済み2D→実3D描画",
+      "acceptance": "同じrevisionとマスタ版で決定的結果",
+      "status": "not-started",
+      "dependsOn": [
+        "DD-07",
+        "DD-08"
+      ],
+      "evidence": {
+        "commit": null,
+        "tests": null,
+        "ciRunId": null
+      }
+    },
+    {
+      "id": "DD-10",
+      "sequence": 10,
+      "title": "仮マスタを共通CRUDで登録",
+      "acceptance": "手書きデータ投入なし、監査記録あり",
+      "status": "not-started",
+      "dependsOn": [
+        "DD-06",
+        "DD-08"
+      ],
+      "evidence": {
+        "commit": null,
+        "tests": null,
+        "ciRunId": null
+      }
+    },
+    {
+      "id": "DD-11",
+      "sequence": 11,
+      "title": "仮マスタ更新・参照削除拒否",
+      "acceptance": "更新差分/版/影響/削除禁止確認",
+      "status": "not-started",
+      "dependsOn": [
+        "DD-10"
+      ],
+      "evidence": {
+        "commit": null,
+        "tests": null,
+        "ciRunId": null
+      }
+    },
+    {
+      "id": "DD-12",
+      "sequence": 12,
+      "title": "仮インスタンス配置・更新・削除",
+      "acceptance": "配置とマスタの削除を区別",
+      "status": "not-started",
+      "dependsOn": [
+        "DD-07",
+        "DD-10"
+      ],
+      "evidence": {
+        "commit": null,
+        "tests": null,
+        "ciRunId": null
+      }
+    },
+    {
+      "id": "DD-13",
+      "sequence": 13,
+      "title": "3D反映・回帰/性能/スマホ",
+      "acceptance": "実ブラウザとAndroid、CI証跡",
+      "status": "not-started",
+      "dependsOn": [
+        "DD-09",
+        "DD-11",
+        "DD-12"
+      ],
+      "evidence": {
+        "commit": null,
+        "tests": null,
+        "ciRunId": null
+      }
+    },
+    {
+      "id": "DD-14",
+      "sequence": 14,
+      "title": "外部設計7件レビューと承認ゲート",
+      "acceptance": "ユーザー決定を勝手に承認扱いしない",
+      "status": "not-started",
+      "dependsOn": [
+        "DD-13"
+      ],
+      "evidence": {
+        "commit": null,
+        "tests": null,
+        "ciRunId": null
+      }
+    }
+  ],
+  "parallelGroups": [
+    [
+      "DD-03",
+      "DD-07 design only"
+    ],
+    [
+      "DD-05",
+      "DD-08"
+    ],
+    [
+      "DD-10",
+      "DD-12 after gates"
+    ]
+  ],
+  "releaseGate": "All work items verified, external design approved, CI and Android checks passed"
+}
