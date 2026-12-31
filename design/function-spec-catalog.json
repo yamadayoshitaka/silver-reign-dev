@@ -1,0 +1,1089 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-pending-review",
+  "approval": "pending",
+  "source": "design/screens.json",
+  "screenCount": 25,
+  "items": [
+    {
+      "screenId": "EX-00-MENU",
+      "requirementIds": [
+        "REQ-001",
+        "REQ-011"
+      ],
+      "functionIds": [
+        "EX-00-MENU-FUNC-RENDER"
+      ],
+      "specIds": [
+        "EX-00-MENU-SPEC-UI-RENDER",
+        "EX-00-MENU-SPEC-ERR-INVALID-INPUT",
+        "EX-00-MENU-SPEC-ERR-UNAVAILABLE"
+      ],
+      "operations": [],
+      "uiIds": [],
+      "navigationIds": [
+        "EX-00-MENU-NAV-WORLD",
+        "EX-00-MENU-NAV-OBJECTS",
+        "EX-00-MENU-NAV-BUILDINGS",
+        "EX-00-MENU-NAV-AUDIO",
+        "EX-00-MENU-NAV-GENERATOR"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-WORLD-LIST",
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "functionIds": [
+        "EX-01-WORLD-LIST-FUNC-RENDER",
+        "EX-01-WORLD-LIST-FUNC-OP-001",
+        "EX-01-WORLD-LIST-FUNC-OP-002"
+      ],
+      "specIds": [
+        "EX-01-WORLD-LIST-SPEC-UI-RENDER",
+        "EX-01-WORLD-LIST-SPEC-ERR-INVALID-INPUT",
+        "EX-01-WORLD-LIST-SPEC-ERR-UNAVAILABLE",
+        "EX-01-WORLD-LIST-SPEC-OP-001",
+        "EX-01-WORLD-LIST-SPEC-OP-002"
+      ],
+      "operations": [
+        {
+          "operation": "list",
+          "functionId": "EX-01-WORLD-LIST-FUNC-OP-001",
+          "specId": "EX-01-WORLD-LIST-SPEC-OP-001"
+        },
+        {
+          "operation": "select",
+          "functionId": "EX-01-WORLD-LIST-FUNC-OP-002",
+          "specId": "EX-01-WORLD-LIST-SPEC-OP-002"
+        }
+      ],
+      "uiIds": [
+        "EX-01-WORLD-LIST-UI-PNL-LIST",
+        "EX-01-WORLD-LIST-UI-BTN-OPEN"
+      ],
+      "navigationIds": [
+        "EX-01-WORLD-LIST-NAV-OPEN"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-WORLD-DETAIL",
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "functionIds": [
+        "EX-01-WORLD-DETAIL-FUNC-RENDER",
+        "EX-01-WORLD-DETAIL-FUNC-OP-001",
+        "EX-01-WORLD-DETAIL-FUNC-OP-002"
+      ],
+      "specIds": [
+        "EX-01-WORLD-DETAIL-SPEC-UI-RENDER",
+        "EX-01-WORLD-DETAIL-SPEC-ERR-INVALID-INPUT",
+        "EX-01-WORLD-DETAIL-SPEC-ERR-UNAVAILABLE",
+        "EX-01-WORLD-DETAIL-SPEC-OP-001",
+        "EX-01-WORLD-DETAIL-SPEC-OP-002"
+      ],
+      "operations": [
+        {
+          "operation": "read",
+          "functionId": "EX-01-WORLD-DETAIL-FUNC-OP-001",
+          "specId": "EX-01-WORLD-DETAIL-SPEC-OP-001"
+        },
+        {
+          "operation": "navigate",
+          "functionId": "EX-01-WORLD-DETAIL-FUNC-OP-002",
+          "specId": "EX-01-WORLD-DETAIL-SPEC-OP-002"
+        }
+      ],
+      "uiIds": [
+        "EX-01-WORLD-DETAIL-UI-PNL-DETAIL",
+        "EX-01-WORLD-DETAIL-UI-BTN-EDIT",
+        "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS"
+      ],
+      "navigationIds": [
+        "EX-01-WORLD-DETAIL-NAV-EDIT",
+        "EX-01-WORLD-DETAIL-NAV-CONTINENTS"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-WORLD-EDIT",
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "functionIds": [
+        "EX-01-WORLD-EDIT-FUNC-RENDER",
+        "EX-01-WORLD-EDIT-FUNC-OP-001",
+        "EX-01-WORLD-EDIT-FUNC-OP-002",
+        "EX-01-WORLD-EDIT-FUNC-OP-003",
+        "EX-01-WORLD-EDIT-FUNC-OP-004"
+      ],
+      "specIds": [
+        "EX-01-WORLD-EDIT-SPEC-UI-RENDER",
+        "EX-01-WORLD-EDIT-SPEC-ERR-INVALID-INPUT",
+        "EX-01-WORLD-EDIT-SPEC-ERR-UNAVAILABLE",
+        "EX-01-WORLD-EDIT-SPEC-OP-001",
+        "EX-01-WORLD-EDIT-SPEC-OP-002",
+        "EX-01-WORLD-EDIT-SPEC-OP-003",
+        "EX-01-WORLD-EDIT-SPEC-OP-004"
+      ],
+      "operations": [
+        {
+          "operation": "update",
+          "functionId": "EX-01-WORLD-EDIT-FUNC-OP-001",
+          "specId": "EX-01-WORLD-EDIT-SPEC-OP-001"
+        },
+        {
+          "operation": "validate",
+          "functionId": "EX-01-WORLD-EDIT-FUNC-OP-002",
+          "specId": "EX-01-WORLD-EDIT-SPEC-OP-002"
+        },
+        {
+          "operation": "save",
+          "functionId": "EX-01-WORLD-EDIT-FUNC-OP-003",
+          "specId": "EX-01-WORLD-EDIT-SPEC-OP-003"
+        },
+        {
+          "operation": "cancel",
+          "functionId": "EX-01-WORLD-EDIT-FUNC-OP-004",
+          "specId": "EX-01-WORLD-EDIT-SPEC-OP-004"
+        }
+      ],
+      "uiIds": [
+        "EX-01-WORLD-EDIT-UI-INP-NAME",
+        "EX-01-WORLD-EDIT-UI-BTN-SAVE",
+        "EX-01-WORLD-EDIT-UI-BTN-CANCEL",
+        "EX-01-WORLD-EDIT-UI-TXT-ERROR"
+      ],
+      "navigationIds": [],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-CONTINENT-LIST",
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "functionIds": [
+        "EX-01-CONTINENT-LIST-FUNC-RENDER",
+        "EX-01-CONTINENT-LIST-FUNC-OP-001",
+        "EX-01-CONTINENT-LIST-FUNC-OP-002"
+      ],
+      "specIds": [
+        "EX-01-CONTINENT-LIST-SPEC-UI-RENDER",
+        "EX-01-CONTINENT-LIST-SPEC-ERR-INVALID-INPUT",
+        "EX-01-CONTINENT-LIST-SPEC-ERR-UNAVAILABLE",
+        "EX-01-CONTINENT-LIST-SPEC-OP-001",
+        "EX-01-CONTINENT-LIST-SPEC-OP-002"
+      ],
+      "operations": [
+        {
+          "operation": "list",
+          "functionId": "EX-01-CONTINENT-LIST-FUNC-OP-001",
+          "specId": "EX-01-CONTINENT-LIST-SPEC-OP-001"
+        },
+        {
+          "operation": "select",
+          "functionId": "EX-01-CONTINENT-LIST-FUNC-OP-002",
+          "specId": "EX-01-CONTINENT-LIST-SPEC-OP-002"
+        }
+      ],
+      "uiIds": [
+        "EX-01-CONTINENT-LIST-UI-PNL-LIST",
+        "EX-01-CONTINENT-LIST-UI-BTN-OPEN"
+      ],
+      "navigationIds": [
+        "EX-01-CONTINENT-LIST-NAV-OPEN"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-CONTINENT-DETAIL",
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "functionIds": [
+        "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
+        "EX-01-CONTINENT-DETAIL-FUNC-OP-001",
+        "EX-01-CONTINENT-DETAIL-FUNC-OP-002"
+      ],
+      "specIds": [
+        "EX-01-CONTINENT-DETAIL-SPEC-UI-RENDER",
+        "EX-01-CONTINENT-DETAIL-SPEC-ERR-INVALID-INPUT",
+        "EX-01-CONTINENT-DETAIL-SPEC-ERR-UNAVAILABLE",
+        "EX-01-CONTINENT-DETAIL-SPEC-OP-001",
+        "EX-01-CONTINENT-DETAIL-SPEC-OP-002"
+      ],
+      "operations": [
+        {
+          "operation": "read",
+          "functionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-001",
+          "specId": "EX-01-CONTINENT-DETAIL-SPEC-OP-001"
+        },
+        {
+          "operation": "navigate",
+          "functionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-002",
+          "specId": "EX-01-CONTINENT-DETAIL-SPEC-OP-002"
+        }
+      ],
+      "uiIds": [
+        "EX-01-CONTINENT-DETAIL-UI-PNL-DETAIL",
+        "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT",
+        "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES"
+      ],
+      "navigationIds": [
+        "EX-01-CONTINENT-DETAIL-NAV-EDIT",
+        "EX-01-CONTINENT-DETAIL-NAV-STAGES"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-CONTINENT-EDIT",
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "functionIds": [
+        "EX-01-CONTINENT-EDIT-FUNC-RENDER",
+        "EX-01-CONTINENT-EDIT-FUNC-OP-001",
+        "EX-01-CONTINENT-EDIT-FUNC-OP-002",
+        "EX-01-CONTINENT-EDIT-FUNC-OP-003",
+        "EX-01-CONTINENT-EDIT-FUNC-OP-004"
+      ],
+      "specIds": [
+        "EX-01-CONTINENT-EDIT-SPEC-UI-RENDER",
+        "EX-01-CONTINENT-EDIT-SPEC-ERR-INVALID-INPUT",
+        "EX-01-CONTINENT-EDIT-SPEC-ERR-UNAVAILABLE",
+        "EX-01-CONTINENT-EDIT-SPEC-OP-001",
+        "EX-01-CONTINENT-EDIT-SPEC-OP-002",
+        "EX-01-CONTINENT-EDIT-SPEC-OP-003",
+        "EX-01-CONTINENT-EDIT-SPEC-OP-004"
+      ],
+      "operations": [
+        {
+          "operation": "update",
+          "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-001",
+          "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-001"
+        },
+        {
+          "operation": "validate",
+          "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-002",
+          "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-002"
+        },
+        {
+          "operation": "save",
+          "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-003",
+          "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-003"
+        },
+        {
+          "operation": "cancel",
+          "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-004",
+          "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-004"
+        }
+      ],
+      "uiIds": [
+        "EX-01-CONTINENT-EDIT-UI-INP-NAME",
+        "EX-01-CONTINENT-EDIT-UI-BTN-SAVE",
+        "EX-01-CONTINENT-EDIT-UI-BTN-CANCEL",
+        "EX-01-CONTINENT-EDIT-UI-TXT-ERROR"
+      ],
+      "navigationIds": [],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-STAGE-LIST",
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "functionIds": [
+        "EX-01-STAGE-LIST-FUNC-RENDER",
+        "EX-01-STAGE-LIST-FUNC-OP-001",
+        "EX-01-STAGE-LIST-FUNC-OP-002"
+      ],
+      "specIds": [
+        "EX-01-STAGE-LIST-SPEC-UI-RENDER",
+        "EX-01-STAGE-LIST-SPEC-ERR-INVALID-INPUT",
+        "EX-01-STAGE-LIST-SPEC-ERR-UNAVAILABLE",
+        "EX-01-STAGE-LIST-SPEC-OP-001",
+        "EX-01-STAGE-LIST-SPEC-OP-002"
+      ],
+      "operations": [
+        {
+          "operation": "list",
+          "functionId": "EX-01-STAGE-LIST-FUNC-OP-001",
+          "specId": "EX-01-STAGE-LIST-SPEC-OP-001"
+        },
+        {
+          "operation": "select",
+          "functionId": "EX-01-STAGE-LIST-FUNC-OP-002",
+          "specId": "EX-01-STAGE-LIST-SPEC-OP-002"
+        }
+      ],
+      "uiIds": [
+        "EX-01-STAGE-LIST-UI-PNL-LIST",
+        "EX-01-STAGE-LIST-UI-BTN-OPEN"
+      ],
+      "navigationIds": [
+        "EX-01-STAGE-LIST-NAV-OPEN"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-STAGE-DETAIL",
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "functionIds": [
+        "EX-01-STAGE-DETAIL-FUNC-RENDER",
+        "EX-01-STAGE-DETAIL-FUNC-OP-001",
+        "EX-01-STAGE-DETAIL-FUNC-OP-002"
+      ],
+      "specIds": [
+        "EX-01-STAGE-DETAIL-SPEC-UI-RENDER",
+        "EX-01-STAGE-DETAIL-SPEC-ERR-INVALID-INPUT",
+        "EX-01-STAGE-DETAIL-SPEC-ERR-UNAVAILABLE",
+        "EX-01-STAGE-DETAIL-SPEC-OP-001",
+        "EX-01-STAGE-DETAIL-SPEC-OP-002"
+      ],
+      "operations": [
+        {
+          "operation": "read",
+          "functionId": "EX-01-STAGE-DETAIL-FUNC-OP-001",
+          "specId": "EX-01-STAGE-DETAIL-SPEC-OP-001"
+        },
+        {
+          "operation": "navigate",
+          "functionId": "EX-01-STAGE-DETAIL-FUNC-OP-002",
+          "specId": "EX-01-STAGE-DETAIL-SPEC-OP-002"
+        }
+      ],
+      "uiIds": [
+        "EX-01-STAGE-DETAIL-UI-PNL-DETAIL",
+        "EX-01-STAGE-DETAIL-UI-BTN-EDIT",
+        "EX-01-STAGE-DETAIL-UI-BTN-MAP2D"
+      ],
+      "navigationIds": [
+        "EX-01-STAGE-DETAIL-NAV-EDIT",
+        "EX-01-STAGE-DETAIL-NAV-MAP2D"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-STAGE-EDIT",
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "functionIds": [
+        "EX-01-STAGE-EDIT-FUNC-RENDER",
+        "EX-01-STAGE-EDIT-FUNC-OP-001",
+        "EX-01-STAGE-EDIT-FUNC-OP-002",
+        "EX-01-STAGE-EDIT-FUNC-OP-003",
+        "EX-01-STAGE-EDIT-FUNC-OP-004",
+        "EX-01-STAGE-EDIT-FUNC-OP-005",
+        "EX-01-STAGE-EDIT-FUNC-OP-006",
+        "EX-01-STAGE-EDIT-FUNC-OP-007"
+      ],
+      "specIds": [
+        "EX-01-STAGE-EDIT-SPEC-UI-RENDER",
+        "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
+        "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE",
+        "EX-01-STAGE-EDIT-SPEC-OP-001",
+        "EX-01-STAGE-EDIT-SPEC-OP-002",
+        "EX-01-STAGE-EDIT-SPEC-OP-003",
+        "EX-01-STAGE-EDIT-SPEC-OP-004",
+        "EX-01-STAGE-EDIT-SPEC-OP-005",
+        "EX-01-STAGE-EDIT-SPEC-OP-006",
+        "EX-01-STAGE-EDIT-SPEC-OP-007"
+      ],
+      "operations": [
+        {
+          "operation": "update",
+          "functionId": "EX-01-STAGE-EDIT-FUNC-OP-001",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-001"
+        },
+        {
+          "operation": "validate",
+          "functionId": "EX-01-STAGE-EDIT-FUNC-OP-002",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-002"
+        },
+        {
+          "operation": "save",
+          "functionId": "EX-01-STAGE-EDIT-FUNC-OP-003",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-003"
+        },
+        {
+          "operation": "cancel",
+          "functionId": "EX-01-STAGE-EDIT-FUNC-OP-004",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-004"
+        },
+        {
+          "operation": "EX-16-ACT-SET-WEATHER",
+          "functionId": "EX-01-STAGE-EDIT-FUNC-OP-005",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-005"
+        },
+        {
+          "operation": "EX-16-ACT-SET-HOUR",
+          "functionId": "EX-01-STAGE-EDIT-FUNC-OP-006",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-006"
+        },
+        {
+          "operation": "EX-16-ACT-SET-SEASON",
+          "functionId": "EX-01-STAGE-EDIT-FUNC-OP-007",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-007"
+        }
+      ],
+      "uiIds": [
+        "EX-01-STAGE-EDIT-UI-INP-NAME",
+        "EX-01-STAGE-EDIT-UI-BTN-SAVE",
+        "EX-01-STAGE-EDIT-UI-BTN-CANCEL",
+        "EX-01-STAGE-EDIT-UI-TXT-ERROR",
+        "EX-01-STAGE-EDIT-UI-SEL-WEATHER",
+        "EX-01-STAGE-EDIT-UI-INP-HOUR",
+        "EX-01-STAGE-EDIT-UI-SEL-SEASON",
+        "EX-01-STAGE-EDIT-UI-PNL-ENVIRONMENT",
+        "EX-01-STAGE-EDIT-UI-TXT-ENV-STATUS"
+      ],
+      "navigationIds": [],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-MAP2D-EDIT",
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "functionIds": [
+        "EX-01-MAP2D-EDIT-FUNC-RENDER",
+        "EX-01-MAP2D-EDIT-FUNC-OP-001",
+        "EX-01-MAP2D-EDIT-FUNC-OP-002",
+        "EX-01-MAP2D-EDIT-FUNC-OP-003",
+        "EX-01-MAP2D-EDIT-FUNC-OP-004"
+      ],
+      "specIds": [
+        "EX-01-MAP2D-EDIT-SPEC-UI-RENDER",
+        "EX-01-MAP2D-EDIT-SPEC-ERR-INVALID-INPUT",
+        "EX-01-MAP2D-EDIT-SPEC-ERR-UNAVAILABLE",
+        "EX-01-MAP2D-EDIT-SPEC-OP-001",
+        "EX-01-MAP2D-EDIT-SPEC-OP-002",
+        "EX-01-MAP2D-EDIT-SPEC-OP-003",
+        "EX-01-MAP2D-EDIT-SPEC-OP-004"
+      ],
+      "operations": [
+        {
+          "operation": "EX-01-MAP2D-EDIT-ACT-PLACE",
+          "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-001",
+          "specId": "EX-01-MAP2D-EDIT-SPEC-OP-001"
+        },
+        {
+          "operation": "EX-01-MAP2D-EDIT-ACT-REMOVE",
+          "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-002",
+          "specId": "EX-01-MAP2D-EDIT-SPEC-OP-002"
+        },
+        {
+          "operation": "EX-01-MAP2D-EDIT-ACT-SAVE",
+          "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-003",
+          "specId": "EX-01-MAP2D-EDIT-SPEC-OP-003"
+        },
+        {
+          "operation": "EX-01-MAP2D-EDIT-ACT-PREVIEW",
+          "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-004",
+          "specId": "EX-01-MAP2D-EDIT-SPEC-OP-004"
+        }
+      ],
+      "uiIds": [
+        "EX-01-MAP2D-EDIT-UI-PNL-GRID",
+        "EX-01-MAP2D-EDIT-UI-SEL-OBJECT",
+        "EX-01-MAP2D-EDIT-UI-INP-X",
+        "EX-01-MAP2D-EDIT-UI-INP-Z",
+        "EX-01-MAP2D-EDIT-UI-INP-ROTATION",
+        "EX-01-MAP2D-EDIT-UI-INP-ELEVATION",
+        "EX-01-MAP2D-EDIT-UI-BTN-PLACE",
+        "EX-01-MAP2D-EDIT-UI-BTN-REMOVE",
+        "EX-01-MAP2D-EDIT-UI-BTN-SAVE",
+        "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW",
+        "EX-01-MAP2D-EDIT-UI-TXT-STATUS"
+      ],
+      "navigationIds": [
+        "EX-01-MAP2D-EDIT-NAV-PREVIEW"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-01-MAP3D-PREVIEW",
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "functionIds": [
+        "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
+        "EX-01-MAP3D-PREVIEW-FUNC-OP-001",
+        "EX-01-MAP3D-PREVIEW-FUNC-OP-002"
+      ],
+      "specIds": [
+        "EX-01-MAP3D-PREVIEW-SPEC-UI-RENDER",
+        "EX-01-MAP3D-PREVIEW-SPEC-ERR-INVALID-INPUT",
+        "EX-01-MAP3D-PREVIEW-SPEC-ERR-UNAVAILABLE",
+        "EX-01-MAP3D-PREVIEW-SPEC-OP-001",
+        "EX-01-MAP3D-PREVIEW-SPEC-OP-002"
+      ],
+      "operations": [
+        {
+          "operation": "EX-01-MAP3D-PREVIEW-ACT-RELOAD",
+          "functionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-001",
+          "specId": "EX-01-MAP3D-PREVIEW-SPEC-OP-001"
+        },
+        {
+          "operation": "EX-01-MAP3D-PREVIEW-ACT-BACK2D",
+          "functionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-002",
+          "specId": "EX-01-MAP3D-PREVIEW-SPEC-OP-002"
+        }
+      ],
+      "uiIds": [
+        "EX-01-MAP3D-PREVIEW-UI-PNL-SCENE",
+        "EX-01-MAP3D-PREVIEW-UI-TXT-REVISION",
+        "EX-01-MAP3D-PREVIEW-UI-TXT-STATUS",
+        "EX-01-MAP3D-PREVIEW-UI-BTN-RELOAD",
+        "EX-01-MAP3D-PREVIEW-UI-BTN-BACK2D",
+        "EX-01-MAP3D-PREVIEW-UI-PNL-PHYSICS-SPEC",
+        "EX-01-MAP3D-PREVIEW-UI-SEL-PHYSICS-CASE",
+        "EX-01-MAP3D-PREVIEW-UI-TXT-PHYSICS-STATUS"
+      ],
+      "navigationIds": [],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-02-OBJECT-LIST",
+      "requirementIds": [
+        "REQ-005",
+        "REQ-009"
+      ],
+      "functionIds": [
+        "EX-02-OBJECT-LIST-FUNC-RENDER",
+        "EX-02-OBJECT-LIST-FUNC-OP-001",
+        "EX-02-OBJECT-LIST-FUNC-OP-002",
+        "EX-02-OBJECT-LIST-FUNC-OP-003"
+      ],
+      "specIds": [
+        "EX-02-OBJECT-LIST-SPEC-UI-RENDER",
+        "EX-02-OBJECT-LIST-SPEC-ERR-INVALID-INPUT",
+        "EX-02-OBJECT-LIST-SPEC-ERR-UNAVAILABLE",
+        "EX-02-OBJECT-LIST-SPEC-OP-001",
+        "EX-02-OBJECT-LIST-SPEC-OP-002",
+        "EX-02-OBJECT-LIST-SPEC-OP-003"
+      ],
+      "operations": [
+        {
+          "operation": "filter",
+          "functionId": "EX-02-OBJECT-LIST-FUNC-OP-001",
+          "specId": "EX-02-OBJECT-LIST-SPEC-OP-001"
+        },
+        {
+          "operation": "select",
+          "functionId": "EX-02-OBJECT-LIST-FUNC-OP-002",
+          "specId": "EX-02-OBJECT-LIST-SPEC-OP-002"
+        },
+        {
+          "operation": "inspect-status",
+          "functionId": "EX-02-OBJECT-LIST-FUNC-OP-003",
+          "specId": "EX-02-OBJECT-LIST-SPEC-OP-003"
+        }
+      ],
+      "uiIds": [
+        "EX-02-OBJECT-LIST-UI-INP-SEARCH",
+        "EX-02-OBJECT-LIST-UI-SEL-CATEGORY",
+        "EX-02-OBJECT-LIST-UI-PNL-RESULTS",
+        "EX-02-OBJECT-LIST-UI-BTN-OPEN"
+      ],
+      "navigationIds": [
+        "EX-02-OBJECT-LIST-NAV-OPEN"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-02-OBJECT-DETAIL",
+      "requirementIds": [
+        "REQ-005",
+        "REQ-009"
+      ],
+      "functionIds": [
+        "EX-02-OBJECT-DETAIL-FUNC-RENDER",
+        "EX-02-OBJECT-DETAIL-FUNC-OP-001",
+        "EX-02-OBJECT-DETAIL-FUNC-OP-002"
+      ],
+      "specIds": [
+        "EX-02-OBJECT-DETAIL-SPEC-UI-RENDER",
+        "EX-02-OBJECT-DETAIL-SPEC-ERR-INVALID-INPUT",
+        "EX-02-OBJECT-DETAIL-SPEC-ERR-UNAVAILABLE",
+        "EX-02-OBJECT-DETAIL-SPEC-OP-001",
+        "EX-02-OBJECT-DETAIL-SPEC-OP-002"
+      ],
+      "operations": [
+        {
+          "operation": "read",
+          "functionId": "EX-02-OBJECT-DETAIL-FUNC-OP-001",
+          "specId": "EX-02-OBJECT-DETAIL-SPEC-OP-001"
+        },
+        {
+          "operation": "inspect-master-links",
+          "functionId": "EX-02-OBJECT-DETAIL-FUNC-OP-002",
+          "specId": "EX-02-OBJECT-DETAIL-SPEC-OP-002"
+        }
+      ],
+      "uiIds": [
+        "EX-02-OBJECT-DETAIL-UI-PNL-SUMMARY",
+        "EX-02-OBJECT-DETAIL-UI-PNL-LINKS",
+        "EX-02-OBJECT-DETAIL-UI-BTN-EDIT",
+        "EX-02-OBJECT-DETAIL-UI-BTN-PARTS",
+        "EX-02-OBJECT-DETAIL-UI-PNL-ACTIONS",
+        "EX-02-OBJECT-DETAIL-UI-SEL-ACTION",
+        "EX-02-OBJECT-DETAIL-UI-TXT-ACTION-STATUS"
+      ],
+      "navigationIds": [
+        "EX-02-OBJECT-DETAIL-NAV-EDIT",
+        "EX-02-OBJECT-DETAIL-NAV-PARTS"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-02-OBJECT-EDIT",
+      "requirementIds": [
+        "REQ-005",
+        "REQ-009"
+      ],
+      "functionIds": [
+        "EX-02-OBJECT-EDIT-FUNC-RENDER",
+        "EX-02-OBJECT-EDIT-FUNC-OP-001",
+        "EX-02-OBJECT-EDIT-FUNC-OP-002",
+        "EX-02-OBJECT-EDIT-FUNC-OP-003"
+      ],
+      "specIds": [
+        "EX-02-OBJECT-EDIT-SPEC-UI-RENDER",
+        "EX-02-OBJECT-EDIT-SPEC-ERR-INVALID-INPUT",
+        "EX-02-OBJECT-EDIT-SPEC-ERR-UNAVAILABLE",
+        "EX-02-OBJECT-EDIT-SPEC-OP-001",
+        "EX-02-OBJECT-EDIT-SPEC-OP-002",
+        "EX-02-OBJECT-EDIT-SPEC-OP-003"
+      ],
+      "operations": [
+        {
+          "operation": "validate",
+          "functionId": "EX-02-OBJECT-EDIT-FUNC-OP-001",
+          "specId": "EX-02-OBJECT-EDIT-SPEC-OP-001"
+        },
+        {
+          "operation": "update-draft",
+          "functionId": "EX-02-OBJECT-EDIT-FUNC-OP-002",
+          "specId": "EX-02-OBJECT-EDIT-SPEC-OP-002"
+        },
+        {
+          "operation": "submit-for-review",
+          "functionId": "EX-02-OBJECT-EDIT-FUNC-OP-003",
+          "specId": "EX-02-OBJECT-EDIT-SPEC-OP-003"
+        }
+      ],
+      "uiIds": [
+        "EX-02-OBJECT-EDIT-UI-INP-NAME",
+        "EX-02-OBJECT-EDIT-UI-SEL-TYPE",
+        "EX-02-OBJECT-EDIT-UI-SEL-MATERIAL",
+        "EX-02-OBJECT-EDIT-UI-SEL-ACTION",
+        "EX-02-OBJECT-EDIT-UI-SEL-AUDIO",
+        "EX-02-OBJECT-EDIT-UI-BTN-SAVE",
+        "EX-02-OBJECT-EDIT-UI-TXT-ERROR"
+      ],
+      "navigationIds": [],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-02-PARTS",
+      "requirementIds": [
+        "REQ-005",
+        "REQ-009"
+      ],
+      "functionIds": [
+        "EX-02-PARTS-FUNC-RENDER",
+        "EX-02-PARTS-FUNC-OP-001",
+        "EX-02-PARTS-FUNC-OP-002"
+      ],
+      "specIds": [
+        "EX-02-PARTS-SPEC-UI-RENDER",
+        "EX-02-PARTS-SPEC-ERR-INVALID-INPUT",
+        "EX-02-PARTS-SPEC-ERR-UNAVAILABLE",
+        "EX-02-PARTS-SPEC-OP-001",
+        "EX-02-PARTS-SPEC-OP-002"
+      ],
+      "operations": [
+        {
+          "operation": "inspect-assembly",
+          "functionId": "EX-02-PARTS-FUNC-OP-001",
+          "specId": "EX-02-PARTS-SPEC-OP-001"
+        },
+        {
+          "operation": "link-components",
+          "functionId": "EX-02-PARTS-FUNC-OP-002",
+          "specId": "EX-02-PARTS-SPEC-OP-002"
+        }
+      ],
+      "uiIds": [
+        "EX-02-PARTS-UI-PNL-PARTS",
+        "EX-02-PARTS-UI-BTN-ADD",
+        "EX-02-PARTS-UI-BTN-REMOVE",
+        "EX-02-PARTS-UI-TXT-STATUS"
+      ],
+      "navigationIds": [],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-03-BUILDING-LIST",
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "functionIds": [
+        "EX-03-BUILDING-LIST-FUNC-RENDER"
+      ],
+      "specIds": [
+        "EX-03-BUILDING-LIST-SPEC-UI-RENDER",
+        "EX-03-BUILDING-LIST-SPEC-ERR-INVALID-INPUT",
+        "EX-03-BUILDING-LIST-SPEC-ERR-UNAVAILABLE"
+      ],
+      "operations": [],
+      "uiIds": [
+        "EX-03-BUILDING-LIST-UI-PNL-RESULTS",
+        "EX-03-BUILDING-LIST-UI-INP-SEARCH",
+        "EX-03-BUILDING-LIST-UI-BTN-EDIT"
+      ],
+      "navigationIds": [
+        "EX-03-BUILDING-LIST-NAV-EDIT"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-03-BUILDING-EDIT",
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "functionIds": [
+        "EX-03-BUILDING-EDIT-FUNC-RENDER",
+        "EX-03-BUILDING-EDIT-FUNC-OP-001"
+      ],
+      "specIds": [
+        "EX-03-BUILDING-EDIT-SPEC-UI-RENDER",
+        "EX-03-BUILDING-EDIT-SPEC-ERR-INVALID-INPUT",
+        "EX-03-BUILDING-EDIT-SPEC-ERR-UNAVAILABLE",
+        "EX-03-BUILDING-EDIT-SPEC-OP-001"
+      ],
+      "operations": [
+        {
+          "operation": "EX-03-BUILDING-EDIT-ACT-SAVE",
+          "functionId": "EX-03-BUILDING-EDIT-FUNC-OP-001",
+          "specId": "EX-03-BUILDING-EDIT-SPEC-OP-001"
+        }
+      ],
+      "uiIds": [
+        "EX-03-BUILDING-EDIT-UI-INP-NAME",
+        "EX-03-BUILDING-EDIT-UI-SEL-BASE",
+        "EX-03-BUILDING-EDIT-UI-PNL-PARTS",
+        "EX-03-BUILDING-EDIT-UI-BTN-SAVE",
+        "EX-03-BUILDING-EDIT-UI-BTN-ASSY",
+        "EX-03-BUILDING-EDIT-UI-TXT-ERROR"
+      ],
+      "navigationIds": [
+        "EX-03-BUILDING-EDIT-NAV-ASSY"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-03-ASSY-EDIT",
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "functionIds": [
+        "EX-03-ASSY-EDIT-FUNC-RENDER",
+        "EX-03-ASSY-EDIT-FUNC-OP-001",
+        "EX-03-ASSY-EDIT-FUNC-OP-002"
+      ],
+      "specIds": [
+        "EX-03-ASSY-EDIT-SPEC-UI-RENDER",
+        "EX-03-ASSY-EDIT-SPEC-ERR-INVALID-INPUT",
+        "EX-03-ASSY-EDIT-SPEC-ERR-UNAVAILABLE",
+        "EX-03-ASSY-EDIT-SPEC-OP-001",
+        "EX-03-ASSY-EDIT-SPEC-OP-002"
+      ],
+      "operations": [
+        {
+          "operation": "EX-03-ASSY-EDIT-ACT-ADD",
+          "functionId": "EX-03-ASSY-EDIT-FUNC-OP-001",
+          "specId": "EX-03-ASSY-EDIT-SPEC-OP-001"
+        },
+        {
+          "operation": "EX-03-ASSY-EDIT-ACT-SAVE",
+          "functionId": "EX-03-ASSY-EDIT-FUNC-OP-002",
+          "specId": "EX-03-ASSY-EDIT-SPEC-OP-002"
+        }
+      ],
+      "uiIds": [
+        "EX-03-ASSY-EDIT-UI-PNL-TREE",
+        "EX-03-ASSY-EDIT-UI-SEL-PART",
+        "EX-03-ASSY-EDIT-UI-INP-MASS",
+        "EX-03-ASSY-EDIT-UI-INP-JOINT",
+        "EX-03-ASSY-EDIT-UI-BTN-ADD",
+        "EX-03-ASSY-EDIT-UI-BTN-REMOVE",
+        "EX-03-ASSY-EDIT-UI-BTN-SAVE",
+        "EX-03-ASSY-EDIT-UI-TXT-ERROR"
+      ],
+      "navigationIds": [],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-04-AUDIO-LIST",
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "functionIds": [
+        "EX-04-AUDIO-LIST-FUNC-RENDER",
+        "EX-04-AUDIO-LIST-FUNC-OP-001"
+      ],
+      "specIds": [
+        "EX-04-AUDIO-LIST-SPEC-UI-RENDER",
+        "EX-04-AUDIO-LIST-SPEC-ERR-INVALID-INPUT",
+        "EX-04-AUDIO-LIST-SPEC-ERR-UNAVAILABLE",
+        "EX-04-AUDIO-LIST-SPEC-OP-001"
+      ],
+      "operations": [
+        {
+          "operation": "EX-04-AUDIO-LIST-ACT-SEARCH",
+          "functionId": "EX-04-AUDIO-LIST-FUNC-OP-001",
+          "specId": "EX-04-AUDIO-LIST-SPEC-OP-001"
+        }
+      ],
+      "uiIds": [
+        "EX-04-AUDIO-LIST-UI-INP-SEARCH",
+        "EX-04-AUDIO-LIST-UI-SEL-TYPE",
+        "EX-04-AUDIO-LIST-UI-PNL-RESULTS",
+        "EX-04-AUDIO-LIST-UI-BTN-OPEN"
+      ],
+      "navigationIds": [
+        "EX-04-AUDIO-LIST-NAV-OPEN"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-04-AUDIO-DETAIL",
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "functionIds": [
+        "EX-04-AUDIO-DETAIL-FUNC-RENDER",
+        "EX-04-AUDIO-DETAIL-FUNC-OP-001"
+      ],
+      "specIds": [
+        "EX-04-AUDIO-DETAIL-SPEC-UI-RENDER",
+        "EX-04-AUDIO-DETAIL-SPEC-ERR-INVALID-INPUT",
+        "EX-04-AUDIO-DETAIL-SPEC-ERR-UNAVAILABLE",
+        "EX-04-AUDIO-DETAIL-SPEC-OP-001"
+      ],
+      "operations": [
+        {
+          "operation": "EX-04-AUDIO-DETAIL-ACT-PREVIEW",
+          "functionId": "EX-04-AUDIO-DETAIL-FUNC-OP-001",
+          "specId": "EX-04-AUDIO-DETAIL-SPEC-OP-001"
+        }
+      ],
+      "uiIds": [
+        "EX-04-AUDIO-DETAIL-UI-PNL-METADATA",
+        "EX-04-AUDIO-DETAIL-UI-BTN-PREVIEW",
+        "EX-04-AUDIO-DETAIL-UI-BTN-BIND",
+        "EX-04-AUDIO-DETAIL-UI-TXT-STATUS"
+      ],
+      "navigationIds": [
+        "EX-04-AUDIO-DETAIL-NAV-BIND"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-04-AUDIO-BIND",
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "functionIds": [
+        "EX-04-AUDIO-BIND-FUNC-RENDER",
+        "EX-04-AUDIO-BIND-FUNC-OP-001"
+      ],
+      "specIds": [
+        "EX-04-AUDIO-BIND-SPEC-UI-RENDER",
+        "EX-04-AUDIO-BIND-SPEC-ERR-INVALID-INPUT",
+        "EX-04-AUDIO-BIND-SPEC-ERR-UNAVAILABLE",
+        "EX-04-AUDIO-BIND-SPEC-OP-001"
+      ],
+      "operations": [
+        {
+          "operation": "EX-04-AUDIO-BIND-ACT-SAVE",
+          "functionId": "EX-04-AUDIO-BIND-FUNC-OP-001",
+          "specId": "EX-04-AUDIO-BIND-SPEC-OP-001"
+        }
+      ],
+      "uiIds": [
+        "EX-04-AUDIO-BIND-UI-SEL-TARGET",
+        "EX-04-AUDIO-BIND-UI-SEL-AUDIO",
+        "EX-04-AUDIO-BIND-UI-SEL-EVENT",
+        "EX-04-AUDIO-BIND-UI-INP-GAIN",
+        "EX-04-AUDIO-BIND-UI-BTN-SAVE",
+        "EX-04-AUDIO-BIND-UI-TXT-ERROR"
+      ],
+      "navigationIds": [],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-05-GENERATOR",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "functionIds": [
+        "EX-05-GENERATOR-FUNC-RENDER",
+        "EX-05-GENERATOR-FUNC-OP-001"
+      ],
+      "specIds": [
+        "EX-05-GENERATOR-SPEC-UI-RENDER",
+        "EX-05-GENERATOR-SPEC-ERR-INVALID-INPUT",
+        "EX-05-GENERATOR-SPEC-ERR-UNAVAILABLE",
+        "EX-05-GENERATOR-SPEC-OP-001"
+      ],
+      "operations": [
+        {
+          "operation": "EX-05-GENERATOR-ACT-QUEUE",
+          "functionId": "EX-05-GENERATOR-FUNC-OP-001",
+          "specId": "EX-05-GENERATOR-SPEC-OP-001"
+        }
+      ],
+      "uiIds": [
+        "EX-05-GENERATOR-UI-SEL-TYPE",
+        "EX-05-GENERATOR-UI-SEL-MASTER",
+        "EX-05-GENERATOR-UI-BTN-QUEUE",
+        "EX-05-GENERATOR-UI-PNL-CONFIG",
+        "EX-05-GENERATOR-UI-TXT-STATUS",
+        "EX-05-GENERATOR-UI-BTN-JOBS"
+      ],
+      "navigationIds": [
+        "EX-05-GENERATOR-NAV-JOBS"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-05-JOBS",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "functionIds": [
+        "EX-05-JOBS-FUNC-RENDER",
+        "EX-05-JOBS-FUNC-OP-001"
+      ],
+      "specIds": [
+        "EX-05-JOBS-SPEC-UI-RENDER",
+        "EX-05-JOBS-SPEC-ERR-INVALID-INPUT",
+        "EX-05-JOBS-SPEC-ERR-UNAVAILABLE",
+        "EX-05-JOBS-SPEC-OP-001"
+      ],
+      "operations": [
+        {
+          "operation": "EX-05-JOBS-ACT-RETRY",
+          "functionId": "EX-05-JOBS-FUNC-OP-001",
+          "specId": "EX-05-JOBS-SPEC-OP-001"
+        }
+      ],
+      "uiIds": [
+        "EX-05-JOBS-UI-PNL-QUEUE",
+        "EX-05-JOBS-UI-SEL-STATE",
+        "EX-05-JOBS-UI-BTN-RETRY",
+        "EX-05-JOBS-UI-BTN-QUALITY",
+        "EX-05-JOBS-UI-TXT-LOG"
+      ],
+      "navigationIds": [
+        "EX-05-JOBS-NAV-QUALITY"
+      ],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-05-QUALITY",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "functionIds": [
+        "EX-05-QUALITY-FUNC-RENDER",
+        "EX-05-QUALITY-FUNC-OP-001",
+        "EX-05-QUALITY-FUNC-OP-002"
+      ],
+      "specIds": [
+        "EX-05-QUALITY-SPEC-UI-RENDER",
+        "EX-05-QUALITY-SPEC-ERR-INVALID-INPUT",
+        "EX-05-QUALITY-SPEC-ERR-UNAVAILABLE",
+        "EX-05-QUALITY-SPEC-OP-001",
+        "EX-05-QUALITY-SPEC-OP-002"
+      ],
+      "operations": [
+        {
+          "operation": "EX-05-QUALITY-ACT-APPROVE",
+          "functionId": "EX-05-QUALITY-FUNC-OP-001",
+          "specId": "EX-05-QUALITY-SPEC-OP-001"
+        },
+        {
+          "operation": "EX-05-QUALITY-ACT-REJECT",
+          "functionId": "EX-05-QUALITY-FUNC-OP-002",
+          "specId": "EX-05-QUALITY-SPEC-OP-002"
+        }
+      ],
+      "uiIds": [
+        "EX-05-QUALITY-UI-PNL-REPORT",
+        "EX-05-QUALITY-UI-SEL-CANDIDATE",
+        "EX-05-QUALITY-UI-BTN-APPROVE",
+        "EX-05-QUALITY-UI-BTN-REJECT",
+        "EX-05-QUALITY-UI-TXT-STATUS"
+      ],
+      "navigationIds": [],
+      "status": "draft",
+      "approval": "pending"
+    }
+  ],
+  "rules": [
+    "IDs generated from stable screen IDs and operation order; any later reorder requires explicit migration mapping",
+    "Error IDs represent proposed generic cases, not implemented runtime error handlers",
+    "No internal design authorized until external approval",
+    "Every implementation/test must reference an existing external ID"
+  ],
+  "limitations": [
+    "Screen operations remain provisional and may not enumerate all behaviors",
+    "No browser/Android runtime verification implied",
+    "Existing IDs are opaque legacy IDs; generated suffixes do not migrate them"
+  ]
+}
