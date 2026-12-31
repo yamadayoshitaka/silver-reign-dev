@@ -353,5 +353,11 @@
     "approved": false,
     "internalDesignAuthorized": false,
     "openDecisions": 7
+  },
+  "functionSpecCatalog": {
+    "path": "design/function-spec-catalog.json",
+    "status": "draft-pending-review",
+    "screenCount": 25,
+    "approval": "pending"
   }
 }
