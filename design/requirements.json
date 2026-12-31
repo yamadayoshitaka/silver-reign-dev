@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "source": "design/wall-discussion-recovery.json",
+  "status": "structured-pending-review",
+  "approval": "pending",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "進め方",
+      "statement": "壁打ち内容を外部設計に変換し、対応する操作可能モックを同時作成・確認する。画面IDと機能ID、仕様ID、内部実装・テストの依存を追跡可能にする",
+      "sourceType": "conversation-reconstruction",
+      "verification": "recorded-not-approved",
+      "priority": "must",
+      "designTargets": [
+        "EX-00-MENU"
+      ],
+      "acceptanceCriteria": [
+        "外部設計JSONとモックの画面IDが一致し、遷移が操作確認できる"
+      ],
+      "approval": "pending"
+    },
+    {
+      "id": "REQ-002",
+      "title": "正本",
+      "statement": "新リポジトリsilver-reign-devを正本とし、ハードコーディングを避け共通マスタ・設定データで素材参照・動作割当を管理",
+      "sourceType": "conversation-reconstruction",
+      "verification": "recorded-not-approved",
+      "priority": "should",
+      "designTargets": [],
+      "acceptanceCriteria": [
+        "外部設計に正本の機能・画面・入力・出力・例外を記載し、対応モックで確認できる"
+      ],
+      "approval": "pending"
+    },
+    {
+      "id": "REQ-003",
+      "title": "世界管理",
+      "statement": "世界→大陸→ステージ→2D区画の階層導線。大陸・ステージ選択から2D編集と3D確認に進む",
+      "sourceType": "conversation-reconstruction",
+      "verification": "recorded-not-approved",
+      "priority": "should",
+      "designTargets": [
+        "EX-01-WORLD"
+      ],
+      "acceptanceCriteria": [
+        "外部設計に世界管理の機能・画面・入力・出力・例外を記載し、対応モックで確認できる"
+      ],
+      "approval": "pending"
+    },
+    {
+      "id": "REQ-004",
+      "title": "2Dと3D",
+      "statement": "2D配置と保存データが唯一の正本。登録済みマスタを参照して3D表示を生成し、3D固有の直接配置を禁止",
+      "sourceType": "conversation-reconstruction",
+      "verification": "recorded-not-approved",
+      "priority": "must",
+      "designTargets": [],
+      "acceptanceCriteria": [
+        "2D保存データのみから3D表示を再構成でき、未登録IDを拒否する"
+      ],
+      "approval": "pending"
+    },
+    {
+      "id": "REQ-005",
+      "title": "オブジェクト",
+      "statement": "オブジェクト一覧を起点に詳細・部品構成・アクション管理・音源管理へ遷移。未登録の直接配置は禁止",
+      "sourceType": "conversation-reconstruction",
+      "verification": "recorded-not-approved",
+      "priority": "should",
+      "designTargets": [
+        "EX-02-OBJECTS"
+      ],
+      "acceptanceCriteria": [
+        "外部設計にオブジェクトの機能・画面・入力・出力・例外を記載し、対応モックで確認できる"
+      ],
+      "approval": "pending"
+    },
+    {
+      "id": "REQ-006",
+      "title": "建造物",
+      "statement": "建造物・ASSYの構成をマスタで管理し、2D編集データに基づき3Dへ反映",
+      "sourceType": "conversation-reconstruction",
+      "verification": "recorded-not-approved",
+      "priority": "should",
+      "designTargets": [
+        "EX-03-BUILDINGS"
+      ],
+      "acceptanceCriteria": [
+        "外部設計に建造物の機能・画面・入力・出力・例外を記載し、対応モックで確認できる"
+      ],
+      "approval": "pending"
+    },
+    {
+      "id": "REQ-007",
+      "title": "音源",
+      "statement": "音源管理StudioからBGM・効果音を共通IDで管理し、エリア・アクションと紐付ける",
+      "sourceType": "conversation-reconstruction",
+      "verification": "recorded-not-approved",
+      "priority": "should",
+      "designTargets": [
+        "EX-04-AUDIO"
+      ],
+      "acceptanceCriteria": [
+        "外部設計に音源の機能・画面・入力・出力・例外を記載し、対応モックで確認できる"
+      ],
+      "approval": "pending"
+    },
+    {
+      "id": "REQ-008",
+      "title": "生成",
+      "statement": "共通3D生成スタジオとGLB・品質・最適化を管理し、Pixel端末向け負荷を考慮",
+      "sourceType": "conversation-reconstruction",
+      "verification": "recorded-not-approved",
+      "priority": "should",
+      "designTargets": [
+        "EX-05-GENERATOR"
+      ],
+      "acceptanceCriteria": [
+        "外部設計に生成の機能・画面・入力・出力・例外を記載し、対応モックで確認できる"
+      ],
+      "approval": "pending"
+    },
+    {
+      "id": "REQ-009",
+      "title": "マスタ",
+      "statement": "地形・PBR・第三層・物理・アクション・モーション・環境を共通マスタから参照",
+      "sourceType": "conversation-reconstruction",
+      "verification": "recorded-not-approved",
+      "priority": "should",
+      "designTargets": [],
+      "acceptanceCriteria": [
+        "外部設計にマスタの機能・画面・入力・出力・例外を記載し、対応モックで確認できる"
+      ],
+      "approval": "pending"
+    },
+    {
+      "id": "REQ-010",
+      "title": "対象保護",
+      "statement": "旧DEV・DEV2・マネキン開発は変更禁止",
+      "sourceType": "conversation-reconstruction",
+      "verification": "recorded-not-approved",
+      "priority": "must",
+      "designTargets": [],
+      "acceptanceCriteria": [
+        "変更対象がsilver-reign-devのみである"
+      ],
+      "approval": "pending"
+    },
+    {
+      "id": "REQ-011",
+      "title": "UI",
+      "statement": "開発メニューから世界管理、オブジェクト一覧、建造物スタジオ、音源管理Studio、共通3D生成スタジオにアクセス",
+      "sourceType": "conversation-reconstruction",
+      "verification": "needs-source-review",
+      "priority": "should",
+      "designTargets": [],
+      "acceptanceCriteria": [
+        "外部設計にUIの機能・画面・入力・出力・例外を記載し、対応モックで確認できる"
+      ],
+      "approval": "pending"
+    },
+    {
+      "id": "REQ-012",
+      "title": "開発工程",
+      "statement": "要件→外部設計JSON→操作可能モック→レビュー承認→内部設計・実装。画面単位で整合性を検証",
+      "sourceType": "conversation-reconstruction",
+      "verification": "recorded-not-approved",
+      "priority": "should",
+      "designTargets": [],
+      "acceptanceCriteria": [
+        "外部設計に開発工程の機能・画面・入力・出力・例外を記載し、対応モックで確認できる"
+      ],
+      "approval": "pending"
+    }
+  ],
+  "openIssues": [
+    {
+      "id": "OPEN-001",
+      "text": "最初の壁打ちで決めた正式メニューの項目・順序・名称の全件照合",
+      "status": "open"
+    },
+    {
+      "id": "OPEN-002",
+      "text": "世界名称はエリンドルかエルドラドか等、最新の壁打ち結果との整合",
+      "status": "open"
+    },
+    {
+      "id": "OPEN-003",
+      "text": "全画面・例外系の完全な棚卸しとIDエスケープ規則の確定",
+      "status": "open"
+    },
+    {
+      "id": "OPEN-004",
+      "text": "旧DEV2から持ち込まない仕様と新開発で採用する仕様の線引き",
+      "status": "open"
+    }
+  ],
+  "integrity": {
+    "uniqueIds": true,
+    "requirementCount": 12,
+    "unresolvedCount": 4,
+    "allHaveAcceptanceCriteria": true,
+    "allPendingApproval": true
+  }
+}
