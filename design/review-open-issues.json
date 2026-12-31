@@ -44,11 +44,18 @@
       "id": "REVIEW-23-04",
       "priority": "blocking",
       "subject": "IDエスケープ文法",
-      "current": "ハイフン区切り、--エスケープは提案段階",
+      "current": "新規ID用エスケープ文法と実行可能codec/回帰テストを実装。旧IDは不透明として保持。正式承認は未取得",
       "decisionNeeded": "曖昧な連続ハイフンを排除する正式文法・移行マップ・レビュー",
       "evidence": "AUDIT-22-03",
       "owner": "design+user",
-      "status": "open"
+      "status": "open",
+      "implementationEvidence": [
+        "design/id-traceability.json",
+        "design/id-codec.mjs",
+        "tests/id-codec.test.mjs",
+        ".github/workflows/external-design-id-tests.yml"
+      ],
+      "validation": "GitHub Actions run not found for workflow commit; runtime test result not claimed"
     },
     {
       "id": "REVIEW-23-05",
