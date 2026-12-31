@@ -4,3 +4,6 @@
 
 ## 最新優先契約
 まず control/checkpoint.json、docs/design/00-file-contract.md、control/design-index.json、control/file-index.json、control/tasks.json を確認。旧75件は廃止。工程数は内部設計確定後。データ種別追加は data/catalog/master-types.json、変更は control/changes/ と schemas/change.schema.json で管理。旧記述と矛盾する場合は最新契約を優先。
+
+## 外部設計フェーズの再開
+control/checkpoint.json → control/external-design.json → docs/design/external/INDEX.md → 対象EX設計書の順で読む。「つ」は現在フェーズの作業継続であり実装開始ではない。毎回、設計本文・SVG・遷移図・外部設計状態・全体索引・チェックポイントを更新。初稿と承認を分離。過去チャットの閲覧を前提にしない。
