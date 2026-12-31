@@ -1,6 +1,6 @@
 import unittest, tempfile, json
 from pathlib import Path
-from devctl import ready, impact, validate, regression, update_unit, resume_state
+from devctl import ready, impact, validate, regression, update_unit, resume_state, parallel_plan
 def node(status="planned", deps=None):
     return {"status":status,"dependencies":deps or [],"artifacts":[]}
 class GraphTests(unittest.TestCase):
@@ -30,4 +30,10 @@ class GraphTests(unittest.TestCase):
     def test_resume_stale(self):
         nodes={"EX-A":node("draft"),"EX-B":node()}
         self.assertEqual(resume_state(nodes,{"activeUnitId":"EX-A"})["activeUnitId"],"EX-B")
+    def test_parallel_scope(self):
+        nodes={"EX-A":{**node(),"writePaths":["docs/a"]},"EX-B":{**node(),"writePaths":["docs/a/b"]},"EX-C":{**node(),"writePaths":["docs/c"]},"EX-D":node()}
+        batches=parallel_plan(nodes)
+        self.assertEqual(batches[0]["ids"],["EX-A","EX-C"])
+        self.assertEqual(batches[1]["ids"],["EX-B"])
+        self.assertTrue(batches[2]["exclusive"])
 if __name__ == "__main__": unittest.main()
