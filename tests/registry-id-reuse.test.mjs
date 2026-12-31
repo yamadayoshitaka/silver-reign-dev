@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {transact} from "../src/core/registry-crud.mjs";
+test("deleted ID is never reused",()=>{const original={records:[{id:"A",version:1,references:[]}]};const deleted=transact(original,{type:"delete",id:"A",expectedVersion:1}).state;assert.throws(()=>transact(deleted,{type:"create",record:{id:"A",references:[]}}),{code:"DUPLICATE_OR_INVALID"})});
+test("array patch rejected",()=>{const original={records:[{id:"A",version:1,references:[]}]};assert.throws(()=>transact(original,{type:"update",id:"A",expectedVersion:1,patch:[]}),{code:"INVALID_PATCH"})});
