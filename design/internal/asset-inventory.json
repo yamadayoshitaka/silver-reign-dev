@@ -25,7 +25,7 @@
     },
     {
       "path": "prototype/data-driven/stage-core.mjs",
-      "blobSha": "b8dc3acba2dd0e2279e64169afdbe8d8b5f4fe0f",
+      "blobSha": "04543101203b2ffbe3fc115b846bcc32352b6f44",
       "exists": true,
       "kind": "code",
       "references": [
@@ -33,7 +33,7 @@
         "design/map3d.json"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3083
+      "contentLength": 3269
     },
     {
       "path": "design/map2d.json",
@@ -251,14 +251,14 @@
     },
     {
       "path": "tests/stage-store.test.mjs",
-      "blobSha": "28136426e16e2a8b788959c7fd2da68005c5cf5a",
+      "blobSha": "2e56b8109409d3e9483c260a694d8b8025018d28",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/stage-store.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1405
+      "contentLength": 1933
     },
     {
       "path": "src/core/scene-render-plan.mjs",
@@ -615,7 +615,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "prototype/data-driven/stage-core.mjs",
       "exists": true,
-      "blobSha": "b8dc3acba2dd0e2279e64169afdbe8d8b5f4fe0f",
+      "blobSha": "04543101203b2ffbe3fc115b846bcc32352b6f44",
       "version": 1,
       "dependencies": [
         {
@@ -644,7 +644,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3083
+        "contentLength": 3269
       },
       "changeHistory": []
     },
@@ -1200,7 +1200,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/stage-store.test.mjs",
       "exists": true,
-      "blobSha": "28136426e16e2a8b788959c7fd2da68005c5cf5a",
+      "blobSha": "2e56b8109409d3e9483c260a694d8b8025018d28",
       "version": 1,
       "dependencies": [
         {
@@ -1213,7 +1213,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1405
+        "contentLength": 1933
       },
       "changeHistory": []
     },
