@@ -195,6 +195,30 @@
       "triggerUiId": "EX-05-JOBS-UI-BTN-QUALITY",
       "status": "draft",
       "approval": "pending"
+    },
+    {
+      "id": "EX-00-MENU-NAV-UI",
+      "from": "EX-00-MENU",
+      "to": "EX-06-UI-LIST",
+      "triggerUiId": "EX-00-MENU-UI-BTN-UI",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-00-MENU-NAV-BINDINGS",
+      "from": "EX-00-MENU",
+      "to": "EX-07-BINDINGS-LIST",
+      "triggerUiId": "EX-00-MENU-UI-BTN-BINDINGS",
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "id": "EX-00-MENU-NAV-CHARACTERS",
+      "from": "EX-00-MENU",
+      "to": "EX-08-CHARACTER-LIST",
+      "triggerUiId": "EX-00-MENU-UI-BTN-CHARACTERS",
+      "status": "draft",
+      "approval": "pending"
     }
   ],
   "guardRules": [
