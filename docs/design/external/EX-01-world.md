@@ -81,3 +81,25 @@ EX-01-WORLD-LISTから世界IDを受け取る。取得・権限判定は共通�
 |EX-01-CONTINENT-LIST-SP-ERROR-001|取得失敗|0件と区別して再試行表示|
 |EX-01-CONTINENT-LIST-SP-AUTH-001|権限|閲覧と追加の権限を分離|
 検証：親世界ID必須、他世界の大陸混入防止、検索・ページング、0件、取得失敗、権限不足、スマホ幅。描画・承認は未検証。
+
+## EX-01-CONTINENT-DETAIL 大陸詳細（初稿）
+![大陸詳細](mockups/EX-01-continent-detail.svg)
+親世界IDと大陸IDの組で取得し、他世界の同名・同ID大陸を誤表示しない。表示は読取専用で、変更・削除は権限と参照整合性を確認して別画面へ遷移する。
+|仕様ID|項目・操作|仕様|
+|---|---|---|
+|EX-01-CONTINENT-DETAIL-UI-WORLD-ID|親世界ID|必須、読取専用|
+|EX-01-CONTINENT-DETAIL-UI-ID|大陸ID|読取専用|
+|EX-01-CONTINENT-DETAIL-UI-NAME|大陸名|読取専用|
+|EX-01-CONTINENT-DETAIL-UI-PLACEMENT|配置状態|配置済・未配置を表示|
+|EX-01-CONTINENT-DETAIL-UI-REVISION|版|更新競合検知用|
+|EX-01-CONTINENT-DETAIL-UI-DESCRIPTION|説明|未設定は空欄|
+|EX-01-CONTINENT-DETAIL-UI-STAGES|所属ステージ|ID・名称・状態を参照表示|
+|EX-01-CONTINENT-DETAIL-UI-HISTORY|変更履歴・参照|削除可否の根拠も表示|
+|EX-01-CONTINENT-DETAIL-TR-BACK|大陸一覧|親世界IDと検索条件を維持|
+|EX-01-CONTINENT-DETAIL-TR-EDIT|編集|世界ID・大陸ID・版を引継ぐ|
+|EX-01-CONTINENT-DETAIL-TR-STAGES|ステージ一覧|親世界ID・大陸IDで絞込|
+|EX-01-CONTINENT-DETAIL-TR-DELETE|削除確認|参照先があれば削除不可|
+|EX-01-CONTINENT-DETAIL-SP-NOTFOUND-001|対象なし|世界不一致・削除済み・不正IDを区別|
+|EX-01-CONTINENT-DETAIL-SP-ERROR-001|取得失敗|再試行可能、編集不可|
+|EX-01-CONTINENT-DETAIL-SP-AUTH-001|権限|編集・削除権限を分離|
+検証：親子ID整合、所属ステージ0件・複数、削除参照制約、権限、取得失敗、スマホ幅。描画・承認は未実施。
