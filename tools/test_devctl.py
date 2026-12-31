@@ -1,6 +1,6 @@
 import unittest, tempfile, json
 from pathlib import Path
-from devctl import ready, impact, validate, regression, update_unit
+from devctl import ready, impact, validate, regression, update_unit, resume_state
 def node(status="planned", deps=None):
     return {"status":status,"dependencies":deps or [],"artifacts":[]}
 class GraphTests(unittest.TestCase):
@@ -27,4 +27,7 @@ class GraphTests(unittest.TestCase):
             self.assertEqual(update_unit(root,"EX-01-A",0,{"status":"in_progress"})["revision"],1)
             with self.assertRaises(ValueError): update_unit(root,"EX-01-A",0,{"status":"draft"})
             self.assertEqual(len(json.loads(p.read_text())["units"][0]["history"]),1)
+    def test_resume_stale(self):
+        nodes={"EX-A":node("draft"),"EX-B":node()}
+        self.assertEqual(resume_state(nodes,{"activeUnitId":"EX-A"})["activeUnitId"],"EX-B")
 if __name__ == "__main__": unittest.main()
