@@ -27,5 +27,5 @@ test("empty valid snapshot imports and malformed stage-instance is rejected",()=
  const empty={format:"silver-reign-registry",schemaVersion:1,registry:{records:[],tombstones:[]}};
  assert.deepEqual(importRegistrySnapshot(JSON.stringify(empty)),empty.registry);
  const broken={format:"silver-reign-registry",schemaVersion:1,registry:{records:[{id:"I",version:1,kind:"stage-instance",references:[],stageId:"S",masterId:"M",masterVersion:1,transform:{x:0,y:0,z:0}}],tombstones:[]}};
- assert.throws(()=>importRegistrySnapshot(JSON.stringify(broken)),/MISSING_MASTER_REFERENCE|BROKEN_REFERENCE|INVALID_INSTANCE_MASTER/);
+ assert.throws(()=>importRegistrySnapshot(JSON.stringify(broken)),{code:"MISSING_MASTER_REFERENCE"});
 });
