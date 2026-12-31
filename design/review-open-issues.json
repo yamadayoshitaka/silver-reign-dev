@@ -34,11 +34,14 @@
       "id": "REVIEW-23-03",
       "priority": "blocking",
       "subject": "機能・仕様・例外ID",
-      "current": "画面25/UI120/遷移24は照合済み、SPEC/機能の詳細ID不足",
+      "current": "25画面に機能ID78件・仕様ID128件（共通エラー候補50件を含む）の仮採番を実施。操作内容の詳細化と例外受入条件は未完了",
       "decisionNeeded": "画面別の機能・仕様・例外ID採番と内部設計依存の追跡",
       "evidence": "OPEN-003 / AUDIT-22-02",
       "owner": "design",
-      "status": "open"
+      "status": "open",
+      "implementationEvidence": [
+        "design/function-spec-catalog.json"
+      ]
     },
     {
       "id": "REVIEW-23-04",
