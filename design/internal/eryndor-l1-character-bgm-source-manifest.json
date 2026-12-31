@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "kind": "source-reference-manifest",
+  "sourceRepository": "yamadayoshitaka/hai-gin-rpg",
+  "sourceBranch": "dev2",
+  "readOnly": true,
+  "elindor": {
+    "sourcePath": "data/map-studio/chapter-01-eryndor.json",
+    "sourceBlobSha": "299177a6c10927963818394ad31d305d898ad489",
+    "continentId": "eryndor",
+    "extent": {
+      "widthMeters": 2750,
+      "depthMeters": 2200,
+      "radiusKm": [
+        1.375,
+        1.1
+      ]
+    },
+    "tileSizeMeters": 5,
+    "chunkSizeMeters": 80,
+    "maxWalkSlopeDegrees": 35,
+    "authoritativeSourceFiles": [
+      "data/map-studio/chapter-01-eryndor-terrain.json",
+      "data/map-studio/chapter-01-eryndor-map2d.json",
+      "data/map-studio/chapter-01-eryndor-capital-stage.json"
+    ],
+    "nations": [
+      "celestia",
+      "norvein",
+      "valgras",
+      "leandor",
+      "iris",
+      "almarest",
+      "estria"
+    ],
+    "migrationStatus": "source references verified; full coordinate and heightfield data not yet copied; preserve without regenerating from approximate shapes"
+  },
+  "character": {
+    "candidatePaths": [
+      "assets/characters/Knight.glb",
+      "assets/characters/Mage.glb",
+      "assets/characters/Rogue.glb",
+      "assets/characters/Barbarian.glb"
+    ],
+    "status": "source paths verified; rig, skinning, motion, licensing and actual bytes not migrated"
+  },
+  "bgm": {
+    "sourcePath": "data/map-studio/product-bgm.json",
+    "sourceBlobSha": "8a14fbd971c5720dd1b4a154708de7644bd76fa2",
+    "contextMaster": "data/bgm-context-master.json",
+    "contextBlobSha": "2af2cb8dc982acc395552f66c1a0adc4304c2fef",
+    "profileMappings": {
+      "bgm_field": "stock_coast",
+      "bgm_forest": "stock_forest",
+      "bgm_mountain": "stock_snow",
+      "bgm_coast": "stock_coast",
+      "bgm_desert": "stock_desert",
+      "bgm_battle": "stock_battle",
+      "bgm_boss": "stock_siege"
+    },
+    "assetSources": [
+      "battle.ogg",
+      "coast.ogg",
+      "desert.mp3",
+      "forest.ogg",
+      "ruins.ogg",
+      "siege.ogg",
+      "snow.mp3"
+    ],
+    "sourceDirectory": "data/map-studio/product-bgm/",
+    "status": "mapping source verified; audio bytes not copied; source manifest claims CC0, upstream licensing not independently verified"
+  },
+  "newDev": {
+    "baseMasterId": "BASE-ERYNDOR-V1",
+    "layer1PolicyId": "PHYS-BASE-CHARACTER-CONTROLLER-V1",
+    "layer2ProfileId": "EX-12-L2-HD-PROFILE",
+    "layer3": "import only approved registered objects"
+  },
+  "completion": {
+    "layer1Runtime": false,
+    "elindorExactMigration": false,
+    "characterGlbMigration": false,
+    "bgmBinaryMigration": false,
+    "ciVerified": false
+  }
+}
