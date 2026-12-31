@@ -1,8 +1,11 @@
 {
   "schemaVersion": 1,
-  "phase": "file-contract",
+  "phase": "external-design",
   "status": "in_progress",
-  "next": "ファイル契約・索引・カタログの整合性確認後、分割内部設計を確定",
+  "next": "EX-01 世界管理：世界・大陸・ステージ一覧/詳細/編集の個別SVG、遷移、項目・操作・検証仕様を作成",
   "implementation": "not_started",
-  "taskCount": null
+  "taskCount": null,
+  "externalDesign": "control/external-design.json",
+  "externalIndex": "docs/design/external/INDEX.md",
+  "lastEvidenceCommit": "b9f3cabf4eaba7d45bdc2966ad74e5536d3cfc5"
 }
