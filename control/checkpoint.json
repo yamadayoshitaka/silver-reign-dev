@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "phase": "management-foundation",
+  "phase": "external-design",
   "status": "in_progress",
-  "next": "管理CLIの実行検証、更新・履歴・回帰検出実装。外部設計カーソルは保持",
+  "next": "EX-01-WORLD-LIST 外部設計・画面SVG・仕様ID定義",
   "implementation": "not_started",
   "taskCount": null,
   "externalDesign": "control/external-design.json",
@@ -15,5 +15,6 @@
   "nextUnitId": "EX-01-WORLD-LIST",
   "idContract": "docs/design/00-id-contract.md",
   "idContractStatus": "draft",
-  "management": "control/management.json"
+  "management": "control/management.json",
+  "managementVerificationRunId": 53010529286
 }
