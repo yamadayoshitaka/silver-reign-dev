@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 4,
+  "completed": 5,
   "total": 24,
-  "activeStep": 5,
+  "activeStep": 6,
   "approval": "pending",
   "evidence": [
     {
@@ -29,6 +29,12 @@
       "artifact": "design/screens.json + design/external.json + mock/index.html",
       "commit": "d257767cefeb408f7256b66e4a3b8959785f324e",
       "note": "画面24件/6領域のID・要件紐付け、重複なし。メニューから画面一覧を参照可能。全画面は未承認"
+    },
+    {
+      "step": 5,
+      "artifact": "design/navigation.json + design/screens.json + mock/index.html",
+      "commit": "cc6601058a4a5b813040f801bc35b49e5a1f724f",
+      "note": "25画面の導線24本をUIトリガーID付きで設計。操作可能な遷移プレビュー追加。承認・実画面は未完了"
     }
   ],
   "rules": [
