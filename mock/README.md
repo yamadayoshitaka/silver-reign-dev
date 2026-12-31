@@ -11,3 +11,11 @@
 
 ## 公開前確認
 公開対象は mock/ の静的ファイルのみ。実ゲーム資産・設定・認証情報を含めない。
+
+## ステージ3Dテスト（外部設計レビュー用・未承認）
+- URL: https://yamadayoshitaka.github.io/silver-reign-dev/stage-3d.html
+- データ: mock/data/stage-3d.json（架空の世界・大陸・ステージIDと10個の仮オブジェクト）
+- 表示: mock/stage-3d.html + mock/engine/stage-3d.js。Three.js 0.160.1をCDNから読み込み、WebGLで手続き地形・街道・樹木・岩・家・塔を描画。
+- 操作: ドラッグ回転、ホイール/ピンチ拡大縮小、視点リセット。
+- 実ゲーム・マスタ・2D保存・3D生成・公開ラインとは非接続。実GLB・PBR・衝突・音源の品質を証明しない。ネットワーク/WebGL必須。
+- 公開後の実機操作・描画レビュー・承認は未検証。
