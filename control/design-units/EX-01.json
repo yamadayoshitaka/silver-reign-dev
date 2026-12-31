@@ -17,6 +17,11 @@
           "kind": "svg",
           "path": "docs/design/external/mockups/EX-01-world-list.svg",
           "status": "created"
+        },
+        {
+          "kind": "mock",
+          "path": "mock/engine/worlds.js",
+          "status": "created"
         }
       ],
       "checks": {
@@ -89,7 +94,13 @@
       "sectionId": "EX-01",
       "name": "WORLD-DETAIL",
       "status": "planned",
-      "artifacts": [],
+      "artifacts": [
+        {
+          "kind": "mock",
+          "path": "mock/engine/worlds.js",
+          "status": "created"
+        }
+      ],
       "checks": {
         "layout": "pending",
         "fields": "pending",
@@ -106,7 +117,13 @@
       "sectionId": "EX-01",
       "name": "WORLD-EDIT",
       "status": "planned",
-      "artifacts": [],
+      "artifacts": [
+        {
+          "kind": "mock",
+          "path": "mock/engine/worlds.js",
+          "status": "created"
+        }
+      ],
       "checks": {
         "layout": "pending",
         "fields": "pending",
