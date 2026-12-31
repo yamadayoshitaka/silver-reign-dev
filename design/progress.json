@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 16,
+  "completed": 17,
   "total": 24,
-  "activeStep": 17,
+  "activeStep": 18,
   "approval": "pending",
   "evidence": [
     {
@@ -101,6 +101,12 @@
       "artifact": "design/environment.json + design/screens.json + mock/index.html",
       "commit": "daceec2502c83e11ccd290c1400ad9c2c59da244",
       "note": "星環暦360日/6日週/24h/5分、天候4種・季節4種、環境UI5件・例外4件を設計。天候・時刻・季節デモ追加。実描画・保存なし"
+    },
+    {
+      "step": 17,
+      "artifact": "design/generator-quality.json + design/screens.json + mock/index.html",
+      "commit": "575083b0fee93f009a1d18cdd726dfad36820ef9",
+      "note": "3画面・UI15件・操作4件・生成7段階・品質6ゲートを設計。生成/品質の閲覧デモ追加。実生成・CI・実機審査なし"
     }
   ],
   "rules": [
