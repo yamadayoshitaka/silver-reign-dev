@@ -1,0 +1,2 @@
+# 開発管理CLI 初版
+Python 3.10以上、標準ライブラリのみ。DEVルートで python tools/devctl.py validate / status / next / resume / impact ID を実行。snapshot はJSONを標準出力し、regression --baseline PATH で比較。update ID --patch PATH --revision N は単一設計単位の原子的更新、履歴同時保存。ロック残留時は実行中プロセスがないことを確認してから手動削除。自動解除は禁止。テスト python -m unittest discover -s tools -p test_devctl.py。現時点では実行未検証。並列候補は依存条件のみであり、同一成果物の競合判定は未実装。外部設計のカーソルはresumeで再計算する。
