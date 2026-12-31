@@ -5,7 +5,7 @@ export function createEventDispatcher({events,programs,handlers}) {
  return async function dispatch(eventId,payload={}){
   const event=byEvent.get(eventId);if(!event)throw Error("Unknown event ID: "+eventId);
   const program=byProgram.get(event.programId);
-  const handler=handlers?.[program.handlerKey];if(typeof handler!=="function")throw Error("Unregistered handler: "+program.handlerKey);
+  const handler=Object.hasOwn(handlers??{},program.handlerKey)?handlers[program.handlerKey]:null;if(typeof handler!=="function")throw Error("Unregistered handler: "+program.handlerKey);
   return handler({eventId,programId:program.id,parameters:{...program.defaults,...event.parameters},payload});
  };
 }

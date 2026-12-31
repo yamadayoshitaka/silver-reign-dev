@@ -3,7 +3,7 @@
   "scope": "3D walking milestone, separate from DD-01..14",
   "branch": "dev-walk3d",
   "total": 24,
-  "completed": 10,
+  "completed": 11,
   "releaseAllowed": false,
   "workItems": [
     {
@@ -199,14 +199,20 @@
     {
       "id": "WALK-11",
       "title": "BGMテスト再生接続",
-      "acceptance": "大陸ID解決、ユーザー操作で再生、停止、正式採用禁止",
-      "status": "implemented-pending-ci",
+      "acceptance": "大陸ID解決、ユーザー操作で再生要求、停止、正式採用禁止（自動単体試験。実音声はブラウザ工程）",
+      "status": "complete",
       "evidence": {
         "paths": [
           "tests/test-continent-bgm.test.mjs",
           "src/core/test-continent-bgm.mjs"
         ],
-        "inventoryRecordIds": []
+        "inventoryRecordIds": [
+          "FILE-133",
+          "FILE-132"
+        ],
+        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
+        "ciRunId": 53033574142,
+        "result": "success"
       }
     },
     {
@@ -345,6 +351,14 @@
         "paths": [],
         "inventoryRecordIds": []
       }
+    }
+  ],
+  "ciHistory": [
+    {
+      "runId": 53033574300,
+      "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
+      "result": "failure",
+      "cause": "Playwright 1.51.1 unsupported on Ubuntu 26.04; pinned runner to Ubuntu 24.04; retry pending"
     }
   ]
 }

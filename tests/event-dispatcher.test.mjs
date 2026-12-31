@@ -16,3 +16,8 @@ test("invalid references and missing handlers fail closed",async()=>{
  const dispatch=createEventDispatcher({...registry,handlers:{}});
  await assert.rejects(dispatch("EVT-ATTACK-PRESS"),/Unregistered handler/);
 });
+
+test("prototype methods are never trusted program handlers",async()=>{
+ const dispatch=createEventDispatcher({events:[{id:"E",programId:"P"}],programs:[{id:"P",handlerKey:"constructor"}],handlers:{}});
+ await assert.rejects(()=>dispatch("E"),/Unregistered handler/);
+});

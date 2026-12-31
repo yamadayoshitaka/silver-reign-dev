@@ -16,26 +16,33 @@ try{
  await page.route("https://esm.sh/three.core.js",route=>route.fulfill({
   status:200,contentType:"text/javascript",body:readFileSync(join(threeDir,"three.core.js"),"utf8"),headers:{"Access-Control-Allow-Origin":"*"}
  }));
+ await page.addInitScript(()=>{
+ const play=HTMLMediaElement.prototype.play;
+ HTMLMediaElement.prototype.play=function(){return play.call(this).then(value=>{window.__walkBgmPlayback="playing";return value},error=>{window.__walkBgmPlayback=error.message;throw error});};
+ });
  let audioRequested=false;page.on("request",r=>{if(r.url().endsWith("/assets/migration/dev2-character-audio/forest.ogg"))audioRequested=true});
  await page.goto("http://127.0.0.1:8765/prototype/data-driven/walk3d-test.html");
  const viewport=page.locator("#viewport");
  await page.waitForFunction(()=>document.querySelector("#viewport").dataset.grounded==="true",null,{timeout:30000});
  assert.equal(await page.locator("canvas").count(),1);
  assert.equal(await page.locator("[data-ui-master-id]").count(),2);
- const prior=Number(await viewport.getAttribute("data-actor-z"));
  const lever=page.locator('[data-ui-master-id="UI-GAME-LEVER"]');
  const box=await lever.boundingBox();assert.ok(box);
- await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
- await page.mouse.down();await page.mouse.move(box.x+box.width/2,box.y+box.height*0.05);
- await page.waitForFunction(z=>Number(document.querySelector("#viewport").dataset.actorZ)<z-0.2,prior,{timeout:15000});
- await page.mouse.up();
- await page.waitForTimeout(300);
- assert.equal(await viewport.getAttribute("data-grounded"),"true");
- const stopped=Number(await viewport.getAttribute("data-actor-z"));await page.waitForTimeout(350);
- assert.ok(Math.abs(Number(await viewport.getAttribute("data-actor-z"))-stopped)<0.01);
+ for(const [key,sign,dx,dy] of [["actorZ",-1,0,-.45],["actorZ",1,0,.45],["actorX",1,.45,0],["actorX",-1,-.45,0]]){
+  const prior=Number(await viewport.evaluate((el,k)=>el.dataset[k],key));
+  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
+  await page.mouse.move(box.x+box.width*(.5+dx),box.y+box.height*(.5+dy));
+  await page.waitForFunction(({key,prior,sign})=>sign*(Number(document.querySelector("#viewport").dataset[key])-prior)>0.2,{key,prior,sign},{timeout:15000});
+  await page.mouse.up();await page.waitForTimeout(200);
+  assert.equal(await viewport.getAttribute("data-grounded"),"true");
+  const stopped=Number(await viewport.evaluate((el,k)=>el.dataset[k],key));
+  await page.waitForTimeout(300);
+  assert.ok(Math.abs(Number(await viewport.evaluate((el,k)=>el.dataset[k],key))-stopped)<0.01);
+ }
  await page.locator('[data-ui-master-id="UI-GAME-ATTACK"]').click();
  await page.waitForFunction(()=>document.querySelector("#viewport").dataset.attackEvent==="received");
  assert.ok(audioRequested,"expected original continent BGM request after user gesture");
+ await page.waitForFunction(()=>window.__walkBgmPlayback==="playing",null,{timeout:15000});
  assert.deepEqual(pageErrors,[]);
  console.log("E2E PASS: real WebGL canvas, source terrain, lever walk/stop, attack event, BGM request");
 }finally{await browser.close()}
