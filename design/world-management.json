@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "approval": "pending",
+  "requirements": [
+    "REQ-003",
+    "REQ-004"
+  ],
+  "hierarchy": [
+    {
+      "level": "world",
+      "list": "EX-01-WORLD-LIST",
+      "detail": "EX-01-WORLD-DETAIL",
+      "edit": "EX-01-WORLD-EDIT",
+      "parent": null,
+      "child": "continent",
+      "entityId": "WORLD-ID",
+      "name": "世界"
+    },
+    {
+      "level": "continent",
+      "list": "EX-01-CONTINENT-LIST",
+      "detail": "EX-01-CONTINENT-DETAIL",
+      "edit": "EX-01-CONTINENT-EDIT",
+      "parent": "world",
+      "child": "stage",
+      "entityId": "CONTINENT-ID",
+      "name": "大陸"
+    },
+    {
+      "level": "stage",
+      "list": "EX-01-STAGE-LIST",
+      "detail": "EX-01-STAGE-DETAIL",
+      "edit": "EX-01-STAGE-EDIT",
+      "parent": "continent",
+      "child": "map2d",
+      "entityId": "STAGE-ID",
+      "name": "ステージ"
+    }
+  ],
+  "entityRules": {
+    "idStable": true,
+    "parentIdRequiredExceptWorld": true,
+    "stageBelongsToOneContinent": true,
+    "continentBelongsToOneWorld": true,
+    "deleteBehavior": "children-present-block",
+    "nameValidation": "nonempty-trimmed",
+    "persistence": "external-design-only-not-implemented"
+  },
+  "screens": [
+    {
+      "screenId": "EX-01-WORLD-LIST",
+      "functions": [
+        "list",
+        "select"
+      ],
+      "ui": [
+        {
+          "uiId": "EX-01-WORLD-LIST-UI-PNL-LIST",
+          "type": "PNL",
+          "role": "一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-WORLD-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "role": "詳細を開く",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "screenId": "EX-01-WORLD-DETAIL",
+      "functions": [
+        "read",
+        "navigate"
+      ],
+      "ui": [
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-PNL-DETAIL",
+          "type": "PNL",
+          "role": "詳細",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-BTN-EDIT",
+          "type": "BTN",
+          "role": "編集",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS",
+          "type": "BTN",
+          "role": "下位階層",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "screenId": "EX-01-WORLD-EDIT",
+      "functions": [
+        "update",
+        "validate",
+        "save",
+        "cancel"
+      ],
+      "ui": [
+        {
+          "uiId": "EX-01-WORLD-EDIT-UI-INP-NAME",
+          "type": "INP",
+          "role": "名称",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-WORLD-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "role": "保存",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-WORLD-EDIT-UI-BTN-CANCEL",
+          "type": "BTN",
+          "role": "取消",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-WORLD-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "role": "入力エラー",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "screenId": "EX-01-CONTINENT-LIST",
+      "functions": [
+        "list",
+        "select"
+      ],
+      "ui": [
+        {
+          "uiId": "EX-01-CONTINENT-LIST-UI-PNL-LIST",
+          "type": "PNL",
+          "role": "一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "role": "詳細を開く",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "screenId": "EX-01-CONTINENT-DETAIL",
+      "functions": [
+        "read",
+        "navigate"
+      ],
+      "ui": [
+        {
+          "uiId": "EX-01-CONTINENT-DETAIL-UI-PNL-DETAIL",
+          "type": "PNL",
+          "role": "詳細",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT",
+          "type": "BTN",
+          "role": "編集",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES",
+          "type": "BTN",
+          "role": "下位階層",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "screenId": "EX-01-CONTINENT-EDIT",
+      "functions": [
+        "update",
+        "validate",
+        "save",
+        "cancel"
+      ],
+      "ui": [
+        {
+          "uiId": "EX-01-CONTINENT-EDIT-UI-INP-NAME",
+          "type": "INP",
+          "role": "名称",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "role": "保存",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-EDIT-UI-BTN-CANCEL",
+          "type": "BTN",
+          "role": "取消",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "role": "入力エラー",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "screenId": "EX-01-STAGE-LIST",
+      "functions": [
+        "list",
+        "select"
+      ],
+      "ui": [
+        {
+          "uiId": "EX-01-STAGE-LIST-UI-PNL-LIST",
+          "type": "PNL",
+          "role": "一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "role": "詳細を開く",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "screenId": "EX-01-STAGE-DETAIL",
+      "functions": [
+        "read",
+        "navigate"
+      ],
+      "ui": [
+        {
+          "uiId": "EX-01-STAGE-DETAIL-UI-PNL-DETAIL",
+          "type": "PNL",
+          "role": "詳細",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-DETAIL-UI-BTN-EDIT",
+          "type": "BTN",
+          "role": "編集",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D",
+          "type": "BTN",
+          "role": "下位階層",
+          "approval": "pending"
+        }
+      ]
+    },
+    {
+      "screenId": "EX-01-STAGE-EDIT",
+      "functions": [
+        "update",
+        "validate",
+        "save",
+        "cancel"
+      ],
+      "ui": [
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-INP-NAME",
+          "type": "INP",
+          "role": "名称",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "role": "保存",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-BTN-CANCEL",
+          "type": "BTN",
+          "role": "取消",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "role": "入力エラー",
+          "approval": "pending"
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "EX-01-FLOW-HIERARCHY",
+      "path": [
+        "EX-01-WORLD-LIST",
+        "EX-01-WORLD-DETAIL",
+        "EX-01-CONTINENT-LIST",
+        "EX-01-CONTINENT-DETAIL",
+        "EX-01-STAGE-LIST",
+        "EX-01-STAGE-DETAIL",
+        "EX-01-MAP2D-EDIT"
+      ],
+      "approval": "pending"
+    },
+    {
+      "id": "EX-01-FLOW-MAP3D",
+      "path": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW"
+      ],
+      "guard": "saved2D && registeredMasterIds",
+      "approval": "pending"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "EX-01-ERR-NOTFOUND",
+      "behavior": "存在しないIDならエラー表示し一覧へ戻す"
+    },
+    {
+      "id": "EX-01-ERR-UNSAVED",
+      "behavior": "未保存編集の離脱時は確認"
+    },
+    {
+      "id": "EX-01-ERR-PARENT",
+      "behavior": "親ID不整合・削除済みなら操作拒否"
+    },
+    {
+      "id": "EX-01-ERR-MAP3D",
+      "behavior": "2D未保存・未登録マスタなら3D生成不可"
+    }
+  ],
+  "assumptions": [
+    "世界名・大陸名・ステージ名の確定値は未承認",
+    "実データ保存は外部設計承認後に実装"
+  ]
+}
