@@ -1344,11 +1344,13 @@
       "requirementIds": [
         "REQ-008"
       ],
-      "status": "inventory-draft",
+      "status": "generator-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "EX-05-GENERATOR-ACT-QUEUE"
+      ],
       "transitions": [
         {
           "transitionId": "EX-05-GENERATOR-NAV-JOBS",
@@ -1357,7 +1359,40 @@
           "status": "draft"
         }
       ],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "designRef": "design/generator-quality.json",
+      "uiElements": [
+        {
+          "uiId": "EX-05-GENERATOR-UI-SEL-TYPE",
+          "type": "SEL",
+          "label": "生成対象",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-GENERATOR-UI-SEL-MASTER",
+          "type": "SEL",
+          "label": "登録候補マスタ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-GENERATOR-UI-BTN-QUEUE",
+          "type": "BTN",
+          "label": "生成要求",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-GENERATOR-UI-PNL-CONFIG",
+          "type": "PNL",
+          "label": "品質・LOD設定",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-GENERATOR-UI-TXT-STATUS",
+          "type": "TXT",
+          "label": "状態",
+          "approval": "pending"
+        }
+      ]
     },
     {
       "id": "EX-05-JOBS",
@@ -1368,11 +1403,13 @@
       "requirementIds": [
         "REQ-008"
       ],
-      "status": "inventory-draft",
+      "status": "generator-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "EX-05-JOBS-ACT-RETRY"
+      ],
       "transitions": [
         {
           "transitionId": "EX-05-JOBS-NAV-QUALITY",
@@ -1381,7 +1418,40 @@
           "status": "draft"
         }
       ],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "designRef": "design/generator-quality.json",
+      "uiElements": [
+        {
+          "uiId": "EX-05-JOBS-UI-PNL-QUEUE",
+          "type": "PNL",
+          "label": "ジョブ一覧",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-JOBS-UI-SEL-STATE",
+          "type": "SEL",
+          "label": "状態フィルタ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-JOBS-UI-BTN-RETRY",
+          "type": "BTN",
+          "label": "失敗ジョブ再試行",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-JOBS-UI-BTN-QUALITY",
+          "type": "BTN",
+          "label": "品質審査へ",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-JOBS-UI-TXT-LOG",
+          "type": "TXT",
+          "label": "ジョブログ",
+          "approval": "pending"
+        }
+      ]
     },
     {
       "id": "EX-05-QUALITY",
@@ -1392,13 +1462,49 @@
       "requirementIds": [
         "REQ-008"
       ],
-      "status": "inventory-draft",
+      "status": "generator-draft",
       "approval": "pending",
       "mockStatus": "not-built",
       "mock": null,
-      "operations": [],
+      "operations": [
+        "EX-05-QUALITY-ACT-APPROVE",
+        "EX-05-QUALITY-ACT-REJECT"
+      ],
       "transitions": [],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "designRef": "design/generator-quality.json",
+      "uiElements": [
+        {
+          "uiId": "EX-05-QUALITY-UI-PNL-REPORT",
+          "type": "PNL",
+          "label": "品質レポート",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-QUALITY-UI-SEL-CANDIDATE",
+          "type": "SEL",
+          "label": "候補選択",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-QUALITY-UI-BTN-APPROVE",
+          "type": "BTN",
+          "label": "合格判定",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-QUALITY-UI-BTN-REJECT",
+          "type": "BTN",
+          "label": "不合格判定",
+          "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-QUALITY-UI-TXT-STATUS",
+          "type": "TXT",
+          "label": "判定状態",
+          "approval": "pending"
+        }
+      ]
     }
   ],
   "validation": {
