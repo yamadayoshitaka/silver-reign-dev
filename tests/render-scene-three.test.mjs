@@ -32,3 +32,12 @@ test("registered PBR material is applied to loaded GLB meshes",async()=>{
  await renderRegisteredScene({THREE,GLTFLoader,scene,plan:{sourceRevision:1,objects:[{instanceId:"i",geometry:[{assetPath:"assets/models/registered.glb"}],materials:[{id:"M",pbr:{color:"#aabbcc",metalness:0.3,roughness:0.7}}]}]}});
  assert.equal(mesh.material.color,"#aabbcc");assert.equal(mesh.material.metalness,0.3);assert.equal(mesh.material.roughness,0.7);
 });
+
+test("generated PBR resources are disposed exactly once",async()=>{
+ let disposed=0;const mesh={isMesh:true};
+ const THREE={Group:class{constructor(){this.position={set(){}};this.rotation={}}add(){}},MeshStandardMaterial:class{dispose(){disposed++}}};
+ const GLTFLoader=class{load(url,ok){ok({scene:{traverse(fn){fn(mesh)}}})}};
+ const scene={add(){},remove(){}};
+ const handle=await renderRegisteredScene({THREE,GLTFLoader,scene,plan:{sourceRevision:1,objects:[{instanceId:"i",geometry:[{assetPath:"assets/models/registered.glb"}],materials:[{id:"m",pbr:{}}]}]}});
+ handle.dispose();handle.dispose();assert.equal(disposed,1);
+});
