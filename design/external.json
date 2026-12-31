@@ -237,5 +237,12 @@
     "status": "draft",
     "approval": "pending",
     "persistentSaveImplemented": false
+  },
+  "map3d": {
+    "path": "design/map3d.json",
+    "screenId": "EX-01-MAP3D-PREVIEW",
+    "status": "draft",
+    "approval": "pending",
+    "actual3dRendererImplemented": false
   }
 }
