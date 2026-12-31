@@ -51,6 +51,23 @@ try{
  await page.waitForFunction(()=>window.__walkBgmPlayback==="playing",null,{timeout:15000});
  assert.deepEqual(pageErrors,[]);
  console.log("E2E PASS: real WebGL canvas, source terrain, lever walk/stop, attack event, BGM request");
+ // Navigate through the normal menu and saved 2D migration screen, not a direct 3D menu shortcut.
+ await page.goto("http://127.0.0.1:8765/index.html");
+ await page.locator("#EX-00-MENU-UI-BTN-WORLD").click();
+ await page.waitForURL(/mock\/index\.html/);
+ for(const destination of ["EX-01-WORLD-DETAIL","EX-01-CONTINENT-LIST","EX-01-CONTINENT-DETAIL","EX-01-STAGE-LIST","EX-01-STAGE-DETAIL","EX-01-MAP2D-EDIT"]){
+  await page.locator('button').filter({hasText:"次へ: "}).first().waitFor();
+  const edge=destination==="EX-01-WORLD-DETAIL"?"EX-01-WORLD-LIST-UI-BTN-OPEN":destination==="EX-01-CONTINENT-LIST"?"EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS":destination==="EX-01-CONTINENT-DETAIL"?"EX-01-CONTINENT-LIST-UI-BTN-OPEN":destination==="EX-01-STAGE-LIST"?"EX-01-CONTINENT-DETAIL-UI-BTN-STAGES":destination==="EX-01-STAGE-DETAIL"?"EX-01-STAGE-LIST-UI-BTN-OPEN":"EX-01-STAGE-DETAIL-UI-BTN-MAP2D";
+  await page.locator('[id="'+edge+'"]').click();
+ }
+ await page.locator("#EX-01-MAP2D-EDIT-UI-BTN-MIGRATED-3D").waitFor({state:"visible"});
+ await page.waitForFunction(()=>!document.querySelector("#EX-01-MAP2D-EDIT-UI-BTN-MIGRATED-3D").disabled);
+ await page.locator("#EX-01-MAP2D-EDIT-UI-BTN-MIGRATED-3D").click();
+ await page.waitForURL(/walk3d-test\.html\?actor=dev2-inspection/);
+ await page.waitForFunction(()=>document.querySelector("#viewport")?.dataset.grounded==="true",null,{timeout:60000});
+ assert.equal(await page.locator("canvas").count(),1);
+ assert.deepEqual(pageErrors,[]);
+ console.log("E2E PASS: normal menu -> world -> continent -> stage -> migrated 2D -> real walk3d canvas");
  // Explicitly opt into the existing DEV2 inspection model, never the unresolved P245 identity.
  await page.goto("http://127.0.0.1:8765/prototype/data-driven/walk3d-test.html?actor=dev2-inspection");
  await page.waitForFunction(()=>document.querySelector("#viewport").dataset.motionId==="MOT-DEV2-R53-IDLE",null,{timeout:60000});
