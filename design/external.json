@@ -308,7 +308,13 @@
     "path": "design/mock-coverage.json",
     "status": "static-reviewed-not-browser-tested",
     "screenCount": 25,
-    "declaredUiCount": 119,
+    "declaredUiCount": 120,
     "approval": "pending"
+  },
+  "mockConsistency": {
+    "path": "design/mock-consistency-audit.json",
+    "status": "static-consistency-passed",
+    "approval": "pending",
+    "browserRuntimeTested": false
   }
 }
