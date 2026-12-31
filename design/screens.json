@@ -52,7 +52,38 @@
       "mockStatus": "interactive-menu-proposal",
       "mock": "mock/index.html",
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-00-MENU-NAV-01",
+          "to": "EX-01-WORLD-LIST",
+          "triggerUiId": "EX-00-MENU-UI-BTN-01",
+          "status": "draft"
+        },
+        {
+          "transitionId": "EX-00-MENU-NAV-02",
+          "to": "EX-02-OBJECT-LIST",
+          "triggerUiId": "EX-00-MENU-UI-BTN-02",
+          "status": "draft"
+        },
+        {
+          "transitionId": "EX-00-MENU-NAV-03",
+          "to": "EX-03-BUILDING-LIST",
+          "triggerUiId": "EX-00-MENU-UI-BTN-03",
+          "status": "draft"
+        },
+        {
+          "transitionId": "EX-00-MENU-NAV-04",
+          "to": "EX-04-AUDIO-LIST",
+          "triggerUiId": "EX-00-MENU-UI-BTN-04",
+          "status": "draft"
+        },
+        {
+          "transitionId": "EX-00-MENU-NAV-05",
+          "to": "EX-05-GENERATOR",
+          "triggerUiId": "EX-00-MENU-UI-BTN-05",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -70,7 +101,14 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-01-WORLD-LIST-NAV-OPEN",
+          "to": "EX-01-WORLD-DETAIL",
+          "triggerUiId": "EX-01-WORLD-LIST-UI-BTN-OPEN",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -88,7 +126,20 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-01-WORLD-DETAIL-NAV-EDIT",
+          "to": "EX-01-WORLD-EDIT",
+          "triggerUiId": "EX-01-WORLD-DETAIL-UI-BTN-EDIT",
+          "status": "draft"
+        },
+        {
+          "transitionId": "EX-01-WORLD-DETAIL-NAV-CONTINENTS",
+          "to": "EX-01-CONTINENT-LIST",
+          "triggerUiId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -124,7 +175,14 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-01-CONTINENT-LIST-NAV-OPEN",
+          "to": "EX-01-CONTINENT-DETAIL",
+          "triggerUiId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -142,7 +200,20 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-01-CONTINENT-DETAIL-NAV-EDIT",
+          "to": "EX-01-CONTINENT-EDIT",
+          "triggerUiId": "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT",
+          "status": "draft"
+        },
+        {
+          "transitionId": "EX-01-CONTINENT-DETAIL-NAV-STAGES",
+          "to": "EX-01-STAGE-LIST",
+          "triggerUiId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -178,7 +249,14 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-01-STAGE-LIST-NAV-OPEN",
+          "to": "EX-01-STAGE-DETAIL",
+          "triggerUiId": "EX-01-STAGE-LIST-UI-BTN-OPEN",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -196,7 +274,20 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-01-STAGE-DETAIL-NAV-EDIT",
+          "to": "EX-01-STAGE-EDIT",
+          "triggerUiId": "EX-01-STAGE-DETAIL-UI-BTN-EDIT",
+          "status": "draft"
+        },
+        {
+          "transitionId": "EX-01-STAGE-DETAIL-NAV-MAP2D",
+          "to": "EX-01-MAP2D-EDIT",
+          "triggerUiId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -232,7 +323,14 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-01-MAP2D-EDIT-NAV-PREVIEW",
+          "to": "EX-01-MAP3D-PREVIEW",
+          "triggerUiId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -268,7 +366,14 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-02-OBJECT-LIST-NAV-OPEN",
+          "to": "EX-02-OBJECT-DETAIL",
+          "triggerUiId": "EX-02-OBJECT-LIST-UI-BTN-OPEN",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -286,7 +391,20 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-02-OBJECT-DETAIL-NAV-EDIT",
+          "to": "EX-02-OBJECT-EDIT",
+          "triggerUiId": "EX-02-OBJECT-DETAIL-UI-BTN-EDIT",
+          "status": "draft"
+        },
+        {
+          "transitionId": "EX-02-OBJECT-DETAIL-NAV-PARTS",
+          "to": "EX-02-PARTS",
+          "triggerUiId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -339,7 +457,14 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-03-BUILDING-LIST-NAV-EDIT",
+          "to": "EX-03-BUILDING-EDIT",
+          "triggerUiId": "EX-03-BUILDING-LIST-UI-BTN-EDIT",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -356,7 +481,14 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-03-BUILDING-EDIT-NAV-ASSY",
+          "to": "EX-03-ASSY-EDIT",
+          "triggerUiId": "EX-03-BUILDING-EDIT-UI-BTN-ASSY",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -390,7 +522,14 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-04-AUDIO-LIST-NAV-OPEN",
+          "to": "EX-04-AUDIO-DETAIL",
+          "triggerUiId": "EX-04-AUDIO-LIST-UI-BTN-OPEN",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -407,7 +546,14 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-04-AUDIO-DETAIL-NAV-BIND",
+          "to": "EX-04-AUDIO-BIND",
+          "triggerUiId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -441,7 +587,14 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-05-GENERATOR-NAV-JOBS",
+          "to": "EX-05-JOBS",
+          "triggerUiId": "EX-05-GENERATOR-UI-BTN-JOBS",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
@@ -458,7 +611,14 @@
       "mockStatus": "not-built",
       "mock": null,
       "operations": [],
-      "transitions": [],
+      "transitions": [
+        {
+          "transitionId": "EX-05-JOBS-NAV-QUALITY",
+          "to": "EX-05-QUALITY",
+          "triggerUiId": "EX-05-JOBS-UI-BTN-QUALITY",
+          "status": "draft"
+        }
+      ],
       "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
     },
     {
