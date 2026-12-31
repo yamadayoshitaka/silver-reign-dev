@@ -2,29 +2,28 @@
   "schemaVersion": 1,
   "phase": "external-design",
   "status": "in_progress",
-  "next": "EX-01-WORLD-EDIT 外部設計・SVG・仕様ID",
+  "next": "EX-01-CONTINENT-LIST 外部設計・SVG・仕様ID",
   "implementation": "not_started",
   "taskCount": null,
   "externalDesign": "control/external-design.json",
   "externalIndex": "docs/design/external/INDEX.md",
-  "lastEvidenceCommit": "5ff0dbf833078dab15454dd5f8672cfc508f9af8",
+  "lastEvidenceCommit": "3d304375fc765ef8483ada25cae45c634974f76d",
   "designCursor": "control/design-cursor.json",
   "designUnitDirectory": "control/design-units/",
   "designUnitSchema": "schemas/design-unit.schema.json",
   "structuredDesignMigration": "in_progress",
-  "nextUnitId": "EX-01-WORLD-EDIT",
+  "nextUnitId": "EX-01-CONTINENT-LIST",
   "idContract": "docs/design/00-id-contract.md",
   "idContractStatus": "draft",
   "management": "control/management.json",
   "managementVerificationRunId": 53010529286,
   "lastChanges": [
-    "世界詳細SVG・仕様・構造化JSON登録",
-    "確認用モックPages CI成功 run 53012829128"
+    "世界編集SVG・仕様・構造化JSON登録"
   ],
   "unresolved": [
-    "EX-01世界一覧・詳細の描画レビュー・承認未完了",
-    "世界編集ほか7画面未着手",
-    "公開URLのブラウザ実動作未検証"
+    "EX-01世界3画面の描画レビュー・承認未完了",
+    "大陸・ステージ6画面未着手",
+    "公開モック実操作未検証"
   ],
   "verification": "GitHub Pages Actions deploy成功 run 53012829128。モック実操作は未検証"
 }
