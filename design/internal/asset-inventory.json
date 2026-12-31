@@ -564,14 +564,14 @@
     },
     {
       "path": "tests/pages-entry.test.mjs",
-      "blobSha": "7574b7faa7ad140794eddf97a28c2c73cfb16eda",
+      "blobSha": "eeae9cb44ab12504f043f60dd87d46c40bbe4c2d",
       "exists": true,
       "kind": "code",
       "references": [
         "index.html"
       ],
       "verifiedBy": "GitHub create_blob",
-      "contentLength": 1970
+      "contentLength": 3046
     },
     {
       "path": ".github/workflows/pages.yml",
@@ -2094,14 +2094,14 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/pages-entry.test.mjs",
       "exists": true,
-      "blobSha": "7574b7faa7ad140794eddf97a28c2c73cfb16eda",
-      "version": 5,
+      "blobSha": "eeae9cb44ab12504f043f60dd87d46c40bbe4c2d",
+      "version": 6,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1970
+        "contentLength": 3046
       },
       "changeHistory": [
         {
@@ -2123,6 +2123,11 @@
           "date": "2027-01-01",
           "reason": "Open mock destination screen directly from Pages menu deep link",
           "blobSha": "7574b7faa7ad140794eddf97a28c2c73cfb16eda"
+        },
+        {
+          "date": "2027-01-01",
+          "reason": "Assert menu UI IDs, destination screen IDs and navigation graph stay consistent",
+          "blobSha": "eeae9cb44ab12504f043f60dd87d46c40bbe4c2d"
         }
       ]
     },
