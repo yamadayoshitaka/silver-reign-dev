@@ -88,6 +88,22 @@
     {
       "path": "docs/design/external/mockups/EX-00-error.svg",
       "status": "defined"
+    },
+    {
+      "path": "schemas/design-unit.schema.json",
+      "status": "defined"
+    },
+    {
+      "path": "control/design-units/EX-00.json",
+      "status": "defined"
+    },
+    {
+      "path": "control/design-units/EX-01.json",
+      "status": "defined"
+    },
+    {
+      "path": "control/design-cursor.json",
+      "status": "defined"
     }
   ],
   "plannedDirectories": [
