@@ -266,5 +266,12 @@
     "terrainTypes": 16,
     "layerCount": 3,
     "actualRenderingImplemented": false
+  },
+  "characterActions": {
+    "path": "design/characters-actions.json",
+    "status": "draft",
+    "approval": "pending",
+    "actionCount": 14,
+    "realMotionClipsRegistered": 0
   }
 }
