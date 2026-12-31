@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 23,
+  "completed": 24,
   "total": 24,
-  "activeStep": 24,
-  "approval": "pending",
+  "activeStep": null,
+  "approval": "blocked",
   "evidence": [
     {
       "step": 1,
@@ -143,11 +143,21 @@
       "artifact": "design/review-open-issues.json + design/external.json",
       "commit": "4c1da2785ae42f3d11dffe4e1b48ca749e558ba6",
       "note": "未解決事項7件を決定台帳に統合、担当・必要判断・根拠を明記。解決0件、外部設計未承認。工程24で合格判定を偽装しない"
+    },
+    {
+      "step": 24,
+      "artifact": "design/external-design-gate.json + design/external.json",
+      "commit": "19f024add301014dc0f2e41d9cef6649a80269f8",
+      "note": "24工程の判定記録を作成。外部設計受入は不合格（未解決7件、ブラウザ/実機/CI未検証、承認未取得）。内部設計開始は許可しない"
     }
   ],
   "rules": [
     "実コミット・検証証跡がない工程を加算しない",
     "壁打ち→外部設計JSON→操作可能モックを同期",
     "外部設計のユーザー承認を自動で行わない"
-  ]
+  ],
+  "designMilestonesPrepared": 24,
+  "externalDesignApproved": false,
+  "internalDesignAuthorized": false,
+  "openDecisionCount": 7
 }
