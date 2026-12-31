@@ -1,5 +1,5 @@
 """Read-only development graph CLI; Python 3.10+, no dependencies."""
-import argparse, json, re
+import argparse, json, re, hashlib, subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,10 +54,37 @@ def impact(nodes, key):
         if new == seen: return sorted(seen - {key})
         seen = new
 
+def snapshot(nodes, root):
+    result = {}
+    for k,n in sorted(nodes.items()):
+        artifacts = {}
+        for a in n.get("artifacts", []):
+            p = root / a["path"]
+            if p.is_file(): artifacts[a["path"]] = hashlib.sha256(p.read_bytes()).hexdigest()
+        result[k] = {"status":n["status"],"checks":n.get("checks",{}),"artifacts":artifacts,"refs":sorted(refs(n))}
+    return result
+
+def regression(before, after):
+    errors = []
+    rank = {"planned":0,"in_progress":1,"draft":2,"verified":3,"approved":4}
+    for k,n in before.items():
+        if k not in after:
+            errors.append(k+" removed"); continue
+        m = after[k]
+        if rank.get(m["status"],-1)<rank.get(n["status"],-1): errors.append(k+" status regressed")
+        for check,value in n["checks"].items():
+            if value in {"verified","approved"} and m["checks"].get(check) not in {"verified","approved"}: errors.append(k+" check regressed: "+check)
+        for path,digest in n["artifacts"].items():
+            if path not in m["artifacts"]: errors.append(k+" artifact removed: "+path)
+            elif n["status"] in DONE and m["artifacts"][path]!=digest: errors.append(k+" verified artifact changed: "+path)
+        if set(n["refs"])-set(m["refs"]): errors.append(k+" dependency removed")
+    return errors
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["validate","next","impact","status","resume"])
+    p.add_argument("command", choices=["validate","next","impact","status","resume","snapshot","regression"])
     p.add_argument("id", nargs="?")
+    p.add_argument("--baseline", type=Path)
     p.add_argument("--root", type=Path, default=ROOT)
     a = p.parse_args()
     nodes = load(a.root)
@@ -65,6 +92,11 @@ def main():
     if errors:
         print(json.dumps({"errors":errors},ensure_ascii=False)); return 1
     if a.command == "validate": result = {"valid":True,"units":len(nodes)}
+    elif a.command == "snapshot": result = snapshot(nodes,a.root)
+    elif a.command == "regression":
+        if not a.baseline: p.error("--baseline required")
+        result = {"regressions": regression(json.loads(a.baseline.read_text(encoding="utf-8")),snapshot(nodes,a.root))}
+        print(json.dumps(result,ensure_ascii=False,indent=2)); return int(bool(result["regressions"]))
     elif a.command == "next": result = {"ready":ready(nodes)}
     elif a.command == "impact": result = {"affected":impact(nodes,a.id)}
     elif a.command == "status": result = {s:sum(n["status"]==s for n in nodes.values()) for s in sorted({n["status"] for n in nodes.values()})}
