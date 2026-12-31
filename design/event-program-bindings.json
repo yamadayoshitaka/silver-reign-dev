@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "configured-not-ui-integrated",
+  "status": "test-ui-integrated",
   "programs": [
     {
       "id": "PGM-MOVEMENT-ANALOG",
@@ -40,8 +40,10 @@
   ],
   "verification": {
     "runtimeDispatcherImplemented": true,
-    "uiConnected": false,
-    "testsPassed": false,
-    "ciPassed": false
+    "uiConnected": true,
+    "testsPassed": true,
+    "ciPassed": true,
+    "coreCiRunId": 53033748026,
+    "browserCiRunId": 53033748064
   }
 }

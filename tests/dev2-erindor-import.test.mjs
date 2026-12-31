@@ -72,3 +72,21 @@ test("reject corrupt shared corners and unresolved road references",()=>{
   bad2.roads.roads[0].toStageId="MISSING";
   assert.throws(()=>importDev2Erindor(bad2),/invalid road/);
 });
+
+test("actual saved Erindor junction supports four-direction walking without ground penetration", async()=>{
+ const {spawnTerrainActor,stepTerrainActor,terrainSupport}=await import("../src/core/terrain-locomotion.mjs");
+ const runtime=JSON.parse(readFileSync(new URL("../design/walk3d-runtime-masters.json",import.meta.url)));
+ const p=runtime.physicsPolicy;
+ const l=buildTerrainLayer1({baseMaster:runtime.baseMaster,heightfield:imported.heightfield,revision:1,policy:{physicsPolicyId:p.id}});
+ let actor=spawnTerrainActor(l.collider,imported.spawn,p);
+ for(const input of [{x:0,y:-1},{x:0,y:1},{x:1,y:0},{x:-1,y:0}]){
+  const start={...actor};
+  for(let i=0;i<30;i++){
+   actor=stepTerrainActor(l.collider,actor,input,.05,p);
+   assert.ok(actor.grounded);
+   assert.ok(actor.footY>=terrainSupport(l.collider,actor.x,actor.z,p).footY-1e-8);
+  }
+  assert.ok(Math.abs(actor.x-start.x-input.x*4.8)<1e-8);
+  assert.ok(Math.abs(actor.z-start.z-input.y*4.8)<1e-8);
+ }
+});

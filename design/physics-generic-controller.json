@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "design-only-not-implemented",
+  "status": "partial-l1-test-implemented",
   "id": "PHYS-BASE-CHARACTER-CONTROLLER-V1",
   "externalDesignIds": [
     "EX-12-L1",
@@ -57,8 +57,16 @@
   "verification": {
     "implementation": false,
     "automatedTests": false,
-    "ciRunId": null,
-    "deviceVerified": false
+    "ciRunId": 53033748026,
+    "deviceVerified": false,
+    "l1TestImplementation": true,
+    "l1TestAutomated": true,
+    "browserCiRunId": 53033748064,
+    "limitations": [
+      "Conservative square footprint over heightfield, not full capsule-vs-L3 continuous sweep",
+      "Steep uphill blocked; moving platform, full slide, ASSY collider and destruction not implemented",
+      "Android device validation pending"
+    ]
   },
   "releaseGate": "Not complete until implementation, acceptance, CI, and inventory evidence are verified"
 }

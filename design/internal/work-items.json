@@ -15,9 +15,9 @@
       "status": "in-progress",
       "dependsOn": [],
       "evidence": {
-        "commit": "d0bcd20b9ed35b64c94ce05d1b6183c8bc9e395c",
-        "tests": "129/129 Git tracked file paths, SHA and recorded reverse relationships pass; exhaustive external-ID/functional dependency audit remains",
-        "ciRunId": 53033150885,
+        "commit": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "tests": "134/134 tracked files validated; recorded reverse graph and screen IDs pass; exhaustive functional/data dependency audit remains",
+        "ciRunId": 53033748026,
         "inventoryRecordIds": [
           "FILE-013",
           "FILE-055"

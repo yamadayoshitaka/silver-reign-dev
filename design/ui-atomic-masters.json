@@ -65,6 +65,9 @@
     "renderer": true,
     "uiMasterCrud": false,
     "deviceValidated": false,
-    "ciPassed": false
+    "ciPassed": true,
+    "browserTestPassed": true,
+    "coreCiRunId": 53033748026,
+    "browserCiRunId": 53033748064
   }
 }

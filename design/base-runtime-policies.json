@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "design-proposed-not-implemented",
+  "status": "partial-l1-test-runtime",
   "approval": "user-direction-confirmed",
   "externalDesignIds": [
     "EX-12-L1",
@@ -75,5 +75,11 @@
       "Pixel 8a performance and memory benchmark"
     ]
   },
-  "releaseGate": "Design record only; no runtime or quality completion credit"
+  "releaseGate": "Test-only runtime verified; no production approval or HD/L3/Android completion.",
+  "runtimeEvidence": {
+    "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+    "coreCI": 53033748026,
+    "browserCI": 53033748064,
+    "scope": "test L1 terrain, footprint ground physics, event-driven basic pixel ratio/frustum and camera, no L3 collision or HD performance proof"
+  }
 }

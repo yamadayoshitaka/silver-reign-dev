@@ -5,14 +5,14 @@
   "verifiedFiles": [
     {
       "path": "design/internal/work-items.json",
-      "blobSha": "2c2ef0a95917a9411a6aaeeb374b57bdaf358cf0",
+      "blobSha": "40ca5617976e074819efcea6c3e7ff3593f8cdb9",
       "exists": true,
       "kind": "json",
       "references": [
         "design/internal/DATA-ASSET-INVENTORY-SPEC.md"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 8859
+      "contentLength": 8852
     },
     {
       "path": "design/internal/DATA-ASSET-INVENTORY-SPEC.md",
@@ -1084,21 +1084,21 @@
     },
     {
       "path": "design/base-runtime-policies.json",
-      "blobSha": "ac69e7e0f22fab2b58c87d5d2b3205a75544553b",
+      "blobSha": "0a1604264da6c02ec7e9bdba131386e945805b07",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 3554
+      "contentLength": 3861
     },
     {
       "path": "design/event-program-bindings.json",
-      "blobSha": "2f00c40cc427a22c6400e0b397fd64f355bd9521",
+      "blobSha": "56c30195eb996905b6a1390c2cb5dc3b24e3c7f2",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 1237
+      "contentLength": 1291
     },
     {
       "path": "design/gameplay-controls.json",
@@ -1132,7 +1132,7 @@
     },
     {
       "path": "design/internal/walk3d-execution-handoff.json",
-      "blobSha": "188dbf3b78cf2dcb8e1e6908cd5d801abb67e294",
+      "blobSha": "49b49cedf88e08661e2d3259c00051e972cead59",
       "exists": true,
       "kind": "json",
       "references": [
@@ -1142,7 +1142,7 @@
         "design/internal/walk3d-work-items.json"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 2671
+      "contentLength": 2732
     },
     {
       "path": "design/layer2-hd-quality.json",
@@ -1155,23 +1155,23 @@
     },
     {
       "path": "design/physics-generic-controller.json",
-      "blobSha": "8d33dc94b9043af3bdd217dbabd43300609d60db",
+      "blobSha": "22c0bfe823898a9fe15dd8882ca54171d12fb7aa",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 2904
+      "contentLength": 3282
     },
     {
       "path": "design/ui-atomic-masters.json",
-      "blobSha": "63c328ed7a2d929e7282db4980af7784f7a2711a",
+      "blobSha": "d514715fca8f026f55436ab879700e86f9dd2fe2",
       "exists": true,
       "kind": "json",
       "references": [
         "design/event-program-bindings.json"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 2075
+      "contentLength": 2172
     },
     {
       "path": "design/walk3d-runtime-masters.json",
@@ -1304,16 +1304,18 @@
     },
     {
       "path": "tests/dev2-erindor-import.test.mjs",
-      "blobSha": "cd79ff9683a4660bbaebfb9793a94308aea20241",
+      "blobSha": "508497facc13832819dc1a0edbc28b6dfd640341",
       "exists": true,
       "kind": "code",
       "references": [
         "data/migration/dev2-erindor/source-manifest.json",
         "src/core/dev2-erindor-import.mjs",
-        "src/core/terrain-layer1.mjs"
+        "src/core/terrain-layer1.mjs",
+        "design/walk3d-runtime-masters.json",
+        "src/core/terrain-locomotion.mjs"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 3992
+      "contentLength": 4959
     },
     {
       "path": "tests/event-dispatcher.test.mjs",
@@ -1375,18 +1377,18 @@
     },
     {
       "path": ".github/workflows/walk3d-browser-tests.yml",
-      "blobSha": "9b14b7c40250c07e9c82b04cae88ed30a30d37d5",
+      "blobSha": "0fc0ca993d2c6239a3685c656e4b9392d2fbb501",
       "exists": true,
       "kind": "code",
       "references": [
         "tests/walk3d-browser.e2e.mjs"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 1092
+      "contentLength": 1202
     },
     {
       "path": "design/internal/walk3d-work-items.json",
-      "blobSha": "7f17ae58293c25958c3e516b7818fd900aae3318",
+      "blobSha": "b2a732f8f58db4d2452453788419dafa50dcc76a",
       "exists": true,
       "kind": "json",
       "references": [
@@ -1394,7 +1396,7 @@
         "design/internal/work-items.json"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 10571
+      "contentLength": 11496
     },
     {
       "path": "src/core/test-continent-bgm.mjs",
@@ -1450,8 +1452,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/work-items.json",
       "exists": true,
-      "blobSha": "2c2ef0a95917a9411a6aaeeb374b57bdaf358cf0",
-      "version": 2,
+      "blobSha": "40ca5617976e074819efcea6c3e7ff3593f8cdb9",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-002",
@@ -1469,7 +1471,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 8859
+        "contentLength": 8852
       },
       "changeHistory": [
         {
@@ -1483,18 +1485,24 @@
             "result": "success",
             "scope": "inventory hash and suite validation"
           }
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "2c2ef0a95917a9411a6aaeeb374b57bdaf358cf0",
+          "blobSha": "40ca5617976e074819efcea6c3e7ff3593f8cdb9",
+          "previousCiEvidence": {
+            "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+            "runId": 53033748026,
+            "result": "success",
+            "scope": "core inventory and suite validation"
+          }
         }
       ],
-      "ciRunId": 53033574142,
+      "ciRunId": null,
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
-      "testResult": "local-suite-pending-CI",
-      "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
-        "result": "success",
-        "scope": "core inventory and suite validation"
-      }
+      "testResult": "local-suite-pending-CI"
     },
     {
       "assetId": "FILE-002",
@@ -1519,12 +1527,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-003",
@@ -1568,12 +1576,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-004",
@@ -1600,12 +1608,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-005",
@@ -1632,12 +1640,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-006",
@@ -1658,12 +1666,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-007",
@@ -1682,12 +1690,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-008",
@@ -1706,12 +1714,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-009",
@@ -1784,12 +1792,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-010",
@@ -1839,12 +1847,12 @@
         }
       ],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-011",
@@ -1874,12 +1882,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-012",
@@ -1898,12 +1906,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-013",
@@ -1945,12 +1953,12 @@
         }
       ],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-014",
@@ -1984,12 +1992,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-015",
@@ -2023,12 +2031,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-016",
@@ -2073,12 +2081,12 @@
         }
       ],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-017",
@@ -2109,12 +2117,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-018",
@@ -2323,10 +2331,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -2368,12 +2376,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-020",
@@ -2395,12 +2403,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-021",
@@ -2419,12 +2427,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-022",
@@ -2458,12 +2466,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-023",
@@ -2497,12 +2505,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-024",
@@ -2546,12 +2554,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-025",
@@ -2585,12 +2593,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-026",
@@ -2628,12 +2636,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-027",
@@ -2667,12 +2675,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-028",
@@ -2709,12 +2717,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-029",
@@ -2747,12 +2755,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-030",
@@ -2796,12 +2804,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-031",
@@ -2840,12 +2848,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-032",
@@ -2893,12 +2901,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-033",
@@ -2931,12 +2939,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-034",
@@ -2974,12 +2982,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-035",
@@ -3012,12 +3020,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-036",
@@ -3050,12 +3058,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-037",
@@ -3088,12 +3096,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-038",
@@ -3127,12 +3135,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-039",
@@ -3165,12 +3173,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-040",
@@ -3204,12 +3212,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-041",
@@ -3253,12 +3261,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-042",
@@ -3292,12 +3300,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-043",
@@ -3330,12 +3338,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-044",
@@ -3369,12 +3377,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-045",
@@ -3418,12 +3426,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-046",
@@ -3457,12 +3465,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-047",
@@ -3511,12 +3519,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-048",
@@ -3555,12 +3563,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-049",
@@ -3596,12 +3604,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-050",
@@ -3640,12 +3648,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-051",
@@ -3684,12 +3692,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-052",
@@ -3726,12 +3734,12 @@
         }
       ],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-053",
@@ -3789,12 +3797,12 @@
         }
       ],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-054",
@@ -3815,12 +3823,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-055",
@@ -3852,12 +3860,12 @@
       ],
       "blobSha": "ec6ac23c788ad8482353255c7bd69d20ac9ebddf",
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-056",
@@ -3898,12 +3906,12 @@
       ],
       "blobSha": "4cd7c72b97332d591170cc39dca78b6242c0a437",
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-057",
@@ -3922,12 +3930,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-058",
@@ -3946,12 +3954,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-059",
@@ -3973,12 +3981,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-060",
@@ -4003,12 +4011,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-061",
@@ -4027,12 +4035,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-062",
@@ -4053,12 +4061,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-063",
@@ -4079,12 +4087,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-064",
@@ -4103,12 +4111,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-065",
@@ -4127,12 +4135,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-066",
@@ -4151,12 +4159,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-067",
@@ -4175,12 +4183,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-068",
@@ -4199,12 +4207,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-069",
@@ -4223,12 +4231,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-070",
@@ -4247,12 +4255,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-071",
@@ -4273,12 +4281,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-072",
@@ -4297,12 +4305,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-073",
@@ -4321,12 +4329,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-074",
@@ -4345,12 +4353,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-075",
@@ -4369,12 +4377,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-076",
@@ -4393,12 +4401,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-077",
@@ -4417,12 +4425,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-078",
@@ -4441,12 +4449,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-079",
@@ -4465,12 +4473,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-080",
@@ -4489,12 +4497,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-081",
@@ -4513,12 +4521,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-082",
@@ -4537,12 +4545,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-083",
@@ -4561,12 +4569,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-084",
@@ -4585,12 +4593,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-085",
@@ -4611,12 +4619,12 @@
       },
       "changeHistory": [],
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       },
-      "ciRunId": 53033574142
+      "ciRunId": 53033748026
     },
     {
       "assetId": "FILE-086",
@@ -4661,8 +4669,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -4710,8 +4718,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -4759,8 +4767,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -4875,10 +4883,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -4926,8 +4934,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -4975,8 +4983,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5024,8 +5032,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5073,8 +5081,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5122,8 +5130,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5171,8 +5179,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5220,8 +5228,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5269,8 +5277,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5323,8 +5331,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5377,8 +5385,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5431,8 +5439,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5485,8 +5493,8 @@
       "testResult": "source-byte-hash-verified",
       "ciRunId": null,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5561,10 +5569,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5656,12 +5664,18 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
+      },
+      "browserCiEvidence": {
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748064,
+        "result": "success",
+        "scope": "test-only WebGL, four-way walk/stop, attack event and BGM playback"
       }
     },
     {
@@ -5670,8 +5684,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/base-runtime-policies.json",
       "exists": true,
-      "blobSha": "ac69e7e0f22fab2b58c87d5d2b3205a75544553b",
-      "version": 1,
+      "blobSha": "0a1604264da6c02ec7e9bdba131386e945805b07",
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -5686,25 +5700,31 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3554
+        "contentLength": 3861
       },
       "changeHistory": [
         {
           "event": "registered-existing-or-new-file",
           "date": "2027-01-01",
           "blobSha": "ac69e7e0f22fab2b58c87d5d2b3205a75544553b"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "ac69e7e0f22fab2b58c87d5d2b3205a75544553b",
+          "blobSha": "0a1604264da6c02ec7e9bdba131386e945805b07",
+          "previousCiEvidence": {
+            "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+            "runId": 53033748026,
+            "result": "success",
+            "scope": "core inventory and suite validation"
+          }
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
-      "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
-        "result": "success",
-        "scope": "core inventory and suite validation"
-      }
+      "ciRunId": null
     },
     {
       "assetId": "FILE-105",
@@ -5712,8 +5732,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/event-program-bindings.json",
       "exists": true,
-      "blobSha": "2f00c40cc427a22c6400e0b397fd64f355bd9521",
-      "version": 1,
+      "blobSha": "56c30195eb996905b6a1390c2cb5dc3b24e3c7f2",
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -5738,25 +5758,31 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1237
+        "contentLength": 1291
       },
       "changeHistory": [
         {
           "event": "registered-existing-or-new-file",
           "date": "2027-01-01",
           "blobSha": "2f00c40cc427a22c6400e0b397fd64f355bd9521"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "2f00c40cc427a22c6400e0b397fd64f355bd9521",
+          "blobSha": "56c30195eb996905b6a1390c2cb5dc3b24e3c7f2",
+          "previousCiEvidence": {
+            "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+            "runId": 53033748026,
+            "result": "success",
+            "scope": "core inventory and suite validation"
+          }
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
-      "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
-        "result": "success",
-        "scope": "core inventory and suite validation"
-      }
+      "ciRunId": null
     },
     {
       "assetId": "FILE-106",
@@ -5785,10 +5811,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5821,10 +5847,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5874,10 +5900,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -5888,8 +5914,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/walk3d-execution-handoff.json",
       "exists": true,
-      "blobSha": "188dbf3b78cf2dcb8e1e6908cd5d801abb67e294",
-      "version": 3,
+      "blobSha": "49b49cedf88e08661e2d3259c00051e972cead59",
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-103",
@@ -5925,7 +5951,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2671
+        "contentLength": 2732
       },
       "changeHistory": [
         {
@@ -5953,6 +5979,18 @@
           "previousCiEvidence": {
             "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
             "runId": 53033574142,
+            "result": "success",
+            "scope": "core inventory and suite validation"
+          }
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "188dbf3b78cf2dcb8e1e6908cd5d801abb67e294",
+          "blobSha": "49b49cedf88e08661e2d3259c00051e972cead59",
+          "previousCiEvidence": {
+            "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+            "runId": 53033748026,
             "result": "success",
             "scope": "core inventory and suite validation"
           }
@@ -5991,10 +6029,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -6005,8 +6043,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/physics-generic-controller.json",
       "exists": true,
-      "blobSha": "8d33dc94b9043af3bdd217dbabd43300609d60db",
-      "version": 1,
+      "blobSha": "22c0bfe823898a9fe15dd8882ca54171d12fb7aa",
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -6021,25 +6059,31 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2904
+        "contentLength": 3282
       },
       "changeHistory": [
         {
           "event": "registered-existing-or-new-file",
           "date": "2027-01-01",
           "blobSha": "8d33dc94b9043af3bdd217dbabd43300609d60db"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "8d33dc94b9043af3bdd217dbabd43300609d60db",
+          "blobSha": "22c0bfe823898a9fe15dd8882ca54171d12fb7aa",
+          "previousCiEvidence": {
+            "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+            "runId": 53033748026,
+            "result": "success",
+            "scope": "core inventory and suite validation"
+          }
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
-      "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
-        "result": "success",
-        "scope": "core inventory and suite validation"
-      }
+      "ciRunId": null
     },
     {
       "assetId": "FILE-112",
@@ -6047,8 +6091,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/ui-atomic-masters.json",
       "exists": true,
-      "blobSha": "63c328ed7a2d929e7282db4980af7784f7a2711a",
-      "version": 1,
+      "blobSha": "d514715fca8f026f55436ab879700e86f9dd2fe2",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-105",
@@ -6073,25 +6117,31 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2075
+        "contentLength": 2172
       },
       "changeHistory": [
         {
           "event": "registered-existing-or-new-file",
           "date": "2027-01-01",
           "blobSha": "63c328ed7a2d929e7282db4980af7784f7a2711a"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "63c328ed7a2d929e7282db4980af7784f7a2711a",
+          "blobSha": "d514715fca8f026f55436ab879700e86f9dd2fe2",
+          "previousCiEvidence": {
+            "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+            "runId": 53033748026,
+            "result": "success",
+            "scope": "core inventory and suite validation"
+          }
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
-      "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
-        "result": "success",
-        "scope": "core inventory and suite validation"
-      }
+      "ciRunId": null
     },
     {
       "assetId": "FILE-113",
@@ -6138,6 +6188,11 @@
           "targetId": "FILE-128",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-124",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -6170,10 +6225,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -6255,12 +6310,18 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
+      },
+      "browserCiEvidence": {
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748064,
+        "result": "success",
+        "scope": "test-only WebGL, four-way walk/stop, attack event and BGM playback"
       }
     },
     {
@@ -6313,10 +6374,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -6377,7 +6438,13 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": null
+      "ciRunId": 53033748026,
+      "ciEvidence": {
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
+        "result": "success",
+        "scope": "core inventory and suite validation"
+      }
     },
     {
       "assetId": "FILE-117",
@@ -6443,10 +6510,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -6476,6 +6543,11 @@
           "targetId": "FILE-128",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-124",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -6496,10 +6568,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -6563,12 +6635,18 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
+      },
+      "browserCiEvidence": {
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748064,
+        "result": "success",
+        "scope": "test-only WebGL, four-way walk/stop, attack event and BGM playback"
       }
     },
     {
@@ -6609,10 +6687,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -6694,12 +6772,18 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
+      },
+      "browserCiEvidence": {
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748064,
+        "result": "success",
+        "scope": "test-only WebGL, four-way walk/stop, attack event and BGM playback"
       }
     },
     {
@@ -6741,10 +6825,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -6789,10 +6873,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -6803,8 +6887,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/dev2-erindor-import.test.mjs",
       "exists": true,
-      "blobSha": "cd79ff9683a4660bbaebfb9793a94308aea20241",
-      "version": 1,
+      "blobSha": "508497facc13832819dc1a0edbc28b6dfd640341",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-102",
@@ -6818,6 +6902,16 @@
         },
         {
           "targetId": "FILE-117",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-113",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-118",
           "relation": "references-file",
           "required": true
         }
@@ -6835,25 +6929,31 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3992
+        "contentLength": 4959
       },
       "changeHistory": [
         {
           "event": "registered-existing-or-new-file",
           "date": "2027-01-01",
           "blobSha": "cd79ff9683a4660bbaebfb9793a94308aea20241"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "cd79ff9683a4660bbaebfb9793a94308aea20241",
+          "blobSha": "508497facc13832819dc1a0edbc28b6dfd640341",
+          "previousCiEvidence": {
+            "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+            "runId": 53033748026,
+            "result": "success",
+            "scope": "core inventory and suite validation"
+          }
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
-      "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
-        "result": "success",
-        "scope": "core inventory and suite validation"
-      }
+      "ciRunId": null
     },
     {
       "assetId": "FILE-125",
@@ -6907,7 +7007,13 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": null
+      "ciRunId": 53033748026,
+      "ciEvidence": {
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
+        "result": "success",
+        "scope": "core inventory and suite validation"
+      }
     },
     {
       "assetId": "FILE-126",
@@ -6948,10 +7054,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -6996,10 +7102,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -7054,10 +7160,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -7107,10 +7213,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -7121,8 +7227,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/walk3d-browser-tests.yml",
       "exists": true,
-      "blobSha": "9b14b7c40250c07e9c82b04cae88ed30a30d37d5",
-      "version": 2,
+      "blobSha": "0fc0ca993d2c6239a3685c656e4b9392d2fbb501",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-134",
@@ -7137,7 +7243,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1092
+        "contentLength": 1202
       },
       "changeHistory": [
         {
@@ -7156,6 +7262,18 @@
             "result": "success",
             "scope": "core inventory and suite validation"
           }
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "9b14b7c40250c07e9c82b04cae88ed30a30d37d5",
+          "blobSha": "0fc0ca993d2c6239a3685c656e4b9392d2fbb501",
+          "previousCiEvidence": {
+            "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+            "runId": 53033748026,
+            "result": "success",
+            "scope": "core inventory and suite validation"
+          }
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -7169,8 +7287,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/walk3d-work-items.json",
       "exists": true,
-      "blobSha": "7f17ae58293c25958c3e516b7818fd900aae3318",
-      "version": 2,
+      "blobSha": "b2a732f8f58db4d2452453788419dafa50dcc76a",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-109",
@@ -7196,7 +7314,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 10571
+        "contentLength": 11496
       },
       "changeHistory": [
         {
@@ -7212,6 +7330,18 @@
           "previousCiEvidence": {
             "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
             "runId": 53033574142,
+            "result": "success",
+            "scope": "core inventory and suite validation"
+          }
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "7f17ae58293c25958c3e516b7818fd900aae3318",
+          "blobSha": "b2a732f8f58db4d2452453788419dafa50dcc76a",
+          "previousCiEvidence": {
+            "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+            "runId": 53033748026,
             "result": "success",
             "scope": "core inventory and suite validation"
           }
@@ -7262,12 +7392,18 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
+      },
+      "browserCiEvidence": {
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748064,
+        "result": "success",
+        "scope": "test-only WebGL, four-way walk/stop, attack event and BGM playback"
       }
     },
     {
@@ -7315,10 +7451,10 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": 53033574142,
+      "ciRunId": 53033748026,
       "ciEvidence": {
-        "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-        "runId": 53033574142,
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
         "result": "success",
         "scope": "core inventory and suite validation"
       }
@@ -7375,7 +7511,19 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
       "testResult": "local-suite-pending-CI",
-      "ciRunId": null
+      "ciRunId": 53033748026,
+      "ciEvidence": {
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748026,
+        "result": "success",
+        "scope": "core inventory and suite validation"
+      },
+      "browserCiEvidence": {
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "runId": 53033748064,
+        "result": "success",
+        "scope": "test-only WebGL, four-way walk/stop, attack event and BGM playback"
+      }
     }
   ]
 }

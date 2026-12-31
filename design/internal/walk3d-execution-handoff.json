@@ -5,7 +5,7 @@
   "status": "executing-test-branch",
   "scope": "3D terrain display and character walking",
   "estimatedWorkItems": 24,
-  "completedWorkItems": 11,
+  "completedWorkItems": 13,
   "executionPolicy": {
     "trigger": "User explicitly says つ or asks to execute",
     "noWorkUntilTriggered": true,
@@ -57,11 +57,13 @@
     "src/core/terrain-layer1.mjs",
     "src/core/event-dispatcher.mjs"
   ],
-  "notes": "Implementation and source migration candidates on dev-walk3d; no completion until CI and ledger evidence. Formal character and L2/L3 approval remain pending.",
+  "notes": "Test-only L1 actual Chromium walking verified. P245 exact model, skinned clips, L2 HD and L3 collisions not approved or completed. No production release.",
   "workItemLedger": "design/internal/walk3d-work-items.json",
   "lastVerifiedCI": {
-    "runId": 53033574142,
-    "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
-    "result": "success"
+    "runId": 53033748026,
+    "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+    "result": "success",
+    "browserRunId": 53033748064,
+    "browserResult": "success"
   }
 }

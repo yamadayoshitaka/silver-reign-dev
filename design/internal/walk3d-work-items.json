@@ -3,7 +3,7 @@
   "scope": "3D walking milestone, separate from DD-01..14",
   "branch": "dev-walk3d",
   "total": 24,
-  "completed": 11,
+  "completed": 13,
   "releaseAllowed": false,
   "workItems": [
     {
@@ -22,7 +22,13 @@
         ],
         "commitSha": "d0bcd20b9ed35b64c94ce05d1b6183c8bc9e395c",
         "ciRunId": 53033150885,
-        "result": "success"
+        "result": "success",
+        "latestCoverage": {
+          "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+          "ciRunId": 53033748026,
+          "registered": 134,
+          "scope": 134
+        }
       }
     },
     {
@@ -212,34 +218,49 @@
         ],
         "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
         "ciRunId": 53033574142,
-        "result": "success"
+        "result": "success",
+        "browserVerification": {
+          "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+          "ciRunId": 53033748064,
+          "result": "success",
+          "scope": "actual browser play promise resolved on gesture"
+        }
       }
     },
     {
       "id": "WALK-12",
       "title": "第1層実WebGL表示",
       "acceptance": "実ブラウザで描画、保存スナップショット読み込み",
-      "status": "implemented-pending-browser",
+      "status": "complete",
       "evidence": {
         "paths": [
           "tests/walk3d-browser.e2e.mjs",
           "prototype/data-driven/walk3d-test.html"
         ],
         "inventoryRecordIds": [
+          "FILE-134",
           "FILE-114"
-        ]
+        ],
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "ciRunId": 53033748064,
+        "result": "success"
       }
     },
     {
       "id": "WALK-13",
       "title": "実ブラウザ歩行・停止・攻撃イベント",
       "acceptance": "レバー上下左右、解除停止、攻撃イベント実操作",
-      "status": "implemented-pending-browser",
+      "status": "complete",
       "evidence": {
         "paths": [
           "tests/walk3d-browser.e2e.mjs"
         ],
-        "inventoryRecordIds": []
+        "inventoryRecordIds": [
+          "FILE-134"
+        ],
+        "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+        "ciRunId": 53033748064,
+        "result": "success"
       }
     },
     {
@@ -359,6 +380,12 @@
       "commitSha": "7ccfd1918fe7996753fb7c7dc74d74b8808ad314",
       "result": "failure",
       "cause": "Playwright 1.51.1 unsupported on Ubuntu 26.04; pinned runner to Ubuntu 24.04; retry pending"
+    },
+    {
+      "runId": 53033748064,
+      "commitSha": "e69b80aae8c80abfd0ba127e07619f1e5bfb8ade",
+      "result": "success",
+      "scope": "real Chromium WebGL, four directions, stop, attack event and BGM playback"
     }
   ]
 }
