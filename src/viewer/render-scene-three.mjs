@@ -10,6 +10,7 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
  try{
   for(const object of plan.objects??[]){
    const root=new THREE.Group();
+   created.push(root);
    root.name=object.instanceId;
    const transform=object.transform??{};
    root.position.set(transform.x??0,transform.elevation??transform.y??0,transform.z??0);
@@ -32,7 +33,6 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
     root.add(gltf.scene);
    }
    scene.add(root);
-   created.push(root);
   }
   let disposed=false;
   return {sourceRevision:plan.sourceRevision,instances:created,dispose(){
