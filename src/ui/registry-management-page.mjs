@@ -6,11 +6,12 @@ export async function mountRegistryManagementPage({document,container,schema,sto
  const root=document.createElement("section"),status=document.createElement("p"),list=document.createElement("div"),editor=document.createElement("div"),review=document.createElement("div");
  root.appendChild(status);
  if(store.exportSnapshot&&store.importSnapshot){
-  const transfer=document.createElement("section"),data=document.createElement("textarea"),exportButton=document.createElement("button"),importButton=document.createElement("button");
+  const transfer=document.createElement("section"),data=document.createElement("textarea"),exportButton=document.createElement("button"),importButton=document.createElement("button"),approval=document.createElement("input"),approvalLabel=document.createElement("label"),backup=document.createElement("textarea");
+  approval.type="checkbox";approvalLabel.textContent="既存のローカル台帳を置き換えることを承認する";approvalLabel.appendChild(approval);backup.readOnly=true;backup.rows=4;backup.placeholder="置換前の自動バックアップ";
   data.placeholder="マスタ台帳JSONのバックアップ / 復元";data.rows=8;
   exportButton.type="button";exportButton.textContent="JSONを書き出す";exportButton.addEventListener("click",async()=>{try{data.value=await store.exportSnapshot();status.textContent="JSONを書き出しました"}catch(error){status.textContent=error.message}});
-  importButton.type="button";importButton.textContent="JSONを読み込む（既存台帳を置換）";importButton.addEventListener("click",async()=>{try{await store.importSnapshot(data.value);await refresh();status.textContent="JSONを読み込みました"}catch(error){status.textContent=error.message}});
-  transfer.appendChild(data);transfer.appendChild(exportButton);transfer.appendChild(importButton);root.appendChild(transfer);
+  importButton.type="button";importButton.textContent="JSONを読み込む（既存台帳を置換）";importButton.addEventListener("click",async()=>{try{if(!approval.checked)throw Error("既存台帳の置換には明示的な承認が必要です");const before=await store.exportSnapshot();await store.importSnapshot(data.value);backup.value=before;approval.checked=false;await refresh();status.textContent="JSONを読み込みました。置換前のバックアップを保持しています"}catch(error){status.textContent=error.message}});
+  transfer.appendChild(data);transfer.appendChild(exportButton);transfer.appendChild(approvalLabel);transfer.appendChild(importButton);transfer.appendChild(backup);root.appendChild(transfer);
  }
  root.appendChild(list);root.appendChild(editor);root.appendChild(review);container.appendChild(root);
  const clear=node=>{while(node.firstChild)node.removeChild(node.firstChild)};
