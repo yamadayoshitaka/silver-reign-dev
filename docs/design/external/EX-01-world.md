@@ -27,3 +27,21 @@ flowchart TD
 ```
 検証：空一覧、検索一致/不一致、ページ境界、権限不足、取得失敗、選択ID引継ぎ。実描画・承認は未実施。
 残り8画面は未着手。
+## EX-01-WORLD-DETAIL 世界詳細（初稿）
+![世界詳細](mockups/EX-01-world-detail.svg)
+EX-01-WORLD-LISTから世界IDを受け取る。取得・権限判定は共通サービス経由。表示専用画面で直接更新しない。
+|仕様ID|項目・操作|仕様|
+|---|---|---|
+|EX-01-WORLD-DETAIL-UI-ID|世界ID|不変、読取専用|
+|EX-01-WORLD-DETAIL-UI-NAME|世界名|読取専用|
+|EX-01-WORLD-DETAIL-UI-REVISION|版|楽観ロック用版を表示|
+|EX-01-WORLD-DETAIL-UI-DESCRIPTION|説明|未設定は空欄表示|
+|EX-01-WORLD-DETAIL-UI-CONTINENTS|所属大陸|大陸ID・名称・配置状態を参照表示|
+|EX-01-WORLD-DETAIL-UI-HISTORY|履歴・依存|変更履歴と参照先を表示|
+|EX-01-WORLD-DETAIL-TR-BACK|戻る|検索条件を維持して一覧へ|
+|EX-01-WORLD-DETAIL-TR-EDIT|編集|編集権限確認後に世界ID・版を引継ぐ|
+|EX-01-WORLD-DETAIL-TR-CONTINENTS|大陸一覧|世界IDで絞り込み|
+|EX-01-WORLD-DETAIL-TR-DELETE|削除確認|参照先があれば削除禁止、確認画面で影響を表示|
+|EX-01-WORLD-DETAIL-SP-NOTFOUND-001|対象なし|削除済み・不正IDを区別して一覧へ戻す|
+|EX-01-WORLD-DETAIL-SP-ERROR-001|読込失敗|再試行可能、編集不可|
+検証：既存/不正ID、権限、履歴なし、参照あり削除、スマホ幅、検索条件維持。画面描画と承認は未検証。
