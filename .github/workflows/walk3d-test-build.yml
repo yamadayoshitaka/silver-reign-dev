@@ -1,0 +1,32 @@
+name: Isolated Android walk3d test package
+on:
+  push:
+    branches: [dev-walk3d]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/dev-walk3d'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify navigation and source inventory
+        run: |
+          node --test tests/pages-entry.test.mjs
+          node scripts/audit-internal-inventory.mjs
+      - name: Assemble read-only test site
+        run: |
+          mkdir -p "$RUNNER_TEMP/walk3d-test"
+          cp -a index.html mock prototype src data assets design "$RUNNER_TEMP/walk3d-test/"
+          printf 'SILVER REIGN / dev-walk3d / isolated test build / %s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/walk3d-test/TEST-BUILD.txt"
+      - name: Upload test package without production deployment
+        uses: actions/upload-artifact@v4
+        with:
+          name: silver-reign-walk3d-test
+          path: ${{ runner.temp }}/walk3d-test
+          retention-days: 7
