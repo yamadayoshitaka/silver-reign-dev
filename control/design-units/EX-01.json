@@ -6,18 +6,83 @@
       "id": "EX-01-WORLD-LIST",
       "sectionId": "EX-01",
       "name": "WORLD-LIST",
-      "status": "planned",
-      "artifacts": [],
+      "status": "draft",
+      "artifacts": [
+        {
+          "kind": "markdown",
+          "path": "docs/design/external/EX-01-world.md",
+          "status": "draft"
+        },
+        {
+          "kind": "svg",
+          "path": "docs/design/external/mockups/EX-01-world-list.svg",
+          "status": "created"
+        }
+      ],
       "checks": {
-        "layout": "pending",
-        "fields": "pending",
-        "operations": "pending",
-        "transitions": "pending",
-        "validation": "pending",
+        "layout": "draft",
+        "fields": "draft",
+        "operations": "draft",
+        "transitions": "draft",
+        "validation": "draft",
         "renderReview": "pending",
         "approval": "pending"
       },
-      "dependencies": []
+      "dependencies": [
+        "EX-00-LIST"
+      ],
+      "layout": {
+        "desktop": "table",
+        "mobile": "stacked",
+        "sourceIds": [
+          "EX-00-LIST"
+        ]
+      },
+      "fields": [
+        {
+          "id": "EX-01-WORLD-LIST-UI-ID"
+        },
+        {
+          "id": "EX-01-WORLD-LIST-UI-NAME"
+        },
+        {
+          "id": "EX-01-WORLD-LIST-UI-REVISION"
+        },
+        {
+          "id": "EX-01-WORLD-LIST-UI-COUNT"
+        }
+      ],
+      "operations": [
+        {
+          "id": "EX-01-WORLD-LIST-FN-SEARCH-SP-INPUT-001",
+          "rule": "ID・名称部分一致、空欄全件"
+        },
+        {
+          "id": "EX-01-WORLD-LIST-FN-PAGE-SP-NAV-001",
+          "rule": "検索変更時先頭、件数設定化"
+        }
+      ],
+      "transitions": [
+        {
+          "id": "EX-01-WORLD-LIST-TR-DETAIL",
+          "targetId": "EX-01-WORLD-DETAIL"
+        },
+        {
+          "id": "EX-01-WORLD-LIST-TR-CREATE",
+          "targetId": "EX-01-WORLD-EDIT"
+        }
+      ],
+      "validation": [
+        {
+          "id": "EX-01-WORLD-LIST-SP-ERROR-001",
+          "rule": "取得失敗と0件を区別"
+        },
+        {
+          "id": "EX-01-WORLD-LIST-SP-AUTH-001",
+          "rule": "共通権限確認"
+        }
+      ],
+      "evidenceCommit": "550d213253c550e6e40ba38583ad1f3184041c9d"
     },
     {
       "id": "EX-01-WORLD-DETAIL",
