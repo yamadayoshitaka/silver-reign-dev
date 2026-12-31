@@ -10,7 +10,7 @@ export function createRegistryController({document,schema,store,container,onChan
    if(record&&submittedId!==record.id)throw Error("record ID cannot change");
    const op=record?{type:"update",id:record.id,expectedVersion:record.version,patch}:{type:"create",record:input};
    const result=await store.apply(op);onChange({ok:true,result})
-   catch(error){onChange({ok:false,error})}
+   }catch(error){onChange({ok:false,error})}
   }});
   container.appendChild(form.element);
   return form;
