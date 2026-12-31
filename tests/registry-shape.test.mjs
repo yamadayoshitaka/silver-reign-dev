@@ -8,3 +8,9 @@ test("stage instance missing stage ID rejected",()=>{const {stageId,...bad}=inst
 test("stage instance requires actual master reference",()=>assert.throws(()=>transact(state,{type:"create",record:{...instance,references:[]}}),{code:"MISSING_MASTER_REFERENCE"}));
 test("invalid coordinates rejected",()=>assert.throws(()=>transact(state,{type:"create",record:{...instance,transform:{x:Infinity,y:0,z:0}}}),{code:"INVALID_TRANSFORM"}));
 test("geometry requires real path field",()=>assert.throws(()=>transact(state,{type:"create",record:{id:"G",kind:"geometry",references:[]}}),{code:"INVALID_ASSET_PATH"}));
+
+test("future master version rejected",()=>assert.throws(()=>transact(state,{type:"create",record:{...instance,masterVersion:99}}),{code:"FUTURE_MASTER_VERSION"}));
+test("instance cannot reference another stage instance as master",()=>{
+ const s=transact(state,{type:"create",record:instance}).state;
+ assert.throws(()=>transact(s,{type:"create",record:{...instance,id:"INSTANCE-2",masterId:"INSTANCE",references:[{targetId:"INSTANCE",required:true}]}}),{code:"INVALID_INSTANCE_MASTER"});
+});
