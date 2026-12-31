@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 13,
+  "completed": 14,
   "total": 24,
-  "activeStep": 14,
+  "activeStep": 15,
   "approval": "pending",
   "evidence": [
     {
@@ -83,6 +83,12 @@
       "artifact": "design/characters-actions.json + design/screens.json + mock/index.html",
       "commit": "8ffc9f80d4e2b0f81cb58c3ab233ca838377a0b4",
       "note": "人物骨格・モーション・アクション14種、状態遷移9件、UI3件を設計。実クリップ未登録の閲覧モック追加。人物・モーション実装なし"
+    },
+    {
+      "step": 14,
+      "artifact": "design/audio.json + design/screens.json + mock/index.html",
+      "commit": "742fc43185a43cb23d815c06f04dcf366d4c8ca1",
+      "note": "音源3画面・UI14件・紐付け4種・例外5件を設計。音源検索と再生不可状態のモック追加。実音源再生・永続保存なし"
     }
   ],
   "rules": [
