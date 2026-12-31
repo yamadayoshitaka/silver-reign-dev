@@ -13,7 +13,7 @@ test("actual persistent CRUD: material -> object -> stage instance, update and d
   await db.apply({type:"create",record:{id:"MAT-STONE",kind:"material",name:"stone",references:[]}});
   await db.apply({type:"create",record:{id:"MAT-WOOD",kind:"material",name:"wood",references:[]}});
   await db.apply({type:"create",record:{id:"OBJ-TREE",kind:"object",name:"tree",references:[{targetId:"MAT-WOOD",required:true}]}});
-  await db.apply({type:"create",record:{id:"INST-TREE-001",kind:"stage-instance",x:1,z:2,references:[{targetId:"OBJ-TREE",required:true}]}});
+  await db.apply({type:"create",record:{id:"INST-TREE-001",kind:"stage-instance",stageId:"STAGE-001",masterId:"OBJ-TREE",masterVersion:1,transform:{x:1,y:0,z:2},x:1,z:2,references:[{targetId:"OBJ-TREE",required:true}]}});
   assert.equal(inspectDelete(await db.read(),"OBJ-TREE").tier,2);
   await assert.rejects(db.apply({type:"delete",id:"OBJ-TREE",expectedVersion:1}),{code:"DEPENDENCY_CONFIRM_REQUIRED"});
   await db.apply({type:"update",id:"INST-TREE-001",expectedVersion:1,patch:{x:10,z:20}});
