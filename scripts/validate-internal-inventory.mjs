@@ -20,6 +20,11 @@ for(const record of records){
  }
 }
 let failures=graphFailures;
+const screens=JSON.parse(await readFile(resolve(root,"design/screens.json"),"utf8"));
+const screenIds=new Set(screens.screens.map(s=>s.id));
+for(const record of records)for(const id of record.externalDesignIds){if(!screenIds.has(id)){console.error("UNKNOWN_EXTERNAL_DESIGN_ID",record.path,id);failures++}}
+console.log("externally traced files",records.filter(r=>r.externalDesignIds.length).length);
+
 for(const r of records){if(!r.exists)continue;try{const path=resolve(root,r.path);if(!path.startsWith(root+"/"))throw Error("outside repository");const file=await readFile(path);const blob=createHash("sha1").update("blob "+file.length+"\0").update(file).digest("hex");if(blob!==r.blobSha){console.error("STALE_BLOB_SHA",r.path,r.blobSha,blob);failures++}else console.log("OK",r.path)}catch(e){console.error("MISSING_OR_INVALID",r.path,e.message);failures++}}
 console.log("inventory records",validated.recordCount,"failures",failures);
 if(failures)process.exitCode=1;

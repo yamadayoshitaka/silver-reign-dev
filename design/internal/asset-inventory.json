@@ -120,7 +120,7 @@
     },
     {
       "path": "scripts/validate-internal-inventory.mjs",
-      "blobSha": "1be7fc56091a4f536b094fd6b173c03a853d8d42",
+      "blobSha": "46de32081cc03013256d3f2e8c23c899de4ca1d2",
       "exists": true,
       "kind": "code",
       "references": [
@@ -128,7 +128,7 @@
         "design/internal/asset-inventory.json"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1998
+      "contentLength": 2398
     },
     {
       "path": "tests/registry-crud.test.mjs",
@@ -955,7 +955,10 @@
           "required": true
         }
       ],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW"
+      ],
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 3269
@@ -1223,8 +1226,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/validate-internal-inventory.mjs",
       "exists": true,
-      "blobSha": "1be7fc56091a4f536b094fd6b173c03a853d8d42",
-      "version": 1,
+      "blobSha": "46de32081cc03013256d3f2e8c23c899de4ca1d2",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-011",
@@ -1242,9 +1245,15 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1998
+        "contentLength": 2398
       },
-      "changeHistory": []
+      "changeHistory": [
+        {
+          "date": "2027-01-01",
+          "reason": "Validate external design IDs and trace 2D/3D code",
+          "blobSha": "46de32081cc03013256d3f2e8c23c899de4ca1d2"
+        }
+      ]
     },
     {
       "assetId": "FILE-014",
@@ -1534,7 +1543,10 @@
           "required": true
         }
       ],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW"
+      ],
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 1413
@@ -1557,7 +1569,10 @@
         }
       ],
       "dependents": [],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW"
+      ],
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 2897
@@ -1590,7 +1605,10 @@
           "required": true
         }
       ],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW"
+      ],
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 2232
@@ -1613,7 +1631,10 @@
         }
       ],
       "dependents": [],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW"
+      ],
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 2422
@@ -1708,7 +1729,10 @@
           "required": true
         }
       ],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW"
+      ],
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 766
@@ -1736,7 +1760,10 @@
         }
       ],
       "dependents": [],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW"
+      ],
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 1737
@@ -2539,7 +2566,10 @@
       "version": 1,
       "dependencies": [],
       "dependents": [],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW"
+      ],
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 1867
