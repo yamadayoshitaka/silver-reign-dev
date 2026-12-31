@@ -1,0 +1,23 @@
+name: Data-driven core validation
+on:
+  push:
+    paths:
+      - 'src/core/**'
+      - 'tests/**'
+      - 'prototype/data-driven/**'
+      - 'schemas/**'
+      - '.github/workflows/data-driven-core-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test data-driven CRUD and inventory
+        run: node --test tests/inventory-integrity.test.mjs tests/registry-crud.test.mjs prototype/data-driven/stage-core.test.mjs
