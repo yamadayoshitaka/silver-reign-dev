@@ -1,0 +1,28 @@
+// DD-08/09: Three.js adapter; import a Three namespace and GLTFLoader constructor from the host.
+// No object-specific branching; caller must supply the saved-stage-derived render plan.
+export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBaseUrl=""}){
+ if(!THREE||!GLTFLoader||!scene||!plan||plan.sourceRevision<1)throw Error("valid saved scene and Three.js adapter required");
+ const loader=new GLTFLoader();
+ const created=[];
+ const load=(url)=>new Promise((resolve,reject)=>loader.load(url,resolve,undefined,reject));
+ try{
+  for(const object of plan.objects??[]){
+   const root=new THREE.Group();
+   root.name=object.instanceId;
+   const transform=object.transform??{};
+   root.position.set(transform.x??0,transform.elevation??transform.y??0,transform.z??0);
+   root.rotation.y=transform.rotation??0;
+   for(const geometry of object.geometry??[]){
+    const path=geometry.assetPath;
+    if(!/^(?!\/)(?!.*(?:^|\/)\.\.\/)[\w./-]+\.glb$/i.test(path))throw Error("unsafe or invalid registered GLB path: "+path);
+    const gltf=await load(assetBaseUrl+path);
+    root.add(gltf.scene);
+   }
+   scene.add(root);
+   created.push(root);
+  }
+  return {sourceRevision:plan.sourceRevision,instances:created,dispose(){
+   for(const root of created)scene.remove(root);
+  }};
+ }catch(error){for(const root of created)scene.remove(root);throw error}
+}
