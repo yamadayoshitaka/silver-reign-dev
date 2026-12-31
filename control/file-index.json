@@ -156,6 +156,10 @@
     {
       "path": ".github/workflows/mock-pages.yml",
       "status": "defined"
+    },
+    {
+      "path": "docs/design/external/mockups/EX-01-world-edit.svg",
+      "status": "defined"
     }
   ],
   "plannedDirectories": [
