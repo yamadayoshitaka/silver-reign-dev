@@ -50,3 +50,12 @@ test("partial GLB failure disposes created PBR resources and rolls back all scen
  await assert.rejects(renderRegisteredScene({THREE,GLTFLoader,scene,plan:{sourceRevision:1,objects:[{instanceId:"i",geometry:[{assetPath:"assets/models/one.glb"},{assetPath:"assets/models/two.glb"}],materials:[{id:"m",pbr:{}}]}]}}),/asset unavailable/);
  assert.equal(disposed,1);assert.equal(removed,1);
 });
+
+test("invalid registered PBR values fail without attaching scene objects",async()=>{
+ const scene={children:[],add(x){this.children.push(x)},remove(x){this.children=this.children.filter(y=>y!==x)}};
+ const THREE={Group,MeshStandardMaterial:class{constructor(){throw Error("should not allocate")}}};
+ for(const pbr of [{roughness:Infinity},{metalness:-0.1},{opacity:1.5}]){
+  await assert.rejects(renderRegisteredScene({THREE,GLTFLoader:Loader,scene,plan:{sourceRevision:1,objects:[{instanceId:"I",geometry:[{assetPath:"assets/models/a.glb"}],materials:[{id:"M",pbr}]}]}}),/invalid registered PBR/);
+  assert.equal(scene.children.length,0);
+ }
+});
