@@ -113,6 +113,16 @@ def update_unit(root, key, expected, patch):
     finally:
         lock.unlink()
 
+def resume_state(nodes, cursor):
+    key = cursor.get("activeUnitId")
+    candidates = ready(nodes)
+    if key not in candidates:
+        key = candidates[0] if candidates else None
+    unit = nodes.get(key)
+    checks = unit.get("checks",{}) if unit else {}
+    check = next((k for k,v in checks.items() if v=="pending"),None)
+    return {"activeUnitId":key,"activeSectionId":unit.get("sectionId") if unit else None,"activeCheck":check,"unit":unit,"ready":candidates,"reviewPending":[k for k,n in sorted(nodes.items()) if n["status"]=="draft"]}
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("command", choices=["validate","next","impact","status","resume","snapshot","regression","update"])
@@ -140,9 +150,7 @@ def main():
     elif a.command == "status": result = {s:sum(n["status"]==s for n in nodes.values()) for s in sorted({n["status"] for n in nodes.values()})}
     else:
         cursor = json.loads((a.root/"control/design-cursor.json").read_text(encoding="utf-8"))
-        key = cursor["activeUnitId"]
-        if key not in nodes: raise ValueError("invalid cursor")
-        result = {"cursor":cursor,"unit":nodes[key],"ready":ready(nodes)}
+        result = resume_state(nodes,cursor)
     print(json.dumps(result,ensure_ascii=False,indent=2)); return 0
 
 if __name__ == "__main__":
