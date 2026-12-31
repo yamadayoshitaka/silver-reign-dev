@@ -3,7 +3,7 @@
   "status": "provisional-screen-inventory",
   "approval": "pending",
   "source": "design/requirements.json",
-  "screenCount": 25,
+  "screenCount": 28,
   "sections": [
     {
       "id": "EX-00",
@@ -81,6 +81,24 @@
           "transitionId": "EX-00-MENU-NAV-GENERATOR",
           "to": "EX-05-GENERATOR",
           "triggerUiId": "EX-00-MENU-UI-BTN-GENERATOR",
+          "status": "draft"
+        },
+        {
+          "transitionId": "EX-00-MENU-NAV-UI",
+          "to": "EX-06-UI-LIST",
+          "triggerUiId": "EX-00-MENU-UI-BTN-UI",
+          "status": "draft"
+        },
+        {
+          "transitionId": "EX-00-MENU-NAV-BINDINGS",
+          "to": "EX-07-BINDINGS-LIST",
+          "triggerUiId": "EX-00-MENU-UI-BTN-BINDINGS",
+          "status": "draft"
+        },
+        {
+          "transitionId": "EX-00-MENU-NAV-CHARACTERS",
+          "to": "EX-08-CHARACTER-LIST",
+          "triggerUiId": "EX-00-MENU-UI-BTN-CHARACTERS",
           "status": "draft"
         }
       ],
@@ -1511,6 +1529,60 @@
           "approval": "pending"
         }
       ]
+    },
+    {
+      "id": "EX-06-UI-LIST",
+      "section": "EX-06",
+      "sectionName": "UI管理",
+      "name": "UI管理",
+      "order": 1,
+      "requirementIds": [],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "standalone-read-only",
+      "mock": "ui/screen.html?screen=EX-06-UI-LIST",
+      "operations": [
+        "list",
+        "inspect"
+      ],
+      "transitions": [],
+      "notes": "実データ確認を先行。CRUDは未実装。"
+    },
+    {
+      "id": "EX-07-BINDINGS-LIST",
+      "section": "EX-07",
+      "sectionName": "割り当て管理",
+      "name": "割り当て管理",
+      "order": 1,
+      "requirementIds": [],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "standalone-read-only",
+      "mock": "ui/screen.html?screen=EX-07-BINDINGS-LIST",
+      "operations": [
+        "list",
+        "inspect"
+      ],
+      "transitions": [],
+      "notes": "実データ確認を先行。CRUDは未実装。"
+    },
+    {
+      "id": "EX-08-CHARACTER-LIST",
+      "section": "EX-08",
+      "sectionName": "キャラクター管理",
+      "name": "キャラクター管理",
+      "order": 1,
+      "requirementIds": [],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "standalone-read-only",
+      "mock": "ui/screen.html?screen=EX-08-CHARACTER-LIST",
+      "operations": [
+        "list",
+        "inspect"
+      ],
+      "transitions": [],
+      "notes": "実データ確認を先行。CRUDは未実装。"
     }
   ],
   "validation": {
