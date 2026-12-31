@@ -287,5 +287,13 @@
     "approval": "pending",
     "rules": 6,
     "actualPhysicsImplemented": false
+  },
+  "environment": {
+    "path": "design/environment.json",
+    "status": "draft",
+    "approval": "pending",
+    "weatherCount": 4,
+    "seasonCount": 4,
+    "actualEnvironmentRendering": false
   }
 }
