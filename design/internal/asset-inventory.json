@@ -548,6 +548,40 @@
       ],
       "verifiedBy": "GitHub fetch_file",
       "contentLength": 2469
+    },
+    {
+      "path": "index.html",
+      "blobSha": "988588e4c344d4ae5b4b03f1229f0a395d5a6a73",
+      "exists": true,
+      "kind": "ui",
+      "references": [
+        "prototype/data-driven/registry.html",
+        "prototype/data-driven/viewer.html"
+      ],
+      "verifiedBy": "GitHub create_blob",
+      "contentLength": 1180
+    },
+    {
+      "path": "tests/pages-entry.test.mjs",
+      "blobSha": "df078468562558ae01ccb35e1562dced27026804",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "index.html"
+      ],
+      "verifiedBy": "GitHub create_blob",
+      "contentLength": 676
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "blobSha": "6b513ccabbbf2ae7e2d70c3bc4fc134a8df87be2",
+      "exists": true,
+      "kind": "document",
+      "references": [
+        "tests/pages-entry.test.mjs"
+      ],
+      "verifiedBy": "GitHub create_blob",
+      "contentLength": 675
     }
   ],
   "notVerified": [
@@ -2008,6 +2042,57 @@
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 2469
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-052",
+      "kind": "ui",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "index.html",
+      "exists": true,
+      "blobSha": "988588e4c344d4ae5b4b03f1229f0a395d5a6a73",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1180
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-053",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/pages-entry.test.mjs",
+      "exists": true,
+      "blobSha": "df078468562558ae01ccb35e1562dced27026804",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 676
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-054",
+      "kind": "document",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": ".github/workflows/pages.yml",
+      "exists": true,
+      "blobSha": "6b513ccabbbf2ae7e2d70c3bc4fc134a8df87be2",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 675
       },
       "changeHistory": []
     }
