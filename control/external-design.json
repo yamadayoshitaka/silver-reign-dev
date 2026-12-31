@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "phase": "external-design",
+  "drafts": 1,
+  "approved": 0,
+  "total": 19,
+  "svgCount": 6,
+  "sections": [
+    {
+      "id": "EX-00",
+      "path": "docs/design/external/EX-00-common.md",
+      "status": "draft"
+    },
+    {
+      "id": "EX-01",
+      "path": "docs/design/external/EX-01-world.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-02",
+      "path": "docs/design/external/EX-02-editor.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-03",
+      "path": "docs/design/external/EX-03-preview.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-04",
+      "path": "docs/design/external/EX-04-base.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-05",
+      "path": "docs/design/external/EX-05-object.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-06",
+      "path": "docs/design/external/EX-06-material.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-07",
+      "path": "docs/design/external/EX-07-physics.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-08",
+      "path": "docs/design/external/EX-08-environment.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-09",
+      "path": "docs/design/external/EX-09-audio.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-10",
+      "path": "docs/design/external/EX-10-action.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-11",
+      "path": "docs/design/external/EX-11-ui-input.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-12",
+      "path": "docs/design/external/EX-12-assets.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-13",
+      "path": "docs/design/external/EX-13-generator.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-14",
+      "path": "docs/design/external/EX-14-mannequin.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-15",
+      "path": "docs/design/external/EX-15-data.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-16",
+      "path": "docs/design/external/EX-16-changes.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-17",
+      "path": "docs/design/external/EX-17-tasks.md",
+      "status": "planned"
+    },
+    {
+      "id": "EX-18",
+      "path": "docs/design/external/EX-18-build.md",
+      "status": "planned"
+    }
+  ],
+  "lastEvidenceCommit": "b9f3cabf4eaba7d45bdc2966ad74e5536d3cfc5",
+  "next": "EX-01 世界管理：世界・大陸・ステージ一覧/詳細/編集の個別SVG、遷移、項目・操作・検証仕様を作成",
+  "reviewPending": [
+    "EX-00 SVG実レンダリング未確認",
+    "共通項目詳細レビュー",
+    "全画面整合性監査"
+  ],
+  "rules": [
+    "つ＝現在フェーズの実作業継続",
+    "各回にSVGと設計本文と索引を保存",
+    "外部設計確定後に内部設計、工程数はその後",
+    "旧環境変更禁止、マネキン制作別枠",
+    "即時モード維持",
+    "画面・メニュー・操作・遷移データ駆動"
+  ]
+}
