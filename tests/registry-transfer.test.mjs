@@ -14,3 +14,11 @@ test("invalid browser import cannot overwrite existing registry",async()=>{
  assert.equal(await store.exportSnapshot(),exported);
  await store.importSnapshot(exported);assert.equal((await store.read()).records[0].id,"A");
 });
+
+test("rejects malformed reference collections and duplicate IDs before import",()=>{
+ const state={records:[{id:"A",version:1,references:[]}],tombstones:[]};
+ const malformed={format:"silver-reign-registry",schemaVersion:1,registry:structuredClone(state)};
+ malformed.registry.records[0].references="A";assert.throws(()=>importRegistrySnapshot(JSON.stringify(malformed)),/invalid references/);
+ malformed.registry.records[0].references=[];malformed.registry.records.push({...state.records[0]});
+ assert.throws(()=>importRegistrySnapshot(JSON.stringify(malformed)),/invalid registry record/);
+});
