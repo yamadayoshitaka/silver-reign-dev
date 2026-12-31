@@ -796,9 +796,27 @@
           "type": "BTN",
           "label": "部品構成",
           "approval": "pending"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-PNL-ACTIONS",
+          "type": "PNL",
+          "label": "アクション関連"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-SEL-ACTION",
+          "type": "SEL",
+          "label": "アクション選択"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-TXT-ACTION-STATUS",
+          "type": "TXT",
+          "label": "実モーション登録状態"
         }
       ],
-      "designRef": "design/objects.json"
+      "designRef": "design/objects.json",
+      "relatedDesignRefs": [
+        "design/characters-actions.json"
+      ]
     },
     {
       "id": "EX-02-OBJECT-EDIT",
