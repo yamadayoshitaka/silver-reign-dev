@@ -1391,6 +1391,12 @@
           "type": "TXT",
           "label": "状態",
           "approval": "pending"
+        },
+        {
+          "uiId": "EX-05-GENERATOR-UI-BTN-JOBS",
+          "type": "BTN",
+          "label": "ジョブ一覧へ",
+          "approval": "pending"
         }
       ]
     },
