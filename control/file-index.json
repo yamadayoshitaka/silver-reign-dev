@@ -52,6 +52,42 @@
     {
       "path": "docs/RESOURCE-MAP.md",
       "status": "defined"
+    },
+    {
+      "path": "control/external-design.json",
+      "status": "defined"
+    },
+    {
+      "path": "docs/design/external/INDEX.md",
+      "status": "defined"
+    },
+    {
+      "path": "docs/design/external/EX-00-common.md",
+      "status": "defined"
+    },
+    {
+      "path": "docs/design/external/mockups/EX-00-home.svg",
+      "status": "defined"
+    },
+    {
+      "path": "docs/design/external/mockups/EX-00-list.svg",
+      "status": "defined"
+    },
+    {
+      "path": "docs/design/external/mockups/EX-00-detail.svg",
+      "status": "defined"
+    },
+    {
+      "path": "docs/design/external/mockups/EX-00-edit.svg",
+      "status": "defined"
+    },
+    {
+      "path": "docs/design/external/mockups/EX-00-confirm.svg",
+      "status": "defined"
+    },
+    {
+      "path": "docs/design/external/mockups/EX-00-error.svg",
+      "status": "defined"
     }
   ],
   "plannedDirectories": [
