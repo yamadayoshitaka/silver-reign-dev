@@ -1,6 +1,6 @@
 import unittest, tempfile, json, os, socket
 from pathlib import Path
-from devctl import ready, impact, validate, regression, update_unit, resume_state, parallel_plan, recover_lock
+from devctl import ready, impact, validate, regression, update_unit, resume_state, parallel_plan, recover_lock, make_id, decode_id
 def node(status="planned", deps=None):
     return {"status":status,"dependencies":deps or [],"artifacts":[]}
 class GraphTests(unittest.TestCase):
@@ -23,7 +23,7 @@ class GraphTests(unittest.TestCase):
             root=Path(d)
             folder=root/"control/design-units"; folder.mkdir(parents=True)
             p=folder/"EX-01.json"
-            p.write_text(json.dumps({"units":[{"id":"EX-01-A","sectionId":"EX-01",**node()}]}))
+            p.write_text(json.dumps({"schemaVersion":1,"sectionId":"EX-01","units":[{"id":"EX-01-A","sectionId":"EX-01",**node()}]}))
             self.assertEqual(update_unit(root,"EX-01-A",0,{"status":"in_progress"})["revision"],1)
             with self.assertRaises(ValueError): update_unit(root,"EX-01-A",0,{"status":"draft"})
             self.assertEqual(len(json.loads(p.read_text())["units"][0]["history"]),1)
@@ -43,4 +43,8 @@ class GraphTests(unittest.TestCase):
             lock.write_text(json.dumps({"pid":os.getpid(),"host":socket.gethostname()}))
             with self.assertRaises(ValueError): recover_lock(root)
             self.assertTrue(lock.exists())
+    def test_id_escape(self):
+        self.assertEqual(decode_id(make_id("EX","A-B","%2D")),["EX","A-B","%2D"])
+    def test_invalid_escape(self):
+        with self.assertRaises(ValueError): decode_id("EX-A%ZZ")
 if __name__ == "__main__": unittest.main()
