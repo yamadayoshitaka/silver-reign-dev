@@ -4,6 +4,8 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
  if(!THREE||!GLTFLoader||!scene||!plan||plan.sourceRevision<1)throw Error("valid saved scene and Three.js adapter required");
  const loader=new GLTFLoader();
  const created=[];
+ const ownedMaterials=[];
+ const cleanup=()=>{for(const root of created)scene.remove(root);for(const material of ownedMaterials)material.dispose?.()};
  const load=(url)=>new Promise((resolve,reject)=>loader.load(url,resolve,undefined,reject));
  try{
   for(const object of plan.objects??[]){
@@ -24,6 +26,7 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
       ...(pbr.roughness!==undefined?{roughness:pbr.roughness}:{}),
       ...(pbr.opacity!==undefined?{opacity:pbr.opacity,transparent:pbr.opacity<1}:{})
      });
+     ownedMaterials.push(material);
      gltf.scene.traverse?.(node=>{if(node.isMesh)node.material=material});
     }
     root.add(gltf.scene);
@@ -31,8 +34,9 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
    scene.add(root);
    created.push(root);
   }
+  let disposed=false;
   return {sourceRevision:plan.sourceRevision,instances:created,dispose(){
-   for(const root of created)scene.remove(root);
+   if(disposed)return;disposed=true;cleanup();
   }};
- }catch(error){for(const root of created)scene.remove(root);throw error}
+ }catch(error){cleanup();throw error}
 }
