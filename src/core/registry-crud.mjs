@@ -3,7 +3,17 @@ export class RegistryError extends Error { constructor(code,message,details={}){
 const fail=(code,message,details)=>{throw new RegistryError(code,message,details)};
 const copy=v=>structuredClone(v);
 const refIds=record=>Array.isArray(record.references)?record.references.map(r=>typeof r==="string"?r:r?.targetId):[];
-const validate=(state)=>{if(!state||!Array.isArray(state.records))fail("INVALID_STATE","records required");const ids=new Set();for(const r of state.records){if(!r||typeof r.id!=="string"||!r.id||ids.has(r.id)||!Number.isSafeInteger(r.version)||r.version<1)fail("INVALID_RECORD","invalid or duplicate record");ids.add(r.id)}for(const r of state.records)for(const id of refIds(r))if(!ids.has(id))fail("BROKEN_REFERENCE",r.id+" -> "+id);return true};
+const validate=(state)=>{if(!state||!Array.isArray(state.records))fail("INVALID_STATE","records required");const ids=new Set();for(const r of state.records){if(!r||typeof r.id!=="string"||!r.id||ids.has(r.id)||!Number.isSafeInteger(r.version)||r.version<1)fail("INVALID_RECORD","invalid or duplicate record");ids.add(r.id);validateRecordShape(r)}for(const r of state.records)for(const id of refIds(r))if(!ids.has(id))fail("BROKEN_REFERENCE",r.id+" -> "+id);return true};
+const validateRecordShape=(r)=>{
+ if(typeof r.kind!=="string"||!r.kind)fail("INVALID_RECORD_KIND","kind required");
+ if(r.references!==undefined&&(!Array.isArray(r.references)||r.references.some(ref=>!(typeof ref==="string"&&ref||ref&&typeof ref==="object"&&typeof ref.targetId==="string"&&ref.targetId))))fail("INVALID_REFERENCES","references must be IDs or targetId objects");
+ if(r.kind==="stage-instance"){
+  if(typeof r.stageId!=="string"||!r.stageId||typeof r.masterId!=="string"||!r.masterId||!Number.isSafeInteger(r.masterVersion)||r.masterVersion<1)fail("INVALID_INSTANCE","stageId, masterId, masterVersion required");
+  if(!r.transform||!["x","y","z"].every(k=>typeof r.transform[k]==="number"&&Number.isFinite(r.transform[k])))fail("INVALID_TRANSFORM","finite x/y/z required");
+  if(!refIds(r).includes(r.masterId))fail("MISSING_MASTER_REFERENCE","instance must reference master");
+ }
+ if(r.kind==="geometry"&&(typeof r.assetPath!=="string"||!r.assetPath))fail("INVALID_ASSET_PATH","geometry assetPath required");
+};
 const incoming=(records,id)=>records.filter(r=>refIds(r).includes(id)).map(r=>({id:r.id,required:(r.references??[]).some(ref=>(typeof ref==="string"?ref:ref?.targetId)===id&&(typeof ref==="string"||ref.required!==false))}));
 export function inspectDelete(state,id){validate(state);const target=state.records.find(r=>r.id===id);if(!target)fail("NOT_FOUND",id);const dependents=incoming(state.records,id);return {id,dependents,tier:target.protected?3:dependents.some(r=>r.required)?2:dependents.length?1:0}};
 export function transact(state,op){validate(state);if(!op||!["create","read","update","delete"].includes(op.type))fail("INVALID_OPERATION","unknown operation");const next=copy(state),records=next.records;const at=records.findIndex(r=>r.id===op.id);if(op.type==="read"){if(at<0)fail("NOT_FOUND",op.id);return {state:copy(state),result:copy(records[at])}}
