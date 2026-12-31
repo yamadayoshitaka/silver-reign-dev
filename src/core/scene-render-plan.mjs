@@ -1,0 +1,25 @@
+// DD-08/09: data-driven render plan; renderer adapter must resolve actual registered assets.
+export class ScenePlanError extends Error {constructor(code,message){super(message);this.code=code}}
+const fail=(code,message)=>{throw new ScenePlanError(code,message)};
+export function buildSceneRenderPlan(scene,registry){
+ if(!scene||!Number.isSafeInteger(scene.sourceRevision)||scene.sourceRevision<1)fail("UNSAVED_SCENE","saved stage revision required");
+ if(!registry||!Array.isArray(registry.records))fail("INVALID_REGISTRY","registry records required");
+ const records=new Map(registry.records.map(r=>[r.id,r]));
+ const resolveMaster=(id,expected)=>{
+  const record=records.get(id);
+  if(!record||record.kind!==expected)fail("MISSING_MASTER",id);
+  return record;
+ };
+ const objects=(scene.objects??[]).map(p=>{
+  const object=resolveMaster(p.masterId,"object");
+  if(object.qualityStatus!=="approved")fail("UNAPPROVED_MASTER",object.id);
+  const refs=(object.references??[]).map(r=>records.get(typeof r==="string"?r:r.targetId));
+  if(refs.some(x=>!x))fail("BROKEN_REFERENCE",object.id);
+  const geometry=refs.filter(x=>x.kind==="geometry");
+  const materials=refs.filter(x=>x.kind==="material");
+  if(!geometry.length||geometry.some(g=>typeof g.assetPath!=="string"||!g.assetPath.endsWith(".glb")))fail("MISSING_GLB",object.id);
+  return {instanceId:p.instanceId,masterId:object.id,transform:structuredClone(p.transform),geometry:geometry.map(g=>({id:g.id,assetPath:g.assetPath})),materials:materials.map(m=>({id:m.id,pbr:m.pbr??{}}))};
+ });
+ const terrain=(scene.terrain??[]).map(t=>({x:t.x,z:t.z,masterId:resolveMaster(t.masterId,"terrain").id}));
+ return {stageId:scene.stageId,sourceRevision:scene.sourceRevision,terrain,objects};
+}
