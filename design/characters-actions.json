@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "approval": "pending",
+  "requirements": [
+    "REQ-005",
+    "REQ-009"
+  ],
+  "scope": "character-rig-motion-action",
+  "crossReferences": [
+    "design/objects.json",
+    "design/map3d.json",
+    "design/buildings.json"
+  ],
+  "characterMaster": {
+    "id": "stable registered character master ID",
+    "fields": [
+      "id",
+      "rigId",
+      "skinId",
+      "meshRef",
+      "materialIds",
+      "actionBindingIds",
+      "collisionProfileId",
+      "qualityStatus"
+    ],
+    "requirements": [
+      "骨格・関節・スキニングを持つ人物を前提とする",
+      "共通マネキンは別開発ラインのため変更禁止",
+      "人物表示は2D配置データと登録済みマスタIDを参照"
+    ]
+  },
+  "motionMaster": {
+    "fields": [
+      "clipId",
+      "skeletonCompatibilityId",
+      "durationSeconds",
+      "rootMotionPolicy",
+      "loop",
+      "events",
+      "assetRef",
+      "approvalStatus"
+    ],
+    "rules": [
+      "実モーションが生成・登録されるまでアクションは実行可能扱いしない",
+      "人物ごとの骨格互換性を検証",
+      "アクションから音源・接地・ダメージのイベントへID参照する",
+      "未登録モーションの暗黙生成を禁止"
+    ]
+  },
+  "actionMaster": {
+    "actions": [
+      {
+        "id": "EX-13-ACTION-IDLE",
+        "name": "待機",
+        "motionClipId": "EX-13-MOTION-IDLE",
+        "status": "required-not-produced"
+      },
+      {
+        "id": "EX-13-ACTION-WALK",
+        "name": "歩行",
+        "motionClipId": "EX-13-MOTION-WALK",
+        "status": "required-not-produced"
+      },
+      {
+        "id": "EX-13-ACTION-RUN",
+        "name": "走行",
+        "motionClipId": "EX-13-MOTION-RUN",
+        "status": "required-not-produced"
+      },
+      {
+        "id": "EX-13-ACTION-JUMP",
+        "name": "跳躍",
+        "motionClipId": "EX-13-MOTION-JUMP",
+        "status": "required-not-produced"
+      },
+      {
+        "id": "EX-13-ACTION-FALL",
+        "name": "落下",
+        "motionClipId": "EX-13-MOTION-FALL",
+        "status": "required-not-produced"
+      },
+      {
+        "id": "EX-13-ACTION-LAND",
+        "name": "着地",
+        "motionClipId": "EX-13-MOTION-LAND",
+        "status": "required-not-produced"
+      },
+      {
+        "id": "EX-13-ACTION-DOWN",
+        "name": "ダウン",
+        "motionClipId": "EX-13-MOTION-DOWN",
+        "status": "required-not-produced"
+      },
+      {
+        "id": "EX-13-ACTION-RECOVER",
+        "name": "復帰",
+        "motionClipId": "EX-13-MOTION-RECOVER",
+        "status": "required-not-produced"
+      },
+      {
+        "id": "EX-13-ACTION-SWIM",
+        "name": "泳ぎ",
+        "motionClipId": "EX-13-MOTION-SWIM",
+        "status": "required-not-produced"
+      },
+      {
+        "id": "EX-13-ACTION-DIVE",
+        "name": "潜水",
+        "motionClipId": "EX-13-MOTION-DIVE",
+        "status": "required-not-produced"
+      },
+      {
+        "id": "EX-13-ACTION-DROWN",
+        "name": "溺死",
+        "motionClipId": "EX-13-MOTION-DROWN",
+        "status": "required-not-produced"
+      },
+      {
+        "id": "EX-13-ACTION-ATTACK",
+        "name": "攻撃",
+        "motionClipId": "EX-13-MOTION-ATTACK",
+        "status": "required-not-produced"
+      },
+      {
+        "id": "EX-13-ACTION-HIT",
+        "name": "被弾",
+        "motionClipId": "EX-13-MOTION-HIT",
+        "status": "required-not-produced"
+      },
+      {
+        "id": "EX-13-ACTION-BREAK",
+        "name": "破壊反応",
+        "motionClipId": "EX-13-MOTION-BREAK",
+        "status": "required-not-produced"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "IDLE",
+        "to": "WALK",
+        "condition": "移動入力>0"
+      },
+      {
+        "from": "WALK",
+        "to": "IDLE",
+        "condition": "移動入力=0"
+      },
+      {
+        "from": "WALK",
+        "to": "FALL",
+        "condition": "支持面なし"
+      },
+      {
+        "from": "FALL",
+        "to": "LAND",
+        "condition": "接地"
+      },
+      {
+        "from": "LAND",
+        "to": "DOWN",
+        "condition": "落下ダメージ閾値超過"
+      },
+      {
+        "from": "DOWN",
+        "to": "RECOVER",
+        "condition": "復帰条件成立"
+      },
+      {
+        "from": "WALK",
+        "to": "SWIM",
+        "condition": "水深閾値超過"
+      },
+      {
+        "from": "SWIM",
+        "to": "DIVE",
+        "condition": "潜水入力"
+      },
+      {
+        "from": "DIVE",
+        "to": "DROWN",
+        "condition": "酸素・体力条件成立"
+      }
+    ],
+    "rules": [
+      "歩行/走行速度は入力強度と速度モードに依存し、常時走行を強制しない",
+      "移動・カメラ・レーダは同一方位規則を共有",
+      "物理イベントは登録済みアクションIDへ通知"
+    ]
+  },
+  "uiDesign": {
+    "screenId": "EX-02-OBJECT-DETAIL",
+    "panelId": "EX-02-OBJECT-DETAIL-UI-PNL-ACTIONS",
+    "selectId": "EX-02-OBJECT-DETAIL-UI-SEL-ACTION",
+    "statusId": "EX-02-OBJECT-DETAIL-UI-TXT-ACTION-STATUS",
+    "purpose": "登録済みアクションとモーションの関連を読み取り表示（デモのみ）"
+  },
+  "exceptions": [
+    {
+      "id": "EX-13-ERR-MISSING-CLIP",
+      "behavior": "実クリップが無いアクションを実行不可にする"
+    },
+    {
+      "id": "EX-13-ERR-RIG",
+      "behavior": "非互換骨格のクリップ割当を拒否"
+    },
+    {
+      "id": "EX-13-ERR-UNREGISTERED",
+      "behavior": "未登録アクション・モーションIDを拒否"
+    },
+    {
+      "id": "EX-13-ERR-STATE",
+      "behavior": "許可されない状態遷移を拒否"
+    }
+  ],
+  "acceptance": [
+    "アクション・モーション・骨格のID参照が追跡できる",
+    "実クリップ未登録を実装済みとして扱わない",
+    "歩行・落下・着地・泳ぎなどの状態遷移が定義される",
+    "人物関連の旧開発ラインやマネキン原本を変更しない"
+  ],
+  "limitations": "外部設計のみ。人物モデル・実クリップ・アニメーション再生は未実装"
+}
