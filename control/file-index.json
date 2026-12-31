@@ -124,6 +124,14 @@
     {
       "path": "control/management.json",
       "status": "defined"
+    },
+    {
+      "path": "docs/design/external/EX-01-world.md",
+      "status": "defined"
+    },
+    {
+      "path": "docs/design/external/mockups/EX-01-world-list.svg",
+      "status": "defined"
     }
   ],
   "plannedDirectories": [
