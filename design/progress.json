@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plan": "external-design-24",
-  "completed": 14,
+  "completed": 15,
   "total": 24,
-  "activeStep": 15,
+  "activeStep": 16,
   "approval": "pending",
   "evidence": [
     {
@@ -89,6 +89,12 @@
       "artifact": "design/audio.json + design/screens.json + mock/index.html",
       "commit": "742fc43185a43cb23d815c06f04dcf366d4c8ca1",
       "note": "音源3画面・UI14件・紐付け4種・例外5件を設計。音源検索と再生不可状態のモック追加。実音源再生・永続保存なし"
+    },
+    {
+      "step": 15,
+      "artifact": "design/physics.json + design/screens.json + mock/index.html",
+      "commit": "8e0ce7c0b52a9c81397ad0d5a16d3a4abf2aaf6d",
+      "note": "重力・落下・泳ぎ・潜水・材質破壊・ASSY部品物理の6規則、例外5件、UI3件を設計。閲覧モック追加。物理演算は未実装"
     }
   ],
   "rules": [
