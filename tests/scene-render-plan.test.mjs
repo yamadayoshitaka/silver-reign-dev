@@ -7,3 +7,6 @@ test("saved stage renders via registered geometry and material IDs",()=>{const p
 test("no unsaved stage render",()=>assert.throws(()=>buildSceneRenderPlan({...scene,sourceRevision:0},registry),{code:"UNSAVED_SCENE"}));
 test("missing registered geometry fails rather than hardcoding fallback",()=>assert.throws(()=>buildSceneRenderPlan(scene,{records:registry.records.filter(r=>r.id!=="G")}),{code:"BROKEN_REFERENCE"}));
 test("unapproved master is not rendered",()=>assert.throws(()=>buildSceneRenderPlan(scene,{records:registry.records.map(r=>r.id==="O"?{...r,qualityStatus:"candidate"}:r)}),{code:"UNAPPROVED_MASTER"}));
+
+test("duplicate master IDs cannot silently override registered assets",()=>assert.throws(()=>buildSceneRenderPlan(scene,{records:[...registry.records,{...registry.records[2],assetPath:"assets/models/other.glb"}]}),{code:"DUPLICATE_MASTER"}));
+test("scene objects require a stable instance ID",()=>assert.throws(()=>buildSceneRenderPlan({...scene,objects:[{...scene.objects[0],instanceId:""}]},registry),{code:"INVALID_INSTANCE"}));
