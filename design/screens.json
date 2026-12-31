@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "status": "provisional-screen-inventory",
+  "approval": "pending",
+  "source": "design/requirements.json",
+  "screenCount": 25,
+  "sections": [
+    {
+      "id": "EX-00",
+      "name": "開発メニュー",
+      "screenCount": 1
+    },
+    {
+      "id": "EX-01",
+      "name": "世界管理",
+      "screenCount": 11
+    },
+    {
+      "id": "EX-02",
+      "name": "オブジェクト一覧",
+      "screenCount": 4
+    },
+    {
+      "id": "EX-03",
+      "name": "建造物スタジオ",
+      "screenCount": 3
+    },
+    {
+      "id": "EX-04",
+      "name": "音源管理Studio",
+      "screenCount": 3
+    },
+    {
+      "id": "EX-05",
+      "name": "共通3D生成スタジオ",
+      "screenCount": 3
+    }
+  ],
+  "screens": [
+    {
+      "id": "EX-00-MENU",
+      "section": "EX-00",
+      "sectionName": "開発メニュー",
+      "name": "開発メニュー",
+      "order": 1,
+      "requirementIds": [
+        "REQ-001",
+        "REQ-011"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "interactive-menu-proposal",
+      "mock": "mock/index.html",
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-01-WORLD-LIST",
+      "section": "EX-01",
+      "sectionName": "世界管理",
+      "name": "世界一覧",
+      "order": 1,
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-01-WORLD-DETAIL",
+      "section": "EX-01",
+      "sectionName": "世界管理",
+      "name": "世界詳細",
+      "order": 2,
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-01-WORLD-EDIT",
+      "section": "EX-01",
+      "sectionName": "世界管理",
+      "name": "世界編集",
+      "order": 3,
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-01-CONTINENT-LIST",
+      "section": "EX-01",
+      "sectionName": "世界管理",
+      "name": "大陸一覧",
+      "order": 4,
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-01-CONTINENT-DETAIL",
+      "section": "EX-01",
+      "sectionName": "世界管理",
+      "name": "大陸詳細",
+      "order": 5,
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-01-CONTINENT-EDIT",
+      "section": "EX-01",
+      "sectionName": "世界管理",
+      "name": "大陸編集",
+      "order": 6,
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-01-STAGE-LIST",
+      "section": "EX-01",
+      "sectionName": "世界管理",
+      "name": "ステージ一覧",
+      "order": 7,
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-01-STAGE-DETAIL",
+      "section": "EX-01",
+      "sectionName": "世界管理",
+      "name": "ステージ詳細",
+      "order": 8,
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-01-STAGE-EDIT",
+      "section": "EX-01",
+      "sectionName": "世界管理",
+      "name": "ステージ編集",
+      "order": 9,
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-01-MAP2D-EDIT",
+      "section": "EX-01",
+      "sectionName": "世界管理",
+      "name": "2D区画編集",
+      "order": 10,
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-01-MAP3D-PREVIEW",
+      "section": "EX-01",
+      "sectionName": "世界管理",
+      "name": "3Dプレビュー",
+      "order": 11,
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-02-OBJECT-LIST",
+      "section": "EX-02",
+      "sectionName": "オブジェクト一覧",
+      "name": "オブジェクト一覧",
+      "order": 1,
+      "requirementIds": [
+        "REQ-005",
+        "REQ-009"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-02-OBJECT-DETAIL",
+      "section": "EX-02",
+      "sectionName": "オブジェクト一覧",
+      "name": "オブジェクト詳細",
+      "order": 2,
+      "requirementIds": [
+        "REQ-005",
+        "REQ-009"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-02-OBJECT-EDIT",
+      "section": "EX-02",
+      "sectionName": "オブジェクト一覧",
+      "name": "オブジェクト編集",
+      "order": 3,
+      "requirementIds": [
+        "REQ-005",
+        "REQ-009"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-02-PARTS",
+      "section": "EX-02",
+      "sectionName": "オブジェクト一覧",
+      "name": "部品構成",
+      "order": 4,
+      "requirementIds": [
+        "REQ-005",
+        "REQ-009"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-03-BUILDING-LIST",
+      "section": "EX-03",
+      "sectionName": "建造物スタジオ",
+      "name": "建造物一覧",
+      "order": 1,
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-03-BUILDING-EDIT",
+      "section": "EX-03",
+      "sectionName": "建造物スタジオ",
+      "name": "建造物編集",
+      "order": 2,
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-03-ASSY-EDIT",
+      "section": "EX-03",
+      "sectionName": "建造物スタジオ",
+      "name": "ASSY構成編集",
+      "order": 3,
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-04-AUDIO-LIST",
+      "section": "EX-04",
+      "sectionName": "音源管理Studio",
+      "name": "音源一覧",
+      "order": 1,
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-04-AUDIO-DETAIL",
+      "section": "EX-04",
+      "sectionName": "音源管理Studio",
+      "name": "音源詳細",
+      "order": 2,
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-04-AUDIO-BIND",
+      "section": "EX-04",
+      "sectionName": "音源管理Studio",
+      "name": "音源紐付け",
+      "order": 3,
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-05-GENERATOR",
+      "section": "EX-05",
+      "sectionName": "共通3D生成スタジオ",
+      "name": "生成設定",
+      "order": 1,
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-05-JOBS",
+      "section": "EX-05",
+      "sectionName": "共通3D生成スタジオ",
+      "name": "生成ジョブ一覧",
+      "order": 2,
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    },
+    {
+      "id": "EX-05-QUALITY",
+      "section": "EX-05",
+      "sectionName": "共通3D生成スタジオ",
+      "name": "品質検証",
+      "order": 3,
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "status": "inventory-draft",
+      "approval": "pending",
+      "mockStatus": "not-built",
+      "mock": null,
+      "operations": [],
+      "transitions": [],
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+    }
+  ],
+  "validation": {
+    "uniqueIds": true,
+    "allHaveRequirementIds": true,
+    "allUnapproved": true,
+    "existingMenuTargetCoverage": true
+  },
+  "unresolved": [
+    "正式壁打ち内容との全件照合",
+    "共通エラー・確認画面の採番",
+    "機能ID・仕様IDの詳細採番"
+  ]
+}
