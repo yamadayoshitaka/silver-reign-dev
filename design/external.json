@@ -303,5 +303,12 @@
     "screenCount": 3,
     "qualityGateCount": 6,
     "actualGenerationImplemented": false
+  },
+  "mockCoverage": {
+    "path": "design/mock-coverage.json",
+    "status": "static-reviewed-not-browser-tested",
+    "screenCount": 25,
+    "declaredUiCount": 119,
+    "approval": "pending"
   }
 }
