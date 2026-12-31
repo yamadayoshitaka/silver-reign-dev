@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "WALK3D-EXECUTION-HANDOFF-V1",
+  "mode": "sol-medium",
+  "status": "prepared-not-executed",
+  "scope": "3D terrain display and character walking",
+  "estimatedWorkItems": 24,
+  "completedWorkItems": 0,
+  "executionPolicy": {
+    "trigger": "User explicitly says つ or asks to execute",
+    "noWorkUntilTriggered": true,
+    "parallelIndependentTasks": true,
+    "completionGate": [
+      "functional implementation",
+      "acceptance test",
+      "automated tests pass",
+      "GitHub Actions CI success with run ID",
+      "internal inventory and design record updated"
+    ],
+    "publish": false,
+    "protectedSources": [
+      "yamadayoshitaka/hai-gin-rpg DEV/DEV2/STAGE/PROD/MAIN",
+      "mannequin development"
+    ],
+    "sourcePolicy": "Read-only and SHA-verified; do not overwrite source or invent migrated content",
+    "architecture": [
+      "atomic master ID",
+      "base/composition ID",
+      "2D placement revision as sole source of truth",
+      "event ID -> program ID -> trusted handler registry",
+      "3D generated view, not a separate editable source"
+    ],
+    "programManaged": [
+      "motion",
+      "physics",
+      "optimization",
+      "camera",
+      "audio",
+      "UI"
+    ],
+    "uiPolicy": "Only lever and attack button; sizes and anchors in atomic UI masters; separate test and production placements",
+    "failurePolicy": "No silent fallback, no false completion, do not replace real Eryndor geography with synthetic map",
+    "reportPolicy": "Short factual progress, commit SHA and CI run ID only when verified"
+  },
+  "firstExecutionBatch": [
+    "Audit tracked files and inventory coverage, fix discrepancies without changing protected sources",
+    "Validate existing test workflow and event/terrain tests",
+    "Verify DEV2 Eryndor source JSON provenance and prepare lossless import",
+    "Connect atomic UI masters and event bindings to 3D view without hardcoded geometry",
+    "Run CI and update internal ledger only after success"
+  ],
+  "references": [
+    "design/ui-atomic-masters.json",
+    "design/event-program-bindings.json",
+    "design/gameplay-controls.json",
+    "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+    "src/core/terrain-layer1.mjs",
+    "src/core/event-dispatcher.mjs"
+  ],
+  "notes": "This handoff file is a preparation artifact only. It does not certify functionality or CI."
+}
