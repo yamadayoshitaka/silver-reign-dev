@@ -11,7 +11,7 @@ export async function openRegistry(filePath){
  return state;
 }
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-async function withFileLock(key,work){
+export async function withFileLock(key,work){
  const lock=key+".lock";
  await mkdir(dirname(key),{recursive:true});
  const deadline=Date.now()+15000;
