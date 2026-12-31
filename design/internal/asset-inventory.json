@@ -426,25 +426,26 @@
     },
     {
       "path": "src/ui/registry-controller.mjs",
-      "blobSha": "0ed43b3f3a2b78f26aec06e2e4cc3c60a9a14712",
+      "blobSha": "fe8f64d75ad34b061755b85c90ab75a693641c02",
       "exists": true,
       "kind": "code",
       "references": [
-        "src/ui/registry-form.mjs"
+        "src/ui/registry-form.mjs",
+        "src/core/registry-crud.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1371
+      "contentLength": 2187
     },
     {
       "path": "tests/registry-controller.test.mjs",
-      "blobSha": "a85b0c88a817b2feeb2bccc4a44f9f380dd069eb",
+      "blobSha": "a7c7cbbcb89238ad2a41d6f6fd2ad81bf4d6fa95",
       "exists": true,
       "kind": "code",
       "references": [
         "src/ui/registry-controller.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1901
+      "contentLength": 2771
     }
   ],
   "notVerified": [
@@ -684,6 +685,11 @@
         },
         {
           "targetId": "FILE-038",
+          "relation": "imported-by",
+          "required": true
+        },
+        {
+          "targetId": "FILE-041",
           "relation": "imported-by",
           "required": true
         }
@@ -1534,11 +1540,16 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/registry-controller.mjs",
       "exists": true,
-      "blobSha": "0ed43b3f3a2b78f26aec06e2e4cc3c60a9a14712",
+      "blobSha": "fe8f64d75ad34b061755b85c90ab75a693641c02",
       "version": 1,
       "dependencies": [
         {
           "targetId": "FILE-039",
+          "relation": "imports",
+          "required": true
+        },
+        {
+          "targetId": "FILE-009",
           "relation": "imports",
           "required": true
         }
@@ -1553,7 +1564,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1371
+        "contentLength": 2187
       },
       "changeHistory": []
     },
@@ -1563,7 +1574,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registry-controller.test.mjs",
       "exists": true,
-      "blobSha": "a85b0c88a817b2feeb2bccc4a44f9f380dd069eb",
+      "blobSha": "a7c7cbbcb89238ad2a41d6f6fd2ad81bf4d6fa95",
       "version": 1,
       "dependencies": [
         {
@@ -1576,7 +1587,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1901
+        "contentLength": 2771
       },
       "changeHistory": []
     }
