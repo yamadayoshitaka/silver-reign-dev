@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "5f465dc18e86e24fc366d66c06aacf1b3675caec",
+      "blobSha": "9cf0419dc9dbe819477ca39b6c479cf2f5a81095",
       "exists": true,
       "kind": "document",
       "references": [
@@ -184,7 +184,7 @@
         "tests/registry-store.test.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1415
+      "contentLength": 1452
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -446,6 +446,26 @@
       ],
       "verifiedBy": "GitHub fetch_file",
       "contentLength": 2771
+    },
+    {
+      "path": "src/ui/registry-delete-panel.mjs",
+      "blobSha": "798bb0f36783420894822aaab24b7e343d97e9b8",
+      "exists": true,
+      "kind": "code",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 2895
+    },
+    {
+      "path": "tests/registry-delete-panel.test.mjs",
+      "blobSha": "4fc2f86d3d4abecbbc16fd6569c9ab9452d1a0d8",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/ui/registry-delete-panel.mjs"
+      ],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1568
     }
   ],
   "notVerified": [
@@ -913,7 +933,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "5f465dc18e86e24fc366d66c06aacf1b3675caec",
+      "blobSha": "9cf0419dc9dbe819477ca39b6c479cf2f5a81095",
       "version": 1,
       "dependencies": [
         {
@@ -931,7 +951,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1415
+        "contentLength": 1452
       },
       "changeHistory": []
     },
@@ -1588,6 +1608,52 @@
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 2771
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-043",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/ui/registry-delete-panel.mjs",
+      "exists": true,
+      "blobSha": "798bb0f36783420894822aaab24b7e343d97e9b8",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-044",
+          "relation": "imported-by",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 2895
+      },
+      "changeHistory": []
+    },
+    {
+      "assetId": "FILE-044",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/registry-delete-panel.test.mjs",
+      "exists": true,
+      "blobSha": "4fc2f86d3d4abecbbc16fd6569c9ab9452d1a0d8",
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-043",
+          "relation": "imports",
+          "required": true
+        }
+      ],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1568
       },
       "changeHistory": []
     }
