@@ -295,5 +295,13 @@
     "weatherCount": 4,
     "seasonCount": 4,
     "actualEnvironmentRendering": false
+  },
+  "generatorQuality": {
+    "path": "design/generator-quality.json",
+    "status": "draft",
+    "approval": "pending",
+    "screenCount": 3,
+    "qualityGateCount": 6,
+    "actualGenerationImplemented": false
   }
 }
