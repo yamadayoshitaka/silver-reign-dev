@@ -7,8 +7,8 @@
   "escapeRule": {
     "literalHyphen": "--",
     "approval": "pending",
-    "grammar": "For NEW encoded semantic segments only: segment := (A-Z|0-9|_ | '--')+; '-' is hierarchy delimiter; '--' encodes a literal hyphen within one segment. Existing IDs are legacy opaque IDs and MUST NOT be decoded by this grammar.",
-    "ambiguityPolicy": "Legacy ID strings are never split with the new codec. New segments are encoded separately then joined; decoding greedily consumes '--' before '-' and preserves all other characters.",
+    "grammar": "For NEW IDs only: each semantic segment must start/end with [A-Z0-9_] and may contain internal literal hyphens; encode each internal '-' as '--', then join segments using single '-'. Empty segments, leading/trailing hyphens, and non-ASCII semantic characters are rejected. Existing IDs remain opaque legacy IDs.",
+    "ambiguityPolicy": "Because encoded segments cannot start or end in a literal hyphen, a delimiter is always a single '-' and an escaped internal hyphen is always '--'; no '---' can be emitted by valid segments. Reject malformed runs and never decode legacy IDs.",
     "migration": "Maintain an explicit oldId -> newId map. No silent renaming of existing screen/UI/action IDs.",
     "examples": [
       {
