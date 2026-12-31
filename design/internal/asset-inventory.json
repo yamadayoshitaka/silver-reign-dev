@@ -1498,7 +1498,7 @@
         "scripts/audit-inventory-coverage.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1158
+      "contentLength": 3079
     }
   ],
   "notVerified": [
@@ -8074,7 +8074,9 @@
         "EX-01-MAP3D-PREVIEW"
       ],
       "lifecycleStatus": "active",
-      "contentMetadata": {},
+      "contentMetadata": {
+        "contentLength": 3079
+      },
       "changeHistory": [
         {
           "event": "registered-new-file",
