@@ -105,6 +105,120 @@
       "id": "DEPLOYMENT",
       "path": "docs/design/20-deployment.md",
       "status": "planned"
+    },
+    {
+      "id": "EX-00",
+      "path": "docs/design/external/EX-00-common.md",
+      "status": "draft",
+      "phase": "external"
+    },
+    {
+      "id": "EX-01",
+      "path": "docs/design/external/EX-01-world.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-02",
+      "path": "docs/design/external/EX-02-editor.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-03",
+      "path": "docs/design/external/EX-03-preview.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-04",
+      "path": "docs/design/external/EX-04-base.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-05",
+      "path": "docs/design/external/EX-05-object.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-06",
+      "path": "docs/design/external/EX-06-material.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-07",
+      "path": "docs/design/external/EX-07-physics.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-08",
+      "path": "docs/design/external/EX-08-environment.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-09",
+      "path": "docs/design/external/EX-09-audio.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-10",
+      "path": "docs/design/external/EX-10-action.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-11",
+      "path": "docs/design/external/EX-11-ui-input.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-12",
+      "path": "docs/design/external/EX-12-assets.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-13",
+      "path": "docs/design/external/EX-13-generator.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-14",
+      "path": "docs/design/external/EX-14-mannequin.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-15",
+      "path": "docs/design/external/EX-15-data.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-16",
+      "path": "docs/design/external/EX-16-changes.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-17",
+      "path": "docs/design/external/EX-17-tasks.md",
+      "status": "planned",
+      "phase": "external"
+    },
+    {
+      "id": "EX-18",
+      "path": "docs/design/external/EX-18-build.md",
+      "status": "planned",
+      "phase": "external"
     }
   ]
 }
