@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "phase": "01-wall-discussion-recovery",
+  "status": "collected-pending-review",
+  "source": "過去のユーザー発言・会話履歴を整理。既存実装の完成認定ではない",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "area": "進め方",
+      "text": "壁打ち内容を外部設計に変換し、対応する操作可能モックを同時作成・確認する。画面IDと機能ID、仕様ID、内部実装・テストの依存を追跡可能にする",
+      "confidence": "confirmed",
+      "links": [
+        "EX-00-MENU"
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "area": "正本",
+      "text": "新リポジトリsilver-reign-devを正本とし、ハードコーディングを避け共通マスタ・設定データで素材参照・動作割当を管理",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "REQ-003",
+      "area": "世界管理",
+      "text": "世界→大陸→ステージ→2D区画の階層導線。大陸・ステージ選択から2D編集と3D確認に進む",
+      "confidence": "confirmed",
+      "links": [
+        "EX-01-WORLD"
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "area": "2Dと3D",
+      "text": "2D配置と保存データが唯一の正本。登録済みマスタを参照して3D表示を生成し、3D固有の直接配置を禁止",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "REQ-005",
+      "area": "オブジェクト",
+      "text": "オブジェクト一覧を起点に詳細・部品構成・アクション管理・音源管理へ遷移。未登録の直接配置は禁止",
+      "confidence": "confirmed",
+      "links": [
+        "EX-02-OBJECTS"
+      ]
+    },
+    {
+      "id": "REQ-006",
+      "area": "建造物",
+      "text": "建造物・ASSYの構成をマスタで管理し、2D編集データに基づき3Dへ反映",
+      "confidence": "confirmed",
+      "links": [
+        "EX-03-BUILDINGS"
+      ]
+    },
+    {
+      "id": "REQ-007",
+      "area": "音源",
+      "text": "音源管理StudioからBGM・効果音を共通IDで管理し、エリア・アクションと紐付ける",
+      "confidence": "confirmed",
+      "links": [
+        "EX-04-AUDIO"
+      ]
+    },
+    {
+      "id": "REQ-008",
+      "area": "生成",
+      "text": "共通3D生成スタジオとGLB・品質・最適化を管理し、Pixel端末向け負荷を考慮",
+      "confidence": "confirmed",
+      "links": [
+        "EX-05-GENERATOR"
+      ]
+    },
+    {
+      "id": "REQ-009",
+      "area": "マスタ",
+      "text": "地形・PBR・第三層・物理・アクション・モーション・環境を共通マスタから参照",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "REQ-010",
+      "area": "対象保護",
+      "text": "旧DEV・DEV2・マネキン開発は変更禁止",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "REQ-011",
+      "area": "UI",
+      "text": "開発メニューから世界管理、オブジェクト一覧、建造物スタジオ、音源管理Studio、共通3D生成スタジオにアクセス",
+      "confidence": "needs-review",
+      "reason": "旧DEV2メニューの記録と新開発での初期メニュー案が混在。正式な壁打ち決定内容と再照合する"
+    },
+    {
+      "id": "REQ-012",
+      "area": "開発工程",
+      "text": "要件→外部設計JSON→操作可能モック→レビュー承認→内部設計・実装。画面単位で整合性を検証",
+      "confidence": "confirmed"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "OPEN-001",
+      "text": "最初の壁打ちで決めた正式メニューの項目・順序・名称の全件照合"
+    },
+    {
+      "id": "OPEN-002",
+      "text": "世界名称はエリンドルかエルドラドか等、最新の壁打ち結果との整合"
+    },
+    {
+      "id": "OPEN-003",
+      "text": "全画面・例外系の完全な棚卸しとIDエスケープ規則の確定"
+    },
+    {
+      "id": "OPEN-004",
+      "text": "旧DEV2から持ち込まない仕様と新開発で採用する仕様の線引き"
+    }
+  ],
+  "counts": {
+    "recovered": 12,
+    "confirmed": 11,
+    "needsReview": 1,
+    "approved": 0
+  },
+  "next": "02 要件一覧JSONをレビュー可能な構造に確定"
+}
