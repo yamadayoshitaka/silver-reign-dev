@@ -1501,12 +1501,12 @@
     },
     {
       "path": "design/internal/screen-master.json",
-      "blobSha": "30075bcc436b23d847243617f4cabf3d6b82dc98",
+      "blobSha": "8ad9dd55598267b289641e8bf9c3f921e62a34a2",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "GitHub blob SHA",
-      "contentLength": 541193
+      "contentLength": 552068
     },
     {
       "path": "design/internal/data-driven-architecture.json",
@@ -1519,12 +1519,12 @@
     },
     {
       "path": "tests/screen-internal-design.test.mjs",
-      "blobSha": "8c1cf7942ce1b7ab568ffa855cb82a5445b90a26",
+      "blobSha": "55703f5dc794ce1655b8d52d42ff69e53fb96d30",
       "exists": true,
       "kind": "javascript",
       "references": [],
       "verifiedBy": "GitHub blob SHA",
-      "contentLength": 7445
+      "contentLength": 8178
     },
     {
       "path": "src/core/screen-registry.mjs",
@@ -8189,8 +8189,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/screen-master.json",
       "exists": true,
-      "blobSha": "30075bcc436b23d847243617f4cabf3d6b82dc98",
-      "version": 6,
+      "blobSha": "8ad9dd55598267b289641e8bf9c3f921e62a34a2",
+      "version": 7,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -8198,7 +8198,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 541193
+        "contentLength": 552068
       },
       "changeHistory": [
         {
@@ -8235,6 +8235,13 @@
           "previousBlobSha": "c87544c74d4e9f82ea15aa4a107a799caba2b8a0",
           "blobSha": "30075bcc436b23d847243617f4cabf3d6b82dc98",
           "note": "87 semantic IDs, 77 internal aliases, regression test; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "30075bcc436b23d847243617f4cabf3d6b82dc98",
+          "blobSha": "8ad9dd55598267b289641e8bf9c3f921e62a34a2",
+          "note": "promote 77 semantic IDs to canonical internal keys; CI pending"
         }
       ],
       "ciRunId": null,
@@ -8286,8 +8293,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/screen-internal-design.test.mjs",
       "exists": true,
-      "blobSha": "8c1cf7942ce1b7ab568ffa855cb82a5445b90a26",
-      "version": 8,
+      "blobSha": "55703f5dc794ce1655b8d52d42ff69e53fb96d30",
+      "version": 9,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -8295,7 +8302,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 7445
+        "contentLength": 8178
       },
       "changeHistory": [
         {
@@ -8346,6 +8353,13 @@
           "previousBlobSha": "c534e1fdb8c82bc75a030853d0d828bdb41c53e4",
           "blobSha": "8c1cf7942ce1b7ab568ffa855cb82a5445b90a26",
           "note": "87 semantic IDs, 77 internal aliases, regression test; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "8c1cf7942ce1b7ab568ffa855cb82a5445b90a26",
+          "blobSha": "55703f5dc794ce1655b8d52d42ff69e53fb96d30",
+          "note": "promote 77 semantic IDs to canonical internal keys; CI pending"
         }
       ],
       "ciRunId": null,
