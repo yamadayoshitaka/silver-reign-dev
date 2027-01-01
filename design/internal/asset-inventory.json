@@ -2777,8 +2777,8 @@
       "references": [
         "src/core/terrain-layer1.mjs"
       ],
-      "blobSha": "de54f88280ecf45978d09a9417dbe8ae6b1b7920",
-      "contentLength": 17846,
+      "blobSha": "6c1057de317e659eaf1810c849962f7afd6b308f",
+      "contentLength": 18425,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2806,8 +2806,8 @@
         "data/migration/dev2-erindor/runtime-asset-manifest.json",
         "mock30/runtime.mjs"
       ],
-      "blobSha": "3ae410c3ac7c7bcf8196c6b7aab6412a872f696b",
-      "contentLength": 5886,
+      "blobSha": "5ea3a05e0a4217e3dbf863b21746bbd4b9617ea5",
+      "contentLength": 6813,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -16650,9 +16650,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "de54f88280ecf45978d09a9417dbe8ae6b1b7920",
+      "blobSha": "6c1057de317e659eaf1810c849962f7afd6b308f",
       "contentMetadata": {
-        "contentLength": 17846
+        "contentLength": 18425
       }
     },
     {
@@ -16814,9 +16814,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "3ae410c3ac7c7bcf8196c6b7aab6412a872f696b",
+      "blobSha": "5ea3a05e0a4217e3dbf863b21746bbd4b9617ea5",
       "contentMetadata": {
-        "contentLength": 5886
+        "contentLength": 6813
       }
     },
     {
