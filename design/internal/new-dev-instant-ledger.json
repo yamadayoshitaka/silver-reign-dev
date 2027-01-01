@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 20,
+  "completedChildren": 22,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -1893,8 +1893,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6f0859d33cf112fa2f1cae17007ec7f606bbbf35",
+          "changedFiles": [
+            "src/core/dev2-physics/terrain-swim-transition.mjs",
+            "tests/registered-actor-runtime.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53147342630,
+          "ciCommit": "6f0859d33cf112fa2f1cae17007ec7f606bbbf35",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "data/migration/dev2-erindor/source-manifest.json"
+          ],
+          "acceptanceDetails": "Source pinned DEV2 commit and NE-SW triangle diagonal checked against registered L1 footprint support and 35-degree slope threshold; both CI success."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -2438,8 +2457,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6f0859d33cf112fa2f1cae17007ec7f606bbbf35",
+          "changedFiles": [
+            "src/core/dev2-physics/terrain-swim-transition.mjs",
+            "tests/registered-actor-runtime.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53147342630,
+          "ciCommit": "6f0859d33cf112fa2f1cae17007ec7f606bbbf35",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "data/migration/dev2-erindor/source-manifest.json"
+          ],
+          "acceptanceDetails": "Registered saved 2D L1 collider supplies seabed support and surface-depth relation; dry, out-of-bounds and invalid surfaces covered; both CI success."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
