@@ -2777,8 +2777,8 @@
       "references": [
         "src/core/terrain-layer1.mjs"
       ],
-      "blobSha": "6c1057de317e659eaf1810c849962f7afd6b308f",
-      "contentLength": 18425,
+      "blobSha": "940ae398408f48837c6d046423e23c9d93e247cf",
+      "contentLength": 19254,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2792,8 +2792,8 @@
         "src/viewer/dev2-environment-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs"
       ],
-      "blobSha": "0756bb49a09c0134bbdb8e5f32c359f20102ecd6",
-      "contentLength": 24077,
+      "blobSha": "5c07ef3a4efd6d249c087a906833727b24c417bd",
+      "contentLength": 24009,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2806,8 +2806,8 @@
         "data/migration/dev2-erindor/runtime-asset-manifest.json",
         "mock30/runtime.mjs"
       ],
-      "blobSha": "5ea3a05e0a4217e3dbf863b21746bbd4b9617ea5",
-      "contentLength": 6813,
+      "blobSha": "78fe72488f5f872c92cffeb75bd82cb33747f864",
+      "contentLength": 8106,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -16650,9 +16650,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "6c1057de317e659eaf1810c849962f7afd6b308f",
+      "blobSha": "940ae398408f48837c6d046423e23c9d93e247cf",
       "contentMetadata": {
-        "contentLength": 18425
+        "contentLength": 19254
       }
     },
     {
@@ -16755,9 +16755,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "0756bb49a09c0134bbdb8e5f32c359f20102ecd6",
+      "blobSha": "5c07ef3a4efd6d249c087a906833727b24c417bd",
       "contentMetadata": {
-        "contentLength": 24077
+        "contentLength": 24009
       }
     },
     {
@@ -16814,9 +16814,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "5ea3a05e0a4217e3dbf863b21746bbd4b9617ea5",
+      "blobSha": "78fe72488f5f872c92cffeb75bd82cb33747f864",
       "contentMetadata": {
-        "contentLength": 6813
+        "contentLength": 8106
       }
     },
     {
