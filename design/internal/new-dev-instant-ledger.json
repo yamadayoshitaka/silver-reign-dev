@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 29,
+  "completedChildren": 30,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -2138,8 +2138,26 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "474db085e9b0858971a06eb66ca5bb5f19141dc6",
+          "changedFiles": [
+            "tests/registered-actor-runtime.test.mjs",
+            "src/core/dev2-physics/terrain-capsule-physics.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53150578899,
+          "ciCommit": "474db085e9b0858971a06eb66ca5bb5f19141dc6",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/registered-actor-runtime.json"
+          ],
+          "acceptanceDetails": "Low ledge 0.3m is traversed, 2m ledge is blocked with 0.5m master step allowance. Core tests and Android packaging CI succeeded; independent real browser renderer measurements remain unverified."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
