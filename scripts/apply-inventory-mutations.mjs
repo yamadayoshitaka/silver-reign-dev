@@ -2,6 +2,7 @@
 import {readFile,writeFile,rename,unlink,mkdir,rmdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
+import {setTimeout as sleep} from 'node:timers/promises';
 import {mutateInventoryBatch,validateInventory} from '../src/core/inventory-integrity.mjs';
 const root=resolve(import.meta.dirname,'..');
 const registry=process.env.INVENTORY_TEST_FILE&&process.env.NODE_ENV==='test'?resolve(process.env.INVENTORY_TEST_FILE):resolve(root,'design/internal/asset-inventory.json');
@@ -18,7 +19,12 @@ if(process.env.INVENTORY_MUTATION_DRY_RUN!=='0'){
 }else{
  const tmp=registry+'.tmp-'+process.pid;
  const lock=registry+'.lock';
- await mkdir(lock);
+ const retries=Number(process.env.INVENTORY_LOCK_RETRIES??0);
+ if(!Number.isInteger(retries)||retries<0||retries>5)throw Error('INVENTORY_LOCK_RETRIES must be 0..5');
+ for(let attempt=0;;attempt++){
+  try{await mkdir(lock);break}
+  catch(e){if(e.code!=='EEXIST'||attempt>=retries)throw e;await sleep(100*(attempt+1))}
+ }
  try{
   const latest=await readFile(registry,'utf8');
   if(createHash('sha256').update(latest).digest('hex')!==originalSha)throw Error('INVENTORY_REVISION_CONFLICT: inventory changed during preparation');
