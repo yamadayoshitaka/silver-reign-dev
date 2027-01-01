@@ -3532,6 +3532,24 @@
       "blobSha": "467762b2b629d1360bf00ba2c3a1a1839f31d3dc",
       "contentLength": 3748,
       "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "design/internal/newdev-031-lod-audit.md",
+      "kind": "document",
+      "exists": true,
+      "references": [],
+      "blobSha": "5bcd864e297148957e5eaba08890be476445f541",
+      "contentLength": 2222,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "tests/newdev-water-boundary.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [],
+      "blobSha": "5dc5b8c6ae40b7d9bfac9c4cc4e70bf21d1c11d3",
+      "contentLength": 2239,
+      "verifiedBy": "exact local Git blob hash"
     }
   ],
   "notVerified": [
@@ -20846,6 +20864,56 @@
       "blobSha": "467762b2b629d1360bf00ba2c3a1a1839f31d3dc",
       "contentMetadata": {
         "contentLength": 3748
+      }
+    },
+    {
+      "assetId": "FILE-337",
+      "kind": "document",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/newdev-031-lod-audit.md",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "5bcd864e297148957e5eaba08890be476445f541",
+          "note": "New DEV change; CI verification pending"
+        }
+      ],
+      "blobSha": "5bcd864e297148957e5eaba08890be476445f541",
+      "contentMetadata": {
+        "contentLength": 2222
+      }
+    },
+    {
+      "assetId": "FILE-338",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/newdev-water-boundary.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "5dc5b8c6ae40b7d9bfac9c4cc4e70bf21d1c11d3",
+          "note": "New DEV change; CI verification pending"
+        }
+      ],
+      "blobSha": "5dc5b8c6ae40b7d9bfac9c4cc4e70bf21d1c11d3",
+      "contentMetadata": {
+        "contentLength": 2239
       }
     }
   ]
