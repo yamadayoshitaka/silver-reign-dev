@@ -1501,12 +1501,12 @@
     },
     {
       "path": "design/internal/screen-master.json",
-      "blobSha": "7fd9b422183217368f310c71a20e37e5d0085378",
+      "blobSha": "c588a148e0496aadff0827a6bcd9178648684feb",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "GitHub blob SHA",
-      "contentLength": 294751
+      "contentLength": 330758
     },
     {
       "path": "design/internal/data-driven-architecture.json",
@@ -8167,7 +8167,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/screen-master.json",
       "exists": true,
-      "blobSha": "7fd9b422183217368f310c71a20e37e5d0085378",
+      "blobSha": "c588a148e0496aadff0827a6bcd9178648684feb",
       "version": 1,
       "dependencies": [],
       "dependents": [],
@@ -8176,7 +8176,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 294751
+        "contentLength": 330758
       },
       "changeHistory": [],
       "ciRunId": null,
