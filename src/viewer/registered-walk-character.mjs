@@ -93,8 +93,8 @@ function signatureForBones(bones){
 /** Apply only visual Y correction in the saved L1 world frame; never move capsule feet. */
 export function resolveRegisteredGroundPoseCorrection({report,maxCorrectionM,capsuleFootY,supportFootY}){
  if(!report||![report.minClearance,maxCorrectionM,capsuleFootY,supportFootY].every(finite)||
-  maxCorrectionM<=0||Math.abs(capsuleFootY-supportFootY)>1e-4)
-  throw Error('Ground pose support must share saved L1 capsule world coordinates');
+  maxCorrectionM<=0||capsuleFootY<supportFootY-1e-4)
+  throw Error('Ground pose support must use valid saved L1 world coordinates');
  const correctionM=Math.max(0,-report.minClearance);
  if(correctionM>maxCorrectionM+1e-9)throw Error('Ground pose correction exceeds registered limit');
  return {correctionM,correctedMinClearance:report.minClearance+correctionM,capsuleFootY};
