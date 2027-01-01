@@ -91,14 +91,14 @@
     },
     {
       "path": "src/core/registry-store.mjs",
-      "blobSha": "c109071bced8b682241be3ea528699e676999d82",
+      "blobSha": "870b605a9f0bda040a57be32dca74326d1b22b59",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/registry-crud.mjs"
       ],
-      "verifiedBy": "exact local Git blob hash",
-      "contentLength": 3359
+      "verifiedBy": "exact GitHub blob SHA",
+      "contentLength": 3553
     },
     {
       "path": "src/core/inventory-integrity.mjs",
@@ -273,25 +273,25 @@
     },
     {
       "path": "src/core/stage-store.mjs",
-      "blobSha": "3518605c1c94ea5801bbbd169c4594c9a91fbc99",
+      "blobSha": "fd315917f042e1167b8b901ead6774c0ea9e56b2",
       "exists": true,
       "kind": "code",
       "references": [
         "prototype/data-driven/stage-core.mjs"
       ],
-      "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4076
+      "verifiedBy": "exact GitHub blob SHA",
+      "contentLength": 4973
     },
     {
       "path": "tests/stage-store.test.mjs",
-      "blobSha": "a993fe4ca27112b73821d251a56bb0942e62d177",
+      "blobSha": "d1fa9d83968fded6f24a3c5fda3ad2f8fd843eae",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/stage-store.mjs"
       ],
-      "verifiedBy": "GitHub fetch_file",
-      "contentLength": 5963
+      "verifiedBy": "exact GitHub blob SHA",
+      "contentLength": 9208
     },
     {
       "path": "src/core/scene-render-plan.mjs",
@@ -1227,14 +1227,14 @@
     },
     {
       "path": "src/core/terrain-locomotion.mjs",
-      "blobSha": "d778001f5aafbcdb379ce49e92a7b71093049d3c",
+      "blobSha": "24cf13152237c035f0186c916fb356834f713429",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/terrain-layer1.mjs"
       ],
-      "verifiedBy": "local Git blob hash",
-      "contentLength": 4590
+      "verifiedBy": "exact GitHub blob SHA",
+      "contentLength": 5863
     },
     {
       "path": "src/ui/atomic-gameplay-overlay.mjs",
@@ -1349,7 +1349,7 @@
     },
     {
       "path": "tests/terrain-locomotion.test.mjs",
-      "blobSha": "d7135527d31149f22860e939609423c7c17205da",
+      "blobSha": "88b05f856c60db8160ce275626b5fc6da0c19e2c",
       "exists": true,
       "kind": "code",
       "references": [
@@ -1357,8 +1357,8 @@
         "src/core/terrain-layer1.mjs",
         "src/core/terrain-locomotion.mjs"
       ],
-      "verifiedBy": "local Git blob hash",
-      "contentLength": 2173
+      "verifiedBy": "exact GitHub blob SHA",
+      "contentLength": 3869
     },
     {
       "path": "tests/walk3d-preview.test.mjs",
@@ -2272,7 +2272,7 @@
     },
     {
       "path": ".github/workflows/p245-dev-viewer.yml",
-      "blobSha": "be67c318a4c752cff7021049466592505f775773",
+      "blobSha": "f9127c42734eaf3b1e9f1584c0830d9959acd8b7",
       "exists": true,
       "kind": "workflow",
       "references": [
@@ -2280,8 +2280,8 @@
         "tests/p245-dev-viewer.e2e.mjs",
         "prototype/data-driven/erindor-p245-dev.html"
       ],
-      "verifiedBy": "exact local Git blob hash",
-      "contentLength": 11787
+      "verifiedBy": "exact GitHub blob SHA",
+      "contentLength": 11149
     },
     {
       "path": "design/character-management-registry.json",
@@ -2945,9 +2945,9 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "36eff6202cba089d3369bd8e5f69afa3364e3b9f",
-      "contentLength": 5250,
-      "verifiedBy": "exact local Git blob hash"
+      "blobSha": "2866c7738268d7734a65566493711a44947f1e46",
+      "contentLength": 6715,
+      "verifiedBy": "exact GitHub blob SHA"
     },
     {
       "path": "src/core/dev2-physics/animation-master-clip-builder.mjs",
@@ -3019,9 +3019,9 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "aff04c2be9bf8afd41546780ae5399d4f8c331f5",
-      "contentLength": 6668,
-      "verifiedBy": "exact local Git blob hash"
+      "blobSha": "2ed7573e15cba98e8e79b09816a13cead53ea242",
+      "contentLength": 7055,
+      "verifiedBy": "exact GitHub blob SHA"
     },
     {
       "path": "src/core/registered-actor-runtime.mjs",
@@ -3122,9 +3122,9 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "e63b26935a8751b90d5c9fa27cd0a23976c00498",
-      "contentLength": 19243,
-      "verifiedBy": "exact local Git blob hash"
+      "blobSha": "e0c086bd039613cc314c13c2add18f1b2c74c783",
+      "contentLength": 21020,
+      "verifiedBy": "exact GitHub blob SHA"
     },
     {
       "path": "tests/registered-actor-runtime.test.mjs",
@@ -3550,6 +3550,42 @@
       "blobSha": "961e6b684283d0b57b0f5c115943f3941e452334",
       "contentLength": 4365,
       "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "tests/dev2-environment-hardening.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [],
+      "blobSha": "aac9880afb85d6620b2c5879ab6e684c38909031",
+      "contentLength": 2615,
+      "verifiedBy": "exact GitHub blob SHA"
+    },
+    {
+      "path": "design/internal/NEWDEV-MASTER-CONTRACT-AUDIT.md",
+      "kind": "document",
+      "exists": true,
+      "references": [],
+      "blobSha": "09bd336d8104cc2a20184cff06c9aca14d515944",
+      "contentLength": 652,
+      "verifiedBy": "exact GitHub blob SHA"
+    },
+    {
+      "path": "scripts/audit-newdev-master-contracts.mjs",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "00dbf5cb97eacbb1d5bd246b1a8c6d9223729f52",
+      "contentLength": 2734,
+      "verifiedBy": "exact GitHub blob SHA"
+    },
+    {
+      "path": "tests/newdev-master-contracts.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [],
+      "blobSha": "becf51e141f2395d0ce39e6905ccf0aac4bf53a8",
+      "contentLength": 1628,
+      "verifiedBy": "exact GitHub blob SHA"
     }
   ],
   "notVerified": [
@@ -4033,7 +4069,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registry-store.mjs",
       "exists": true,
-      "blobSha": "c109071bced8b682241be3ea528699e676999d82",
+      "blobSha": "870b605a9f0bda040a57be32dca74326d1b22b59",
       "version": 5,
       "dependencies": [
         {
@@ -4060,7 +4096,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3359
+        "contentLength": 3553
       },
       "changeHistory": [
         {
@@ -5025,7 +5061,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/stage-store.mjs",
       "exists": true,
-      "blobSha": "3518605c1c94ea5801bbbd169c4594c9a91fbc99",
+      "blobSha": "fd315917f042e1167b8b901ead6774c0ea9e56b2",
       "version": 6,
       "dependencies": [
         {
@@ -5057,7 +5093,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4076
+        "contentLength": 4973
       },
       "changeHistory": [
         {
@@ -5110,7 +5146,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/stage-store.test.mjs",
       "exists": true,
-      "blobSha": "a993fe4ca27112b73821d251a56bb0942e62d177",
+      "blobSha": "d1fa9d83968fded6f24a3c5fda3ad2f8fd843eae",
       "version": 5,
       "dependencies": [
         {
@@ -5132,7 +5168,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 5963
+        "contentLength": 9208
       },
       "changeHistory": [
         {
@@ -9724,7 +9760,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/terrain-locomotion.mjs",
       "exists": true,
-      "blobSha": "d778001f5aafbcdb379ce49e92a7b71093049d3c",
+      "blobSha": "24cf13152237c035f0186c916fb356834f713429",
       "version": 1,
       "dependencies": [
         {
@@ -9766,7 +9802,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4590
+        "contentLength": 5863
       },
       "changeHistory": [
         {
@@ -10449,7 +10485,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/terrain-locomotion.test.mjs",
       "exists": true,
-      "blobSha": "d7135527d31149f22860e939609423c7c17205da",
+      "blobSha": "88b05f856c60db8160ce275626b5fc6da0c19e2c",
       "version": 1,
       "dependencies": [
         {
@@ -10481,7 +10517,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2173
+        "contentLength": 3869
       },
       "changeHistory": [
         {
@@ -14793,9 +14829,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "be67c318a4c752cff7021049466592505f775773",
+      "blobSha": "f9127c42734eaf3b1e9f1584c0830d9959acd8b7",
       "contentMetadata": {
-        "contentLength": 11787
+        "contentLength": 11149
       }
     },
     {
@@ -17996,9 +18032,9 @@
           "note": "Preserve dry actor altitude and exact terrain material classification"
         }
       ],
-      "blobSha": "36eff6202cba089d3369bd8e5f69afa3364e3b9f",
+      "blobSha": "2866c7738268d7734a65566493711a44947f1e46",
       "contentMetadata": {
-        "contentLength": 5250
+        "contentLength": 6715
       }
     },
     {
@@ -18490,9 +18526,9 @@
           "note": "Batch: deep-water shoreline acceptance and registered audio action-ID integrity"
         }
       ],
-      "blobSha": "aff04c2be9bf8afd41546780ae5399d4f8c331f5",
+      "blobSha": "2ed7573e15cba98e8e79b09816a13cead53ea242",
       "contentMetadata": {
-        "contentLength": 6668
+        "contentLength": 7055
       }
     },
     {
@@ -19159,9 +19195,9 @@
           "note": "Batch: deep-water shoreline acceptance and registered audio action-ID integrity"
         }
       ],
-      "blobSha": "e63b26935a8751b90d5c9fa27cd0a23976c00498",
+      "blobSha": "e0c086bd039613cc314c13c2add18f1b2c74c783",
       "contentMetadata": {
-        "contentLength": 19243
+        "contentLength": 21020
       }
     },
     {
@@ -21333,6 +21369,74 @@
       "blobSha": "961e6b684283d0b57b0f5c115943f3941e452334",
       "contentMetadata": {
         "contentLength": 4365
+      }
+    },
+    {
+      "assetId": "FILE-339",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/dev2-environment-hardening.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "aac9880afb85d6620b2c5879ab6e684c38909031",
+      "contentMetadata": {
+        "contentLength": 2615
+      }
+    },
+    {
+      "assetId": "FILE-340",
+      "kind": "document",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/NEWDEV-MASTER-CONTRACT-AUDIT.md",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "09bd336d8104cc2a20184cff06c9aca14d515944",
+      "contentMetadata": {
+        "contentLength": 652
+      }
+    },
+    {
+      "assetId": "FILE-341",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "scripts/audit-newdev-master-contracts.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "00dbf5cb97eacbb1d5bd246b1a8c6d9223729f52",
+      "contentMetadata": {
+        "contentLength": 2734
+      }
+    },
+    {
+      "assetId": "FILE-342",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/newdev-master-contracts.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "becf51e141f2395d0ce39e6905ccf0aac4bf53a8",
+      "contentMetadata": {
+        "contentLength": 1628
       }
     }
   ]
