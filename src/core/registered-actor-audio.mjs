@@ -66,7 +66,7 @@ export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new
   voices.add(a);
   const done=()=>{if(voices.delete(a))release(a)};
   a.addEventListener?.('ended',done,{once:true});a.addEventListener?.('error',done,{once:true});
-  try{await a.play();if(!disposed)lastEffectId=effect.id;return disposed||!voices.has(a)?null:effect.id}catch(e){done();onError(e);return null;}
+  try{await a.play();if(disposed||!voices.has(a))return null;lastEffectId=effect.id;return effect.id}catch(e){done();onError(e);return null;}
  }
  return {start,emit,stopBgm,getState:()=>({unlocked,current,voices:voices.size,lastEffectId}),dispose(){if(disposed)return;disposed=true;stopBgm();for(const a of voices)release(a);voices.clear();}};
 }
