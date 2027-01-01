@@ -3344,6 +3344,15 @@
       "blobSha": "2779da0e9b612e823b266120b37244cf05acf89f",
       "contentLength": 1357,
       "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "design/registered-motion-reference-audit.json",
+      "kind": "json",
+      "exists": true,
+      "references": [],
+      "blobSha": "bea70d9cae9c95d50746c9e460c3293253b676ea",
+      "contentLength": 3908,
+      "verifiedBy": "exact Git blob SHA"
     }
   ],
   "notVerified": [
@@ -19240,6 +19249,31 @@
       "contentMetadata": {
         "contentLength": 1357
       }
+    },
+    {
+      "assetId": "FILE-319",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/registered-motion-reference-audit.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "bea70d9cae9c95d50746c9e460c3293253b676ea",
+      "contentMetadata": {
+        "contentLength": 3908
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "bea70d9cae9c95d50746c9e460c3293253b676ea",
+          "note": "Persisted motion master reference audit with missing candidate references"
+        }
+      ]
     }
   ]
 }
