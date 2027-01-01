@@ -19,6 +19,14 @@ try{
  const get=()=>box.evaluate(e=>({...e.dataset}));
  let state=await get();
  assert.equal(state.characterId,'CHAR-P245-DOCKED-DEV');assert.equal(state.bases,'800');assert.equal(state.roads,'105');assert.equal(state.layer3,'3019');assert.ok(+state.colliderCount>0);
+ // The real GLB gameplay adapter must expose water/face/air state even on dry spawn.
+ assert.equal(state.swimming,'false');assert.equal(state.submerged,'false');
+ assert.equal(state.diving,'false');assert.equal(state.drowned,'false');
+ assert.equal(state.deathCause,'');
+ assert.ok(Number.isFinite(+state.airSeconds)&&+state.airSeconds>0);
+ assert.equal(+state.underwaterSeconds,0);
+ assert.ok(Number.isFinite(+state.measuredFaceOffsetM)&&+state.measuredFaceOffsetM>0);
+
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.motionId==='MOT-P245-DEV-IDLE',{},{timeout:30000});
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.rendererMetricsIdle,{},{timeout:30000});
  const idleMetrics=JSON.parse((await get()).rendererMetricsIdle);
