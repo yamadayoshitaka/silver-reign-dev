@@ -152,3 +152,27 @@ test('canonical function IDs and per-screen binding policies use semantic IDs on
   }
  }
 });
+
+test('27 navigation events distinguish exact declared function linkage from route-only navigation',()=>{
+ let linked=0,routeOnly=0;
+ for(const screen of internal.screens){
+  const functions=new Map(screen.functions.map(fn=>[fn.externalFunctionId,fn]));
+  for(const event of screen.events){
+   assert.ok(event.functionBindingStatus && event.executionGate);
+   if(event.functionId){
+    const fn=functions.get(event.functionId);
+    assert.ok(fn,event.functionId);
+    assert.equal(fn.semanticOperation,screen.externalScreenId+'-ACT-'+event.transitionId.split('-NAV-').at(-1));
+    assert.equal(fn.programId,null);
+    linked++;
+   }else{
+    assert.equal(event.functionBindingStatus,'navigation-route-only-no-invented-business-function');
+    assert.equal(event.programId,'PRG-SCREEN-REGISTRY');
+    routeOnly++;
+   }
+  }
+ }
+ assert.equal(linked,1);
+ assert.equal(routeOnly,26);
+ assert.equal(internal.verification.eventFunctionMapping.runtimeVerified,0);
+});
