@@ -3305,8 +3305,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "b3f205fdf0e034a8a0bc795c29d5f2beadcf1615",
-      "contentLength": 2119,
+      "blobSha": "9647e3d4b29843aaf1b80ea1eb4f99f2a154c5a7",
+      "contentLength": 2308,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3314,8 +3314,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "96ffdf088aff5aa602515fb4dc643618d659a73c",
-      "contentLength": 1177,
+      "blobSha": "8d13bd2e406f345babbf66290cc9ec68549b63b2",
+      "contentLength": 1306,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -18271,7 +18271,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 18,
+      "version": 19,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18402,6 +18402,13 @@
           "previousBlobSha": "6e5c172fc18ffd6781b1967029c248f30ffbda1d",
           "blobSha": "43930cec1048c4c26af70a36c12c55baa94bd88d",
           "note": "Accepted deterministic DEV2 delta planner after dual CI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "43930cec1048c4c26af70a36c12c55baa94bd88d",
+          "blobSha": "43930cec1048c4c26af70a36c12c55baa94bd88d",
+          "note": "DEV2 delta deletion reference protection and ledger acceptance"
         }
       ],
       "blobSha": "43930cec1048c4c26af70a36c12c55baa94bd88d",
@@ -18996,7 +19003,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/import-dev2-delta.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -19015,11 +19022,18 @@
           "previousBlobSha": "b3f205fdf0e034a8a0bc795c29d5f2beadcf1615",
           "blobSha": "b3f205fdf0e034a8a0bc795c29d5f2beadcf1615",
           "note": "Accepted import contract; added deterministic delta skip regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "b3f205fdf0e034a8a0bc795c29d5f2beadcf1615",
+          "blobSha": "9647e3d4b29843aaf1b80ea1eb4f99f2a154c5a7",
+          "note": "DEV2 delta deletion reference protection and ledger acceptance"
         }
       ],
-      "blobSha": "b3f205fdf0e034a8a0bc795c29d5f2beadcf1615",
+      "blobSha": "9647e3d4b29843aaf1b80ea1eb4f99f2a154c5a7",
       "contentMetadata": {
-        "contentLength": 2119
+        "contentLength": 2308
       }
     },
     {
@@ -19028,7 +19042,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/import-dev2-delta.test.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -19040,11 +19054,18 @@
           "previousBlobSha": null,
           "blobSha": "96ffdf088aff5aa602515fb4dc643618d659a73c",
           "note": "Accepted import contract; added deterministic delta skip regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "96ffdf088aff5aa602515fb4dc643618d659a73c",
+          "blobSha": "8d13bd2e406f345babbf66290cc9ec68549b63b2",
+          "note": "DEV2 delta deletion reference protection and ledger acceptance"
         }
       ],
-      "blobSha": "96ffdf088aff5aa602515fb4dc643618d659a73c",
+      "blobSha": "8d13bd2e406f345babbf66290cc9ec68549b63b2",
       "contentMetadata": {
-        "contentLength": 1177
+        "contentLength": 1306
       }
     }
   ]
