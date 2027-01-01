@@ -34,10 +34,12 @@ export function mountRegisteredGameplayControls({container,canvas,master,handler
   if(c.type==='right-swipe'){
    let pointer=null,last=0;
    canvas.style.touchAction='none';
-   const release=e=>{if(pointer!==e.pointerId)return;pointer=null;try{canvas.releasePointerCapture(e.pointerId)}catch{}};
+   const release=e=>{if(pointer===null||(e?.pointerId!==undefined&&pointer!==e.pointerId))return;const released=pointer;pointer=null;try{if(canvas.hasPointerCapture?.(released))canvas.releasePointerCapture(released)}catch{}};
    listen(canvas,'pointerdown',e=>{const b=canvas.getBoundingClientRect();if(pointer!==null||e.clientX<b.left+b.width*camera.rightHalfStart||(e.pointerType==='mouse'&&e.button!==0))return;pointer=e.pointerId;last=e.clientX;try{canvas.setPointerCapture(pointer)}catch{}});
    listen(canvas,'pointermove',e=>{if(pointer!==e.pointerId)return;const delta=e.clientX-last;last=e.clientX;send(c,{deltaPixels:delta})});
    for(const type of ['pointerup','pointercancel','lostpointercapture'])listen(canvas,type,release);
+   if(document.defaultView)listen(document.defaultView,'blur',()=>release());
+   reset.push(()=>release());
    continue;
   }
   const el=document.createElement(c.type==='select'?'select':'button');el.dataset.uiMasterId=c.id;el.setAttribute('aria-label',c.label);
