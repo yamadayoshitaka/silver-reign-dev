@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "1e26e86d6f56194df5904705b73e08f40bba234c",
-      "contentLength": 199090,
+      "blobSha": "ffca37619a4fdc93ce375bd9ff82b055fa86f5ec",
+      "contentLength": 200155,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -16875,7 +16875,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16894,11 +16894,18 @@
           "previousBlobSha": "dc37cdf5b912ee34ae6b83d060515ecd7f1d683d",
           "blobSha": "1e26e86d6f56194df5904705b73e08f40bba234c",
           "note": "S01 acceptance evidence; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "1e26e86d6f56194df5904705b73e08f40bba234c",
+          "blobSha": "ffca37619a4fdc93ce375bd9ff82b055fa86f5ec",
+          "note": "S02 completed with successful core and Android CI"
         }
       ],
-      "blobSha": "1e26e86d6f56194df5904705b73e08f40bba234c",
+      "blobSha": "ffca37619a4fdc93ce375bd9ff82b055fa86f5ec",
       "contentMetadata": {
-        "contentLength": 199090
+        "contentLength": 200155
       }
     },
     {
