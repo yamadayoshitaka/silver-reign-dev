@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 9,
+  "completedChildren": 10,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -3304,8 +3304,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "145887c80fd0fdbce7d6fabd1c0c16057ac6f946",
+          "changedFiles": [
+            "src/core/dev2-environment-runtime.mjs",
+            "tests/dev2-world-runtime.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53143861939,
+          "ciCommit": "145887c80fd0fdbce7d6fabd1c0c16057ac6f946",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/dev2-world-runtime-profile.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Existing THREE.InstancedMesh cloudCount and elapsed*cloudRotationPerSecond retained; runtime rejects cloudCount outside 1..64 and drift outside [0,0.01); Core and Android CI success."
+        }
+      ],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
       ]
