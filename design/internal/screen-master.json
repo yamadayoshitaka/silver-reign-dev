@@ -8805,8 +8805,170 @@
     "functionCatalogCrosswalk": {
       "linkedOrdinalCandidates": 77,
       "totalInternalFunctions": 96,
-      "status": "provisional-ordinal-links-only-not-validated",
-      "rule": "do not infer executable program binding from ordinal catalog correspondence"
+      "status": "gap-register-created-blocked-on-19-function-definitions",
+      "rule": "do not infer executable program binding from ordinal catalog correspondence",
+      "unmappedCount": 19,
+      "unmapped": [
+        {
+          "screenId": "EX-00-MENU",
+          "internalFunctionId": "EX-00-MENU-FN-02",
+          "handlerId": "INT-HANDLER-EX-00-MENU-FN-02",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-01-MAP2D-EDIT",
+          "internalFunctionId": "EX-01-MAP2D-EDIT-FN-06",
+          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-06",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-01-MAP3D-PREVIEW",
+          "internalFunctionId": "EX-01-MAP3D-PREVIEW-FN-04",
+          "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FN-04",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-02-OBJECT-DETAIL",
+          "internalFunctionId": "EX-02-OBJECT-DETAIL-FN-04",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FN-04",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-03-BUILDING-LIST",
+          "internalFunctionId": "EX-03-BUILDING-LIST-FN-02",
+          "handlerId": "INT-HANDLER-EX-03-BUILDING-LIST-FN-02",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-03-BUILDING-LIST",
+          "internalFunctionId": "EX-03-BUILDING-LIST-FN-03",
+          "handlerId": "INT-HANDLER-EX-03-BUILDING-LIST-FN-03",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-03-BUILDING-EDIT",
+          "internalFunctionId": "EX-03-BUILDING-EDIT-FN-03",
+          "handlerId": "INT-HANDLER-EX-03-BUILDING-EDIT-FN-03",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-04-AUDIO-LIST",
+          "internalFunctionId": "EX-04-AUDIO-LIST-FN-03",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-LIST-FN-03",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-04-AUDIO-DETAIL",
+          "internalFunctionId": "EX-04-AUDIO-DETAIL-FN-03",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-03",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-04-AUDIO-DETAIL",
+          "internalFunctionId": "EX-04-AUDIO-DETAIL-FN-04",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-04",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-04-AUDIO-BIND",
+          "internalFunctionId": "EX-04-AUDIO-BIND-FN-03",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-BIND-FN-03",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-05-GENERATOR",
+          "internalFunctionId": "EX-05-GENERATOR-FN-03",
+          "handlerId": "INT-HANDLER-EX-05-GENERATOR-FN-03",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-05-GENERATOR",
+          "internalFunctionId": "EX-05-GENERATOR-FN-04",
+          "handlerId": "INT-HANDLER-EX-05-GENERATOR-FN-04",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-05-JOBS",
+          "internalFunctionId": "EX-05-JOBS-FN-03",
+          "handlerId": "INT-HANDLER-EX-05-JOBS-FN-03",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-06-UI-LIST",
+          "internalFunctionId": "EX-06-UI-LIST-FN-04",
+          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-04",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-06-UI-LIST",
+          "internalFunctionId": "EX-06-UI-LIST-FN-05",
+          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-05",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-07-BINDINGS-LIST",
+          "internalFunctionId": "EX-07-BINDINGS-LIST-FN-04",
+          "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FN-04",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-08-CHARACTER-LIST",
+          "internalFunctionId": "EX-08-CHARACTER-LIST-FN-04",
+          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-04",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        },
+        {
+          "screenId": "EX-08-CHARACTER-LIST",
+          "internalFunctionId": "EX-08-CHARACTER-LIST-FN-05",
+          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-05",
+          "reason": "external function catalog has no corresponding ordinal slot",
+          "resolution": "define explicit operation and external function ID after reviewing screen behavior",
+          "programId": null
+        }
+      ],
+      "acceptanceGates": [
+        "all 96 internal function IDs map to explicitly defined external functions",
+        "no ordinal-only inference remains",
+        "all executable functions have registered program IDs",
+        "UI events have verified dispatch contracts",
+        "automated consistency tests and CI pass"
+      ]
     }
   }
 }
