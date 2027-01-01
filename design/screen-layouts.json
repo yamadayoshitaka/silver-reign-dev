@@ -1711,7 +1711,7 @@
       ],
       "actions": [],
       "implementationStatus": "not-implemented",
-      "approval": "pending",
+      "approval": "approved",
       "layoutId": "EX-01-MAP3D-PREVIEW-LAYOUT",
       "functionIds": [
         "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
@@ -1835,8 +1835,31 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending",
-      "reservedRoutePath": "/screens/ex-01-map3d-preview/"
+      "layoutReviewStatus": "user-approved",
+      "reservedRoutePath": "/screens/ex-01-map3d-preview/",
+      "approvedVisualSpec": {
+        "date": "2027-01-01",
+        "display": "same fullscreen game HUD as actual gameplay; no scrolling or separate settings panels",
+        "debug": {
+          "toggle": "single DEBUG button shows/hides all enabled metrics",
+          "metrics": [
+            "FPS",
+            "triangle count",
+            "vertex count",
+            "draw calls",
+            "memory",
+            "LOD",
+            "player coordinates",
+            "collision",
+            "loading errors"
+          ],
+          "configuration": "master-driven per-item source, visibility, x/y, width/height, font/style, environment, event/program IDs",
+          "navigation": "3D screen settings button opens debug UI layout editor; save and return to 3D preview",
+          "environment": "test/production permission controlled by master"
+        },
+        "settings": "debug layout editor uses anchored confirmation/status pane; runtime 3D HUD does not",
+        "note": "approved design only, no runtime implementation"
+      }
     },
     {
       "screenId": "EX-02-OBJECT-LIST",
