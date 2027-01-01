@@ -3088,8 +3088,8 @@
         "src/core/terrain-layer1.mjs",
         "src/core/registered-dev2-scene-plan.mjs"
       ],
-      "blobSha": "099a4b374b5a6726336929882da8d5304b3d219f",
-      "contentLength": 8215,
+      "blobSha": "c9282f39ba91235fba5394316eb3c2ab4aded4b5",
+      "contentLength": 8456,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3152,8 +3152,8 @@
         "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
         "tests/registered-gameplay-hud-browser.mjs"
       ],
-      "blobSha": "75ce1f70fc8c343dc8512e63d8b2ac526fad4d1f",
-      "contentLength": 13155,
+      "blobSha": "940c2fb5aaafe11fc6a8092900c7e7e28da2991e",
+      "contentLength": 13627,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18638,9 +18638,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "099a4b374b5a6726336929882da8d5304b3d219f",
+      "blobSha": "c9282f39ba91235fba5394316eb3c2ab4aded4b5",
       "contentMetadata": {
-        "contentLength": 8215
+        "contentLength": 8456
       }
     },
     {
@@ -19129,9 +19129,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "75ce1f70fc8c343dc8512e63d8b2ac526fad4d1f",
+      "blobSha": "940c2fb5aaafe11fc6a8092900c7e7e28da2991e",
       "contentMetadata": {
-        "contentLength": 13155
+        "contentLength": 13627
       }
     },
     {
