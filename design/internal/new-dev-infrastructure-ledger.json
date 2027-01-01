@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "scope": {
+    "repository": "yamadayoshitaka/silver-reign-dev",
+    "branch": "dev-walk3d",
+    "productionDeployment": false,
+    "protected": [
+      "legacy DEV",
+      "DEV2",
+      "mannequin"
+    ]
+  },
+  "baselineCommit": "b5797851f5df91132f9fc3f9e0e58d5b6482f4c5",
+  "ciEvidence": {
+    "coreRunId": 53121704039,
+    "androidRunId": 53121703997,
+    "conclusion": "success"
+  },
+  "total": 10,
+  "completed": 1,
+  "items": [
+    {
+      "id": "INF-01",
+      "title": "Existing inventory/CRUD/CI audit",
+      "status": "complete",
+      "details": "Verified inventory, registry APIs, CI, and dependency gaps; baseline core and Android success.",
+      "evidence": {
+        "verifiedCommit": "b5797851f5df91132f9fc3f9e0e58d5b6482f4c5",
+        "coreRunId": 53121704039,
+        "androidRunId": 53121703997,
+        "designPaths": [
+          "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+          "design/internal/asset-inventory.json"
+        ]
+      }
+    },
+    {
+      "id": "INF-02",
+      "title": "ID and schema standardization",
+      "status": "pending",
+      "details": "",
+      "evidence": null
+    },
+    {
+      "id": "INF-03",
+      "title": "Persisted shared CRUD integration",
+      "status": "in_progress",
+      "details": "Immutable CRUD and atomic local JSON CLI implemented; UI wiring pending.",
+      "evidence": null
+    },
+    {
+      "id": "INF-04",
+      "title": "Reference integrity and deletion guard",
+      "status": "in_progress",
+      "details": "Reverse edges and transitive guard implemented; all-master integration pending.",
+      "evidence": null
+    },
+    {
+      "id": "INF-05",
+      "title": "Automatic inventory and source hash sync",
+      "status": "in_progress",
+      "details": "Git-diff inventory sync implemented; end-to-end registration pipeline pending.",
+      "evidence": null
+    },
+    {
+      "id": "INF-06",
+      "title": "Impact-driven test selection",
+      "status": "in_progress",
+      "details": "Impact closure and previews implemented; CI selection pending.",
+      "evidence": null
+    },
+    {
+      "id": "INF-07",
+      "title": "Selective CI integration",
+      "status": "pending",
+      "details": "",
+      "evidence": null
+    },
+    {
+      "id": "INF-08",
+      "title": "Parallel write coordination",
+      "status": "in_progress",
+      "details": "In-memory atomic batch implemented; cross-process locking pending.",
+      "evidence": null
+    },
+    {
+      "id": "INF-09",
+      "title": "Retry and rollback",
+      "status": "pending",
+      "details": "",
+      "evidence": null
+    },
+    {
+      "id": "INF-10",
+      "title": "Integration and acceptance gate",
+      "status": "pending",
+      "details": "",
+      "evidence": null
+    }
+  ]
+}
