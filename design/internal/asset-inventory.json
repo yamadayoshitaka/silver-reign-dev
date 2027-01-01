@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "6e5c172fc18ffd6781b1967029c248f30ffbda1d",
-      "contentLength": 214258,
+      "blobSha": "43930cec1048c4c26af70a36c12c55baa94bd88d",
+      "contentLength": 215160,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -18271,7 +18271,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 17,
+      "version": 18,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18395,11 +18395,18 @@
           "previousBlobSha": "734cefe9d58f9850a89a3b1b1477f02f616c4bf6",
           "blobSha": "6e5c172fc18ffd6781b1967029c248f30ffbda1d",
           "note": "Accepted import contract; added deterministic delta skip regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "6e5c172fc18ffd6781b1967029c248f30ffbda1d",
+          "blobSha": "43930cec1048c4c26af70a36c12c55baa94bd88d",
+          "note": "Accepted deterministic DEV2 delta planner after dual CI"
         }
       ],
-      "blobSha": "6e5c172fc18ffd6781b1967029c248f30ffbda1d",
+      "blobSha": "43930cec1048c4c26af70a36c12c55baa94bd88d",
       "contentMetadata": {
-        "contentLength": 214258
+        "contentLength": 215160
       }
     },
     {
