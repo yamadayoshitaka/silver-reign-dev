@@ -306,8 +306,8 @@
     "scope": "新DEV管理画面28画面。既存DD-01〜DD-14とは別枠",
     "status": "in-progress",
     "total": 42,
-    "completed": 4,
-    "remaining": 38,
+    "completed": 5,
+    "remaining": 37,
     "phases": {
       "design": 8,
       "implementation": 28,
@@ -378,8 +378,21 @@
         "id": "SCR-D04",
         "phase": "design",
         "title": "機能IDと操作仕様確定",
-        "status": "not-started",
-        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+        "status": "completed",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする",
+        "evidence": {
+          "catalogPath": "design/function-spec-catalog.json",
+          "internalPath": "design/internal/screen-master.json",
+          "catalogFunctionCount": 87,
+          "internalFunctionCount": 96,
+          "unresolvedMappings": 19,
+          "scope": "external function operation/input/output/error contracts; unresolved internal mappings are tracked under SCR-D05 and SCR-D08",
+          "verifiedCommit": "153ffc2fa30445511d87fc8b98f6fb75f7dc1ec8",
+          "coreCiRunId": 53084067793,
+          "androidCiRunId": 53084067882,
+          "ciConclusion": "success",
+          "runtime": "not-implemented"
+        }
       },
       {
         "id": "SCR-D05",
