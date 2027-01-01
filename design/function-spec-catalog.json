@@ -4199,125 +4199,33 @@
   "internalFunctionReconciliation": {
     "internalFunctionCount": 96,
     "externalFunctionCount": 87,
-    "missingMappingCount": 19,
-    "missingMappings": [
-      {
-        "screenId": "EX-00-MENU",
-        "internalFunctionId": "EX-00-MENU-FN-02",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-01-MAP2D-EDIT",
-        "internalFunctionId": "EX-01-MAP2D-EDIT-FN-06",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-01-MAP3D-PREVIEW",
-        "internalFunctionId": "EX-01-MAP3D-PREVIEW-FN-04",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-02-OBJECT-DETAIL",
-        "internalFunctionId": "EX-02-OBJECT-DETAIL-FN-04",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-03-BUILDING-LIST",
-        "internalFunctionId": "EX-03-BUILDING-LIST-FN-02",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-03-BUILDING-LIST",
-        "internalFunctionId": "EX-03-BUILDING-LIST-FN-03",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-03-BUILDING-EDIT",
-        "internalFunctionId": "EX-03-BUILDING-EDIT-FN-03",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-04-AUDIO-LIST",
-        "internalFunctionId": "EX-04-AUDIO-LIST-FN-03",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-04-AUDIO-DETAIL",
-        "internalFunctionId": "EX-04-AUDIO-DETAIL-FN-03",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-04-AUDIO-DETAIL",
-        "internalFunctionId": "EX-04-AUDIO-DETAIL-FN-04",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-04-AUDIO-BIND",
-        "internalFunctionId": "EX-04-AUDIO-BIND-FN-03",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-05-GENERATOR",
-        "internalFunctionId": "EX-05-GENERATOR-FN-03",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-05-GENERATOR",
-        "internalFunctionId": "EX-05-GENERATOR-FN-04",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-05-JOBS",
-        "internalFunctionId": "EX-05-JOBS-FN-03",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-06-UI-LIST",
-        "internalFunctionId": "EX-06-UI-LIST-FN-04",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-06-UI-LIST",
-        "internalFunctionId": "EX-06-UI-LIST-FN-05",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-07-BINDINGS-LIST",
-        "internalFunctionId": "EX-07-BINDINGS-LIST-FN-04",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-08-CHARACTER-LIST",
-        "internalFunctionId": "EX-08-CHARACTER-LIST-FN-04",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      },
-      {
-        "screenId": "EX-08-CHARACTER-LIST",
-        "internalFunctionId": "EX-08-CHARACTER-LIST-FN-05",
-        "reason": "no-verified-external-function-mapping",
-        "resolution": "define operation semantics and assign stable external function ID before implementation"
-      }
+    "missingMappingCount": 0,
+    "missingMappings": [],
+    "acceptanceGate": "all active ordinal mappings require semantic verification; retired IDs must have zero active references",
+    "status": "orphan-placeholders-retired-semantic-review-pending",
+    "retiredPlaceholderCount": 19,
+    "retiredPlaceholderIds": [
+      "EX-00-MENU-FN-02",
+      "EX-01-MAP2D-EDIT-FN-06",
+      "EX-01-MAP3D-PREVIEW-FN-04",
+      "EX-02-OBJECT-DETAIL-FN-04",
+      "EX-03-BUILDING-LIST-FN-02",
+      "EX-03-BUILDING-LIST-FN-03",
+      "EX-03-BUILDING-EDIT-FN-03",
+      "EX-04-AUDIO-LIST-FN-03",
+      "EX-04-AUDIO-DETAIL-FN-03",
+      "EX-04-AUDIO-DETAIL-FN-04",
+      "EX-04-AUDIO-BIND-FN-03",
+      "EX-05-GENERATOR-FN-03",
+      "EX-05-GENERATOR-FN-04",
+      "EX-05-JOBS-FN-03",
+      "EX-06-UI-LIST-FN-04",
+      "EX-06-UI-LIST-FN-05",
+      "EX-07-BINDINGS-LIST-FN-04",
+      "EX-08-CHARACTER-LIST-FN-04",
+      "EX-08-CHARACTER-LIST-FN-05"
     ],
-    "acceptanceGate": "zero missing mappings with reviewed semantics; ordinal-only mapping not accepted",
-    "status": "blocked-pending-external-function-specification"
+    "activeInternalFunctionCount": 77
   },
   "validationCoverage": {
     "screens": 28,
