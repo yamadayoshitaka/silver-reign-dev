@@ -10,7 +10,7 @@ export async function loadSavedStage(path){
  catch(e){if(e.code==="ENOENT")return null;throw e}
 }
 export function stageDerivationJobs(saved){
- if(!saved?.stageId||!Number.isSafeInteger(saved.revision)||saved.revision<1)throw Error('Saved stage revision required for derivation');
+ if(typeof saved?.stageId!=='string'||!saved.stageId.trim()||!Number.isSafeInteger(saved.revision)||saved.revision<1)throw Error('Saved stage revision required for derivation');
  const revisionKey=saved.stageId+':'+saved.revision;
  return [
   {id:revisionKey+':optimize',dependsOn:[],kind:'optimize'},
@@ -24,11 +24,13 @@ export async function commitStage(path,draft,masters){
  const job=prior.catch(()=>{}).then(()=>withFileLock(key,async()=>{
   const previous=await loadSavedStage(path);
   const saved=saveStage(draft,previous,masters);
+  const scene=derive3D(saved,masters);
+  const derivationJobs=stageDerivationJobs(saved);
   await mkdir(dirname(path),{recursive:true});
   const tmp=join(dirname(path),`.${basename(path)}.${randomUUID()}.tmp`);
   try{await writeFile(tmp,JSON.stringify(saved,null,2)+"\n",{flag:"wx"});await rename(tmp,path)}
   catch(e){await unlink(tmp).catch(()=>{});throw e}
-  return {saved,scene:derive3D(saved,masters),derivationJobs:stageDerivationJobs(saved)};
+  return {saved,scene,derivationJobs};
  }));
  queues.set(key,job);
  try{return await job}finally{if(queues.get(key)===job)queues.delete(key)}
@@ -43,13 +45,14 @@ export async function loadSceneFromSavedStage(path,masters){
  * unregistered object can be introduced through this path.
  */
 export async function prefetchSavedStageRegion(path,masters,{x,z,radius=1,expectedRevision}={}){
- if(![x,z,radius].every(Number.isFinite)||radius<=0)throw Error('Invalid prefetch focus');
+ if(![x,z,radius].every(Number.isFinite)||radius<=0||radius>10000)throw Error('Invalid prefetch focus');
  const saved=await loadSavedStage(path);
  if(!saved||!Number.isSafeInteger(saved.revision)||saved.revision<1)throw Error('Saved stage revision required for prefetch');
- if(expectedRevision!==undefined&&saved.revision!==expectedRevision)throw Error('Stale prefetch revision');
+ if(expectedRevision!==undefined&&(!Number.isSafeInteger(expectedRevision)||saved.revision!==expectedRevision))throw Error('Stale prefetch revision');
  const scene=derive3D(saved,masters);
  const inRange=p=>Number.isFinite(p?.x)&&Number.isFinite(p?.z)&&Math.abs(p.x-x)<=radius&&Math.abs(p.z-z)<=radius;
  const terrain=scene.terrain??scene.cells??[];
+ if(!Array.isArray(terrain)||!Array.isArray(scene.objects??[]))throw Error('Invalid derived scene');
  const cells=terrain.filter(inRange);
  const objects=(scene.objects??[]).filter(o=>inRange(o.transform));
  // Refuse a movement prefetch that cannot provide any registered collision surface.
@@ -60,11 +63,13 @@ export async function prefetchSavedStageRegion(path,masters,{x,z,radius=1,expect
 // A prefetch ticket is bound to a committed stage revision and must be checked
 // immediately before applying movement. It never authorizes draft-derived data.
 export async function validatePrefetchedStageMovement(path,ticket,{targetX,targetZ}={}){
- if(!ticket||!Number.isSafeInteger(ticket.sourceRevision)||!ticket.stageId)throw Error('Invalid prefetch ticket');
+ if(!ticket||!Number.isSafeInteger(ticket.sourceRevision)||ticket.sourceRevision<1||typeof ticket.stageId!=='string'||!ticket.stageId.trim())throw Error('Invalid prefetch ticket');
  if(!Number.isFinite(targetX)||!Number.isFinite(targetZ))throw Error('Invalid movement destination');
+ if(!ticket.focus||![ticket.focus.x,ticket.focus.z,ticket.focus.radius].every(Number.isFinite)||ticket.focus.radius<=0||ticket.focus.radius>10000)throw Error('Invalid prefetch ticket focus');
+ if(Math.abs(targetX-ticket.focus.x)>ticket.focus.radius||Math.abs(targetZ-ticket.focus.z)>ticket.focus.radius)throw Error('Movement outside prefetched region');
  const saved=await loadSavedStage(path);
  if(!saved||saved.stageId!==ticket.stageId||saved.revision!==ticket.sourceRevision)throw Error('Stale movement prefetch');
- const match=(ticket.cells??[]).some(c=>c.x===targetX&&c.z===targetZ)&&(saved.cells??[]).some(c=>c.x===targetX&&c.z===targetZ);
+ const match=Array.isArray(ticket.cells)&&ticket.cells.some(c=>c.x===targetX&&c.z===targetZ&&typeof c.baseId==='string'&&saved.cells?.some(v=>v.x===c.x&&v.z===c.z&&v.baseId===c.baseId));
  if(!match)throw Error('Movement target not covered by saved terrain prefetch');
  return {stageId:saved.stageId,sourceRevision:saved.revision,targetX,targetZ,authorized:true};
 }
