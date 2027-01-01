@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-17-ENVIRONMENT-STUDIO",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "top": "environment and day-night preview",
+    "bottom": "weather, calendar hour, season, environment master ID and event ID"
+  },
+  "rules": [
+    "time, season, weather and environment actions are ID-managed",
+    "world/continent/area instances reference environment configuration",
+    "sun and moon motion, precipitation, snow accumulation and water animation are event-driven",
+    "night visibility and Android performance are quality gates",
+    "mock preview does not render real 3D"
+  ]
+}
