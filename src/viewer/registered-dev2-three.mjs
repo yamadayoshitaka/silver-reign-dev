@@ -242,3 +242,17 @@ export async function mountRegisteredAsset(container,{asset,motions=[]}){
  }catch(e){v.dispose();throw e}
 }
 
+
+/** Compare actual renderer snapshots only when camera/scene/quality conditions match. */
+export function compareRegisteredRenderMetrics(before,after){
+ const valid=x=>x?.source==='actual-three-renderer-info'&&
+  typeof x.revisionId==='string'&&x.revisionId.length>0&&
+  typeof x.cameraKey==='string'&&x.cameraKey.length>0&&
+  typeof x.qualitySignature==='string'&&x.qualitySignature.length>0&&
+  ['drawCalls','triangles','frameTimeMs','geometryCount','textureCount'].every(k=>Number.isFinite(x[k])&&x[k]>=0);
+ if(!valid(before)||!valid(after)||before.revisionId!==after.revisionId||
+  before.cameraKey!==after.cameraKey||before.qualitySignature!==after.qualitySignature)
+  throw Error('Registered render comparison requires identical scene, camera and quality');
+ const delta=Object.fromEntries(['drawCalls','triangles','frameTimeMs','geometryCount','textureCount'].map(k=>[k,after[k]-before[k]]));
+ return {revisionId:after.revisionId,cameraKey:after.cameraKey,qualitySignature:after.qualitySignature,before,after,delta,measured:true,qualityVerifiedExternally:false};
+}
