@@ -1,12 +1,9 @@
 name: P245 Erindor dev viewer quality gate
-# Run the expensive integrated browser/GLB gate once per verified batch,
-# not on every independent source-file commit. The batch ledger is the trigger.
+# Automatically validate each batched development commit; do not require manual dispatch.
+# The integration job runs once per pushed commit, with no redundant in-progress cancellation.
 on:
   push:
     branches: [dev-walk3d]
-    paths:
-      - 'design/internal/new-dev-parallel-wave-ci-evidence.json'
-      - '.github/workflows/p245-dev-viewer.yml'
   workflow_dispatch:
 permissions:
   contents: write
