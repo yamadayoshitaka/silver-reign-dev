@@ -2,6 +2,7 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {verifyRegisteredGameplayHud} from './registered-gameplay-hud-browser.mjs';
 assert.ok(existsSync(new URL('../assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb',import.meta.url)),'Persistent merged GLB missing');
 const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -22,6 +23,29 @@ try{
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.rendererMetricsIdle,{},{timeout:30000});
  const idleMetrics=JSON.parse((await get()).rendererMetricsIdle);
  assert.ok(idleMetrics.triangles>0&&idleMetrics.drawCalls>0);
+ // Actual gameplay scene, same camera and terrain: exercise registered environment presets.
+ const environmentFrames=[];
+ for(const preset of [{name:'day',hour:12,weather:'clear'},{name:'night',hour:2,weather:'clear'},{name:'storm',hour:12,weather:'storm'}]){
+  const frame=await box.evaluate(async (container,preset)=>{
+   const {getRegisteredEnvironment}=await import('/src/viewer/registered-dev2-three.mjs');
+   const env=getRegisteredEnvironment(container);if(!env)throw Error('Registered mounted environment unavailable');
+   const f=env.set({hour:preset.hour,weather:preset.weather,background:'dynamic_sky'});
+   // Wait until the actual animation/render loop has presented a frame.
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   const precipitation=container.querySelector('[data-environment-precipitation]');
+   return {weather:f.weather,daylight:f.daylight,stars:f.starVisible,moon:f.moonVisible,fogFar:f.fogFar,sun:f.sunIntensity,ambient:f.ambientIntensity,precipitation:!precipitation.hidden,drawCalls:+container.dataset.drawCalls,triangles:+container.dataset.triangles};
+  },preset);
+  assert.equal(frame.weather,preset.weather);assert.ok(frame.drawCalls>0&&frame.triangles>0);
+  const png=await box.screenshot({path:'registered-environment-'+preset.name+'.png',timeout:30000});
+  environmentFrames.push({...frame,name:preset.name,sha256:createHash('sha256').update(png).digest('hex')});
+ }
+ const [day,night,storm]=environmentFrames;
+ assert.ok(day.daylight>night.daylight&&day.sun>night.sun&&night.stars&&night.moon&&!day.stars);
+ assert.ok(storm.fogFar<day.fogFar&&storm.sun<day.sun&&storm.precipitation&&!day.precipitation&&!night.precipitation);
+ assert.equal(new Set(environmentFrames.map(x=>x.sha256)).size,3);
+ console.log('REGISTERED_ENVIRONMENT_REAL_PASS',JSON.stringify(environmentFrames));
+ await box.evaluate(async container=>{const {getRegisteredEnvironment}=await import('/src/viewer/registered-dev2-three.mjs');getRegisteredEnvironment(container).set({hour:12,weather:'clear',background:'dynamic_sky'})});
+
  const lever=await p.locator('[data-ui-master-id="UI-GAME-LEVER"]').boundingBox();assert.ok(lever);
  const attack=p.locator('[data-ui-master-id="UI-GAME-ATTACK"]');
  const start=await get();

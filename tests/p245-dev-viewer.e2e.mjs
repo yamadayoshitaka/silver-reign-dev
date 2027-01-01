@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try{
  const page=await browser.newPage({viewport:{width:900,height:600}});
@@ -43,7 +44,21 @@ try{
   return {headWorldPosition:pos.toArray()};
  });
  console.log('P245_CANDIDATE_HEAD',JSON.stringify(inspection));
- await page.screenshot({path:'candidate-inspection/front-head.png'});
+ const reviewFrames=[{view:'front',sha256:createHash('sha256').update(await page.screenshot({path:'candidate-inspection/front-head.png'})).digest('hex')}];
+ for(const [view,angle] of [['side',Math.PI/2],['back',Math.PI]]){
+  await page.evaluate(angle=>{
+   const {attach,renderer,scene,camera,THREE}=window.__candidate;
+   const pos=attach.getWorldPosition(new THREE.Vector3());
+   camera.position.set(pos.x+Math.sin(angle)*.65,pos.y+.10,pos.z+Math.cos(angle)*.65);
+   camera.lookAt(pos.x,pos.y+.09,pos.z);renderer.render(scene,camera);
+  },angle);
+  reviewFrames.push({view,sha256:createHash('sha256').update(await page.screenshot({path:'candidate-inspection/'+view+'-head.png'})).digest('hex')});
+ }
+ await page.evaluate(()=>{
+  const {attach,renderer,scene,camera,THREE}=window.__candidate;
+  const pos=attach.getWorldPosition(new THREE.Vector3());
+  camera.position.set(pos.x,pos.y+.10,pos.z+.65);camera.lookAt(pos.x,pos.y+.09,pos.z);renderer.render(scene,camera);
+ });
  const motion=await page.evaluate(()=>{
   const {ch,state,attach,seamTopLocal,renderer,scene,camera}=window.__candidate;
   ch.root.updateMatrixWorld(true);const before=attach.matrixWorld.toArray(),topBefore=seamTopLocal();
@@ -55,7 +70,10 @@ try{
   renderer.render(scene,camera);return {changed,neckTopDrift,walk,attack,attackMotion:ch.getActiveMotionId()};
  });
  assert.ok(motion.changed);assert.ok(motion.neckTopDrift<.0005,'neck rim drifted from animated head bone');assert.equal(motion.walk,'MOT-P245-DEV-WALK');assert.equal(motion.attack,true);assert.equal(motion.attackMotion,'MOT-P245-DEV-SLASH-DOWN');
- console.log('P245_CANDIDATE_MOTION',JSON.stringify(motion));await page.screenshot({path:'candidate-inspection/attack.png'});
+ console.log('P245_CANDIDATE_MOTION',JSON.stringify(motion));
+ reviewFrames.push({view:'attack',sha256:createHash('sha256').update(await page.screenshot({path:'candidate-inspection/attack.png'})).digest('hex')});
+ assert.equal(new Set(reviewFrames.map(x=>x.sha256)).size,4);
+ console.log('P245_NECK_REVIEW_CAPTURE_PASS',JSON.stringify(reviewFrames));
  await page.evaluate(async()=>{
   const {ch,renderer,profile,mountWalk3D,importDev2Erindor,json}=window.__candidate;const THREE=window.__candidate.THREE;
   ch.dispose();renderer.dispose();document.querySelector('#viewport').replaceChildren();

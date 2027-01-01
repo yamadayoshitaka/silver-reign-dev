@@ -3,6 +3,9 @@ import {generateDetailInstances,createRegisteredDetailStream,prefetchRegisteredS
 import {generateRegisteredRailInstances,buildRegisteredBaseColliders} from '../core/registered-base-colliders.mjs';
 import {mountDev2Environment} from './dev2-environment-three.mjs';
 import {mountRegisteredGameplay} from './registered-gameplay-runtime.mjs';
+// Access the mounted registered environment for studio integration; lifecycle follows its viewport.
+const environments=new WeakMap();
+export function getRegisteredEnvironment(container){return environments.get(container)}
 const url=path=>new URL('../../'+path,import.meta.url).href;
 const modules=async()=>Promise.all([import('../../vendor/three/build/three.module.js'),import('../../vendor/three/examples/jsm/loaders/GLTFLoader.js'),import('../../vendor/three/examples/jsm/controls/OrbitControls.js')]);
 function viewport(THREE,OrbitControls,container,{pixelRatio=1.5,background='#b8cbd2',far=30000}={}){
@@ -180,7 +183,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
   v.renderer.render(scene,camera);
   Object.assign(container.dataset,{sceneReady:'true',drawCalls:String(v.renderer.info.render.calls),revisionId:plan.revisionId,bases:String(plan.counts.bases),surfaces:String(plan.counts.surfaces),roads:String(plan.counts.roads),layer3:String(plan.counts.layer3),triangles:String(v.renderer.info.render.triangles)});
   const env=gameplay?mountDev2Environment({THREE,scene,camera,container,master:gameplay.environmentMaster,profile:worldProfile.environment,terrainMaterials:matCache,ambient:v.ambient,sun:v.sun}):null;
-  if(env){v.environment=env;v.cleanup.push(()=>env.dispose())}
+  if(env){v.environment=env;environments.set(container,env);v.cleanup.push(()=>{environments.delete(container);env.dispose()})}
   let player=null;
   if(gameplay){try{player=await mountRegisteredGameplay({THREE,GLTFLoader,container,viewport:v,plan,gameplay,colliderIndex:v.colliderIndex});v.cleanup.push(()=>player.dispose())}catch(e){container.dataset.gameplayError=e.message}}
   v.start(dt=>{if(env){env.update(dt);container.dataset.environmentHour=String(env.getState().displayHour)}player?.update(dt)});return v;
