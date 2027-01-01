@@ -111,3 +111,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-02 canonical registry identifiers
 - The shared inventory validator rejects malformed asset IDs (canonical alphanumeric tokens separated by `-` or `_`) and noncanonical relative paths (empty segments, `.`/`..`, absolute paths, backslashes, NUL). Added regression tests. CI and compatibility with the complete existing asset inventory must pass before INF-02 completion.
+
+### INF-02 completed (verified)
+- Canonical asset ID and relative path validator commit `d93f2662e7be80a4826030e3f15d85b6fbff5520` passed core CI `53122334718` and Android CI `53122334724` against existing inventory. INF completed 3/10; the remaining infrastructure gates retain their own acceptance criteria.
