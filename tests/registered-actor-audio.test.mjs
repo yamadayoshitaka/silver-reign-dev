@@ -177,3 +177,19 @@ test('source-pinned day/night audit never fabricates night tracks',()=>{
  }
  assert.equal(master.formalPlacementAllowed,false);
 });
+
+test('registered day-night condition reuses BGM player without restarting',async()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ const made=[];
+ const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/',audioFactory:()=>{
+  const a={plays:0,play(){this.plays++;return Promise.resolve()},pause(){},load(){}};made.push(a);return a;
+ }});
+ assert.equal(catalog.bgmForConditions({stageId:'ERINDOR_COAST',timeOfDay:'night'}).id,'BGM_COAST');
+ await audio.start('ERINDOR_COAST',{timeOfDay:'day'});
+ assert.equal(await audio.start('ERINDOR_COAST',{timeOfDay:'night'}),false);
+ assert.equal(made.length,1);
+ assert.equal(made[0].plays,1);
+ assert.throws(()=>catalog.bgmForConditions({stageId:'ERINDOR_COAST',timeOfDay:'dusk'}),/Unregistered/);
+ assert.throws(()=>catalog.bgmForConditions({stageId:'unknown',timeOfDay:'night'}),/Unknown explicit stage/);
+ audio.dispose();
+});
