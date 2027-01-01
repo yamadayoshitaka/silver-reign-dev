@@ -5,14 +5,14 @@
   "verifiedFiles": [
     {
       "path": "design/internal/work-items.json",
-      "blobSha": "779476f4da39ac5e3c21d4ab4673c790067f0310",
+      "blobSha": "4f0c971a33611e2719b9cde57be1af55a3b331f5",
       "exists": true,
       "kind": "json",
       "references": [
         "design/internal/DATA-ASSET-INVENTORY-SPEC.md"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 21860
+      "contentLength": 22488
     },
     {
       "path": "design/internal/DATA-ASSET-INVENTORY-SPEC.md",
@@ -1582,8 +1582,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/work-items.json",
       "exists": true,
-      "blobSha": "779476f4da39ac5e3c21d4ab4673c790067f0310",
-      "version": 5,
+      "blobSha": "4f0c971a33611e2719b9cde57be1af55a3b331f5",
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-002",
@@ -1601,7 +1601,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 21860
+        "contentLength": 22488
       },
       "changeHistory": [
         {
@@ -1646,6 +1646,13 @@
           "previousBlobSha": "1238cb0e83eb8ee8e3291f4dbec3f24fdb8eafcd",
           "blobSha": "779476f4da39ac5e3c21d4ab4673c790067f0310",
           "note": "D05/D08 evidence and retired-reference regression test; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "779476f4da39ac5e3c21d4ab4673c790067f0310",
+          "blobSha": "4f0c971a33611e2719b9cde57be1af55a3b331f5",
+          "note": "explicit mock review and design approval gate before implementation"
         }
       ],
       "ciRunId": null,
