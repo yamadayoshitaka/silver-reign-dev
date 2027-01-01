@@ -1510,12 +1510,12 @@
     },
     {
       "path": "design/internal/data-driven-architecture.json",
-      "blobSha": "a073146cbb3ce2bf942af3315a341937e9fa226e",
+      "blobSha": "70d4bb1ed5eee7950cba72f0c8e5c05efa061eb3",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "GitHub blob SHA",
-      "contentLength": 20311
+      "contentLength": 21893
     },
     {
       "path": "tests/screen-internal-design.test.mjs",
@@ -8190,8 +8190,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/data-driven-architecture.json",
       "exists": true,
-      "blobSha": "a073146cbb3ce2bf942af3315a341937e9fa226e",
-      "version": 1,
+      "blobSha": "70d4bb1ed5eee7950cba72f0c8e5c05efa061eb3",
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -8199,9 +8199,17 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 20311
+        "contentLength": 21893
       },
-      "changeHistory": [],
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "blobSha": "70d4bb1ed5eee7950cba72f0c8e5c05efa061eb3",
+          "previousBlobSha": "a073146cbb3ce2bf942af3315a341937e9fa226e",
+          "note": "SCR-D05 fail-closed design contract; CI pending"
+        }
+      ],
       "ciRunId": null,
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "design-draft",
