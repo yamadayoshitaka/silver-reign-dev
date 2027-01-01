@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 2,
+  "completedChildren": 3,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -625,8 +625,28 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "d6ca2c0a07ef2f5eb5e8cd8203e6cc9a119452cd",
+          "changedFiles": [
+            "src/ui/registered-gameplay-controls.mjs",
+            "tests/atomic-gameplay-overlay.test.mjs",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53119296822,
+          "ciCommit": "2ab923603b07df522eec152ff21a3f7ca497e05c",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Pointercancel, lostpointercapture, blur and disposal release movement, right-swipe gesture and held dive controls. Core and Android package CI successful; multi-finger browser validation tracked by S04."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-06-UI-MANAGEMENT-STUDIO",
