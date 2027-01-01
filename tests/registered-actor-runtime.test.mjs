@@ -115,10 +115,10 @@ test('walkable L1 slope advances but steep rising L1 is collision blocked',async
 
 test('saved policy controls ground snap threshold without hardcoded step value',async()=>{
  const {stepGroundVertical}=await import('../src/core/dev2-physics/terrain-capsule-physics.mjs');
- const base={y:0,velocity:0,fallStartY:null,fallSeconds:0,supportY:.35,dt:.1,hp:100};
+ const base={y:1,velocity:0,fallStartY:null,fallSeconds:0,supportY:.65,dt:.1,hp:100};
  const strict=stepGroundVertical({...base,stepM:.2});
  const lenient=stepGroundVertical({...base,stepM:.5});
- assert.equal(lenient.y,.35);
+ assert.equal(lenient.y,.65);
  assert.equal(lenient.fallStartY,null);
  assert.notEqual(strict.fallStartY,null);
  const {actor}=create({policy:{...p,maxStepHeight:.5}});
