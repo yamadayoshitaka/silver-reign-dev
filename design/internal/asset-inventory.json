@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "a25f2488236022ecbbe4ece6268b6a617958e7b0",
-      "contentLength": 20975,
+      "blobSha": "b0e6797797ad13a034cad1351af0ea6e3b6fc514",
+      "contentLength": 21286,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3226,8 +3226,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "aca25e57ea87cbfba3dedfc98f34953c13baafb0",
-      "contentLength": 3698,
+      "blobSha": "3aa75ef29ab85e3f20b98dd9ea097d532b5c7981",
+      "contentLength": 4294,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -15860,7 +15860,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 24,
+      "version": 25,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16033,11 +16033,18 @@
           "previousBlobSha": "0e35208c5b6e45bec4bcf6d9c71da9635cc5cb73",
           "blobSha": "a25f2488236022ecbbe4ece6268b6a617958e7b0",
           "note": "INF-02 canonical IDs and paths; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "a25f2488236022ecbbe4ece6268b6a617958e7b0",
+          "blobSha": "b0e6797797ad13a034cad1351af0ea6e3b6fc514",
+          "note": "INF-02 completed with passing core and Android CI"
         }
       ],
-      "blobSha": "a25f2488236022ecbbe4ece6268b6a617958e7b0",
+      "blobSha": "b0e6797797ad13a034cad1351af0ea6e3b6fc514",
       "contentMetadata": {
-        "contentLength": 20975
+        "contentLength": 21286
       }
     },
     {
@@ -17408,7 +17415,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-infrastructure-ledger.json",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17427,11 +17434,18 @@
           "previousBlobSha": "c0181d40177796e4eba4284dc958ca27da6096a3",
           "blobSha": "aca25e57ea87cbfba3dedfc98f34953c13baafb0",
           "note": "INF-08 CI certified complete"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "aca25e57ea87cbfba3dedfc98f34953c13baafb0",
+          "blobSha": "3aa75ef29ab85e3f20b98dd9ea097d532b5c7981",
+          "note": "INF-02 completed with passing core and Android CI"
         }
       ],
-      "blobSha": "aca25e57ea87cbfba3dedfc98f34953c13baafb0",
+      "blobSha": "3aa75ef29ab85e3f20b98dd9ea097d532b5c7981",
       "contentMetadata": {
-        "contentLength": 3698
+        "contentLength": 4294
       }
     },
     {
