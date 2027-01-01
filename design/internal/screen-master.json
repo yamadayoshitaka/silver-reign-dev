@@ -672,7 +672,8 @@
             "binding-or-static-content"
           ]
         }
-      ]
+      ],
+      "uiElementContracts": []
     },
     {
       "internalId": "INT-SCR-002",
@@ -1091,6 +1092,56 @@
             "style-reference-if-used",
             "binding-or-static-content"
           ]
+        }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-01-WORLD-LIST-UI-PNL-LIST",
+          "type": "PNL",
+          "role": "一覧",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-WORLD-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "role": "詳細を開く",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-01-WORLD-LIST-UI-BTN-OPEN-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
         }
       ]
     },
@@ -1530,6 +1581,81 @@
             "binding-or-static-content"
           ]
         }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-PNL-DETAIL",
+          "type": "PNL",
+          "role": "詳細",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-BTN-EDIT",
+          "type": "BTN",
+          "role": "編集",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-01-WORLD-DETAIL-UI-BTN-EDIT-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS",
+          "type": "BTN",
+          "role": "下位階層",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
+        }
       ]
     },
     {
@@ -1940,6 +2066,100 @@
             "style-reference-if-used",
             "binding-or-static-content"
           ]
+        }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-01-WORLD-EDIT-UI-INP-NAME",
+          "type": "INP",
+          "role": "名称",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-WORLD-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "role": "保存",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-WORLD-EDIT-UI-BTN-CANCEL",
+          "type": "BTN",
+          "role": "取消",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-WORLD-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "role": "入力エラー",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
         }
       ]
     },
@@ -2360,6 +2580,56 @@
             "style-reference-if-used",
             "binding-or-static-content"
           ]
+        }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-01-CONTINENT-LIST-UI-PNL-LIST",
+          "type": "PNL",
+          "role": "一覧",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "role": "詳細を開く",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-01-CONTINENT-LIST-UI-BTN-OPEN-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
         }
       ]
     },
@@ -2799,6 +3069,81 @@
             "binding-or-static-content"
           ]
         }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-01-CONTINENT-DETAIL-UI-PNL-DETAIL",
+          "type": "PNL",
+          "role": "詳細",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT",
+          "type": "BTN",
+          "role": "編集",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES",
+          "type": "BTN",
+          "role": "下位階層",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
+        }
       ]
     },
     {
@@ -3209,6 +3554,100 @@
             "style-reference-if-used",
             "binding-or-static-content"
           ]
+        }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-01-CONTINENT-EDIT-UI-INP-NAME",
+          "type": "INP",
+          "role": "名称",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "role": "保存",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-EDIT-UI-BTN-CANCEL",
+          "type": "BTN",
+          "role": "取消",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "role": "入力エラー",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
         }
       ]
     },
@@ -3629,6 +4068,56 @@
             "style-reference-if-used",
             "binding-or-static-content"
           ]
+        }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-01-STAGE-LIST-UI-PNL-LIST",
+          "type": "PNL",
+          "role": "一覧",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-STAGE-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "role": "詳細を開く",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-01-STAGE-LIST-UI-BTN-OPEN-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
         }
       ]
     },
@@ -4068,6 +4557,81 @@
             "binding-or-static-content"
           ]
         }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-01-STAGE-DETAIL-UI-PNL-DETAIL",
+          "type": "PNL",
+          "role": "詳細",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-STAGE-DETAIL-UI-BTN-EDIT",
+          "type": "BTN",
+          "role": "編集",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-01-STAGE-DETAIL-UI-BTN-EDIT-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D",
+          "type": "BTN",
+          "role": "下位階層",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-01-STAGE-DETAIL-UI-BTN-MAP2D-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
+        }
       ]
     },
     {
@@ -4496,6 +5060,210 @@
             "style-reference-if-used",
             "binding-or-static-content"
           ]
+        }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-INP-NAME",
+          "type": "INP",
+          "role": "名称",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "role": "保存",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-BTN-CANCEL",
+          "type": "BTN",
+          "role": "取消",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "role": "入力エラー",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-SEL-WEATHER",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-INP-HOUR",
+          "type": "INP",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-SEL-SEASON",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-PNL-ENVIRONMENT",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-STAGE-EDIT-UI-TXT-ENV-STATUS",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
         }
       ]
     },
@@ -5085,6 +5853,252 @@
             "binding-or-static-content"
           ]
         }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-PNL-GRID",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-SEL-OBJECT",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-INP-X",
+          "type": "INP",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-INP-Z",
+          "type": "INP",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-INP-ROTATION",
+          "type": "INP",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-INP-ELEVATION",
+          "type": "INP",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-BTN-PLACE",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-BTN-REMOVE",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-TXT-STATUS",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        }
       ]
     },
     {
@@ -5536,6 +6550,184 @@
             "binding-or-static-content"
           ]
         }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-PNL-SCENE",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-TXT-REVISION",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-TXT-STATUS",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-BTN-RELOAD",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-BTN-BACK2D",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-PNL-PHYSICS-SPEC",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-SEL-PHYSICS-CASE",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-TXT-PHYSICS-STATUS",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        }
       ]
     },
     {
@@ -5961,6 +7153,98 @@
             "style-reference-if-used",
             "binding-or-static-content"
           ]
+        }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-INP-SEARCH",
+          "type": "INP",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-SEL-CATEGORY",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-PNL-RESULTS",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-02-OBJECT-LIST-UI-BTN-OPEN-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
         }
       ]
     },
@@ -6452,6 +7736,166 @@
             "binding-or-static-content"
           ]
         }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-PNL-SUMMARY",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-PNL-LINKS",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-BTN-EDIT",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-02-OBJECT-DETAIL-UI-BTN-EDIT-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-02-OBJECT-DETAIL-UI-BTN-PARTS-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-PNL-ACTIONS",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-SEL-ACTION",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-DETAIL-UI-TXT-ACTION-STATUS",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        }
       ]
     },
     {
@@ -6909,6 +8353,162 @@
             "binding-or-static-content"
           ]
         }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-INP-NAME",
+          "type": "INP",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-SEL-TYPE",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-SEL-MATERIAL",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-SEL-ACTION",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-SEL-AUDIO",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-OBJECT-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        }
       ]
     },
     {
@@ -7307,6 +8907,96 @@
             "style-reference-if-used",
             "binding-or-static-content"
           ]
+        }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-02-PARTS-UI-PNL-PARTS",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-PARTS-UI-BTN-ADD",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-PARTS-UI-BTN-REMOVE",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-02-PARTS-UI-TXT-STATUS",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
         }
       ]
     },
@@ -7714,6 +9404,76 @@
             "style-reference-if-used",
             "binding-or-static-content"
           ]
+        }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-03-BUILDING-LIST-UI-PNL-RESULTS",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-03-BUILDING-LIST-UI-INP-SEARCH",
+          "type": "INP",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-03-BUILDING-LIST-UI-BTN-EDIT",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-03-BUILDING-LIST-UI-BTN-EDIT-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
         }
       ]
     },
@@ -8129,6 +9889,142 @@
             "binding-or-static-content"
           ]
         }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-03-BUILDING-EDIT-UI-INP-NAME",
+          "type": "INP",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-03-BUILDING-EDIT-UI-SEL-BASE",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-03-BUILDING-EDIT-UI-PNL-PARTS",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-03-BUILDING-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-03-BUILDING-EDIT-UI-BTN-ASSY",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-03-BUILDING-EDIT-UI-BTN-ASSY-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-03-BUILDING-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        }
       ]
     },
     {
@@ -8527,6 +10423,184 @@
             "style-reference-if-used",
             "binding-or-static-content"
           ]
+        }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-PNL-TREE",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-SEL-PART",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-INP-MASS",
+          "type": "INP",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-INP-JOINT",
+          "type": "INP",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-BTN-ADD",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-BTN-REMOVE",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-BTN-SAVE",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-03-ASSY-EDIT-UI-TXT-ERROR",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
         }
       ]
     },
@@ -8941,6 +11015,98 @@
             "style-reference-if-used",
             "binding-or-static-content"
           ]
+        }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-INP-SEARCH",
+          "type": "INP",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-SEL-TYPE",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-PNL-RESULTS",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-BTN-OPEN",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-04-AUDIO-LIST-UI-BTN-OPEN-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
         }
       ]
     },
@@ -9408,6 +11574,98 @@
             "binding-or-static-content"
           ]
         }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-04-AUDIO-DETAIL-UI-PNL-METADATA",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-04-AUDIO-DETAIL-UI-BTN-PREVIEW",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-04-AUDIO-DETAIL-UI-BTN-BIND-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-04-AUDIO-DETAIL-UI-TXT-STATUS",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        }
       ]
     },
     {
@@ -9800,6 +12058,140 @@
             "style-reference-if-used",
             "binding-or-static-content"
           ]
+        }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-SEL-TARGET",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-SEL-AUDIO",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-SEL-EVENT",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-INP-GAIN",
+          "type": "INP",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-BTN-SAVE",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-04-AUDIO-BIND-UI-TXT-ERROR",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
         }
       ]
     },
@@ -10267,6 +12659,142 @@
             "binding-or-static-content"
           ]
         }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-05-GENERATOR-UI-SEL-TYPE",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-05-GENERATOR-UI-SEL-MASTER",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-05-GENERATOR-UI-BTN-QUEUE",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-05-GENERATOR-UI-PNL-CONFIG",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-05-GENERATOR-UI-TXT-STATUS",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-05-GENERATOR-UI-BTN-JOBS",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-05-GENERATOR-UI-BTN-JOBS-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
+        }
       ]
     },
     {
@@ -10681,6 +13209,120 @@
             "binding-or-static-content"
           ]
         }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-05-JOBS-UI-PNL-QUEUE",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-05-JOBS-UI-SEL-STATE",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-05-JOBS-UI-BTN-RETRY",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-05-JOBS-UI-BTN-QUALITY",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [
+            "EX-05-JOBS-UI-BTN-QUALITY-EVT-CLICK"
+          ],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-05-JOBS-UI-TXT-LOG",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        }
       ]
     },
     {
@@ -11079,6 +13721,118 @@
             "style-reference-if-used",
             "binding-or-static-content"
           ]
+        }
+      ],
+      "uiElementContracts": [
+        {
+          "uiId": "EX-05-QUALITY-UI-PNL-REPORT",
+          "type": "PNL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-05-QUALITY-UI-SEL-CANDIDATE",
+          "type": "SEL",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-05-QUALITY-UI-BTN-APPROVE",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-05-QUALITY-UI-BTN-REJECT",
+          "type": "BTN",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
+        },
+        {
+          "uiId": "EX-05-QUALITY-UI-TXT-STATUS",
+          "type": "TXT",
+          "sectionId": null,
+          "masterId": "INT-MASTER-UI",
+          "styleId": null,
+          "instanceId": null,
+          "position": {
+            "x": null,
+            "y": null,
+            "unit": "css-px"
+          },
+          "size": {
+            "width": null,
+            "height": null,
+            "unit": "css-px"
+          },
+          "programId": null,
+          "dataBindingId": null,
+          "eventIds": [],
+          "status": "design-registered-placement-unassigned"
         }
       ]
     },
@@ -11583,7 +14337,8 @@
             "binding-or-static-content"
           ]
         }
-      ]
+      ],
+      "uiElementContracts": []
     },
     {
       "internalId": "INT-SCR-027",
@@ -12034,7 +14789,8 @@
             "binding-or-static-content"
           ]
         }
-      ]
+      ],
+      "uiElementContracts": []
     },
     {
       "internalId": "INT-SCR-028",
@@ -12537,7 +15293,8 @@
             "binding-or-static-content"
           ]
         }
-      ]
+      ],
+      "uiElementContracts": []
     }
   ],
   "verification": {
@@ -12748,6 +15505,14 @@
       "registeredInstances": 0,
       "executableProgramAssignments": 0,
       "status": "design-slots-only-no-runtime-claims"
+    },
+    "uiElementAudit": {
+      "screenCount": 28,
+      "uiElementCount": 120,
+      "unassignedPlacementCount": 120,
+      "programBindingStatus": "not-implemented",
+      "designSource": "design/screens.json uiElements",
+      "status": "external-UI-IDs-linked-to-internal-contracts"
     }
   },
   "uiComponentDesignContract": {
