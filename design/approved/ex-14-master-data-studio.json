@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-14-MASTER-DATA-STUDIO",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "left": "master category and item hierarchy",
+    "right": "schema-driven master data editor",
+    "bottom": "create, save, delete and dependency inspection"
+  },
+  "categories": [
+    "world",
+    "continent",
+    "object",
+    "action",
+    "UI"
+  ],
+  "rules": [
+    "generic JSON Schema-driven CRUD",
+    "stable master IDs and version history",
+    "reference integrity and deletion protection",
+    "impact preview before updates",
+    "UI mock does not persist data"
+  ]
+}
