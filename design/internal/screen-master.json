@@ -612,7 +612,67 @@
         ],
         "operationSpecs": [],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-001-SEC-01-UI",
+          "sectionId": "INT-SCR-001-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-001-SEC-02-UI",
+          "sectionId": "INT-SCR-001-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-002",
@@ -943,7 +1003,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-002-SEC-01-UI",
+          "sectionId": "INT-SCR-002-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-002-SEC-02-UI",
+          "sectionId": "INT-SCR-002-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-002-SEC-03-UI",
+          "sectionId": "INT-SCR-002-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-003",
@@ -1292,7 +1441,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-003-SEC-01-UI",
+          "sectionId": "INT-SCR-003-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-003-SEC-02-UI",
+          "sectionId": "INT-SCR-003-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-003-SEC-03-UI",
+          "sectionId": "INT-SCR-003-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-004",
@@ -1614,7 +1852,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-004-SEC-01-UI",
+          "sectionId": "INT-SCR-004-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-004-SEC-02-UI",
+          "sectionId": "INT-SCR-004-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-004-SEC-03-UI",
+          "sectionId": "INT-SCR-004-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-005",
@@ -1945,7 +2272,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-005-SEC-01-UI",
+          "sectionId": "INT-SCR-005-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-005-SEC-02-UI",
+          "sectionId": "INT-SCR-005-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-005-SEC-03-UI",
+          "sectionId": "INT-SCR-005-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-006",
@@ -2294,7 +2710,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-006-SEC-01-UI",
+          "sectionId": "INT-SCR-006-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-006-SEC-02-UI",
+          "sectionId": "INT-SCR-006-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-006-SEC-03-UI",
+          "sectionId": "INT-SCR-006-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-007",
@@ -2616,7 +3121,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-007-SEC-01-UI",
+          "sectionId": "INT-SCR-007-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-007-SEC-02-UI",
+          "sectionId": "INT-SCR-007-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-007-SEC-03-UI",
+          "sectionId": "INT-SCR-007-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-008",
@@ -2947,7 +3541,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-008-SEC-01-UI",
+          "sectionId": "INT-SCR-008-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-008-SEC-02-UI",
+          "sectionId": "INT-SCR-008-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-008-SEC-03-UI",
+          "sectionId": "INT-SCR-008-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-009",
@@ -3296,7 +3979,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-009-SEC-01-UI",
+          "sectionId": "INT-SCR-009-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-009-SEC-02-UI",
+          "sectionId": "INT-SCR-009-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-009-SEC-03-UI",
+          "sectionId": "INT-SCR-009-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-010",
@@ -3636,7 +4408,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-010-SEC-01-UI",
+          "sectionId": "INT-SCR-010-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-010-SEC-02-UI",
+          "sectionId": "INT-SCR-010-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-010-SEC-03-UI",
+          "sectionId": "INT-SCR-010-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-011",
@@ -4048,7 +4909,183 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-011-SEC-01-UI",
+          "sectionId": "INT-SCR-011-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-011-SEC-02-UI",
+          "sectionId": "INT-SCR-011-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-011-SEC-03-UI",
+          "sectionId": "INT-SCR-011-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-011-SEC-04-UI",
+          "sectionId": "INT-SCR-011-SEC-04",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-011-SEC-05-UI",
+          "sectionId": "INT-SCR-011-SEC-05",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-011-SEC-06-UI",
+          "sectionId": "INT-SCR-011-SEC-06",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-012",
@@ -4381,7 +5418,125 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-012-SEC-01-UI",
+          "sectionId": "INT-SCR-012-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-012-SEC-02-UI",
+          "sectionId": "INT-SCR-012-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-012-SEC-03-UI",
+          "sectionId": "INT-SCR-012-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-012-SEC-04-UI",
+          "sectionId": "INT-SCR-012-SEC-04",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-013",
@@ -4718,7 +5873,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-013-SEC-01-UI",
+          "sectionId": "INT-SCR-013-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-013-SEC-02-UI",
+          "sectionId": "INT-SCR-013-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-013-SEC-03-UI",
+          "sectionId": "INT-SCR-013-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-014",
@@ -5090,7 +6334,125 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-014-SEC-01-UI",
+          "sectionId": "INT-SCR-014-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-014-SEC-02-UI",
+          "sectionId": "INT-SCR-014-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-014-SEC-03-UI",
+          "sectionId": "INT-SCR-014-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-014-SEC-04-UI",
+          "sectionId": "INT-SCR-014-SEC-04",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-015",
@@ -5429,7 +6791,125 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-015-SEC-01-UI",
+          "sectionId": "INT-SCR-015-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-015-SEC-02-UI",
+          "sectionId": "INT-SCR-015-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-015-SEC-03-UI",
+          "sectionId": "INT-SCR-015-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-015-SEC-04-UI",
+          "sectionId": "INT-SCR-015-SEC-04",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-016",
@@ -5739,7 +7219,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-016-SEC-01-UI",
+          "sectionId": "INT-SCR-016-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-016-SEC-02-UI",
+          "sectionId": "INT-SCR-016-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-016-SEC-03-UI",
+          "sectionId": "INT-SCR-016-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-017",
@@ -6057,7 +7626,96 @@
         ],
         "operationSpecs": [],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-017-SEC-01-UI",
+          "sectionId": "INT-SCR-017-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-017-SEC-02-UI",
+          "sectionId": "INT-SCR-017-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-017-SEC-03-UI",
+          "sectionId": "INT-SCR-017-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-018",
@@ -6382,7 +8040,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-018-SEC-01-UI",
+          "sectionId": "INT-SCR-018-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-018-SEC-02-UI",
+          "sectionId": "INT-SCR-018-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-018-SEC-03-UI",
+          "sectionId": "INT-SCR-018-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-019",
@@ -6692,7 +8439,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-019-SEC-01-UI",
+          "sectionId": "INT-SCR-019-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-019-SEC-02-UI",
+          "sectionId": "INT-SCR-019-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-019-SEC-03-UI",
+          "sectionId": "INT-SCR-019-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-020",
@@ -7017,7 +8853,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-020-SEC-01-UI",
+          "sectionId": "INT-SCR-020-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-020-SEC-02-UI",
+          "sectionId": "INT-SCR-020-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-020-SEC-03-UI",
+          "sectionId": "INT-SCR-020-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-021",
@@ -7365,7 +9290,125 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-021-SEC-01-UI",
+          "sectionId": "INT-SCR-021-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-021-SEC-02-UI",
+          "sectionId": "INT-SCR-021-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-021-SEC-03-UI",
+          "sectionId": "INT-SCR-021-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-021-SEC-04-UI",
+          "sectionId": "INT-SCR-021-SEC-04",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-022",
@@ -7669,7 +9712,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-022-SEC-01-UI",
+          "sectionId": "INT-SCR-022-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-022-SEC-02-UI",
+          "sectionId": "INT-SCR-022-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-022-SEC-03-UI",
+          "sectionId": "INT-SCR-022-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-023",
@@ -8017,7 +10149,125 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-023-SEC-01-UI",
+          "sectionId": "INT-SCR-023-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-023-SEC-02-UI",
+          "sectionId": "INT-SCR-023-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-023-SEC-03-UI",
+          "sectionId": "INT-SCR-023-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-023-SEC-04-UI",
+          "sectionId": "INT-SCR-023-SEC-04",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-024",
@@ -8342,7 +10592,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-024-SEC-01-UI",
+          "sectionId": "INT-SCR-024-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-024-SEC-02-UI",
+          "sectionId": "INT-SCR-024-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-024-SEC-03-UI",
+          "sectionId": "INT-SCR-024-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-025",
@@ -8652,7 +10991,96 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-025-SEC-01-UI",
+          "sectionId": "INT-SCR-025-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-025-SEC-02-UI",
+          "sectionId": "INT-SCR-025-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-025-SEC-03-UI",
+          "sectionId": "INT-SCR-025-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-026",
@@ -9008,7 +11436,154 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-026-SEC-01-UI",
+          "sectionId": "INT-SCR-026-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-026-SEC-02-UI",
+          "sectionId": "INT-SCR-026-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-026-SEC-03-UI",
+          "sectionId": "INT-SCR-026-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-026-SEC-04-UI",
+          "sectionId": "INT-SCR-026-SEC-04",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-026-SEC-05-UI",
+          "sectionId": "INT-SCR-026-SEC-05",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-027",
@@ -9341,7 +11916,125 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-027-SEC-01-UI",
+          "sectionId": "INT-SCR-027-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-027-SEC-02-UI",
+          "sectionId": "INT-SCR-027-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-027-SEC-03-UI",
+          "sectionId": "INT-SCR-027-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-027-SEC-04-UI",
+          "sectionId": "INT-SCR-027-SEC-04",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-028",
@@ -9697,7 +12390,154 @@
           }
         ],
         "mappingStatus": "requires-operation-to-handler-review"
-      }
+      },
+      "uiDesignSlots": [
+        {
+          "uiId": "INT-SCR-028-SEC-01-UI",
+          "sectionId": "INT-SCR-028-SEC-01",
+          "componentType": "section-header",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-028-SEC-02-UI",
+          "sectionId": "INT-SCR-028-SEC-02",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-028-SEC-03-UI",
+          "sectionId": "INT-SCR-028-SEC-03",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-028-SEC-04-UI",
+          "sectionId": "INT-SCR-028-SEC-04",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        },
+        {
+          "uiId": "INT-SCR-028-SEC-05-UI",
+          "sectionId": "INT-SCR-028-SEC-05",
+          "componentType": "section-panel",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "unit": "css-px",
+            "mode": "grid-managed",
+            "editable": true
+          },
+          "size": {
+            "width": "100%",
+            "height": "auto",
+            "editable": true
+          },
+          "styleId": null,
+          "instanceId": null,
+          "bindingIds": [],
+          "eventIds": [],
+          "programId": null,
+          "status": "design-slot-unregistered",
+          "requiredBeforeRuntime": [
+            "registered-ui-master",
+            "registered-ui-instance",
+            "style-reference-if-used",
+            "binding-or-static-content"
+          ]
+        }
+      ]
     }
   ],
   "verification": {
@@ -9901,6 +12741,28 @@
       "unmatchedEventIds": [],
       "matchRule": "exact source screen, target screen and triggering UI ID",
       "status": "all-internal-events-referenced"
+    },
+    "uiDesignSlotAudit": {
+      "screens": 28,
+      "slots": 96,
+      "registeredInstances": 0,
+      "executableProgramAssignments": 0,
+      "status": "design-slots-only-no-runtime-claims"
+    }
+  },
+  "uiComponentDesignContract": {
+    "status": "specification-only",
+    "coordinateUnit": "css-px",
+    "placementSource": "INT-MASTER-UI-INSTANCE",
+    "appearanceSource": "INT-MASTER-UI-STYLE",
+    "programSource": "INT-MASTER-EVENT",
+    "dataSource": "INT-MASTER-UI-BINDING",
+    "rules": {
+      "minimumTapTargetPx": 44,
+      "position": "per-breakpoint",
+      "missingProgram": "disable-operation-with-reason",
+      "missingBinding": "show-empty-or-error-state",
+      "save": "test-first-with-reference-integrity-and-revision-check"
     }
   }
 }
