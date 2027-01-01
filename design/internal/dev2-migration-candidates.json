@@ -52,5 +52,42 @@
   "audit": {
     "status": "partial",
     "note": "No source binaries copied; no candidate approved; branch and registry checks only."
+  },
+  "importContract": {
+    "schemaVersion": 1,
+    "allowedPrefixes": [
+      "data/migration/dev2-erindor/",
+      "data/migration/dev2-character-audio/",
+      "assets/migration/dev2-character-audio/"
+    ],
+    "formats": {
+      "json": {
+        "extension": ".json",
+        "contentHash": "sha256"
+      },
+      "glb": {
+        "extension": ".glb",
+        "contentHash": "sha256"
+      },
+      "audio": {
+        "extensions": [
+          ".ogg",
+          ".mp3",
+          ".wav"
+        ],
+        "contentHash": "sha256"
+      }
+    },
+    "requiredFields": [
+      "sourceCommitSha",
+      "sourcePath",
+      "sourceBlobSha",
+      "localPath",
+      "localSha256",
+      "format"
+    ],
+    "unknownFormats": "reject",
+    "unknownPaths": "reject",
+    "status": "candidate-only-no-auto-approval"
   }
 }
