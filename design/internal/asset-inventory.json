@@ -82,12 +82,12 @@
     },
     {
       "path": "src/core/registry-crud.mjs",
-      "blobSha": "466773e552335f8031b06bd8a1b56292bf0555be",
+      "blobSha": "db56fe76a0fad976bd6d7fae131fe8aca0d9917b",
       "exists": true,
       "kind": "code",
       "references": [],
-      "verifiedBy": "exact local Git blob hash",
-      "contentLength": 7823
+      "verifiedBy": "exact GitHub blob SHA",
+      "contentLength": 8726
     },
     {
       "path": "src/core/registry-store.mjs",
@@ -132,14 +132,14 @@
     },
     {
       "path": "tests/registry-crud.test.mjs",
-      "blobSha": "7c34cc62f41a4aec89a85ddb65ae68850a748d29",
+      "blobSha": "f72c68a7e6d44bc5d4b72b2ec2ce7ab513de59f6",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/registry-crud.mjs"
       ],
-      "verifiedBy": "exact local Git blob hash",
-      "contentLength": 3561
+      "verifiedBy": "exact GitHub blob SHA",
+      "contentLength": 6794
     },
     {
       "path": "tests/registry-id-reuse.test.mjs",
@@ -2272,7 +2272,7 @@
     },
     {
       "path": ".github/workflows/p245-dev-viewer.yml",
-      "blobSha": "f9127c42734eaf3b1e9f1584c0830d9959acd8b7",
+      "blobSha": "33eee3e4492bc6ee9ed2b9ee3086304ea216b515",
       "exists": true,
       "kind": "workflow",
       "references": [
@@ -2281,7 +2281,7 @@
         "prototype/data-driven/erindor-p245-dev.html"
       ],
       "verifiedBy": "exact GitHub blob SHA",
-      "contentLength": 11149
+      "contentLength": 11057
     },
     {
       "path": "design/character-management-registry.json",
@@ -3048,9 +3048,9 @@
         "src/core/terrain-layer1.mjs",
         "src/core/registered-dev2-scene-plan.mjs"
       ],
-      "blobSha": "c0b716bed91b8fb8ab0e17cc4683165bb87c41ab",
-      "contentLength": 13766,
-      "verifiedBy": "exact local Git blob hash"
+      "blobSha": "8927c680a3c9e4054226d7d4e16b1f0f6ff4a318",
+      "contentLength": 14833,
+      "verifiedBy": "exact GitHub blob SHA"
     },
     {
       "path": "src/ui/registered-gameplay-controls.mjs",
@@ -3428,9 +3428,9 @@
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json"
       ],
-      "blobSha": "4371ffdb4d3608f4c600a04276bf4d89a01de28b",
-      "contentLength": 7326,
-      "verifiedBy": "exact local Git blob hash"
+      "blobSha": "dd660641fd4780f7e726897ee464ce6d2440f297",
+      "contentLength": 8646,
+      "verifiedBy": "exact GitHub blob SHA"
     },
     {
       "path": "tests/registered-detail-stream.test.mjs",
@@ -3978,7 +3978,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registry-crud.mjs",
       "exists": true,
-      "blobSha": "466773e552335f8031b06bd8a1b56292bf0555be",
+      "blobSha": "db56fe76a0fad976bd6d7fae131fe8aca0d9917b",
       "version": 2,
       "dependencies": [],
       "dependents": [
@@ -4044,7 +4044,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 7823
+        "contentLength": 8726
       },
       "changeHistory": [
         {
@@ -4321,7 +4321,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registry-crud.test.mjs",
       "exists": true,
-      "blobSha": "7c34cc62f41a4aec89a85ddb65ae68850a748d29",
+      "blobSha": "f72c68a7e6d44bc5d4b72b2ec2ce7ab513de59f6",
       "version": 2,
       "dependencies": [
         {
@@ -4343,7 +4343,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3561
+        "contentLength": 6794
       },
       "changeHistory": [
         {
@@ -14829,9 +14829,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "f9127c42734eaf3b1e9f1584c0830d9959acd8b7",
+      "blobSha": "33eee3e4492bc6ee9ed2b9ee3086304ea216b515",
       "contentMetadata": {
-        "contentLength": 11149
+        "contentLength": 11057
       }
     },
     {
@@ -18704,9 +18704,9 @@
           "note": "Atomic registered placement collider replacement and runtime audio volume updates"
         }
       ],
-      "blobSha": "c0b716bed91b8fb8ab0e17cc4683165bb87c41ab",
+      "blobSha": "8927c680a3c9e4054226d7d4e16b1f0f6ff4a318",
       "contentMetadata": {
-        "contentLength": 13766
+        "contentLength": 14833
       }
     },
     {
@@ -20978,9 +20978,9 @@
           "note": "Atomic registered placement collider replacement and runtime audio volume updates"
         }
       ],
-      "blobSha": "4371ffdb4d3608f4c600a04276bf4d89a01de28b",
+      "blobSha": "dd660641fd4780f7e726897ee464ce6d2440f297",
       "contentMetadata": {
-        "contentLength": 7326
+        "contentLength": 8646
       }
     },
     {
