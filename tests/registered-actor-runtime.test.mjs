@@ -442,3 +442,10 @@ test('zero-depth registered water cannot trigger swimming even with a submerged 
  assert.equal(shouldEnterSwimming({waterY:0,terrainY:0,avatarY:-2,neckHeightM:1.6}),false);
  assert.equal(shouldEnterSwimming({waterY:0,terrainY:0,avatarY:-2,neckHeightM:1.6,wasSwimming:true}),false);
 });
+
+test('seabed contact clears stale downward momentum without suppressing ascent',()=>{
+ const args={terrainY:-10,waterY:0,neckHeightM:1.6,diving:true,swimming:true,dt:0};
+ assert.equal(stepDive({...args,y:-20,velocity:-5}).velocity,0);
+ assert.equal(stepDive({...args,y:-9.85,velocity:-2}).velocity,0);
+ assert.equal(stepDive({...args,y:-9.85,velocity:1}).velocity,1);
+});
