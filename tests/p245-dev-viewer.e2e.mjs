@@ -75,6 +75,34 @@ try{
  reviewFrames.push({view:'attack',sha256:createHash('sha256').update(await page.screenshot({path:'candidate-inspection/attack.png'})).digest('hex')});
  assert.equal(new Set(reviewFrames.map(x=>x.sha256)).size,4);
  console.log('P245_NECK_REVIEW_CAPTURE_PASS',JSON.stringify(reviewFrames));
+ // Exercise every registered motion against the actual merged GLB, not only walk/attack.
+ const clipAudit=await page.evaluate(async()=>{
+  const {THREE,profile,state,renderer,scene,camera}=window.__candidate;
+  const {GLTFLoader}=await import('/node_modules/three/examples/jsm/loaders/GLTFLoader.js');
+  const {loadRegisteredWalkCharacter}=await import('/src/viewer/registered-walk-character.mjs');
+  const actor=await loadRegisteredWalkCharacter({THREE,GLTFLoader,scene,...profile,assetBaseUrl:'../',externalActionRuntime:true});
+  const rows=[];
+  try{
+   for(const motion of profile.motionMasters){
+    if(!actor.hasClip(motion.clipName))throw Error('Registered clip missing from real GLB: '+motion.clipName);
+    if(!actor.playClip(motion.clipName,{restart:true}))throw Error('Cannot play registered clip '+motion.clipName);
+    const before=actor.getActiveMotionPoseSignature();
+    actor.update(state,.08);actor.root.updateMatrixWorld(true);
+    const after=actor.getActiveMotionPoseSignature();
+    renderer.render(scene,camera);
+    if(actor.getActiveMotionId()!==motion.id||actor.getActiveMotionSource()!=='embedded-glb')
+     throw Error('Not playing registered embedded clip '+motion.clipName);
+    rows.push({name:motion.clipName,source:actor.getActiveMotionSource(),poseChanged:before!==after});
+   }
+  }finally{actor.dispose()}
+  return rows;
+ });
+ assert.equal(clipAudit.length,(await page.evaluate(()=>window.__candidate.profile.motionMasters.length)));
+ for(const name of ['swim','swim_tread','dive','drown','fall','land']){
+  const row=clipAudit.find(r=>r.name===name);
+  assert.ok(row&&row.source==='embedded-glb'&&row.poseChanged,'Real skeletal motion did not advance: '+name);
+ }
+ console.log('P245_ALL_REGISTERED_CLIPS_REAL_PASS',JSON.stringify({total:clipAudit.length,water:clipAudit.filter(r=>['swim','swim_tread','dive','drown'].includes(r.name))}));
  await verifyP245FallBrowser(page);
  await page.evaluate(async()=>{
   const {ch,renderer,profile,mountWalk3D,importDev2Erindor,json}=window.__candidate;const THREE=window.__candidate.THREE;
