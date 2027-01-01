@@ -2992,8 +2992,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "1f4d8ff88f5fec2b884960f63e9589814bdf70af",
-      "contentLength": 1153,
+      "blobSha": "f05217db7bf975683341a2223d491200f2ffac0e",
+      "contentLength": 1263,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3010,8 +3010,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "ee6c6ebfe7757bfc238c771cd5fdae0698d14232",
-      "contentLength": 1563,
+      "blobSha": "09fd499cac27bcaf4cfa47f07c7427c1c8d40ed1",
+      "contentLength": 1905,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3140,8 +3140,8 @@
         "src/core/terrain-locomotion.mjs",
         "data/migration/dev2-erindor/source-manifest.json"
       ],
-      "blobSha": "32e4e96d42dfb129cf87644005c07c576ca91767",
-      "contentLength": 21734,
+      "blobSha": "4a3f528ce09dc1df47ca615a7e5b542ef10b229c",
+      "contentLength": 23441,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18115,9 +18115,9 @@
           "note": "Independent terrain sweep and swimming/dive geometry parameter hardening"
         }
       ],
-      "blobSha": "1f4d8ff88f5fec2b884960f63e9589814bdf70af",
+      "blobSha": "f05217db7bf975683341a2223d491200f2ffac0e",
       "contentMetadata": {
-        "contentLength": 1153
+        "contentLength": 1263
       }
     },
     {
@@ -18203,9 +18203,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "ee6c6ebfe7757bfc238c771cd5fdae0698d14232",
+      "blobSha": "09fd499cac27bcaf4cfa47f07c7427c1c8d40ed1",
       "contentMetadata": {
-        "contentLength": 1563
+        "contentLength": 1905
       }
     },
     {
@@ -19051,9 +19051,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "32e4e96d42dfb129cf87644005c07c576ca91767",
+      "blobSha": "4a3f528ce09dc1df47ca615a7e5b542ef10b229c",
       "contentMetadata": {
-        "contentLength": 21734
+        "contentLength": 23441
       }
     },
     {
