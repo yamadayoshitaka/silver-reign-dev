@@ -165,14 +165,14 @@
     },
     {
       "path": "tests/inventory-integrity.test.mjs",
-      "blobSha": "cbecbad8f9d1d8e7c90606e13fe0bee17cf8d2b1",
+      "blobSha": "6042843054460865498130d20e0ce78c9241f211",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/inventory-integrity.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3759
+      "contentLength": 3887
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
@@ -4002,8 +4002,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/inventory-integrity.test.mjs",
       "exists": true,
-      "blobSha": "cbecbad8f9d1d8e7c90606e13fe0bee17cf8d2b1",
-      "version": 3,
+      "blobSha": "6042843054460865498130d20e0ce78c9241f211",
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-011",
@@ -4021,7 +4021,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3759
+        "contentLength": 3887
       },
       "changeHistory": [
         {
@@ -4037,6 +4037,13 @@
           "previousBlobSha": "11b3886f0c4fb5b827353e721c593a2da47c56f7",
           "blobSha": "cbecbad8f9d1d8e7c90606e13fe0bee17cf8d2b1",
           "note": "Immutable CRUD prototype; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "cbecbad8f9d1d8e7c90606e13fe0bee17cf8d2b1",
+          "blobSha": "6042843054460865498130d20e0ce78c9241f211",
+          "note": "Correct active dependent regression test"
         }
       ],
       "ciEvidence": {
