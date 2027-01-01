@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-23-RELEASE-MANAGEMENT",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "top": "release channel, release ID and target commit",
+    "middle": "required quality gates and overall decision",
+    "bottom": "validate gates and gated release action"
+  },
+  "channels": [
+    "development",
+    "test",
+    "production"
+  ],
+  "gates": [
+    "external and internal design integrity",
+    "reference and asset validation",
+    "automated and regression tests",
+    "CI build success",
+    "Android device acceptance",
+    "no unresolved critical errors"
+  ],
+  "rules": [
+    "freeze commit and asset/data versions per release",
+    "all mandatory gates must pass and explicit approval is required",
+    "release action remains disabled while gates unverified",
+    "mock did not build, deploy or publish"
+  ]
+}
