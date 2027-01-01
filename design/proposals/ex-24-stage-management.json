@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-24-STAGE-MANAGEMENT",
+  "approval": "proposed-awaiting-visual-review",
+  "createdOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "parent": "continent",
+  "continentPlacements": [
+    "base",
+    "stage"
+  ],
+  "stageFeatures": [
+    "base placement",
+    "object placement",
+    "four-layer 2D map editing",
+    "3D generation",
+    "BGM",
+    "environment",
+    "events",
+    "entrances and exits"
+  ],
+  "rules": [
+    "stage uses same map editing and generation services as continent",
+    "2D saved data is canonical",
+    "stage is independently ID-managed",
+    "nested stages remain undecided",
+    "existing 28 approvals remain unchanged"
+  ]
+}
