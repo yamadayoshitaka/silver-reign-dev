@@ -10,7 +10,7 @@ import {generateRegisteredRailInstances,buildRegisteredBaseColliders} from '../s
 const root=new URL('../',import.meta.url),bytes=p=>readFile(new URL(p,root)),json=async p=>JSON.parse(await bytes(p)),sha=b=>createHash('sha256').update(b).digest('hex');
 const catalog=await loadRegisteredDev2Catalog(json),data=catalog.data,canonical=data['map-revision'][0];
 const revision=process.argv[2]?JSON.parse(await readFile(resolve(process.argv[2]))):canonical;
-if(revision.state!=='saved'||revision.scopeId!==canonical.scopeId)throw Error('Saved 2D revision required');
+if(revision.state!=='saved'||revision.scopeId!==canonical.scopeId||typeof revision.revisionId!=='string'||!revision.revisionId.trim()||!Array.isArray(revision.snapshot))throw Error('Saved 2D revision with stable revisionId required');
 const byId=new Map(revision.snapshot.map(p=>[p.instanceId,p]));
 // All protected source placement identities remain attached to the same master
 // even when a supported 2D placement transform/condition has been edited.
