@@ -45,3 +45,20 @@ test('source-pinned BGM IDs are explicitly bound to continent and stages, never 
  assert.equal(sourceBindings.objectInstances.length,0);
  assert.throws(()=>catalog.bgm('ERINDOR_UNREGISTERED'));
 });
+
+test('explicit stage overrides continent; unknown or shadowing stage references are rejected',()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ assert.equal(catalog.bgm(null).id,sourceBindings.continent.bgmId);
+ assert.equal(catalog.bgm('ERINDOR_FIELD').id,'BGM_FIELD');
+ assert.equal(catalog.bgm('ERINDOR_COAST').id,'BGM_COAST');
+ assert.throws(()=>catalog.bgm('ERINDOR_UNREGISTERED'),/Unknown explicit stage/);
+ const duplicate=structuredClone(sourceBindings);
+ duplicate.stages.push({...duplicate.stages[0]});
+ assert.throws(()=>buildRegisteredActorAudio({master,sourceManifest,sourceBindings:duplicate}),/Invalid stage BGM binding/);
+ const wrongParent=structuredClone(sourceBindings);
+ wrongParent.stages[0].parentInstanceId='UNKNOWN';
+ assert.throws(()=>buildRegisteredActorAudio({master,sourceManifest,sourceBindings:wrongParent}),/Invalid stage BGM binding/);
+ const shadow=structuredClone(sourceBindings);
+ shadow.stages[0].instanceId=shadow.continent.instanceId;
+ assert.throws(()=>buildRegisteredActorAudio({master,sourceManifest,sourceBindings:shadow}),/Invalid stage BGM binding/);
+});
