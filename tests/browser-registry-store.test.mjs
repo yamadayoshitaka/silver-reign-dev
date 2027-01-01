@@ -51,3 +51,15 @@ test("concurrent local registry change is rejected before overwriting state",asy
  await assert.rejects(store.apply({type:"create",record:{id:"A",kind:"material",references:[]}}),/REGISTRY_CONFLICT/);
  assert.deepEqual(JSON.parse(data.get("race")).records.map(x=>x.id),["OTHER"]);
 });
+
+test("shared operation journal can only be acknowledged with an exact applied batch",async()=>{
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const store=createBrowserRegistryStore({storage,key:"ack"});
+ await store.apply({type:"create",record:{id:"A",kind:"material",references:[]}});
+ const draft=JSON.parse(await store.exportSharedOperations());
+ await assert.rejects(store.acknowledgeSharedOperations({expectedOperations:[]}),/REGISTRY_CONFLICT/);
+ assert.equal(JSON.parse(await store.exportSharedOperations()).operations.length,1);
+ assert.deepEqual(await store.acknowledgeSharedOperations({expectedOperations:draft.operations}),{acknowledged:1});
+ assert.equal(JSON.parse(await store.exportSharedOperations()).operations.length,0);
+ assert.equal((await store.read()).records[0].id,"A");
+});

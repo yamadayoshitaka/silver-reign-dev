@@ -525,7 +525,7 @@
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
-      "blobSha": "07ccbe52b200201efddaf1daf744c648dacd2120",
+      "blobSha": "d327dffa5243093487374f2dd6ac038399cb8c64",
       "exists": true,
       "kind": "code",
       "references": [
@@ -533,7 +533,7 @@
         "src/ui/registry-transfer.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2575
+      "contentLength": 3021
     },
     {
       "path": "prototype/data-driven/registry.html",
@@ -549,7 +549,7 @@
     },
     {
       "path": "tests/browser-registry-store.test.mjs",
-      "blobSha": "260796fd82f16d6c36b693ffa782a5349d5f48de",
+      "blobSha": "1f9d8db411987faa1bc15186b364ff33e60f38df",
       "exists": true,
       "kind": "code",
       "references": [
@@ -557,7 +557,7 @@
         "prototype/data-driven/registry.html"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4774
+      "contentLength": 5618
     },
     {
       "path": "src/ui/registry-transfer.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "67e18223197fba3f5fdff35adf06fd6c000a8e4d",
-      "contentLength": 31480,
+      "blobSha": "13d041fcf5e02468947c310c77201792e600626c",
+      "contentLength": 31853,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -5651,8 +5651,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/browser-registry-store.mjs",
       "exists": true,
-      "blobSha": "07ccbe52b200201efddaf1daf744c648dacd2120",
-      "version": 7,
+      "blobSha": "d327dffa5243093487374f2dd6ac038399cb8c64",
+      "version": 8,
       "dependencies": [
         {
           "targetId": "FILE-009",
@@ -5688,7 +5688,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2575
+        "contentLength": 3021
       },
       "changeHistory": [
         {
@@ -5732,6 +5732,13 @@
           "previousBlobSha": "7e22164b11b0f5a0f34b365c17f610d26d8f3f6f",
           "blobSha": "07ccbe52b200201efddaf1daf744c648dacd2120",
           "note": "Detect stale local registry transaction"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "07ccbe52b200201efddaf1daf744c648dacd2120",
+          "blobSha": "d327dffa5243093487374f2dd6ac038399cb8c64",
+          "note": "Explicit shared batch acknowledgement contract"
         }
       ],
       "ciEvidence": {
@@ -5792,8 +5799,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/browser-registry-store.test.mjs",
       "exists": true,
-      "blobSha": "260796fd82f16d6c36b693ffa782a5349d5f48de",
-      "version": 6,
+      "blobSha": "1f9d8db411987faa1bc15186b364ff33e60f38df",
+      "version": 7,
       "dependencies": [
         {
           "targetId": "FILE-047",
@@ -5816,7 +5823,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4774
+        "contentLength": 5618
       },
       "changeHistory": [
         {
@@ -5853,6 +5860,13 @@
           "previousBlobSha": "00d3acd47ff2f560097a0725b9ef1ee5a0ab1abc",
           "blobSha": "260796fd82f16d6c36b693ffa782a5349d5f48de",
           "note": "Detect stale local registry transaction"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "260796fd82f16d6c36b693ffa782a5349d5f48de",
+          "blobSha": "1f9d8db411987faa1bc15186b364ff33e60f38df",
+          "note": "Explicit shared batch acknowledgement contract"
         }
       ],
       "ciEvidence": {
@@ -16073,7 +16087,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 56,
+      "version": 57,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16470,11 +16484,18 @@
           "previousBlobSha": "df92baab0ac0d7c8582afb8a26642c5ccabbb3df",
           "blobSha": "67e18223197fba3f5fdff35adf06fd6c000a8e4d",
           "note": "INF-10 target and CI evidence acceptance validation"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "67e18223197fba3f5fdff35adf06fd6c000a8e4d",
+          "blobSha": "13d041fcf5e02468947c310c77201792e600626c",
+          "note": "Explicit shared batch acknowledgement contract"
         }
       ],
-      "blobSha": "67e18223197fba3f5fdff35adf06fd6c000a8e4d",
+      "blobSha": "13d041fcf5e02468947c310c77201792e600626c",
       "contentMetadata": {
-        "contentLength": 31480
+        "contentLength": 31853
       }
     },
     {

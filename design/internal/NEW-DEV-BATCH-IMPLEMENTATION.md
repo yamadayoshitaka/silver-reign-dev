@@ -209,3 +209,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-10 acceptance gate hardening
 - CI preflight now requires the exact ten INF IDs, fixed development repository and branch, successful baseline CI evidence, and previously enforced protected-scope/evidence checks. Regression tests cover wrong target and invalid CI evidence. INF-10 remains pending until integrated acceptance is actually demonstrated.
+
+### INF-03 explicit shared acknowledgement boundary
+- Local journal clearing is now exposed only as acknowledgeSharedOperations with an exact expected operation batch; mismatch rejects without data loss. The UI does not call this automatically: a trusted shared persistence adapter must first confirm remote application. No GitHub write is performed by the browser store.

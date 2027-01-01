@@ -26,6 +26,13 @@ export function createBrowserRegistryStore({storage,key="silver-reign-registry-v
   return result;
  }
  async function exportSnapshot(){return exportRegistrySnapshot(read())}
+ async function acknowledgeSharedOperations({expectedOperations}={}){
+  if(!Array.isArray(expectedOperations))throw Error("explicit applied operation acknowledgement required");
+  const current=pending();
+  if(JSON.stringify(current)!==JSON.stringify(expectedOperations))throw Error("REGISTRY_CONFLICT: shared operation journal changed");
+  storage.setItem(pendingKey,"[]");
+  return {acknowledged:current.length};
+ }
  async function importSnapshot(json){const state=importRegistrySnapshot(json);write(state);return state}
- return {read:async()=>read(),apply,exportSnapshot,importSnapshot,exportSharedOperations};
+ return {read:async()=>read(),apply,exportSnapshot,importSnapshot,exportSharedOperations,acknowledgeSharedOperations};
 }
