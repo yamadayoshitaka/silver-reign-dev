@@ -46,7 +46,7 @@ export function buildRegisteredActorAudio({master,sourceManifest,sourceBindings}
  };
 }
 export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new Audio(),onError=()=>{}}){
- const voices=new Set();let player=null,current=null,disposed=false,unlocked=false,lastEffectId=null;
+ const voices=new Set(),activeEffects=new Set();let player=null,current=null,disposed=false,unlocked=false,lastEffectId=null;
  function make(path,volume,loop=false){
   const a=audioFactory();a.src=new URL(path,rootUrl).href;a.volume=volume;a.loop=loop;a.preload='none';return a;
  }
@@ -66,12 +66,12 @@ export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new
  }
  async function emit(actionId,event){
   const effect=catalog.effect(actionId,event);
-  if(disposed||!unlocked||!effect||voices.size>=catalog.policy.maxVoices)return null;
+  if(disposed||!unlocked||!effect||voices.size>=catalog.policy.maxVoices||activeEffects.has(effect.id))return null;
   const a=make(effect.path,catalog.policy.effectVolume);
-  voices.add(a);
-  const done=()=>{if(voices.delete(a))release(a)};
+  voices.add(a);activeEffects.add(effect.id);
+  const done=()=>{if(voices.delete(a)){activeEffects.delete(effect.id);release(a)}};
   a.addEventListener?.('ended',done,{once:true});a.addEventListener?.('error',done,{once:true});
   try{await a.play();if(disposed||!voices.has(a))return null;lastEffectId=effect.id;return effect.id}catch(e){done();onError(e);return null;}
  }
- return {start,emit,stopBgm,getState:()=>({unlocked,current,voices:voices.size,lastEffectId}),dispose(){if(disposed)return;disposed=true;stopBgm();for(const a of voices)release(a);voices.clear();}};
+ return {start,emit,stopBgm,getState:()=>({unlocked,current,voices:voices.size,lastEffectId}),dispose(){if(disposed)return;disposed=true;stopBgm();for(const a of voices)release(a);voices.clear();activeEffects.clear();}};
 }

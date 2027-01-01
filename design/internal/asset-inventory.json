@@ -3019,8 +3019,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "2e702af4ac7001bca251b949820878933c09b666",
-      "contentLength": 5357,
+      "blobSha": "0ac83f52a6aa99d44e323c2a48c39d97f28a78ee",
+      "contentLength": 5496,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3122,8 +3122,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "66041d7e158b8c3ad3e24a3ac5311277dc0719fd",
-      "contentLength": 14144,
+      "blobSha": "94a1f78590e911899041dd0c92d53ebfd5786b57",
+      "contentLength": 15000,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18312,7 +18312,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-actor-audio.mjs",
       "exists": true,
-      "version": 8,
+      "version": 9,
       "dependencies": [],
       "dependents": [
         {
@@ -18384,11 +18384,18 @@
           "previousBlobSha": "18603c3d1bdaadc9ee90000100f5e588e8f71890",
           "blobSha": "d9bf55427a7cc4d07b6b958382cc01fd28368adb",
           "note": "Day/night source-pinned BGM resolution and no duplicate playback"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "2e702af4ac7001bca251b949820878933c09b666",
+          "blobSha": "0ac83f52a6aa99d44e323c2a48c39d97f28a78ee",
+          "note": "Suppress overlapping identical registered action audio and release voice on completion"
         }
       ],
-      "blobSha": "2e702af4ac7001bca251b949820878933c09b666",
+      "blobSha": "0ac83f52a6aa99d44e323c2a48c39d97f28a78ee",
       "contentMetadata": {
-        "contentLength": 5357
+        "contentLength": 5496
       }
     },
     {
@@ -18867,7 +18874,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-audio.test.mjs",
       "exists": true,
-      "version": 14,
+      "version": 15,
       "dependencies": [
         {
           "targetId": "FILE-287",
@@ -18976,11 +18983,18 @@
           "previousBlobSha": "4c5f587fd884608ff4b3e9356925084448b97c4c",
           "blobSha": "6f0a75dd81d0c74c3625d898007cbd811e24c633",
           "note": "Accepted terrain/BGM and batched integrated fall and audio gesture regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "66041d7e158b8c3ad3e24a3ac5311277dc0719fd",
+          "blobSha": "94a1f78590e911899041dd0c92d53ebfd5786b57",
+          "note": "Suppress overlapping identical registered action audio and release voice on completion"
         }
       ],
-      "blobSha": "66041d7e158b8c3ad3e24a3ac5311277dc0719fd",
+      "blobSha": "94a1f78590e911899041dd0c92d53ebfd5786b57",
       "contentMetadata": {
-        "contentLength": 14144
+        "contentLength": 15000
       }
     },
     {

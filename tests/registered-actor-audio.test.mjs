@@ -244,3 +244,20 @@ test('missing policy and source bindings are rejected by catalog validation',()=
  assert.throws(()=>buildRegisteredActorAudio({master:{...master,policy:null},sourceManifest,sourceBindings}),/Invalid test audio master/);
  assert.throws(()=>buildRegisteredActorAudio({master,sourceManifest,sourceBindings:null}),/Invalid continent BGM binding/);
 });
+
+test('registered action effect suppresses overlapping duplicate playback until voice ends',async()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ const created=[];
+ const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/',audioFactory:()=>{
+  const a={listeners:{},play(){return Promise.resolve()},pause(){},load(){},addEventListener(name,cb){this.listeners[name]=cb}};
+  created.push(a);return a;
+ }});
+ await audio.start();
+ assert.equal(await audio.emit('ACT-DEV2-slash_down','start'),'kenney_rpg_knifeSlice');
+ assert.equal(await audio.emit('ACT-DEV2-slash_down','start'),null);
+ assert.equal(created.length,2);
+ created[1].listeners.ended();
+ assert.equal(await audio.emit('ACT-DEV2-slash_down','start'),'kenney_rpg_knifeSlice');
+ assert.equal(created.length,3);
+ audio.dispose();
+});
