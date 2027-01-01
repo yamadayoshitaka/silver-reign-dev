@@ -43,7 +43,7 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
   const show=state=>{
    const tx=state.x-Math.sin(angle)*cp.distanceMeters,tz=state.z-Math.cos(angle)*cp.distanceMeters;
    camera.position.set(tx,state.footY+cp.heightMeters,tz);camera.lookAt(state.x,state.footY+cp.targetHeightMeters,state.z);
-   Object.assign(container.dataset,{actorX:String(state.x),actorZ:String(state.z),footY:String(state.footY),grounded:String(state.grounded),speedMode,characterId:record.id,motionId:character.getActiveMotionId()??'',actionId:state.actionId??'',motionMissing:String(state.motionMissing??false),hp:String(state.hp),swimming:String(state.swimming),submerged:String(state.submerged),attackQueued:String(state.attackQueued??0),cameraYaw:String(angle),bgmId:audio?.getState?.().current??"",audioUnlocked:String(audio?.getState?.().unlocked??false),lastEffectId:audio?.getState?.().lastEffectId??''});
+   Object.assign(container.dataset,{actorX:String(state.x),actorZ:String(state.z),actorMoving:String(state.moving===true),footY:String(state.footY),grounded:String(state.grounded),speedMode,characterId:record.id,motionId:character.getActiveMotionId()??'',actionId:state.actionId??'',motionMissing:String(state.motionMissing??false),hp:String(state.hp),swimming:String(state.swimming),submerged:String(state.submerged),attackQueued:String(state.attackQueued??0),cameraYaw:String(angle),bgmId:audio?.getState?.().current??"",audioUnlocked:String(audio?.getState?.().unlocked??false),lastEffectId:audio?.getState?.().lastEffectId??''});
   };
   const initial=actor.getState();character.update(initial,0);show(initial);
   container.dataset.candidateMotions=character.candidateClipNames.join(',');container.dataset.gameplayReady='true';
