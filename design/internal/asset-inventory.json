@@ -11931,7 +11931,7 @@
           "note": "CI 53098908780 detected obsolete R53 face weight channels; remove only channels targeting explicitly removed old face meshes, preserve skeletal channels"
         }
       ],
-      "blobSha": "d420ece4de7d9b4e399d59424dc3babec7057cdf",
+      "blobSha": "811cb35ff77f3efa4b28dd281d0be0ff0996e17e",
       "contentMetadata": {
         "contentLength": 11801
       },
@@ -12397,7 +12397,7 @@
           "note": "Development-only P245 optimized viewer quality gate; CI pending"
         }
       ],
-      "blobSha": "c15c0ae2803dacf1c7105b1b2a1e750e4360e9ed",
+      "blobSha": "c84969cddfdab0af28774094ca102b9c415f97ba",
       "contentMetadata": {
         "contentLength": 3697
       }
