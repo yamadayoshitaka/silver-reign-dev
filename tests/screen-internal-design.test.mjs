@@ -61,3 +61,11 @@ test('navigation event references are internally consistent and do not imply dep
   }
  }
 });
+
+test('retired IDs are absent from active binding policies and active function audits',()=>{
+ const retired=new Set(internal.retiredFunctionIds.items.map(x=>x.id));
+ for(const screen of internal.screens){
+  for(const id of screen.functionBindingPolicy?.unboundFunctionIds??[]) assert.ok(!retired.has(id),id);
+  for(const item of screen.functionContractAudit??[]) assert.ok(!retired.has(item.internalFunctionId),item.internalFunctionId);
+ }
+});
