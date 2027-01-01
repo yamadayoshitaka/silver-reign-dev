@@ -56,3 +56,13 @@ test('weather material classifier does not mistake lava for water',()=>{
  assert.equal(terrainWeatherFrame('LAVA_FIELD',frame,policy).wetness,.8);
  assert.equal(terrainWeatherFrame('OCEAN',frame,policy).water,true);
 });
+
+test('restored swimmer cannot remain above waterline on a paused frame',()=>{
+ const r=stepDive({y:2,velocity:0,terrainY:-10,waterY:0,neckHeightM:1.6,dt:0,diving:false,swimming:true});
+ assert.equal(r.y,0);
+});
+test('existing swimmer tolerates five-centimeter surface jitter',()=>{
+ const a={waterY:0,terrainY:-5,avatarY:.03,neckHeightM:1.6,wasSwimming:true};
+ assert.equal(shouldEnterSwimming(a),true);
+ assert.equal(shouldEnterSwimming({...a,avatarY:.07}),false);
+});

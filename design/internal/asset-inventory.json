@@ -2992,8 +2992,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "5458df3cfa51927542133c64b13b395ef432b923",
-      "contentLength": 1909,
+      "blobSha": "2efee776792a7ea0ebf38e43c9187a198c2bc162",
+      "contentLength": 1926,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3001,8 +3001,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "e6a88bd98490dd87c18324235e7de0bb2d1c1351",
-      "contentLength": 1975,
+      "blobSha": "2a70989323c9d35e09b2994da5ba01d72fa0b87e",
+      "contentLength": 1980,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3547,8 +3547,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "ef4d4d7ea8b2059724e1ba60354b1a4ec74b9460",
-      "contentLength": 3133,
+      "blobSha": "27964e85878fe0b3f92e2d7b90f1a3eac246d81a",
+      "contentLength": 3604,
       "verifiedBy": "exact local Git blob hash"
     }
   ],
@@ -18104,7 +18104,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/terrain-dive.mjs",
       "exists": true,
-      "version": 6,
+      "version": 7,
       "dependencies": [],
       "dependents": [
         {
@@ -18162,11 +18162,18 @@
           "previousBlobSha": "a8dc3b171d962d275ef3bafb0297929f770d4ab6",
           "blobSha": "5458df3cfa51927542133c64b13b395ef432b923",
           "note": "Prevent swimmer from launching above waterline; regression coverage"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "5458df3cfa51927542133c64b13b395ef432b923",
+          "blobSha": "2efee776792a7ea0ebf38e43c9187a198c2bc162",
+          "note": "Swimmer surface restore and waterline hysteresis regression"
         }
       ],
-      "blobSha": "5458df3cfa51927542133c64b13b395ef432b923",
+      "blobSha": "2efee776792a7ea0ebf38e43c9187a198c2bc162",
       "contentMetadata": {
-        "contentLength": 1909
+        "contentLength": 1926
       }
     },
     {
@@ -18175,7 +18182,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/terrain-swim-transition.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [],
       "dependents": [
         {
@@ -18226,11 +18233,18 @@
           "previousBlobSha": "d3d15bc4993a6e5acf25290dbbd37efdbbb557be",
           "blobSha": "e6a88bd98490dd87c18324235e7de0bb2d1c1351",
           "note": "Seabed spawn and zero-depth transition fixes with regression coverage"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "e6a88bd98490dd87c18324235e7de0bb2d1c1351",
+          "blobSha": "2a70989323c9d35e09b2994da5ba01d72fa0b87e",
+          "note": "Swimmer surface restore and waterline hysteresis regression"
         }
       ],
-      "blobSha": "e6a88bd98490dd87c18324235e7de0bb2d1c1351",
+      "blobSha": "2a70989323c9d35e09b2994da5ba01d72fa0b87e",
       "contentMetadata": {
-        "contentLength": 1975
+        "contentLength": 1980
       }
     },
     {
@@ -21002,7 +21016,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/newdev-water-boundary.test.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -21021,11 +21035,18 @@
           "previousBlobSha": "5dc5b8c6ae40b7d9bfac9c4cc4e70bf21d1c11d3",
           "blobSha": "ef4d4d7ea8b2059724e1ba60354b1a4ec74b9460",
           "note": "Water breath resurfacing and lava weather classification improvements with regression tests"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "ef4d4d7ea8b2059724e1ba60354b1a4ec74b9460",
+          "blobSha": "27964e85878fe0b3f92e2d7b90f1a3eac246d81a",
+          "note": "Swimmer surface restore and waterline hysteresis regression"
         }
       ],
-      "blobSha": "ef4d4d7ea8b2059724e1ba60354b1a4ec74b9460",
+      "blobSha": "27964e85878fe0b3f92e2d7b90f1a3eac246d81a",
       "contentMetadata": {
-        "contentLength": 3133
+        "contentLength": 3604
       }
     }
   ]
