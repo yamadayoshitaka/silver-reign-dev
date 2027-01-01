@@ -39,3 +39,8 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 ### NEWDEV-013-S02 — Orientation-aware HUD policy
 - The registered UI master now explicitly specifies portrait/landscape safe-area placement without duplicating geometry in per-screen overrides. Atomic gameplay controls clamp left/right/bottom against corresponding CSS safe-area insets and reserve the top inset. Registered camera/speed/dive controls clamp their right and vertical offsets against the same insets.
 - Master diameters remain 112px lever and 76px attack; renderer caps controls at 45% of viewport container width/height, preserving responsive orientation behavior. Test and production placement IDs and storage keys are unchanged. The HUD regression test checks left/right safe-area CSS, master sizes and policy registration. Pixel hardware review remains pending.
+
+### NEWDEV-013-S03 — Cancellation/gesture cleanup
+- Atomic movement lever already dispatches a zero-strength movement vector on pointercancel/lostpointercapture, releases captured pointer, and on window blur or disposal. Added regression test for capture loss, stale pointermove and blur.
+- Registered right-swipe camera control now resets its pointer state on pointercancel, lostpointercapture, window blur and disposal. Dive/hold-button controls already dispatch `{held:false}` on pointercancel, lostpointercapture, window blur and disposal. No change to test/production master placement IDs.
+- Device interaction and multi-finger browser regression remain separate acceptance tasks; source CI and inventory verification required before accepting this child.
