@@ -310,3 +310,32 @@ test('registered audio volume controls update active BGM and effects without res
  assert.equal(made.length,2);
  audio.dispose();
 });
+
+test('runtime audio refuses missing or duplicate action IDs while preserving approved bindings',()=>{
+ const actor=json('design/registered-actor-runtime.json');
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings,actorMaster:actor});
+ assert.equal(catalog.effect('ACT-DEV2-walk','footstep')?.id,'kenney_impact_footstep_grass_000');
+ const missing=structuredClone(master);
+ missing.bindings=[...missing.bindings,{actionId:'ACT-UNREGISTERED',event:'start',audioId:'kenney_rpg_knifeSlice'}];
+ assert.throws(()=>buildRegisteredActorAudio({master:missing,sourceManifest,sourceBindings,actorMaster:actor}),/Invalid action audio binding/);
+ const duplicate=structuredClone(actor);
+ duplicate.actions.push({...duplicate.actions[0]});
+ assert.throws(()=>buildRegisteredActorAudio({master,sourceManifest,sourceBindings,actorMaster:duplicate}),/Invalid actor master action IDs/);
+});
+test('all registered action audio IDs resolve, and missing approved water effects remain unbound',()=>{
+ const actor=json('design/registered-actor-runtime.json');
+ const ids=new Set(actor.actions.map(a=>a.actionId));
+ const effects=new Set(master.effects.map(e=>e.id));
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings,actorMaster:actor});
+ for(const binding of master.bindings){
+  assert.ok(ids.has(binding.actionId),binding.actionId);
+  assert.ok(effects.has(binding.audioId),binding.audioId);
+  assert.equal(catalog.effect(binding.actionId,binding.event)?.id,binding.audioId);
+ }
+ for(const group of master.unbound){
+  for(const id of group.actions){
+   assert.ok(ids.has(id),id);
+   assert.ok(!master.bindings.some(b=>b.actionId===id),'unlicensed water effect binding: '+id);
+  }
+ }
+});

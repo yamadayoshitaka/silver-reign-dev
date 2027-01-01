@@ -32,6 +32,14 @@ try{
     if(s.hp<=0)throw Error('Actor died before swimming');
    }
    if(!entered||!swam)throw Error('Saved shoreline did not trigger embedded GLB swim');
+   // Advance into registered deep water before diving; the shoreline transition band is too shallow to surface in place.
+   let deepWater=null;
+   for(let i=0;i<180;i++){
+    const st=await step({...direction,dt:1/30});
+    if(!st.swimming)throw Error('Left registered water while moving to dive depth');
+    deepWater=st;
+   }
+   if(!deepWater?.swimming)throw Error('No deep-water dive position');
    for(let i=0;i<300;i++){
     const s=await step({x:0,z:0,dive:true,dt:1/30});
     if(s.swimming&&s.submerged&&s.clipName==='dive'&&s.motionSource==='embedded-glb'){dived={...s};break}

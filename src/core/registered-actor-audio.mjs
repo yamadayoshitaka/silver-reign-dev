@@ -2,10 +2,12 @@
 const finite=Number.isFinite;
 const local=p=>typeof p==='string'&&/^assets\/migration\/dev2-character-audio\/(?:effects\/)?[A-Za-z0-9_-]+\.(?:ogg|mp3)$/.test(p);
 const validVolume=v=>finite(v)&&v>=0&&v<=1;
-export function buildRegisteredActorAudio({master,sourceManifest,sourceBindings}){
+export function buildRegisteredActorAudio({master,sourceManifest,sourceBindings,actorMaster=null}){
  if(master?.status!=='test-only'||master.formalPlacementAllowed!==false||sourceManifest?.formalPlacementAllowed!==false||
  !validVolume(master?.policy?.effectVolume)||!validVolume(master?.policy?.bgmVolume)||!Number.isInteger(master?.policy?.maxVoices)||master.policy.maxVoices<1||master.policy.maxVoices>24)throw Error('Invalid test audio master');
  const effects=new Map(),tracks=new Map(),bindings=new Map();
+ const registeredActions=actorMaster?new Set(actorMaster.actions?.map(a=>a.actionId)??[]):null;
+ if(actorMaster&&(!actorMaster.actions?.length||registeredActions.size!==actorMaster.actions.length))throw Error('Invalid actor master action IDs');
  for(const a of master.effects??[]){
   if(!a.id||effects.has(a.id)||!local(a.path)||!a.status?.startsWith('test-only-byte-and-decode-verified')||
      !a.sourceRegistry?.licenseVerified||!a.sourceRegistry?.commercialUse||!a.sourceRegistry?.redistributionAllowed||
@@ -28,7 +30,7 @@ export function buildRegisteredActorAudio({master,sourceManifest,sourceBindings}
  }
  for(const b of master.bindings??[]){
   const k=b.actionId+'::'+b.event;
-  if(!b.actionId||!b.event||bindings.has(k)||!effects.has(b.audioId))throw Error('Invalid action audio binding');
+  if(!b.actionId||!b.event||bindings.has(k)||!effects.has(b.audioId)||registeredActions&&!registeredActions.has(b.actionId))throw Error('Invalid action audio binding');
   bindings.set(k,b.audioId);
  }
  return {

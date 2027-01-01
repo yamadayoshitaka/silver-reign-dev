@@ -3019,8 +3019,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "f950e7d8f17189852901f9cf93c48a259c36eecc",
-      "contentLength": 6351,
+      "blobSha": "aff04c2be9bf8afd41546780ae5399d4f8c331f5",
+      "contentLength": 6668,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3088,8 +3088,8 @@
         "src/core/terrain-layer1.mjs",
         "src/core/registered-dev2-scene-plan.mjs"
       ],
-      "blobSha": "413cb8c41751ba48d3b7cbf57287bb21420a602a",
-      "contentLength": 9070,
+      "blobSha": "5c525cbe3e9c876d90750d31b85d106bc6718306",
+      "contentLength": 9103,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3122,8 +3122,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "1f6b3b85cb81bb6fb2dfa5eedfe54ffa2c40db24",
-      "contentLength": 17521,
+      "blobSha": "e63b26935a8751b90d5c9fa27cd0a23976c00498",
+      "contentLength": 19243,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3152,8 +3152,8 @@
         "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
         "tests/registered-gameplay-hud-browser.mjs"
       ],
-      "blobSha": "05cbdaf5023198ff47006c53e5753a3dec8f01ef",
-      "contentLength": 18176,
+      "blobSha": "f315acd67e9ea7cec223c319a9de8f24f9e3faf8",
+      "contentLength": 18576,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18381,7 +18381,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-actor-audio.mjs",
       "exists": true,
-      "version": 12,
+      "version": 13,
       "dependencies": [],
       "dependents": [
         {
@@ -18481,11 +18481,18 @@
           "previousBlobSha": "a9392abad721e3f2fba6915cc5fd3e4a5623b806",
           "blobSha": "f950e7d8f17189852901f9cf93c48a259c36eecc",
           "note": "Atomic registered placement collider replacement and runtime audio volume updates"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "f950e7d8f17189852901f9cf93c48a259c36eecc",
+          "blobSha": "aff04c2be9bf8afd41546780ae5399d4f8c331f5",
+          "note": "Batch: deep-water shoreline acceptance and registered audio action-ID integrity"
         }
       ],
-      "blobSha": "f950e7d8f17189852901f9cf93c48a259c36eecc",
+      "blobSha": "aff04c2be9bf8afd41546780ae5399d4f8c331f5",
       "contentMetadata": {
-        "contentLength": 6351
+        "contentLength": 6668
       }
     },
     {
@@ -18779,7 +18786,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-gameplay-runtime.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-119",
@@ -18866,11 +18873,18 @@
           "previousBlobSha": "86c6bd9a3936c12176aefa87cf285a6b8e72ad73",
           "blobSha": "413cb8c41751ba48d3b7cbf57287bb21420a602a",
           "note": "Real saved Erindor shoreline swim dive surface and land browser acceptance; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "413cb8c41751ba48d3b7cbf57287bb21420a602a",
+          "blobSha": "5c525cbe3e9c876d90750d31b85d106bc6718306",
+          "note": "Batch: deep-water shoreline acceptance and registered audio action-ID integrity"
         }
       ],
-      "blobSha": "413cb8c41751ba48d3b7cbf57287bb21420a602a",
+      "blobSha": "5c525cbe3e9c876d90750d31b85d106bc6718306",
       "contentMetadata": {
-        "contentLength": 9070
+        "contentLength": 9103
       }
     },
     {
@@ -18999,7 +19013,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-audio.test.mjs",
       "exists": true,
-      "version": 18,
+      "version": 19,
       "dependencies": [
         {
           "targetId": "FILE-287",
@@ -19136,11 +19150,18 @@
           "previousBlobSha": "a90ace6250829af3b70c8640ee6be973f9eb404b",
           "blobSha": "1f6b3b85cb81bb6fb2dfa5eedfe54ffa2c40db24",
           "note": "Atomic registered placement collider replacement and runtime audio volume updates"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "1f6b3b85cb81bb6fb2dfa5eedfe54ffa2c40db24",
+          "blobSha": "e63b26935a8751b90d5c9fa27cd0a23976c00498",
+          "note": "Batch: deep-water shoreline acceptance and registered audio action-ID integrity"
         }
       ],
-      "blobSha": "1f6b3b85cb81bb6fb2dfa5eedfe54ffa2c40db24",
+      "blobSha": "e63b26935a8751b90d5c9fa27cd0a23976c00498",
       "contentMetadata": {
-        "contentLength": 17521
+        "contentLength": 19243
       }
     },
     {
@@ -19369,7 +19390,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-gameplay-browser.e2e.mjs",
       "exists": true,
-      "version": 12,
+      "version": 13,
       "dependencies": [
         {
           "targetId": "FILE-299",
@@ -19469,11 +19490,18 @@
           "previousBlobSha": "612966891e1a56d7311f4f737cda8b5178ad02cf",
           "blobSha": "05cbdaf5023198ff47006c53e5753a3dec8f01ef",
           "note": "Increase animated face clearance during surface buoyancy and log real shoreline failures"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "05cbdaf5023198ff47006c53e5753a3dec8f01ef",
+          "blobSha": "f315acd67e9ea7cec223c319a9de8f24f9e3faf8",
+          "note": "Batch: deep-water shoreline acceptance and registered audio action-ID integrity"
         }
       ],
-      "blobSha": "05cbdaf5023198ff47006c53e5753a3dec8f01ef",
+      "blobSha": "f315acd67e9ea7cec223c319a9de8f24f9e3faf8",
       "contentMetadata": {
-        "contentLength": 18176
+        "contentLength": 18576
       }
     },
     {

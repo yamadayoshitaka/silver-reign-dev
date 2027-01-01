@@ -16,7 +16,7 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
  const settings=container.ownerDocument.defaultView?.localStorage;
  const onError=e=>{container.dataset.gameplayError=e?.message??String(e)};
  try{
-  if(!audio){const catalog=buildRegisteredActorAudio({master:gameplay.audioMaster,sourceManifest:gameplay.audioManifest,sourceBindings:gameplay.sourceBindings});audio=createRegisteredActorAudio({catalog,rootUrl:new URL('../../',import.meta.url).href,onError});}
+  if(!audio){const catalog=buildRegisteredActorAudio({master:gameplay.audioMaster,sourceManifest:gameplay.audioManifest,sourceBindings:gameplay.sourceBindings,actorMaster:gameplay.actorMaster});audio=createRegisteredActorAudio({catalog,rootUrl:new URL('../../',import.meta.url).href,onError});}
   character=await loadRegisteredWalkCharacter({THREE,GLTFLoader,scene,...characterProfile,assetBaseUrl:'../',externalActionRuntime:true,sampleGroundY:(x,z)=>sampleTerrainHeight(plan.collider,x,z),candidateMotionRequests:actorMaster.actions,onMotionFinished:clip=>{if(actor&&!disposed)Promise.resolve(actor.motionFinished(clip)).catch(onError)}});
   // No silently fabricated fallback actor/action. Missing named clips remain visible in state.
   actor=createRegisteredActorRuntime({collider:plan.collider,policy:physicsPolicy,master:actorMaster,spawn:{x:plan.focus.x,z:plan.focus.z},waterAt:()=>plan.seaLevel,faceOffsetM:()=>character.getFaceOffsetM(actorMaster.faceWaterSensor),hasMotion:name=>character.hasClip(name),playMotion:(name,opts)=>character.playClip(name,opts),stopMotion:()=>character.stopClip(),emitAudio:(actionId,event)=>audio?.emit(actionId,event),onError,
