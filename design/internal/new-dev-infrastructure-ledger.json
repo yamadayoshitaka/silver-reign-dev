@@ -17,7 +17,7 @@
     "conclusion": "success"
   },
   "total": 10,
-  "completed": 1,
+  "completed": 2,
   "items": [
     {
       "id": "INF-01",
@@ -79,9 +79,28 @@
     {
       "id": "INF-08",
       "title": "Parallel write coordination",
-      "status": "in_progress",
-      "details": "In-memory atomic batch implemented; cross-process locking pending.",
-      "evidence": null
+      "status": "complete",
+      "details": "Ordered in-memory batch, exclusive filesystem lock, exact SHA256 stale-snapshot check, atomic rename, failure rollback, dry-run, and CI integration test verified. Applies to cooperative CLI writers on one filesystem; distributed transactions not claimed.",
+      "evidence": {
+        "verifiedCommit": "df0a24747373eef66a71f1cec985a8f7f65b251b",
+        "implementationCommits": [
+          "c454b6de7f1a014d150ffb12b1761cf876b947dc",
+          "6c817382550748c9deb01ee92c15eaec4a5ec1ab",
+          "a0e128cd83e9c489c7d2f43eabf640a2f221f07d",
+          "735e548af82bcbd354f909792d62c204700b4817"
+        ],
+        "coreRunId": 53122110961,
+        "androidRunId": 53122110976,
+        "changedFiles": [
+          "src/core/inventory-integrity.mjs",
+          "scripts/apply-inventory-mutations.mjs",
+          "tests/inventory-persistence.test.mjs"
+        ],
+        "designPaths": [
+          "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+          "design/internal/asset-inventory.json"
+        ]
+      }
     },
     {
       "id": "INF-09",
