@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "43930cec1048c4c26af70a36c12c55baa94bd88d",
-      "contentLength": 215160,
+      "blobSha": "c31fe94954afe47ecbbe95499e643da1082a2616",
+      "contentLength": 216087,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -18280,7 +18280,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 19,
+      "version": 20,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18418,11 +18418,18 @@
           "previousBlobSha": "43930cec1048c4c26af70a36c12c55baa94bd88d",
           "blobSha": "43930cec1048c4c26af70a36c12c55baa94bd88d",
           "note": "DEV2 delta deletion reference protection and ledger acceptance"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "43930cec1048c4c26af70a36c12c55baa94bd88d",
+          "blobSha": "c31fe94954afe47ecbbe95499e643da1082a2616",
+          "note": "Accepted migration deletion reference guard after dual CI"
         }
       ],
-      "blobSha": "43930cec1048c4c26af70a36c12c55baa94bd88d",
+      "blobSha": "c31fe94954afe47ecbbe95499e643da1082a2616",
       "contentMetadata": {
-        "contentLength": 215160
+        "contentLength": 216087
       }
     },
     {
