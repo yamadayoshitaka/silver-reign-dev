@@ -235,3 +235,7 @@ test('user gesture playback success and pinned source effect references survive 
  assert.ok(made.every(a=>a.playCount===1));
  audio.dispose();
 });
+
+test('missing source manifest fails closed without an unhandled TypeError',()=>{
+ assert.throws(()=>buildRegisteredActorAudio({master,sourceManifest:null,sourceBindings}),/Invalid test audio master/);
+});
