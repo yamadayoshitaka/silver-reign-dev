@@ -5,14 +5,14 @@
   "verifiedFiles": [
     {
       "path": "design/internal/work-items.json",
-      "blobSha": "0644613531811000117e5320ed127aa980f8638e",
+      "blobSha": "adb9166c9b7506e4f29bccbd4a527aa92fb87988",
       "exists": true,
       "kind": "json",
       "references": [
         "design/internal/DATA-ASSET-INVENTORY-SPEC.md"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 24126
+      "contentLength": 24129
     },
     {
       "path": "design/internal/DATA-ASSET-INVENTORY-SPEC.md",
@@ -1583,8 +1583,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/work-items.json",
       "exists": true,
-      "blobSha": "0644613531811000117e5320ed127aa980f8638e",
-      "version": 9,
+      "blobSha": "adb9166c9b7506e4f29bccbd4a527aa92fb87988",
+      "version": 10,
       "dependencies": [
         {
           "targetId": "FILE-002",
@@ -1602,7 +1602,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 24126
+        "contentLength": 24129
       },
       "changeHistory": [
         {
@@ -1675,6 +1675,13 @@
           "previousBlobSha": "cac4d5530a38915412138f85ee1ebc2180d715e6",
           "blobSha": "0644613531811000117e5320ed127aa980f8638e",
           "note": "D05 design completed with CI evidence; D08 repo-wide audit pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "0644613531811000117e5320ed127aa980f8638e",
+          "blobSha": "adb9166c9b7506e4f29bccbd4a527aa92fb87988",
+          "note": "D08 core design audit completed; CI 53086604771 and 53086604736 success; full repository audit not exhaustive"
         }
       ],
       "ciRunId": null,
