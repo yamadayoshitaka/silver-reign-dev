@@ -1493,12 +1493,12 @@
     },
     {
       "path": "design/screen-layouts.json",
-      "blobSha": "0aa13b82cb4c5034d2f88c99ed43aff101b04fa9",
+      "blobSha": "86d1677cb4a92867439e3088e9f9d4314d2300a5",
       "exists": true,
       "kind": "design",
       "references": [],
       "verifiedBy": "GitHub tree",
-      "contentLength": 125232
+      "contentLength": 126657
     },
     {
       "path": "design/internal/screen-master.json",
@@ -8190,8 +8190,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/screen-layouts.json",
       "exists": true,
-      "blobSha": "0aa13b82cb4c5034d2f88c99ed43aff101b04fa9",
-      "version": 7,
+      "blobSha": "86d1677cb4a92867439e3088e9f9d4314d2300a5",
+      "version": 8,
       "dependencies": [
         {
           "targetId": "FILE-082",
@@ -8256,12 +8256,19 @@
           "previousBlobSha": "8f55ce83b426be37703792eff18ad7f831ef4c2e",
           "blobSha": "0aa13b82cb4c5034d2f88c99ed43aff101b04fa9",
           "note": "Formal user approval EX-01-WORLD-DETAIL fixed top map and scrollable continent placement editor"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "0aa13b82cb4c5034d2f88c99ed43aff101b04fa9",
+          "blobSha": "86d1677cb4a92867439e3088e9f9d4314d2300a5",
+          "note": "Final approval world and continent management, test/production usage type, reference-safe CRUD"
         }
       ],
       "license": "project-code",
       "qualityStatus": "design-draft",
       "contentMetadata": {
-        "contentLength": 125232
+        "contentLength": 126657
       }
     },
     {
