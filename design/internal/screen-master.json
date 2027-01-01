@@ -585,7 +585,7 @@
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
         "rule": "never assign program ID by name similarity",
-        "functionCount": 2,
+        "functionCount": 1,
         "unboundFunctionIds": [
           "EX-00-MENU-FN-01"
         ],
@@ -5856,7 +5856,7 @@
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
         "rule": "never assign program ID by name similarity",
-        "functionCount": 6,
+        "functionCount": 5,
         "unboundFunctionIds": [
           "EX-01-MAP2D-EDIT-FN-01",
           "EX-01-MAP2D-EDIT-FN-02",
@@ -6658,7 +6658,7 @@
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
         "rule": "never assign program ID by name similarity",
-        "functionCount": 4,
+        "functionCount": 3,
         "unboundFunctionIds": [
           "EX-01-MAP3D-PREVIEW-FN-01",
           "EX-01-MAP3D-PREVIEW-FN-02",
@@ -7887,7 +7887,7 @@
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
         "rule": "never assign program ID by name similarity",
-        "functionCount": 4,
+        "functionCount": 3,
         "unboundFunctionIds": [
           "EX-02-OBJECT-DETAIL-FN-01",
           "EX-02-OBJECT-DETAIL-FN-02",
@@ -9668,7 +9668,7 @@
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
         "rule": "never assign program ID by name similarity",
-        "functionCount": 3,
+        "functionCount": 1,
         "unboundFunctionIds": [
           "EX-03-BUILDING-LIST-FN-01"
         ],
@@ -10145,7 +10145,7 @@
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
         "rule": "never assign program ID by name similarity",
-        "functionCount": 3,
+        "functionCount": 2,
         "unboundFunctionIds": [
           "EX-03-BUILDING-EDIT-FN-01",
           "EX-03-BUILDING-EDIT-FN-02"
@@ -11307,7 +11307,7 @@
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
         "rule": "never assign program ID by name similarity",
-        "functionCount": 3,
+        "functionCount": 2,
         "unboundFunctionIds": [
           "EX-04-AUDIO-LIST-FN-01",
           "EX-04-AUDIO-LIST-FN-02"
@@ -11836,7 +11836,7 @@
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
         "rule": "never assign program ID by name similarity",
-        "functionCount": 4,
+        "functionCount": 2,
         "unboundFunctionIds": [
           "EX-04-AUDIO-DETAIL-FN-01",
           "EX-04-AUDIO-DETAIL-FN-02"
@@ -12359,7 +12359,7 @@
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
         "rule": "never assign program ID by name similarity",
-        "functionCount": 3,
+        "functionCount": 2,
         "unboundFunctionIds": [
           "EX-04-AUDIO-BIND-FN-01",
           "EX-04-AUDIO-BIND-FN-02"
@@ -12930,7 +12930,7 @@
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
         "rule": "never assign program ID by name similarity",
-        "functionCount": 4,
+        "functionCount": 2,
         "unboundFunctionIds": [
           "EX-05-GENERATOR-FN-01",
           "EX-05-GENERATOR-FN-02"
@@ -13518,7 +13518,7 @@
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
         "rule": "never assign program ID by name similarity",
-        "functionCount": 3,
+        "functionCount": 2,
         "unboundFunctionIds": [
           "EX-05-JOBS-FN-01",
           "EX-05-JOBS-FN-02"
@@ -14607,7 +14607,7 @@
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
         "rule": "never assign program ID by name similarity",
-        "functionCount": 5,
+        "functionCount": 3,
         "unboundFunctionIds": [
           "EX-06-UI-LIST-FN-01",
           "EX-06-UI-LIST-FN-02",
@@ -15105,7 +15105,7 @@
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
         "rule": "never assign program ID by name similarity",
-        "functionCount": 4,
+        "functionCount": 3,
         "unboundFunctionIds": [
           "EX-07-BINDINGS-LIST-FN-01",
           "EX-07-BINDINGS-LIST-FN-02",
@@ -15588,7 +15588,7 @@
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
         "rule": "never assign program ID by name similarity",
-        "functionCount": 5,
+        "functionCount": 3,
         "unboundFunctionIds": [
           "EX-08-CHARACTER-LIST-FN-01",
           "EX-08-CHARACTER-LIST-FN-02",
@@ -15991,7 +15991,9 @@
         }
       ],
       "historicalInternalFunctions": 96,
-      "retiredCount": 19
+      "retiredCount": 19,
+      "activeBindingCount": 77,
+      "screenCountsReconciled": 14
     },
     "mobileInteractionSpecification": "28/28 screens: touch targets, safe areas, font sizes, scrolling, focus, overflow and orientation rules defined; device acceptance pending",
     "navigationReferenceAudit": {
