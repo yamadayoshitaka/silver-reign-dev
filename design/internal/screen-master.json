@@ -1,0 +1,2643 @@
+{
+  "schemaVersion": 1,
+  "documentId": "INT-DESIGN-SCREEN-MASTER-V1",
+  "title": "SILVER REIGN 新DEV 画面内部設計・データ駆動台帳",
+  "status": "preliminary-design-test-data-only",
+  "approval": "pending",
+  "sourceOfTruth": {
+    "externalScreens": "design/screens.json",
+    "layouts": "design/screen-layouts.json",
+    "navigation": "design/navigation.json",
+    "fileInventory": "design/internal/asset-inventory.json",
+    "workLedger": "design/internal/work-items.json"
+  },
+  "idRules": {
+    "separator": "-",
+    "escapedHyphen": "--",
+    "externalScreenPrefix": "EX",
+    "internalScreenPrefix": "INT-SCR",
+    "uiIds": "外部設計UI IDを保持し内部イベント紐付けで参照",
+    "stableIds": true
+  },
+  "runtimeArchitecture": {
+    "screenRegistry": "ID→画面定義→ルート→UIコンポーネント",
+    "uiRenderer": "schema-driven",
+    "eventDispatcher": "UI ID + event ID → handler ID → program ID",
+    "storage": "共通CRUDとrevision、参照整合性、削除保護",
+    "environment": "testとproductionは同一スキーマ、保存先と公開ゲートを分離",
+    "gameScene": "2D保存revisionのみを正本として3D派生生成",
+    "noHardcoding": "画面・位置・サイズ・イベント・マスタ参照は登録データから解決"
+  },
+  "schemas": [
+    {
+      "id": "INT-SCHEMA-UI-COMPONENT",
+      "fields": [
+        "uiId",
+        "screenId",
+        "componentType",
+        "position",
+        "size",
+        "visible",
+        "enabled",
+        "eventBindingIds",
+        "revision"
+      ]
+    },
+    {
+      "id": "INT-SCHEMA-EVENT-BINDING",
+      "fields": [
+        "eventId",
+        "uiId",
+        "handlerId",
+        "programId",
+        "payloadSchemaId",
+        "permissionId"
+      ]
+    },
+    {
+      "id": "INT-SCHEMA-DATA-BINDING",
+      "fields": [
+        "screenId",
+        "masterId",
+        "instanceId",
+        "fieldPath",
+        "readWrite",
+        "version"
+      ]
+    }
+  ],
+  "testDataCatalog": {
+    "purpose": "既存データのテスト候補を列挙。実データ連携・登録済み判定は未検証",
+    "assetCount": 24,
+    "assets": [
+      {
+        "assetId": "FILE-009",
+        "path": "src/core/registry-crud.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-010",
+        "path": "src/core/registry-store.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-011",
+        "path": "src/core/inventory-integrity.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-024",
+        "path": "src/core/stage-store.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-026",
+        "path": "src/core/scene-render-plan.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-028",
+        "path": "src/viewer/render-scene-three.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-030",
+        "path": "src/viewer/load-saved-stage-scene.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-032",
+        "path": "src/viewer/browser-stage-viewer.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-034",
+        "path": "src/viewer/browser-stage-viewer-page.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-039",
+        "path": "src/ui/registry-form.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-041",
+        "path": "src/ui/registry-controller.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-043",
+        "path": "src/ui/registry-delete-panel.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-045",
+        "path": "src/ui/registry-management-page.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-047",
+        "path": "src/ui/browser-registry-store.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-050",
+        "path": "src/ui/registry-transfer.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-115",
+        "path": "src/core/dev2-erindor-import.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-116",
+        "path": "src/core/event-dispatcher.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-117",
+        "path": "src/core/terrain-layer1.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-118",
+        "path": "src/core/terrain-locomotion.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-119",
+        "path": "src/ui/atomic-gameplay-overlay.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-120",
+        "path": "src/ui/gameplay-controls.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-121",
+        "path": "src/viewer/walk3d-preview.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-132",
+        "path": "src/core/test-continent-bgm.mjs",
+        "kind": "code"
+      },
+      {
+        "assetId": "FILE-138",
+        "path": "src/viewer/registered-walk-character.mjs",
+        "kind": "code"
+      }
+    ]
+  },
+  "screens": [
+    {
+      "internalId": "INT-SCR-001",
+      "externalScreenId": "EX-00-MENU",
+      "name": "開発メニュー",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-001",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-00-MENU-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-001-SEC-01",
+            "title": "8機能の大きなメニューカード",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-001-SEC-02",
+            "title": "公開・テスト環境の区別",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-00-MENU-FN-01",
+          "handlerId": "INT-HANDLER-EX-00-MENU-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-00-MENU-FN-02",
+          "handlerId": "INT-HANDLER-EX-00-MENU-FN-02",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-001-EVT-01",
+          "uiId": "EX-00-MENU-UI-BTN-WORLD",
+          "eventId": "EX-00-MENU-UI-BTN-WORLD-EVT-CLICK",
+          "transitionId": "EX-00-MENU-NAV-EX-01-WORLD-LIST",
+          "nextScreenId": "EX-01-WORLD-LIST",
+          "handlerId": null,
+          "status": "unbound"
+        },
+        {
+          "eventBindingId": "INT-SCR-001-EVT-02",
+          "uiId": "EX-00-MENU-UI-BTN-OBJECTS",
+          "eventId": "EX-00-MENU-UI-BTN-OBJECTS-EVT-CLICK",
+          "transitionId": "EX-00-MENU-NAV-EX-02-OBJECT-LIST",
+          "nextScreenId": "EX-02-OBJECT-LIST",
+          "handlerId": null,
+          "status": "unbound"
+        },
+        {
+          "eventBindingId": "INT-SCR-001-EVT-03",
+          "uiId": "EX-00-MENU-UI-BTN-BUILDINGS",
+          "eventId": "EX-00-MENU-UI-BTN-BUILDINGS-EVT-CLICK",
+          "transitionId": "EX-00-MENU-NAV-EX-03-BUILDING-LIST",
+          "nextScreenId": "EX-03-BUILDING-LIST",
+          "handlerId": null,
+          "status": "unbound"
+        },
+        {
+          "eventBindingId": "INT-SCR-001-EVT-04",
+          "uiId": "EX-00-MENU-UI-BTN-AUDIO",
+          "eventId": "EX-00-MENU-UI-BTN-AUDIO-EVT-CLICK",
+          "transitionId": "EX-00-MENU-NAV-EX-04-AUDIO-LIST",
+          "nextScreenId": "EX-04-AUDIO-LIST",
+          "handlerId": null,
+          "status": "unbound"
+        },
+        {
+          "eventBindingId": "INT-SCR-001-EVT-05",
+          "uiId": "EX-00-MENU-UI-BTN-GENERATOR",
+          "eventId": "EX-00-MENU-UI-BTN-GENERATOR-EVT-CLICK",
+          "transitionId": "EX-00-MENU-NAV-EX-05-GENERATOR",
+          "nextScreenId": "EX-05-GENERATOR",
+          "handlerId": null,
+          "status": "unbound"
+        },
+        {
+          "eventBindingId": "INT-SCR-001-EVT-06",
+          "uiId": "EX-00-MENU-UI-BTN-UI",
+          "eventId": "EX-00-MENU-UI-BTN-UI-EVT-CLICK",
+          "transitionId": "EX-00-MENU-NAV-EX-06-UI-LIST",
+          "nextScreenId": "EX-06-UI-LIST",
+          "handlerId": null,
+          "status": "unbound"
+        },
+        {
+          "eventBindingId": "INT-SCR-001-EVT-07",
+          "uiId": "EX-00-MENU-UI-BTN-BINDINGS",
+          "eventId": "EX-00-MENU-UI-BTN-BINDINGS-EVT-CLICK",
+          "transitionId": "EX-00-MENU-NAV-EX-07-BINDINGS-LIST",
+          "nextScreenId": "EX-07-BINDINGS-LIST",
+          "handlerId": null,
+          "status": "unbound"
+        },
+        {
+          "eventBindingId": "INT-SCR-001-EVT-08",
+          "uiId": "EX-00-MENU-UI-BTN-CHARACTERS",
+          "eventId": "EX-00-MENU-UI-BTN-CHARACTERS-EVT-CLICK",
+          "transitionId": "EX-00-MENU-NAV-EX-08-CHARACTER-LIST",
+          "nextScreenId": "EX-08-CHARACTER-LIST",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-00-MENU-NAV-WORLD",
+        "EX-00-MENU-NAV-OBJECTS",
+        "EX-00-MENU-NAV-BUILDINGS",
+        "EX-00-MENU-NAV-AUDIO",
+        "EX-00-MENU-NAV-GENERATOR",
+        "EX-00-MENU-NAV-UI",
+        "EX-00-MENU-NAV-BINDINGS",
+        "EX-00-MENU-NAV-CHARACTERS"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-001"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-002",
+      "externalScreenId": "EX-01-WORLD-LIST",
+      "name": "世界一覧",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-002",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-01-WORLD-LIST-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-002-SEC-01",
+            "title": "検索・絞り込み",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-002-SEC-02",
+            "title": "一覧カード",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-002-SEC-03",
+            "title": "選択して詳細へ",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-01-WORLD-LIST-FN-01",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-LIST-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-WORLD-LIST-FN-02",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-LIST-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-WORLD-LIST-FN-03",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-LIST-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-002-EVT-01",
+          "uiId": "EX-01-WORLD-LIST-UI-BTN-OPEN",
+          "eventId": "EX-01-WORLD-LIST-UI-BTN-OPEN-EVT-CLICK",
+          "transitionId": "EX-01-WORLD-LIST-NAV-EX-01-WORLD-DETAIL",
+          "nextScreenId": "EX-01-WORLD-DETAIL",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-01-WORLD-LIST-NAV-OPEN"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-002"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-003",
+      "externalScreenId": "EX-01-WORLD-DETAIL",
+      "name": "世界詳細",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-003",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-01-WORLD-DETAIL-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-003-SEC-01",
+            "title": "選択項目の概要",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-003-SEC-02",
+            "title": "関連項目",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-003-SEC-03",
+            "title": "編集/次画面へ",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-01-WORLD-DETAIL-FN-01",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-DETAIL-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-WORLD-DETAIL-FN-02",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-DETAIL-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-WORLD-DETAIL-FN-03",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-DETAIL-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-003-EVT-01",
+          "uiId": "EX-01-WORLD-DETAIL-UI-BTN-EDIT",
+          "eventId": "EX-01-WORLD-DETAIL-UI-BTN-EDIT-EVT-CLICK",
+          "transitionId": "EX-01-WORLD-DETAIL-NAV-EX-01-WORLD-EDIT",
+          "nextScreenId": "EX-01-WORLD-EDIT",
+          "handlerId": null,
+          "status": "unbound"
+        },
+        {
+          "eventBindingId": "INT-SCR-003-EVT-02",
+          "uiId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS",
+          "eventId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS-EVT-CLICK",
+          "transitionId": "EX-01-WORLD-DETAIL-NAV-EX-01-CONTINENT-LIST",
+          "nextScreenId": "EX-01-CONTINENT-LIST",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-01-WORLD-DETAIL-NAV-EDIT",
+        "EX-01-WORLD-DETAIL-NAV-CONTINENTS"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-003"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-004",
+      "externalScreenId": "EX-01-WORLD-EDIT",
+      "name": "世界編集",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-004",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-01-WORLD-EDIT-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-004-SEC-01",
+            "title": "編集対象の概要",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-004-SEC-02",
+            "title": "編集フォーム",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-004-SEC-03",
+            "title": "変更差分と保存確認",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-01-WORLD-EDIT-FN-01",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-EDIT-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-WORLD-EDIT-FN-02",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-EDIT-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-WORLD-EDIT-FN-03",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-EDIT-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [],
+      "navigationEdges": [],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-004"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-005",
+      "externalScreenId": "EX-01-CONTINENT-LIST",
+      "name": "大陸一覧",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-005",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-01-CONTINENT-LIST-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-005-SEC-01",
+            "title": "検索・絞り込み",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-005-SEC-02",
+            "title": "一覧カード",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-005-SEC-03",
+            "title": "選択して詳細へ",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-01-CONTINENT-LIST-FN-01",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-LIST-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-CONTINENT-LIST-FN-02",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-LIST-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-CONTINENT-LIST-FN-03",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-LIST-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-005-EVT-01",
+          "uiId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN",
+          "eventId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN-EVT-CLICK",
+          "transitionId": "EX-01-CONTINENT-LIST-NAV-EX-01-CONTINENT-DETAIL",
+          "nextScreenId": "EX-01-CONTINENT-DETAIL",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-01-CONTINENT-LIST-NAV-OPEN"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-005"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-006",
+      "externalScreenId": "EX-01-CONTINENT-DETAIL",
+      "name": "大陸詳細",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-006",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-01-CONTINENT-DETAIL-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-006-SEC-01",
+            "title": "選択項目の概要",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-006-SEC-02",
+            "title": "関連項目",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-006-SEC-03",
+            "title": "編集/次画面へ",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-01-CONTINENT-DETAIL-FN-01",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-DETAIL-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-CONTINENT-DETAIL-FN-02",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-DETAIL-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-CONTINENT-DETAIL-FN-03",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-DETAIL-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-006-EVT-01",
+          "uiId": "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT",
+          "eventId": "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT-EVT-CLICK",
+          "transitionId": "EX-01-CONTINENT-DETAIL-NAV-EX-01-CONTINENT-EDIT",
+          "nextScreenId": "EX-01-CONTINENT-EDIT",
+          "handlerId": null,
+          "status": "unbound"
+        },
+        {
+          "eventBindingId": "INT-SCR-006-EVT-02",
+          "uiId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES",
+          "eventId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES-EVT-CLICK",
+          "transitionId": "EX-01-CONTINENT-DETAIL-NAV-EX-01-STAGE-LIST",
+          "nextScreenId": "EX-01-STAGE-LIST",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-01-CONTINENT-DETAIL-NAV-EDIT",
+        "EX-01-CONTINENT-DETAIL-NAV-STAGES"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-006"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-007",
+      "externalScreenId": "EX-01-CONTINENT-EDIT",
+      "name": "大陸編集",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-007",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-01-CONTINENT-EDIT-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-007-SEC-01",
+            "title": "編集対象の概要",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-007-SEC-02",
+            "title": "編集フォーム",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-007-SEC-03",
+            "title": "変更差分と保存確認",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-01-CONTINENT-EDIT-FN-01",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-EDIT-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-CONTINENT-EDIT-FN-02",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-EDIT-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-CONTINENT-EDIT-FN-03",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-EDIT-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [],
+      "navigationEdges": [],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-007"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-008",
+      "externalScreenId": "EX-01-STAGE-LIST",
+      "name": "ステージ一覧",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-008",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-01-STAGE-LIST-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-008-SEC-01",
+            "title": "検索・絞り込み",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-008-SEC-02",
+            "title": "一覧カード",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-008-SEC-03",
+            "title": "選択して詳細へ",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-01-STAGE-LIST-FN-01",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-LIST-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-STAGE-LIST-FN-02",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-LIST-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-STAGE-LIST-FN-03",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-LIST-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-008-EVT-01",
+          "uiId": "EX-01-STAGE-LIST-UI-BTN-OPEN",
+          "eventId": "EX-01-STAGE-LIST-UI-BTN-OPEN-EVT-CLICK",
+          "transitionId": "EX-01-STAGE-LIST-NAV-EX-01-STAGE-DETAIL",
+          "nextScreenId": "EX-01-STAGE-DETAIL",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-01-STAGE-LIST-NAV-OPEN"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-008"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-009",
+      "externalScreenId": "EX-01-STAGE-DETAIL",
+      "name": "ステージ詳細",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-009",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-01-STAGE-DETAIL-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-009-SEC-01",
+            "title": "選択項目の概要",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-009-SEC-02",
+            "title": "関連項目",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-009-SEC-03",
+            "title": "編集/次画面へ",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-01-STAGE-DETAIL-FN-01",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-DETAIL-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-STAGE-DETAIL-FN-02",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-DETAIL-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-STAGE-DETAIL-FN-03",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-DETAIL-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-009-EVT-01",
+          "uiId": "EX-01-STAGE-DETAIL-UI-BTN-EDIT",
+          "eventId": "EX-01-STAGE-DETAIL-UI-BTN-EDIT-EVT-CLICK",
+          "transitionId": "EX-01-STAGE-DETAIL-NAV-EX-01-STAGE-EDIT",
+          "nextScreenId": "EX-01-STAGE-EDIT",
+          "handlerId": null,
+          "status": "unbound"
+        },
+        {
+          "eventBindingId": "INT-SCR-009-EVT-02",
+          "uiId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D",
+          "eventId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D-EVT-CLICK",
+          "transitionId": "EX-01-STAGE-DETAIL-NAV-EX-01-MAP2D-EDIT",
+          "nextScreenId": "EX-01-MAP2D-EDIT",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-01-STAGE-DETAIL-NAV-EDIT",
+        "EX-01-STAGE-DETAIL-NAV-MAP2D"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-009"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-010",
+      "externalScreenId": "EX-01-STAGE-EDIT",
+      "name": "ステージ編集",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-010",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-01-STAGE-EDIT-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-010-SEC-01",
+            "title": "編集対象の概要",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-010-SEC-02",
+            "title": "編集フォーム",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-010-SEC-03",
+            "title": "変更差分と保存確認",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-01-STAGE-EDIT-FN-01",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-EDIT-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-STAGE-EDIT-FN-02",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-EDIT-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-STAGE-EDIT-FN-03",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-EDIT-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [],
+      "navigationEdges": [],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-010"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-011",
+      "externalScreenId": "EX-01-MAP2D-EDIT",
+      "name": "2D区画編集",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-011",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-01-MAP2D-EDIT-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-011-SEC-01",
+            "title": "800区画マップ",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-011-SEC-02",
+            "title": "区画選択",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-011-SEC-03",
+            "title": "登録済みベース・オブジェクト配置",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-011-SEC-04",
+            "title": "配置座標・回転・標高",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-011-SEC-05",
+            "title": "保存と変更履歴",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-011-SEC-06",
+            "title": "保存済みデータから3Dへ",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-01-MAP2D-EDIT-FN-01",
+          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-MAP2D-EDIT-FN-02",
+          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-MAP2D-EDIT-FN-03",
+          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-03",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-MAP2D-EDIT-FN-04",
+          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-04",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-MAP2D-EDIT-FN-05",
+          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-05",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-MAP2D-EDIT-FN-06",
+          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-06",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-011-EVT-01",
+          "uiId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW",
+          "eventId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW-EVT-CLICK",
+          "transitionId": "EX-01-MAP2D-EDIT-NAV-EX-01-MAP3D-PREVIEW",
+          "nextScreenId": "EX-01-MAP3D-PREVIEW",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-01-MAP2D-EDIT-NAV-PREVIEW"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-011"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-012",
+      "externalScreenId": "EX-01-MAP3D-PREVIEW",
+      "name": "3Dプレビュー",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-012",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-01-MAP3D-PREVIEW-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-012-SEC-01",
+            "title": "3D描画キャンバス",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-012-SEC-02",
+            "title": "HP・レーダー・左スティック・攻撃",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-012-SEC-03",
+            "title": "読み込んだ2D保存版表示",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-012-SEC-04",
+            "title": "描画・音源・物理状態",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-01-MAP3D-PREVIEW-FN-01",
+          "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-MAP3D-PREVIEW-FN-02",
+          "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-MAP3D-PREVIEW-FN-03",
+          "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FN-03",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-01-MAP3D-PREVIEW-FN-04",
+          "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FN-04",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [],
+      "navigationEdges": [],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-012"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-013",
+      "externalScreenId": "EX-02-OBJECT-LIST",
+      "name": "オブジェクト一覧",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-013",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-02-OBJECT-LIST-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-013-SEC-01",
+            "title": "ベース/オブジェクト/ASSY/人物のカテゴリ",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-013-SEC-02",
+            "title": "画像付き素材カード",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-013-SEC-03",
+            "title": "検索・品質状態・配置可否",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-02-OBJECT-LIST-FN-01",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-LIST-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-02-OBJECT-LIST-FN-02",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-LIST-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-02-OBJECT-LIST-FN-03",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-LIST-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-013-EVT-01",
+          "uiId": "EX-02-OBJECT-LIST-UI-BTN-OPEN",
+          "eventId": "EX-02-OBJECT-LIST-UI-BTN-OPEN-EVT-CLICK",
+          "transitionId": "EX-02-OBJECT-LIST-NAV-EX-02-OBJECT-DETAIL",
+          "nextScreenId": "EX-02-OBJECT-DETAIL",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-02-OBJECT-LIST-NAV-OPEN"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-013"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-014",
+      "externalScreenId": "EX-02-OBJECT-DETAIL",
+      "name": "オブジェクト詳細",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-014",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-02-OBJECT-DETAIL-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-014-SEC-01",
+            "title": "3Dプレビュー",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-014-SEC-02",
+            "title": "第1層形状・第2層PBR・第3層構成",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-014-SEC-03",
+            "title": "動作・音源・物理の参照",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-014-SEC-04",
+            "title": "品質・承認状態",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-02-OBJECT-DETAIL-FN-01",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-02-OBJECT-DETAIL-FN-02",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-02-OBJECT-DETAIL-FN-03",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FN-03",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-02-OBJECT-DETAIL-FN-04",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FN-04",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-014-EVT-01",
+          "uiId": "EX-02-OBJECT-DETAIL-UI-BTN-EDIT",
+          "eventId": "EX-02-OBJECT-DETAIL-UI-BTN-EDIT-EVT-CLICK",
+          "transitionId": "EX-02-OBJECT-DETAIL-NAV-EX-02-OBJECT-EDIT",
+          "nextScreenId": "EX-02-OBJECT-EDIT",
+          "handlerId": null,
+          "status": "unbound"
+        },
+        {
+          "eventBindingId": "INT-SCR-014-EVT-02",
+          "uiId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS",
+          "eventId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS-EVT-CLICK",
+          "transitionId": "EX-02-OBJECT-DETAIL-NAV-EX-02-PARTS",
+          "nextScreenId": "EX-02-PARTS",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-02-OBJECT-DETAIL-NAV-EDIT",
+        "EX-02-OBJECT-DETAIL-NAV-PARTS"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-014"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-015",
+      "externalScreenId": "EX-02-OBJECT-EDIT",
+      "name": "オブジェクト編集",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-015",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-02-OBJECT-EDIT-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-015-SEC-01",
+            "title": "登録済みマスタ選択",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-015-SEC-02",
+            "title": "名称・分類・参照ID",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-015-SEC-03",
+            "title": "依存確認",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-015-SEC-04",
+            "title": "保存・削除前の参照保護",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-02-OBJECT-EDIT-FN-01",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-02-OBJECT-EDIT-FN-02",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-02-OBJECT-EDIT-FN-03",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FN-03",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-02-OBJECT-EDIT-FN-04",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FN-04",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [],
+      "navigationEdges": [],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-015"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-016",
+      "externalScreenId": "EX-02-PARTS",
+      "name": "部品構成",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-016",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-02-PARTS-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-016-SEC-01",
+            "title": "部品ツリー",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-016-SEC-02",
+            "title": "各部品の材質・質量・コライダー",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-016-SEC-03",
+            "title": "アクション・音源割り当て",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-02-PARTS-FN-01",
+          "handlerId": "INT-HANDLER-EX-02-PARTS-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-02-PARTS-FN-02",
+          "handlerId": "INT-HANDLER-EX-02-PARTS-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-02-PARTS-FN-03",
+          "handlerId": "INT-HANDLER-EX-02-PARTS-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [],
+      "navigationEdges": [],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-016"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-017",
+      "externalScreenId": "EX-03-BUILDING-LIST",
+      "name": "建造物一覧",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-017",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-03-BUILDING-LIST-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-017-SEC-01",
+            "title": "建造物カード",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-017-SEC-02",
+            "title": "検索・品質状態",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-017-SEC-03",
+            "title": "編集へ",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-03-BUILDING-LIST-FN-01",
+          "handlerId": "INT-HANDLER-EX-03-BUILDING-LIST-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-03-BUILDING-LIST-FN-02",
+          "handlerId": "INT-HANDLER-EX-03-BUILDING-LIST-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-03-BUILDING-LIST-FN-03",
+          "handlerId": "INT-HANDLER-EX-03-BUILDING-LIST-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-017-EVT-01",
+          "uiId": "EX-03-BUILDING-LIST-UI-BTN-EDIT",
+          "eventId": "EX-03-BUILDING-LIST-UI-BTN-EDIT-EVT-CLICK",
+          "transitionId": "EX-03-BUILDING-LIST-NAV-EX-03-BUILDING-EDIT",
+          "nextScreenId": "EX-03-BUILDING-EDIT",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-03-BUILDING-LIST-NAV-EDIT"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-017"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-018",
+      "externalScreenId": "EX-03-BUILDING-EDIT",
+      "name": "建造物編集",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-018",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-03-BUILDING-EDIT-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-018-SEC-01",
+            "title": "3Dプレビュー",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-018-SEC-02",
+            "title": "部品構成",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-018-SEC-03",
+            "title": "材質・物理・配置条件",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-03-BUILDING-EDIT-FN-01",
+          "handlerId": "INT-HANDLER-EX-03-BUILDING-EDIT-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-03-BUILDING-EDIT-FN-02",
+          "handlerId": "INT-HANDLER-EX-03-BUILDING-EDIT-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-03-BUILDING-EDIT-FN-03",
+          "handlerId": "INT-HANDLER-EX-03-BUILDING-EDIT-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-018-EVT-01",
+          "uiId": "EX-03-BUILDING-EDIT-UI-BTN-ASSY",
+          "eventId": "EX-03-BUILDING-EDIT-UI-BTN-ASSY-EVT-CLICK",
+          "transitionId": "EX-03-BUILDING-EDIT-NAV-EX-03-ASSY-EDIT",
+          "nextScreenId": "EX-03-ASSY-EDIT",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-03-BUILDING-EDIT-NAV-ASSY"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-018"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-019",
+      "externalScreenId": "EX-03-ASSY-EDIT",
+      "name": "ASSY構成編集",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-019",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-03-ASSY-EDIT-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-019-SEC-01",
+            "title": "ASSY階層ツリー",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-019-SEC-02",
+            "title": "部品追加・削除",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-019-SEC-03",
+            "title": "質量・接続・干渉検証",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-03-ASSY-EDIT-FN-01",
+          "handlerId": "INT-HANDLER-EX-03-ASSY-EDIT-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-03-ASSY-EDIT-FN-02",
+          "handlerId": "INT-HANDLER-EX-03-ASSY-EDIT-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-03-ASSY-EDIT-FN-03",
+          "handlerId": "INT-HANDLER-EX-03-ASSY-EDIT-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [],
+      "navigationEdges": [],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-019"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-020",
+      "externalScreenId": "EX-04-AUDIO-LIST",
+      "name": "音源一覧",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-020",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-04-AUDIO-LIST-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-020-SEC-01",
+            "title": "BGM/効果音/環境音タブ",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-020-SEC-02",
+            "title": "音源カード",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-020-SEC-03",
+            "title": "試聴・検索・ライセンス",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-04-AUDIO-LIST-FN-01",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-LIST-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-04-AUDIO-LIST-FN-02",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-LIST-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-04-AUDIO-LIST-FN-03",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-LIST-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-020-EVT-01",
+          "uiId": "EX-04-AUDIO-LIST-UI-BTN-OPEN",
+          "eventId": "EX-04-AUDIO-LIST-UI-BTN-OPEN-EVT-CLICK",
+          "transitionId": "EX-04-AUDIO-LIST-NAV-EX-04-AUDIO-DETAIL",
+          "nextScreenId": "EX-04-AUDIO-DETAIL",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-04-AUDIO-LIST-NAV-OPEN"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-020"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-021",
+      "externalScreenId": "EX-04-AUDIO-DETAIL",
+      "name": "音源詳細",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-021",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-04-AUDIO-DETAIL-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-021-SEC-01",
+            "title": "試聴",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-021-SEC-02",
+            "title": "音源メタデータ",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-021-SEC-03",
+            "title": "ライセンス",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-021-SEC-04",
+            "title": "使用箇所",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-04-AUDIO-DETAIL-FN-01",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-04-AUDIO-DETAIL-FN-02",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-04-AUDIO-DETAIL-FN-03",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-03",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-04-AUDIO-DETAIL-FN-04",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-04",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-021-EVT-01",
+          "uiId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND",
+          "eventId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND-EVT-CLICK",
+          "transitionId": "EX-04-AUDIO-DETAIL-NAV-EX-04-AUDIO-BIND",
+          "nextScreenId": "EX-04-AUDIO-BIND",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-04-AUDIO-DETAIL-NAV-BIND"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-021"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-022",
+      "externalScreenId": "EX-04-AUDIO-BIND",
+      "name": "音源紐付け",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-022",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-04-AUDIO-BIND-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-022-SEC-01",
+            "title": "対象エリア/建造物/イベント選択",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-022-SEC-02",
+            "title": "音源選択",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-022-SEC-03",
+            "title": "紐付け検証",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-04-AUDIO-BIND-FN-01",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-BIND-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-04-AUDIO-BIND-FN-02",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-BIND-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-04-AUDIO-BIND-FN-03",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-BIND-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [],
+      "navigationEdges": [],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-022"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-023",
+      "externalScreenId": "EX-05-GENERATOR",
+      "name": "生成設定",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-023",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-05-GENERATOR-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-023-SEC-01",
+            "title": "生成対象選択",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-023-SEC-02",
+            "title": "第1層/第2層/第3層設定",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-023-SEC-03",
+            "title": "品質・最適化条件",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-023-SEC-04",
+            "title": "実行前確認",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-05-GENERATOR-FN-01",
+          "handlerId": "INT-HANDLER-EX-05-GENERATOR-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-05-GENERATOR-FN-02",
+          "handlerId": "INT-HANDLER-EX-05-GENERATOR-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-05-GENERATOR-FN-03",
+          "handlerId": "INT-HANDLER-EX-05-GENERATOR-FN-03",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-05-GENERATOR-FN-04",
+          "handlerId": "INT-HANDLER-EX-05-GENERATOR-FN-04",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-023-EVT-01",
+          "uiId": "EX-05-GENERATOR-UI-BTN-JOBS",
+          "eventId": "EX-05-GENERATOR-UI-BTN-JOBS-EVT-CLICK",
+          "transitionId": "EX-05-GENERATOR-NAV-EX-05-JOBS",
+          "nextScreenId": "EX-05-JOBS",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-05-GENERATOR-NAV-JOBS"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-023"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-024",
+      "externalScreenId": "EX-05-JOBS",
+      "name": "生成ジョブ一覧",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-024",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-05-JOBS-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-024-SEC-01",
+            "title": "生成ジョブ一覧",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-024-SEC-02",
+            "title": "実行状態・ログ",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-024-SEC-03",
+            "title": "再実行",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-05-JOBS-FN-01",
+          "handlerId": "INT-HANDLER-EX-05-JOBS-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-05-JOBS-FN-02",
+          "handlerId": "INT-HANDLER-EX-05-JOBS-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-05-JOBS-FN-03",
+          "handlerId": "INT-HANDLER-EX-05-JOBS-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [
+        {
+          "eventBindingId": "INT-SCR-024-EVT-01",
+          "uiId": "EX-05-JOBS-UI-BTN-QUALITY",
+          "eventId": "EX-05-JOBS-UI-BTN-QUALITY-EVT-CLICK",
+          "transitionId": "EX-05-JOBS-NAV-EX-05-QUALITY",
+          "nextScreenId": "EX-05-QUALITY",
+          "handlerId": null,
+          "status": "unbound"
+        }
+      ],
+      "navigationEdges": [
+        "EX-05-JOBS-NAV-QUALITY"
+      ],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-024"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-025",
+      "externalScreenId": "EX-05-QUALITY",
+      "name": "品質検証",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-025",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-05-QUALITY-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-025-SEC-01",
+            "title": "モデルプレビュー",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-025-SEC-02",
+            "title": "品質ゲート",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-025-SEC-03",
+            "title": "ポリゴン・LOD・テクスチャ・ライセンス",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-05-QUALITY-FN-01",
+          "handlerId": "INT-HANDLER-EX-05-QUALITY-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-05-QUALITY-FN-02",
+          "handlerId": "INT-HANDLER-EX-05-QUALITY-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-05-QUALITY-FN-03",
+          "handlerId": "INT-HANDLER-EX-05-QUALITY-FN-03",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [],
+      "navigationEdges": [],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-025"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-026",
+      "externalScreenId": "EX-06-UI-LIST",
+      "name": "UI管理",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-026",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-06-UI-LIST-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-026-SEC-01",
+            "title": "画面一覧",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-026-SEC-02",
+            "title": "UI部品配置プレビュー",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-026-SEC-03",
+            "title": "位置・大きさ・表示条件",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-026-SEC-04",
+            "title": "UI ID・イベント紐付け",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-026-SEC-05",
+            "title": "端末サイズ別プレビュー",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-06-UI-LIST-FN-01",
+          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-06-UI-LIST-FN-02",
+          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-06-UI-LIST-FN-03",
+          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-03",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-06-UI-LIST-FN-04",
+          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-04",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-06-UI-LIST-FN-05",
+          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-05",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [],
+      "navigationEdges": [],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-026"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-027",
+      "externalScreenId": "EX-07-BINDINGS-LIST",
+      "name": "割り当て管理",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-027",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-07-BINDINGS-LIST-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-027-SEC-01",
+            "title": "対象選択：UI/キャラ/ステージ/オブジェクト",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-027-SEC-02",
+            "title": "イベント→プログラム→アクションの対応表",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-027-SEC-03",
+            "title": "モーション・BGM・効果音紐付け",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-027-SEC-04",
+            "title": "参照整合性・未割当・循環依存チェック",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-07-BINDINGS-LIST-FN-01",
+          "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-07-BINDINGS-LIST-FN-02",
+          "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-07-BINDINGS-LIST-FN-03",
+          "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FN-03",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-07-BINDINGS-LIST-FN-04",
+          "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FN-04",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [],
+      "navigationEdges": [],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-027"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    },
+    {
+      "internalId": "INT-SCR-028",
+      "externalScreenId": "EX-08-CHARACTER-LIST",
+      "name": "キャラクター管理",
+      "implementationStatus": "planned",
+      "approval": "pending",
+      "route": {
+        "routeId": "INT-ROUTE-028",
+        "path": null,
+        "source": "screen-registry",
+        "hardcoded": false
+      },
+      "layout": {
+        "layoutId": "EX-08-CHARACTER-LIST-LAYOUT",
+        "sections": [
+          {
+            "sectionId": "INT-SCR-028-SEC-01",
+            "title": "人物カードと3Dプレビュー",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-028-SEC-02",
+            "title": "骨格・スキニング互換性",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-028-SEC-03",
+            "title": "待機/歩行/攻撃/泳ぎモーション一覧",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-028-SEC-04",
+            "title": "アクション・音源割り当て",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          },
+          {
+            "sectionId": "INT-SCR-028-SEC-05",
+            "title": "検証用と正式承認の区別",
+            "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
+            "state": "planned"
+          }
+        ]
+      },
+      "functions": [
+        {
+          "externalFunctionId": "EX-08-CHARACTER-LIST-FN-01",
+          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-01",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-08-CHARACTER-LIST-FN-02",
+          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-02",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-08-CHARACTER-LIST-FN-03",
+          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-03",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-08-CHARACTER-LIST-FN-04",
+          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-04",
+          "programId": null,
+          "status": "unbound"
+        },
+        {
+          "externalFunctionId": "EX-08-CHARACTER-LIST-FN-05",
+          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-05",
+          "programId": null,
+          "status": "unbound"
+        }
+      ],
+      "events": [],
+      "navigationEdges": [],
+      "dataBindings": [],
+      "testIds": [
+        "TEST-INT-SCR-028"
+      ],
+      "acceptance": [
+        "UI ID・イベントID・ハンドラIDの参照整合性",
+        "登録済みデータのみ読み込み、未登録は未登録表示",
+        "保存・削除は共通CRUDと参照保護を経由",
+        "独立画面遷移と戻り先の自動テスト"
+      ],
+      "unresolved": [
+        "実装パス・プログラムID・データマスタの割当は未確定"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "not-run",
+    "checks": [
+      "28画面ID一意",
+      "外部画面・遷移ID参照",
+      "既存実ファイル存在とSHA",
+      "テスト用データマスタの参照整合性",
+      "イベント・プログラム紐付け",
+      "画面ごとのCRUD/権限/保存",
+      "CI成功"
+    ]
+  }
+}
