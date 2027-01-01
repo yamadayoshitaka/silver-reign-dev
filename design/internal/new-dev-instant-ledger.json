@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 10,
+  "completedChildren": 11,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -3369,8 +3369,26 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "0704ecf8190d6161d86636e1e12e93aeabb423a2",
+          "changedFiles": [
+            "tests/dev2-world-runtime.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53144052614,
+          "ciCommit": "0704ecf8190d6161d86636e1e12e93aeabb423a2",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/dev2-world-runtime-profile.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "All registered seasons, weather and times tested for stars, moon, sun vector, ambient/sun light, fog and cloud bounds; Core and Android CI success."
+        }
+      ],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
       ]
