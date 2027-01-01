@@ -3296,8 +3296,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "2fc067db0ed616f99a4f4edb27916b625e56dee0",
-      "contentLength": 2103,
+      "blobSha": "1e59caa4f8dd6811a12a0f3b3db265b520080f98",
+      "contentLength": 2279,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -18971,7 +18971,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/migration-import-contract.test.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18990,11 +18990,18 @@
           "previousBlobSha": "70b5258db1943504f8ec2c1f31fab54013e0671e",
           "blobSha": "2fc067db0ed616f99a4f4edb27916b625e56dee0",
           "note": "Accepted migration import contract and added read-only delta planner"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "2fc067db0ed616f99a4f4edb27916b625e56dee0",
+          "blobSha": "1e59caa4f8dd6811a12a0f3b3db265b520080f98",
+          "note": "Fix failed migration CI regression expected deletion classification"
         }
       ],
-      "blobSha": "2fc067db0ed616f99a4f4edb27916b625e56dee0",
+      "blobSha": "1e59caa4f8dd6811a12a0f3b3db265b520080f98",
       "contentMetadata": {
-        "contentLength": 2103
+        "contentLength": 2279
       }
     },
     {
