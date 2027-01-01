@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-12-ASSET-MANAGEMENT-STUDIO",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "left": "asset types and registered asset list",
+    "right": "asset preview and reference inspection",
+    "bottom": "asset ID, version, actual file path, hash, reference relationships, quality status and CRUD"
+  },
+  "assetTypes": [
+    "GLB",
+    "image",
+    "audio",
+    "motion"
+  ],
+  "rules": [
+    "actual file path, content hash and version required for registration",
+    "immutable stable asset IDs",
+    "registered master and instance references tracked",
+    "referenced assets cannot be deleted without explicit dependency-safe resolution",
+    "preview mock uses sample data; no actual file registration"
+  ]
+}
