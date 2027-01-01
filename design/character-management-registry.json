@@ -5,7 +5,7 @@
   "records": [
     {
       "id": "CHAR-P245-DOCKED-DEV",
-      "name": "P245頭部移植剣士（開発検証）",
+      "name": "P245頭部＋剣士ボディ結合モデル",
       "kind": "character",
       "qualityStatus": "test-only",
       "approvalStatus": "pending-visual-and-rights-review",
@@ -19,10 +19,12 @@
       "sourceProfilePath": "design/p245-dev-viewer-character.json",
       "buildScriptPath": "scripts/build-p245-docking-candidate.py",
       "optimizationScriptPath": "scripts/optimize-p245-dev.mjs",
-      "modelAssetPath": "candidate-inspection/P245_DOCKED_DEV.glb.gz",
-      "artifactSource": "p245-dev-viewer CI artifact (generated, not committed binary)",
-      "assembly": "Remove old body's face geometry; retain trimmed neck with original skin weights; attach P245 head to body head joint; preserve skeletal clips.",
-      "version": 1
+      "modelAssetPath": "candidate-inspection/P245_SWORDSWOMAN_MERGED.glb",
+      "artifactSource": "p245-dev-viewer-review GitHub Actions artifact (generated only after Blender gate; not persistent storage)",
+      "assembly": "P245 head and skinned swordfighter body with Blender neck-transition mesh; verify exported GLB and animations before approval.",
+      "version": 2,
+      "blenderMergeScriptPath": "scripts/blender-p245-neck-merge.py",
+      "registrationStatus": "registered-candidate-awaiting-blender-artifact-verification"
     }
   ],
   "references": {
@@ -32,6 +34,7 @@
   "restrictions": [
     "Do not use as an approved production character.",
     "GLB is a CI-generated artifact; this record does not imply persistent binary storage.",
-    "Do not modify original body, P245 face, DEV2, or mannequin assets."
+    "Do not modify original body, P245 face, DEV2, or mannequin assets.",
+    "Development-only viewer is scheduled for retirement; character registry is the target management entry."
   ]
 }
