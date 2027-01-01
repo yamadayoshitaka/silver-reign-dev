@@ -69,3 +69,23 @@ test('retired IDs are absent from active binding policies and active function au
   for(const item of screen.functionContractAudit??[]) assert.ok(!retired.has(item.internalFunctionId),item.internalFunctionId);
  }
 });
+
+test('external function IDs are unique, declared, and never equal to retired placeholders',()=>{
+ const retired=new Set(internal.retiredFunctionIds.items.map(x=>x.id));
+ const allContracts=catalog.items.flatMap(x=>x.functionContracts.map(c=>({screenId:x.screenId,...c})));
+ const externalIds=allContracts.map(x=>x.functionId);
+ assert.equal(new Set(externalIds).size,externalIds.length);
+ assert.equal(externalIds.length,87);
+ assert.equal(internal.screens.reduce((n,x)=>n+x.functions.length,0),77);
+ for(const c of allContracts){assert.ok(c.screenId && c.operation && c.specId);assert.ok(!retired.has(c.functionId));}
+ for(const screen of internal.screens){
+  const local=new Set(allContracts.filter(c=>c.screenId===screen.externalScreenId).map(c=>c.functionId));
+  for(const fn of screen.functions){
+   assert.ok(local.has(fn.catalogFunctionId),fn.externalFunctionId);
+   assert.ok(!retired.has(fn.externalFunctionId));
+   assert.equal(fn.programId,null);
+  }
+ }
+ assert.equal(internal.verification.functionCatalogCrosswalk.totalInternalFunctions,77);
+ assert.equal(internal.verification.functionCatalogCrosswalk.retiredCount,19);
+});
