@@ -285,7 +285,7 @@ export async function loadRegisteredWalkCharacter({
         mixer.update(dt);
         // Update visual pivot only. Never modify authoritative capsule or saved revision.
         modelPivot.position.y=restingPivotY;groundCorrectionM=0;groundReport=null;
-        if(support&&state.grounded&&support.motionIds.includes(extraClips.get(externalClip)?.master.id)){
+        if(support&&state.groundPoseSupportActive===true&&state.grounded&&support.motionIds.includes(extraClips.get(externalClip)?.master.id)){
           root.updateMatrixWorld(true);
           const report=measureSkinnedGroundClearance({meshes:supportMeshes,vector:new THREE.Vector3(),sampleGroundY});
           const supportY=sampleGroundY(state.x,state.z);
