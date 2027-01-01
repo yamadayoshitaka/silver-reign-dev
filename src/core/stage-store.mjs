@@ -72,7 +72,7 @@ export async function validatePrefetchedStageMovement(path,ticket,{targetX,targe
  if(Math.abs(targetX-ticket.focus.x)>ticket.focus.radius||Math.abs(targetZ-ticket.focus.z)>ticket.focus.radius)throw Error('Movement outside prefetched region');
  const saved=await withFileLock(resolve(path),()=>loadSavedStage(path));
  if(!saved||saved.stageId!==ticket.stageId||saved.revision!==ticket.sourceRevision)throw Error('Stale movement prefetch');
- const match=Array.isArray(ticket.cells)&&ticket.cells.some(c=>c.x===targetX&&c.z===targetZ&&typeof c.baseId==='string'&&saved.cells?.some(v=>v.x===c.x&&v.z===c.z&&v.baseId===c.baseId));
+ const match=Array.isArray(ticket.cells)&&ticket.cells.some(c=>c.x===targetX&&c.z===targetZ&&typeof c.masterId==='string'&&saved.cells?.some(v=>v.x===c.x&&v.z===c.z&&v.baseId===c.masterId));
  if(!match)throw Error('Movement target not covered by saved terrain prefetch');
  return {stageId:saved.stageId,sourceRevision:saved.revision,targetX,targetZ,authorized:true};
 }

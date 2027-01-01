@@ -273,14 +273,14 @@
     },
     {
       "path": "src/core/stage-store.mjs",
-      "blobSha": "fd315917f042e1167b8b901ead6774c0ea9e56b2",
+      "blobSha": "a0ab4253bfa6e5e120df5bb069a88fe6b990b15e",
       "exists": true,
       "kind": "code",
       "references": [
         "prototype/data-driven/stage-core.mjs"
       ],
       "verifiedBy": "exact GitHub blob SHA",
-      "contentLength": 4973
+      "contentLength": 4977
     },
     {
       "path": "tests/stage-store.test.mjs",
@@ -3428,8 +3428,8 @@
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json"
       ],
-      "blobSha": "c85c4283b6f2a724e7955251122183a524a033b9",
-      "contentLength": 8757,
+      "blobSha": "021b9868066c851ac406e5b64e20b0c6820286a2",
+      "contentLength": 8804,
       "verifiedBy": "exact GitHub blob SHA"
     },
     {
@@ -5061,7 +5061,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/stage-store.mjs",
       "exists": true,
-      "blobSha": "fd315917f042e1167b8b901ead6774c0ea9e56b2",
+      "blobSha": "a0ab4253bfa6e5e120df5bb069a88fe6b990b15e",
       "version": 6,
       "dependencies": [
         {
@@ -5093,7 +5093,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4973
+        "contentLength": 4977
       },
       "changeHistory": [
         {
@@ -20978,9 +20978,9 @@
           "note": "Atomic registered placement collider replacement and runtime audio volume updates"
         }
       ],
-      "blobSha": "c85c4283b6f2a724e7955251122183a524a033b9",
+      "blobSha": "021b9868066c851ac406e5b64e20b0c6820286a2",
       "contentMetadata": {
-        "contentLength": 8757
+        "contentLength": 8804
       }
     },
     {
