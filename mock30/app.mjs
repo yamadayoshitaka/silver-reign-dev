@@ -12,6 +12,17 @@ const catalog=fixtureMode?null:buildErindorCatalog(Object.fromEntries(await Prom
  audioManifest:'../data/migration/dev2-character-audio/source-manifest.json',dockingCandidate:'../data/migration/dev2-character-audio/p245-docking-candidate-manifest.json',runtime:'../design/walk3d-runtime-masters.json'
 }).map(async ([key,path])=>[key,await json(path)]))));
 const catalogData=catalog?Object.fromEntries(Object.keys(master.records).map(k=>[k,catalog.data[k]||[]])):fixtures;
+// Character management reads the actual character registry, not a hard-coded mock entry.
+if(!fixtureMode){
+ const characterRegistry=await json('../design/character-management-registry.json');
+ catalogData.character=(characterRegistry.records||[]).map(record=>({
+  characterId:record.id,name:record.name,version:record.version||1,environment:'test',
+  rigId:'P245-BODY-RIG',actionIds:record.motionIds||[],modelAssetId:record.modelAssetId,
+  modelAssetPath:record.modelAssetPath,qualityStatus:record.qualityStatus,
+  approvalStatus:record.approvalStatus,formalPlacementAllowed:record.formalPlacementAllowed,
+  artifactSource:record.artifactSource
+ }));
+}
 // The canonical data preview has its own test-only registry. Never reuse a synthetic-fixture save.
 const store=createMockStore(master,schema,catalogData,fixtureMode?localStorage:undefined),byId=new Map(master.screens.map(s=>[s.screenId,s])),byUi=new Map(master.components.map(x=>[x.id,x])),byEvent=new Map(master.events.map(e=>[e.id,e]));
 const app=document.querySelector('#app'),home=roster.screens[0].id;
