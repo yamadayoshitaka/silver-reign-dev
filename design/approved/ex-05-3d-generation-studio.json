@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-05-3D-GENERATION-STUDIO",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "left": "registered target master, quality, LOD toggle, generation and validation actions",
+    "right": "GLB preview, generation state, mesh/material/LOD/performance summary, register result"
+  },
+  "rules": [
+    "generation, optimization, validation each bound to program IDs",
+    "only successful quality-approved GLBs can be registered",
+    "GLB registration must record actual path, hash, version, dependencies",
+    "UI data-driven; no unregistered object rendering",
+    "preview illustration is not a generated GLB"
+  ],
+  "actions": [
+    "generate",
+    "validate",
+    "register"
+  ]
+}
