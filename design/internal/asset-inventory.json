@@ -736,7 +736,7 @@
     },
     {
       "path": "design/external.json",
-      "blobSha": "4daa2e80a558d5516664571ffdff700928b6e432",
+      "blobSha": "0f63e1f52a877afcfa6059718ddbe5b5a62697f0",
       "exists": true,
       "kind": "json",
       "references": [],
@@ -1510,7 +1510,7 @@
     },
     {
       "path": "design/screen-layouts.json",
-      "blobSha": "af40ff4fcb4cce5c6bad0299551ed0574b17dde1",
+      "blobSha": "65c2866894a54b6cec75847d7d55aabdbead1f95",
       "exists": true,
       "kind": "design",
       "references": [],
@@ -4297,7 +4297,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/external.json",
       "exists": true,
-      "blobSha": "4daa2e80a558d5516664571ffdff700928b6e432",
+      "blobSha": "0f63e1f52a877afcfa6059718ddbe5b5a62697f0",
       "version": 1,
       "dependencies": [],
       "dependents": [],
@@ -8135,7 +8135,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/screen-layouts.json",
       "exists": true,
-      "blobSha": "af40ff4fcb4cce5c6bad0299551ed0574b17dde1",
+      "blobSha": "65c2866894a54b6cec75847d7d55aabdbead1f95",
       "version": 1,
       "dependencies": [
         "design/screens.json",
