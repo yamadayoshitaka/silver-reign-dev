@@ -529,6 +529,30 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 2,
+        "unboundFunctionIds": [
+          "EX-00-MENU-FN-01",
+          "EX-00-MENU-FN-02"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-001-EVT-01",
+          "INT-SCR-001-EVT-02",
+          "INT-SCR-001-EVT-03",
+          "INT-SCR-001-EVT-04",
+          "INT-SCR-001-EVT-05",
+          "INT-SCR-001-EVT-06",
+          "INT-SCR-001-EVT-07",
+          "INT-SCR-001-EVT-08"
+        ]
       }
     },
     {
@@ -782,6 +806,24 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-01-WORLD-LIST-FN-01",
+          "EX-01-WORLD-LIST-FN-02",
+          "EX-01-WORLD-LIST-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-002-EVT-01"
+        ]
       }
     },
     {
@@ -1050,6 +1092,25 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-01-WORLD-DETAIL-FN-01",
+          "EX-01-WORLD-DETAIL-FN-02",
+          "EX-01-WORLD-DETAIL-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-003-EVT-01",
+          "INT-SCR-003-EVT-02"
+        ]
       }
     },
     {
@@ -1285,6 +1346,22 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-01-WORLD-EDIT-FN-01",
+          "EX-01-WORLD-EDIT-FN-02",
+          "EX-01-WORLD-EDIT-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "bound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": []
       }
     },
     {
@@ -1538,6 +1615,24 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-01-CONTINENT-LIST-FN-01",
+          "EX-01-CONTINENT-LIST-FN-02",
+          "EX-01-CONTINENT-LIST-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-005-EVT-01"
+        ]
       }
     },
     {
@@ -1806,6 +1901,25 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-01-CONTINENT-DETAIL-FN-01",
+          "EX-01-CONTINENT-DETAIL-FN-02",
+          "EX-01-CONTINENT-DETAIL-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-006-EVT-01",
+          "INT-SCR-006-EVT-02"
+        ]
       }
     },
     {
@@ -2041,6 +2155,22 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-01-CONTINENT-EDIT-FN-01",
+          "EX-01-CONTINENT-EDIT-FN-02",
+          "EX-01-CONTINENT-EDIT-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "bound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": []
       }
     },
     {
@@ -2294,6 +2424,24 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-01-STAGE-LIST-FN-01",
+          "EX-01-STAGE-LIST-FN-02",
+          "EX-01-STAGE-LIST-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-008-EVT-01"
+        ]
       }
     },
     {
@@ -2562,6 +2710,25 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-01-STAGE-DETAIL-FN-01",
+          "EX-01-STAGE-DETAIL-FN-02",
+          "EX-01-STAGE-DETAIL-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-009-EVT-01",
+          "INT-SCR-009-EVT-02"
+        ]
       }
     },
     {
@@ -2797,6 +2964,22 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-01-STAGE-EDIT-FN-01",
+          "EX-01-STAGE-EDIT-FN-02",
+          "EX-01-STAGE-EDIT-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "bound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": []
       }
     },
     {
@@ -3110,6 +3293,27 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 6,
+        "unboundFunctionIds": [
+          "EX-01-MAP2D-EDIT-FN-01",
+          "EX-01-MAP2D-EDIT-FN-02",
+          "EX-01-MAP2D-EDIT-FN-03",
+          "EX-01-MAP2D-EDIT-FN-04",
+          "EX-01-MAP2D-EDIT-FN-05",
+          "EX-01-MAP2D-EDIT-FN-06"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-011-EVT-01"
+        ]
       }
     },
     {
@@ -3365,6 +3569,23 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 4,
+        "unboundFunctionIds": [
+          "EX-01-MAP3D-PREVIEW-FN-01",
+          "EX-01-MAP3D-PREVIEW-FN-02",
+          "EX-01-MAP3D-PREVIEW-FN-03",
+          "EX-01-MAP3D-PREVIEW-FN-04"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "bound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": []
       }
     },
     {
@@ -3618,6 +3839,24 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-02-OBJECT-LIST-FN-01",
+          "EX-02-OBJECT-LIST-FN-02",
+          "EX-02-OBJECT-LIST-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-013-EVT-01"
+        ]
       }
     },
     {
@@ -3906,6 +4145,26 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 4,
+        "unboundFunctionIds": [
+          "EX-02-OBJECT-DETAIL-FN-01",
+          "EX-02-OBJECT-DETAIL-FN-02",
+          "EX-02-OBJECT-DETAIL-FN-03",
+          "EX-02-OBJECT-DETAIL-FN-04"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-014-EVT-01",
+          "INT-SCR-014-EVT-02"
+        ]
       }
     },
     {
@@ -4161,6 +4420,23 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 4,
+        "unboundFunctionIds": [
+          "EX-02-OBJECT-EDIT-FN-01",
+          "EX-02-OBJECT-EDIT-FN-02",
+          "EX-02-OBJECT-EDIT-FN-03",
+          "EX-02-OBJECT-EDIT-FN-04"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "bound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": []
       }
     },
     {
@@ -4396,6 +4672,22 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-02-PARTS-FN-01",
+          "EX-02-PARTS-FN-02",
+          "EX-02-PARTS-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "bound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": []
       }
     },
     {
@@ -4649,6 +4941,24 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-03-BUILDING-LIST-FN-01",
+          "EX-03-BUILDING-LIST-FN-02",
+          "EX-03-BUILDING-LIST-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-017-EVT-01"
+        ]
       }
     },
     {
@@ -4902,6 +5212,24 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-03-BUILDING-EDIT-FN-01",
+          "EX-03-BUILDING-EDIT-FN-02",
+          "EX-03-BUILDING-EDIT-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-018-EVT-01"
+        ]
       }
     },
     {
@@ -5137,6 +5465,22 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-03-ASSY-EDIT-FN-01",
+          "EX-03-ASSY-EDIT-FN-02",
+          "EX-03-ASSY-EDIT-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "bound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": []
       }
     },
     {
@@ -5390,6 +5734,24 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-04-AUDIO-LIST-FN-01",
+          "EX-04-AUDIO-LIST-FN-02",
+          "EX-04-AUDIO-LIST-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-020-EVT-01"
+        ]
       }
     },
     {
@@ -5663,6 +6025,25 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 4,
+        "unboundFunctionIds": [
+          "EX-04-AUDIO-DETAIL-FN-01",
+          "EX-04-AUDIO-DETAIL-FN-02",
+          "EX-04-AUDIO-DETAIL-FN-03",
+          "EX-04-AUDIO-DETAIL-FN-04"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-021-EVT-01"
+        ]
       }
     },
     {
@@ -5898,6 +6279,22 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-04-AUDIO-BIND-FN-01",
+          "EX-04-AUDIO-BIND-FN-02",
+          "EX-04-AUDIO-BIND-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "bound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": []
       }
     },
     {
@@ -6171,6 +6568,25 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 4,
+        "unboundFunctionIds": [
+          "EX-05-GENERATOR-FN-01",
+          "EX-05-GENERATOR-FN-02",
+          "EX-05-GENERATOR-FN-03",
+          "EX-05-GENERATOR-FN-04"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-023-EVT-01"
+        ]
       }
     },
     {
@@ -6424,6 +6840,24 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-05-JOBS-FN-01",
+          "EX-05-JOBS-FN-02",
+          "EX-05-JOBS-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "unbound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": [
+          "INT-SCR-024-EVT-01"
+        ]
       }
     },
     {
@@ -6659,6 +7093,22 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 3,
+        "unboundFunctionIds": [
+          "EX-05-QUALITY-FN-01",
+          "EX-05-QUALITY-FN-02",
+          "EX-05-QUALITY-FN-03"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "bound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": []
       }
     },
     {
@@ -6934,6 +7384,24 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 5,
+        "unboundFunctionIds": [
+          "EX-06-UI-LIST-FN-01",
+          "EX-06-UI-LIST-FN-02",
+          "EX-06-UI-LIST-FN-03",
+          "EX-06-UI-LIST-FN-04",
+          "EX-06-UI-LIST-FN-05"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "bound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": []
       }
     },
     {
@@ -7189,6 +7657,23 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 4,
+        "unboundFunctionIds": [
+          "EX-07-BINDINGS-LIST-FN-01",
+          "EX-07-BINDINGS-LIST-FN-02",
+          "EX-07-BINDINGS-LIST-FN-03",
+          "EX-07-BINDINGS-LIST-FN-04"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "bound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": []
       }
     },
     {
@@ -7464,6 +7949,24 @@
           "deepLink": "resolve-path-from-registry",
           "refresh": "reload-by-screen-id"
         }
+      },
+      "functionBindingPolicy": {
+        "status": "unresolved-requires-actual-program-contract",
+        "rule": "never assign program ID by name similarity",
+        "functionCount": 5,
+        "unboundFunctionIds": [
+          "EX-08-CHARACTER-LIST-FN-01",
+          "EX-08-CHARACTER-LIST-FN-02",
+          "EX-08-CHARACTER-LIST-FN-03",
+          "EX-08-CHARACTER-LIST-FN-04",
+          "EX-08-CHARACTER-LIST-FN-05"
+        ],
+        "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
+      },
+      "eventBindingPolicy": {
+        "status": "bound",
+        "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
+        "unboundEventIds": []
       }
     }
   ],
@@ -7482,6 +7985,14 @@
     "validationSpecification": "28/28 generic validation and error-state contracts drafted; field-specific checks pending",
     "navigationSpecification": "28/28 guard, history, deep-link, error fallback and dirty form transitions specified; UI acceptance pending",
     "routeRegistry": "28 reserved unique routes; actual page entrypoints not implemented",
-    "layoutDetail": "96 ordered sections with responsive spans and visibility rule IDs; visual approval pending"
+    "layoutDetail": "96 ordered sections with responsive spans and visibility rule IDs; visual approval pending",
+    "bindingAudit": {
+      "screenCount": 28,
+      "functionCount": 96,
+      "unboundFunctionCount": 96,
+      "eventCount": 27,
+      "unboundEventCount": 27,
+      "status": "blocked-no-fabricated-bindings"
+    }
   }
 }
