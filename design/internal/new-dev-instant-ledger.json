@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 57,
+  "completedChildren": 59,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -2737,8 +2737,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "d3ee6dee9b0fcf0660603419cdb8017885028541",
+          "changedFiles": [
+            "src/core/registered-actor-runtime.mjs",
+            "src/viewer/registered-walk-character.mjs",
+            "tests/registered-actor-runtime.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53169064596,
+          "ciCommit": "d3ee6dee9b0fcf0660603419cdb8017885028541",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53169064646
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/p245-dev-viewer-character.json"
+          ],
+          "acceptanceDetails": "Actor exposes groundPoseSupportActive only for grounded living registered down/recover actions; viewer applies skinned visual-only correction exclusively while active, preserving L1 capsule and maximum correction limit. Slope fall/down/recover integration and action-state tests passed in core-tests; Android package passed. Shared registry acceptance pending at evidence time."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -3122,8 +3145,30 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "d3ee6dee9b0fcf0660603419cdb8017885028541",
+          "changedFiles": [
+            "src/core/registered-actor-runtime.mjs",
+            "tests/registered-actor-runtime.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53169064596,
+          "ciCommit": "d3ee6dee9b0fcf0660603419cdb8017885028541",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53169064646
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/registered-actor-runtime.json"
+          ],
+          "acceptanceDetails": "Each L1 physics substep samples dynamic measured face sensor callback and uses it for water-entry, stepDive and swimFaceState; dive input changes submerged state, surfacing restores breath, and measuredFaceOffsetM is exposed for telemetry. Registered GLB face sensor is provided by character getFaceOffsetM; integration uses callback fixture, not an on-device Pixel 8a visual signoff. Core and Android package jobs passed."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
