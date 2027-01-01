@@ -3129,8 +3129,8 @@
         "src/core/terrain-layer1.mjs",
         "design/registered-actor-runtime.json"
       ],
-      "blobSha": "1f1a12a2f69a8819fd1a5d54fe2686430897b6d7",
-      "contentLength": 9042,
+      "blobSha": "e958bab7c28aa05da69423c71638f5405d4e7691",
+      "contentLength": 9717,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18183,7 +18183,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 11,
+      "version": 12,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -18281,11 +18281,18 @@
           "previousBlobSha": "d0d9b7e95b50a1c8676fdbca3a9fdeb5837a5242",
           "blobSha": "1f1a12a2f69a8819fd1a5d54fe2686430897b6d7",
           "note": "Parallel low/high step collision and actual Three.js phase renderer metrics"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "1f1a12a2f69a8819fd1a5d54fe2686430897b6d7",
+          "blobSha": "e958bab7c28aa05da69423c71638f5405d4e7691",
+          "note": "Saved L1 sloped terrain feet and collider regression"
         }
       ],
-      "blobSha": "1f1a12a2f69a8819fd1a5d54fe2686430897b6d7",
+      "blobSha": "e958bab7c28aa05da69423c71638f5405d4e7691",
       "contentMetadata": {
-        "contentLength": 9042
+        "contentLength": 9717
       }
     },
     {
