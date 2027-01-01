@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "9600246177d74ece77201a81918959db37a0658c",
-      "contentLength": 5017,
+      "blobSha": "33f22ff335fbf9a7055f3b66df4243d630366feb",
+      "contentLength": 5942,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2883,8 +2883,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "50a99499980602cc6fd243a99c8f0435185a0a5f",
-      "contentLength": 55000,
+      "blobSha": "ec5bd70b317127224f33c2a6710855139b87c4cc",
+      "contentLength": 85613,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -15632,7 +15632,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15651,11 +15651,18 @@
           "previousBlobSha": "49c3cfb68597cbffc078628e2b2b757cc2a85d68",
           "blobSha": "9600246177d74ece77201a81918959db37a0658c",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "9600246177d74ece77201a81918959db37a0658c",
+          "blobSha": "33f22ff335fbf9a7055f3b66df4243d630366feb",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "9600246177d74ece77201a81918959db37a0658c",
+      "blobSha": "33f22ff335fbf9a7055f3b66df4243d630366feb",
       "contentMetadata": {
-        "contentLength": 5017
+        "contentLength": 5942
       }
     },
     {
@@ -15689,7 +15696,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-batch-ledger.json",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15708,11 +15715,18 @@
           "previousBlobSha": "d5da514ff68051ebe745ca981d38c8e4f5dc250f",
           "blobSha": "50a99499980602cc6fd243a99c8f0435185a0a5f",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "50a99499980602cc6fd243a99c8f0435185a0a5f",
+          "blobSha": "ec5bd70b317127224f33c2a6710855139b87c4cc",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "50a99499980602cc6fd243a99c8f0435185a0a5f",
+      "blobSha": "ec5bd70b317127224f33c2a6710855139b87c4cc",
       "contentMetadata": {
-        "contentLength": 55000
+        "contentLength": 85613
       }
     },
     {
