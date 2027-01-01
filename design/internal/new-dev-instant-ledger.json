@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 16,
+  "completedChildren": 17,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -360,8 +360,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "5bf3fdb0829894da23233bef8ba0e605eb997e54",
+          "changedFiles": [
+            "scripts/import-dev2-delta.mjs",
+            "tests/import-dev2-delta.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53146363260,
+          "ciCommit": "5bf3fdb0829894da23233bef8ba0e605eb997e54",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/dev2-migration-candidates.json"
+          ],
+          "acceptanceDetails": "Existing deterministic planner verifies source commit/blob and local SHA256, skips identical inputs, retains missing source candidates and requires review on changes; regression tests added; dual CI passed."
+        }
+      ],
       "externalDesignIds": [
         "EX-21-BATCH-JOB-MANAGEMENT",
         "EX-12-ASSET-MANAGEMENT-STUDIO"
