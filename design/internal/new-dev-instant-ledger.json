@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 50,
+  "completedChildren": 51,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -4528,8 +4528,29 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "4d381ad96a2039e7bc926c3124c01a9b9baae458",
+          "changedFiles": [
+            "tests/registered-dev2-scene.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53166392906,
+          "ciCommit": "0618d2b3384f099e9a6bb57ecdba756bb6f96a91",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53166393037
+          ],
+          "designPaths": [
+            "design/internal/newdev-031-lod-audit.md",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Real LOD near/mid/far distance boundary regression and missing/malformed bounds fail closed; existing scene plan rejects missing registered LOD assets; both Core and Android CI passed."
+        }
+      ],
       "externalDesignIds": [
         "EX-16-OPTIMIZATION-LOD-STUDIO",
         "EX-13-QUALITY-TEST-STUDIO"
