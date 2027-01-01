@@ -81,3 +81,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 ### INF-03 immutable registry CRUD prototype
 - Added `mutateInventory(inventory, operation, record)` for create/update/delete of registered assets; it returns a new snapshot and does not mutate input or write files. Creation rejects duplicate IDs and missing references. Updates require a matching version and increment it, rejecting stale revisions. Deletes mark a record deleted only after transitive dependent protection succeeds. All outputs pass `validateInventory`. Unit tests cover immutability, duplicate/missing references, guarded deletion and stale revisions.
 - Not yet a complete production CRUD pipeline: atomic persistence, reverse-edge maintenance, UI binding, versioned file storage, transaction rollback and integration into all master types are pending. No claim of INF-03 completion until those gates pass.
+
+### INF-04 reciprocal reference graph
+- Added `reconcileInventoryReferences` to derive deterministic reverse references from forward dependencies; preserves source immutability and is idempotent. Regression test verifies exact reverse edges and repeat execution. Integration into registration transaction/persistence remains pending. CI baseline eb d9a7b2 (full SHA ebd9a7b28f217e169c65b93fa9dfb47f9a64108d) core 53120890433 and Android 53120890444 both successful.
