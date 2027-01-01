@@ -18,16 +18,23 @@ try{
  let state=await get();
  assert.equal(state.characterId,'CHAR-P245-DOCKED-DEV');assert.equal(state.bases,'800');assert.equal(state.roads,'105');assert.equal(state.layer3,'3019');assert.ok(+state.colliderCount>0);
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.motionId==='MOT-P245-DEV-IDLE',{},{timeout:30000});
+ await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.rendererMetricsIdle,{},{timeout:30000});
+ const idleMetrics=JSON.parse((await get()).rendererMetricsIdle);
+ assert.ok(idleMetrics.triangles>0&&idleMetrics.drawCalls>0);
  const lever=await p.locator('[data-ui-master-id="UI-GAME-LEVER"]').boundingBox();assert.ok(lever);
  const attack=p.locator('[data-ui-master-id="UI-GAME-ATTACK"]');
  const start=await get();
  await p.mouse.move(lever.x+lever.width/2,lever.y+lever.height/2);await p.mouse.down();await p.mouse.move(lever.x+lever.width/2,lever.y+lever.height*.03);
  try{await p.waitForFunction(s=>{const d=document.querySelector('[data-gameplay-ready="true"]')?.dataset;return d&&Math.hypot(+d.actorX-+s.actorX,+d.actorZ-+s.actorZ)>.1},start,{timeout:30000})}finally{await p.mouse.up()}
+ await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.rendererMetricsWalk,{},{timeout:30000});
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.audioUnlocked==='true',null,{timeout:30000});
  assert.ok((await get()).bgmId);
  const select=p.locator('[data-ui-master-id="UI-GAME-SPEED-MODE"]');await select.selectOption('horse');await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.speedMode==='horse');
  await attack.click();await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.actionId==='ACT-DEV2-slash_down',null,{timeout:30000});
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.lastEffectId==='kenney_rpg_knifeSlice',null,{timeout:30000});
+ await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.rendererMetricsAttack,{},{timeout:30000});
+ const measured=(await get());
+ for(const phase of ['Idle','Walk','Attack']){const metrics=JSON.parse(measured['rendererMetrics'+phase]);assert.equal(metrics.source,'actual-three-renderer-info');assert.ok(metrics.triangles>0&&metrics.drawCalls>0);assert.equal(metrics.revisionId,measured.revisionId)}
  await p.screenshot({path:'registered-gameplay.png'});
  const before=await get(),canvas=await box.locator('canvas').first().boundingBox();
  await p.mouse.move(canvas.x+canvas.width*.72,canvas.y+canvas.height*.25);await p.mouse.down();await p.mouse.move(canvas.x+canvas.width*.9,canvas.y+canvas.height*.25,{steps:4});await p.mouse.up();
