@@ -3116,8 +3116,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "16f598e1845137b6a4a60cd4b97c02812c458717",
-      "contentLength": 7365,
+      "blobSha": "e95af693d4d829d2af5b0bbbe1794b29873802f9",
+      "contentLength": 7364,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17782,7 +17782,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-audio.test.mjs",
       "exists": true,
-      "version": 6,
+      "version": 7,
       "dependencies": [
         {
           "targetId": "FILE-287",
@@ -17835,11 +17835,18 @@
           "previousBlobSha": "9768c530333ae97aeb9cf53228aed5913edc86b3",
           "blobSha": "16f598e1845137b6a4a60cd4b97c02812c458717",
           "note": "Pinned walk/run/landing action-event OGG SHA regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "16f598e1845137b6a4a60cd4b97c02812c458717",
+          "blobSha": "e95af693d4d829d2af5b0bbbe1794b29873802f9",
+          "note": "Fix test Git blob NUL separator identified by Core CI"
         }
       ],
-      "blobSha": "16f598e1845137b6a4a60cd4b97c02812c458717",
+      "blobSha": "e95af693d4d829d2af5b0bbbe1794b29873802f9",
       "contentMetadata": {
-        "contentLength": 7365
+        "contentLength": 7364
       }
     },
     {
