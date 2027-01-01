@@ -3129,8 +3129,8 @@
         "src/core/terrain-layer1.mjs",
         "design/registered-actor-runtime.json"
       ],
-      "blobSha": "a1a24cece616c9468c40a7504fff8a53bd019156",
-      "contentLength": 5431,
+      "blobSha": "229fcc16f374609399c0f7421b4d0ffad8553715",
+      "contentLength": 6069,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18036,7 +18036,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -18078,11 +18078,18 @@
           "previousBlobSha": "f2540544461ad4abf14d6dfc7e7552b5486c8db5",
           "blobSha": "a1a24cece616c9468c40a7504fff8a53bd019156",
           "note": "Shoreline above sea-level dry terrain compatibility regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "a1a24cece616c9468c40a7504fff8a53bd019156",
+          "blobSha": "229fcc16f374609399c0f7421b4d0ffad8553715",
+          "note": "Slope support source provenance regression"
         }
       ],
-      "blobSha": "a1a24cece616c9468c40a7504fff8a53bd019156",
+      "blobSha": "229fcc16f374609399c0f7421b4d0ffad8553715",
       "contentMetadata": {
-        "contentLength": 5431
+        "contentLength": 6069
       }
     },
     {
