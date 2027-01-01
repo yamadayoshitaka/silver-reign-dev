@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-19-DEPENDENCY-REFERENCE-STUDIO",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "top": "selected master and inbound/outbound reference counts",
+    "middle": "reference source and target lists",
+    "bottom": "integrity validation, change impact and deletion protection"
+  },
+  "rules": [
+    "cross-master, program, asset and instance references",
+    "detect missing references, cycles and schema incompatibilities",
+    "prevent deletion when referenced",
+    "trace update impact to screens, features, placements and tests",
+    "mock sample data only; no live repository validation"
+  ]
+}
