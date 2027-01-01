@@ -384,3 +384,16 @@ test('saved L1 coastline transitions from land to water, tread, dive and surface
  assert.equal(s.air,master.vitals.deathSeconds);
  assert.ok(played.some(([clip])=>clip==='dive'));
 });
+
+test('registered swim transition validates elevation and deep-water spawn independently of dry L1',async()=>{
+ const {shouldEnterSwimming}=await import('../src/core/dev2-physics/terrain-swim-transition.mjs');
+ const dry={waterY:0,terrainY:4,neckHeightM:.5};
+ assert.equal(shouldEnterSwimming({...dry,avatarY:2}),false);
+ assert.throws(()=>shouldEnterSwimming({...dry,avatarY:NaN}),/invalid avatar elevation/);
+ assert.throws(()=>shouldEnterSwimming({...dry,avatarY:Infinity}),/invalid avatar elevation/);
+ const wet={waterY:0,terrainY:-6,neckHeightM:.5};
+ assert.equal(shouldEnterSwimming({...wet,avatarY:null}),true);
+ assert.equal(shouldEnterSwimming({...wet,avatarY:undefined}),true);
+ assert.equal(shouldEnterSwimming({...wet,avatarY:1}),false);
+ assert.equal(shouldEnterSwimming({...wet,avatarY:-.7}),true);
+});
