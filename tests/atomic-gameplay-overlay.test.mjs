@@ -159,3 +159,33 @@ test("lostpointercapture and window blur both release movement without stale fin
   assert.deepEqual(log.at(-1).payload, {x:0,y:0,strength:0});
   runtime.dispose();
 });
+
+test("multi-touch attack, pointerleave, cancellation and pointerup do not leave movement held", async () => {
+  const container = fakeHost();
+  const log = [];
+  const handlers = Object.fromEntries(bindings.programs.map(program => [program.handlerKey, event => log.push(event)]));
+  const runtime = mountGameplayOverlay({container, masterConfig:config, eventBindings:bindings, handlers});
+  const [lever, attack] = container.children[0].children;
+  const finger = (pointerId, clientX=100, clientY=50) => ({pointerId, clientX, clientY, preventDefault() {}});
+  lever.fire("pointerdown", finger(1));
+  lever.fire("pointerdown", finger(2));
+  attack.fire("click");
+  lever.fire("pointermove", finger(2, 0));
+  lever.fire("pointerup", finger(2));
+  await Promise.resolve();
+  assert.equal(log.filter(e => e.payload?.pressed).length, 1);
+  assert.equal(log.filter(e => e.payload?.strength === 1).length, 1);
+  lever.fire("pointerup", finger(1));
+  await Promise.resolve();
+  assert.deepEqual(log.at(-1).payload, {x:0,y:0,strength:0});
+  lever.fire("pointerdown", finger(3));
+  lever.captured.delete(3); // simulate capture loss outside the viewport
+  lever.fire("pointerleave", finger(3));
+  await Promise.resolve();
+  assert.deepEqual(log.at(-1).payload, {x:0,y:0,strength:0});
+  lever.fire("pointerdown", finger(4));
+  lever.fire("pointercancel", finger(4));
+  await Promise.resolve();
+  assert.deepEqual(log.at(-1).payload, {x:0,y:0,strength:0});
+  runtime.dispose();
+});
