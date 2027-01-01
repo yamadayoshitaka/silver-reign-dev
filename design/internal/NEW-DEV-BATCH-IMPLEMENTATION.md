@@ -170,3 +170,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-05 CI gate correction
 - Read-only verification compares registered Git blob SHA and byte length per changed file rather than requiring an exact serialized inventory match. Full inventory integrity validation still runs separately. This avoids false failures caused by normalization or historical metadata changes.
+
+### INF-05 verification evidence
+- Core run 53126232466 passed inventory file/hash verification, changed-file sync gate, impact tests, full regression suite and collider cache steps; Android run 53126232465 succeeded. INF-05 is accepted for repository-file synchronization only; broader registration flows remain independently gated.

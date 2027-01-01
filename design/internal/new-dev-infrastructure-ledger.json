@@ -17,7 +17,7 @@
     "conclusion": "success"
   },
   "total": 10,
-  "completed": 7,
+  "completed": 8,
   "items": [
     {
       "id": "INF-01",
@@ -84,9 +84,22 @@
     {
       "id": "INF-05",
       "title": "Automatic inventory and source hash sync",
-      "status": "in_progress",
-      "details": "Atomic sync and read-only check implemented; registration pipeline CI acceptance pending.",
-      "evidence": null
+      "status": "complete",
+      "details": "Exact Git blob SHA and byte-length sync, cooperative atomic lock, read-only changed-file CI gate and negative regression tests; core and Android CI steps passed on 4325508b. Scope is repository-file inventory, not all asset registration workflows.",
+      "evidence": {
+        "verifiedCommit": "4325508b2822ffcb894a7aca1e1d6c9f990c0318",
+        "coreRunId": 53126232466,
+        "androidRunId": 53126232465,
+        "changedFiles": [
+          "scripts/sync-dev-inventory.mjs",
+          ".github/workflows/data-driven-core-tests.yml",
+          "tests/inventory-sync.test.mjs"
+        ],
+        "designPaths": [
+          "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+          "design/internal/asset-inventory.json"
+        ]
+      }
     },
     {
       "id": "INF-06",
