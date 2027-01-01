@@ -41,7 +41,13 @@ test('all provisional and unresolved function mappings are fail-closed',()=>{
    }
   }
  }
- assert.ok(unresolved>=catalog.internalFunctionReconciliation.missingMappingCount);
+ assert.equal(unresolved,77);
+ assert.equal(internal.retiredFunctionIds.items.length,19);
+ const active=new Set(internal.screens.flatMap(s=>s.functions.map(f=>f.externalFunctionId)));
+ const retired=new Set(internal.retiredFunctionIds.items.map(x=>x.id));
+ assert.equal(retired.size,19);
+ for(const id of retired) assert.ok(!active.has(id),id);
+ assert.equal(catalog.internalFunctionReconciliation.retiredPlaceholderCount,19);
 });
 test('navigation event references are internally consistent and do not imply deployment',()=>{
  const ids=new Set(internal.screens.map(x=>x.externalScreenId));
