@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "provisional-screen-inventory",
+  "status": "redesign-draft",
   "approval": "pending",
   "source": "design/requirements.json",
   "screenCount": 28,
@@ -34,6 +34,21 @@
       "id": "EX-05",
       "name": "共通3D生成スタジオ",
       "screenCount": 3
+    },
+    {
+      "id": "EX-06",
+      "name": "UI管理",
+      "screenCount": 1
+    },
+    {
+      "id": "EX-07",
+      "name": "割り当て管理",
+      "screenCount": 1
+    },
+    {
+      "id": "EX-08",
+      "name": "キャラクター管理",
+      "screenCount": 1
     }
   ],
   "screens": [
@@ -49,8 +64,8 @@
       ],
       "status": "inventory-draft",
       "approval": "pending",
-      "mockStatus": "interactive-menu-proposal",
-      "mock": "mock/index.html",
+      "mockStatus": "removed",
+      "mock": null,
       "operations": [],
       "transitions": [
         {
@@ -102,7 +117,8 @@
           "status": "draft"
         }
       ],
-      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了"
+      "notes": "画面詳細・遷移・例外は工程05以降に設計。初期壁打ちとの全件照合は未完了",
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-01-WORLD-LIST",
@@ -116,7 +132,7 @@
       ],
       "status": "world-management-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "list",
@@ -145,7 +161,8 @@
           "approval": "pending"
         }
       ],
-      "designRef": "design/world-management.json"
+      "designRef": "design/world-management.json",
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-01-WORLD-DETAIL",
@@ -159,7 +176,7 @@
       ],
       "status": "world-management-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "read",
@@ -200,7 +217,8 @@
           "approval": "pending"
         }
       ],
-      "designRef": "design/world-management.json"
+      "designRef": "design/world-management.json",
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-01-WORLD-EDIT",
@@ -214,7 +232,7 @@
       ],
       "status": "world-management-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "update",
@@ -250,7 +268,8 @@
           "approval": "pending"
         }
       ],
-      "designRef": "design/world-management.json"
+      "designRef": "design/world-management.json",
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-01-CONTINENT-LIST",
@@ -264,7 +283,7 @@
       ],
       "status": "world-management-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "list",
@@ -293,7 +312,8 @@
           "approval": "pending"
         }
       ],
-      "designRef": "design/world-management.json"
+      "designRef": "design/world-management.json",
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-01-CONTINENT-DETAIL",
@@ -307,7 +327,7 @@
       ],
       "status": "world-management-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "read",
@@ -348,7 +368,8 @@
           "approval": "pending"
         }
       ],
-      "designRef": "design/world-management.json"
+      "designRef": "design/world-management.json",
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-01-CONTINENT-EDIT",
@@ -362,7 +383,7 @@
       ],
       "status": "world-management-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "update",
@@ -398,7 +419,8 @@
           "approval": "pending"
         }
       ],
-      "designRef": "design/world-management.json"
+      "designRef": "design/world-management.json",
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-01-STAGE-LIST",
@@ -412,7 +434,7 @@
       ],
       "status": "world-management-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "list",
@@ -441,7 +463,8 @@
           "approval": "pending"
         }
       ],
-      "designRef": "design/world-management.json"
+      "designRef": "design/world-management.json",
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-01-STAGE-DETAIL",
@@ -455,7 +478,7 @@
       ],
       "status": "world-management-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "read",
@@ -496,7 +519,8 @@
           "approval": "pending"
         }
       ],
-      "designRef": "design/world-management.json"
+      "designRef": "design/world-management.json",
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-01-STAGE-EDIT",
@@ -510,7 +534,7 @@
       ],
       "status": "world-management-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "update",
@@ -582,7 +606,8 @@
       "designRef": "design/world-management.json",
       "relatedDesignRefs": [
         "design/environment.json"
-      ]
+      ],
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-01-MAP2D-EDIT",
@@ -596,7 +621,7 @@
       ],
       "status": "map2d-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "EX-01-MAP2D-EDIT-ACT-PLACE",
@@ -681,7 +706,8 @@
           "label": "保存・検証状態",
           "approval": "pending"
         }
-      ]
+      ],
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-01-MAP3D-PREVIEW",
@@ -695,7 +721,7 @@
       ],
       "status": "map3d-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "EX-01-MAP3D-PREVIEW-ACT-RELOAD",
@@ -756,7 +782,8 @@
       ],
       "relatedDesignRefs": [
         "design/physics.json"
-      ]
+      ],
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-02-OBJECT-LIST",
@@ -770,7 +797,7 @@
       ],
       "status": "objects-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "filter",
@@ -812,7 +839,8 @@
           "approval": "pending"
         }
       ],
-      "designRef": "design/objects.json"
+      "designRef": "design/objects.json",
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-02-OBJECT-DETAIL",
@@ -826,7 +854,7 @@
       ],
       "status": "objects-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "read",
@@ -891,7 +919,8 @@
       "designRef": "design/objects.json",
       "relatedDesignRefs": [
         "design/characters-actions.json"
-      ]
+      ],
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-02-OBJECT-EDIT",
@@ -905,7 +934,7 @@
       ],
       "status": "objects-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "validate",
@@ -958,7 +987,8 @@
           "approval": "pending"
         }
       ],
-      "designRef": "design/objects.json"
+      "designRef": "design/objects.json",
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-02-PARTS",
@@ -972,7 +1002,7 @@
       ],
       "status": "objects-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "inspect-assembly",
@@ -1006,7 +1036,8 @@
           "approval": "pending"
         }
       ],
-      "designRef": "design/objects.json"
+      "designRef": "design/objects.json",
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-03-BUILDING-LIST",
@@ -1019,7 +1050,7 @@
       ],
       "status": "buildings-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [],
       "transitions": [
@@ -1051,7 +1082,8 @@
           "label": "編集",
           "approval": "pending"
         }
-      ]
+      ],
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-03-BUILDING-EDIT",
@@ -1064,7 +1096,7 @@
       ],
       "status": "buildings-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "EX-03-BUILDING-EDIT-ACT-SAVE"
@@ -1116,7 +1148,8 @@
           "label": "検証結果",
           "approval": "pending"
         }
-      ]
+      ],
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-03-ASSY-EDIT",
@@ -1129,7 +1162,7 @@
       ],
       "status": "buildings-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "EX-03-ASSY-EDIT-ACT-ADD",
@@ -1187,7 +1220,8 @@
           "label": "検証結果",
           "approval": "pending"
         }
-      ]
+      ],
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-04-AUDIO-LIST",
@@ -1200,7 +1234,7 @@
       ],
       "status": "audio-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "EX-04-AUDIO-LIST-ACT-SEARCH"
@@ -1240,7 +1274,8 @@
           "label": "詳細へ",
           "approval": "pending"
         }
-      ]
+      ],
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-04-AUDIO-DETAIL",
@@ -1253,7 +1288,7 @@
       ],
       "status": "audio-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "EX-04-AUDIO-DETAIL-ACT-PREVIEW"
@@ -1293,7 +1328,8 @@
           "label": "状態",
           "approval": "pending"
         }
-      ]
+      ],
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-04-AUDIO-BIND",
@@ -1306,7 +1342,7 @@
       ],
       "status": "audio-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "EX-04-AUDIO-BIND-ACT-SAVE"
@@ -1351,7 +1387,8 @@
           "label": "検証結果",
           "approval": "pending"
         }
-      ]
+      ],
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-05-GENERATOR",
@@ -1364,7 +1401,7 @@
       ],
       "status": "generator-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "EX-05-GENERATOR-ACT-QUEUE"
@@ -1416,7 +1453,8 @@
           "label": "ジョブ一覧へ",
           "approval": "pending"
         }
-      ]
+      ],
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-05-JOBS",
@@ -1429,7 +1467,7 @@
       ],
       "status": "generator-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "EX-05-JOBS-ACT-RETRY"
@@ -1475,7 +1513,8 @@
           "label": "ジョブログ",
           "approval": "pending"
         }
-      ]
+      ],
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-05-QUALITY",
@@ -1488,7 +1527,7 @@
       ],
       "status": "generator-draft",
       "approval": "pending",
-      "mockStatus": "not-built",
+      "mockStatus": "removed",
       "mock": null,
       "operations": [
         "EX-05-QUALITY-ACT-APPROVE",
@@ -1528,7 +1567,8 @@
           "label": "判定状態",
           "approval": "pending"
         }
-      ]
+      ],
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-06-UI-LIST",
@@ -1539,14 +1579,15 @@
       "requirementIds": [],
       "status": "inventory-draft",
       "approval": "pending",
-      "mockStatus": "standalone-read-only",
-      "mock": "ui/screen.html?screen=EX-06-UI-LIST",
+      "mockStatus": "removed",
+      "mock": null,
       "operations": [
         "list",
         "inspect"
       ],
       "transitions": [],
-      "notes": "実データ確認を先行。CRUDは未実装。"
+      "notes": "実データ確認を先行。CRUDは未実装。",
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-07-BINDINGS-LIST",
@@ -1557,14 +1598,15 @@
       "requirementIds": [],
       "status": "inventory-draft",
       "approval": "pending",
-      "mockStatus": "standalone-read-only",
-      "mock": "ui/screen.html?screen=EX-07-BINDINGS-LIST",
+      "mockStatus": "removed",
+      "mock": null,
       "operations": [
         "list",
         "inspect"
       ],
       "transitions": [],
-      "notes": "実データ確認を先行。CRUDは未実装。"
+      "notes": "実データ確認を先行。CRUDは未実装。",
+      "implementationStatus": "not-implemented"
     },
     {
       "id": "EX-08-CHARACTER-LIST",
@@ -1575,14 +1617,15 @@
       "requirementIds": [],
       "status": "inventory-draft",
       "approval": "pending",
-      "mockStatus": "standalone-read-only",
-      "mock": "ui/screen.html?screen=EX-08-CHARACTER-LIST",
+      "mockStatus": "removed",
+      "mock": null,
       "operations": [
         "list",
         "inspect"
       ],
       "transitions": [],
-      "notes": "実データ確認を先行。CRUDは未実装。"
+      "notes": "実データ確認を先行。CRUDは未実装。",
+      "implementationStatus": "not-implemented"
     }
   ],
   "validation": {
@@ -1595,5 +1638,6 @@
     "正式壁打ち内容との全件照合",
     "共通エラー・確認画面の採番",
     "機能ID・仕様IDの詳細採番"
-  ]
+  ],
+  "managementUiImplementation": "removed-awaiting-redesign"
 }
