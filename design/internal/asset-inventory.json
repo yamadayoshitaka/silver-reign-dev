@@ -1981,10 +1981,11 @@
         "data/migration/dev2-erindor/source-manifest.json",
         "data/migration/dev2-erindor/source/object-registry.json",
         "data/migration/dev2-character-audio/source-manifest.json",
-        "design/walk3d-runtime-masters.json"
+        "design/walk3d-runtime-masters.json",
+        "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json"
       ],
-      "blobSha": "273561ff2f5b521fddf8e3290aae277907fc40a5",
-      "contentLength": 27053,
+      "blobSha": "c26fb444bbda591d46e367194370606cd067ae63",
+      "contentLength": 27148,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2007,8 +2008,8 @@
         "mock30/presentation.json",
         "mock30/app.mjs"
       ],
-      "blobSha": "b9ed9ac56571b5ed3d685e7ccea0ba490b228013",
-      "contentLength": 4476,
+      "blobSha": "cb5f6ca3362d204009c47eb4cfeee3c789c42aae",
+      "contentLength": 4811,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2044,9 +2045,11 @@
       "path": "mock30/views.mjs",
       "exists": true,
       "kind": "program",
-      "references": [],
-      "blobSha": "1b64754b476275ad0934e84461a529d4bcc64e8f",
-      "contentLength": 9568,
+      "references": [
+        "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json"
+      ],
+      "blobSha": "7112c3d77386f3ae909b606f5b36569ef4dccea4",
+      "contentLength": 9894,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2082,10 +2085,11 @@
         "data/migration/dev2-erindor/source-manifest.json",
         "data/migration/dev2-erindor/source/object-registry.json",
         "data/migration/dev2-character-audio/source-manifest.json",
-        "design/walk3d-runtime-masters.json"
+        "design/walk3d-runtime-masters.json",
+        "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json"
       ],
-      "blobSha": "b5da1854ea8f400583ffda6a1b1cf68c2c201e73",
-      "contentLength": 4673,
+      "blobSha": "2295f2d6fbf8d38ea25e36e5d3879368d9f27c55",
+      "contentLength": 5398,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2097,10 +2101,11 @@
         "data/migration/dev2-erindor/source/object-audit.json",
         "mock30/runtime.mjs",
         "schemas/mock30-registry.schema.json",
-        "design/internal/mock30-component-master.json"
+        "design/internal/mock30-component-master.json",
+        "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json"
       ],
-      "blobSha": "224c5ba87384ed76593288c5da08c2fc64607db5",
-      "contentLength": 3936,
+      "blobSha": "58e94b2ef79a3e6ede15040401ff723d39d885b8",
+      "contentLength": 4849,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2113,10 +2118,11 @@
         "src/core/erindor-candidate-catalog.mjs",
         "design/walk3d-inspection-character.json",
         "scripts/build-p245-docking-candidate.py",
-        ".github/workflows/p245-docking-candidate.yml"
+        ".github/workflows/p245-docking-candidate.yml",
+        "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json"
       ],
-      "blobSha": "edffb87e914bcdaacaab08f57f75a3993cab554e",
-      "contentLength": 4558,
+      "blobSha": "112740ac808deb41f8b83d6fc8c889e231ea46e8",
+      "contentLength": 5411,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2167,6 +2173,19 @@
       ],
       "blobSha": "2fb9abe9ed8b58bc87d31472fa2d6ea789503dd8",
       "contentLength": 745,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json",
+      "exists": true,
+      "kind": "json",
+      "references": [
+        "scripts/build-p245-docking-candidate.py",
+        "design/p245-docking-candidate.json",
+        "data/migration/dev2-character-audio/source-manifest.json"
+      ],
+      "blobSha": "620d11b96a4012737f579306bef753219c6b6e5a",
+      "contentLength": 3662,
       "verifiedBy": "local exact Git blob hash"
     }
   ],
@@ -5786,6 +5805,11 @@
         },
         {
           "targetId": "FILE-202",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-204",
           "relation": "referenced-by-file",
           "required": true
         }
@@ -10882,7 +10906,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/app.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-185",
@@ -10973,6 +10997,11 @@
           "targetId": "FILE-113",
           "relation": "references-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-204",
+          "relation": "references-file",
+          "required": true
         }
       ],
       "dependents": [
@@ -11012,14 +11041,21 @@
           "previousBlobSha": "f3ab8f1547d0cbdad48ee61d153c05dfcc1cc28b",
           "blobSha": "273561ff2f5b521fddf8e3290aae277907fc40a5",
           "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "273561ff2f5b521fddf8e3290aae277907fc40a5",
+          "blobSha": "c26fb444bbda591d46e367194370606cd067ae63",
+          "note": "Register generated P245 artifact evidence as candidate only; no runtime admission"
         }
       ],
-      "blobSha": "273561ff2f5b521fddf8e3290aae277907fc40a5",
+      "blobSha": "c26fb444bbda591d46e367194370606cd067ae63",
       "contentMetadata": {
-        "contentLength": 27053
+        "contentLength": 27148
       },
       "ciRunId": null,
-      "testResult": "local-source-tests-pass; remote CI pending"
+      "testResult": "local candidate projection test passed; CI pending"
     },
     {
       "assetId": "FILE-189",
@@ -11052,7 +11088,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/mock30-browser.e2e.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-186",
@@ -11090,14 +11126,21 @@
           "previousBlobSha": "2cd6285eb74609951af8e99ff12e20c885cf8ae7",
           "blobSha": "b9ed9ac56571b5ed3d685e7ccea0ba490b228013",
           "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "b9ed9ac56571b5ed3d685e7ccea0ba490b228013",
+          "blobSha": "cb5f6ca3362d204009c47eb4cfeee3c789c42aae",
+          "note": "Verify the P245 candidate record and artifact link in the approved character screen"
         }
       ],
-      "blobSha": "b9ed9ac56571b5ed3d685e7ccea0ba490b228013",
+      "blobSha": "cb5f6ca3362d204009c47eb4cfeee3c789c42aae",
       "contentMetadata": {
-        "contentLength": 4476
+        "contentLength": 4811
       },
       "ciRunId": null,
-      "testResult": "local-source-tests-pass; remote CI pending"
+      "testResult": "browser CI pending"
     },
     {
       "assetId": "FILE-191",
@@ -11194,8 +11237,14 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/views.mjs",
       "exists": true,
-      "version": 2,
-      "dependencies": [],
+      "version": 3,
+      "dependencies": [
+        {
+          "targetId": "FILE-204",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
       "dependents": [
         {
           "targetId": "FILE-188",
@@ -11214,14 +11263,21 @@
           "previousBlobSha": "e38e6ce5e94e93fe6b371fca2afc1469849a6137",
           "blobSha": "1b64754b476275ad0934e84461a529d4bcc64e8f",
           "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "1b64754b476275ad0934e84461a529d4bcc64e8f",
+          "blobSha": "7112c3d77386f3ae909b606f5b36569ef4dccea4",
+          "note": "Register generated P245 artifact evidence as candidate only; no runtime admission"
         }
       ],
-      "blobSha": "1b64754b476275ad0934e84461a529d4bcc64e8f",
+      "blobSha": "7112c3d77386f3ae909b606f5b36569ef4dccea4",
       "contentMetadata": {
-        "contentLength": 9568
+        "contentLength": 9894
       },
       "ciRunId": null,
-      "testResult": "local-source-tests-pass; remote CI pending"
+      "testResult": "local candidate projection test passed; CI pending"
     },
     {
       "assetId": "FILE-195",
@@ -11320,7 +11376,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/erindor-candidate-catalog.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-115",
@@ -11366,6 +11422,11 @@
           "targetId": "FILE-113",
           "relation": "references-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-204",
+          "relation": "references-file",
+          "required": true
         }
       ],
       "dependents": [
@@ -11398,14 +11459,21 @@
           "previousBlobSha": null,
           "blobSha": "b5da1854ea8f400583ffda6a1b1cf68c2c201e73",
           "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "b5da1854ea8f400583ffda6a1b1cf68c2c201e73",
+          "blobSha": "2295f2d6fbf8d38ea25e36e5d3879368d9f27c55",
+          "note": "Register generated P245 artifact evidence as candidate only; no runtime admission"
         }
       ],
-      "blobSha": "b5da1854ea8f400583ffda6a1b1cf68c2c201e73",
+      "blobSha": "2295f2d6fbf8d38ea25e36e5d3879368d9f27c55",
       "contentMetadata": {
-        "contentLength": 4673
+        "contentLength": 5398
       },
       "ciRunId": null,
-      "testResult": "local-source-tests-pass; remote CI pending"
+      "testResult": "local candidate projection test passed; CI pending"
     },
     {
       "assetId": "FILE-198",
@@ -11413,7 +11481,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/erindor-candidate-catalog.test.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-197",
@@ -11439,6 +11507,11 @@
           "targetId": "FILE-182",
           "relation": "references-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-204",
+          "relation": "references-file",
+          "required": true
         }
       ],
       "dependents": [
@@ -11460,14 +11533,21 @@
           "previousBlobSha": null,
           "blobSha": "224c5ba87384ed76593288c5da08c2fc64607db5",
           "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "224c5ba87384ed76593288c5da08c2fc64607db5",
+          "blobSha": "58e94b2ef79a3e6ede15040401ff723d39d885b8",
+          "note": "Register generated P245 artifact evidence as candidate only; no runtime admission"
         }
       ],
-      "blobSha": "224c5ba87384ed76593288c5da08c2fc64607db5",
+      "blobSha": "58e94b2ef79a3e6ede15040401ff723d39d885b8",
       "contentMetadata": {
-        "contentLength": 3936
+        "contentLength": 4849
       },
       "ciRunId": null,
-      "testResult": "local-source-tests-pass; remote CI pending"
+      "testResult": "local candidate projection test passed; CI pending"
     },
     {
       "assetId": "FILE-199",
@@ -11475,7 +11555,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/ERINDOR-P245-MIGRATION.md",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-198",
@@ -11506,6 +11586,11 @@
           "targetId": "FILE-203",
           "relation": "references-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-204",
+          "relation": "references-file",
+          "required": true
         }
       ],
       "dependents": [],
@@ -11528,14 +11613,21 @@
           "previousBlobSha": "f66d6ac7d892bdd15ed5bc87df814fb36f53663d",
           "blobSha": "edffb87e914bcdaacaab08f57f75a3993cab554e",
           "note": "Isolated candidate generation, no admission or publication"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "edffb87e914bcdaacaab08f57f75a3993cab554e",
+          "blobSha": "112740ac808deb41f8b83d6fc8c889e231ea46e8",
+          "note": "Register generated P245 artifact evidence as candidate only; no runtime admission"
         }
       ],
-      "blobSha": "edffb87e914bcdaacaab08f57f75a3993cab554e",
+      "blobSha": "112740ac808deb41f8b83d6fc8c889e231ea46e8",
       "contentMetadata": {
-        "contentLength": 4558
+        "contentLength": 5411
       },
       "ciRunId": null,
-      "testResult": "generation CI pending"
+      "testResult": "local candidate projection test passed; CI pending"
     },
     {
       "assetId": "FILE-200",
@@ -11584,8 +11676,8 @@
       "contentMetadata": {
         "contentLength": 2488
       },
-      "ciRunId": null,
-      "testResult": "remote binary test pending"
+      "ciRunId": 53098632998,
+      "testResult": "CI success; candidate-only, not visual/device acceptance"
     },
     {
       "assetId": "FILE-201",
@@ -11609,6 +11701,11 @@
       "dependents": [
         {
           "targetId": "FILE-202",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-204",
           "relation": "referenced-by-file",
           "required": true
         }
@@ -11672,6 +11769,11 @@
           "targetId": "FILE-199",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-204",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -11698,8 +11800,8 @@
       "contentMetadata": {
         "contentLength": 11801
       },
-      "ciRunId": null,
-      "testResult": "generation CI rerun pending"
+      "ciRunId": 53098996205,
+      "testResult": "CI success; candidate-only, not visual/device acceptance"
     },
     {
       "assetId": "FILE-203",
@@ -11741,6 +11843,77 @@
       },
       "ciRunId": null,
       "testResult": "generation CI pending"
+    },
+    {
+      "assetId": "FILE-204",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-202",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-201",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-089",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-197",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-188",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-194",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-198",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-199",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [
+        "EX-08-CHARACTER-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "620d11b96a4012737f579306bef753219c6b6e5a",
+          "note": "Register generated P245 artifact evidence as candidate only; no runtime admission"
+        }
+      ],
+      "blobSha": "620d11b96a4012737f579306bef753219c6b6e5a",
+      "contentMetadata": {
+        "contentLength": 3662
+      },
+      "ciRunId": null,
+      "testResult": "local candidate projection test passed; CI pending"
     }
   ]
 }

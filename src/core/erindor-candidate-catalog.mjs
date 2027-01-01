@@ -2,7 +2,7 @@
 import {importDev2Erindor} from './dev2-erindor-import.mjs';
 const invariant=(value,message)=>{if(!value)throw Error('Erindor catalog: '+message)};
 const row=(idField,id,fields)=>({[idField]:id,version:1,environment:'test',...fields});
-export function buildErindorCatalog({bases,sectors,roads,locations,manifest,registry,audioManifest,runtime}){
+export function buildErindorCatalog({bases,sectors,roads,locations,manifest,registry,audioManifest,runtime,dockingCandidate=null}){
  const imported=importDev2Erindor({bases,sectors,roads,locations,manifest});
  const source=new Map();
  for(const a of registry.items){invariant(a.id&&!source.has(a.id),'duplicate object '+a.id);source.set(a.id,a)}
@@ -44,7 +44,13 @@ export function buildErindorCatalog({bases,sectors,roads,locations,manifest,regi
  const p=audioManifest.characters[0],head=p.faceSource,body=p.registeredFallback;
  data.asset.push(row('assetId','ASSET-P245-HEAD-SOURCE',{name:'P245頭部（骨格なし・未結合）',category:'GLB',path:head.localPath,hash:head.gitBlobSha,qualityStatus:'検証中'}),
  row('assetId','ASSET-R53-BODY-SOURCE',{name:'R53検査用身体（P245ではない）',category:'GLB',path:body.localPath,hash:body.sourceBlobSha,qualityStatus:'検証中'}));
- // Do not register either file as a playable P245 character.
- return {data,audit,imported,roads:structuredClone(roads.roads),junctions:structuredClone(roads.stages),
+ // Candidate evidence can be shown in character/asset screens; no runtime path or action binding.
+ if(dockingCandidate){
+   const d=dockingCandidate;
+   invariant(d.formalPlacementAllowed===false&&d.runtimePlacementAllowed===false&&d.report?.formalPlacementAllowed===false&&d.artifact?.sha256===d.report.sha256&&d.artifact?.bytes===d.report.bytes&&d.report.bodyClips.includes('walk'),'invalid P245 candidate evidence');
+   data.asset.push(row('assetId',d.assetCandidateId,{name:'P245結合候補（CI成果物・未承認）',category:'GLB',hash:d.artifact.sha256,qualityStatus:'検証中'}));
+   data.character.push(row('characterId',d.characterCandidateId,{name:'P245結合候補（歩行・品質未承認）',assetId:d.assetCandidateId}));
+ }
+ return {data,audit,imported,dockingCandidate,roads:structuredClone(roads.roads),junctions:structuredClone(roads.stages),
    story:structuredClone(locations),geometry:manifest.worldGeometry,continentId};
 }

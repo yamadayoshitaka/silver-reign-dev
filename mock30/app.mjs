@@ -9,7 +9,7 @@ const root='../data/migration/dev2-erindor/';
 const catalog=fixtureMode?null:buildErindorCatalog(Object.fromEntries(await Promise.all(Object.entries({
  bases:root+'erindor-natural-base-placements.json',sectors:root+'erindor-800-sectors.json',roads:root+'erindor-stage-road-network.json',
  locations:root+'erindor-location-route-coordinate-registry.json',manifest:root+'source-manifest.json',registry:root+'source/object-registry.json',
- audioManifest:'../data/migration/dev2-character-audio/source-manifest.json',runtime:'../design/walk3d-runtime-masters.json'
+ audioManifest:'../data/migration/dev2-character-audio/source-manifest.json',dockingCandidate:'../data/migration/dev2-character-audio/p245-docking-candidate-manifest.json',runtime:'../design/walk3d-runtime-masters.json'
 }).map(async ([key,path])=>[key,await json(path)]))));
 const catalogData=catalog?Object.fromEntries(Object.keys(master.records).map(k=>[k,catalog.data[k]||[]])):fixtures;
 // The canonical data preview has its own test-only registry. Never reuse a synthetic-fixture save.

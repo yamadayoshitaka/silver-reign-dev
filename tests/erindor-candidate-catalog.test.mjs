@@ -61,3 +61,13 @@ test('unregistered source material/object references fail closed',()=>{
  registry.items=registry.items.filter(x=>x.id!=='ERD_FOREST_TEXTURE_CLUSTER_V1');
  assert.throws(()=>buildErindorCatalog({...input,registry}),/unregistered asset/);
 });
+
+test('generated P245 is visible only as a non-playable candidate, with immutable artifact evidence',()=>{
+ const d=read('data/migration/dev2-character-audio/p245-docking-candidate-manifest.json');
+ const projected=buildErindorCatalog({...input,dockingCandidate:d});
+ const store=createMockStore(read('design/internal/mock30-component-master.json'),read('schemas/mock30-registry.schema.json'),projected.data);
+ const character=store.find('character',d.characterCandidateId),asset=store.find('asset',d.assetCandidateId);
+ assert.equal(character.assetId,d.assetCandidateId);assert.equal(character.rigId,undefined);assert.equal(character.actionIds,undefined);
+ assert.equal(asset.path,undefined);assert.equal(asset.hash,d.artifact.sha256);assert.equal(asset.qualityStatus,'検証中');
+ assert.equal(d.report.bodyClips.length,51);assert.equal(d.report.faceClips,20);assert.equal(d.formalPlacementAllowed,false);
+});

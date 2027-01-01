@@ -20,6 +20,6 @@ const browser=await chromium.launch({headless:true});try{
  assert.equal(await real.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
  await real.goto('http://127.0.0.1:8769/mock30/#/ex-02-object-list');
  await real.waitForSelector('.record');assert.equal(await real.locator('.record').count(),35);
- assert.deepEqual(realErrors,[]);await real.close();
+ await real.goto('http://127.0.0.1:8769/mock30/#/ex-08-character-studio');await real.waitForSelector('.record');assert.ok(await real.locator('.record').getByText('P245結合候補（歩行・品質未承認）',{exact:true}).count());assert.ok(await real.getByRole('link',{name:'結合候補のCI成果物（期限付き）'}).count());assert.deepEqual(realErrors,[]);await real.close();
  assert.deepEqual(errors,[]);console.log('30 routes / 8 menu cards / 14 tools / create-delete / saved 2D-3D / debug and settings / tree-waveform-master-dependency-history / release protection / mobile width pass');
 }finally{await browser.close()}
