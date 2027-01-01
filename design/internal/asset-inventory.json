@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "734cefe9d58f9850a89a3b1b1477f02f616c4bf6",
-      "contentLength": 213305,
+      "blobSha": "6e5c172fc18ffd6781b1967029c248f30ffbda1d",
+      "contentLength": 214258,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3307,6 +3307,15 @@
       "references": [],
       "blobSha": "b3f205fdf0e034a8a0bc795c29d5f2beadcf1615",
       "contentLength": 2119,
+      "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "tests/import-dev2-delta.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [],
+      "blobSha": "96ffdf088aff5aa602515fb4dc643618d659a73c",
+      "contentLength": 1177,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -18262,7 +18271,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 16,
+      "version": 17,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18379,11 +18388,18 @@
           "previousBlobSha": "a03a3f9e99aabd6a82c2acb386acdaf8f0eeea81",
           "blobSha": "734cefe9d58f9850a89a3b1b1477f02f616c4bf6",
           "note": "Accepted migration import contract and added read-only delta planner"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "734cefe9d58f9850a89a3b1b1477f02f616c4bf6",
+          "blobSha": "6e5c172fc18ffd6781b1967029c248f30ffbda1d",
+          "note": "Accepted import contract; added deterministic delta skip regression"
         }
       ],
-      "blobSha": "734cefe9d58f9850a89a3b1b1477f02f616c4bf6",
+      "blobSha": "6e5c172fc18ffd6781b1967029c248f30ffbda1d",
       "contentMetadata": {
-        "contentLength": 213305
+        "contentLength": 214258
       }
     },
     {
@@ -18973,7 +18989,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/import-dev2-delta.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18985,11 +19001,43 @@
           "previousBlobSha": null,
           "blobSha": "b3f205fdf0e034a8a0bc795c29d5f2beadcf1615",
           "note": "Accepted migration import contract and added read-only delta planner"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "b3f205fdf0e034a8a0bc795c29d5f2beadcf1615",
+          "blobSha": "b3f205fdf0e034a8a0bc795c29d5f2beadcf1615",
+          "note": "Accepted import contract; added deterministic delta skip regression"
         }
       ],
       "blobSha": "b3f205fdf0e034a8a0bc795c29d5f2beadcf1615",
       "contentMetadata": {
         "contentLength": 2119
+      }
+    },
+    {
+      "assetId": "FILE-315",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/import-dev2-delta.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "96ffdf088aff5aa602515fb4dc643618d659a73c",
+          "note": "Accepted import contract; added deterministic delta skip regression"
+        }
+      ],
+      "blobSha": "96ffdf088aff5aa602515fb4dc643618d659a73c",
+      "contentMetadata": {
+        "contentLength": 1177
       }
     }
   ]
