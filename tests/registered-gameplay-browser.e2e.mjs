@@ -61,7 +61,7 @@ try{
      cameraKey:comparison.cameraKey,qualitySignature:comparison.qualitySignature,
      before:{drawCalls:first.drawCalls,triangles:first.triangles,frameTimeMs:first.frameTimeMs},
      after:{drawCalls:second.drawCalls,triangles:second.triangles,frameTimeMs:second.frameTimeMs},
-     delta:comparison.delta,measured:comparison.measured,qualityVerifiedExternally:comparison.qualityVerifiedExternally,attempts:attempt+1};
+     delta:comparison.delta,resourceDelta:comparison.resourceDelta,measured:comparison.measured,qualityVerifiedExternally:comparison.qualityVerifiedExternally,attempts:attempt+1};
    }catch(error){lastError=error.message}
   }
   throw Error('No comparable real WebGL same-scene pair after eight attempts: '+lastError);
@@ -71,6 +71,7 @@ try{
  assert.ok(stationary.before.drawCalls>0&&stationary.after.drawCalls>0);
  assert.equal(stationary.before.drawCalls,stationary.after.drawCalls,'same-scene idle WebGL draw calls must remain stable');
  assert.equal(stationary.before.triangles,stationary.after.triangles,'same-scene idle WebGL triangles must remain stable');
+ assert.ok(stationary.resourceDelta&&Object.values(stationary.resourceDelta).every(Number.isFinite),'real scene must report finite measured resource deltas');
  assert.ok(stationary.cameraKey&&stationary.qualitySignature,'actual WebGL comparison must retain camera and quality identity');
  console.log('REGISTERED_WEBGL_SAME_SCENE_REAL_MEASURED',JSON.stringify(stationary));
 
