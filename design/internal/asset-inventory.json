@@ -2932,8 +2932,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "895c83a1275c38ba104bfdded1b70336f63f3b98",
-      "contentLength": 6121,
+      "blobSha": "3c438d816d1f715bdf2b8cf377727c036177bf07",
+      "contentLength": 6247,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -17028,7 +17028,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/sync-dev-inventory.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17068,11 +17068,18 @@
           "previousBlobSha": "99a215174a0b8e840f3c5b0328a2d0ddea14b5e5",
           "blobSha": "895c83a1275c38ba104bfdded1b70336f63f3b98",
           "note": "INF-05 CI false-positive correction"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "895c83a1275c38ba104bfdded1b70336f63f3b98",
+          "blobSha": "3c438d816d1f715bdf2b8cf377727c036177bf07",
+          "note": "Allow inventory-only commits in INF-05 check mode"
         }
       ],
-      "blobSha": "895c83a1275c38ba104bfdded1b70336f63f3b98",
+      "blobSha": "3c438d816d1f715bdf2b8cf377727c036177bf07",
       "contentMetadata": {
-        "contentLength": 6121
+        "contentLength": 6247
       }
     },
     {
