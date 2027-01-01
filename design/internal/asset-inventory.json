@@ -3323,8 +3323,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "34018efcb31513bacc4a9a943b278239dab7ccd9",
-      "contentLength": 1440,
+      "blobSha": "1f6a1a4b101701f65eeac3bb0f59124ccb4a8e86",
+      "contentLength": 2019,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -18280,7 +18280,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 21,
+      "version": 22,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18432,6 +18432,13 @@
           "previousBlobSha": "c31fe94954afe47ecbbe95499e643da1082a2616",
           "blobSha": "348a714ef6613ada29fc9a2163a5463772272a71",
           "note": "Accepted full DEV2 delta regression after dual CI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "348a714ef6613ada29fc9a2163a5463772272a71",
+          "blobSha": "348a714ef6613ada29fc9a2163a5463772272a71",
+          "note": "Accepted S05 and verified pinned-source rerun idempotence test"
         }
       ],
       "blobSha": "348a714ef6613ada29fc9a2163a5463772272a71",
@@ -19104,14 +19111,14 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/dev2-delta-import.test.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
-      "blobSha": "34018efcb31513bacc4a9a943b278239dab7ccd9",
+      "blobSha": "1f6a1a4b101701f65eeac3bb0f59124ccb4a8e86",
       "contentMetadata": {
-        "contentLength": 1440
+        "contentLength": 2019
       },
       "changeHistory": [
         {
@@ -19120,6 +19127,13 @@
           "previousBlobSha": null,
           "blobSha": "34018efcb31513bacc4a9a943b278239dab7ccd9",
           "note": "DEV2 delta regression matrix"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "34018efcb31513bacc4a9a943b278239dab7ccd9",
+          "blobSha": "1f6a1a4b101701f65eeac3bb0f59124ccb4a8e86",
+          "note": "Accepted S05 and verified pinned-source rerun idempotence test"
         }
       ]
     }
