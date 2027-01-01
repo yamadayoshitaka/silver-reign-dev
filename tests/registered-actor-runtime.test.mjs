@@ -135,3 +135,19 @@ test('capsule sweep passes low ledge and blocks tall ledge with same master step
  assert.ok(high.x<3);
  assert.ok(high.supportY<2);
 });
+
+test('saved 2D sloped terrain drives footprint elevation without hovering or penetration',async()=>{
+ const collider=field((x,z)=>x*.08+z*.025);
+ const {actor}=create({collider,spawn:{x:4,z:6}});
+ const {terrainSupport}=await import('../src/core/terrain-locomotion.mjs');
+ let prev=actor.getState().x;
+ for(let i=0;i<24;i++){
+  const state=await frame(actor,{x:1,z:0});
+  const contact=terrainSupport(collider,state.x,state.z,p);
+  assert.ok(contact,'actor stays within saved L1');
+  assert.ok(state.x>=prev,'actor never moves backwards');
+  assert.ok(Math.abs(state.footY-contact.footY)<.03,'feet track saved 2D L1 within skin');
+  prev=state.x;
+ }
+ assert.ok(prev>4);
+});
