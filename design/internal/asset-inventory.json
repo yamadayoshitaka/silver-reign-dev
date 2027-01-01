@@ -3129,8 +3129,8 @@
         "src/core/terrain-layer1.mjs",
         "design/registered-actor-runtime.json"
       ],
-      "blobSha": "33e7ab75cd86def817ba6eec782b2b3a77442602",
-      "contentLength": 8464,
+      "blobSha": "a888ec54ea8c6b73d8030770a0107180d097f60b",
+      "contentLength": 8462,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18112,7 +18112,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 7,
+      "version": 8,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -18182,11 +18182,18 @@
           "previousBlobSha": "0cc6d9cf43e86587d86ab931b1e3591ecc4e35e2",
           "blobSha": "33e7ab75cd86def817ba6eec782b2b3a77442602",
           "note": "Verify configurable step height against saved L1 collision"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "33e7ab75cd86def817ba6eec782b2b3a77442602",
+          "blobSha": "a888ec54ea8c6b73d8030770a0107180d097f60b",
+          "note": "Repair step threshold regression failing core CI"
         }
       ],
-      "blobSha": "33e7ab75cd86def817ba6eec782b2b3a77442602",
+      "blobSha": "a888ec54ea8c6b73d8030770a0107180d097f60b",
       "contentMetadata": {
-        "contentLength": 8464
+        "contentLength": 8462
       }
     },
     {
