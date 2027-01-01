@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 3,
+  "completedChildren": 5,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -693,8 +693,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "a5106214560bd1457a327e77c41719070295daf9",
+          "changedFiles": [
+            "tests/atomic-gameplay-overlay.test.mjs",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53119471197,
+          "ciCommit": "364f4e8ecf21805db1a2988509f120eda1310368",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Multi-touch attack, pointerup, offscreen pointerleave and cancel reset verified by regression tests."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-06-UI-MANAGEMENT-STUDIO",
@@ -1118,8 +1137,29 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "d0964e9814e4812cb85e752080ff66c8ab8b7af9",
+          "changedFiles": [
+            "tests/registered-actor-audio.test.mjs",
+            "design/registered-actor-audio.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53119471197,
+          "ciCommit": "364f4e8ecf21805db1a2988509f120eda1310368",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/registered-actor-audio.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Pinned DEV2 source ID mapping for continent and three explicit stages verified; inferred stage rejected; provisional and test-only restrictions retained."
+        }
+      ],
       "externalDesignIds": [
         "EX-04-AUDIO-LIST",
         "EX-01-MAP3D-PREVIEW"
