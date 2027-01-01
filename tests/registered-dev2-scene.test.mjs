@@ -122,6 +122,13 @@ test('WebGL comparison rejects unequal camera or scene instead of claiming a fic
  const report=compareRegisteredRenderMetrics(before,after);
  assert.deepEqual(report.delta,{drawCalls:-30,triangles:-15000,frameTimeMs:-3,geometryCount:-2,textureCount:0});
  assert.equal(report.qualityVerifiedExternally,false);
+ const resources={geometryBytes:1024,instanceBytes:256,textureBaseBytes:2048,textureEstimatedMipBytes:3072,estimatedTotalBytes:4352,unknownTextureCount:0};
+ const withResources=compareRegisteredRenderMetrics({...before,resources},{...after,resources:{...resources,geometryBytes:512,estimatedTotalBytes:3840}});
+ assert.equal(withResources.resourceDelta.geometryBytes,-512);
+ assert.equal(withResources.resourceDelta.estimatedTotalBytes,-512);
+ assert.throws(()=>compareRegisteredRenderMetrics({...before,resources},after),/resource measurements/);
+ assert.throws(()=>compareRegisteredRenderMetrics({...before,resources},{...after,resources:{...resources,estimatedTotalBytes:1}}),/resource measurements/);
+
  assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,cameraKey:'other'}),/identical scene/);
  assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,revisionId:'different'}),/identical scene/);
  assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,qualitySignature:'reduced-quality'}),/identical scene/);
