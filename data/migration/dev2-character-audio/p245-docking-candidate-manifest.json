@@ -3,7 +3,7 @@
   "id": "P245-R53-DOCKED-CANDIDATE-001",
   "characterCandidateId": "CHAR-P245-DOCKED-CANDIDATE",
   "assetCandidateId": "ASSET-P245-DOCKED-CANDIDATE",
-  "qualityStatus": "generated-candidate",
+  "qualityStatus": "generated-and-desktop-browser-verified-candidate",
   "formalPlacementAllowed": false,
   "runtimePlacementAllowed": false,
   "sourceCommit": "52e27c40cc2865afe140fd23dc3b1ad5786fd25f",
@@ -116,10 +116,31 @@
   },
   "admissionPending": [
     "durable GLB asset storage",
-    "glTF conformance and actual skeletal playback",
+    "independent glTF conformance and human visual acceptance; desktop skeletal playback successful",
     "neck seam and hairstyle/face visual acceptance",
     "Android polygon/texture/performance and LOD",
     "rig, motion, action, collider, SE and placement master binding",
     "license review"
-  ]
+  ],
+  "browserVerification": {
+    "commit": "6742c7948b35adcec872c42d692c5b083955d6c4",
+    "runId": 53099404536,
+    "jobId": 164428743922,
+    "result": "success",
+    "runUrl": "https://github.com/yamadayoshitaka/silver-reign-dev/actions/runs/53099404536",
+    "renderArtifactId": 18385667481,
+    "renderArtifactName": "P245-candidate-render-review",
+    "expiresAt": "2027-01-08T06:17:08Z",
+    "headBone": "head_1",
+    "headChildren": 26,
+    "idle": true,
+    "walk": true,
+    "attack": true,
+    "headMatrixChanged": true,
+    "erindorGroundedMovement": true,
+    "triangles": 695785,
+    "drawCalls": 435,
+    "pixel8aAcceptance": false,
+    "visualAcceptance": false
+  }
 }

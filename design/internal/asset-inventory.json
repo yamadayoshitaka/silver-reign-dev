@@ -2121,8 +2121,8 @@
         ".github/workflows/p245-docking-candidate.yml",
         "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json"
       ],
-      "blobSha": "112740ac808deb41f8b83d6fc8c889e231ea46e8",
-      "contentLength": 5411,
+      "blobSha": "5fc6d9b63c6fa65ed7f9141547601a19c88d58cd",
+      "contentLength": 6392,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2184,8 +2184,8 @@
         "design/p245-docking-candidate.json",
         "data/migration/dev2-character-audio/source-manifest.json"
       ],
-      "blobSha": "620d11b96a4012737f579306bef753219c6b6e5a",
-      "contentLength": 3662,
+      "blobSha": "0404ab483454ffaa7d3e9136e9f131e72457325a",
+      "contentLength": 4421,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -11181,8 +11181,8 @@
       "contentMetadata": {
         "contentLength": 4811
       },
-      "ciRunId": null,
-      "testResult": "browser CI pending"
+      "ciRunId": 53099194544,
+      "testResult": "CI success; candidate-only"
     },
     {
       "assetId": "FILE-191",
@@ -11514,8 +11514,8 @@
       "contentMetadata": {
         "contentLength": 5398
       },
-      "ciRunId": null,
-      "testResult": "local candidate projection test passed; CI pending"
+      "ciRunId": 53099194519,
+      "testResult": "CI success; candidate-only"
     },
     {
       "assetId": "FILE-198",
@@ -11597,7 +11597,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/ERINDOR-P245-MIGRATION.md",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-198",
@@ -11662,14 +11662,21 @@
           "previousBlobSha": "edffb87e914bcdaacaab08f57f75a3993cab554e",
           "blobSha": "112740ac808deb41f8b83d6fc8c889e231ea46e8",
           "note": "Register generated P245 artifact evidence as candidate only; no runtime admission"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "112740ac808deb41f8b83d6fc8c889e231ea46e8",
+          "blobSha": "5fc6d9b63c6fa65ed7f9141547601a19c88d58cd",
+          "note": "Record actual candidate desktop WebGL/grounded walk CI and performance measurements; no mobile acceptance or admission"
         }
       ],
-      "blobSha": "112740ac808deb41f8b83d6fc8c889e231ea46e8",
+      "blobSha": "5fc6d9b63c6fa65ed7f9141547601a19c88d58cd",
       "contentMetadata": {
-        "contentLength": 5411
+        "contentLength": 6392
       },
-      "ciRunId": null,
-      "testResult": "local candidate projection test passed; CI pending"
+      "ciRunId": 53099404536,
+      "testResult": "desktop candidate render/walk CI success; formal gate incomplete"
     },
     {
       "assetId": "FILE-200",
@@ -11897,7 +11904,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-202",
@@ -11963,14 +11970,21 @@
           "previousBlobSha": null,
           "blobSha": "620d11b96a4012737f579306bef753219c6b6e5a",
           "note": "Register generated P245 artifact evidence as candidate only; no runtime admission"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "620d11b96a4012737f579306bef753219c6b6e5a",
+          "blobSha": "0404ab483454ffaa7d3e9136e9f131e72457325a",
+          "note": "Record actual candidate desktop WebGL/grounded walk CI and performance measurements; no mobile acceptance or admission"
         }
       ],
-      "blobSha": "620d11b96a4012737f579306bef753219c6b6e5a",
+      "blobSha": "0404ab483454ffaa7d3e9136e9f131e72457325a",
       "contentMetadata": {
-        "contentLength": 3662
+        "contentLength": 4421
       },
-      "ciRunId": null,
-      "testResult": "local candidate projection test passed; CI pending"
+      "ciRunId": 53099404536,
+      "testResult": "desktop candidate render/walk CI success; formal gate incomplete"
     },
     {
       "assetId": "FILE-205",
@@ -12025,8 +12039,8 @@
       "contentMetadata": {
         "contentLength": 6962
       },
-      "ciRunId": null,
-      "testResult": "browser CI pending"
+      "ciRunId": 53099404536,
+      "testResult": "CI success; candidate-only"
     },
     {
       "assetId": "FILE-206",
@@ -12070,8 +12084,8 @@
       "contentMetadata": {
         "contentLength": 1677
       },
-      "ciRunId": null,
-      "testResult": "browser CI pending"
+      "ciRunId": 53099404536,
+      "testResult": "CI success; candidate-only"
     }
   ]
 }
