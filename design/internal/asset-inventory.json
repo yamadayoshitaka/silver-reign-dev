@@ -1481,7 +1481,7 @@
     },
     {
       "path": ".github/workflows/walk3d-test-build.yml",
-      "blobSha": "3e6821e7f121c893c82e31b443a62ff61da60efc",
+      "blobSha": "a70ff4396391fa84de9503278978f273b05fce4c",
       "exists": true,
       "kind": "code",
       "references": [
@@ -1489,7 +1489,7 @@
         "scripts/audit-inventory-coverage.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3079
+      "contentLength": 3056
     },
     {
       "path": "design/screen-layouts.json",
@@ -8057,7 +8057,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/walk3d-test-build.yml",
       "exists": true,
-      "blobSha": "3e6821e7f121c893c82e31b443a62ff61da60efc",
+      "blobSha": "a70ff4396391fa84de9503278978f273b05fce4c",
       "version": 1,
       "dependencies": [],
       "dependents": [],
@@ -8067,7 +8067,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3079
+        "contentLength": 3056
       },
       "changeHistory": [
         {
