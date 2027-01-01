@@ -26,3 +26,25 @@ export function reverseDependencies(inventory,assetId){
  validateInventory(inventory);
  return inventory.records.filter(r=>r.dependencies.some(x=>x.targetId===assetId)).map(r=>r.assetId);
 }
+
+/** Resolve the full registered reverse-reference closure before changing or deleting an asset. */
+export function impactedAssets(inventory,assetId){
+ validateInventory(inventory);
+ const byId=new Map(inventory.records.map(r=>[r.assetId,r]));
+ if(!byId.has(assetId))error("INVENTORY_MISSING_REFERENCE","unknown asset: "+assetId);
+ const reverse=new Map(inventory.records.map(r=>[r.assetId,new Set()]));
+ for(const r of inventory.records)for(const d of r.dependencies)reverse.get(d.targetId).add(r.assetId);
+ const visited=new Set([assetId]),queue=[assetId];
+ for(let i=0;i<queue.length;i++)for(const dependent of reverse.get(queue[i])){
+  if(!visited.has(dependent)){visited.add(dependent);queue.push(dependent)}
+ }
+ return queue;
+}
+/** Deletion is denied when any active file directly or transitively depends on the asset. */
+export function assertAssetDeletable(inventory,assetId){
+ const affected=impactedAssets(inventory,assetId);
+ const byId=new Map(inventory.records.map(r=>[r.assetId,r]));
+ const blockers=affected.slice(1).filter(id=>byId.get(id).exists&&byId.get(id).lifecycleStatus!=="deleted");
+ if(blockers.length)error("INVENTORY_DELETE_PROTECTED","asset "+assetId+" is referenced by "+blockers.join(", "));
+ return {assetId,impacted:affected};
+}
