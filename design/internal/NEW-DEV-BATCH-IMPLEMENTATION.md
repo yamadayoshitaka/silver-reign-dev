@@ -215,3 +215,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-03 acknowledgement receipt gate
 - Clearing a local shared-operation draft now requires an explicit development-repository/branch remote receipt, a 40-character commit SHA, applied=true, and exact pending-operation equality. The browser validates receipt shape but cannot independently authenticate its provenance; the trusted GitHub adapter must verify the commit and applied operations. No browser-side GitHub credentials are introduced.
+
+### INF-03 shared draft to persistent CLI adapter
+- The existing atomic inventory mutation CLI accepts browser `silver-reign-shared-operations` drafts, translating create/update/delete to inventory operations with strict schema and revision checks. Browser-only records lacking repository/path/dependency metadata are rejected rather than invented. Dry-run is default; explicit `INVENTORY_MUTATION_DRY_RUN=0` is required to persist, with existing lock, revision guard, and reference validation. This is a local trusted CLI bridge, not authenticated browser-to-GitHub persistence.

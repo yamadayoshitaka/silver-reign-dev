@@ -12,7 +12,28 @@ const request=JSON.parse(await readFile(resolve(process.cwd(),requestPath),'utf8
 const originalBytes=await readFile(registry);
 const originalSha=createHash('sha256').update(originalBytes).digest('hex');
 const before=JSON.parse(originalBytes.toString('utf8'));
-const {inventory,changes}=mutateInventoryBatch(before,request.operations);
+// Accept browser-exported drafts only through explicit inventory record translation.
+// Reject unknown fields rather than silently treating a browser-only ID as a persisted asset.
+function normalizeOperations(input,inventory){
+ if(input?.format!=="silver-reign-shared-operations")return input.operations;
+ if(input.schemaVersion!==1||input.source!=="browser-local-draft"||input.applied!==false||!Array.isArray(input.operations)||!input.operations.length)throw Error("SHARED_DRAFT_INVALID");
+ const current=new Map(inventory.records.map(r=>[r.assetId,r]));
+ return input.operations.map(step=>{
+  if(!step||!["create","update","delete"].includes(step.type))throw Error("SHARED_DRAFT_OPERATION");
+  if(step.type==="create"){
+   const record=step.record;
+   if(!record||record.id!==record.assetId||!record.path||!record.repository||!Array.isArray(record.dependencies)||!Array.isArray(record.dependents)||!Array.isArray(record.externalDesignIds)||record.exists!==false)throw Error("SHARED_DRAFT_ASSET_SCHEMA");
+   return {operation:"create",record:{...record,version:record.version??1}};
+  }
+  const id=step.id;
+  if(typeof id!=="string"||!current.has(id))throw Error("SHARED_DRAFT_UNKNOWN_ASSET");
+  if(step.type==="delete")return {operation:"delete",record:id};
+  const prior=current.get(id);
+  if(step.expectedVersion!==prior.version||!step.patch||typeof step.patch!=="object"||Array.isArray(step.patch)||["assetId","path","repository","version","blobSha","exists"].some(k=>Object.hasOwn(step.patch,k)))throw Error("SHARED_DRAFT_REVISION_OR_PATCH");
+  return {operation:"update",record:{...prior,...step.patch,assetId:id,version:prior.version}};
+ });
+}
+const {inventory,changes}=mutateInventoryBatch(before,normalizeOperations(request,before));
 validateInventory(inventory);
 assertActiveReferenceIntegrity(inventory);
 if(process.env.INVENTORY_MUTATION_DRY_RUN!=='0'){
