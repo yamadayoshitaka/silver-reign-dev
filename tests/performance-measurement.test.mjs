@@ -14,3 +14,8 @@ test('only identical scene conditions can be compared',()=>{
  const r=compareSceneMeasurements(a,{...a,cameraZ:4},protocol);
  assert.equal(r.comparable,false);assert.deepEqual(r.differences,['cameraZ']);assert.equal(r.deltaFpsP50,null);
 });
+
+test('rejects invented or implausible benchmark values',()=>{
+ assert.throws(()=>validateSceneMeasurement({...a,fpsP50:Infinity},protocol),/Invalid benchmark metric/);
+ assert.throws(()=>validateSceneMeasurement({...a,fpsP50:10000},protocol),/Implausible benchmark metric/);
+});
