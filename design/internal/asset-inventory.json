@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "e38ec196df318022e887a2f9164c2bff6b4a855f",
-      "contentLength": 28588,
+      "blobSha": "0c12f318b0d5947b33e711784b199580a8c3b18b",
+      "contentLength": 28792,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3270,8 +3270,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "e20b0e3a6bb859091813408507cdaf17d6e32fed",
-      "contentLength": 1044
+      "blobSha": "bd2f5699079e6659d316a0dfee86eab92661a586",
+      "contentLength": 1946
     }
   ],
   "notVerified": [
@@ -15994,7 +15994,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 47,
+      "version": 48,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16328,11 +16328,18 @@
           "previousBlobSha": "86b62f51e2fbbdc3e78af6983ab773d0e719c60b",
           "blobSha": "e38ec196df318022e887a2f9164c2bff6b4a855f",
           "note": "Fix registry store syntax CI regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e38ec196df318022e887a2f9164c2bff6b4a855f",
+          "blobSha": "0c12f318b0d5947b33e711784b199580a8c3b18b",
+          "note": "INF-10 workflow and protected scope regressions"
         }
       ],
-      "blobSha": "e38ec196df318022e887a2f9164c2bff6b4a855f",
+      "blobSha": "0c12f318b0d5947b33e711784b199580a8c3b18b",
       "contentMetadata": {
-        "contentLength": 28588
+        "contentLength": 28792
       }
     },
     {
@@ -17947,7 +17954,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/infrastructure-acceptance.test.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17959,11 +17966,18 @@
           "previousBlobSha": null,
           "blobSha": "e20b0e3a6bb859091813408507cdaf17d6e32fed",
           "note": "INF-10 acceptance preflight"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e20b0e3a6bb859091813408507cdaf17d6e32fed",
+          "blobSha": "bd2f5699079e6659d316a0dfee86eab92661a586",
+          "note": "INF-10 workflow and protected scope regressions"
         }
       ],
-      "blobSha": "e20b0e3a6bb859091813408507cdaf17d6e32fed",
+      "blobSha": "bd2f5699079e6659d316a0dfee86eab92661a586",
       "contentMetadata": {
-        "contentLength": 1044
+        "contentLength": 1946
       }
     }
   ]

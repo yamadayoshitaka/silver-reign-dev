@@ -182,3 +182,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### Core CI syntax regression correction
 - Fixed a literal backslash-n accidentally inserted between browser registry adapter functions; the previous core run 53126444862 failed with a module parse SyntaxError. Verification required before completion credit.
+
+### INF-10 workflow wiring regressions
+- Added checks that the acceptance preflight runs before inventory validation and the full test suite, and that duplicate IDs or protected-scope drift fail closed.
