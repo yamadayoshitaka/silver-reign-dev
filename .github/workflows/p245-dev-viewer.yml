@@ -8,6 +8,7 @@ on:
       - 'scripts/bake-p245-physics-clips.mjs'
       - 'scripts/stage-p245-physics-registration.mjs'
       - 'tests/p245-fall-browser.mjs'
+      - 'design/internal/asset-inventory.json'
       - 'tests/p245-physics-bake.test.mjs'
       - 'scripts/build-p245-docking-candidate.py'
       - 'scripts/sync-dev-inventory.mjs'
