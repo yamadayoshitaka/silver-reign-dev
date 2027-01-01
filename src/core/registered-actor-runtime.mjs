@@ -32,7 +32,7 @@ export function createRegisteredActorRuntime({
  let state={x:spawn.x,z:spawn.z,footY:spawn.footY??start.footY,velocityY:0,yaw:0,moving:false,
  grounded:(spawn.footY??start.footY)<=start.footY, hp:m.vitals.maxHp,stamina:m.vitals.maxStamina,air:m.vitals.deathSeconds,underwaterSeconds:0,
  swimming:false,submerged:false,drowned:false,exhausted:false,deathCause:null,
- fallStartY:null,fallSeconds:0,fallHurt:false,speedMode:'human',actionId:null,clipName:null,motionMissing:null,
+ fallStartY:null,fallSeconds:0,fallHurt:false,elapsedSeconds:0,speedMode:'human',actionId:null,clipName:null,motionMissing:null,
  attackQueued:0,activeAttack:null,downTimer:0,recoverTimer:0,landingTimer:0};
  if(!finite(state.footY))throw Error('Invalid foot elevation');
  let attackQueue=[],attackStage=0,deferred=false,footstepClock=0,closed=false;
@@ -112,13 +112,14 @@ export function createRegisteredActorRuntime({
   if(![x,z,dt].every(finite)||dt<0||dt>p.maxFrameSeconds||!['human','horse'].includes(speedMode))throw Error('Invalid actor physics frame');
   state.speedMode=speedMode;state.diving=Boolean(dive);const startX=state.x,startZ=state.z;state.moving=false;
   const n=Math.hypot(x,z),scale=n>m.movement.minMovementThreshold?1/Math.max(1,n):0;
-  const speed=state.swimming?m.movement.waterMps:m.movement[speedMode+'Mps']*(state.grounded?1:m.movement.airborneFactor);
-  const maxDistance=Math.max(speed*dt,Math.abs(state.velocityY)*dt+22*dt*dt);
+  const movementSpeed=()=>state.swimming?m.movement.waterMps:m.movement[speedMode+'Mps']*(state.grounded?1:m.movement.airborneFactor);
+  // Bound substeps for either mode, including shore entry/exit during this frame.
+  const maxDistance=Math.max(Math.max(m.movement.waterMps,m.movement[speedMode+'Mps'])*dt,Math.abs(state.velocityY)*dt+22*dt*dt);
   const steps=Math.max(1,Math.ceil(maxDistance/p.maxSubstep),Math.ceil(dt*60)),h=dt/steps;
   const actionEvents=new Set();
   for(let i=0;i<steps;i++){
    if(state.hp>0&&state.downTimer<=0&&state.recoverTimer<=0&&scale){
-    const dx=x*scale*speed*h,dz=z*scale*speed*h;
+    const speed=movementSpeed(),dx=x*scale*speed*h,dz=z*scale*speed*h;
     if(dx||dz){if(!move(dx,dz)){if(dx)move(dx,0);if(dz)move(0,dz);}}
    }
    const ground=terrainSupport(collider,state.x,state.z,p);
@@ -130,9 +131,9 @@ export function createRegisteredActorRuntime({
    // Canonical source requires actual neck/face immersion, not only water below avatar.
    if(state.hp>0)state.swimming=finite(waterY)&&shouldEnterSwimming({waterY,terrainY,avatarY:state.footY,neckHeightM:faceHeight,wasSwimming:state.swimming});
    if(state.swimming&&finite(waterY)){
-    if(!oldSwim){actionEvents.add('enterWater');state.fallHurt=false;}
+    if(!oldSwim){actionEvents.add('enterWater');state.fallHurt=false;state.downTimer=0;state.recoverTimer=0;state.landingTimer=0;}
     const w=stepDive({y:state.footY,velocity:state.velocityY,terrainY,waterY,neckHeightM:faceHeight,dt:h,diving:state.diving,swimming:true,alive:state.hp>0,exhausted:state.exhausted});
-    state.footY=w.y;state.velocityY=w.velocity;state.fallStartY=null;state.fallSeconds=0;state.grounded=false;
+    state.footY=Math.max(w.y,ground.footY);state.velocityY=state.footY>w.y?Math.max(0,w.velocity):w.velocity;state.fallStartY=null;state.fallSeconds=0;state.grounded=false;
    }else{
     if(oldSwim)actionEvents.add('exitWater');
     const r=stepGroundVertical({y:state.footY,velocity:state.velocityY,fallStartY:state.fallStartY,fallSeconds:state.fallSeconds,supportY:ground.footY,dt:h,hp:state.hp,stepM:p.maxStepHeight});
@@ -153,6 +154,8 @@ export function createRegisteredActorRuntime({
    Object.assign(state,stepWaterVitals(state,{dt:h,swimming:state.swimming,submerged:state.submerged,rules:m.vitals}));
    if(state.hp<hpBeforeWater)actionEvents.add('waterDamage');
    if(state.hp<=0&&state.deathCause===null)state.deathCause=state.drowned?'drown':'other';
+   // A death on land cannot retroactively become a drowning event.
+   if(state.deathCause&&state.deathCause!=='drown')state.drowned=false;
    if(oldSub&&!state.submerged&&state.swimming)actionEvents.add('surface');
    if(state.grounded&&state.hp>0){
     const oldDown=state.downTimer;state.downTimer=Math.max(0,state.downTimer-h);
@@ -161,6 +164,7 @@ export function createRegisteredActorRuntime({
     state.landingTimer=Math.max(0,state.landingTimer-h);
    }
   }
+  state.elapsedSeconds+=dt;
   const dx=state.x-startX,dz=state.z-startZ;state.moving=Math.hypot(dx,dz)>1e-7;if(state.moving)state.yaw=Math.atan2(dx,dz);
   if(!inAttackState()&&state.activeAttack)cancelAttack();
   for(const role of actionEvents)await activate(role);

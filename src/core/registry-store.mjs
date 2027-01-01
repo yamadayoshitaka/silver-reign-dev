@@ -10,7 +10,7 @@ async function isZombie(pid){
  try{const stat=await readFile(`/proc/${pid}/stat`,"utf8");return /^\s*Z\s/.test(stat.slice(stat.lastIndexOf(")")+1))}
  catch{return false}
 }
-import {transact,RegistryError} from "./registry-crud.mjs";
+import {transact,inspectUpdate,RegistryError} from "./registry-crud.mjs";
 export async function openRegistry(filePath){
  let state;
  try{state=JSON.parse(await readFile(filePath,"utf8"))}
@@ -71,5 +71,5 @@ export function createRegistryStore(filePath){
   sharedQueues.set(key,settled);
   try{return await task}finally{if(sharedQueues.get(key)===settled)sharedQueues.delete(key)}
  }
- return {apply,read:()=>openRegistry(filePath)};
+ return {apply,read:()=>openRegistry(filePath),inspectUpdate:async(id,patch)=>inspectUpdate(await openRegistry(filePath),id,patch)};
 }

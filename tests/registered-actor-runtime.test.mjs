@@ -173,3 +173,77 @@ test('saved L1 contact, step and fall regression use one registered physics sour
  assert.equal(falling.grounded,false);
  assert.ok(falling.footY>floor.footY);
 });
+
+test('horse action uses exact registered run while moving and returns through attack to run then idle',async()=>{
+ const {actor,played}=create();
+ const humanStart=actor.getState().x;
+ const human=await frame(actor,{x:.5});
+ const horse=await frame(actor,{x:.5,speedMode:'horse'});
+ assert.ok(Math.abs((horse.x-human.x)/(human.x-humanStart)-3)<1e-8);
+ assert.equal(horse.clipName,'run');
+ assert.equal(horse.actionId,'ACT-DEV2-run');
+ assert.equal(await actor.attack(),true);
+ let s=await frame(actor,{x:.5,speedMode:'horse'});
+ assert.equal(s.clipName,'slash_down');assert.ok(s.x>horse.x);
+ await actor.motionFinished('slash_down');
+ assert.equal(actor.getState().clipName,'run');
+ s=await frame(actor,{speedMode:'horse'});
+ assert.equal(s.clipName,'idle');assert.equal(s.moving,false);
+ assert.equal(played.at(-1)[0],'idle');
+ assert.ok(Math.abs(s.elapsedSeconds-.4)<1e-8);
+});
+test('dive release resets breath only after measured face clears surface',async()=>{
+ const {actor,sounds}=create({collider:field(-25),spawn:{x:2,z:4,footY:-1.48},waterAt:()=>0});
+ let s;for(let i=0;i<40;i++)s=await frame(actor);
+ assert.equal(s.clipName,'swim_tread');assert.equal(s.air,30);
+ const beforeX=s.x,surfacesBefore=sounds.filter(([id])=>id==='ACT-NEWDEV-SURFACE').length;
+ s=await frame(actor,{x:1,speedMode:'horse'});
+ assert.equal(s.clipName,'swim');assert.ok(Math.abs(s.x-beforeX-.25)<1e-8);
+ for(let i=0;i<20;i++)s=await frame(actor,{dive:true});
+ assert.equal(s.clipName,'dive');assert.ok(s.underwaterSeconds>1);
+ s=await frame(actor,{dive:false});assert.equal(s.submerged,true);assert.ok(s.air<30);
+ for(let i=0;i<100&&s.submerged;i++)s=await frame(actor);
+ assert.equal(s.submerged,false);assert.equal(s.air,30);assert.equal(s.underwaterSeconds,0);
+ assert.equal(sounds.filter(([id])=>id==='ACT-NEWDEV-SURFACE').length-surfacesBefore,1);
+});
+test('saved graded shoreline permits swim exit and grounded land return with one event',async()=>{
+ const terrain=field(x=>-4+x*.4);
+ const {actor,sounds}=create({collider:terrain,spawn:{x:2,z:4,footY:-1.48},waterAt:()=>0});
+ const {terrainSupport}=await import('../src/core/terrain-locomotion.mjs');
+ let s;for(let i=0;i<30;i++)s=await frame(actor);
+ assert.equal(s.swimming,true);
+ for(let i=0;i<120;i++){
+  s=await frame(actor,{x:1,speedMode:'human'});
+  const ground=terrainSupport(terrain,s.x,s.z,p);
+  assert.ok(s.footY>=ground.footY-1e-8);
+  if(s.grounded&&!s.swimming&&s.x>20)break;
+ }
+ assert.equal(s.swimming,false);assert.equal(s.grounded,true);assert.equal(s.submerged,false);
+ assert.equal(s.clipName,'walk');assert.equal(s.air,30);
+ assert.equal(sounds.filter(([id])=>id==='ACT-NEWDEV-EXITWATER').length,1);
+});
+test('death at thirty submerged seconds rejects all further movement and attacks',async()=>{
+ const {actor,sounds}=create({collider:field(-25),waterAt:()=>0});
+ let s;for(let i=0;i<300;i++)s=await frame(actor,{dive:true});
+ assert.equal(s.hp,0);assert.equal(s.clipName,'drown');assert.equal(s.deathCause,'drown');
+ const prior=s;
+ for(let i=0;i<10;i++)s=await frame(actor,{x:1,dive:false,speedMode:'horse'});
+ assert.equal(s.x,prior.x);assert.equal(s.z,prior.z);assert.equal(s.hp,0);assert.equal(s.drowned,true);
+ assert.equal(await actor.attack(),false);assert.equal(sounds.filter(([id])=>id==='ACT-DEV2-drown').length,1);
+});
+test('sloped support retains landing, down and recovery footprint height after >3s fall',async()=>{
+ const terrain=field((x,z)=>x*.1+z*.08),{actor,played}=create({collider:terrain,spawn:{x:2,z:4,footY:180}});
+ const {terrainSupport}=await import('../src/core/terrain-locomotion.mjs');
+ const ground=terrainSupport(terrain,2,4,p);
+ let s,downSeen=false,recoverSeen=false;
+ for(let i=0;i<100;i++){
+  s=await frame(actor);
+  assert.ok(s.footY>=ground.footY-1e-8);
+  if(s.clipName==='down'||s.clipName==='recover'){
+   assert.ok(s.hp<100);assert.ok(Math.abs(s.footY-ground.footY)<1e-8);
+   downSeen||=s.clipName==='down';recoverSeen||=s.clipName==='recover';
+  }
+  if(s.grounded&&recoverSeen&&s.clipName==='idle')break;
+ }
+ assert.ok(downSeen&&recoverSeen);assert.ok(played.some(([c])=>c==='down'));assert.equal(s.clipName,'idle');
+});

@@ -99,7 +99,67 @@ export function prefetchRegisteredSceneRegion(plan,{x,z,radiusMeters}={}){
  if(!plan?.revisionId||!Array.isArray(plan.cells)||!plan.collider||!Number.isFinite(x)||!Number.isFinite(z)||!Number.isFinite(radiusMeters)||radiusMeters<=0)throw Error('Invalid registered scene prefetch');
  const size=plan.geometry?.sectorSizeMeters;
  if(!Number.isFinite(size)||size<=0)throw Error('Invalid registered sector size');
- const cells=plan.cells.filter(c=>Math.hypot(Math.max(c.sx*size-x,0,x-(c.sx+1)*size),Math.max(c.sz*size-z,0,z-(c.sz+1)*size))<=radiusMeters);
- if(!cells.length||sampleTerrainHeight(plan.collider,x,z)===null)throw Error('No saved collider in requested scene region');
+ const ox=plan.geometry.originX??0,oz=plan.geometry.originZ??0;
+ const sx=Math.floor((x-ox)/size),sz=Math.floor((z-oz)/size);
+ const cells=plan.cells.filter(c=>Math.hypot(Math.max(ox+c.sx*size-x,0,x-(ox+(c.sx+1)*size)),Math.max(oz+c.sz*size-z,0,z-(oz+(c.sz+1)*size)))<=radiusMeters);
+ if(!cells.some(c=>c.sx===sx&&c.sz===sz)||sampleTerrainHeight(plan.collider,x,z)===null)throw Error('No saved collider in requested scene region');
  return {revisionId:plan.revisionId,focus:{x,z,radiusMeters},cells,collider:plan.collider,source:'registered-saved-scene-plan'};
+}
+
+/**
+ * Coordinate a sliding registered detail window. Full terrain remains mounted;
+ * renderer instances and collider index are prepared as one payload and switched
+ * together. No unprepared destination is authorized, including while I/O runs.
+ * Region resources are owned by prepare/release callbacks, never by the planner.
+ */
+export function createRegisteredDetailStream({plan,initial,prepare,swap,release,onStatus=()=>{},prefetchFraction,lookaheadFraction}){
+ const R=plan?.policy?.detailRadiusMeters;
+ need(Number.isFinite(R)&&R>0&&initial?.revisionId===plan.revisionId&&point(initial.focus)&&initial.colliderIndex?.revisionId===plan.revisionId,'初期ストリーミング領域不正');
+ need(typeof prepare==='function'&&typeof swap==='function'&&typeof release==='function','領域処理未登録');
+ need(Number.isFinite(prefetchFraction)&&prefetchFraction>0&&prefetchFraction<1&&Number.isFinite(lookaheadFraction)&&lookaheadFraction>=0&&prefetchFraction+lookaheadFraction<1,'先読み設定不正');
+ let active=initial,ready=null,pending=null,closed=false,failedKey=null,serial=0,lastMove={x:initial.focus.x,z:initial.focus.z};
+ const {geometry}=plan,size=geometry.sectorSizeMeters,ox=geometry.originX??0,oz=geometry.originZ??0;
+ const cellKeys=new Set(plan.cells.map(c=>c.key??c.sx+','+c.sz));
+ const valid=(x,z)=>{
+  const sx=Math.floor((x-ox)/size),sz=Math.floor((z-oz)/size);
+  return cellKeys.has(sx+','+sz)&&sampleTerrainHeight(plan.collider,x,z)!==null;
+ };
+ const covered=(region,x,z,margin)=>Math.hypot(x-region.focus.x,z-region.focus.z)+margin<R;
+ const status=(state,extra={})=>onStatus({state,revisionId:plan.revisionId,activeFocus:{...active.focus},serial,...extra});
+ const dropReady=()=>{if(ready){release(ready);ready=null}};
+ function request(x,z,dx,dz){
+  if(pending||closed)return;
+  const n=Math.hypot(dx,dz),shift=R*lookaheadFraction;
+  const suggested=n?{x:x+dx/n*shift,z:z+dz/n*shift}:{x,z};
+  const focus=valid(suggested.x,suggested.z)?suggested:{x,z};
+  const step=R*prefetchFraction/2,key=Math.floor(focus.x/step)+','+Math.floor(focus.z/step);
+  if(ready&&Math.hypot(focus.x-ready.focus.x,focus.z-ready.focus.z)<step)return;
+  if(key===failedKey)return;
+  dropReady();
+  let ticket;
+  try{ticket=prefetchRegisteredSceneRegion(plan,{...focus,radiusMeters:R})}catch(e){failedKey=key;status('error',{error:e.message});return}
+  status('preparing',{targetFocus:focus,cells:ticket.cells.length});
+  pending=Promise.resolve().then(()=>prepare({ ...plan,focus:{...focus,y:sampleTerrainHeight(plan.collider,focus.x,focus.z)} },ticket))
+   .then(region=>{
+    if(closed){if(region)release(region);return}
+    if(region?.revisionId!==plan.revisionId||region.colliderIndex?.revisionId!==plan.revisionId||!point(region.focus)||region.focus.x!==focus.x||region.focus.z!==focus.z){if(region)release(region);throw Error('Stale or mismatched registered scene region')}
+    ready=region;failedKey=null;status('ready',{targetFocus:focus,cells:ticket.cells.length});
+   }).catch(e=>{if(!closed){failedKey=key;status('error',{error:e?.message??String(e)})}}).finally(()=>{pending=null});
+ }
+ function authorize({x,z,targetX,targetZ,radius}){
+  if(closed||![x,z,targetX,targetZ,radius].every(Number.isFinite)||radius<=0)return null;
+  if(!valid(targetX,targetZ)){status('blocked',{reason:'no-saved-base'});return null}
+  const margin=radius+2,atDistance=Math.hypot(targetX-active.focus.x,targetZ-active.focus.z);
+  const vx=targetX-x,vz=targetZ-z;
+  lastMove={x,z};
+  if(ready&&atDistance>=R*prefetchFraction&&covered(ready,x,z,margin)&&covered(ready,targetX,targetZ,margin)){
+   const prev=active,next=ready;swap(next,prev);active=next;ready=null;serial++;
+   release(prev);status('active');
+  }
+  if(Math.hypot(targetX-active.focus.x,targetZ-active.focus.z)>=R*prefetchFraction&&!ready)request(targetX,targetZ,vx,vz);
+  else if(ready&&!covered(ready,targetX,targetZ,margin)&&!pending){dropReady();request(targetX,targetZ,vx,vz)}
+  if(!covered(active,x,z,margin)||!covered(active,targetX,targetZ,margin)){status('blocked',{reason:'detail-not-prepared'});return null}
+  return active.colliderIndex;
+ }
+ return {authorize,whenPrepared:()=>pending??Promise.resolve(),getState:()=>({activeFocus:{...active.focus},lastMove:{...lastMove},ready:!!ready,pending:!!pending,serial}),dispose(){if(closed)return;closed=true;dropReady();release(active)}};
 }

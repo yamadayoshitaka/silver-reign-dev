@@ -1,5 +1,5 @@
 import {sampleTerrainHeight} from '../core/terrain-layer1.mjs';
-import {generateDetailInstances} from '../core/registered-dev2-scene-plan.mjs';
+import {generateDetailInstances,createRegisteredDetailStream} from '../core/registered-dev2-scene-plan.mjs';
 import {generateRegisteredRailInstances,buildRegisteredBaseColliders} from '../core/registered-base-colliders.mjs';
 import {mountDev2Environment} from './dev2-environment-three.mjs';
 import {mountRegisteredGameplay} from './registered-gameplay-runtime.mjs';
@@ -12,18 +12,44 @@ function viewport(THREE,OrbitControls,container,{pixelRatio=1.5,background='#b8c
  const ambient=new THREE.HemisphereLight(0xf5f7ff,0x768075,2.0);scene.add(ambient);const sun=new THREE.DirectionalLight(0xfff0d3,2.2);sun.position.set(150,300,100);scene.add(sun);
  const fit=()=>{const w=container.clientWidth,h=container.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}};
  const observer=new ResizeObserver(fit);observer.observe(container);fit();
- const clock=new THREE.Clock();let frame=0,disposed=false;const cleanup=[];
- function start(update=()=>{}){function loop(){if(disposed||!container.isConnected){dispose();return}frame=requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.1);if(controls.enabled)controls.update();update(dt);renderer.render(scene,camera);container.dataset.drawCalls=String(renderer.info.render.calls);container.dataset.triangles=String(renderer.info.render.triangles);
+ const clock=new THREE.Clock();let frame=0,disposed=false,lastSample=-Infinity,lastPhase='';const cleanup=[];
+ function start(update=()=>{}){function loop(){if(disposed||!container.isConnected){dispose();return}frame=requestAnimationFrame(loop);const frameSeconds=clock.getDelta(),dt=Math.min(frameSeconds,.1);if(controls.enabled)controls.update();update(dt);renderer.render(scene,camera);container.dataset.drawCalls=String(renderer.info.render.calls);container.dataset.triangles=String(renderer.info.render.triangles);
   if(container.dataset.gameplayReady==='true'){
    const action=container.dataset.actionId??'',motion=container.dataset.motionId??'';
    const phase=action.includes('slash')||motion.toLowerCase().includes('attack')?'attack':container.dataset.actorMoving==='true'?'walk':'idle';
    const key='rendererMetrics'+phase[0].toUpperCase()+phase.slice(1);
-   const snapshot={revisionId:container.dataset.revisionId,phase,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,frameTimeMs:dt*1000,source:'actual-three-renderer-info'};
-   container.dataset[key]=JSON.stringify(snapshot);
+   const now=performance.now();
+   if(now-lastSample>=500||phase!==lastPhase){
+    const snapshot={revisionId:container.dataset.revisionId,phase,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,frameTimeMs:frameSeconds*1000,geometryCount:renderer.info.memory.geometries,textureCount:renderer.info.memory.textures,resources:estimateSceneResources(scene),detailRegionSerial:Number(container.dataset.detailRegionSerial??0),source:'actual-three-renderer-info'};
+    container.dataset[key]=JSON.stringify(snapshot);lastPhase=phase;lastSample=now;
+   }
   }}loop()}
  function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);observer.disconnect();for(const fn of cleanup)fn();controls.dispose();const seen=new Set(),release=x=>{if(x&&typeof x.dispose==='function'&&!seen.has(x)){seen.add(x);x.dispose()}};scene.traverse(o=>{release(o.geometry);for(const m of [].concat(o.material??[])){for(const v of Object.values(m))if(v?.isTexture)release(v);release(m)}});renderer.dispose();renderer.domElement.remove()}
  return {scene,renderer,camera,controls,ambient,sun,start,dispose,cleanup};
 }
+// Approximate resident bytes using only the mounted Three.js resource objects.
+ // Buffer attributes and textures are deduplicated; browser/driver overhead is
+ // unknown and this is NOT a physical device or exact GPU-memory measurement.
+ export function estimateSceneResources(scene){
+  const geometries=new Set(),attributes=new Set(),textures=new Set();
+  let geometryBytes=0,instanceBytes=0,textureBaseBytes=0,textureEstimatedMipBytes=0,unknownTextureCount=0;
+  const attr=(a,isInstance=false)=>{const array=a?.isInterleavedBufferAttribute?a.data?.array:a?.array;if(!array||attributes.has(array))return;attributes.add(array);if(isInstance)instanceBytes+=array.byteLength;else geometryBytes+=array.byteLength};
+  const texture=t=>{if(!t?.isTexture||textures.has(t))return;textures.add(t);
+   const img=t.image;
+   if(Array.isArray(t.mipmaps)&&t.mipmaps.length&&t.mipmaps.every(m=>m.data?.byteLength!==undefined)){const total=t.mipmaps.reduce((n,m)=>n+m.data.byteLength,0);textureBaseBytes+=t.mipmaps[0].data.byteLength;textureEstimatedMipBytes+=total;return}
+   if(!img?.width||!img?.height||Array.isArray(img)){unknownTextureCount++;return}
+   const base=img.data?.byteLength??img.width*img.height*4*(img.depth??1);
+   textureBaseBytes+=base;textureEstimatedMipBytes+=t.generateMipmaps?Math.ceil(base*4/3):base;
+  };
+  scene.traverse(o=>{
+   const g=o.geometry;
+   if(g&&!geometries.has(g)){geometries.add(g);attr(g.index);for(const a of Object.values(g.attributes??{}))attr(a);for(const ar of Object.values(g.morphAttributes??{}))for(const a of ar)attr(a)}
+   attr(o.instanceMatrix,true);attr(o.instanceColor,true);
+   for(const m of [].concat(o.material??[]))for(const val of Object.values(m))texture(val);
+   texture(o.skeleton?.boneTexture);
+  });
+  return {geometryBytes,instanceBytes,textureBaseBytes,textureEstimatedMipBytes,estimatedTotalBytes:geometryBytes+instanceBytes+textureEstimatedMipBytes,unknownTextureCount,method:'unique-array-byte-length + image RGBA8 fallback with approximate mip chain; mounted resources only, not measured GPU usage'};
+ }
 function meshFrom(THREE,positions,uvs,indices,mat){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeVertexNormals();return new THREE.Mesh(g,mat)}
 function foliage(THREE,recipe){
  const profile=recipe.renderProfile,tree=profile==='crossed_alpha_foliage_instanced_v1',grass=profile.includes('grass'),flower=profile.includes('flower'),rock=profile==='lowpoly_rock_instanced_v1';
@@ -72,7 +98,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
    for(let j=0;j<=sub;j++)for(let i=0;i<=sub;i++){const x=(cell.sx+i/sub)*size,z=(cell.sz+j/sub)*size;p.push(x,h(x,z),z);u.push(x/repeat,z/repeat)}
    for(let j=0;j<sub;j++)for(let i=0;i<sub;i++){const a=offset+j*(sub+1)+i,b=a+1,c=a+sub+1,d=c+1;ind.push(a,c,b,b,c,d)}
   }
-  const roadBatches=new Map(),worldProfile=gameplay?.worldProfile??await fetch(url("design/dev2-world-runtime-profile.json")).then(r=>{if(!r.ok)throw Error("world runtime profile missing");return r.json()}),rails=generateRegisteredRailInstances(plan,worldProfile.collision),railBoundsByPath=new Map();
+  const roadBatches=new Map(),worldProfile=gameplay?.worldProfile??await fetch(url("design/dev2-world-runtime-profile.json")).then(r=>{if(!r.ok)throw Error("world runtime profile missing");return r.json()});
   for(const r of plan.roads){
    if(!roadBatches.has(r.material.id))roadBatches.set(r.material.id,{mat:r.material,positions:[],uvs:[],indices:[]});
    const b=roadBatches.get(r.material.id);
@@ -89,25 +115,73 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
    scene.add(meshFrom(THREE,batch.positions,batch.uvs,batch.indices,mat));
   }
   const water=new THREE.Mesh(new THREE.PlaneGeometry(geometry.columns*size,geometry.rows*size),new THREE.MeshStandardMaterial({color:policy.seaColor,roughness:.5,metalness:.05}));water.rotation.x=-Math.PI/2;water.position.set(geometry.columns*size/2,seaLevel,geometry.rows*size/2);scene.add(water);
-  const detail=generateDetailInstances(plan);
-  for(const {recipe,instances} of detail.entries.values())for(const p of foliage(THREE,recipe))instanced(THREE,scene,p.geometry,p.material,instances,(o,r)=>{o.position.set(r.x,r.y,r.z);o.rotation.set(0,r.rotation+p.yaw,0);o.scale.setScalar(r.scale)});
-  let railCount=0;
-  for(const [path,rows] of rails){if(!rows.length)continue;const gltf=await new GLTFLoader().loadAsync(url(path));gltf.scene.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(gltf.scene),span=bounds.max.x-bounds.min.x; if(!(span>0))throw Error('ガードレール寸法不正');railBoundsByPath.set(path,{spanX:span,spanY:bounds.max.y-bounds.min.y,spanZ:bounds.max.z-bounds.min.z});
-   gltf.scene.traverse(m=>{if(!m.isMesh)return;const g=m.geometry.clone();g.applyMatrix4(m.matrixWorld);g.translate(-(bounds.min.x+bounds.max.x)/2,-bounds.min.y,-(bounds.min.z+bounds.max.z)/2);
-    instanced(THREE,scene,g,m.material,rows,(o,r)=>{o.position.set(r.x,r.y,r.z);o.rotation.set(0,r.yaw,0);o.scale.setScalar(r.pitch/span)})});railCount+=rows.length;
+  // Detail regions own only instance buffers. Registered master geometry/material
+  // is retained in a bounded cache (one entry per registered master or rail path).
+  // The full terrain/road meshes stay mounted; no duplicate terrain on a switch.
+  const foliageCache=new Map(),railCache=new Map(),released=new Set();
+  let detailDisposed=false,stream=null,initialRegion=null;
+  const release=x=>{if(x&&typeof x.dispose==='function'&&!released.has(x)){released.add(x);x.dispose()}};
+  const releaseMaterial=m=>{for(const a of [].concat(m??[])){for(const t of Object.values(a))if(t?.isTexture)release(t);release(a)}};
+  const releasePieces=parts=>{for(const p of parts){release(p.geometry);releaseMaterial(p.material)}};
+  const releaseRegion=region=>{region.group.removeFromParent();for(const m of [...region.group.children]){m.removeFromParent();m.dispose()}};
+  v.cleanup.push(()=>{detailDisposed=true;if(stream)stream.dispose();else if(initialRegion)releaseRegion(initialRegion);for(const parts of foliageCache.values())releasePieces(parts);for(const job of railCache.values())job.then(r=>releasePieces(r.parts),()=>{});foliageCache.clear();railCache.clear()});
+  const railAsset=path=>{
+   if(!railCache.has(path)){
+    const job=new GLTFLoader().loadAsync(url(path)).then(gltf=>{
+     gltf.scene.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(gltf.scene),size=bounds.getSize(new THREE.Vector3());
+     const dimensions={spanX:size.x,spanY:size.y,spanZ:size.z};const parts=[];
+     if(![size.x,size.y,size.z].every(v=>Number.isFinite(v)&&v>0)){gltf.scene.traverse(m=>{release(m.geometry);releaseMaterial(m.material)});throw Error('ガードレール寸法不正: '+path)}
+     gltf.scene.traverse(m=>{if(!m.isMesh)return;const g=m.geometry.clone();g.applyMatrix4(m.matrixWorld);g.translate(-(bounds.min.x+bounds.max.x)/2,-bounds.min.y,-(bounds.min.z+bounds.max.z)/2);parts.push({geometry:g,material:m.material});release(m.geometry)});
+     if(detailDisposed){releasePieces(parts);throw Error('Detail viewport disposed')}
+     return {parts,dimensions};
+    });railCache.set(path,job);
+   }
+   return railCache.get(path);
+  };
+  async function buildRegion(regionPlan){
+   if(detailDisposed)throw Error('Detail viewport disposed');
+   const group=new THREE.Group(),region={group,revisionId:regionPlan.revisionId,focus:regionPlan.focus};
+   try{
+    const detail=generateDetailInstances(regionPlan),rails=generateRegisteredRailInstances(regionPlan,worldProfile.collision),railBoundsByPath=new Map();
+    for(const [id,{recipe,instances}] of detail.entries){
+     if(!foliageCache.has(id))foliageCache.set(id,foliage(THREE,recipe));
+     for(const p of foliageCache.get(id))instanced(THREE,group,p.geometry,p.material,instances,(o,r)=>{o.position.set(r.x,r.y,r.z);o.rotation.set(0,r.rotation+p.yaw,0);o.scale.setScalar(r.scale)});
+    }
+    let railCount=0;
+    for(const [path,rows] of rails){if(!rows.length)continue;
+     const {parts,dimensions}=await railAsset(path);if(detailDisposed)throw Error('Detail viewport disposed');railBoundsByPath.set(path,dimensions);
+     for(const p of parts)instanced(THREE,group,p.geometry,p.material,rows,(o,r)=>{o.position.set(r.x,r.y,r.z);o.rotation.set(0,r.yaw,0);o.scale.setScalar(r.pitch/dimensions.spanX)});railCount+=rows.length;
+    }
+    region.colliderIndex=buildRegisteredBaseColliders({plan:regionPlan,detail,rails,policy:worldProfile.collision,materialIds:new Set(regionPlan.materialIds),railBoundsByPath});
+    Object.assign(region,{vegetationInstances:detail.count,railInstances:railCount,budgetSkipped:detail.skipped});
+    return region;
+   }catch(e){releaseRegion(region);throw e}
   }
-  const colliderIndex=buildRegisteredBaseColliders({plan,detail,rails,policy:worldProfile.collision,materialIds:new Set(plan.materialIds),railBoundsByPath});
-  v.colliderIndex=colliderIndex;container.dataset.colliderCount=String(colliderIndex.list().length);
+  function showRegion(region){
+   v.colliderIndex=region.colliderIndex;
+   Object.assign(container.dataset,{colliderCount:String(region.colliderIndex.list().length),vegetationInstances:String(region.vegetationInstances),railInstances:String(region.railInstances),budgetSkipped:String(region.budgetSkipped),detailFocusX:String(region.focus.x),detailFocusZ:String(region.focus.z),detailRevision:region.revisionId});
+  }
+  initialRegion=await buildRegion(plan);
+  if(detailDisposed||!container.isConnected){releaseRegion(initialRegion);initialRegion=null;v.dispose();return}
+  scene.add(initialRegion.group);showRegion(initialRegion);
+  const {prefetchFraction,lookaheadFraction}=policy.detailStreaming??{};
+  if(![prefetchFraction,lookaheadFraction].every(Number.isFinite))throw Error('Registered detail streaming policy missing');
+  stream=createRegisteredDetailStream({plan,initial:initialRegion,prepare:buildRegion,release:releaseRegion,prefetchFraction,lookaheadFraction,
+   swap(next,previous){scene.add(next.group);previous.group.removeFromParent();showRegion(next)},
+   onStatus({state,revisionId,serial,cells,error,reason}){Object.assign(container.dataset,{detailStreamState:state,detailRegionSerial:String(serial),prefetchRevision:revisionId,prefetchError:error??'',detailBlockedReason:reason??''});if(cells!==undefined)container.dataset.prefetchCells=String(cells);}
+  });
+  container.dataset.detailRegionSerial='0';
+  v.ensureDetailForMove=move=>stream.authorize(move);
   const y=focus.y??seaLevel,distance=policy.defaultCameraDistanceMeters;
   controls.target.set(focus.x,y+4,focus.z);camera.position.set(focus.x+distance*.55,y+distance*.55,focus.z+distance*.8);controls.maxDistance=geometry.columns*size*1.8;controls.update();
   // Render first frame before declaring success; canvas must be actually mounted.
   if(!container.isConnected){v.dispose();return}
   v.renderer.render(scene,camera);
-  Object.assign(container.dataset,{sceneReady:'true',drawCalls:String(v.renderer.info.render.calls),revisionId:plan.revisionId,bases:String(plan.counts.bases),surfaces:String(plan.counts.surfaces),roads:String(plan.counts.roads),layer3:String(plan.counts.layer3),vegetationInstances:String(detail.count),railInstances:String(railCount),budgetSkipped:String(detail.skipped),triangles:String(v.renderer.info.render.triangles)});
+  Object.assign(container.dataset,{sceneReady:'true',drawCalls:String(v.renderer.info.render.calls),revisionId:plan.revisionId,bases:String(plan.counts.bases),surfaces:String(plan.counts.surfaces),roads:String(plan.counts.roads),layer3:String(plan.counts.layer3),triangles:String(v.renderer.info.render.triangles)});
   const env=gameplay?mountDev2Environment({THREE,scene,camera,container,master:gameplay.environmentMaster,profile:worldProfile.environment,terrainMaterials:matCache,ambient:v.ambient,sun:v.sun}):null;
   if(env){v.environment=env;v.cleanup.push(()=>env.dispose())}
   let player=null;
-  if(gameplay){try{player=await mountRegisteredGameplay({THREE,GLTFLoader,container,viewport:v,plan,gameplay,colliderIndex});v.cleanup.push(()=>player.dispose())}catch(e){container.dataset.gameplayError=e.message}}
+  if(gameplay){try{player=await mountRegisteredGameplay({THREE,GLTFLoader,container,viewport:v,plan,gameplay,colliderIndex:v.colliderIndex});v.cleanup.push(()=>player.dispose())}catch(e){container.dataset.gameplayError=e.message}}
   v.start(dt=>{if(env){env.update(dt);container.dataset.environmentHour=String(env.getState().displayHour)}player?.update(dt)});return v;
  }catch(e){v.dispose();throw e}
 }

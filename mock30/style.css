@@ -22,3 +22,5 @@ main{max-width:1440px}.toolbar{border-bottom:1px solid #4d6076;margin-bottom:10p
 .registered-viewport{height:clamp(300px,50vh,620px);width:100%;min-width:0;background:#283440;position:relative;overflow:hidden;border-radius:8px}.registered-viewport canvas{display:block;width:100%;height:100%;touch-action:none}.registered-status{padding:8px;overflow-wrap:anywhere}.source-definition{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}.asset-controls{display:flex;gap:6px;flex-wrap:wrap}.asset-controls button{min-height:44px}.registered-audio{width:100%}
 
 .game-mode .scene-viewport{height:100dvh;border-radius:0}.game-mode .region:first-child .metrics{position:absolute;top:48px;left:8px;max-width:90%;pointer-events:none;background:#102030aa}.game-mode .region:first-child .caption{max-width:75%;overflow-wrap:anywhere;background:#102030b0;pointer-events:none}.pbr-preview{max-width:100%;width:160px;height:100px;object-fit:cover;border-radius:6px}.region pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}.region audio{max-width:100%}
+
+.game-mode .status{pointer-events:none}.game-mode .status:empty{display:none}

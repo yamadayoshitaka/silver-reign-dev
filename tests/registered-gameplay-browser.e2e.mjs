@@ -2,6 +2,7 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
+import {verifyRegisteredGameplayHud} from './registered-gameplay-hud-browser.mjs';
 assert.ok(existsSync(new URL('../assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb',import.meta.url)),'Persistent merged GLB missing');
 const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try{
@@ -31,22 +32,46 @@ try{
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.rendererMetricsWalk,{},{timeout:30000});
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.audioUnlocked==='true',null,{timeout:30000});
  assert.ok((await get()).bgmId);
- const select=p.locator('[data-ui-master-id="UI-GAME-SPEED-MODE"]');await select.selectOption('horse');await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.speedMode==='horse');
- const horseBefore=await get();
- await p.mouse.move(lever.x+lever.width/2,lever.y+lever.height/2);await p.mouse.down();
- await p.mouse.move(lever.x+lever.width/2,lever.y+lever.height*.03);
- try{await p.waitForFunction(s=>{const d=document.querySelector('[data-gameplay-ready="true"]')?.dataset;return d&&Math.hypot(+d.actorX-+s.actorX,+d.actorZ-+s.actorZ)>.1},horseBefore,{timeout:30000})}finally{await p.mouse.up()}
- await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.motionId==='MOT-P245-DEV-IDLE',{},{timeout:30000});
- const horseAfter=await get();assert.equal(horseAfter.speedMode,'horse');assert.ok(Math.hypot(+horseAfter.actorX-+horseBefore.actorX,+horseAfter.actorZ-+horseBefore.actorZ)>.1);
+ const select=p.locator('[data-ui-master-id="UI-GAME-SPEED-MODE"]');
+ // Compare actual displacement per simulation second, avoiding host wall-clock skew.
+ const measureSpeed=async(mode,clip)=>{
+  await select.selectOption(mode);
+  await p.waitForFunction(m=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.speedMode===m,mode);
+  await p.mouse.move(lever.x+lever.width/2,lever.y+lever.height/2);await p.mouse.down();
+  await p.mouse.move(lever.x+lever.width/2,lever.y+lever.height*.03);
+  try{
+   await p.waitForFunction(c=>{const d=document.querySelector('[data-gameplay-ready="true"]')?.dataset;return d?.actorMoving==='true'&&d.clipName===c&&d.motionSource==='embedded-glb'},clip,{timeout:30000});
+   const a=await get();
+   await p.waitForFunction(({a,clip})=>{const d=document.querySelector('[data-gameplay-ready="true"]')?.dataset;return d?.actorMoving==='true'&&d.clipName===clip&&+d.physicsElapsedSeconds-+a.physicsElapsedSeconds>=.07&&(clip!=='run'||d.bonePoseSignature!==a.bonePoseSignature)},{a,clip},{timeout:30000});
+   const b=await get();
+   const speed=Math.hypot(+b.actorX-+a.actorX,+b.actorZ-+a.actorZ)/(+b.physicsElapsedSeconds-+a.physicsElapsedSeconds);
+   assert.ok(Number.isFinite(speed)&&speed>0);
+   if(clip==='run'){
+    assert.equal(b.motionId,'MOT-P245-DEV-RUN');
+    assert.ok(a.bonePoseSignature&&b.bonePoseSignature&&a.bonePoseSignature!==b.bonePoseSignature);
+    // Real UI click via keyboard keeps the analog pointer held throughout attack.
+    await attack.press('Enter');
+    await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.actionId==='ACT-DEV2-slash_down',null,{timeout:30000});
+    await p.waitForFunction(()=>{const d=document.querySelector('[data-gameplay-ready="true"]')?.dataset;return d?.actorMoving==='true'&&d.motionId==='MOT-P245-DEV-RUN'},null,{timeout:30000});
+   }
+   return {speed,dt:+b.physicsElapsedSeconds-+a.physicsElapsedSeconds,source:b.motionSource,motionId:b.motionId,poseChanged:a.bonePoseSignature!==b.bonePoseSignature};
+  }finally{await p.mouse.up();await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.motionId==='MOT-P245-DEV-IDLE',{},{timeout:30000});}
+ };
+ const humanSpeed=await measureSpeed('human','walk');
+ const horseSpeed=await measureSpeed('horse','run');
+ const speedRatio=horseSpeed.speed/humanSpeed.speed;
+ assert.ok(speedRatio>2.5&&speedRatio<3.5,'actual horse/human ratio '+speedRatio);
+ console.log('REGISTERED_FAST_MOTION_REAL_PASS',JSON.stringify({humanSpeed,horseSpeed,speedRatio}));
  await attack.click();await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.actionId==='ACT-DEV2-slash_down',null,{timeout:30000});
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.lastEffectId==='kenney_rpg_knifeSlice',null,{timeout:30000});
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.rendererMetricsAttack,{},{timeout:30000});
  const measured=(await get());
- for(const phase of ['Idle','Walk','Attack']){const metrics=JSON.parse(measured['rendererMetrics'+phase]);assert.equal(metrics.source,'actual-three-renderer-info');assert.ok(metrics.triangles>0&&metrics.drawCalls>0);assert.equal(metrics.revisionId,measured.revisionId)}
+ for(const phase of ['Idle','Walk','Attack']){const metrics=JSON.parse(measured['rendererMetrics'+phase]);assert.equal(metrics.source,'actual-three-renderer-info');assert.ok(metrics.triangles>0&&metrics.drawCalls>0);assert.equal(metrics.revisionId,measured.revisionId);assert.ok(metrics.geometryCount>0&&metrics.textureCount>0);assert.ok(metrics.resources.geometryBytes>0&&metrics.resources.textureEstimatedMipBytes>0);assert.ok(metrics.resources.estimatedTotalBytes>=metrics.resources.geometryBytes);assert.ok(Number.isFinite(metrics.frameTimeMs));assert.match(metrics.resources.method,/not measured GPU usage/)}
  await p.screenshot({path:'registered-gameplay.png'});
  const before=await get(),canvas=await box.locator('canvas').first().boundingBox();
  await p.mouse.move(canvas.x+canvas.width*.72,canvas.y+canvas.height*.25);await p.mouse.down();await p.mouse.move(canvas.x+canvas.width*.9,canvas.y+canvas.height*.25,{steps:4});await p.mouse.up();
  await p.waitForFunction(y=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.cameraYaw!==y,before.cameraYaw,{timeout:15000});
+ await verifyRegisteredGameplayHud(p,box);
  await p.goto(root+'/mock30/#/ex-08-character-studio');await p.locator('.record').filter({hasText:'CHAR-P245-DOCKED-DEV'}).click();
  await p.waitForSelector('[data-asset-ready="true"]',{timeout:120000});
  const asset=p.locator('[data-asset-ready="true"]');assert.ok(+await asset.getAttribute('data-skin-count')>0);

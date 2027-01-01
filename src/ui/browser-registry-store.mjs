@@ -1,5 +1,5 @@
 // DD-04/06: persistent browser registry adapter. Synchronous localStorage transactions.
-import {transact} from "../core/registry-crud.mjs";
+import {transact,inspectUpdate} from "../core/registry-crud.mjs";
 import {exportRegistrySnapshot,importRegistrySnapshot} from "./registry-transfer.mjs";
 export function createBrowserRegistryStore({storage,key="silver-reign-registry-v1",verifyRemoteReceipt}){
  if(!storage?.getItem||!storage?.setItem||typeof key!=="string"||!key)throw Error("browser storage and nonempty key required");
@@ -41,11 +41,13 @@ export function createBrowserRegistryStore({storage,key="silver-reign-registry-v
   const current=pending();
   if(JSON.stringify(current)!==JSON.stringify(expectedOperations))throw Error("REGISTRY_CONFLICT: shared operation journal changed");
   if(typeof verifyRemoteReceipt!=="function"||await verifyRemoteReceipt({remoteReceipt,expectedOperations:structuredClone(current)})!==true)throw Error("REGISTRY_REMOTE_UNVERIFIED: verified remote inventory evidence required");
+  // Remote verification awaits a network response; do not discard newer local drafts.
+  if(JSON.stringify(pending())!==JSON.stringify(current))throw Error("REGISTRY_CONFLICT: pending journal changed during remote verification");
   storage.setItem(pendingKey,"[]");
   return {acknowledged:current.length};
  }
  async function importSnapshot(json){const state=importRegistrySnapshot(json);write(state);return state}
- return {read:async()=>read(),apply,exportSnapshot,importSnapshot,exportSharedOperations,acknowledgeSharedOperations,readPendingSharedOperations:async()=>structuredClone(pending())};
+ return {read:async()=>read(),inspectUpdate:async(id,patch)=>inspectUpdate(read(),id,patch),apply,exportSnapshot,importSnapshot,exportSharedOperations,acknowledgeSharedOperations,readPendingSharedOperations:async()=>structuredClone(pending())};
 }
 
 // INF-03: verify receipt against the actual public development branch and committed inventory.

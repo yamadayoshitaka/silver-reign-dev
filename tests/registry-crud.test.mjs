@@ -1,4 +1,4 @@
-import test from "node:test";import assert from "node:assert/strict";import {transact,inspectDelete} from "../src/core/registry-crud.mjs";
+import test from "node:test";import assert from "node:assert/strict";import {transact,inspectDelete,inspectUpdate} from "../src/core/registry-crud.mjs";
 const base={records:[{id:"MAT-A",version:1,references:[]},{id:"OBJ-A",version:1,references:[{targetId:"MAT-A",required:true}]}]};
 test("create, read, update with version",()=>{const a=transact(base,{type:"create",record:{id:"MAT-B",references:[]}}).state;assert.equal(transact(a,{type:"read",id:"MAT-B"}).result.version,1);const b=transact(a,{type:"update",id:"MAT-B",expectedVersion:1,patch:{label:"new"}}).state;assert.equal(b.records.find(r=>r.id==="MAT-B").version,2)});
 test("reject broken reference on create",()=>assert.throws(()=>transact(base,{type:"create",record:{id:"BAD",references:["MISSING"]}}),{code:"BROKEN_REFERENCE"}));
@@ -7,3 +7,18 @@ test("dependency tier and deletion gate",()=>{assert.equal(inspectDelete(base,"M
 test("explicit rebind then delete",()=>{const s=transact({...base,records:[...base.records,{id:"MAT-B",version:1,references:[]}]},{type:"delete",id:"MAT-A",expectedVersion:1,confirmImpact:true,replacements:[{dependentId:"OBJ-A",action:"rebind",toId:"MAT-B"}]}).state;assert.deepEqual(s.records.find(r=>r.id==="OBJ-A").references,[{targetId:"MAT-B",required:true}]);assert.equal(s.tombstones[0].id,"MAT-A")});
 test("optional dependency detach",()=>{const s={records:[{id:"A",version:1,references:[]},{id:"B",version:1,references:[{targetId:"A",required:false}]}]};assert.equal(inspectDelete(s,"A").tier,1);assert.equal(transact(s,{type:"delete",id:"A",expectedVersion:1,confirmImpact:true,replacements:[{dependentId:"B",action:"detach"}]}).state.records.length,1)});
 test("protected record deletion refused",()=>assert.throws(()=>transact({records:[{id:"A",version:1,references:[],protected:true}]},{type:"delete",id:"A",expectedVersion:1}),{code:"PROTECTED_ASSET"}));
+
+test("protected dependent cannot be deleted by an otherwise approved cascade",()=>{
+ const state={records:[{id:"A",version:1,references:[]},{id:"B",version:1,references:["A"],protected:true}]};
+ assert.throws(()=>transact(state,{type:"delete",id:"A",expectedVersion:1,confirmImpact:true,replacements:[{dependentId:"B",action:"delete"}]}),{code:"PROTECTED_ASSET"});
+ assert.throws(()=>transact(state,{type:"update",id:"B",expectedVersion:1,patch:{protected:false}}),{code:"PROTECTED_ASSET"});
+});
+
+test("active runtime reference chains require explicit impact confirmation",()=>{
+ const state={records:[{id:"MOTION",kind:"motion",version:2,references:[]},{id:"ACTION",kind:"action",version:1,references:["MOTION"]},{id:"CHAR",kind:"character",version:3,runtimeActive:true,references:["ACTION"]}]};
+ const preview=inspectUpdate(state,"MOTION",{clipName:"idle"});
+ assert.deepEqual(preview.dependents.map(x=>[x.id,x.via,x.runtimeActive]),[["ACTION","MOTION",false],["CHAR","ACTION",true]]);
+ assert.throws(()=>transact(state,{type:"update",id:"MOTION",expectedVersion:2,patch:{clipName:"idle"}}),{code:"RUNTIME_IMPACT_CONFIRM_REQUIRED"});
+ assert.equal(transact(state,{type:"update",id:"MOTION",expectedVersion:2,patch:{clipName:"idle"},confirmImpact:true}).result.version,3);
+ assert.throws(()=>transact(state,{type:"update",id:"MOTION",expectedVersion:1,patch:{clipName:"idle"},confirmImpact:true}),{code:"VERSION_CONFLICT"});
+});

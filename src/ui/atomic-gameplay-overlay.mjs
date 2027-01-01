@@ -167,7 +167,7 @@ export function mountGameplayOverlay({container, masterConfig, eventBindings, ha
     const size = `min(${geometry.diameterPx}px, 45cqw, 45cqh)`;
     const side = geometry.anchor === "bottom-left" ? "left" : "right";
     Object.assign(element.style, {
-      position:"absolute", width:size, height:size, boxSizing:"border-box",
+      position:"absolute", width:size, height:size, minHeight:"0", minWidth:"0", boxSizing:"border-box",
       [side]:`clamp(env(safe-area-inset-${side}, 0px), ${geometry[side + "Percent"]}%, calc(50% - ${size}))`,
       bottom:`clamp(env(safe-area-inset-bottom, 0px), ${geometry.bottomPercent}%, calc(100% - ${size} - env(safe-area-inset-top, 0px)))`,
       pointerEvents:"auto", touchAction:"none", userSelect:"none", borderRadius:"50%",
@@ -210,7 +210,12 @@ export function mountGameplayOverlay({container, masterConfig, eventBindings, ha
       listen(element, "pointerleave", event => {
         if (event.pointerId === pointerId && !element.hasPointerCapture?.(pointerId)) release();
       });
-      listen(document.defaultView, "blur", release);
+      // Layout can move under an active touch on rotation. Reset rather than apply
+      // a stale screen-space vector to the new geometry.
+      for (const name of ["blur", "resize", "orientationchange", "pagehide"]) {
+        listen(document.defaultView, name, release);
+      }
+      listen(document, "visibilitychange", () => { if (document.hidden) release(); });
       resetters.push(release);
     } else {
       element.type = "button";

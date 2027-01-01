@@ -123,3 +123,17 @@ test("remote receipt rejects unreachable commit without clearing local changes",
  await assert.rejects(store.acknowledgeSharedOperations({expectedOperations,remoteReceipt:{repository:"yamadayoshitaka/silver-reign-dev",branch:"dev-walk3d",commitSha:"a".repeat(40),applied:true}}),/REGISTRY_REMOTE_UNVERIFIED/);
  assert.equal((await store.readPendingSharedOperations()).length,1);
 });
+
+test("remote receipt never clears a newer local journal created during async verification",async()=>{
+ const values=new Map(),storage={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)},key="pending-race";
+ let finish;
+ const a=createBrowserRegistryStore({storage,key,verifyRemoteReceipt:()=>new Promise(resolve=>{finish=resolve})});
+ const b=createBrowserRegistryStore({storage,key});
+ await a.apply({type:"create",record:{id:"A",references:[]}});
+ const expectedOperations=await a.readPendingSharedOperations();
+ const pending=a.acknowledgeSharedOperations({expectedOperations,remoteReceipt:{repository:"yamadayoshitaka/silver-reign-dev",branch:"dev-walk3d",commitSha:"a".repeat(40),applied:true}});
+ await b.apply({type:"create",record:{id:"B",references:[]}});
+ finish(true);
+ await assert.rejects(pending,/REGISTRY_CONFLICT/);
+ assert.deepEqual((await a.readPendingSharedOperations()).map(op=>op.record.id),["A","B"]);
+});

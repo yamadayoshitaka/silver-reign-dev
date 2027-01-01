@@ -5,6 +5,7 @@ import {loadRegisteredWalkCharacter} from './registered-walk-character.mjs';
 import {createRegisteredActorRuntime} from '../core/registered-actor-runtime.mjs';
 import {buildRegisteredActorAudio,createRegisteredActorAudio} from '../core/registered-actor-audio.mjs';
 import {createEventDispatcher} from '../core/event-dispatcher.mjs';
+import {sampleTerrainHeight} from '../core/terrain-layer1.mjs';
 import {prefetchRegisteredSceneRegion} from '../core/registered-dev2-scene-plan.mjs';
 export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewport,plan,gameplay,colliderIndex,audio}){
  const {characterProfile,characterRegistry,physicsPolicy,actorMaster,uiMaster,eventBindings,viewMaster}=gameplay;
@@ -16,11 +17,21 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
  const onError=e=>{container.dataset.gameplayError=e?.message??String(e)};
  try{
   if(!audio){const catalog=buildRegisteredActorAudio({master:gameplay.audioMaster,sourceManifest:gameplay.audioManifest,sourceBindings:gameplay.sourceBindings});audio=createRegisteredActorAudio({catalog,rootUrl:new URL('../../',import.meta.url).href,onError});}
-  character=await loadRegisteredWalkCharacter({THREE,GLTFLoader,scene,...characterProfile,assetBaseUrl:'../',externalActionRuntime:true,candidateMotionRequests:actorMaster.actions,onMotionFinished:clip=>{if(actor&&!disposed)Promise.resolve(actor.motionFinished(clip)).catch(onError)}});
+  character=await loadRegisteredWalkCharacter({THREE,GLTFLoader,scene,...characterProfile,assetBaseUrl:'../',externalActionRuntime:true,sampleGroundY:(x,z)=>sampleTerrainHeight(plan.collider,x,z),candidateMotionRequests:actorMaster.actions,onMotionFinished:clip=>{if(actor&&!disposed)Promise.resolve(actor.motionFinished(clip)).catch(onError)}});
   // No silently fabricated fallback actor/action. Missing named clips remain visible in state.
   actor=createRegisteredActorRuntime({collider:plan.collider,policy:physicsPolicy,master:actorMaster,spawn:{x:plan.focus.x,z:plan.focus.z},waterAt:()=>plan.seaLevel,faceOffsetM:()=>character.getFaceOffsetM(actorMaster.faceWaterSensor),hasMotion:name=>character.hasClip(name),playMotion:(name,opts)=>character.playClip(name,opts),stopMotion:()=>character.stopClip(),emitAudio:(actionId,event)=>audio?.emit(actionId,event),onError,
    sweepHorizontal:({x,z,targetX,targetZ,footY,radius,height})=>{
-    // Until detail streaming is integrated, never allow traversal beyond displayed collider radius.
+    // Streamed collider indices and visible instance groups switch atomically.
+    if(typeof viewport.ensureDetailForMove==='function'){
+     const next=viewport.ensureDetailForMove({x,z,targetX,targetZ,radius});
+     container.dataset.prefetchReady=String(!!next);container.dataset.detailBoundary=String(!next);
+     if(!next)return {x,z};
+     container.dataset.prefetchRevision=plan.revisionId;
+     if(!container.dataset.prefetchCells)container.dataset.prefetchCells=String(prefetchRegisteredSceneRegion(plan,{x:targetX,z:targetZ,radiusMeters:Math.max(radius,1)}).cells.length);
+     const result=next.sweep({x,z,footY},{x:targetX,z:targetZ},{radius,height});
+     container.dataset.contactCount=String(result.contacts.length);return result;
+    }
+    // Standalone fallback remains bounded by its original loaded region.
     const limit=plan.policy.detailRadiusMeters-radius-2;
     if(Math.hypot(targetX-plan.focus.x,targetZ-plan.focus.z)>limit){container.dataset.detailBoundary='true';return {x,z}}
     // Authorize the destination against the exact saved revision before collision movement.
@@ -53,7 +64,7 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
   const show=state=>{
    const tx=state.x-Math.sin(angle)*cp.distanceMeters,tz=state.z-Math.cos(angle)*cp.distanceMeters;
    camera.position.set(tx,state.footY+cp.heightMeters,tz);camera.lookAt(state.x,state.footY+cp.targetHeightMeters,state.z);
-   Object.assign(container.dataset,{actorX:String(state.x),actorZ:String(state.z),actorMoving:String(state.moving===true),footY:String(state.footY),grounded:String(state.grounded),speedMode,characterId:record.id,motionId:character.getActiveMotionId()??'',actionId:state.actionId??'',motionMissing:String(state.motionMissing??false),hp:String(state.hp),swimming:String(state.swimming),submerged:String(state.submerged),attackQueued:String(state.attackQueued??0),cameraYaw:String(angle),bgmId:audio?.getState?.().current??"",audioUnlocked:String(audio?.getState?.().unlocked??false),lastEffectId:audio?.getState?.().lastEffectId??''});
+   Object.assign(container.dataset,{actorX:String(state.x),actorZ:String(state.z),actorMoving:String(state.moving===true),footY:String(state.footY),grounded:String(state.grounded),speedMode,characterId:record.id,motionId:character.getActiveMotionId()??'',clipName:state.clipName??'',activeAttack:state.activeAttack??'',motionSource:character.getActiveMotionSource?.()??'',bonePoseSignature:character.getBonePoseSignature?.()??'',physicsElapsedSeconds:String(state.elapsedSeconds??0),poseGroundCorrection:String(character.getGroundCorrectionM?.()??0),actionId:state.actionId??'',motionMissing:String(state.motionMissing??false),hp:String(state.hp),swimming:String(state.swimming),submerged:String(state.submerged),attackQueued:String(state.attackQueued??0),cameraYaw:String(angle),bgmId:audio?.getState?.().current??"",audioUnlocked:String(audio?.getState?.().unlocked??false),lastEffectId:audio?.getState?.().lastEffectId??''});
   };
   const initial=actor.getState();character.update(initial,0);show(initial);
   container.dataset.candidateMotions=character.candidateClipNames.join(',');container.dataset.gameplayReady='true';

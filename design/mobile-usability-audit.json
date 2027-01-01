@@ -114,6 +114,22 @@
       "Compare runs only with identical stage revision, camera, viewport, DPR, render settings and duration.",
       "Never report synthetic FPS as device measurements.",
       "Record captured GLB, LOD and renderer configuration IDs before measuring."
-    ]
+    ],
+    "browserInstrumentation": {
+      "status": "implemented-test-only-awaiting-browser-and-device-evidence",
+      "source": "actual THREE.WebGLRenderer.info.render and .memory; raw clock frame duration before physics delta clamp",
+      "phaseSnapshots": [
+        "rendererMetricsIdle",
+        "rendererMetricsWalk",
+        "rendererMetricsAttack"
+      ],
+      "resourceEstimate": "Mounted-scene unique geometry/index/morph/instance typed-array bytes and texture mip estimates; excludes GPU driver overhead, unmounted cached resources and unknown textures. Not GPU measurement.",
+      "detailStreaming": "Registered revision and active-region serial logged in phase snapshots; region cache is bounded by master IDs and rail paths.",
+      "acceptancePending": [
+        "repeatable browser capture on same revision and same camera/viewport",
+        "sustained traversal and retained resource trend",
+        "actual Pixel 8a portrait and landscape"
+      ]
+    }
   }
 }

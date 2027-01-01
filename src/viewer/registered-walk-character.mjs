@@ -66,6 +66,45 @@ function realBoneTrack(track, bones) {
   // A name must resolve uniquely within this registered skeleton.
   return Array.from(bones).filter(bone => bone.uuid === node || bone.name === node).length === 1;
 }
+function varyingBoneTrack(track,bones){
+  if(!realBoneTrack(track,bones)||track.times.length<2||track.values.length%track.times.length!==0)return false;
+  const stride=track.values.length/track.times.length;
+  if(!stride||!Array.from(track.times).every(finite)||!Array.from(track.values).every(finite))return false;
+  for(let i=1;i<track.times.length;i++)if(track.times[i]<=track.times[i-1])return false;
+  for(let i=stride;i<track.values.length;i++)if(Math.abs(track.values[i]-track.values[i%stride])>1e-6)return true;
+  return false;
+}
+function poseBones(clip,bones){
+  const selected=[];
+  for(const track of clip.tracks??[]){
+    if(!varyingBoneTrack(track,bones))continue;
+    const name=track.name.replace(/\.(position|quaternion|rotation|scale)$/,'');
+    const bone=[...bones].find(b=>b.uuid===name||b.name===name);
+    if(bone&&!selected.includes(bone))selected.push(bone);
+    if(selected.length===8)break;
+  }
+  return selected;
+}
+function signatureForBones(bones){
+  return bones.map(b=>[b.position?.x,b.position?.y,b.position?.z,b.quaternion?.x,b.quaternion?.y,b.quaternion?.z,b.quaternion?.w,b.scale?.x,b.scale?.y,b.scale?.z].map(v=>finite(v)?v.toFixed(5):'').join(',')).join(';');
+}
+// Exact skinned vertices at the current animation time, in the same world coordinates
+// as saved L1 terrain. Only called for registered grounded down/recover motions.
+export function measureSkinnedGroundClearance({meshes,vector,sampleGroundY}){
+  let minY=Infinity,minClearance=Infinity,count=0;
+  for(const mesh of meshes){
+    const n=mesh.geometry?.attributes?.position?.count;
+    if(!Number.isSafeInteger(n)||n<=0||typeof mesh.getVertexPosition!=='function')throw Error('Invalid skinned support geometry');
+    for(let index=0;index<n;index++){
+      mesh.getVertexPosition(index,vector).applyMatrix4(mesh.matrixWorld);
+      const ground=sampleGroundY(vector.x,vector.z);
+      if(![ground,vector.x,vector.y,vector.z].every(finite))throw Error('Skinned support outside saved L1 terrain');
+      minY=Math.min(minY,vector.y);minClearance=Math.min(minClearance,vector.y-ground);count++;
+    }
+  }
+  if(!count)throw Error('No skinned vertices for ground support');
+  return {minY,minClearance,count};
+}
 function extractClips(gltf, registered) {
   if (!gltf?.scene?.traverse || !Array.isArray(gltf.animations)) throw Error("Invalid character GLB");
   const bones = collectSkinnedBones(gltf.scene);
@@ -104,7 +143,7 @@ function disposeModel(scene) {
  * reference motionMasters; clips remain the exact embedded animation, never fabricated.
  */
 export async function loadRegisteredWalkCharacter({
-  THREE, GLTFLoader, scene, characterMaster, modelAsset, motionMasters, assetBaseUrl = "", externalActionRuntime = false, candidateMotionRequests = [], onMotionFinished = () => {}
+  THREE, GLTFLoader, scene, characterMaster, modelAsset, motionMasters, assetBaseUrl = "", externalActionRuntime = false, candidateMotionRequests = [], onMotionFinished = () => {}, sampleGroundY = null
 }) {
   if (!THREE?.Group || !THREE?.AnimationMixer || !THREE?.LoadingManager || !GLTFLoader ||
       typeof scene?.add !== "function" || typeof scene?.remove !== "function") {
@@ -137,24 +176,41 @@ export async function loadRegisteredWalkCharacter({
       for (const m of motionMasters) {
         if (m.modelId !== modelAsset.id || m.qualityStatus !== "test-only" || m.rootMotionPolicy !== "in-place") continue;
         const matches = gltf.animations.filter(c => c.name === m.clipName);
-        if (matches.length === 1 && matches[0].duration > 0 && matches[0].tracks?.some(t => realBoneTrack(t,bones))) extraClips.set(m.clipName,{master:m,clip:matches[0]});
+        if (matches.length === 1 && finite(matches[0].duration) && matches[0].duration > 0 && matches[0].tracks?.some(t => realBoneTrack(t,bones))) {
+          const pose=poseBones(matches[0],bones);
+          // The dedicated fast-motion gate requires time-varying real skeletal tracks.
+          if(m.id===characterMaster.fastMotionId&&!pose.length)throw Error('Registered fast motion has no varying skeletal track: '+m.clipName);
+          extraClips.set(m.clipName,{master:m,clip:matches[0],source:'embedded-glb',pose});
+        }
       }
       // DEV2 candidate bone-keyframes are an explicit source-defined test motion, not an embedded clip.
-      const unsupported=candidateMotionRequests.filter(m=>m.clipName&&!extraClips.has(m.clipName)&&m.requestedMotionId);
+      const unsupported=candidateMotionRequests.filter(m=>m.clipName&&!extraClips.has(m.clipName)&&m.requestedMotionId&&m.requestedMotionId!==characterMaster.fastMotionId);
       if(unsupported.length){
         const derived=buildCandidateClips(THREE,gltf.scene);
         for(const req of unsupported){
           const clip=derived.clips[req.clipName];
           if(!derived.missing[req.clipName]&&clip?.tracks?.length&&clip.tracks.every(t=>realBoneTrack(t,bones))){
-            extraClips.set(req.clipName,{master:{id:req.requestedMotionId},clip});candidateClipNames.add(req.clipName);
+            extraClips.set(req.clipName,{master:{id:req.requestedMotionId},clip,source:'source-derived-candidate',pose:poseBones(clip,bones)});candidateClipNames.add(req.clipName);
           }
         }
       }
     }
+    if(externalActionRuntime&&characterMaster.fastMotionId&&![...extraClips.values()].some(r=>r.master.id===characterMaster.fastMotionId&&r.source==='embedded-glb'&&r.pose.length))
+      throw Error('Registered fast motion missing from embedded GLB: '+characterMaster.fastMotionId);
+    const support=externalActionRuntime?characterMaster.groundedPoseSupport:null;
+    const supportMeshes=[];
+    if(support){
+      if(!Array.isArray(support.motionIds)||!support.motionIds.length||new Set(support.motionIds).size!==support.motionIds.length||
+        !support.motionIds.every(id=>motionMasters.some(m=>m.id===id))||!finite(support.maxCorrectionM)||support.maxCorrectionM<=0||
+        typeof sampleGroundY!=='function'||!THREE.Vector3)throw Error('Invalid registered grounded pose support');
+      gltf.scene.traverse(node=>{if(node.isSkinnedMesh&&node.geometry?.attributes?.position)supportMeshes.push(node)});
+      if(!supportMeshes.length)throw Error('No registered skinned support meshes');
+    }
     root = new THREE.Group();
     root.name = characterMaster.id;
     const modelPivot = new THREE.Group();
-    modelPivot.position.y = -characterMaster.footOriginY * characterMaster.scale;
+    const restingPivotY=-characterMaster.footOriginY * characterMaster.scale;
+    modelPivot.position.y = restingPivotY;
     modelPivot.rotation.y = -characterMaster.forwardYawRadians;
     modelPivot.scale.setScalar(characterMaster.scale);
     modelPivot.add(gltf.scene);
@@ -169,7 +225,7 @@ export async function loadRegisteredWalkCharacter({
       actions.set(role, action);
     }
     let disposed = false, activeRole = null, baseRole = "idle", attacking = false;
-    let externalAction = null, externalClip = null;
+    let externalAction = null, externalClip = null,groundCorrectionM=0,groundReport=null;
     const stopClip = () => {externalAction?.stop();externalAction=null;externalClip=null};
     const playClip = (clipName,{loop=false,restart=false}={}) => {
       if (!externalActionRuntime || disposed) return false;
@@ -218,6 +274,17 @@ export async function loadRegisteredWalkCharacter({
           if (!attacking) select(baseRole);
         }
         mixer.update(dt);
+        // Update visual pivot only. Never modify authoritative capsule or saved revision.
+        modelPivot.position.y=restingPivotY;groundCorrectionM=0;groundReport=null;
+        if(support&&state.grounded&&support.motionIds.includes(extraClips.get(externalClip)?.master.id)){
+          root.updateMatrixWorld(true);
+          const report=measureSkinnedGroundClearance({meshes:supportMeshes,vector:new THREE.Vector3(),sampleGroundY});
+          groundCorrectionM=Math.max(0,-report.minClearance);
+          if(groundCorrectionM>support.maxCorrectionM)throw Error('Ground pose correction exceeds registered limit');
+          modelPivot.position.y=restingPivotY+groundCorrectionM;
+          root.updateMatrixWorld(true);
+          groundReport={...report,correctedMinClearance:report.minClearance+groundCorrectionM,source:extraClips.get(externalClip).source};
+        }
       },
       attack() {
         if (disposed || attacking || !actions.has("attack")) return false;
@@ -236,6 +303,10 @@ export async function loadRegisteredWalkCharacter({
       },
       playClip,
       stopClip,
+      getActiveMotionSource(){return externalActionRuntime?extraClips.get(externalClip)?.source??null:'embedded-glb';},
+      getBonePoseSignature(){const row=extraClips.get(externalClip);return row&&row.master.id===characterMaster.fastMotionId?signatureForBones(row.pose):null;},
+      getGroundCorrectionM(){return groundCorrectionM;},
+      getGroundPoseReport(){return groundReport?{...groundReport}:null;},
       getActiveMotionId() { return externalActionRuntime ? extraClips.get(externalClip)?.master.id??null : registered.get(activeRole)?.id ?? null; },
       dispose() {
         if (disposed) return;

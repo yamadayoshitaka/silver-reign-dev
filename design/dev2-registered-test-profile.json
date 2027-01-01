@@ -66,7 +66,11 @@
     "roadVerticalOffsetMeters": 0.16,
     "seaColor": "#416985",
     "backgroundColor": "#b8cbd2",
-    "roadClearanceMarginMeters": 3.5
+    "roadClearanceMarginMeters": 3.5,
+    "detailStreaming": {
+      "prefetchFraction": 0.5,
+      "lookaheadFraction": 0.25
+    }
   },
   "sourcePaths": {
     "masterAssets": "data/migration/dev2-erindor/runtime-asset-manifest.json",

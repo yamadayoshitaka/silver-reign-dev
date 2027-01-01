@@ -165,3 +165,46 @@ test("remote and undeclared dependency paths are rejected before display",async(
   const local=setup(gltfFixture(),"unregistered.png");
   await assert.rejects(loadRegisteredWalkCharacter(local),/Unregistered character GLB dependency/);
 });
+
+test("fast motion requires embedded varying skeletal tracks and exact registered ID",async()=>{
+  function options(withRun,varying=true){
+    const opt=setup();
+    opt.externalActionRuntime=true;
+    opt.characterMaster={...characterMaster,fastMotionId:"MOTION-RUN"};
+    opt.motionMasters=[...motionMasters,{id:"MOTION-RUN",clipName:"run",loop:true,modelId:modelAsset.id,qualityStatus:"test-only",rootMotionPolicy:"in-place"}];
+    if(withRun)opt.gltf.animations.push({name:"run",duration:1,tracks:[{
+      name:"Joint.quaternion",times:new Float32Array([0,1]),values:new Float32Array(varying?[0,0,0,1,0,0.4,0,0.9165]:[0,0,0,1,0,0,0,1])
+    }]});
+    const bone=opt.gltf.scene.children[0].skeleton.bones[0];
+    Object.assign(bone,{position:{x:0,y:0,z:0},quaternion:{x:0,y:0,z:0,w:1},scale:{x:1,y:1,z:1}});
+    return opt;
+  }
+  await assert.rejects(loadRegisteredWalkCharacter(options(false)),/fast motion missing from embedded GLB/);
+  await assert.rejects(loadRegisteredWalkCharacter(options(true,false)),/no varying skeletal track/);
+  const opt=options(true),runtime=await loadRegisteredWalkCharacter(opt);
+  assert.equal(runtime.hasClip("run"),true);
+  assert.equal(runtime.playClip("run",{loop:true}),true);
+  assert.equal(runtime.getActiveMotionSource(),"embedded-glb");
+  assert.equal(runtime.getActiveMotionId(),"MOTION-RUN");
+  const signature=runtime.getBonePoseSignature();
+  opt.gltf.scene.children[0].skeleton.bones[0].quaternion.y=.3;
+  assert.notEqual(runtime.getBonePoseSignature(),signature);
+  runtime.stopClip();
+  assert.equal(runtime.getActiveMotionSource(),null);
+  assert.equal(runtime.getBonePoseSignature(),null);
+  runtime.dispose();
+});
+
+test("measured support samples current deformed skinned vertices in terrain world coordinates",async()=>{
+  const {measureSkinnedGroundClearance}=await import('../src/viewer/registered-walk-character.mjs');
+  const vector={x:0,y:0,z:0,applyMatrix4(m){this.x+=m.x;this.y+=m.y;this.z+=m.z;return this}};
+  const geometry={attributes:{position:{count:3}}};
+  // getVertexPosition returns current deformed positions, not static bind-pose bounds.
+  const vertices=[[0,.1,0],[1,-.2,0],[2,.05,0]];
+  const mesh={geometry,matrixWorld:{x:10,y:3,z:7},getVertexPosition(i,out){[out.x,out.y,out.z]=vertices[i];return out;}};
+  const result=measureSkinnedGroundClearance({meshes:[mesh],vector,sampleGroundY:(x,z)=>2.95+(x-10)*.1});
+  assert.equal(result.count,3);
+  assert.ok(Math.abs(result.minY-2.8)<1e-9);
+  assert.ok(Math.abs(result.minClearance-(-.25))<1e-9);
+  assert.throws(()=>measureSkinnedGroundClearance({meshes:[mesh],vector,sampleGroundY:()=>null}),/outside saved L1/);
+});

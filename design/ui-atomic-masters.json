@@ -60,6 +60,7 @@
     "Test and production placements are independent; no environment cross-write",
     "Only movement lever and attack button are registered",
     "All L1 terrain, L2 materials, L3 objects, character, audio and collision components follow same master -> composition -> instance -> render contract",
+    "Active pointer is reset on resize, orientationchange, pagehide, visibility hidden, blur and pointer cancellation; stale pointer input is ignored",
     "Portrait and landscape placements preserve master diameters and anchors; renderer clamps horizontal and vertical offsets against CSS safe-area insets"
   ],
   "integration": {
@@ -69,6 +70,7 @@
     "ciPassed": true,
     "browserTestPassed": true,
     "coreCiRunId": 53033748026,
-    "browserCiRunId": 53033748064
+    "browserCiRunId": 53033748064,
+    "latestHudChange": "Awaiting real GLB portrait and landscape browser regression; prior successful CI IDs represent the earlier implementation, not this revision."
   }
 }

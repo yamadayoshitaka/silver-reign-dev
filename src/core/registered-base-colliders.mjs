@@ -94,6 +94,13 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
  }
  return {revisionId,terrain,register,removeComponent,sweep,list:()=>[...rows.values()],forBase:id=>[...(byBase.get(id)??[])].map(k=>rows.get(k))};
 }
+// Three.js Y rotation maps local (x,z) to (cos*x+sin*z, -sin*x+cos*z).
+function componentTransform(r,c,unit){
+ const offset=c.centerOffsetXZ??[0,0],localYaw=c.localYawRad??0;
+ require(Array.isArray(offset)&&offset.length===2&&offset.every(finite)&&finite(localYaw),'invalid component offset or yaw');
+ const [x,z]=offset.map(v=>v*unit*r.scale),cos=Math.cos(r.rotation),sin=Math.sin(r.rotation);
+ return {x:r.x+cos*x+sin*z,z:r.z-sin*x+cos*z,yaw:r.rotation+localYaw};
+}
 /** Build from shared rendered instances. Material IDs are checked against registered master IDs. */
 export function buildRegisteredBaseColliders({plan,detail,rails,policy,materialIds,railBoundsByPath}){
  const index=createRegisteredColliderIndex({revisionId:plan.revisionId,cells:plan.cells,policy,terrain:plan.collider});
@@ -110,13 +117,21 @@ export function buildRegisteredBaseColliders({plan,detail,rails,policy,materialI
    if(c.shape==='registered_trunk_radius'){
     add(r,c,{shape:'cylinder',x:r.x,z:r.z,minY:r.y,maxY:r.y+recipe.dimensions.height_m*policy.treeTrunkHeightFactor*r.scale,radius:recipe.dimensions.trunk_diameter_m*r.scale/2});
    }else if(c.shape==='registered_box'){
-    // Declarative local-space dimensions; same transform as the rendered instance.
-    const [hx,hy,hz]=c.halfExtentsM??[];
-    require([hx,hy,hz].every(v=>finite(v)&&v>0)&&finite(c.centerHeightM),'invalid registered box component');
-    add(r,c,{shape:'box',x:r.x,z:r.z,yaw:r.rotation,halfX:hx*r.scale,halfZ:hz*r.scale,minY:r.y+(c.centerHeightM-hy)*r.scale,maxY:r.y+(c.centerHeightM+hy)*r.scale});
+    // Exactly one local-space dimension representation: absolute metres or recipe-height factors.
+    // Offsets and local yaw are transformed using the same Y rotation as the rendered object.
+    const relative=c.halfExtentsHeightFactors!==undefined;
+    require(relative?c.halfExtentsM===undefined&&c.centerHeightM===undefined:c.centerHeightFactor===undefined,'ambiguous registered box component');
+    const [hx,hy,hz]=(relative?c.halfExtentsHeightFactors:c.halfExtentsM)??[];
+    const center=relative?c.centerHeightFactor:c.centerHeightM;
+    const unit=relative?recipe.dimensions?.height_m:1;
+    require([hx,hy,hz,unit].every(v=>finite(v)&&v>0)&&finite(center),'invalid registered box component');
+    const transform=componentTransform(r,c,unit),s=unit*r.scale;
+    const low=(center-hy)*s;
+    add(r,c,{shape:'box',x:transform.x,z:transform.z,yaw:transform.yaw,halfX:hx*s,halfZ:hz*s,minY:r.y+(c.clampAtGround===true?Math.max(0,low):low),maxY:r.y+(center+hy)*s});
    }else if(c.shape==='registered_cylinder'){
     require(finite(c.radiusM)&&c.radiusM>0&&finite(c.heightM)&&c.heightM>0&&finite(c.baseHeightM??0),'invalid registered cylinder component');
-    add(r,c,{shape:'cylinder',x:r.x,z:r.z,minY:r.y+(c.baseHeightM??0)*r.scale,maxY:r.y+((c.baseHeightM??0)+c.heightM)*r.scale,radius:c.radiusM*r.scale});
+    const transform=componentTransform(r,c,1);
+    add(r,c,{shape:'cylinder',x:transform.x,z:transform.z,minY:r.y+(c.baseHeightM??0)*r.scale,maxY:r.y+((c.baseHeightM??0)+c.heightM)*r.scale,radius:c.radiusM*r.scale});
    }else require(false,'unsupported registered vegetation collider '+c.shape);
   }
   const extra=override===undefined?policy.supplementalColliders?.[r.masterId]:null;

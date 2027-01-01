@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repo": "yamadayoshitaka/hai-gin-rpg",
+    "commit": "8b5e61d4a1d666e6760ead6352ba95ca0b3680f3",
+    "registryBlobSha": "e7f48960e64d068eee5622e8a792a6cd7045be01",
+    "treeTruncated": false,
+    "treeEntries": 8488
+  },
+  "checkedEngineeringItems": [
+    "NEWDEV-021-S03",
+    "NEWDEV-026-S01",
+    "NEWDEV-026-S03",
+    "NEWDEV-030-S01",
+    "NEWDEV-030-S02"
+  ],
+  "runtimeRock": {
+    "id": "ERD_FIELD_ROCK_INSTANCED_V1",
+    "sourceAssetType": "procedural_rock_cluster",
+    "sourceRenderProfile": "lowpoly_rock_instanced_v1",
+    "heightMeters": 1.1,
+    "registered": true,
+    "approved": false,
+    "sourceGLB": null,
+    "reason": "Registered runtime rock is procedural. Other candidate rock GLBs are different assets; not substituted."
+  },
+  "candidates": [
+    {
+      "id": "NATURE_REBUILD_RIVER_REVISION",
+      "manifest": {
+        "path": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/candidate.json",
+        "blobSha": "163fe25d95f57810d7855dc3b25bb094e9d38d03"
+      },
+      "glbCandidates": [
+        {
+          "path": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/far.glb",
+          "blobSha": "4b6d806d8eeb5c5f089bd548b594c47eca99aa6f",
+          "bytes": 191292
+        },
+        {
+          "path": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/mid.glb",
+          "blobSha": "e79f1e65152673132c0990412d715d4d7d01860b",
+          "bytes": 865948
+        },
+        {
+          "path": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/near.glb",
+          "blobSha": "1f9df6552fc81f9ad645846e08b1518c57782c5c",
+          "bytes": 3611724
+        }
+      ],
+      "registered": false,
+      "approved": false,
+      "visualApproved": false,
+      "registryMutation": false,
+      "registrationReady": null,
+      "publicationAllowed": null,
+      "license": "CC0-1.0",
+      "status": "blocked",
+      "reason": "No approved, registered placement/action binding; candidate GLB metadata only, no runtime substitution."
+    },
+    {
+      "id": "NATURE_REBUILD_WATERFALL",
+      "manifest": {
+        "path": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/candidate.json",
+        "blobSha": "4a5ad3500d3fa216de7558dedeeed19d37b6e184"
+      },
+      "glbCandidates": [
+        {
+          "path": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/far.glb",
+          "blobSha": "32c9fb94d1f32a11c02d2bbcc4d7964bba21cd8c",
+          "bytes": 224280
+        },
+        {
+          "path": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/mid.glb",
+          "blobSha": "330e6679bd025f58851e09a6e00608996667291e",
+          "bytes": 815280
+        },
+        {
+          "path": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/near.glb",
+          "blobSha": "b4024c614430821c8999798998fe27c5adc485ab",
+          "bytes": 2883908
+        }
+      ],
+      "registered": false,
+      "approved": false,
+      "visualApproved": false,
+      "registryMutation": false,
+      "registrationReady": null,
+      "publicationAllowed": null,
+      "license": "CC0-1.0",
+      "status": "blocked",
+      "reason": "No approved, registered placement/action binding; candidate GLB metadata only, no runtime substitution."
+    },
+    {
+      "id": "NATURE_REBUILD_ROCK_REVISION",
+      "manifest": {
+        "path": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/candidate.json",
+        "blobSha": "f64d34346a95e5edbd7c22a0e4809ae056f3fa2d"
+      },
+      "glbCandidates": [
+        {
+          "path": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/far.glb",
+          "blobSha": "1bebe76088a7ec98b157c3595345585524ca5999",
+          "bytes": 150620
+        },
+        {
+          "path": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/mid.glb",
+          "blobSha": "b08a525e3c9c8ec43245d3dc70cb6141341d4968",
+          "bytes": 591312
+        },
+        {
+          "path": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/near.glb",
+          "blobSha": "334241a91435badac4177f5611f2a0d3a2db16cf",
+          "bytes": 2226600
+        }
+      ],
+      "registered": false,
+      "approved": false,
+      "visualApproved": false,
+      "registryMutation": false,
+      "registrationReady": null,
+      "publicationAllowed": null,
+      "license": "CC0-1.0",
+      "status": "blocked",
+      "reason": "No approved, registered placement/action binding; candidate GLB metadata only, no runtime substitution."
+    },
+    {
+      "id": "BUILDING_CANDIDATE_001",
+      "manifest": {
+        "path": "dev2/objects/unified/examples/BUILDING_CANDIDATE_001/candidate.json",
+        "blobSha": "42df9e3b0a0d066059f3422b283594ef480356f0"
+      },
+      "glbCandidates": [
+        {
+          "path": "dev2/objects/unified/examples/BUILDING_CANDIDATE_001/candidate.glb",
+          "blobSha": "5eca139d61ca2638f81cb88bd30dfc8313c8c8d4",
+          "bytes": 62968
+        }
+      ],
+      "registered": false,
+      "approved": null,
+      "visualApproved": null,
+      "registryMutation": null,
+      "registrationReady": false,
+      "publicationAllowed": false,
+      "license": null,
+      "status": "blocked",
+      "reason": "No approved, registered placement/action binding; candidate GLB metadata only, no runtime substitution."
+    },
+    {
+      "id": "DEMO_BUILDING",
+      "manifest": {
+        "path": "dev2/objects/unified/examples/DEMO_BUILDING/candidate.json",
+        "blobSha": "f114173800139f5a45e2d1be941dad5033399f7f"
+      },
+      "glbCandidates": [
+        {
+          "path": "dev2/objects/unified/examples/DEMO_BUILDING/candidate.glb",
+          "blobSha": "af861f227255e3f8c5fb8efea5d2c34ea658f001",
+          "bytes": 13468
+        }
+      ],
+      "registered": false,
+      "approved": null,
+      "visualApproved": null,
+      "registryMutation": null,
+      "registrationReady": false,
+      "publicationAllowed": false,
+      "license": null,
+      "status": "blocked",
+      "reason": "No approved, registered placement/action binding; candidate GLB metadata only, no runtime substitution."
+    }
+  ],
+  "waterAudio": {
+    "status": "blocked",
+    "audioFileCount": 184,
+    "sourceScope": "dev2/ tree; actual .wav/.ogg/.mp3/.flac path names matched water/river/swim/splash/ocean/stream/liquid",
+    "matchedWaterFiles": [],
+    "fixtureManifest": {
+      "path": "dev2/objects/environment-action-audio-master.json",
+      "blobSha": "09db46f45455c613dc5395c51e39647ade4ee1c1",
+      "approved": false,
+      "fixtureOnly": true,
+      "placementAllowed": false
+    },
+    "reason": "No approved water-specific file or runtime binding among inspected pinned paths/manifests. Filename audit is not audio content audition; coast.ogg is stage BGM, not water effect."
+  },
+  "disposition": "Keep blocked until actual registered IDs/material/base placement and applicable permissions exist; no production or source changes."
+}

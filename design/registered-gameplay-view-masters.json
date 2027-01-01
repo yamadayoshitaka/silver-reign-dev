@@ -55,7 +55,9 @@
       "rightPercent": 10,
       "bottomPercent": 30,
       "widthPx": 76,
-      "heightPx": 48
+      "heightPx": 48,
+      "avoidBelowUiMasterId": "UI-GAME-ATTACK",
+      "minControlGapPx": 8
     },
     {
       "id": "UI-GAME-CAMERA-SWIPE",
@@ -98,7 +100,8 @@
   "restrictions": [
     "development-only",
     "test and production settings use independent keys",
-    "UI emits ID and payload; no runtime business logic in control"
+    "UI emits ID and payload; no runtime business logic in control",
+    "HUD controls reset held pointers on resize/orientation/background; dive must remain above the registered attack control"
   ],
   "runtimeProgramBindings": {
     "ids": {

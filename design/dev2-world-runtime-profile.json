@@ -34,16 +34,17 @@
           "componentId": "rock-body-test",
           "materialId": "MAT-DEV2-STONE_GREY_DRAFT",
           "shape": "registered_box",
-          "halfExtentsM": [
-            0.65,
-            0.377,
-            0.5525
+          "halfExtentsHeightFactors": [
+            0.552923025428826,
+            0.3206953547487191,
+            0.4699845716145021
           ],
-          "centerHeightM": 0.31
+          "centerHeightFactor": 0.31,
+          "clampAtGround": true
         }
       ]
     },
-    "collisionOverrideNote": "Test-only declarative rock collider matches existing renderer IcosahedronGeometry dimensions and registered instance transforms; not a GLB silhouette measurement."
+    "collisionOverrideNote": "Test-only procedural rock OBB from exact IcosahedronGeometry(0.65*h,0) extrema: phi/sqrt(1+phi^2), geometry scales [1,.58,.85], center .31*h, registered recipe height and instance variant scale/yaw. Clamp below-terrain portion; OBB conservative, not a GLB silhouette comparison."
   },
   "environment": {
     "id": "ENV-DEV2-SKY-RUNTIME-TEST",

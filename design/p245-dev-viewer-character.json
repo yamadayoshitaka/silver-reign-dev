@@ -13,6 +13,15 @@
       "idle": "MOT-P245-DEV-IDLE",
       "walk": "MOT-P245-DEV-WALK",
       "attack": "MOT-P245-DEV-SLASH-DOWN"
+    },
+    "fastMotionId": "MOT-P245-DEV-RUN",
+    "groundedPoseSupport": {
+      "motionIds": [
+        "MOT-P245-DEV-DOWN",
+        "MOT-P245-DEV-RECOVER"
+      ],
+      "maxCorrectionM": 1.0,
+      "scope": "test-only: measure actual deformed skinned vertices against saved L1 at each grounded down/recover frame; shift visual pivot only; Pixel 8a cost not verified"
     }
   },
   "modelAsset": {

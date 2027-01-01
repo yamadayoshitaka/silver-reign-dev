@@ -189,3 +189,21 @@ test("multi-touch attack, pointerleave, cancellation and pointerup do not leave 
   assert.deepEqual(log.at(-1).payload, {x:0,y:0,strength:0});
   runtime.dispose();
 });
+
+test("active analog input resets on resize, rotation, pagehide and ignores old pointer movement", async () => {
+  const container = fakeHost(), log=[];
+  const handlers=Object.fromEntries(bindings.programs.map(p=>[p.handlerKey,e=>log.push(e)]));
+  const runtime=mountGameplayOverlay({container,masterConfig:config,eventBindings:bindings,handlers});
+  const lever=container.children[0].children[0], window=container.ownerDocument.defaultView;
+  for(const event of ["resize","orientationchange","pagehide"]){
+    const pointer={pointerId:1,clientX:100,clientY:50};
+    lever.fire("pointerdown",pointer);
+    assert.equal(log.at(-1).payload.strength,1);
+    window.fire(event);
+    assert.deepEqual(log.at(-1).payload,{x:0,y:0,strength:0});
+    const count=log.length;
+    lever.fire("pointermove",pointer);
+    assert.equal(log.length,count);
+  }
+  runtime.dispose();
+});

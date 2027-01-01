@@ -1793,7 +1793,8 @@
       "targetFiles": [
         "design/registered-actor-audio.json",
         "src/core/registered-actor-audio.mjs",
-        "tests/registered-actor-audio.test.mjs"
+        "tests/registered-actor-audio.test.mjs",
+        "design/internal/dev2-runtime-source-candidate-audit.json"
       ],
       "writeLocks": [],
       "dependsOn": [
@@ -1815,12 +1816,13 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
+      "status": "blocked",
       "evidence": [],
       "externalDesignIds": [
         "EX-04-AUDIO-LIST",
         "EX-01-MAP3D-PREVIEW"
-      ]
+      ],
+      "blockedReason": "Pinned DEV2 tree has 184 audio files, but no water-specific file by path and fixture action master is not approved or runtime enabled. No replacement BGM or fixture allowed. Evidence: design/internal/dev2-runtime-source-candidate-audit.json"
     },
     {
       "id": "NEWDEV-021-S04",
@@ -3260,7 +3262,9 @@
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json",
         "scripts/build-dev2-collider-cache.mjs",
-        "tests/dev2-world-runtime.test.mjs"
+        "tests/dev2-world-runtime.test.mjs",
+        "design/internal/dev2-runtime-source-candidate-audit.json",
+        "tests/registered-component-colliders.test.mjs"
       ],
       "writeLocks": [],
       "dependsOn": [],
@@ -3280,13 +3284,14 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
+      "status": "blocked",
       "evidence": [],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
         "EX-11-MATERIAL-PHYSICS-STUDIO"
-      ]
+      ],
+      "blockedReason": "Registered placed rock is a procedural instanced profile, not a GLB; candidate rock GLBs belong to distinct unregistered objects. Actual GLB equivalence cannot be claimed. Evidence: design/internal/dev2-runtime-source-candidate-audit.json"
     },
     {
       "id": "NEWDEV-026-S02",
@@ -3301,13 +3306,15 @@
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json",
         "scripts/build-dev2-collider-cache.mjs",
-        "tests/dev2-world-runtime.test.mjs"
+        "tests/dev2-world-runtime.test.mjs",
+        "tests/registered-component-colliders.test.mjs"
       ],
       "writeLocks": [
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json",
         "scripts/build-dev2-collider-cache.mjs",
-        "tests/dev2-world-runtime.test.mjs"
+        "tests/dev2-world-runtime.test.mjs",
+        "tests/registered-component-colliders.test.mjs"
       ],
       "dependsOn": [
         "NEWDEV-026-S01"
@@ -3349,7 +3356,8 @@
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json",
         "scripts/build-dev2-collider-cache.mjs",
-        "tests/dev2-world-runtime.test.mjs"
+        "tests/dev2-world-runtime.test.mjs",
+        "design/internal/dev2-runtime-source-candidate-audit.json"
       ],
       "writeLocks": [
         "src/core/registered-base-colliders.mjs",
@@ -3376,13 +3384,14 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
+      "status": "blocked",
       "evidence": [],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
         "EX-11-MATERIAL-PHYSICS-STUDIO"
-      ]
+      ],
+      "blockedReason": "Pinned building candidate GLBs exist but both manifests require review, registrationReady=false and publicationAllowed=false. No saved registered building placement. Evidence: design/internal/dev2-runtime-source-candidate-audit.json"
     },
     {
       "id": "NEWDEV-026-S04",
@@ -3397,13 +3406,15 @@
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json",
         "scripts/build-dev2-collider-cache.mjs",
-        "tests/dev2-world-runtime.test.mjs"
+        "tests/dev2-world-runtime.test.mjs",
+        "tests/registered-component-colliders.test.mjs"
       ],
       "writeLocks": [
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json",
         "scripts/build-dev2-collider-cache.mjs",
-        "tests/dev2-world-runtime.test.mjs"
+        "tests/dev2-world-runtime.test.mjs",
+        "tests/registered-component-colliders.test.mjs"
       ],
       "dependsOn": [
         "NEWDEV-026-S03",
@@ -3447,13 +3458,15 @@
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json",
         "scripts/build-dev2-collider-cache.mjs",
-        "tests/dev2-world-runtime.test.mjs"
+        "tests/dev2-world-runtime.test.mjs",
+        "tests/registered-component-colliders.test.mjs"
       ],
       "writeLocks": [
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json",
         "scripts/build-dev2-collider-cache.mjs",
-        "tests/dev2-world-runtime.test.mjs"
+        "tests/dev2-world-runtime.test.mjs",
+        "tests/registered-component-colliders.test.mjs"
       ],
       "dependsOn": [
         "NEWDEV-026-S04"
@@ -3891,7 +3904,8 @@
         "design/dev2-world-runtime-profile.json",
         "src/viewer/dev2-environment-three.mjs",
         "src/core/dev2-environment-runtime.mjs",
-        "tests/dev2-world-runtime.test.mjs"
+        "tests/dev2-world-runtime.test.mjs",
+        "design/internal/dev2-runtime-source-candidate-audit.json"
       ],
       "writeLocks": [],
       "dependsOn": [],
@@ -3911,11 +3925,12 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
+      "status": "blocked",
       "evidence": [],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
-      ]
+      ],
+      "blockedReason": "Pinned river GLBs are candidates; approved=false, registryMutation=false, no registered placement, action binding fixture-only and runtime disabled. Evidence: design/internal/dev2-runtime-source-candidate-audit.json"
     },
     {
       "id": "NEWDEV-030-S02",
@@ -3930,7 +3945,8 @@
         "design/dev2-world-runtime-profile.json",
         "src/viewer/dev2-environment-three.mjs",
         "src/core/dev2-environment-runtime.mjs",
-        "tests/dev2-world-runtime.test.mjs"
+        "tests/dev2-world-runtime.test.mjs",
+        "design/internal/dev2-runtime-source-candidate-audit.json"
       ],
       "writeLocks": [],
       "dependsOn": [
@@ -3952,11 +3968,12 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
+      "status": "blocked",
       "evidence": [],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
-      ]
+      ],
+      "blockedReason": "Pinned waterfall GLBs are candidates; approved=false, registryMutation=false, no registered placement, action binding fixture-only and runtime disabled. Evidence: design/internal/dev2-runtime-source-candidate-audit.json"
     },
     {
       "id": "NEWDEV-030-S03",
@@ -6875,6 +6892,14 @@
     "tests/registered-walk-character.test.mjs": {
       "status": "existing",
       "baselineBlobOrTreeSha": "6ea6c8638a338e4583104c5cee76ec29efb88687",
+      "kind": "blob"
+    },
+    "design/internal/dev2-runtime-source-candidate-audit.json": {
+      "status": "planned-new",
+      "kind": "blob"
+    },
+    "tests/registered-component-colliders.test.mjs": {
+      "status": "planned-new",
       "kind": "blob"
     }
   },
