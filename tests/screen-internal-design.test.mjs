@@ -192,3 +192,17 @@ test('architecture reconciliation matches active, retired and event design recor
  assert.equal(arch.eventExecutionContract.designCoverage.verifiedBusinessProgramBindings,0);
  assert.equal(arch.eventExecutionContract.runtimeImplementation,'not-implemented-awaiting-mock-review-and-design-approval');
 });
+
+test('all 28 layout function references are canonical and retired IDs are absent',()=>{
+ const retired=new Set(internal.retiredFunctionIds.items.map(x=>x.id));
+ let count=0;
+ for(const layout of layouts){
+  const screen=internal.screens.find(s=>s.externalScreenId===layout.screenId);
+  assert.ok(screen,layout.screenId);
+  const canonical=new Set(screen.functions.map(fn=>fn.semanticFunctionId));
+  assert.deepEqual(new Set(layout.functionIds),canonical,layout.screenId);
+  for(const id of layout.functionIds)assert.ok(!retired.has(id),id);
+  count+=layout.functionIds.length;
+ }
+ assert.equal(count,77);
+});
