@@ -2856,8 +2856,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "172d0413932eda1e515773173e28964045820a11",
-      "contentLength": 5651,
+      "blobSha": "086c05f580ef9f7b5442ac2f1bdf0b861f5e611f",
+      "contentLength": 5656,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3044,8 +3044,8 @@
         "src/core/terrain-layer1.mjs",
         "src/core/registered-dev2-scene-plan.mjs"
       ],
-      "blobSha": "ec9478a79cb8a55007dc0db21a4d09162ebcd224",
-      "contentLength": 10364,
+      "blobSha": "cc89997ea202a66d5a956af6160930c6c9b15129",
+      "contentLength": 10740,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -16507,9 +16507,9 @@
           "note": "Environment source audit and BGM S02 design; CI pending"
         }
       ],
-      "blobSha": "172d0413932eda1e515773173e28964045820a11",
+      "blobSha": "086c05f580ef9f7b5442ac2f1bdf0b861f5e611f",
       "contentMetadata": {
-        "contentLength": 5651
+        "contentLength": 5656
       }
     },
     {
@@ -17840,9 +17840,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "ec9478a79cb8a55007dc0db21a4d09162ebcd224",
+      "blobSha": "cc89997ea202a66d5a956af6160930c6c9b15129",
       "contentMetadata": {
-        "contentLength": 10364
+        "contentLength": 10740
       }
     },
     {
