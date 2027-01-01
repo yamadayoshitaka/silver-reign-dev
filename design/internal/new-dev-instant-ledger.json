@@ -4463,12 +4463,10 @@
       "status": "complete",
       "evidence": [
         {
-          "implementationCommit": "a59e442a00000000000000000000000000000000",
+          "implementationCommit": "c3f484584dce94be041b0dd052c2de2027d753f3",
           "changedFiles": [
             "design/internal/newdev-031-lod-audit.md",
-            "src/core/registered-dev2-scene-plan.mjs",
-            "src/viewer/registered-dev2-three.mjs",
-            "tests/registered-dev2-scene.test.mjs"
+            "design/internal/asset-inventory.json"
           ],
           "acceptanceResult": "passed",
           "testResult": "passed",
