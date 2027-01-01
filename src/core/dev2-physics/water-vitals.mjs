@@ -5,11 +5,14 @@ export function stepWaterVitals(state,{dt,swimming,submerged,rules=SWIM_RULES}){
  if(!Number.isFinite(dt)||dt<0||dt>1)throw Error('invalid dt');
  if(!rules||![rules.maxStamina,rules.drainPerSecond,rules.recoverPerSecond,rules.damageStartSeconds,rules.deathSeconds].every(Number.isFinite)||rules.maxStamina<=0||rules.drainPerSecond<0||rules.recoverPerSecond<0||rules.damageStartSeconds<0||rules.deathSeconds<=rules.damageStartSeconds)throw Error('invalid registered water vitals rules');
  if(![state.stamina,state.hp].every(v=>Number.isFinite(v)&&v>=0))throw Error('invalid water vitals');
+ // The accumulated underwater clock is authoritative; legacy air is a fallback only.
  const prev=state.underwaterSeconds??Math.max(0,rules.deathSeconds-(state.air??rules.deathSeconds));
  if(!Number.isFinite(prev)||prev<0)throw Error('invalid underwater clock');
+ if(state.air!==undefined&&(!Number.isFinite(state.air)||state.air<0||state.air>rules.deathSeconds))throw Error('invalid registered air budget');
  const clamp=(v,max)=>Math.max(0,Math.min(max,v));
  let stamina=clamp(state.stamina,rules.maxStamina),hp=clamp(state.hp,100),underwaterSeconds=prev;
  // Breathing resumes immediately at the surface, including after a fatal dive.
+ // Leaving the water immediately restores the full breath budget, including zero-delta transitions.
  if(!submerged)underwaterSeconds=0;
  if(hp>0){
   stamina=clamp(stamina+(swimming?-rules.drainPerSecond:rules.recoverPerSecond)*dt,rules.maxStamina);

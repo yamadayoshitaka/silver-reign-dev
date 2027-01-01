@@ -3010,8 +3010,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "d93d4ce4dbe58b00604a0f559c38d97fdc88ea0e",
-      "contentLength": 2021,
+      "blobSha": "03e47b68417526ae17095b6b731176cb42686d96",
+      "contentLength": 2354,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3140,8 +3140,8 @@
         "src/core/terrain-locomotion.mjs",
         "data/migration/dev2-erindor/source-manifest.json"
       ],
-      "blobSha": "9466ca9a15352f0c4aba2776ab0131c5b5823805",
-      "contentLength": 26212,
+      "blobSha": "c2d44df58a45cc6a74fe9c1f77cb0bb9d1efb938",
+      "contentLength": 26844,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18274,7 +18274,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/water-vitals.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [
         {
@@ -18299,11 +18299,18 @@
           "previousBlobSha": "09fd499cac27bcaf4cfa47f07c7427c1c8d40ed1",
           "blobSha": "d93d4ce4dbe58b00604a0f559c38d97fdc88ea0e",
           "note": "Water breath resurfacing and lava weather classification improvements with regression tests"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "d93d4ce4dbe58b00604a0f559c38d97fdc88ea0e",
+          "blobSha": "03e47b68417526ae17095b6b731176cb42686d96",
+          "note": "Reject invalid underwater air budget; preserve immediate surface recovery contract"
         }
       ],
-      "blobSha": "d93d4ce4dbe58b00604a0f559c38d97fdc88ea0e",
+      "blobSha": "03e47b68417526ae17095b6b731176cb42686d96",
       "contentMetadata": {
-        "contentLength": 2021
+        "contentLength": 2354
       }
     },
     {
@@ -19052,7 +19059,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 22,
+      "version": 23,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -19252,11 +19259,18 @@
           "previousBlobSha": "104eb0a1b555e54236d2c2bf6edf615d587a23db",
           "blobSha": "9466ca9a15352f0c4aba2776ab0131c5b5823805",
           "note": "Validate ground fall inputs and regression coverage"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "9466ca9a15352f0c4aba2776ab0131c5b5823805",
+          "blobSha": "c2d44df58a45cc6a74fe9c1f77cb0bb9d1efb938",
+          "note": "Reject invalid underwater air budget; preserve immediate surface recovery contract"
         }
       ],
-      "blobSha": "9466ca9a15352f0c4aba2776ab0131c5b5823805",
+      "blobSha": "c2d44df58a45cc6a74fe9c1f77cb0bb9d1efb938",
       "contentMetadata": {
-        "contentLength": 26212
+        "contentLength": 26844
       }
     },
     {

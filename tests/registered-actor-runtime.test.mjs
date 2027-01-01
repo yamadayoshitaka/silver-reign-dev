@@ -478,3 +478,12 @@ test('ground physics rejects invalid elapsed time and collision support',()=>{
  for(const patch of [{dt:-.1},{dt:NaN},{dt:1.5},{supportY:Infinity},{fallSeconds:-1},{hp:-1}])
   assert.throws(()=>stepGroundVertical({...state,...patch}),/invalid ground vertical state/);
 });
+
+test('water breathing rejects corrupt saved air budget rather than silently normalizing it',async()=>{
+ const {stepWaterVitals,SWIM_RULES}=await import('../src/core/dev2-physics/water-vitals.mjs');
+ const state={stamina:100,hp:100,underwaterSeconds:0};
+ for(const air of [-1,Infinity,NaN,SWIM_RULES.deathSeconds+1])
+  assert.throws(()=>stepWaterVitals({...state,air},{dt:.1,swimming:true,submerged:true}),/invalid registered air budget/);
+ const recovered=stepWaterVitals({...state,underwaterSeconds:25,air:5},{dt:0,swimming:false,submerged:false});
+ assert.equal(recovered.air,30);assert.equal(recovered.underwaterSeconds,0);
+});
