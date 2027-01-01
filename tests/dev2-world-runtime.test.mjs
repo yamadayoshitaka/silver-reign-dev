@@ -114,3 +114,15 @@ test('registered sky responds to day/night and storm transitions without stale s
  assert.equal(profile.environment.sky.starCount,115);
  assert.equal(profile.environment.sourceAudit.formalPlacementAllowed,false);
 });
+
+test('registered stars require clear night and react to each weather transition',()=>{
+ const runtime=createDev2Environment(environment,profile.environment,{hour:23,weather:'clear'});
+ assert.equal(runtime.getState().starVisible,true);
+ for(const weather of ['cloudy','rain','snow','storm']){
+  const f=runtime.set({weather});
+  assert.equal(f.starVisible,false,weather);
+ }
+ assert.equal(runtime.set({weather:'clear'}).starVisible,true);
+ assert.equal(runtime.set({hour:12}).starVisible,false);
+ assert.equal(runtime.set({hour:23,weather:'clear'}).starVisible,true);
+});
