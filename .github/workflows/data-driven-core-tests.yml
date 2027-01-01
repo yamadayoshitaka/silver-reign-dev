@@ -66,6 +66,46 @@ jobs:
           path: build/dev2-world/collider-cache.json
           retention-days: 7
 
+  shared-registry-auto-acceptance:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev-walk3d'
+    needs: [core-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Automatically exercise shared CRUD dry-run, persistence and rollback in isolated temporary inventory
+        env:
+          NODE_ENV: test
+        run: |
+          node --input-type=module <<'NODE'
+          import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
+          import {tmpdir} from 'node:os';
+          import {join} from 'node:path';
+          import {execFileSync} from 'node:child_process';
+          const dir=await mkdtemp(join(tmpdir(),'silver-reign-auto-crud-'));
+          try {
+            const inventory=join(dir,'inventory.json'),request=join(dir,'request.json');
+            await writeFile(inventory,JSON.stringify({schemaVersion:1,records:[]}));
+            const record={id:'INF03-AUTO',assetId:'INF03-AUTO',kind:'json',repository:'yamadayoshitaka/silver-reign-dev',path:'design/internal/inf03-auto-fixture.json',exists:false,dependencies:[],dependents:[],externalDesignIds:[],lifecycleStatus:'draft',version:1};
+            await writeFile(request,JSON.stringify({format:'silver-reign-shared-operations',schemaVersion:1,source:'browser-local-draft',applied:false,confirmRemoteCommit:true,operations:[{type:'create',record}]}));
+            const env={...process.env,INVENTORY_TEST_FILE:inventory};
+            const run=save=>execFileSync(process.execPath,['scripts/apply-inventory-mutations.mjs',request],{env:{...env,INVENTORY_MUTATION_DRY_RUN:save?'0':'1'},encoding:'utf8'});
+            if(!run(false).includes('"dryRun": true'))throw Error('Dry-run failed');
+            if(JSON.parse(await readFile(inventory,'utf8')).records.length!==0)throw Error('Dry-run modified registry');
+            if(!run(true).includes('"saved": true'))throw Error('Persistence failed');
+            if(JSON.parse(await readFile(inventory,'utf8')).records[0]?.assetId!=='INF03-AUTO')throw Error('Persisted asset missing');
+            let rejected=false;try{run(true)}catch{rejected=true}
+            if(!rejected)throw Error('Duplicate create was accepted');
+            if(JSON.parse(await readFile(inventory,'utf8')).records.length!==1)throw Error('Rollback failed');
+            console.log('INF-03 isolated persistent shared CRUD acceptance passed');
+          }finally{await rm(dir,{recursive:true,force:true})}
+          NODE
+
   shared-registry-commit:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev-walk3d' && inputs.shared_operations_base64 != ''
     runs-on: ubuntu-latest

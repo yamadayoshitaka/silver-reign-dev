@@ -233,3 +233,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### Shared registry pre-commit quality gate
 - Before the manual GitHub Actions writer commits, it now executes the inventory validator, repository inventory coverage audit and complete data-driven test suite. The workflow's normal push jobs do not authenticate the manual write path: a successful workflow_dispatch with an approved request and resulting Git commit remains mandatory INF-03 acceptance evidence. GitHub Actions token pushes do not automatically trigger the usual push workflows.
+
+### Automated INF-03 acceptance on development push
+- Added parallel isolated shared CRUD persistence acceptance job after core-tests. It creates a temporary inventory, dry-runs a browser shared create request, persists it through the real CLI, verifies stored data, and rejects a duplicate without altering the saved inventory. This runs automatically on dev-walk3d pushes without requiring manual workflow_dispatch and without modifying production or shared repository inventory. It does **not** demonstrate an authenticated remote GitHub commit; that separate criterion remains open.
