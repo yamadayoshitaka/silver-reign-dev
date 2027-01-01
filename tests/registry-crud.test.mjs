@@ -22,3 +22,10 @@ test("active runtime reference chains require explicit impact confirmation",()=>
  assert.equal(transact(state,{type:"update",id:"MOTION",expectedVersion:2,patch:{clipName:"idle"},confirmImpact:true}).result.version,3);
  assert.throws(()=>transact(state,{type:"update",id:"MOTION",expectedVersion:1,patch:{clipName:"idle"},confirmImpact:true}),{code:"VERSION_CONFLICT"});
 });
+
+test("active stage instance must match registered master version",()=>{
+ const state={records:[{id:"MASTER",kind:"geometry",assetPath:"assets/model.glb",version:2,references:[]},{id:"INSTANCE",kind:"stage-instance",stageId:"STAGE",masterId:"MASTER",masterVersion:1,version:1,runtimeActive:true,transform:{x:0,y:0,z:0},references:["MASTER"]}]};
+ assert.throws(()=>transact(state,{type:"read",id:"INSTANCE"}),{code:"STALE_RUNTIME_MASTER_VERSION"});
+ state.records[1].runtimeActive=false;
+ assert.equal(transact(state,{type:"read",id:"INSTANCE"}).result.masterVersion,1);
+});
