@@ -26,6 +26,22 @@ try{
  assert.ok(Number.isFinite(+state.airSeconds)&&+state.airSeconds>0);
  assert.equal(+state.underwaterSeconds,0);
  assert.ok(Number.isFinite(+state.measuredFaceOffsetM)&&+state.measuredFaceOffsetM>0);
+ // Real registered hold-button dispatch must not manufacture water on a dry L1 tile.
+ const diveButton=p.locator('button[data-ui-master-id="UI-GAME-DIVE"]');
+ await diveButton.waitFor();
+ const dryFoot=+state.footY;
+ const diveBounds=await diveButton.boundingBox();assert.ok(diveBounds);
+ await p.mouse.move(diveBounds.x+diveBounds.width/2,diveBounds.y+diveBounds.height/2);
+ await p.mouse.down();
+ try{
+  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.diving==='true',null,{timeout:15000});
+  const dryDive=await get();
+  assert.equal(dryDive.swimming,'false');
+  assert.equal(dryDive.submerged,'false');
+  assert.equal(dryDive.drowned,'false');
+  assert.ok(Math.abs(+dryDive.footY-dryFoot)<1,'dry dive hold must not teleport actor to water surface');
+ }finally{await p.mouse.up()}
+ await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.diving==='false',null,{timeout:15000});
 
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.motionId==='MOT-P245-DEV-IDLE',{},{timeout:30000});
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.rendererMetricsIdle,{},{timeout:30000});
