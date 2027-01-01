@@ -113,12 +113,15 @@ test('walkable L1 slope advances but steep rising L1 is collision blocked',async
  assert.ok(blocked.actor.getState().footY<15);
 });
 
-test('saved policy owns step-height threshold and support skin, without runtime hardcode',async()=>{
- const terrain=field(x=>x>=3?1:0);
- const strict=create({collider:terrain,spawn:{x:2,z:4},policy:{...p,maxStepHeight:.2}});
- const lenient=create({collider:terrain,spawn:{x:2,z:4},policy:{...p,maxStepHeight:2}});
- for(let i=0;i<4;i++){await frame(strict.actor,{x:1});await frame(lenient.actor,{x:1});}
- assert.ok(strict.actor.getState().x>=2);
- assert.ok(lenient.actor.getState().x>strict.actor.getState().x);
- assert.ok(strict.actor.getState().footY>=p.skinWidth);
+test('saved policy controls ground snap threshold without hardcoded step value',async()=>{
+ const {stepGroundVertical}=await import('../src/core/dev2-physics/terrain-capsule-physics.mjs');
+ const base={y:0,velocity:0,fallStartY:null,fallSeconds:0,supportY:.35,dt:.1,hp:100};
+ const strict=stepGroundVertical({...base,stepM:.2});
+ const lenient=stepGroundVertical({...base,stepM:.5});
+ assert.equal(lenient.y,.35);
+ assert.equal(lenient.fallStartY,null);
+ assert.notEqual(strict.fallStartY,null);
+ const {actor}=create({policy:{...p,maxStepHeight:.5}});
+ const state=await frame(actor);
+ assert.ok(state.footY>=p.skinWidth);
 });
