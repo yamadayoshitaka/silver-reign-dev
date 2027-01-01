@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";
-import {validateInventory,reverseDependencies,impactedAssets,assertAssetDeletable,mutateInventory,reconcileInventoryReferences,impactedByPaths,previewInventoryMutation,InventoryError} from "../src/core/inventory-integrity.mjs";
+import {validateInventory,reverseDependencies,impactedAssets,assertAssetDeletable,mutateInventory,reconcileInventoryReferences,impactedByPaths,previewInventoryMutation,mutateInventoryBatch,InventoryError} from "../src/core/inventory-integrity.mjs";
 const record=(assetId,dependencies=[])=>({assetId,kind:"json",repository:"example/repo",path:assetId+".json",exists:false,dependencies,dependents:[],externalDesignIds:[],lifecycleStatus:"draft"});
 test("valid records and reverse dependency",()=>{const data={schemaVersion:1,records:[record("a"),record("b",[{targetId:"a",relation:"uses",required:true}])]};assert.equal(validateInventory(data).recordCount,2);assert.deepEqual(reverseDependencies(data,"a"),["b"])});
 test("reject missing reference",()=>assert.throws(()=>validateInventory({schemaVersion:1,records:[record("b",[{targetId:"a",relation:"uses",required:true}])]}),{code:"INVENTORY_MISSING_REFERENCE"}));
@@ -71,4 +71,20 @@ test("mutation preview includes impacted IDs and leaves original untouched",()=>
  assert.deepEqual(result.affected,["a","b"]);
  assert.equal(result.inventory.records[0].path,"changed.json");
  assert.equal(original.records[0].path,"a.json");
+});
+
+test("ordered batch returns coherent snapshot and journal without changing original",()=>{
+ const original={schemaVersion:1,records:[{...record("a"),version:1}]};
+ const batch=mutateInventoryBatch(original,[{operation:"create",record:{...record("b",[{targetId:"a",relation:"uses",required:true}]),version:1}},{operation:"update",record:{...record("a"),version:1,path:"new-a.json"}}]);
+ assert.equal(original.records.length,1);
+ assert.equal(batch.inventory.records.length,2);
+ assert.deepEqual(batch.inventory.records[0].dependents,[{targetId:"b",relation:"uses",required:true}]);
+ assert.deepEqual(batch.changes.map(x=>x.assetId),["b","a"]);
+ assert.deepEqual(batch.changes[1].affected,["a","b"]);
+});
+test("batch rejects a later invalid operation without mutating its input",()=>{
+ const original={schemaVersion:1,records:[{...record("a"),version:1}]};
+ assert.throws(()=>mutateInventoryBatch(original,[{operation:"create",record:{...record("b"),version:1}},{operation:"create",record:record("a")}]),{code:"INVENTORY_DUPLICATE"});
+ assert.equal(original.records.length,1);
+ assert.throws(()=>mutateInventoryBatch(original,[]),{code:"INVENTORY_OPERATION"});
 });
