@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "69f7812f56b1c6c30e259995a6cf521156e3eeb1",
-      "contentLength": 220532,
+      "blobSha": "fd9b993f18d1d650d0dfbd6de9e9bd56168dfaa0",
+      "contentLength": 222204,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3350,8 +3350,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "bea70d9cae9c95d50746c9e460c3293253b676ea",
-      "contentLength": 3908,
+      "blobSha": "887a2fca68eb2e48caf825ed6a9ec226bec02b03",
+      "contentLength": 6303,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -18343,7 +18343,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 25,
+      "version": 26,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18523,11 +18523,18 @@
           "previousBlobSha": "d727f03d43d6b798a0633bc6b7e28408e010f782",
           "blobSha": "69f7812f56b1c6c30e259995a6cf521156e3eeb1",
           "note": "Accepted motion audit; wired saved L1 seabed to actor swim runtime"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "69f7812f56b1c6c30e259995a6cf521156e3eeb1",
+          "blobSha": "fd9b993f18d1d650d0dfbd6de9e9bd56168dfaa0",
+          "note": "Accepted parallel slope/water CI; documented missing motion admission blockers"
         }
       ],
-      "blobSha": "69f7812f56b1c6c30e259995a6cf521156e3eeb1",
+      "blobSha": "fd9b993f18d1d650d0dfbd6de9e9bd56168dfaa0",
       "contentMetadata": {
-        "contentLength": 220532
+        "contentLength": 222204
       }
     },
     {
@@ -19277,14 +19284,14 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/registered-motion-reference-audit.json",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
-      "blobSha": "bea70d9cae9c95d50746c9e460c3293253b676ea",
+      "blobSha": "887a2fca68eb2e48caf825ed6a9ec226bec02b03",
       "contentMetadata": {
-        "contentLength": 3908
+        "contentLength": 6303
       },
       "changeHistory": [
         {
@@ -19293,6 +19300,13 @@
           "previousBlobSha": null,
           "blobSha": "bea70d9cae9c95d50746c9e460c3293253b676ea",
           "note": "Persisted motion master reference audit with missing candidate references"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "bea70d9cae9c95d50746c9e460c3293253b676ea",
+          "blobSha": "887a2fca68eb2e48caf825ed6a9ec226bec02b03",
+          "note": "Accepted parallel slope/water CI; documented missing motion admission blockers"
         }
       ]
     }
