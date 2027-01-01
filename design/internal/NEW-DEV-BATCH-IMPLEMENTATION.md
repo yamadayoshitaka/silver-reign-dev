@@ -114,3 +114,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-02 completed (verified)
 - Canonical asset ID and relative path validator commit `d93f2662e7be80a4826030e3f15d85b6fbff5520` passed core CI `53122334718` and Android CI `53122334724` against existing inventory. INF completed 3/10; the remaining infrastructure gates retain their own acceptance criteria.
+
+### INF-09 transaction rollback regression
+- Added a two-step batch regression where the first create succeeds in memory but the second duplicate create fails. The persistence CLI must leave the on-disk inventory unchanged. INF-09 remains pending until CI and retry/rollback acceptance beyond this case are established.
