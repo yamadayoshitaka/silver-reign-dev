@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "391dc6f692d78aa71d25f4ad21c30672de91f2ff",
+      "blobSha": "551a6c9d7b1621b2b548d44f08a37f791eb22249",
       "exists": true,
       "kind": "document",
       "references": [
@@ -217,7 +217,7 @@
         "tests/registered-walk-character.test.mjs"
       ],
       "verifiedBy": "exact Git blob SHA",
-      "contentLength": 2021
+      "contentLength": 2016
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "57a539ceb76bced4b2a031dffff3e3edf64ff74d",
-      "contentLength": 24630,
+      "blobSha": "3e80db74d379ca07812b91916af573063c900c30",
+      "contentLength": 24902,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -4180,8 +4180,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "391dc6f692d78aa71d25f4ad21c30672de91f2ff",
-      "version": 8,
+      "blobSha": "551a6c9d7b1621b2b548d44f08a37f791eb22249",
+      "version": 9,
       "dependencies": [
         {
           "targetId": "FILE-013",
@@ -4363,7 +4363,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2021
+        "contentLength": 2016
       },
       "changeHistory": [
         {
@@ -4409,6 +4409,13 @@
           "previousBlobSha": "2b6aa0782f6690e05f9be780cb693efa1fa38cb7",
           "blobSha": "391dc6f692d78aa71d25f4ad21c30672de91f2ff",
           "note": "INF-07 additive selective CI test execution"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "391dc6f692d78aa71d25f4ad21c30672de91f2ff",
+          "blobSha": "551a6c9d7b1621b2b548d44f08a37f791eb22249",
+          "note": "Repair invalid YAML escaped line breaks"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -15904,7 +15911,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 34,
+      "version": 35,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16147,11 +16154,18 @@
           "previousBlobSha": "10ed066b1dafa34cf8a4bfcb9b03e80d199f9184",
           "blobSha": "57a539ceb76bced4b2a031dffff3e3edf64ff74d",
           "note": "INF-07 additive selective CI test execution"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "57a539ceb76bced4b2a031dffff3e3edf64ff74d",
+          "blobSha": "3e80db74d379ca07812b91916af573063c900c30",
+          "note": "Repair invalid YAML escaped line breaks"
         }
       ],
-      "blobSha": "57a539ceb76bced4b2a031dffff3e3edf64ff74d",
+      "blobSha": "3e80db74d379ca07812b91916af573063c900c30",
       "contentMetadata": {
-        "contentLength": 24630
+        "contentLength": 24902
       }
     },
     {

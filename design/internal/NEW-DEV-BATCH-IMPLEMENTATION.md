@@ -141,3 +141,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-07 selective CI execution (additive gate)
 - Core CI writes a dependency-aware test list to a runner temporary file and executes it as an additional gate. Unmapped paths and empty dependency mappings fall back to the registered full test set. The existing mandatory full regression suite remains unchanged; selective execution never replaces it. CI acceptance is pending.
+
+### INF-07 workflow YAML repair
+- GitHub rejected workflow run `53124247399` before jobs started because the prior workflow edit inserted literal backslash-n sequences in the run step. Replaced those sequences with actual YAML line breaks; CI acceptance remains pending.
