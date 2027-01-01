@@ -322,14 +322,6 @@
           "status": "unbound",
           "catalogFunctionId": "EX-00-MENU-FUNC-RENDER",
           "catalogMappingStatus": "ordinal-provisional-not-executable"
-        },
-        {
-          "externalFunctionId": "EX-00-MENU-FN-02",
-          "handlerId": "INT-HANDLER-EX-00-MENU-FN-02",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -5736,14 +5728,6 @@
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-004",
           "catalogMappingStatus": "ordinal-provisional-not-executable"
-        },
-        {
-          "externalFunctionId": "EX-01-MAP2D-EDIT-FN-06",
-          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-06",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -6576,14 +6560,6 @@
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-002",
           "catalogMappingStatus": "ordinal-provisional-not-executable"
-        },
-        {
-          "externalFunctionId": "EX-01-MAP3D-PREVIEW-FN-04",
-          "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FN-04",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [],
@@ -7783,14 +7759,6 @@
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-OP-002",
           "catalogMappingStatus": "ordinal-provisional-not-executable"
-        },
-        {
-          "externalFunctionId": "EX-02-OBJECT-DETAIL-FN-04",
-          "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FN-04",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -9599,22 +9567,6 @@
           "status": "unbound",
           "catalogFunctionId": "EX-03-BUILDING-LIST-FUNC-RENDER",
           "catalogMappingStatus": "ordinal-provisional-not-executable"
-        },
-        {
-          "externalFunctionId": "EX-03-BUILDING-LIST-FN-02",
-          "handlerId": "INT-HANDLER-EX-03-BUILDING-LIST-FN-02",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
-        },
-        {
-          "externalFunctionId": "EX-03-BUILDING-LIST-FN-03",
-          "handlerId": "INT-HANDLER-EX-03-BUILDING-LIST-FN-03",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -10110,14 +10062,6 @@
           "status": "unbound",
           "catalogFunctionId": "EX-03-BUILDING-EDIT-FUNC-OP-001",
           "catalogMappingStatus": "ordinal-provisional-not-executable"
-        },
-        {
-          "externalFunctionId": "EX-03-BUILDING-EDIT-FN-03",
-          "handlerId": "INT-HANDLER-EX-03-BUILDING-EDIT-FN-03",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -11289,14 +11233,6 @@
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-LIST-FUNC-OP-001",
           "catalogMappingStatus": "ordinal-provisional-not-executable"
-        },
-        {
-          "externalFunctionId": "EX-04-AUDIO-LIST-FN-03",
-          "handlerId": "INT-HANDLER-EX-04-AUDIO-LIST-FN-03",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -11835,22 +11771,6 @@
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-DETAIL-FUNC-OP-001",
           "catalogMappingStatus": "ordinal-provisional-not-executable"
-        },
-        {
-          "externalFunctionId": "EX-04-AUDIO-DETAIL-FN-03",
-          "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-03",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
-        },
-        {
-          "externalFunctionId": "EX-04-AUDIO-DETAIL-FN-04",
-          "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-04",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -12413,14 +12333,6 @@
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-BIND-FUNC-OP-001",
           "catalogMappingStatus": "ordinal-provisional-not-executable"
-        },
-        {
-          "externalFunctionId": "EX-04-AUDIO-BIND-FN-03",
-          "handlerId": "INT-HANDLER-EX-04-AUDIO-BIND-FN-03",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [],
@@ -12980,22 +12892,6 @@
           "status": "unbound",
           "catalogFunctionId": "EX-05-GENERATOR-FUNC-OP-001",
           "catalogMappingStatus": "ordinal-provisional-not-executable"
-        },
-        {
-          "externalFunctionId": "EX-05-GENERATOR-FN-03",
-          "handlerId": "INT-HANDLER-EX-05-GENERATOR-FN-03",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
-        },
-        {
-          "externalFunctionId": "EX-05-GENERATOR-FN-04",
-          "handlerId": "INT-HANDLER-EX-05-GENERATOR-FN-04",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -13602,14 +13498,6 @@
           "status": "unbound",
           "catalogFunctionId": "EX-05-JOBS-FUNC-OP-001",
           "catalogMappingStatus": "ordinal-provisional-not-executable"
-        },
-        {
-          "externalFunctionId": "EX-05-JOBS-FN-03",
-          "handlerId": "INT-HANDLER-EX-05-JOBS-FN-03",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -14729,22 +14617,6 @@
           "status": "unbound",
           "catalogFunctionId": "EX-06-UI-LIST-FUNC-OP-002",
           "catalogMappingStatus": "ordinal-provisional-not-executable"
-        },
-        {
-          "externalFunctionId": "EX-06-UI-LIST-FN-04",
-          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-04",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
-        },
-        {
-          "externalFunctionId": "EX-06-UI-LIST-FN-05",
-          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-05",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [],
@@ -15261,14 +15133,6 @@
           "status": "unbound",
           "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-OP-002",
           "catalogMappingStatus": "ordinal-provisional-not-executable"
-        },
-        {
-          "externalFunctionId": "EX-07-BINDINGS-LIST-FN-04",
-          "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FN-04",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [],
@@ -15761,22 +15625,6 @@
           "status": "unbound",
           "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-OP-002",
           "catalogMappingStatus": "ordinal-provisional-not-executable"
-        },
-        {
-          "externalFunctionId": "EX-08-CHARACTER-LIST-FN-04",
-          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-04",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
-        },
-        {
-          "externalFunctionId": "EX-08-CHARACTER-LIST-FN-05",
-          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-05",
-          "programId": null,
-          "status": "unbound",
-          "catalogFunctionId": null,
-          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [],
@@ -16487,5 +16335,151 @@
       "missingBinding": "show-empty-or-error-state",
       "save": "test-first-with-reference-integrity-and-revision-check"
     }
+  },
+  "retiredFunctionIds": {
+    "policy": "never-reuse; no runtime dispatch; preserve history; verify all references before final retirement",
+    "items": [
+      {
+        "id": "EX-00-MENU-FN-02",
+        "screenId": "EX-00-MENU",
+        "formerHandlerId": "INT-HANDLER-EX-00-MENU-FN-02",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-01-MAP2D-EDIT-FN-06",
+        "screenId": "EX-01-MAP2D-EDIT",
+        "formerHandlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-06",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-01-MAP3D-PREVIEW-FN-04",
+        "screenId": "EX-01-MAP3D-PREVIEW",
+        "formerHandlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FN-04",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-02-OBJECT-DETAIL-FN-04",
+        "screenId": "EX-02-OBJECT-DETAIL",
+        "formerHandlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FN-04",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-03-BUILDING-LIST-FN-02",
+        "screenId": "EX-03-BUILDING-LIST",
+        "formerHandlerId": "INT-HANDLER-EX-03-BUILDING-LIST-FN-02",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-03-BUILDING-LIST-FN-03",
+        "screenId": "EX-03-BUILDING-LIST",
+        "formerHandlerId": "INT-HANDLER-EX-03-BUILDING-LIST-FN-03",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-03-BUILDING-EDIT-FN-03",
+        "screenId": "EX-03-BUILDING-EDIT",
+        "formerHandlerId": "INT-HANDLER-EX-03-BUILDING-EDIT-FN-03",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-04-AUDIO-LIST-FN-03",
+        "screenId": "EX-04-AUDIO-LIST",
+        "formerHandlerId": "INT-HANDLER-EX-04-AUDIO-LIST-FN-03",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-04-AUDIO-DETAIL-FN-03",
+        "screenId": "EX-04-AUDIO-DETAIL",
+        "formerHandlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-03",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-04-AUDIO-DETAIL-FN-04",
+        "screenId": "EX-04-AUDIO-DETAIL",
+        "formerHandlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-04",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-04-AUDIO-BIND-FN-03",
+        "screenId": "EX-04-AUDIO-BIND",
+        "formerHandlerId": "INT-HANDLER-EX-04-AUDIO-BIND-FN-03",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-05-GENERATOR-FN-03",
+        "screenId": "EX-05-GENERATOR",
+        "formerHandlerId": "INT-HANDLER-EX-05-GENERATOR-FN-03",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-05-GENERATOR-FN-04",
+        "screenId": "EX-05-GENERATOR",
+        "formerHandlerId": "INT-HANDLER-EX-05-GENERATOR-FN-04",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-05-JOBS-FN-03",
+        "screenId": "EX-05-JOBS",
+        "formerHandlerId": "INT-HANDLER-EX-05-JOBS-FN-03",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-06-UI-LIST-FN-04",
+        "screenId": "EX-06-UI-LIST",
+        "formerHandlerId": "INT-HANDLER-EX-06-UI-LIST-FN-04",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-06-UI-LIST-FN-05",
+        "screenId": "EX-06-UI-LIST",
+        "formerHandlerId": "INT-HANDLER-EX-06-UI-LIST-FN-05",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-07-BINDINGS-LIST-FN-04",
+        "screenId": "EX-07-BINDINGS-LIST",
+        "formerHandlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FN-04",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-08-CHARACTER-LIST-FN-04",
+        "screenId": "EX-08-CHARACTER-LIST",
+        "formerHandlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-04",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      },
+      {
+        "id": "EX-08-CHARACTER-LIST-FN-05",
+        "screenId": "EX-08-CHARACTER-LIST",
+        "formerHandlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-05",
+        "reason": "no-external-function-definition-no-program",
+        "status": "retired-pending-reference-audit"
+      }
+    ]
+  },
+  "functionReconciliation": {
+    "activeProvisional": 77,
+    "retiredCandidates": 19,
+    "semanticVerified": 0,
+    "externalFunctionContracts": 87,
+    "policy": "external function definitions are authoritative; do not synthesize missing functions or assume ordinal mappings",
+    "status": "reference-audit-pending"
   }
 }
