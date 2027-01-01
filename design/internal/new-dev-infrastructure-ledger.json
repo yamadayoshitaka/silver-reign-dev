@@ -12,12 +12,12 @@
   },
   "baselineCommit": "b5797851f5df91132f9fc3f9e0e58d5b6482f4c5",
   "ciEvidence": {
-    "coreRunId": 53140250053,
-    "androidRunId": 53140250048,
+    "coreRunId": 53140698462,
+    "androidRunId": 53140698514,
     "conclusion": "success"
   },
   "total": 10,
-  "completed": 9,
+  "completed": 10,
   "items": [
     {
       "id": "INF-01",
@@ -205,9 +205,22 @@
     {
       "id": "INF-10",
       "title": "Integration and acceptance gate",
-      "status": "pending",
-      "details": "",
-      "evidence": null
+      "status": "complete",
+      "details": "Full infrastructure acceptance validator, inventory integrity, 227 core regressions, isolated Android package and browser validation passed on 69f3905; protected scope and production deployment guard preserved. This closes infrastructure ledger only, not game readiness or real-device quality gates.",
+      "evidence": {
+        "verifiedCommit": "69f39058d964adc637f633718e224d0718035b20",
+        "coreRunId": 53140698462,
+        "androidRunId": 53140698514,
+        "browserRunId": 53140698494,
+        "designPaths": [
+          "design/internal/new-dev-infrastructure-ledger.json",
+          "design/internal/asset-inventory.json"
+        ],
+        "changedFiles": [
+          "tests/infrastructure-acceptance.test.mjs",
+          "scripts/validate-infrastructure-acceptance.mjs"
+        ]
+      }
     }
   ]
 }

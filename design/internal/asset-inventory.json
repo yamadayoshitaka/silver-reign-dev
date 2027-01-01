@@ -3226,8 +3226,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "4845a3441ee27e51c3be86102f34cca03b575291",
-      "contentLength": 8416,
+      "blobSha": "a99bb2a1ee6bbb34a0a15250774ae1dbeb597546",
+      "contentLength": 9198,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -18224,7 +18224,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-infrastructure-ledger.json",
       "exists": true,
-      "version": 11,
+      "version": 12,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18306,11 +18306,18 @@
           "previousBlobSha": "37da3c21b944737d989ca3f345abfa77f273c385",
           "blobSha": "4845a3441ee27e51c3be86102f34cca03b575291",
           "note": "Approve INF-03 with successful authenticated shared write and CI evidence"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "4845a3441ee27e51c3be86102f34cca03b575291",
+          "blobSha": "a99bb2a1ee6bbb34a0a15250774ae1dbeb597546",
+          "note": "INF-10 approved after full Core, Android and browser CI success"
         }
       ],
-      "blobSha": "4845a3441ee27e51c3be86102f34cca03b575291",
+      "blobSha": "a99bb2a1ee6bbb34a0a15250774ae1dbeb597546",
       "contentMetadata": {
-        "contentLength": 8416
+        "contentLength": 9198
       }
     },
     {
