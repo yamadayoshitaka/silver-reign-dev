@@ -273,25 +273,25 @@
     },
     {
       "path": "src/core/stage-store.mjs",
-      "blobSha": "0a837229b0ad9fca0f85c9929ff7de97f28248b1",
+      "blobSha": "36edcc2306e819eb02ef993dac884d0a49ce7cb3",
       "exists": true,
       "kind": "code",
       "references": [
         "prototype/data-driven/stage-core.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2952
+      "contentLength": 3138
     },
     {
       "path": "tests/stage-store.test.mjs",
-      "blobSha": "704a65b227bf4145124bac93bd5965aff6ef8f73",
+      "blobSha": "ad1f9c9f39bbc7afd1a8fd602b2b121807d98ec4",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/stage-store.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4596
+      "contentLength": 4812
     },
     {
       "path": "src/core/scene-render-plan.mjs",
@@ -4834,8 +4834,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/stage-store.mjs",
       "exists": true,
-      "blobSha": "0a837229b0ad9fca0f85c9929ff7de97f28248b1",
-      "version": 4,
+      "blobSha": "36edcc2306e819eb02ef993dac884d0a49ce7cb3",
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-003",
@@ -4866,7 +4866,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2952
+        "contentLength": 3138
       },
       "changeHistory": [
         {
@@ -4889,6 +4889,13 @@
           "previousBlobSha": "651d3349a073586f24bacb227ee68d9134880c3c",
           "blobSha": "0a837229b0ad9fca0f85c9929ff7de97f28248b1",
           "note": "Accept parallel audio physics and normalize saved-stage region terrain"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "0a837229b0ad9fca0f85c9929ff7de97f28248b1",
+          "blobSha": "36edcc2306e819eb02ef993dac884d0a49ce7cb3",
+          "note": "Fail closed on absent saved terrain; validate actual prefetch cells"
         }
       ],
       "ciEvidence": {
@@ -4905,8 +4912,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/stage-store.test.mjs",
       "exists": true,
-      "blobSha": "704a65b227bf4145124bac93bd5965aff6ef8f73",
-      "version": 3,
+      "blobSha": "ad1f9c9f39bbc7afd1a8fd602b2b121807d98ec4",
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-024",
@@ -4927,7 +4934,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4596
+        "contentLength": 4812
       },
       "changeHistory": [
         {
@@ -4943,6 +4950,13 @@
           "previousBlobSha": "f6111f029cee71eb78fa03a54ce06e565fa7a6b2",
           "blobSha": "704a65b227bf4145124bac93bd5965aff6ef8f73",
           "note": "Accept dual CI audio and physics; add saved-revision adjacent region prefetch"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "704a65b227bf4145124bac93bd5965aff6ef8f73",
+          "blobSha": "ad1f9c9f39bbc7afd1a8fd602b2b121807d98ec4",
+          "note": "Fail closed on absent saved terrain; validate actual prefetch cells"
         }
       ],
       "ciEvidence": {
