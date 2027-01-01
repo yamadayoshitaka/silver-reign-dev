@@ -2865,9 +2865,9 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "12226ebae5d2e220b2285fd36e5b730d87bc3b66",
-      "contentLength": 18141,
-      "verifiedBy": "exact Git blob hash"
+      "blobSha": "4c4d1db671112a2b090fb74f66283bcc34478ebf",
+      "contentLength": 18679,
+      "verifiedBy": "exact Git blob SHA"
     },
     {
       "path": "design/internal/REGISTERED-ACTOR-RUNTIME.md",
@@ -3211,6 +3211,15 @@
       "blobSha": "0fb4262532eb8330e6697a419295a231304049b4",
       "contentLength": 1577,
       "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "scripts/apply-inventory-mutations.mjs",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "37cf7ab056646f0acabcef033aa90379cf8a9097",
+      "contentLength": 1199,
+      "verifiedBy": "exact Git blob SHA"
     }
   ],
   "notVerified": [
@@ -15819,7 +15828,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 18,
+      "version": 19,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15950,11 +15959,18 @@
           "previousBlobSha": "5dc19e51adf22f46674dc80064be3dc4c3f373a1",
           "blobSha": "12226ebae5d2e220b2285fd36e5b730d87bc3b66",
           "note": "Atomic in-memory mutation batches; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "12226ebae5d2e220b2285fd36e5b730d87bc3b66",
+          "blobSha": "4c4d1db671112a2b090fb74f66283bcc34478ebf",
+          "note": "Batch persistence entry point; CI pending"
         }
       ],
-      "blobSha": "12226ebae5d2e220b2285fd36e5b730d87bc3b66",
+      "blobSha": "4c4d1db671112a2b090fb74f66283bcc34478ebf",
       "contentMetadata": {
-        "contentLength": 18141
+        "contentLength": 18679
       }
     },
     {
@@ -17278,6 +17294,31 @@
       "blobSha": "0fb4262532eb8330e6697a419295a231304049b4",
       "contentMetadata": {
         "contentLength": 1577
+      }
+    },
+    {
+      "assetId": "FILE-305",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "scripts/apply-inventory-mutations.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "37cf7ab056646f0acabcef033aa90379cf8a9097",
+          "note": "Batch persistence entry point; CI pending"
+        }
+      ],
+      "blobSha": "37cf7ab056646f0acabcef033aa90379cf8a9097",
+      "contentMetadata": {
+        "contentLength": 1199
       }
     }
   ]
