@@ -120,7 +120,7 @@
     },
     {
       "path": "scripts/validate-internal-inventory.mjs",
-      "blobSha": "36c6223dd4d884e09390142080d9e69654c53d78",
+      "blobSha": "831b5f2f42a23f113172d6bc852739c2140100ba",
       "exists": true,
       "kind": "code",
       "references": [
@@ -128,7 +128,7 @@
         "design/internal/asset-inventory.json"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3227
+      "contentLength": 3297
     },
     {
       "path": "tests/registry-crud.test.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "08fc5ed8b2120fc6159239cca3720cab3a28020f",
-      "contentLength": 37955,
+      "blobSha": "4daee621b7c2796a4785aa34b6106f34b78c974b",
+      "contentLength": 38429,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3931,8 +3931,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/validate-internal-inventory.mjs",
       "exists": true,
-      "blobSha": "36c6223dd4d884e09390142080d9e69654c53d78",
-      "version": 4,
+      "blobSha": "831b5f2f42a23f113172d6bc852739c2140100ba",
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-011",
@@ -3950,7 +3950,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3227
+        "contentLength": 3297
       },
       "changeHistory": [
         {
@@ -3969,6 +3969,13 @@
           "previousBlobSha": "451b32b6bd602183d9a8b926c6e1668a200a58fb",
           "blobSha": "36c6223dd4d884e09390142080d9e69654c53d78",
           "note": "Integrate INF-04 integrity checks into validator and CRUD"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "36c6223dd4d884e09390142080d9e69654c53d78",
+          "blobSha": "831b5f2f42a23f113172d6bc852739c2140100ba",
+          "note": "Accept draft-only shared registry records"
         }
       ],
       "ciEvidence": {
@@ -16185,7 +16192,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 71,
+      "version": 72,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16687,11 +16694,18 @@
           "previousBlobSha": "728875172ac8c5ec2ae5d2bb7d5eba16fd9ad7b4",
           "blobSha": "08fc5ed8b2120fc6159239cca3720cab3a28020f",
           "note": "Fix isolated draft remote acceptance validation"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "08fc5ed8b2120fc6159239cca3720cab3a28020f",
+          "blobSha": "4daee621b7c2796a4785aa34b6106f34b78c974b",
+          "note": "Accept draft-only shared registry records"
         }
       ],
-      "blobSha": "08fc5ed8b2120fc6159239cca3720cab3a28020f",
+      "blobSha": "4daee621b7c2796a4785aa34b6106f34b78c974b",
       "contentMetadata": {
-        "contentLength": 37955
+        "contentLength": 38429
       }
     },
     {
@@ -18408,6 +18422,25 @@
       "contentMetadata": {
         "contentLength": 2695
       }
+    },
+    {
+      "assetId": "INF03-LIVE-ACCEPTANCE",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/inf03-live-acceptance.json",
+      "exists": false,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "draft",
+      "version": 1,
+      "changeHistory": [
+        {
+          "event": "created-draft",
+          "date": "2027-01-01",
+          "note": "Authenticated shared registry persistence acceptance on dev-walk3d"
+        }
+      ]
     }
   ]
 }

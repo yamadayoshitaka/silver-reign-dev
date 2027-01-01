@@ -29,6 +29,7 @@ for(const entry of inventory.verifiedFiles??[]){
  verified.set(entry.path,entry);
 }
 for(const record of records){
+ if(record.exists===false&&record.lifecycleStatus==="draft")continue;
  const entry=verified.get(record.path);
  if(!entry||entry.blobSha!==record.blobSha||entry.contentLength!==record.contentMetadata?.contentLength){
   console.error("INVENTORY_VIEW_MISMATCH",record.path);failures++;
