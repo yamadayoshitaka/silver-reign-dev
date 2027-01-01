@@ -96,3 +96,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-03 persistence entry point
 - Added `scripts/apply-inventory-mutations.mjs <operations.json>` using shared batch CRUD, dry-run by default; setting `INVENTORY_MUTATION_DRY_RUN=0` writes an atomically renamed JSON snapshot after complete in-memory validation. Failed validation leaves the original file unchanged. This is a local filesystem atomic replacement, not a cross-file or distributed transaction; concurrency locking and UI wiring remain pending. Never run write mode against a shared checkout without exclusive ownership.
+
+### INF gate status (machine-readable)
+- `design/internal/new-dev-infrastructure-ledger.json` tracks the ten INF gates independently from the 120 child tasks. INF-01 audit is complete with core CI 53121704039 and Android CI 53121703997 (both successful) against b5797851f5df91132f9fc3f9e0e58d5b6482f4c5. INF-03/04/05/06/08 have partial implementation but remain in progress; no progress credit before their end-to-end gates. INF-02/07/09/10 pending. The audit completion does not imply production CRUD or CI-selective automation is complete.
