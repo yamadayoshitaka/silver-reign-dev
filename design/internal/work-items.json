@@ -306,8 +306,8 @@
     "scope": "新DEV管理画面28画面。既存DD-01〜DD-14とは別枠",
     "status": "in-progress",
     "total": 42,
-    "completed": 3,
-    "remaining": 39,
+    "completed": 4,
+    "remaining": 38,
     "phases": {
       "design": 8,
       "implementation": 28,
@@ -357,8 +357,22 @@
         "id": "SCR-D03",
         "phase": "design",
         "title": "UI部品IDと入力・表示項目確定",
-        "status": "not-started",
-        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+        "status": "completed",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする",
+        "evidence": {
+          "externalSource": "design/screens.json",
+          "internalSource": "design/internal/screen-master.json",
+          "uiElementCount": 120,
+          "sectionSlotCount": 96,
+          "screenCount": 28,
+          "unassignedPositionCount": 120,
+          "unassignedProgramCount": 120,
+          "designScope": "UI component IDs and display/input roles; positions and executable bindings are separate implementation tasks",
+          "verifiedCommit": "5d367a1401e1e9546ea62cc057c56f92d2b32248",
+          "coreCiRunId": 53083897633,
+          "androidCiRunId": 53083897654,
+          "ciConclusion": "success"
+        }
       },
       {
         "id": "SCR-D04",
