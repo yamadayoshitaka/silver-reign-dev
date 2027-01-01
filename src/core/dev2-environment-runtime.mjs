@@ -9,10 +9,11 @@ export function createDev2Environment(master,profile,overrides={}){
  need(master.animationBindings?.length&&master.seasons&&master.weathers&&master.backgrounds,'incomplete source master');
  const c=profile.calendar;
  const sky=profile.sky;
+ need(sky&&typeof sky==='object'&&c&&typeof c==='object','missing environment configuration');
  need(Number.isSafeInteger(sky.cloudCount)&&sky.cloudCount>0&&sky.cloudCount<=64&&finite(sky.cloudRotationPerSecond)&&sky.cloudRotationPerSecond>=0&&sky.cloudRotationPerSecond<0.01,'cloud instance budget or drift invalid');
- need(c.daysPerYear===360&&c.daysPerWeek===6&&c.hoursPerDay===24&&c.stepMinutes===5&&c.minutesPerSecond>0,'calendar policy mismatch');
- const known=(kind,value)=>Object.prototype.hasOwnProperty.call(master[kind],value);
- function validate(s){need(Number.isSafeInteger(s.day)&&s.day>=1&&finite(s.hour)&&s.hour>=0&&s.hour<c.hoursPerDay&&known('weathers',s.weather)&&known('seasons',s.season)&&known('backgrounds',s.background),'invalid environment state');return s}
+ need(c.daysPerYear===360&&c.daysPerWeek===6&&c.hoursPerDay===24&&c.stepMinutes===5&&finite(c.minutesPerSecond)&&c.minutesPerSecond>0,'calendar policy mismatch');
+ const known=(kind,value)=>typeof value==='string'&&Object.prototype.hasOwnProperty.call(master[kind],value);
+ function validate(s){need(Number.isSafeInteger(s.day)&&s.day>=1&&s.day<=Number.MAX_SAFE_INTEGER-1&&finite(s.hour)&&s.hour>=0&&s.hour<c.hoursPerDay&&known('weathers',s.weather)&&known('seasons',s.season)&&known('backgrounds',s.background),'invalid environment state');return s}
  let state=validate({day:overrides.day??1,hour:overrides.hour??master.hour,weather:overrides.weather??master.weather,season:overrides.season??master.season,background:overrides.background??master.background});
  let elapsed=0;
  function frame(events=[]){
@@ -35,19 +36,23 @@ export function createDev2Environment(master,profile,overrides={}){
   if(previous.weather!==next.weather)events.push(trigger('weather:'+next.weather));
   return events.filter(Boolean);
  }
- function set(patch){const previous=state;state=validate({...state,...patch});return frame(changed(previous,state))}
+ function set(patch){need(patch&&typeof patch==='object'&&!Array.isArray(patch),'invalid state patch');const previous=state;const next=validate({...state,...patch});state=next;return frame(changed(previous,next))}
  function advance(dt){
   need(finite(dt)&&dt>=0&&dt<=60,'invalid update duration');
   const previous=state,hour=state.hour+dt*c.minutesPerSecond/60;
+  need(finite(hour)&&state.day+Math.floor(hour/c.hoursPerDay)<=Number.MAX_SAFE_INTEGER-1,'calendar overflow');
   state={...state,day:state.day+Math.floor(hour/c.hoursPerDay),hour:mod(hour,c.hoursPerDay)};elapsed+=dt;
   return frame(changed(previous,state));
  }
  return {getState:()=>frame(),set,advance};
 }
 export function terrainWeatherFrame(id,frame,policy){
- const tokens=String(id).toUpperCase().split(/[^A-Z0-9]+/);
+ if(typeof id!=='string'||!id.trim())throw Error('DEV2 environment: invalid terrain material ID');
+ const tokens=id.toUpperCase().split(/[^A-Z0-9]+/);
  const has=(names)=>tokens.some(token=>names.some(name=>token===name||token.startsWith(name)&&token.length>name.length&&/^\d/.test(token.slice(name.length))));
  const water=has(['WATER','RIVER','OCEAN','SEA'])||/[川海水]/.test(id),road=has(['ROAD','GRAVEL','PAVEMENT','STONE'])||/道|砂利|石畳/.test(id),snow=has(['SNOW','ICE'])||/雪/.test(id);
+ need(frame&&typeof frame.weather==='string'&&typeof frame.season==='string'&&policy&&typeof policy==='object','invalid surface weather input');
+ need(['snowWeatherCoverage','winterCoverage','roadSnowFactor','roadWetnessFactor','otherWetnessFactor'].every(k=>finite(policy[k])&&policy[k]>=0&&policy[k]<=1),'invalid surface weather coefficients');
  const coverage=frame.weather==='snow'?policy.snowWeatherCoverage:frame.season==='winter'?policy.winterCoverage:0,wet=['rain','storm'].includes(frame.weather);
  return {water,snow,coverage:water?0:snow?1:road?coverage*policy.roadSnowFactor:coverage,wetness:water||!wet?0:road?policy.roadWetnessFactor:policy.otherWetnessFactor};
 }
