@@ -8138,8 +8138,16 @@
       "blobSha": "65c2866894a54b6cec75847d7d55aabdbead1f95",
       "version": 1,
       "dependencies": [
-        "design/screens.json",
-        "design/navigation.json"
+        {
+          "targetId": "FILE-082",
+          "required": true,
+          "relation": "screen definitions"
+        },
+        {
+          "targetId": "FILE-078",
+          "required": true,
+          "relation": "navigation definitions"
+        }
       ],
       "dependents": [],
       "externalDesignIds": [
