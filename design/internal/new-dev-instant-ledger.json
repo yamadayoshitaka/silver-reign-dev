@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 30,
+  "completedChildren": 31,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -1509,8 +1509,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "ddc83cf80aa822149244714dbe70c7d2bfebf209",
+          "changedFiles": [
+            "src/core/registered-actor-audio.mjs",
+            "tests/registered-actor-audio.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53150791542,
+          "ciCommit": "ddc83cf80aa822149244714dbe70c7d2bfebf209",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/registered-actor-audio.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Registered day/night stage ID selection reuses current BGM player when track ID is unchanged; invalid conditions rejected; Core and Android CI passed."
+        }
+      ],
       "externalDesignIds": [
         "EX-04-AUDIO-LIST",
         "EX-01-MAP3D-PREVIEW"
