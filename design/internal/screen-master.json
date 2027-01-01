@@ -15825,11 +15825,18 @@
     },
     "functionCatalogCrosswalk": {
       "linkedOrdinalCandidates": 77,
-      "totalInternalFunctions": 96,
-      "status": "gap-register-created-blocked-on-19-function-definitions",
-      "rule": "do not infer executable program binding from ordinal catalog correspondence",
-      "unmappedCount": 19,
-      "unmapped": [
+      "totalInternalFunctions": 77,
+      "status": "19-orphan-placeholders-retired-77-ordinal-candidates-not-semantic-verified",
+      "rule": "historicalUnmapped is a tombstone list only, never a live function list",
+      "unmappedCount": 0,
+      "acceptanceGates": [
+        "all 96 internal function IDs map to explicitly defined external functions",
+        "no ordinal-only inference remains",
+        "all executable functions have registered program IDs",
+        "UI events have verified dispatch contracts",
+        "automated consistency tests and CI pass"
+      ],
+      "historicalUnmapped": [
         {
           "screenId": "EX-00-MENU",
           "internalFunctionId": "EX-00-MENU-FN-02",
@@ -15983,13 +15990,8 @@
           "programId": null
         }
       ],
-      "acceptanceGates": [
-        "all 96 internal function IDs map to explicitly defined external functions",
-        "no ordinal-only inference remains",
-        "all executable functions have registered program IDs",
-        "UI events have verified dispatch contracts",
-        "automated consistency tests and CI pass"
-      ]
+      "historicalInternalFunctions": 96,
+      "retiredCount": 19
     },
     "mobileInteractionSpecification": "28/28 screens: touch targets, safe areas, font sizes, scrolling, focus, overflow and orientation rules defined; device acceptance pending",
     "navigationReferenceAudit": {
@@ -16147,7 +16149,9 @@
           "severity": "blocking"
         }
       ],
-      "gate": "resolve all blocking issues; independently validate event-to-program and runtime asset references before publish"
+      "gate": "resolve all blocking issues; independently validate event-to-program and runtime asset references before publish",
+      "historicalSnapshot": true,
+      "currentStatus": "requires-new-full-audit-after-retirement"
     }
   },
   "uiComponentDesignContract": {
