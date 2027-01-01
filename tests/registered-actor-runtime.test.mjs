@@ -472,3 +472,9 @@ test('paused grounded physics preserves falling velocity and elapsed time',()=>{
  const s=stepGroundVertical({y:5,velocity:-2,fallStartY:8,fallSeconds:2.5,supportY:0,dt:0,hp:75});
  assert.deepEqual(s,{y:5,velocity:-2,fallStartY:8,fallSeconds:2.5,hp:75,landed:false,down:false});
 });
+
+test('ground physics rejects invalid elapsed time and collision support',()=>{
+ const state={y:4,velocity:-1,fallStartY:5,fallSeconds:2,supportY:0,dt:.1,hp:90};
+ for(const patch of [{dt:-.1},{dt:NaN},{dt:1.5},{supportY:Infinity},{fallSeconds:-1},{hp:-1}])
+  assert.throws(()=>stepGroundVertical({...state,...patch}),/invalid ground vertical state/);
+});
