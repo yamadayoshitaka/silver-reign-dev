@@ -27,7 +27,10 @@ const invalidArgs=explicit.filter(x=>x.startsWith('--'));
 if(invalidArgs.length)throw Error('Unknown arguments: '+invalidArgs.join(', '));
 const gitPaths=gitChanged?execFileSync('git',['diff','--name-only','--diff-filter=ACMRT',base??'HEAD~1','HEAD'],{cwd:root,encoding:'utf8'}).split('\n').filter(Boolean):[];
 const paths=[...new Set([...explicit,...gitPaths])].filter(p=>p!==inventoryPath).sort();
-if(!paths.length)throw Error('Supply repository-relative changed file paths');
+if(!paths.length){
+ if(checkOnly&&gitChanged){console.log('Inventory verified: no changed assets (inventory-only commit)');process.exit(0)}
+ throw Error('Supply repository-relative changed file paths');
+}
 const kind=p=>p.startsWith('tests/')?'test':p.endsWith('.glb')||p.endsWith('.glb.gz')?'glb':/\.(ogg|wav|mp3)$/.test(p)?'audio':p.endsWith('.json')?'json':p.endsWith('.md')?'document':p.endsWith('.yml')?'workflow':/\.(png|jpg|webp)$/.test(p)?'texture':'code';
 let seq=Math.max(0,...[...ids].map(x=>+(x.match(/^FILE-(\d+)$/)?.[1]??0)));
 const changed=new Map();
