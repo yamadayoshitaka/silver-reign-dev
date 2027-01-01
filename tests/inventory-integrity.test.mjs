@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";
-import {validateInventory,reverseDependencies,impactedAssets,assertAssetDeletable,InventoryError} from "../src/core/inventory-integrity.mjs";
+import {validateInventory,reverseDependencies,impactedAssets,assertAssetDeletable,mutateInventory,InventoryError} from "../src/core/inventory-integrity.mjs";
 const record=(assetId,dependencies=[])=>({assetId,kind:"json",repository:"example/repo",path:assetId+".json",exists:false,dependencies,dependents:[],externalDesignIds:[],lifecycleStatus:"draft"});
 test("valid records and reverse dependency",()=>{const data={schemaVersion:1,records:[record("a"),record("b",[{targetId:"a",relation:"uses",required:true}])]};assert.equal(validateInventory(data).recordCount,2);assert.deepEqual(reverseDependencies(data,"a"),["b"])});
 test("reject missing reference",()=>assert.throws(()=>validateInventory({schemaVersion:1,records:[record("b",[{targetId:"a",relation:"uses",required:true}])]}),{code:"INVENTORY_MISSING_REFERENCE"}));
@@ -20,4 +20,21 @@ test("deletion rejects active transitive dependents, permits unreferenced assets
  assert.deepEqual(assertAssetDeletable(data,"d"),{assetId:"d",impacted:["d"]});
  data.records[1].exists=false;data.records[2].exists=false;
  assert.deepEqual(assertAssetDeletable(data,"a").impacted,["a","b","c"]);
+});
+
+test("immutable registry CRUD validates references, revisions, and guarded deletion",()=>{
+ const original={schemaVersion:1,records:[{...record("a"),version:1}]};
+ const created=mutateInventory(original,"create",{...record("b",[{targetId:"a",relation:"uses",required:true}]),version:1});
+ assert.equal(original.records.length,1);
+ assert.equal(created.records.length,2);
+ assert.throws(()=>mutateInventory(created,"create",record("a")),{code:"INVENTORY_DUPLICATE"});
+ assert.throws(()=>mutateInventory(original,"create",record("c",[{targetId:"unknown",relation:"uses",required:true}])) ,{code:"INVENTORY_MISSING_REFERENCE"});
+ assert.throws(()=>mutateInventory(created,"delete","a"),{code:"INVENTORY_DELETE_PROTECTED"});
+ const updated=mutateInventory(created,"update",{...created.records[1],path:"new-b.json"});
+ assert.equal(updated.records[1].version,2);
+ assert.equal(created.records[1].path,"b.json");
+ assert.throws(()=>mutateInventory(updated,"update",created.records[1]),{code:"INVENTORY_REVISION_CONFLICT"});
+ const deleted=mutateInventory(updated,"delete","b");
+ assert.equal(deleted.records[1].lifecycleStatus,"deleted");
+ assert.equal(updated.records[1].lifecycleStatus,"draft");
 });
