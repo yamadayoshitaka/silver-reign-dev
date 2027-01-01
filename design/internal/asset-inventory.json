@@ -2012,8 +2012,8 @@
         "mock30/presentation.json",
         "mock30/app.mjs"
       ],
-      "blobSha": "4d2fad93ff50bac4222ebbbe7035cd4302d5380f",
-      "contentLength": 6332,
+      "blobSha": "e51fe256f3673a8267b96469d6b4cb19efbfbe82",
+      "contentLength": 6564,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -13479,9 +13479,9 @@
           "note": "Verify active camera view, near foliage, real rendered frame and animation evidence"
         }
       ],
-      "blobSha": "4d2fad93ff50bac4222ebbbe7035cd4302d5380f",
+      "blobSha": "e51fe256f3673a8267b96469d6b4cb19efbfbe82",
       "contentMetadata": {
-        "contentLength": 6332
+        "contentLength": 6564
       },
       "ciRunId": 53099194544,
       "testResult": "CI success; candidate-only"
