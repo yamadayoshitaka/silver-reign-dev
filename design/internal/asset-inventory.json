@@ -3129,7 +3129,7 @@
         "src/core/terrain-layer1.mjs",
         "design/registered-actor-runtime.json"
       ],
-      "blobSha": "9e2d8be38de1a3554957321477480ec004cdc2ba",
+      "blobSha": "d0d9b7e95b50a1c8676fdbca3a9fdeb5837a5242",
       "contentLength": 8519,
       "verifiedBy": "exact local Git blob hash"
     },
@@ -18112,7 +18112,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 9,
+      "version": 10,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -18196,9 +18196,16 @@
           "previousBlobSha": "a888ec54ea8c6b73d8030770a0107180d097f60b",
           "blobSha": "9e2d8be38de1a3554957321477480ec004cdc2ba",
           "note": "Separate step snap threshold from slope collision after two failing CI runs"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "9e2d8be38de1a3554957321477480ec004cdc2ba",
+          "blobSha": "d0d9b7e95b50a1c8676fdbca3a9fdeb5837a5242",
+          "note": "Correct snap distance test geometry from above support"
         }
       ],
-      "blobSha": "9e2d8be38de1a3554957321477480ec004cdc2ba",
+      "blobSha": "d0d9b7e95b50a1c8676fdbca3a9fdeb5837a5242",
       "contentMetadata": {
         "contentLength": 8519
       }
