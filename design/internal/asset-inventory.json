@@ -3353,6 +3353,24 @@
       "blobSha": "887a2fca68eb2e48caf825ed6a9ec226bec02b03",
       "contentLength": 6303,
       "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "src/core/performance-measurement.mjs",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "e767083a7265933bb39b56d786f5614124245fe5",
+      "contentLength": 1508,
+      "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "tests/performance-measurement.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [],
+      "blobSha": "a6a8738ce417db5aaf4891c5c3a4e7043ffe1501",
+      "contentLength": 1428,
+      "verifiedBy": "exact Git blob SHA"
     }
   ],
   "notVerified": [
@@ -18371,7 +18389,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 27,
+      "version": 28,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18565,6 +18583,13 @@
           "previousBlobSha": "fd9b993f18d1d650d0dfbd6de9e9bd56168dfaa0",
           "blobSha": "e50394e1185e98ca84e3cd86c89bb41afd272c6b",
           "note": "Accepted policy-owned step threshold after dual CI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e50394e1185e98ca84e3cd86c89bb41afd272c6b",
+          "blobSha": "e50394e1185e98ca84e3cd86c89bb41afd272c6b",
+          "note": "Accept step CI and implement comparable device performance measurement contract"
         }
       ],
       "blobSha": "e50394e1185e98ca84e3cd86c89bb41afd272c6b",
@@ -19344,6 +19369,56 @@
           "note": "Accepted parallel slope/water CI; documented missing motion admission blockers"
         }
       ]
+    },
+    {
+      "assetId": "FILE-320",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/core/performance-measurement.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "e767083a7265933bb39b56d786f5614124245fe5",
+          "note": "Accept step CI and implement comparable device performance measurement contract"
+        }
+      ],
+      "blobSha": "e767083a7265933bb39b56d786f5614124245fe5",
+      "contentMetadata": {
+        "contentLength": 1508
+      }
+    },
+    {
+      "assetId": "FILE-321",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/performance-measurement.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "a6a8738ce417db5aaf4891c5c3a4e7043ffe1501",
+          "note": "Accept step CI and implement comparable device performance measurement contract"
+        }
+      ],
+      "blobSha": "a6a8738ce417db5aaf4891c5c3a4e7043ffe1501",
+      "contentMetadata": {
+        "contentLength": 1428
+      }
     }
   ]
 }
