@@ -3933,5 +3933,36 @@
     "retiredOrphanReferencesRemoved": 19,
     "source": "design/internal/screen-master.json",
     "rule": "only real external function contracts remain; no fabricated functions"
+  },
+  "visualDesignReference": {
+    "id": "VIS-SILVER-REIGN-2027-01-01-V1",
+    "status": "user-approved-direction",
+    "referenceType": "concept-collage-not-literal-screen-layout",
+    "referenceAsset": "a_detailed_ui_concept_collage_for_silver_reign.png",
+    "assetStorage": "conversation-attachment-not-repository-tracked",
+    "visualTheme": {
+      "palette": "dark-navy",
+      "accent": "silver-blue",
+      "ornament": "restrained-fantasy-metal-frame",
+      "typography": "readable-Japanese",
+      "gameplay": "cinematic-3d-third-person",
+      "editor": "structured-data-panels-and-clear-action-buttons"
+    },
+    "illustratedConcepts": [
+      "title-and-game-start",
+      "third-person-gameplay-hud",
+      "world-map",
+      "main-menu",
+      "object-placement-master",
+      "2d-sector-base-placement",
+      "audio-management-studio",
+      "common-3d-generator",
+      "settings",
+      "day-night-weather"
+    ],
+    "approvalScope": "visual-style-direction-only; not approval of all 28 screen layouts or implementation",
+    "implementationRule": "follow canonical UI IDs, event IDs, layout contracts and mobile responsive rules; do not infer missing buttons or runtime features from concept art",
+    "reviewMethod": "describe each screen in simple text, one at a time; no new diagrams or images unless requested",
+    "implementationTiming": "interactive mock built alongside actual implementation in GPT-6.2 Sol medium after design approval"
   }
 }
