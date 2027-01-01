@@ -3,7 +3,7 @@ const finite=Number.isFinite;
 const local=p=>typeof p==='string'&&/^assets\/migration\/dev2-character-audio\/(?:effects\/)?[A-Za-z0-9_-]+\.(?:ogg|mp3)$/.test(p);
 const validVolume=v=>finite(v)&&v>=0&&v<=1;
 export function buildRegisteredActorAudio({master,sourceManifest,sourceBindings}){
- if(master?.status!=='test-only'||master.formalPlacementAllowed!==false||sourceManifest.formalPlacementAllowed!==false||
+ if(master?.status!=='test-only'||master.formalPlacementAllowed!==false||sourceManifest?.formalPlacementAllowed!==false||
  !validVolume(master.policy.effectVolume)||!validVolume(master.policy.bgmVolume)||!Number.isInteger(master.policy.maxVoices)||master.policy.maxVoices<1||master.policy.maxVoices>24)throw Error('Invalid test audio master');
  const effects=new Map(),tracks=new Map(),bindings=new Map();
  for(const a of master.effects??[]){
