@@ -64,7 +64,7 @@ export async function validatePrefetchedStageMovement(path,ticket,{targetX,targe
  if(!Number.isFinite(targetX)||!Number.isFinite(targetZ))throw Error('Invalid movement destination');
  const saved=await loadSavedStage(path);
  if(!saved||saved.stageId!==ticket.stageId||saved.revision!==ticket.sourceRevision)throw Error('Stale movement prefetch');
- const match=(ticket.cells??[]).some(c=>c.x===targetX&&c.z===targetZ);
+ const match=(ticket.cells??[]).some(c=>c.x===targetX&&c.z===targetZ)&&(saved.cells??[]).some(c=>c.x===targetX&&c.z===targetZ);
  if(!match)throw Error('Movement target not covered by saved terrain prefetch');
  return {stageId:saved.stageId,sourceRevision:saved.revision,targetX,targetZ,authorized:true};
 }
