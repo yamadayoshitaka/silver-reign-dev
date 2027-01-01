@@ -26,7 +26,8 @@ export function createBrowserRegistryStore({storage,key="silver-reign-registry-v
   return result;
  }
  async function exportSnapshot(){return exportRegistrySnapshot(read())}
- async function acknowledgeSharedOperations({expectedOperations}={}){
+ async function acknowledgeSharedOperations({expectedOperations,remoteReceipt}={}){
+  if(!remoteReceipt||remoteReceipt.repository!=="yamadayoshitaka/silver-reign-dev"||remoteReceipt.branch!=="dev-walk3d"||!(/^[a-f0-9]{40}$/.test(remoteReceipt.commitSha??""))||remoteReceipt.applied!==true)throw Error("verified development-branch remote receipt required");
   if(!Array.isArray(expectedOperations))throw Error("explicit applied operation acknowledgement required");
   const current=pending();
   if(JSON.stringify(current)!==JSON.stringify(expectedOperations))throw Error("REGISTRY_CONFLICT: shared operation journal changed");

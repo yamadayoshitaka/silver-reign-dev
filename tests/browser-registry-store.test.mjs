@@ -57,9 +57,20 @@ test("shared operation journal can only be acknowledged with an exact applied ba
  const store=createBrowserRegistryStore({storage,key:"ack"});
  await store.apply({type:"create",record:{id:"A",kind:"material",references:[]}});
  const draft=JSON.parse(await store.exportSharedOperations());
- await assert.rejects(store.acknowledgeSharedOperations({expectedOperations:[]}),/REGISTRY_CONFLICT/);
+ const remoteReceipt={repository:"yamadayoshitaka/silver-reign-dev",branch:"dev-walk3d",commitSha:"a".repeat(40),applied:true};
+ await assert.rejects(store.acknowledgeSharedOperations({expectedOperations:draft.operations}),/remote receipt required/);
+ await assert.rejects(store.acknowledgeSharedOperations({expectedOperations:[],remoteReceipt}),/REGISTRY_CONFLICT/);
  assert.equal(JSON.parse(await store.exportSharedOperations()).operations.length,1);
- assert.deepEqual(await store.acknowledgeSharedOperations({expectedOperations:draft.operations}),{acknowledged:1});
+ assert.deepEqual(await store.acknowledgeSharedOperations({expectedOperations:draft.operations,remoteReceipt}),{acknowledged:1});
  assert.equal(JSON.parse(await store.exportSharedOperations()).operations.length,0);
  assert.equal((await store.read()).records[0].id,"A");
+});
+
+test("shared acknowledgement rejects production branch and unverified receipt",async()=>{
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const store=createBrowserRegistryStore({storage,key:"receipt"});
+ await store.apply({type:"create",record:{id:"A",kind:"material",references:[]}});
+ const operations=JSON.parse(await store.exportSharedOperations()).operations;
+ await assert.rejects(store.acknowledgeSharedOperations({expectedOperations:operations,remoteReceipt:{repository:"yamadayoshitaka/silver-reign-dev",branch:"main",commitSha:"a".repeat(40),applied:true}}),/remote receipt required/);
+ assert.equal(JSON.parse(await store.exportSharedOperations()).operations.length,1);
 });

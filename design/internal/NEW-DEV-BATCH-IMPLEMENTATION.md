@@ -212,3 +212,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-03 explicit shared acknowledgement boundary
 - Local journal clearing is now exposed only as acknowledgeSharedOperations with an exact expected operation batch; mismatch rejects without data loss. The UI does not call this automatically: a trusted shared persistence adapter must first confirm remote application. No GitHub write is performed by the browser store.
+
+### INF-03 acknowledgement receipt gate
+- Clearing a local shared-operation draft now requires an explicit development-repository/branch remote receipt, a 40-character commit SHA, applied=true, and exact pending-operation equality. The browser validates receipt shape but cannot independently authenticate its provenance; the trusted GitHub adapter must verify the commit and applied operations. No browser-side GitHub credentials are introduced.
