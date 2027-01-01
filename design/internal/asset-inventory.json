@@ -102,12 +102,12 @@
     },
     {
       "path": "src/core/inventory-integrity.mjs",
-      "blobSha": "e7f1649483324df8377677c8c2ff14738a18d22e",
+      "blobSha": "bc3e9cd4bb371b945050f4fea44d727c4702aac6",
       "exists": true,
       "kind": "code",
       "references": [],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3153
+      "contentLength": 4644
     },
     {
       "path": "schemas/internal-asset-inventory.schema.json",
@@ -165,14 +165,14 @@
     },
     {
       "path": "tests/inventory-integrity.test.mjs",
-      "blobSha": "11b3886f0c4fb5b827353e721c593a2da47c56f7",
+      "blobSha": "cbecbad8f9d1d8e7c90606e13fe0bee17cf8d2b1",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/inventory-integrity.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2546
+      "contentLength": 3759
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "fbf5753f6b910d2070744320ad4f9adbb3669cb8",
-      "contentLength": 15196,
+      "blobSha": "620158180449b68748a756622e89d7bfa179cad6",
+      "contentLength": 16023,
       "verifiedBy": "exact Git blob hash"
     },
     {
@@ -3747,8 +3747,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/inventory-integrity.mjs",
       "exists": true,
-      "blobSha": "e7f1649483324df8377677c8c2ff14738a18d22e",
-      "version": 2,
+      "blobSha": "bc3e9cd4bb371b945050f4fea44d727c4702aac6",
+      "version": 3,
       "dependencies": [],
       "dependents": [
         {
@@ -3765,7 +3765,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3153
+        "contentLength": 4644
       },
       "changeHistory": [
         {
@@ -3774,6 +3774,13 @@
           "previousBlobSha": "d7db52c2598ed1784a19044dfaca0712232df840",
           "blobSha": "e7f1649483324df8377677c8c2ff14738a18d22e",
           "note": "Transitive impact and deletion guard; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e7f1649483324df8377677c8c2ff14738a18d22e",
+          "blobSha": "bc3e9cd4bb371b945050f4fea44d727c4702aac6",
+          "note": "Immutable CRUD prototype; CI pending"
         }
       ],
       "ciEvidence": {
@@ -3995,8 +4002,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/inventory-integrity.test.mjs",
       "exists": true,
-      "blobSha": "11b3886f0c4fb5b827353e721c593a2da47c56f7",
-      "version": 2,
+      "blobSha": "cbecbad8f9d1d8e7c90606e13fe0bee17cf8d2b1",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-011",
@@ -4014,7 +4021,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2546
+        "contentLength": 3759
       },
       "changeHistory": [
         {
@@ -4023,6 +4030,13 @@
           "previousBlobSha": "db9286571e577161348cba91105c7990ae2fb6c1",
           "blobSha": "11b3886f0c4fb5b827353e721c593a2da47c56f7",
           "note": "Transitive impact and deletion guard; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "11b3886f0c4fb5b827353e721c593a2da47c56f7",
+          "blobSha": "cbecbad8f9d1d8e7c90606e13fe0bee17cf8d2b1",
+          "note": "Immutable CRUD prototype; CI pending"
         }
       ],
       "ciEvidence": {
@@ -15742,7 +15756,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 13,
+      "version": 14,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15838,11 +15852,18 @@
           "previousBlobSha": "e68511b5c12e2df9b26f9efe1e977ee280e2d585",
           "blobSha": "fbf5753f6b910d2070744320ad4f9adbb3669cb8",
           "note": "Transitive impact and deletion guard; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "fbf5753f6b910d2070744320ad4f9adbb3669cb8",
+          "blobSha": "620158180449b68748a756622e89d7bfa179cad6",
+          "note": "Immutable CRUD prototype; CI pending"
         }
       ],
-      "blobSha": "fbf5753f6b910d2070744320ad4f9adbb3669cb8",
+      "blobSha": "620158180449b68748a756622e89d7bfa179cad6",
       "contentMetadata": {
-        "contentLength": 15196
+        "contentLength": 16023
       }
     },
     {
