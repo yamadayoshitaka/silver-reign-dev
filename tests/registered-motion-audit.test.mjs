@@ -26,3 +26,9 @@ test('duplicate action identifiers are rejected without claiming GLB verificatio
  assert.equal(report.verifiedGlbClipCount,0);
  assert.equal(report.formalPlacementAllowed,false);
 });
+
+test('malformed null motion and action records are reported instead of crashing',()=>{
+ const report=auditRegisteredMotions({...character,motionMasters:[null,...character.motionMasters]},{...actor,actions:[null,...actor.actions]});
+ assert.ok(report.issues.some(x=>x.reason==='invalid-or-duplicate-master'));
+ assert.ok(report.issues.some(x=>x.reason==='invalid-or-duplicate-action'));
+});
