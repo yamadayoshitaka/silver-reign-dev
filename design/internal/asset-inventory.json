@@ -1493,7 +1493,7 @@
     },
     {
       "path": "design/screen-layouts.json",
-      "blobSha": "17fbfc46c30559f3a72c9cd4be89a70ff27ec75d",
+      "blobSha": "471386fa8d390013ec0d791b10918f20dd0c259f",
       "exists": true,
       "kind": "design",
       "references": [],
@@ -8132,7 +8132,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/screen-layouts.json",
       "exists": true,
-      "blobSha": "17fbfc46c30559f3a72c9cd4be89a70ff27ec75d",
+      "blobSha": "471386fa8d390013ec0d791b10918f20dd0c259f",
       "version": 1,
       "dependencies": [
         {
