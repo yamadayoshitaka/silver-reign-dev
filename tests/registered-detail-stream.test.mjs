@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createRegisteredDetailStream,prefetchRegisteredSceneRegion,generateDetailInstances} from '../src/core/registered-dev2-scene-plan.mjs';
+import {createRegisteredDetailStream,prefetchRegisteredSceneRegion,generateDetailInstances,validateRegisteredDetailOwnership} from '../src/core/registered-dev2-scene-plan.mjs';
 const cells=Array.from({length:8},(_,sx)=>Array.from({length:4},(_,sz)=>({sx,sz,key:sx+','+sz,instanceId:'base-'+sx+'-'+sz}))).flat();
 const plan={revisionId:'saved-1',focus:{x:15,z:15},geometry:{originX:0,originZ:0,sectorSizeMeters:10,columns:8,rows:4},cells,collider:{type:'heightfield',width:9,depth:5,cellSizeMeters:10,originX:0,originZ:0,heights:Array(45).fill(3)},policy:{detailRadiusMeters:20,maxVegetationInstances:100,maxRailInstances:100,roadClearanceMarginMeters:0},vegetation:[],roads:[],seaLevel:0};
 const createRegion=(focus,revisionId=plan.revisionId)=>({focus,revisionId,colliderIndex:{revisionId,focus}});
@@ -49,4 +49,14 @@ test('deterministic source instance IDs and transforms persist across overlappin
  const snapshot=generateDetailInstances(source),moved=generateDetailInstances({...source,focus:{x:20,z:15}});
  const a=snapshot.entries.get('registered-rock').instances,b=moved.entries.get('registered-rock').instances,byId=new Map(a.map(x=>[x.childIndex,x]));
  assert.ok(b.length>0);for(const row of b)if(byId.has(row.childIndex))assert.deepEqual(row,byId.get(row.childIndex));
+});
+
+test('reject foreign owner and altered prefetch ticket before region payload reaches renderer',()=>{
+ const registered={...plan,cells:plan.cells.map(c=>({...c,baseId:'base-master'}))};
+ const ticket=prefetchRegisteredSceneRegion(registered,{...registered.focus,radiusMeters:registered.policy.detailRadiusMeters});
+ const row={baseInstanceId:ticket.cells[0].instanceId,baseId:'base-master'},detail={entries:new Map([['object',{instances:[row]}]])};
+ assert.equal(validateRegisteredDetailOwnership(registered,ticket,detail,new Map()).baseCount,ticket.cells.length);
+ assert.throws(()=>validateRegisteredDetailOwnership(registered,{...ticket,cells:ticket.cells.slice(1)},detail,new Map()),/チケット不一致/);
+ assert.throws(()=>validateRegisteredDetailOwnership(registered,ticket,{entries:new Map([['object',{instances:[{...row,baseInstanceId:'foreign'}]}]])},new Map()),/領域外の植生所有者/);
+ assert.throws(()=>validateRegisteredDetailOwnership(registered,ticket,detail,new Map([['rail',[{...row,baseId:'foreign'}]]])),/領域外の街道柵所有者/);
 });

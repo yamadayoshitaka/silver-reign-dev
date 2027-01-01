@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {loadRegisteredDev2Catalog} from '../src/core/load-dev2-registered-catalog.mjs';
-import {planRegisteredDev2Scene,generateDetailInstances} from '../src/core/registered-dev2-scene-plan.mjs';
+import {planRegisteredDev2Scene,generateDetailInstances,prefetchRegisteredSceneRegion,validateRegisteredDetailOwnership,createRegisteredDetailStream} from '../src/core/registered-dev2-scene-plan.mjs';
 import {generateRegisteredRailInstances,createRegisteredColliderIndex,buildRegisteredBaseColliders} from '../src/core/registered-base-colliders.mjs';
 import {createDev2Environment,terrainWeatherFrame} from '../src/core/dev2-environment-runtime.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(read(p));
@@ -52,15 +52,7 @@ test('base-indexed component sweep: no tunnel, separate height and rotated shape
  assert.equal(i.removeComponent(trunk),true);assert.equal(i.removeComponent(trunk),false);assert.equal(i.forBase('base-placement-1').length,1);
  assert.ok(i.sweep({x:-3,z:0,footY:0},{x:3,z:0},actor).x>2.9);
 });
-test('canonical 800 cells, 105 roads, 3010 forest definitions remain intact; real inland tile generates base-owned colliders',async()=>{
- const catalog=await loadRegisteredDev2Catalog(json),data=catalog.data;
- const store={find:(kind,id)=>data[kind]?.find(r=>Object.values(r).includes(id)),list:kind=>data[kind]??[]};
- const revision=data['map-revision'][0],sector=json('data/migration/dev2-erindor/erindor-800-sectors.json').sectors[379],size=catalog.geometry.sectorSizeMeters;
- const plan=planRegisteredDev2Scene({store,catalog,revision,focus:{x:(sector.index[0]+.5)*size,z:(sector.index[1]+.5)*size}});
- assert.deepEqual(plan.counts,{bases:800,surfaces:800,layer3:3019,roads:105,registered:4724});
- assert.equal(catalog.imported.counts.forestDefinitions,3010);
- const detail=generateDetailInstances(plan),rails=generateRegisteredRailInstances(plan,policy);
- assert.ok(detail.count>0);assert.deepEqual(rails,generateRegisteredRailInstances(plan,policy));
+function measureRailBounds(rails){
  const railBoundsByPath=new Map();
  for(const path of rails.keys()){
   const binary=read(path);assert.equal(binary.toString('ascii',0,4),'glTF');
@@ -74,6 +66,18 @@ test('canonical 800 cells, 105 roads, 3010 forest definitions remain intact; rea
   const span=i=>Math.max(...accessors.map(a=>a.max[i]))-Math.min(...accessors.map(a=>a.min[i]));
   railBoundsByPath.set(path,{spanX:span(0),spanY:span(1),spanZ:span(2)});
  }
+ return railBoundsByPath;
+}
+test('canonical 800 cells, 105 roads, 3010 forest definitions remain intact; real inland tile generates base-owned colliders',async()=>{
+ const catalog=await loadRegisteredDev2Catalog(json),data=catalog.data;
+ const store={find:(kind,id)=>data[kind]?.find(r=>Object.values(r).includes(id)),list:kind=>data[kind]??[]};
+ const revision=data['map-revision'][0],sector=json('data/migration/dev2-erindor/erindor-800-sectors.json').sectors[379],size=catalog.geometry.sectorSizeMeters;
+ const plan=planRegisteredDev2Scene({store,catalog,revision,focus:{x:(sector.index[0]+.5)*size,z:(sector.index[1]+.5)*size}});
+ assert.deepEqual(plan.counts,{bases:800,surfaces:800,layer3:3019,roads:105,registered:4724});
+ assert.equal(catalog.imported.counts.forestDefinitions,3010);
+ const detail=generateDetailInstances(plan),rails=generateRegisteredRailInstances(plan,policy);
+ assert.ok(detail.count>0);assert.deepEqual(rails,generateRegisteredRailInstances(plan,policy));
+ const railBoundsByPath=measureRailBounds(rails);
  const args={plan,detail,rails,policy,materialIds:new Set(data.material.map(m=>m.materialId)),railBoundsByPath};
  const i=buildRegisteredBaseColliders(args),rows=i.list();assert.ok(rows.length>0);
  assert.ok(rows.some(r=>r.componentId==='trunk'));
@@ -85,6 +89,33 @@ test('canonical 800 cells, 105 roads, 3010 forest definitions remain intact; rea
  const railRows=[...rails.values()].flat();
  assert.equal(rows.filter(r=>r.masterId==='FIELD_GUARDRAIL_HEWN_MODULAR_V2').length,railRows.length*2);
  assert.equal(rows.filter(r=>r.masterId==='ERD_GRASS_TUFT_INSTANCED_V1'||r.masterId==='ERD_WILDFLOWER_INSTANCED_V1'||r.masterId==='ERD_LOW_SHRUB_INSTANCED_V1').length,0);
+ // The actual saved revision, real registered detail recipes and measured rail GLB
+ // bounds feed the same next-region preparation used by the viewport. No mock index.
+ const R=plan.policy.detailRadiusMeters,cfg=plan.policy.detailStreaming,from=plan.focus;
+ const candidates=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dz])=>({x:from.x+dx*R*(cfg.prefetchFraction+.04),z:from.z+dz*R*(cfg.prefetchFraction+.04)}));
+ const target=candidates.find(p=>{try{return prefetchRegisteredSceneRegion(plan,{...p,radiusMeters:R}).cells.length>0}catch{return false}});
+ assert.ok(target,'saved revision needs an adjacent valid region');
+ let prepared,seat,swaps=0;
+ const initial={revisionId:plan.revisionId,focus:plan.focus,colliderIndex:i};
+ const stream=createRegisteredDetailStream({plan,initial,...cfg,swap(){swaps++},release(){},
+  async prepare(next,ticket){
+   const d=generateDetailInstances(next),r=generateRegisteredRailInstances(next,policy);
+   const own=validateRegisteredDetailOwnership(next,ticket,d,r);
+   const colliderIndex=buildRegisteredBaseColliders({plan:next,detail:d,rails:r,policy,materialIds:args.materialIds,railBoundsByPath:measureRailBounds(r)});
+   seat={ticket,own,detailCount:d.count,colliderCount:colliderIndex.list().length};
+   return prepared={revisionId:next.revisionId,focus:next.focus,colliderIndex};
+  }});
+ const move={x:from.x,z:from.z,targetX:target.x,targetZ:target.z,radius:actor.radius};
+ assert.equal(stream.authorize(move),i);assert.equal(swaps,0);await stream.whenPrepared();
+ assert.ok(stream.getState().ready&&prepared&&seat.own.baseCount>0);
+ assert.equal(prepared.revisionId,revision.revisionId);assert.equal(prepared.colliderIndex.revisionId,revision.revisionId);
+ assert.notDeepEqual(prepared.focus,plan.focus);assert.ok(seat.detailCount>0&&seat.colliderCount>0);
+ assert.ok(prepared.colliderIndex.list().every(row=>seat.ticket.cells.some(c=>c.instanceId===row.baseInstanceId&&c.baseId===row.baseId)));
+ assert.throws(()=>validateRegisteredDetailOwnership({...plan,focus:prepared.focus},{...seat.ticket,revisionId:'old'},{entries:new Map()},new Map()),/チケット不一致/);
+ assert.equal(swaps,0,'next detail is ready before changing active region');
+ console.log('REGISTERED_NEXT_REGION_PREFETCH',JSON.stringify({revision:revision.revisionId,initialFocus:from,nextFocus:prepared.focus,baseCount:seat.own.baseCount,detailCount:seat.detailCount,colliderCount:seat.colliderCount,activeRegionUnchanged:true}));
+ stream.dispose();
+
 });
 
 test('pinned environment source audit distinguishes source weather from generated sky meshes',()=>{

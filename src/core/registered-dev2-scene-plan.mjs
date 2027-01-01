@@ -106,6 +106,21 @@ export function prefetchRegisteredSceneRegion(plan,{x,z,radiusMeters}={}){
  return {revisionId:plan.revisionId,focus:{x,z,radiusMeters},cells,collider:plan.collider,source:'registered-saved-scene-plan'};
 }
 
+/** Verify the exact saved-region ticket before rendering or building its colliders. */
+export function validateRegisteredDetailOwnership(plan,ticket,detail,rails){
+ const expected=prefetchRegisteredSceneRegion(plan,{x:plan.focus.x,z:plan.focus.z,radiusMeters:plan.policy.detailRadiusMeters});
+ const ids=t=>t.cells.map(c=>JSON.stringify([c.key,c.instanceId,c.baseId])).sort();
+ need(ticket?.revisionId===expected.revisionId&&ticket.collider===plan.collider&&
+  ticket.focus?.x===expected.focus.x&&ticket.focus?.z===expected.focus.z&&ticket.focus?.radiusMeters===expected.focus.radiusMeters&&
+  Array.isArray(ticket.cells)&&JSON.stringify(ids(ticket))===JSON.stringify(ids(expected)),'登録済み領域チケット不一致');
+ const owners=new Map(expected.cells.map(c=>[c.instanceId,c.baseId]));
+ for(const {instances} of detail.entries.values())for(const item of instances)
+  need(owners.get(item.baseInstanceId)===item.baseId&&owners.has(item.baseInstanceId),'領域外の植生所有者');
+ for(const rows of rails.values())for(const item of rows)
+  need(owners.get(item.baseInstanceId)===item.baseId&&owners.has(item.baseInstanceId),'領域外の街道柵所有者');
+ return {revisionId:expected.revisionId,baseCount:owners.size};
+}
+
 /**
  * Coordinate a sliding registered detail window. Full terrain remains mounted;
  * renderer instances and collider index are prepared as one payload and switched

@@ -1,5 +1,5 @@
 import {sampleTerrainHeight} from '../core/terrain-layer1.mjs';
-import {generateDetailInstances,createRegisteredDetailStream} from '../core/registered-dev2-scene-plan.mjs';
+import {generateDetailInstances,createRegisteredDetailStream,prefetchRegisteredSceneRegion,validateRegisteredDetailOwnership} from '../core/registered-dev2-scene-plan.mjs';
 import {generateRegisteredRailInstances,buildRegisteredBaseColliders} from '../core/registered-base-colliders.mjs';
 import {mountDev2Environment} from './dev2-environment-three.mjs';
 import {mountRegisteredGameplay} from './registered-gameplay-runtime.mjs';
@@ -138,11 +138,12 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
    }
    return railCache.get(path);
   };
-  async function buildRegion(regionPlan){
+  async function buildRegion(regionPlan,ticket=prefetchRegisteredSceneRegion(regionPlan,{...regionPlan.focus,radiusMeters:regionPlan.policy.detailRadiusMeters})){
    if(detailDisposed)throw Error('Detail viewport disposed');
    const group=new THREE.Group(),region={group,revisionId:regionPlan.revisionId,focus:regionPlan.focus};
    try{
     const detail=generateDetailInstances(regionPlan),rails=generateRegisteredRailInstances(regionPlan,worldProfile.collision),railBoundsByPath=new Map();
+    const ownership=validateRegisteredDetailOwnership(regionPlan,ticket,detail,rails);
     for(const [id,{recipe,instances}] of detail.entries){
      if(!foliageCache.has(id))foliageCache.set(id,foliage(THREE,recipe));
      for(const p of foliageCache.get(id))instanced(THREE,group,p.geometry,p.material,instances,(o,r)=>{o.position.set(r.x,r.y,r.z);o.rotation.set(0,r.rotation+p.yaw,0);o.scale.setScalar(r.scale)});
@@ -153,13 +154,13 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
      for(const p of parts)instanced(THREE,group,p.geometry,p.material,rows,(o,r)=>{o.position.set(r.x,r.y,r.z);o.rotation.set(0,r.yaw,0);o.scale.setScalar(r.pitch/dimensions.spanX)});railCount+=rows.length;
     }
     region.colliderIndex=buildRegisteredBaseColliders({plan:regionPlan,detail,rails,policy:worldProfile.collision,materialIds:new Set(regionPlan.materialIds),railBoundsByPath});
-    Object.assign(region,{vegetationInstances:detail.count,railInstances:railCount,budgetSkipped:detail.skipped});
+    Object.assign(region,{vegetationInstances:detail.count,railInstances:railCount,budgetSkipped:detail.skipped,baseCount:ownership.baseCount});
     return region;
    }catch(e){releaseRegion(region);throw e}
   }
   function showRegion(region){
    v.colliderIndex=region.colliderIndex;
-   Object.assign(container.dataset,{colliderCount:String(region.colliderIndex.list().length),vegetationInstances:String(region.vegetationInstances),railInstances:String(region.railInstances),budgetSkipped:String(region.budgetSkipped),detailFocusX:String(region.focus.x),detailFocusZ:String(region.focus.z),detailRevision:region.revisionId});
+   Object.assign(container.dataset,{colliderCount:String(region.colliderIndex.list().length),vegetationInstances:String(region.vegetationInstances),railInstances:String(region.railInstances),budgetSkipped:String(region.budgetSkipped),detailFocusX:String(region.focus.x),detailFocusZ:String(region.focus.z),detailRevision:region.revisionId,detailRegisteredBases:String(region.baseCount)});
   }
   initialRegion=await buildRegion(plan);
   if(detailDisposed||!container.isConnected){releaseRegion(initialRegion);initialRegion=null;v.dispose();return}
