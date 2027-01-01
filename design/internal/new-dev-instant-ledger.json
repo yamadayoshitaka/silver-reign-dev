@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 31,
+  "completedChildren": 33,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -1574,8 +1574,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "f57eedbf4a0a2134b135f248e7748a06226c9a3b",
+          "changedFiles": [
+            "tests/registered-actor-audio.test.mjs",
+            "src/core/registered-actor-audio.mjs",
+            "design/registered-actor-audio.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53151495415,
+          "ciCommit": "f57eedbf4a0a2134b135f248e7748a06226c9a3b",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/registered-actor-audio.json"
+          ],
+          "acceptanceDetails": "Continent BGM inheritance, explicit stage override, same-track no restart, night condition and invalid stage covered; Core and Android CI passed."
+        }
+      ],
       "externalDesignIds": [
         "EX-04-AUDIO-LIST",
         "EX-01-MAP3D-PREVIEW"
@@ -2222,8 +2241,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "f57eedbf4a0a2134b135f248e7748a06226c9a3b",
+          "changedFiles": [
+            "tests/registered-actor-runtime.test.mjs",
+            "src/core/registered-actor-runtime.mjs",
+            "src/core/terrain-locomotion.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53151495415,
+          "ciCommit": "f57eedbf4a0a2134b135f248e7748a06226c9a3b",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/registered-actor-runtime.json"
+          ],
+          "acceptanceDetails": "Saved 2D L1 slope terrain foot elevation tracked through moving actor frames without hovering/penetration; Core and Android CI passed."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
