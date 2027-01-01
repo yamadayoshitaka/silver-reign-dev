@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-21-BATCH-JOB-MANAGEMENT",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "left": "batch categories and job list",
+    "right": "job ID, program ID, trigger and run control",
+    "bottom": "job run history, status, run ID, logs and dependencies"
+  },
+  "categories": [
+    "3D generation",
+    "verification",
+    "optimization",
+    "audio and motion"
+  ],
+  "rules": [
+    "jobs, programs and triggers linked by IDs",
+    "dependency ordering guaranteed",
+    "independent jobs may run in parallel",
+    "2D save can trigger 3D generation and optimization",
+    "execution IDs and logs tracked",
+    "mock did not execute jobs or CI"
+  ]
+}
