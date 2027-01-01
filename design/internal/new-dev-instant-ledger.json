@@ -171,7 +171,7 @@
     "全品質ゲート完了まで開発公開禁止"
   ],
   "executionPolicy": {
-    "maxBatch": 7,
+    "maxBatch": 12,
     "sharedLedgerWriter": "integration only",
     "statusValues": [
       "pending",
@@ -179,7 +179,19 @@
       "blocked",
       "complete"
     ],
-    "notes": "独立ジョブは対象ファイルの排他。子工程のCI成功・受入・設計更新を確認して一括記録。子工程だけ完了しても親品質は自動昇格しない。手動・素材不足はblocked。"
+    "notes": "Keep 120 original IDs and all prior evidence. Execute disjoint workstreams in waves up to 12; merge only after tests, dual CI and artifact audit. Planner does not complete tasks.",
+    "planner": "node scripts/plan-newdev-batches.mjs",
+    "executionModel": "dependency-and-file-lock-waves",
+    "ciStrategy": "one Core and Android CI verification per integrated batch; do not rerun for each child",
+    "inventoryStrategy": "single integration-writer inventory and ledger sync after independent workstreams",
+    "promotionGate": [
+      "actual implementation",
+      "acceptance verified",
+      "automated regression",
+      "Core and Android CI success",
+      "design and inventory synced"
+    ],
+    "blockingPolicy": "actual GLB/browser/device or licensed asset prerequisites remain blocked rather than falsely accepted"
   },
   "children": [
     {
@@ -6696,5 +6708,39 @@
       "baselineBlobOrTreeSha": "6ea6c8638a338e4583104c5cee76ec29efb88687",
       "kind": "blob"
     }
+  },
+  "infrastructureBatchReplan": {
+    "revision": 1,
+    "date": "2027-01-01",
+    "originalChildTotal": 120,
+    "preservedCompleted": 26,
+    "workstreams": {
+      "A": "資産差分バッチ",
+      "B": "UI・実モーション",
+      "C": "BGM・効果音",
+      "D": "陸水物理",
+      "E": "ベース・保存・全域移動",
+      "F": "環境",
+      "G": "描画最適化・実機",
+      "H": "登録・イベント統合",
+      "I": "最終品質・開発反映"
+    },
+    "policy": "CI once per integrated wave; avoid single-task CI cycles",
+    "independentLaneTargets": [
+      "registered physics",
+      "asset and motion provenance",
+      "mobile benchmark contracts",
+      "base and world persistence"
+    ],
+    "manualGates": [
+      "real GLB inspection",
+      "real browser touch",
+      "real Pixel device measurements"
+    ],
+    "commands": [
+      "node scripts/plan-newdev-batches.mjs",
+      "node --test tests/plan-newdev-batches.test.mjs"
+    ],
+    "scope": "dev-walk3d only; old DEV/DEV2/mannequin and production protected"
   }
 }
