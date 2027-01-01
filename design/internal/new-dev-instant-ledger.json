@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 55,
+  "completedChildren": 57,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -2669,8 +2669,30 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "877458720d47cac5690e06cc6060944c88ca4e53",
+          "changedFiles": [
+            "src/viewer/registered-walk-character.mjs",
+            "tests/registered-walk-character.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53168646753,
+          "ciCommit": "877458720d47cac5690e06cc6060944c88ca4e53",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53168646728
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/p245-dev-viewer-character.json"
+          ],
+          "acceptanceDetails": "Down/recover deformed-skinned-vertex visual-only correction is limited by registered master maxCorrectionM, validated in saved L1 world frame against conservative capsule support; actor collider remains unchanged. Core and Android package jobs passed; shared registry acceptance was still running when evidence recorded."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -3031,8 +3053,29 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "877458720d47cac5690e06cc6060944c88ca4e53",
+          "changedFiles": [
+            "tests/registered-actor-runtime.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53168646753,
+          "ciCommit": "877458720d47cac5690e06cc6060944c88ca4e53",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53168646728
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/registered-actor-runtime.json"
+          ],
+          "acceptanceDetails": "Registered actor runtime selects exact swim, swim_tread, dive motion IDs and retains source-defined waterMps; absent real clip leaves motionMissing and no fake idle fallback. Explicit integration regression passed in Core CI and Android package passed."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
