@@ -1493,12 +1493,12 @@
     },
     {
       "path": "design/screen-layouts.json",
-      "blobSha": "9137e10af9aa7ed2b14a7cd47d7e05b7d66943f8",
+      "blobSha": "7b8080dd79e2b044b3df97049d09b974ae901685",
       "exists": true,
       "kind": "design",
       "references": [],
       "verifiedBy": "GitHub tree",
-      "contentLength": 121847
+      "contentLength": 122876
     },
     {
       "path": "design/internal/screen-master.json",
@@ -8190,8 +8190,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/screen-layouts.json",
       "exists": true,
-      "blobSha": "9137e10af9aa7ed2b14a7cd47d7e05b7d66943f8",
-      "version": 4,
+      "blobSha": "7b8080dd79e2b044b3df97049d09b974ae901685",
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-082",
@@ -8235,12 +8235,19 @@
           "previousBlobSha": "bd467e27d89e138130866359b11512a45282d8c0",
           "blobSha": "9137e10af9aa7ed2b14a7cd47d7e05b7d66943f8",
           "note": "Registered reviewed menu/world list/world map split-pane continent placement previews and reference-safe deletion"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "9137e10af9aa7ed2b14a7cd47d7e05b7d66943f8",
+          "blobSha": "7b8080dd79e2b044b3df97049d09b974ae901685",
+          "note": "Formal user approval for EX-00-MENU visual and master-driven UI specification"
         }
       ],
       "license": "project-code",
       "qualityStatus": "design-draft",
       "contentMetadata": {
-        "contentLength": 121847
+        "contentLength": 122876
       }
     },
     {
