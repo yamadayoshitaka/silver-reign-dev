@@ -59,6 +59,7 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
   need(false,'未対応レイヤー '+p.layer);
  }
  const center=focus??catalog.imported.spawn;need(point(center),'カメラ位置不正');
+ need(Number.isFinite(catalog.renderPolicy?.detailRadiusMeters)&&catalog.renderPolicy.detailRadiusMeters>0&&Number.isInteger(catalog.renderPolicy?.maxVegetationInstances)&&catalog.renderPolicy.maxVegetationInstances>0,'詳細描画の半径・配置上限不正');
  const sample=(x,z)=>sampleTerrainHeight(collider,x,z);
  return {revisionId:revision.revisionId,cells:[...cells.values()],surfaces,vegetation,roads,materialIds:[...materials.keys()],geometry,collider,seaLevel:catalog.imported.seaLevelMeters,focus:{x:center.x,z:center.z,y:sample(center.x,center.z)},policy:catalog.renderPolicy,
   counts:{bases:cells.size,surfaces:surfaces.size,layer3:layers.filter(p=>p.layer===3).length-roads.length,roads:roads.length,registered:layers.length}};
