@@ -54,7 +54,7 @@ test("concurrent local registry change is rejected before overwriting state",asy
 
 test("shared operation journal can only be acknowledged with an exact applied batch",async()=>{
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
- const store=createBrowserRegistryStore({storage,key:"ack"});
+ const store=createBrowserRegistryStore({storage,key:"ack",verifyRemoteReceipt:async()=>true});
  await store.apply({type:"create",record:{id:"A",kind:"material",references:[]}});
  const draft=JSON.parse(await store.exportSharedOperations());
  const remoteReceipt={repository:"yamadayoshitaka/silver-reign-dev",branch:"dev-walk3d",commitSha:"a".repeat(40),applied:true};
@@ -95,4 +95,22 @@ test("shared asset metadata rejects identity override, path traversal and malfor
   await assert.rejects(store.exportSharedOperations({assetMetadata:{"MAT-3":{...base,...patch}}}),/SHARED_DRAFT_ASSET_METADATA_REQUIRED/);
  }
  assert.equal(JSON.parse(await store.exportSharedOperations({assetMetadata:{"MAT-3":base}})).operations[0].record.kind,"material");
+});
+
+test("shared receipt refuses fabricated commit without remote verifier",async()=>{
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const store=createBrowserRegistryStore({storage,key:"unverified"});
+ await store.apply({type:"create",record:{id:"A",kind:"material",references:[]}});
+ const operations=JSON.parse(await store.exportSharedOperations()).operations;
+ const remoteReceipt={repository:"yamadayoshitaka/silver-reign-dev",branch:"dev-walk3d",commitSha:"a".repeat(40),applied:true};
+ await assert.rejects(store.acknowledgeSharedOperations({expectedOperations:operations,remoteReceipt}),/REGISTRY_REMOTE_UNVERIFIED/);
+ assert.equal(JSON.parse(await store.exportSharedOperations()).operations.length,1);
+});
+test("shared receipt refuses remote verification failure without clearing pending journal",async()=>{
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const store=createBrowserRegistryStore({storage,key:"reject",verifyRemoteReceipt:async()=>false});
+ await store.apply({type:"create",record:{id:"A",kind:"material",references:[]}});
+ const operations=JSON.parse(await store.exportSharedOperations()).operations;
+ await assert.rejects(store.acknowledgeSharedOperations({expectedOperations:operations,remoteReceipt:{repository:"yamadayoshitaka/silver-reign-dev",branch:"dev-walk3d",commitSha:"b".repeat(40),applied:true}}),/REGISTRY_REMOTE_UNVERIFIED/);
+ assert.equal(JSON.parse(await store.exportSharedOperations()).operations.length,1);
 });

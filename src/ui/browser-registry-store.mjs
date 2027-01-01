@@ -1,7 +1,7 @@
 // DD-04/06: persistent browser registry adapter. Synchronous localStorage transactions.
 import {transact} from "../core/registry-crud.mjs";
 import {exportRegistrySnapshot,importRegistrySnapshot} from "./registry-transfer.mjs";
-export function createBrowserRegistryStore({storage,key="silver-reign-registry-v1"}){
+export function createBrowserRegistryStore({storage,key="silver-reign-registry-v1",verifyRemoteReceipt}){
  if(!storage?.getItem||!storage?.setItem||typeof key!=="string"||!key)throw Error("browser storage and nonempty key required");
  function read(){const raw=storage.getItem(key);return raw?JSON.parse(raw):{records:[],tombstones:[]}}
  function write(state){const serialized=JSON.stringify(state);storage.setItem(key,serialized)}
@@ -40,6 +40,7 @@ export function createBrowserRegistryStore({storage,key="silver-reign-registry-v
   if(!Array.isArray(expectedOperations))throw Error("explicit applied operation acknowledgement required");
   const current=pending();
   if(JSON.stringify(current)!==JSON.stringify(expectedOperations))throw Error("REGISTRY_CONFLICT: shared operation journal changed");
+  if(typeof verifyRemoteReceipt!=="function"||await verifyRemoteReceipt({remoteReceipt,expectedOperations:structuredClone(current)})!==true)throw Error("REGISTRY_REMOTE_UNVERIFIED: verified remote inventory evidence required");
   storage.setItem(pendingKey,"[]");
   return {acknowledged:current.length};
  }
