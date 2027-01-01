@@ -99,3 +99,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF gate status (machine-readable)
 - `design/internal/new-dev-infrastructure-ledger.json` tracks the ten INF gates independently from the 120 child tasks. INF-01 audit is complete with core CI 53121704039 and Android CI 53121703997 (both successful) against b5797851f5df91132f9fc3f9e0e58d5b6482f4c5. INF-03/04/05/06/08 have partial implementation but remain in progress; no progress credit before their end-to-end gates. INF-02/07/09/10 pending. The audit completion does not imply production CRUD or CI-selective automation is complete.
+
+### INF-08 exclusive registry writer
+- The batch persistence CLI now acquires an exclusive `.lock` directory before writing, rereads the inventory to detect stale snapshots, and releases the lock in a `finally` block. Competing writers using this CLI fail closed; uncoordinated direct writers and stale-lock recovery are not covered. INF-08 remains in progress until concurrency and failure-path CI tests pass.
