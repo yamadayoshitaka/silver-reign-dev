@@ -73,5 +73,47 @@
     "44px targets are specified but actual rendered geometry was not measured",
     "No performance, FPS, input latency or accessibility audit on device"
   ],
-  "next": "Actual mobile browser testing remains required; step 22 final traceability audit"
+  "next": "Actual mobile browser testing remains required; step 22 final traceability audit",
+  "performanceMeasurementProtocol": {
+    "status": "defined-not-measured",
+    "sceneSource": "saved-2d-stage-revision",
+    "requiredFields": [
+      "deviceModel",
+      "osVersion",
+      "browserVersion",
+      "viewportWidthCssPx",
+      "viewportHeightCssPx",
+      "devicePixelRatio",
+      "stageId",
+      "stageRevision",
+      "cameraX",
+      "cameraY",
+      "cameraZ",
+      "drawDistanceMeters",
+      "lodProfileId",
+      "weatherId",
+      "timeOfDay",
+      "sampleDurationSeconds",
+      "fpsP50",
+      "fpsP95FrameTimeMs",
+      "gpuMemoryEstimateMb"
+    ],
+    "deviceProfiles": [
+      {
+        "deviceModel": "Pixel 8a",
+        "viewportOrientation": "portrait",
+        "status": "pending-real-device"
+      },
+      {
+        "deviceModel": "Pixel 8a",
+        "viewportOrientation": "landscape",
+        "status": "pending-real-device"
+      }
+    ],
+    "rules": [
+      "Compare runs only with identical stage revision, camera, viewport, DPR, render settings and duration.",
+      "Never report synthetic FPS as device measurements.",
+      "Record captured GLB, LOD and renderer configuration IDs before measuring."
+    ]
+  }
 }
