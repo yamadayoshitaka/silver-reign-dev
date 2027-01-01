@@ -4,6 +4,12 @@ import {readFile,writeFile,rename,mkdir,unlink,rmdir} from "node:fs/promises";
 import {dirname,basename,join,resolve} from "node:path";
 import {randomUUID} from "node:crypto";
 import {hostname} from "node:os";
+// A killed child may remain a zombie until its parent reaps it; kill(pid, 0) still succeeds.
+async function isZombie(pid){
+ if(process.platform!=="linux")return false;
+ try{const stat=await readFile(`/proc/${pid}/stat`,"utf8");return /^\s*Z\s/.test(stat.slice(stat.lastIndexOf(")")+1))}
+ catch{return false}
+}
 import {transact,RegistryError} from "./registry-crud.mjs";
 export async function openRegistry(filePath){
  let state;
@@ -19,7 +25,7 @@ async function recoverOrphan(lock){
  }
  if(info){
   if(info.hostname!==hostname()||!Number.isSafeInteger(info.pid)||info.pid<=0)return false;
-  try{process.kill(info.pid,0);return false}catch(e){if(e.code!=="ESRCH")return false}
+  try{process.kill(info.pid,0);if(!(await isZombie(info.pid)))return false}catch(e){if(e.code!=="ESRCH")return false}
   if(Date.now()-info.createdAt<2000)return false;
   await unlink(owner).catch(()=>{});
  }
