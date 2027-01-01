@@ -58,3 +58,14 @@ test('placement deletion removes all of its components without deleting neighbor
  assert.equal(i.removePlacement(instance.baseInstanceId,'neighbor'),1);
  assert.equal(i.list().length,0);
 });
+
+test('base deletion removes owned collision components without touching another base',()=>{
+ const a={...row,masterId:'registered-components-test',x:0,z:0,rotation:0,scale:1};
+ const component={componentId:'solid',materialId:'registered-wall',shape:'registered_box',halfExtentsM:[.5,1,.5],centerHeightM:1};
+ const i=build({collisionComponents:[component]},a);
+ i.register({...i.list()[0],baseId:'base',baseInstanceId:'base-instance',placementId:'second',childIndex:1});
+ assert.equal(i.clearBase('base-instance'),2);
+ assert.equal(i.list().length,0);
+ assert.equal(i.clearBase('base-instance'),0);
+ assert.throws(()=>i.clearBase(''),/invalid base removal/);
+});

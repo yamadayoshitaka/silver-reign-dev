@@ -261,3 +261,20 @@ test('registered action effect suppresses overlapping duplicate playback until v
  assert.equal(created.length,3);
  audio.dispose();
 });
+
+test('scene transition stops all active effect voices and permits replay',async()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ const made=[];
+ const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/',audioFactory:()=>{
+  const a={paused:false,play(){return Promise.resolve()},pause(){this.paused=true},load(){},addEventListener(){}};made.push(a);return a;
+ }});
+ await audio.start();
+ assert.equal(await audio.emit('ACT-DEV2-slash_down','start'),'kenney_rpg_knifeSlice');
+ assert.equal(audio.getState().voices,1);
+ assert.equal(audio.stopEffects(),1);
+ assert.equal(audio.getState().voices,0);
+ assert.equal(made[1].paused,true);
+ assert.equal(audio.stopEffects(),0);
+ assert.equal(await audio.emit('ACT-DEV2-slash_down','start'),'kenney_rpg_knifeSlice');
+ audio.dispose();
+});

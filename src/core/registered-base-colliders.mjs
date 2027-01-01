@@ -77,6 +77,13 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
   }
   return removed;
  }
+ // Clear only the selected saved base, including all of its registered placements.
+ function clearBase(baseInstanceId){
+  require(nonempty(baseInstanceId),'invalid base removal');
+  let removed=0;
+  for(const id of [...(byBase.get(baseInstanceId)??[])])if(removeComponent(id))removed++;
+  return removed;
+ }
  function nearby(x,z,radius){
   const ids=new Set();
   for(let a=Math.floor((x-radius)/size);a<=Math.floor((x+radius)/size);a++)
@@ -101,7 +108,7 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
   for(let j=0;j<n;j++){const yy=from.footY+(endY-from.footY)*(j+1)/n;if(!canMove(x+sx,z+sz,yy)){if(sx)canMove(x+sx,z,yy);if(sz)canMove(x,z+sz,yy)}}
   return {x,z,contacts:[...hits].map(id=>rows.get(id)),blocked:hits.size>0};
  }
- return {revisionId,terrain,register,removeComponent,removePlacement,sweep,list:()=>[...rows.values()],forBase:id=>[...(byBase.get(id)??[])].map(k=>rows.get(k))};
+ return {revisionId,terrain,register,removeComponent,removePlacement,clearBase,sweep,list:()=>[...rows.values()],forBase:id=>[...(byBase.get(id)??[])].map(k=>rows.get(k))};
 }
 // Three.js Y rotation maps local (x,z) to (cos*x+sin*z, -sin*x+cos*z).
 function componentTransform(r,c,unit){

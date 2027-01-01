@@ -73,5 +73,7 @@ export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new
   a.addEventListener?.('ended',done,{once:true});a.addEventListener?.('error',done,{once:true});
   try{await a.play();if(disposed||!voices.has(a))return null;lastEffectId=effect.id;return effect.id}catch(e){done();onError(e);return null;}
  }
- return {start,emit,stopBgm,getState:()=>({unlocked,current,voices:voices.size,lastEffectId}),dispose(){if(disposed)return;disposed=true;stopBgm();for(const a of voices)release(a);voices.clear();activeEffects.clear();}};
+ // Explicit scene/character transition cleanup; prevent stale effects carrying into a new stage.
+ function stopEffects(){let count=0;for(const a of [...voices]){voices.delete(a);release(a);count++;}activeEffects.clear();return count;}
+ return {start,emit,stopBgm,stopEffects,getState:()=>({unlocked,current,voices:voices.size,lastEffectId}),dispose(){if(disposed)return;disposed=true;stopBgm();for(const a of voices)release(a);voices.clear();activeEffects.clear();}};
 }
