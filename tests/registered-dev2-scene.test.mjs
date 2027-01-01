@@ -114,3 +114,16 @@ test('detail region swaps dispose each instance buffer exactly once and retain s
  assert.equal(instanceDisposals,2);
  assert.throws(()=>releaseRegisteredDetailRegion({}),/Invalid registered detail region/);
 });
+
+test('WebGL comparison rejects unequal camera or scene instead of claiming a fictitious improvement',async()=>{
+ const {compareRegisteredRenderMetrics}=await import('../src/viewer/registered-dev2-three.mjs');
+ const before={source:'actual-three-renderer-info',revisionId:'SAVED-REV-1',cameraKey:'0,2,4|0,0,0',qualitySignature:'same-pixels',drawCalls:120,triangles:60000,frameTimeMs:20,geometryCount:50,textureCount:25};
+ const after={...before,drawCalls:90,triangles:45000,frameTimeMs:17,geometryCount:48};
+ const report=compareRegisteredRenderMetrics(before,after);
+ assert.deepEqual(report.delta,{drawCalls:-30,triangles:-15000,frameTimeMs:-3,geometryCount:-2,textureCount:0});
+ assert.equal(report.qualityVerifiedExternally,false);
+ assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,cameraKey:'other'}),/identical scene/);
+ assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,revisionId:'different'}),/identical scene/);
+ assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,qualitySignature:'reduced-quality'}),/identical scene/);
+ assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,drawCalls:NaN}),/identical scene/);
+});
