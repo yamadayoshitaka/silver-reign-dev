@@ -45,6 +45,9 @@ try{
  assert.equal(stationary.measured,true);
  assert.equal(stationary.qualityVerifiedExternally,false);
  assert.ok(stationary.before.drawCalls>0&&stationary.after.drawCalls>0);
+ assert.equal(stationary.before.drawCalls,stationary.after.drawCalls,'same-scene idle WebGL draw calls must remain stable');
+ assert.equal(stationary.before.triangles,stationary.after.triangles,'same-scene idle WebGL triangles must remain stable');
+ assert.ok(stationary.cameraKey&&stationary.qualitySignature,'actual WebGL comparison must retain camera and quality identity');
  console.log('REGISTERED_WEBGL_SAME_SCENE_REAL_MEASURED',JSON.stringify(stationary));
 
  const railLod=JSON.parse((await get()).railLodCounts);
