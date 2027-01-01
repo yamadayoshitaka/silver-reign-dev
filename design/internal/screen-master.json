@@ -316,12 +316,12 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-00-MENU-FN-01",
-          "handlerId": "INT-HANDLER-EX-00-MENU-FN-01",
+          "externalFunctionId": "EX-00-MENU-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-00-MENU-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-00-MENU-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-00-MENU-FN-01",
           "semanticFunctionId": "EX-00-MENU-FUNC-RENDER",
           "semanticOperation": "render",
@@ -588,10 +588,10 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 1,
         "unboundFunctionIds": [
-          "EX-00-MENU-FN-01"
+          "EX-00-MENU-FUNC-RENDER"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -671,12 +671,13 @@
       "uiElementContracts": [],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-00-MENU-FN-01",
+          "internalFunctionId": "EX-00-MENU-FUNC-RENDER",
           "catalogFunctionId": "EX-00-MENU-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-00-MENU-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-00-MENU-FN-01"
         }
       ]
     },
@@ -817,36 +818,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-01-WORLD-LIST-FN-01",
-          "handlerId": "INT-HANDLER-EX-01-WORLD-LIST-FN-01",
+          "externalFunctionId": "EX-01-WORLD-LIST-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-LIST-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-WORLD-LIST-FN-01",
           "semanticFunctionId": "EX-01-WORLD-LIST-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-WORLD-LIST-FN-02",
-          "handlerId": "INT-HANDLER-EX-01-WORLD-LIST-FN-02",
+          "externalFunctionId": "EX-01-WORLD-LIST-FUNC-LIST",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-LIST-FUNC-LIST",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-WORLD-LIST-FN-02",
           "semanticFunctionId": "EX-01-WORLD-LIST-FUNC-LIST",
           "semanticOperation": "list",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-WORLD-LIST-FN-03",
-          "handlerId": "INT-HANDLER-EX-01-WORLD-LIST-FN-03",
+          "externalFunctionId": "EX-01-WORLD-LIST-FUNC-SELECT",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-LIST-FUNC-SELECT",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-WORLD-LIST-FN-03",
           "semanticFunctionId": "EX-01-WORLD-LIST-FUNC-SELECT",
           "semanticOperation": "select",
@@ -987,12 +988,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-01-WORLD-LIST-FN-01",
-          "EX-01-WORLD-LIST-FN-02",
-          "EX-01-WORLD-LIST-FN-03"
+          "EX-01-WORLD-LIST-FUNC-RENDER",
+          "EX-01-WORLD-LIST-FUNC-LIST",
+          "EX-01-WORLD-LIST-FUNC-SELECT"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -1163,28 +1164,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-01-WORLD-LIST-FN-01",
+          "internalFunctionId": "EX-01-WORLD-LIST-FUNC-RENDER",
           "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-01-WORLD-LIST-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-WORLD-LIST-FN-01"
         },
         {
-          "internalFunctionId": "EX-01-WORLD-LIST-FN-02",
+          "internalFunctionId": "EX-01-WORLD-LIST-FUNC-LIST",
           "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-OP-001",
           "operation": "list",
           "specId": "EX-01-WORLD-LIST-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-WORLD-LIST-FN-02"
         },
         {
-          "internalFunctionId": "EX-01-WORLD-LIST-FN-03",
+          "internalFunctionId": "EX-01-WORLD-LIST-FUNC-SELECT",
           "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-OP-002",
           "operation": "select",
           "specId": "EX-01-WORLD-LIST-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-WORLD-LIST-FN-03"
         }
       ]
     },
@@ -1325,36 +1329,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-01-WORLD-DETAIL-FN-01",
-          "handlerId": "INT-HANDLER-EX-01-WORLD-DETAIL-FN-01",
+          "externalFunctionId": "EX-01-WORLD-DETAIL-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-DETAIL-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-WORLD-DETAIL-FN-01",
           "semanticFunctionId": "EX-01-WORLD-DETAIL-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-WORLD-DETAIL-FN-02",
-          "handlerId": "INT-HANDLER-EX-01-WORLD-DETAIL-FN-02",
+          "externalFunctionId": "EX-01-WORLD-DETAIL-FUNC-READ",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-DETAIL-FUNC-READ",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-WORLD-DETAIL-FN-02",
           "semanticFunctionId": "EX-01-WORLD-DETAIL-FUNC-READ",
           "semanticOperation": "read",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-WORLD-DETAIL-FN-03",
-          "handlerId": "INT-HANDLER-EX-01-WORLD-DETAIL-FN-03",
+          "externalFunctionId": "EX-01-WORLD-DETAIL-FUNC-NAVIGATE",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-DETAIL-FUNC-NAVIGATE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-WORLD-DETAIL-FN-03",
           "semanticFunctionId": "EX-01-WORLD-DETAIL-FUNC-NAVIGATE",
           "semanticOperation": "navigate",
@@ -1513,12 +1517,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-01-WORLD-DETAIL-FN-01",
-          "EX-01-WORLD-DETAIL-FN-02",
-          "EX-01-WORLD-DETAIL-FN-03"
+          "EX-01-WORLD-DETAIL-FUNC-RENDER",
+          "EX-01-WORLD-DETAIL-FUNC-READ",
+          "EX-01-WORLD-DETAIL-FUNC-NAVIGATE"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -1714,28 +1718,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-01-WORLD-DETAIL-FN-01",
+          "internalFunctionId": "EX-01-WORLD-DETAIL-FUNC-RENDER",
           "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-01-WORLD-DETAIL-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-WORLD-DETAIL-FN-01"
         },
         {
-          "internalFunctionId": "EX-01-WORLD-DETAIL-FN-02",
+          "internalFunctionId": "EX-01-WORLD-DETAIL-FUNC-READ",
           "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-OP-001",
           "operation": "read",
           "specId": "EX-01-WORLD-DETAIL-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-WORLD-DETAIL-FN-02"
         },
         {
-          "internalFunctionId": "EX-01-WORLD-DETAIL-FN-03",
+          "internalFunctionId": "EX-01-WORLD-DETAIL-FUNC-NAVIGATE",
           "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-OP-002",
           "operation": "navigate",
           "specId": "EX-01-WORLD-DETAIL-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-WORLD-DETAIL-FN-03"
         }
       ]
     },
@@ -1876,36 +1883,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-01-WORLD-EDIT-FN-01",
-          "handlerId": "INT-HANDLER-EX-01-WORLD-EDIT-FN-01",
+          "externalFunctionId": "EX-01-WORLD-EDIT-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-EDIT-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-WORLD-EDIT-FN-01",
           "semanticFunctionId": "EX-01-WORLD-EDIT-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-WORLD-EDIT-FN-02",
-          "handlerId": "INT-HANDLER-EX-01-WORLD-EDIT-FN-02",
+          "externalFunctionId": "EX-01-WORLD-EDIT-FUNC-UPDATE",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-EDIT-FUNC-UPDATE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-WORLD-EDIT-FN-02",
           "semanticFunctionId": "EX-01-WORLD-EDIT-FUNC-UPDATE",
           "semanticOperation": "update",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-WORLD-EDIT-FN-03",
-          "handlerId": "INT-HANDLER-EX-01-WORLD-EDIT-FN-03",
+          "externalFunctionId": "EX-01-WORLD-EDIT-FUNC-VALIDATE",
+          "handlerId": "INT-HANDLER-EX-01-WORLD-EDIT-FUNC-VALIDATE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-WORLD-EDIT-FN-03",
           "semanticFunctionId": "EX-01-WORLD-EDIT-FUNC-VALIDATE",
           "semanticOperation": "validate",
@@ -2025,12 +2032,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-01-WORLD-EDIT-FN-01",
-          "EX-01-WORLD-EDIT-FN-02",
-          "EX-01-WORLD-EDIT-FN-03"
+          "EX-01-WORLD-EDIT-FUNC-RENDER",
+          "EX-01-WORLD-EDIT-FUNC-UPDATE",
+          "EX-01-WORLD-EDIT-FUNC-VALIDATE"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -2257,28 +2264,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-01-WORLD-EDIT-FN-01",
+          "internalFunctionId": "EX-01-WORLD-EDIT-FUNC-RENDER",
           "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-01-WORLD-EDIT-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-WORLD-EDIT-FN-01"
         },
         {
-          "internalFunctionId": "EX-01-WORLD-EDIT-FN-02",
+          "internalFunctionId": "EX-01-WORLD-EDIT-FUNC-UPDATE",
           "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-OP-001",
           "operation": "update",
           "specId": "EX-01-WORLD-EDIT-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-WORLD-EDIT-FN-02"
         },
         {
-          "internalFunctionId": "EX-01-WORLD-EDIT-FN-03",
+          "internalFunctionId": "EX-01-WORLD-EDIT-FUNC-VALIDATE",
           "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-OP-002",
           "operation": "validate",
           "specId": "EX-01-WORLD-EDIT-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-WORLD-EDIT-FN-03"
         }
       ]
     },
@@ -2419,36 +2429,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-01-CONTINENT-LIST-FN-01",
-          "handlerId": "INT-HANDLER-EX-01-CONTINENT-LIST-FN-01",
+          "externalFunctionId": "EX-01-CONTINENT-LIST-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-LIST-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-CONTINENT-LIST-FN-01",
           "semanticFunctionId": "EX-01-CONTINENT-LIST-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-CONTINENT-LIST-FN-02",
-          "handlerId": "INT-HANDLER-EX-01-CONTINENT-LIST-FN-02",
+          "externalFunctionId": "EX-01-CONTINENT-LIST-FUNC-LIST",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-LIST-FUNC-LIST",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-CONTINENT-LIST-FN-02",
           "semanticFunctionId": "EX-01-CONTINENT-LIST-FUNC-LIST",
           "semanticOperation": "list",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-CONTINENT-LIST-FN-03",
-          "handlerId": "INT-HANDLER-EX-01-CONTINENT-LIST-FN-03",
+          "externalFunctionId": "EX-01-CONTINENT-LIST-FUNC-SELECT",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-LIST-FUNC-SELECT",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-CONTINENT-LIST-FN-03",
           "semanticFunctionId": "EX-01-CONTINENT-LIST-FUNC-SELECT",
           "semanticOperation": "select",
@@ -2589,12 +2599,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-01-CONTINENT-LIST-FN-01",
-          "EX-01-CONTINENT-LIST-FN-02",
-          "EX-01-CONTINENT-LIST-FN-03"
+          "EX-01-CONTINENT-LIST-FUNC-RENDER",
+          "EX-01-CONTINENT-LIST-FUNC-LIST",
+          "EX-01-CONTINENT-LIST-FUNC-SELECT"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -2765,28 +2775,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-01-CONTINENT-LIST-FN-01",
+          "internalFunctionId": "EX-01-CONTINENT-LIST-FUNC-RENDER",
           "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-01-CONTINENT-LIST-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-LIST-FN-01"
         },
         {
-          "internalFunctionId": "EX-01-CONTINENT-LIST-FN-02",
+          "internalFunctionId": "EX-01-CONTINENT-LIST-FUNC-LIST",
           "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-OP-001",
           "operation": "list",
           "specId": "EX-01-CONTINENT-LIST-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-LIST-FN-02"
         },
         {
-          "internalFunctionId": "EX-01-CONTINENT-LIST-FN-03",
+          "internalFunctionId": "EX-01-CONTINENT-LIST-FUNC-SELECT",
           "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-OP-002",
           "operation": "select",
           "specId": "EX-01-CONTINENT-LIST-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-LIST-FN-03"
         }
       ]
     },
@@ -2927,36 +2940,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-01-CONTINENT-DETAIL-FN-01",
-          "handlerId": "INT-HANDLER-EX-01-CONTINENT-DETAIL-FN-01",
+          "externalFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-DETAIL-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-CONTINENT-DETAIL-FN-01",
           "semanticFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-CONTINENT-DETAIL-FN-02",
-          "handlerId": "INT-HANDLER-EX-01-CONTINENT-DETAIL-FN-02",
+          "externalFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-READ",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-DETAIL-FUNC-READ",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-CONTINENT-DETAIL-FN-02",
           "semanticFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-READ",
           "semanticOperation": "read",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-CONTINENT-DETAIL-FN-03",
-          "handlerId": "INT-HANDLER-EX-01-CONTINENT-DETAIL-FN-03",
+          "externalFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-NAVIGATE",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-DETAIL-FUNC-NAVIGATE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-CONTINENT-DETAIL-FN-03",
           "semanticFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-NAVIGATE",
           "semanticOperation": "navigate",
@@ -3115,12 +3128,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-01-CONTINENT-DETAIL-FN-01",
-          "EX-01-CONTINENT-DETAIL-FN-02",
-          "EX-01-CONTINENT-DETAIL-FN-03"
+          "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
+          "EX-01-CONTINENT-DETAIL-FUNC-READ",
+          "EX-01-CONTINENT-DETAIL-FUNC-NAVIGATE"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -3316,28 +3329,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-01-CONTINENT-DETAIL-FN-01",
+          "internalFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
           "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-01-CONTINENT-DETAIL-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-DETAIL-FN-01"
         },
         {
-          "internalFunctionId": "EX-01-CONTINENT-DETAIL-FN-02",
+          "internalFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-READ",
           "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-001",
           "operation": "read",
           "specId": "EX-01-CONTINENT-DETAIL-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-DETAIL-FN-02"
         },
         {
-          "internalFunctionId": "EX-01-CONTINENT-DETAIL-FN-03",
+          "internalFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-NAVIGATE",
           "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-002",
           "operation": "navigate",
           "specId": "EX-01-CONTINENT-DETAIL-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-DETAIL-FN-03"
         }
       ]
     },
@@ -3478,36 +3494,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-01-CONTINENT-EDIT-FN-01",
-          "handlerId": "INT-HANDLER-EX-01-CONTINENT-EDIT-FN-01",
+          "externalFunctionId": "EX-01-CONTINENT-EDIT-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-EDIT-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-CONTINENT-EDIT-FN-01",
           "semanticFunctionId": "EX-01-CONTINENT-EDIT-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-CONTINENT-EDIT-FN-02",
-          "handlerId": "INT-HANDLER-EX-01-CONTINENT-EDIT-FN-02",
+          "externalFunctionId": "EX-01-CONTINENT-EDIT-FUNC-UPDATE",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-EDIT-FUNC-UPDATE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-CONTINENT-EDIT-FN-02",
           "semanticFunctionId": "EX-01-CONTINENT-EDIT-FUNC-UPDATE",
           "semanticOperation": "update",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-CONTINENT-EDIT-FN-03",
-          "handlerId": "INT-HANDLER-EX-01-CONTINENT-EDIT-FN-03",
+          "externalFunctionId": "EX-01-CONTINENT-EDIT-FUNC-VALIDATE",
+          "handlerId": "INT-HANDLER-EX-01-CONTINENT-EDIT-FUNC-VALIDATE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-CONTINENT-EDIT-FN-03",
           "semanticFunctionId": "EX-01-CONTINENT-EDIT-FUNC-VALIDATE",
           "semanticOperation": "validate",
@@ -3627,12 +3643,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-01-CONTINENT-EDIT-FN-01",
-          "EX-01-CONTINENT-EDIT-FN-02",
-          "EX-01-CONTINENT-EDIT-FN-03"
+          "EX-01-CONTINENT-EDIT-FUNC-RENDER",
+          "EX-01-CONTINENT-EDIT-FUNC-UPDATE",
+          "EX-01-CONTINENT-EDIT-FUNC-VALIDATE"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -3859,28 +3875,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-01-CONTINENT-EDIT-FN-01",
+          "internalFunctionId": "EX-01-CONTINENT-EDIT-FUNC-RENDER",
           "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-01-CONTINENT-EDIT-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-EDIT-FN-01"
         },
         {
-          "internalFunctionId": "EX-01-CONTINENT-EDIT-FN-02",
+          "internalFunctionId": "EX-01-CONTINENT-EDIT-FUNC-UPDATE",
           "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-OP-001",
           "operation": "update",
           "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-EDIT-FN-02"
         },
         {
-          "internalFunctionId": "EX-01-CONTINENT-EDIT-FN-03",
+          "internalFunctionId": "EX-01-CONTINENT-EDIT-FUNC-VALIDATE",
           "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-OP-002",
           "operation": "validate",
           "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-EDIT-FN-03"
         }
       ]
     },
@@ -4021,36 +4040,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-01-STAGE-LIST-FN-01",
-          "handlerId": "INT-HANDLER-EX-01-STAGE-LIST-FN-01",
+          "externalFunctionId": "EX-01-STAGE-LIST-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-LIST-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-STAGE-LIST-FN-01",
           "semanticFunctionId": "EX-01-STAGE-LIST-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-STAGE-LIST-FN-02",
-          "handlerId": "INT-HANDLER-EX-01-STAGE-LIST-FN-02",
+          "externalFunctionId": "EX-01-STAGE-LIST-FUNC-LIST",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-LIST-FUNC-LIST",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-STAGE-LIST-FN-02",
           "semanticFunctionId": "EX-01-STAGE-LIST-FUNC-LIST",
           "semanticOperation": "list",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-STAGE-LIST-FN-03",
-          "handlerId": "INT-HANDLER-EX-01-STAGE-LIST-FN-03",
+          "externalFunctionId": "EX-01-STAGE-LIST-FUNC-SELECT",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-LIST-FUNC-SELECT",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-STAGE-LIST-FN-03",
           "semanticFunctionId": "EX-01-STAGE-LIST-FUNC-SELECT",
           "semanticOperation": "select",
@@ -4191,12 +4210,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-01-STAGE-LIST-FN-01",
-          "EX-01-STAGE-LIST-FN-02",
-          "EX-01-STAGE-LIST-FN-03"
+          "EX-01-STAGE-LIST-FUNC-RENDER",
+          "EX-01-STAGE-LIST-FUNC-LIST",
+          "EX-01-STAGE-LIST-FUNC-SELECT"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -4367,28 +4386,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-01-STAGE-LIST-FN-01",
+          "internalFunctionId": "EX-01-STAGE-LIST-FUNC-RENDER",
           "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-01-STAGE-LIST-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-STAGE-LIST-FN-01"
         },
         {
-          "internalFunctionId": "EX-01-STAGE-LIST-FN-02",
+          "internalFunctionId": "EX-01-STAGE-LIST-FUNC-LIST",
           "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-OP-001",
           "operation": "list",
           "specId": "EX-01-STAGE-LIST-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-STAGE-LIST-FN-02"
         },
         {
-          "internalFunctionId": "EX-01-STAGE-LIST-FN-03",
+          "internalFunctionId": "EX-01-STAGE-LIST-FUNC-SELECT",
           "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-OP-002",
           "operation": "select",
           "specId": "EX-01-STAGE-LIST-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-STAGE-LIST-FN-03"
         }
       ]
     },
@@ -4529,36 +4551,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-01-STAGE-DETAIL-FN-01",
-          "handlerId": "INT-HANDLER-EX-01-STAGE-DETAIL-FN-01",
+          "externalFunctionId": "EX-01-STAGE-DETAIL-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-DETAIL-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-STAGE-DETAIL-FN-01",
           "semanticFunctionId": "EX-01-STAGE-DETAIL-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-STAGE-DETAIL-FN-02",
-          "handlerId": "INT-HANDLER-EX-01-STAGE-DETAIL-FN-02",
+          "externalFunctionId": "EX-01-STAGE-DETAIL-FUNC-READ",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-DETAIL-FUNC-READ",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-STAGE-DETAIL-FN-02",
           "semanticFunctionId": "EX-01-STAGE-DETAIL-FUNC-READ",
           "semanticOperation": "read",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-STAGE-DETAIL-FN-03",
-          "handlerId": "INT-HANDLER-EX-01-STAGE-DETAIL-FN-03",
+          "externalFunctionId": "EX-01-STAGE-DETAIL-FUNC-NAVIGATE",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-DETAIL-FUNC-NAVIGATE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-STAGE-DETAIL-FN-03",
           "semanticFunctionId": "EX-01-STAGE-DETAIL-FUNC-NAVIGATE",
           "semanticOperation": "navigate",
@@ -4717,12 +4739,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-01-STAGE-DETAIL-FN-01",
-          "EX-01-STAGE-DETAIL-FN-02",
-          "EX-01-STAGE-DETAIL-FN-03"
+          "EX-01-STAGE-DETAIL-FUNC-RENDER",
+          "EX-01-STAGE-DETAIL-FUNC-READ",
+          "EX-01-STAGE-DETAIL-FUNC-NAVIGATE"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -4918,28 +4940,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-01-STAGE-DETAIL-FN-01",
+          "internalFunctionId": "EX-01-STAGE-DETAIL-FUNC-RENDER",
           "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-01-STAGE-DETAIL-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-STAGE-DETAIL-FN-01"
         },
         {
-          "internalFunctionId": "EX-01-STAGE-DETAIL-FN-02",
+          "internalFunctionId": "EX-01-STAGE-DETAIL-FUNC-READ",
           "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-OP-001",
           "operation": "read",
           "specId": "EX-01-STAGE-DETAIL-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-STAGE-DETAIL-FN-02"
         },
         {
-          "internalFunctionId": "EX-01-STAGE-DETAIL-FN-03",
+          "internalFunctionId": "EX-01-STAGE-DETAIL-FUNC-NAVIGATE",
           "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-OP-002",
           "operation": "navigate",
           "specId": "EX-01-STAGE-DETAIL-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-STAGE-DETAIL-FN-03"
         }
       ]
     },
@@ -5080,36 +5105,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-01-STAGE-EDIT-FN-01",
-          "handlerId": "INT-HANDLER-EX-01-STAGE-EDIT-FN-01",
+          "externalFunctionId": "EX-01-STAGE-EDIT-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-EDIT-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-STAGE-EDIT-FN-01",
           "semanticFunctionId": "EX-01-STAGE-EDIT-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-STAGE-EDIT-FN-02",
-          "handlerId": "INT-HANDLER-EX-01-STAGE-EDIT-FN-02",
+          "externalFunctionId": "EX-01-STAGE-EDIT-FUNC-UPDATE",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-EDIT-FUNC-UPDATE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-STAGE-EDIT-FN-02",
           "semanticFunctionId": "EX-01-STAGE-EDIT-FUNC-UPDATE",
           "semanticOperation": "update",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-STAGE-EDIT-FN-03",
-          "handlerId": "INT-HANDLER-EX-01-STAGE-EDIT-FN-03",
+          "externalFunctionId": "EX-01-STAGE-EDIT-FUNC-VALIDATE",
+          "handlerId": "INT-HANDLER-EX-01-STAGE-EDIT-FUNC-VALIDATE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-STAGE-EDIT-FN-03",
           "semanticFunctionId": "EX-01-STAGE-EDIT-FUNC-VALIDATE",
           "semanticOperation": "validate",
@@ -5229,12 +5254,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-01-STAGE-EDIT-FN-01",
-          "EX-01-STAGE-EDIT-FN-02",
-          "EX-01-STAGE-EDIT-FN-03"
+          "EX-01-STAGE-EDIT-FUNC-RENDER",
+          "EX-01-STAGE-EDIT-FUNC-UPDATE",
+          "EX-01-STAGE-EDIT-FUNC-VALIDATE"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -5589,28 +5614,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-01-STAGE-EDIT-FN-01",
+          "internalFunctionId": "EX-01-STAGE-EDIT-FUNC-RENDER",
           "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-01-STAGE-EDIT-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-STAGE-EDIT-FN-01"
         },
         {
-          "internalFunctionId": "EX-01-STAGE-EDIT-FN-02",
+          "internalFunctionId": "EX-01-STAGE-EDIT-FUNC-UPDATE",
           "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-001",
           "operation": "update",
           "specId": "EX-01-STAGE-EDIT-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-STAGE-EDIT-FN-02"
         },
         {
-          "internalFunctionId": "EX-01-STAGE-EDIT-FN-03",
+          "internalFunctionId": "EX-01-STAGE-EDIT-FUNC-VALIDATE",
           "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-002",
           "operation": "validate",
           "specId": "EX-01-STAGE-EDIT-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-STAGE-EDIT-FN-03"
         }
       ]
     },
@@ -5793,60 +5821,60 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-01-MAP2D-EDIT-FN-01",
-          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-01",
+          "externalFunctionId": "EX-01-MAP2D-EDIT-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-01",
           "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-MAP2D-EDIT-FN-02",
-          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-02",
+          "externalFunctionId": "EX-01-MAP2D-EDIT-FUNC-PLACE",
+          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FUNC-PLACE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-02",
           "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-PLACE",
           "semanticOperation": "EX-01-MAP2D-EDIT-ACT-PLACE",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-MAP2D-EDIT-FN-03",
-          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-03",
+          "externalFunctionId": "EX-01-MAP2D-EDIT-FUNC-REMOVE",
+          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FUNC-REMOVE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-03",
           "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-REMOVE",
           "semanticOperation": "EX-01-MAP2D-EDIT-ACT-REMOVE",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-MAP2D-EDIT-FN-04",
-          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-04",
+          "externalFunctionId": "EX-01-MAP2D-EDIT-FUNC-SAVE",
+          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FUNC-SAVE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-003",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-04",
           "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-SAVE",
           "semanticOperation": "EX-01-MAP2D-EDIT-ACT-SAVE",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-MAP2D-EDIT-FN-05",
-          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-05",
+          "externalFunctionId": "EX-01-MAP2D-EDIT-FUNC-PREVIEW",
+          "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FUNC-PREVIEW",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-004",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-05",
           "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-PREVIEW",
           "semanticOperation": "EX-01-MAP2D-EDIT-ACT-PREVIEW",
@@ -5987,14 +6015,14 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 5,
         "unboundFunctionIds": [
-          "EX-01-MAP2D-EDIT-FN-01",
-          "EX-01-MAP2D-EDIT-FN-02",
-          "EX-01-MAP2D-EDIT-FN-03",
-          "EX-01-MAP2D-EDIT-FN-04",
-          "EX-01-MAP2D-EDIT-FN-05"
+          "EX-01-MAP2D-EDIT-FUNC-RENDER",
+          "EX-01-MAP2D-EDIT-FUNC-PLACE",
+          "EX-01-MAP2D-EDIT-FUNC-REMOVE",
+          "EX-01-MAP2D-EDIT-FUNC-SAVE",
+          "EX-01-MAP2D-EDIT-FUNC-PREVIEW"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -6460,44 +6488,49 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-01-MAP2D-EDIT-FN-01",
+          "internalFunctionId": "EX-01-MAP2D-EDIT-FUNC-RENDER",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-01-MAP2D-EDIT-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-01"
         },
         {
-          "internalFunctionId": "EX-01-MAP2D-EDIT-FN-02",
+          "internalFunctionId": "EX-01-MAP2D-EDIT-FUNC-PLACE",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-001",
           "operation": "EX-01-MAP2D-EDIT-ACT-PLACE",
           "specId": "EX-01-MAP2D-EDIT-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-02"
         },
         {
-          "internalFunctionId": "EX-01-MAP2D-EDIT-FN-03",
+          "internalFunctionId": "EX-01-MAP2D-EDIT-FUNC-REMOVE",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-002",
           "operation": "EX-01-MAP2D-EDIT-ACT-REMOVE",
           "specId": "EX-01-MAP2D-EDIT-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-03"
         },
         {
-          "internalFunctionId": "EX-01-MAP2D-EDIT-FN-04",
+          "internalFunctionId": "EX-01-MAP2D-EDIT-FUNC-SAVE",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-003",
           "operation": "EX-01-MAP2D-EDIT-ACT-SAVE",
           "specId": "EX-01-MAP2D-EDIT-SPEC-OP-003",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-04"
         },
         {
-          "internalFunctionId": "EX-01-MAP2D-EDIT-FN-05",
+          "internalFunctionId": "EX-01-MAP2D-EDIT-FUNC-PREVIEW",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-004",
           "operation": "EX-01-MAP2D-EDIT-ACT-PREVIEW",
           "specId": "EX-01-MAP2D-EDIT-SPEC-OP-004",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-05"
         }
       ]
     },
@@ -6652,36 +6685,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-01-MAP3D-PREVIEW-FN-01",
-          "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FN-01",
+          "externalFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-MAP3D-PREVIEW-FN-01",
           "semanticFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-MAP3D-PREVIEW-FN-02",
-          "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FN-02",
+          "externalFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RELOAD",
+          "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FUNC-RELOAD",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-MAP3D-PREVIEW-FN-02",
           "semanticFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RELOAD",
           "semanticOperation": "EX-01-MAP3D-PREVIEW-ACT-RELOAD",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-01-MAP3D-PREVIEW-FN-03",
-          "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FN-03",
+          "externalFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-BACK2D",
+          "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FUNC-BACK2D",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-01-MAP3D-PREVIEW-FN-03",
           "semanticFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-BACK2D",
           "semanticOperation": "EX-01-MAP3D-PREVIEW-ACT-BACK2D",
@@ -6801,12 +6834,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-01-MAP3D-PREVIEW-FN-01",
-          "EX-01-MAP3D-PREVIEW-FN-02",
-          "EX-01-MAP3D-PREVIEW-FN-03"
+          "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
+          "EX-01-MAP3D-PREVIEW-FUNC-RELOAD",
+          "EX-01-MAP3D-PREVIEW-FUNC-BACK2D"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -7134,28 +7167,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-01-MAP3D-PREVIEW-FN-01",
+          "internalFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
           "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-01-MAP3D-PREVIEW-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-MAP3D-PREVIEW-FN-01"
         },
         {
-          "internalFunctionId": "EX-01-MAP3D-PREVIEW-FN-02",
+          "internalFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RELOAD",
           "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-001",
           "operation": "EX-01-MAP3D-PREVIEW-ACT-RELOAD",
           "specId": "EX-01-MAP3D-PREVIEW-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-MAP3D-PREVIEW-FN-02"
         },
         {
-          "internalFunctionId": "EX-01-MAP3D-PREVIEW-FN-03",
+          "internalFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-BACK2D",
           "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-002",
           "operation": "EX-01-MAP3D-PREVIEW-ACT-BACK2D",
           "specId": "EX-01-MAP3D-PREVIEW-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-01-MAP3D-PREVIEW-FN-03"
         }
       ]
     },
@@ -7296,36 +7332,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-02-OBJECT-LIST-FN-01",
-          "handlerId": "INT-HANDLER-EX-02-OBJECT-LIST-FN-01",
+          "externalFunctionId": "EX-02-OBJECT-LIST-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-LIST-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-02-OBJECT-LIST-FN-01",
           "semanticFunctionId": "EX-02-OBJECT-LIST-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-02-OBJECT-LIST-FN-02",
-          "handlerId": "INT-HANDLER-EX-02-OBJECT-LIST-FN-02",
+          "externalFunctionId": "EX-02-OBJECT-LIST-FUNC-FILTER",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-LIST-FUNC-FILTER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-02-OBJECT-LIST-FN-02",
           "semanticFunctionId": "EX-02-OBJECT-LIST-FUNC-FILTER",
           "semanticOperation": "filter",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-02-OBJECT-LIST-FN-03",
-          "handlerId": "INT-HANDLER-EX-02-OBJECT-LIST-FN-03",
+          "externalFunctionId": "EX-02-OBJECT-LIST-FUNC-SELECT",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-LIST-FUNC-SELECT",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-02-OBJECT-LIST-FN-03",
           "semanticFunctionId": "EX-02-OBJECT-LIST-FUNC-SELECT",
           "semanticOperation": "select",
@@ -7466,12 +7502,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-02-OBJECT-LIST-FN-01",
-          "EX-02-OBJECT-LIST-FN-02",
-          "EX-02-OBJECT-LIST-FN-03"
+          "EX-02-OBJECT-LIST-FUNC-RENDER",
+          "EX-02-OBJECT-LIST-FUNC-FILTER",
+          "EX-02-OBJECT-LIST-FUNC-SELECT"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -7690,28 +7726,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-02-OBJECT-LIST-FN-01",
+          "internalFunctionId": "EX-02-OBJECT-LIST-FUNC-RENDER",
           "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-02-OBJECT-LIST-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-02-OBJECT-LIST-FN-01"
         },
         {
-          "internalFunctionId": "EX-02-OBJECT-LIST-FN-02",
+          "internalFunctionId": "EX-02-OBJECT-LIST-FUNC-FILTER",
           "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-OP-001",
           "operation": "filter",
           "specId": "EX-02-OBJECT-LIST-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-02-OBJECT-LIST-FN-02"
         },
         {
-          "internalFunctionId": "EX-02-OBJECT-LIST-FN-03",
+          "internalFunctionId": "EX-02-OBJECT-LIST-FUNC-SELECT",
           "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-OP-002",
           "operation": "select",
           "specId": "EX-02-OBJECT-LIST-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-02-OBJECT-LIST-FN-03"
         }
       ]
     },
@@ -7866,36 +7905,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-02-OBJECT-DETAIL-FN-01",
-          "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FN-01",
+          "externalFunctionId": "EX-02-OBJECT-DETAIL-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-02-OBJECT-DETAIL-FN-01",
           "semanticFunctionId": "EX-02-OBJECT-DETAIL-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-02-OBJECT-DETAIL-FN-02",
-          "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FN-02",
+          "externalFunctionId": "EX-02-OBJECT-DETAIL-FUNC-READ",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FUNC-READ",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-02-OBJECT-DETAIL-FN-02",
           "semanticFunctionId": "EX-02-OBJECT-DETAIL-FUNC-READ",
           "semanticOperation": "read",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-02-OBJECT-DETAIL-FN-03",
-          "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FN-03",
+          "externalFunctionId": "EX-02-OBJECT-DETAIL-FUNC-INSPECT-MASTER-LINKS",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FUNC-INSPECT-MASTER-LINKS",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-02-OBJECT-DETAIL-FN-03",
           "semanticFunctionId": "EX-02-OBJECT-DETAIL-FUNC-INSPECT-MASTER-LINKS",
           "semanticOperation": "inspect-master-links",
@@ -8054,12 +8093,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-02-OBJECT-DETAIL-FN-01",
-          "EX-02-OBJECT-DETAIL-FN-02",
-          "EX-02-OBJECT-DETAIL-FN-03"
+          "EX-02-OBJECT-DETAIL-FUNC-RENDER",
+          "EX-02-OBJECT-DETAIL-FUNC-READ",
+          "EX-02-OBJECT-DETAIL-FUNC-INSPECT-MASTER-LINKS"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -8369,28 +8408,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-02-OBJECT-DETAIL-FN-01",
+          "internalFunctionId": "EX-02-OBJECT-DETAIL-FUNC-RENDER",
           "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-02-OBJECT-DETAIL-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-02-OBJECT-DETAIL-FN-01"
         },
         {
-          "internalFunctionId": "EX-02-OBJECT-DETAIL-FN-02",
+          "internalFunctionId": "EX-02-OBJECT-DETAIL-FUNC-READ",
           "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-OP-001",
           "operation": "read",
           "specId": "EX-02-OBJECT-DETAIL-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-02-OBJECT-DETAIL-FN-02"
         },
         {
-          "internalFunctionId": "EX-02-OBJECT-DETAIL-FN-03",
+          "internalFunctionId": "EX-02-OBJECT-DETAIL-FUNC-INSPECT-MASTER-LINKS",
           "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-OP-002",
           "operation": "inspect-master-links",
           "specId": "EX-02-OBJECT-DETAIL-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-02-OBJECT-DETAIL-FN-03"
         }
       ]
     },
@@ -8545,48 +8587,48 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-02-OBJECT-EDIT-FN-01",
-          "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FN-01",
+          "externalFunctionId": "EX-02-OBJECT-EDIT-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-02-OBJECT-EDIT-FN-01",
           "semanticFunctionId": "EX-02-OBJECT-EDIT-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-02-OBJECT-EDIT-FN-02",
-          "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FN-02",
+          "externalFunctionId": "EX-02-OBJECT-EDIT-FUNC-VALIDATE",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FUNC-VALIDATE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-02-OBJECT-EDIT-FN-02",
           "semanticFunctionId": "EX-02-OBJECT-EDIT-FUNC-VALIDATE",
           "semanticOperation": "validate",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-02-OBJECT-EDIT-FN-03",
-          "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FN-03",
+          "externalFunctionId": "EX-02-OBJECT-EDIT-FUNC-UPDATE-DRAFT",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FUNC-UPDATE-DRAFT",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-02-OBJECT-EDIT-FN-03",
           "semanticFunctionId": "EX-02-OBJECT-EDIT-FUNC-UPDATE-DRAFT",
           "semanticOperation": "update-draft",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-02-OBJECT-EDIT-FN-04",
-          "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FN-04",
+          "externalFunctionId": "EX-02-OBJECT-EDIT-FUNC-SUBMIT-FOR-REVIEW",
+          "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FUNC-SUBMIT-FOR-REVIEW",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-003",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-02-OBJECT-EDIT-FN-04",
           "semanticFunctionId": "EX-02-OBJECT-EDIT-FUNC-SUBMIT-FOR-REVIEW",
           "semanticOperation": "submit-for-review",
@@ -8706,13 +8748,13 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 4,
         "unboundFunctionIds": [
-          "EX-02-OBJECT-EDIT-FN-01",
-          "EX-02-OBJECT-EDIT-FN-02",
-          "EX-02-OBJECT-EDIT-FN-03",
-          "EX-02-OBJECT-EDIT-FN-04"
+          "EX-02-OBJECT-EDIT-FUNC-RENDER",
+          "EX-02-OBJECT-EDIT-FUNC-VALIDATE",
+          "EX-02-OBJECT-EDIT-FUNC-UPDATE-DRAFT",
+          "EX-02-OBJECT-EDIT-FUNC-SUBMIT-FOR-REVIEW"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -9024,36 +9066,40 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-02-OBJECT-EDIT-FN-01",
+          "internalFunctionId": "EX-02-OBJECT-EDIT-FUNC-RENDER",
           "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-02-OBJECT-EDIT-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-02-OBJECT-EDIT-FN-01"
         },
         {
-          "internalFunctionId": "EX-02-OBJECT-EDIT-FN-02",
+          "internalFunctionId": "EX-02-OBJECT-EDIT-FUNC-VALIDATE",
           "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-001",
           "operation": "validate",
           "specId": "EX-02-OBJECT-EDIT-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-02-OBJECT-EDIT-FN-02"
         },
         {
-          "internalFunctionId": "EX-02-OBJECT-EDIT-FN-03",
+          "internalFunctionId": "EX-02-OBJECT-EDIT-FUNC-UPDATE-DRAFT",
           "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-002",
           "operation": "update-draft",
           "specId": "EX-02-OBJECT-EDIT-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-02-OBJECT-EDIT-FN-03"
         },
         {
-          "internalFunctionId": "EX-02-OBJECT-EDIT-FN-04",
+          "internalFunctionId": "EX-02-OBJECT-EDIT-FUNC-SUBMIT-FOR-REVIEW",
           "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-003",
           "operation": "submit-for-review",
           "specId": "EX-02-OBJECT-EDIT-SPEC-OP-003",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-02-OBJECT-EDIT-FN-04"
         }
       ]
     },
@@ -9194,36 +9240,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-02-PARTS-FN-01",
-          "handlerId": "INT-HANDLER-EX-02-PARTS-FN-01",
+          "externalFunctionId": "EX-02-PARTS-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-02-PARTS-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-PARTS-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-02-PARTS-FN-01",
           "semanticFunctionId": "EX-02-PARTS-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-02-PARTS-FN-02",
-          "handlerId": "INT-HANDLER-EX-02-PARTS-FN-02",
+          "externalFunctionId": "EX-02-PARTS-FUNC-INSPECT-ASSEMBLY",
+          "handlerId": "INT-HANDLER-EX-02-PARTS-FUNC-INSPECT-ASSEMBLY",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-PARTS-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-02-PARTS-FN-02",
           "semanticFunctionId": "EX-02-PARTS-FUNC-INSPECT-ASSEMBLY",
           "semanticOperation": "inspect-assembly",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-02-PARTS-FN-03",
-          "handlerId": "INT-HANDLER-EX-02-PARTS-FN-03",
+          "externalFunctionId": "EX-02-PARTS-FUNC-LINK-COMPONENTS",
+          "handlerId": "INT-HANDLER-EX-02-PARTS-FUNC-LINK-COMPONENTS",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-PARTS-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-02-PARTS-FN-03",
           "semanticFunctionId": "EX-02-PARTS-FUNC-LINK-COMPONENTS",
           "semanticOperation": "link-components",
@@ -9343,12 +9389,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-02-PARTS-FN-01",
-          "EX-02-PARTS-FN-02",
-          "EX-02-PARTS-FN-03"
+          "EX-02-PARTS-FUNC-RENDER",
+          "EX-02-PARTS-FUNC-INSPECT-ASSEMBLY",
+          "EX-02-PARTS-FUNC-LINK-COMPONENTS"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -9559,28 +9605,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-02-PARTS-FN-01",
+          "internalFunctionId": "EX-02-PARTS-FUNC-RENDER",
           "catalogFunctionId": "EX-02-PARTS-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-02-PARTS-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-02-PARTS-FN-01"
         },
         {
-          "internalFunctionId": "EX-02-PARTS-FN-02",
+          "internalFunctionId": "EX-02-PARTS-FUNC-INSPECT-ASSEMBLY",
           "catalogFunctionId": "EX-02-PARTS-FUNC-OP-001",
           "operation": "inspect-assembly",
           "specId": "EX-02-PARTS-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-02-PARTS-FN-02"
         },
         {
-          "internalFunctionId": "EX-02-PARTS-FN-03",
+          "internalFunctionId": "EX-02-PARTS-FUNC-LINK-COMPONENTS",
           "catalogFunctionId": "EX-02-PARTS-FUNC-OP-002",
           "operation": "link-components",
           "specId": "EX-02-PARTS-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-02-PARTS-FN-03"
         }
       ]
     },
@@ -9721,12 +9770,12 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-03-BUILDING-LIST-FN-01",
-          "handlerId": "INT-HANDLER-EX-03-BUILDING-LIST-FN-01",
+          "externalFunctionId": "EX-03-BUILDING-LIST-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-03-BUILDING-LIST-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-03-BUILDING-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-03-BUILDING-LIST-FN-01",
           "semanticFunctionId": "EX-03-BUILDING-LIST-FUNC-RENDER",
           "semanticOperation": "render",
@@ -9867,10 +9916,10 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 1,
         "unboundFunctionIds": [
-          "EX-03-BUILDING-LIST-FN-01"
+          "EX-03-BUILDING-LIST-FUNC-RENDER"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -10048,12 +10097,13 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-03-BUILDING-LIST-FN-01",
+          "internalFunctionId": "EX-03-BUILDING-LIST-FUNC-RENDER",
           "catalogFunctionId": "EX-03-BUILDING-LIST-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-03-BUILDING-LIST-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-03-BUILDING-LIST-FN-01"
         }
       ]
     },
@@ -10194,24 +10244,24 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-03-BUILDING-EDIT-FN-01",
-          "handlerId": "INT-HANDLER-EX-03-BUILDING-EDIT-FN-01",
+          "externalFunctionId": "EX-03-BUILDING-EDIT-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-03-BUILDING-EDIT-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-03-BUILDING-EDIT-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-03-BUILDING-EDIT-FN-01",
           "semanticFunctionId": "EX-03-BUILDING-EDIT-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-03-BUILDING-EDIT-FN-02",
-          "handlerId": "INT-HANDLER-EX-03-BUILDING-EDIT-FN-02",
+          "externalFunctionId": "EX-03-BUILDING-EDIT-FUNC-SAVE",
+          "handlerId": "INT-HANDLER-EX-03-BUILDING-EDIT-FUNC-SAVE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-03-BUILDING-EDIT-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-03-BUILDING-EDIT-FN-02",
           "semanticFunctionId": "EX-03-BUILDING-EDIT-FUNC-SAVE",
           "semanticOperation": "EX-03-BUILDING-EDIT-ACT-SAVE",
@@ -10352,11 +10402,11 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 2,
         "unboundFunctionIds": [
-          "EX-03-BUILDING-EDIT-FN-01",
-          "EX-03-BUILDING-EDIT-FN-02"
+          "EX-03-BUILDING-EDIT-FUNC-RENDER",
+          "EX-03-BUILDING-EDIT-FUNC-SAVE"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -10607,20 +10657,22 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-03-BUILDING-EDIT-FN-01",
+          "internalFunctionId": "EX-03-BUILDING-EDIT-FUNC-RENDER",
           "catalogFunctionId": "EX-03-BUILDING-EDIT-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-03-BUILDING-EDIT-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-03-BUILDING-EDIT-FN-01"
         },
         {
-          "internalFunctionId": "EX-03-BUILDING-EDIT-FN-02",
+          "internalFunctionId": "EX-03-BUILDING-EDIT-FUNC-SAVE",
           "catalogFunctionId": "EX-03-BUILDING-EDIT-FUNC-OP-001",
           "operation": "EX-03-BUILDING-EDIT-ACT-SAVE",
           "specId": "EX-03-BUILDING-EDIT-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-03-BUILDING-EDIT-FN-02"
         }
       ]
     },
@@ -10761,36 +10813,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-03-ASSY-EDIT-FN-01",
-          "handlerId": "INT-HANDLER-EX-03-ASSY-EDIT-FN-01",
+          "externalFunctionId": "EX-03-ASSY-EDIT-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-03-ASSY-EDIT-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-03-ASSY-EDIT-FN-01",
           "semanticFunctionId": "EX-03-ASSY-EDIT-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-03-ASSY-EDIT-FN-02",
-          "handlerId": "INT-HANDLER-EX-03-ASSY-EDIT-FN-02",
+          "externalFunctionId": "EX-03-ASSY-EDIT-FUNC-ADD",
+          "handlerId": "INT-HANDLER-EX-03-ASSY-EDIT-FUNC-ADD",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-03-ASSY-EDIT-FN-02",
           "semanticFunctionId": "EX-03-ASSY-EDIT-FUNC-ADD",
           "semanticOperation": "EX-03-ASSY-EDIT-ACT-ADD",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-03-ASSY-EDIT-FN-03",
-          "handlerId": "INT-HANDLER-EX-03-ASSY-EDIT-FN-03",
+          "externalFunctionId": "EX-03-ASSY-EDIT-FUNC-SAVE",
+          "handlerId": "INT-HANDLER-EX-03-ASSY-EDIT-FUNC-SAVE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-03-ASSY-EDIT-FN-03",
           "semanticFunctionId": "EX-03-ASSY-EDIT-FUNC-SAVE",
           "semanticOperation": "EX-03-ASSY-EDIT-ACT-SAVE",
@@ -10910,12 +10962,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-03-ASSY-EDIT-FN-01",
-          "EX-03-ASSY-EDIT-FN-02",
-          "EX-03-ASSY-EDIT-FN-03"
+          "EX-03-ASSY-EDIT-FUNC-RENDER",
+          "EX-03-ASSY-EDIT-FUNC-ADD",
+          "EX-03-ASSY-EDIT-FUNC-SAVE"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -11214,28 +11266,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-03-ASSY-EDIT-FN-01",
+          "internalFunctionId": "EX-03-ASSY-EDIT-FUNC-RENDER",
           "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-03-ASSY-EDIT-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-03-ASSY-EDIT-FN-01"
         },
         {
-          "internalFunctionId": "EX-03-ASSY-EDIT-FN-02",
+          "internalFunctionId": "EX-03-ASSY-EDIT-FUNC-ADD",
           "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-OP-001",
           "operation": "EX-03-ASSY-EDIT-ACT-ADD",
           "specId": "EX-03-ASSY-EDIT-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-03-ASSY-EDIT-FN-02"
         },
         {
-          "internalFunctionId": "EX-03-ASSY-EDIT-FN-03",
+          "internalFunctionId": "EX-03-ASSY-EDIT-FUNC-SAVE",
           "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-OP-002",
           "operation": "EX-03-ASSY-EDIT-ACT-SAVE",
           "specId": "EX-03-ASSY-EDIT-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-03-ASSY-EDIT-FN-03"
         }
       ]
     },
@@ -11376,24 +11431,24 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-04-AUDIO-LIST-FN-01",
-          "handlerId": "INT-HANDLER-EX-04-AUDIO-LIST-FN-01",
+          "externalFunctionId": "EX-04-AUDIO-LIST-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-LIST-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-04-AUDIO-LIST-FN-01",
           "semanticFunctionId": "EX-04-AUDIO-LIST-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-04-AUDIO-LIST-FN-02",
-          "handlerId": "INT-HANDLER-EX-04-AUDIO-LIST-FN-02",
+          "externalFunctionId": "EX-04-AUDIO-LIST-FUNC-SEARCH",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-LIST-FUNC-SEARCH",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-04-AUDIO-LIST-FN-02",
           "semanticFunctionId": "EX-04-AUDIO-LIST-FUNC-SEARCH",
           "semanticOperation": "EX-04-AUDIO-LIST-ACT-SEARCH",
@@ -11534,11 +11589,11 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 2,
         "unboundFunctionIds": [
-          "EX-04-AUDIO-LIST-FN-01",
-          "EX-04-AUDIO-LIST-FN-02"
+          "EX-04-AUDIO-LIST-FUNC-RENDER",
+          "EX-04-AUDIO-LIST-FUNC-SEARCH"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -11745,20 +11800,22 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-04-AUDIO-LIST-FN-01",
+          "internalFunctionId": "EX-04-AUDIO-LIST-FUNC-RENDER",
           "catalogFunctionId": "EX-04-AUDIO-LIST-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-04-AUDIO-LIST-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-04-AUDIO-LIST-FN-01"
         },
         {
-          "internalFunctionId": "EX-04-AUDIO-LIST-FN-02",
+          "internalFunctionId": "EX-04-AUDIO-LIST-FUNC-SEARCH",
           "catalogFunctionId": "EX-04-AUDIO-LIST-FUNC-OP-001",
           "operation": "EX-04-AUDIO-LIST-ACT-SEARCH",
           "specId": "EX-04-AUDIO-LIST-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-04-AUDIO-LIST-FN-02"
         }
       ]
     },
@@ -11913,24 +11970,24 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-04-AUDIO-DETAIL-FN-01",
-          "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-01",
+          "externalFunctionId": "EX-04-AUDIO-DETAIL-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-DETAIL-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-04-AUDIO-DETAIL-FN-01",
           "semanticFunctionId": "EX-04-AUDIO-DETAIL-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-04-AUDIO-DETAIL-FN-02",
-          "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-02",
+          "externalFunctionId": "EX-04-AUDIO-DETAIL-FUNC-PREVIEW",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FUNC-PREVIEW",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-DETAIL-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-04-AUDIO-DETAIL-FN-02",
           "semanticFunctionId": "EX-04-AUDIO-DETAIL-FUNC-PREVIEW",
           "semanticOperation": "EX-04-AUDIO-DETAIL-ACT-PREVIEW",
@@ -12071,11 +12128,11 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 2,
         "unboundFunctionIds": [
-          "EX-04-AUDIO-DETAIL-FN-01",
-          "EX-04-AUDIO-DETAIL-FN-02"
+          "EX-04-AUDIO-DETAIL-FUNC-RENDER",
+          "EX-04-AUDIO-DETAIL-FUNC-PREVIEW"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -12311,20 +12368,22 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-04-AUDIO-DETAIL-FN-01",
+          "internalFunctionId": "EX-04-AUDIO-DETAIL-FUNC-RENDER",
           "catalogFunctionId": "EX-04-AUDIO-DETAIL-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-04-AUDIO-DETAIL-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-04-AUDIO-DETAIL-FN-01"
         },
         {
-          "internalFunctionId": "EX-04-AUDIO-DETAIL-FN-02",
+          "internalFunctionId": "EX-04-AUDIO-DETAIL-FUNC-PREVIEW",
           "catalogFunctionId": "EX-04-AUDIO-DETAIL-FUNC-OP-001",
           "operation": "EX-04-AUDIO-DETAIL-ACT-PREVIEW",
           "specId": "EX-04-AUDIO-DETAIL-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-04-AUDIO-DETAIL-FN-02"
         }
       ]
     },
@@ -12465,24 +12524,24 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-04-AUDIO-BIND-FN-01",
-          "handlerId": "INT-HANDLER-EX-04-AUDIO-BIND-FN-01",
+          "externalFunctionId": "EX-04-AUDIO-BIND-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-BIND-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-BIND-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-04-AUDIO-BIND-FN-01",
           "semanticFunctionId": "EX-04-AUDIO-BIND-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-04-AUDIO-BIND-FN-02",
-          "handlerId": "INT-HANDLER-EX-04-AUDIO-BIND-FN-02",
+          "externalFunctionId": "EX-04-AUDIO-BIND-FUNC-SAVE",
+          "handlerId": "INT-HANDLER-EX-04-AUDIO-BIND-FUNC-SAVE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-BIND-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-04-AUDIO-BIND-FN-02",
           "semanticFunctionId": "EX-04-AUDIO-BIND-FUNC-SAVE",
           "semanticOperation": "EX-04-AUDIO-BIND-ACT-SAVE",
@@ -12602,11 +12661,11 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 2,
         "unboundFunctionIds": [
-          "EX-04-AUDIO-BIND-FN-01",
-          "EX-04-AUDIO-BIND-FN-02"
+          "EX-04-AUDIO-BIND-FUNC-RENDER",
+          "EX-04-AUDIO-BIND-FUNC-SAVE"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -12855,20 +12914,22 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-04-AUDIO-BIND-FN-01",
+          "internalFunctionId": "EX-04-AUDIO-BIND-FUNC-RENDER",
           "catalogFunctionId": "EX-04-AUDIO-BIND-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-04-AUDIO-BIND-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-04-AUDIO-BIND-FN-01"
         },
         {
-          "internalFunctionId": "EX-04-AUDIO-BIND-FN-02",
+          "internalFunctionId": "EX-04-AUDIO-BIND-FUNC-SAVE",
           "catalogFunctionId": "EX-04-AUDIO-BIND-FUNC-OP-001",
           "operation": "EX-04-AUDIO-BIND-ACT-SAVE",
           "specId": "EX-04-AUDIO-BIND-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-04-AUDIO-BIND-FN-02"
         }
       ]
     },
@@ -13023,24 +13084,24 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-05-GENERATOR-FN-01",
-          "handlerId": "INT-HANDLER-EX-05-GENERATOR-FN-01",
+          "externalFunctionId": "EX-05-GENERATOR-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-05-GENERATOR-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-05-GENERATOR-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-05-GENERATOR-FN-01",
           "semanticFunctionId": "EX-05-GENERATOR-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-05-GENERATOR-FN-02",
-          "handlerId": "INT-HANDLER-EX-05-GENERATOR-FN-02",
+          "externalFunctionId": "EX-05-GENERATOR-FUNC-QUEUE",
+          "handlerId": "INT-HANDLER-EX-05-GENERATOR-FUNC-QUEUE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-05-GENERATOR-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-05-GENERATOR-FN-02",
           "semanticFunctionId": "EX-05-GENERATOR-FUNC-QUEUE",
           "semanticOperation": "EX-05-GENERATOR-ACT-QUEUE",
@@ -13181,11 +13242,11 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 2,
         "unboundFunctionIds": [
-          "EX-05-GENERATOR-FN-01",
-          "EX-05-GENERATOR-FN-02"
+          "EX-05-GENERATOR-FUNC-RENDER",
+          "EX-05-GENERATOR-FUNC-QUEUE"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -13465,20 +13526,22 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-05-GENERATOR-FN-01",
+          "internalFunctionId": "EX-05-GENERATOR-FUNC-RENDER",
           "catalogFunctionId": "EX-05-GENERATOR-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-05-GENERATOR-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-05-GENERATOR-FN-01"
         },
         {
-          "internalFunctionId": "EX-05-GENERATOR-FN-02",
+          "internalFunctionId": "EX-05-GENERATOR-FUNC-QUEUE",
           "catalogFunctionId": "EX-05-GENERATOR-FUNC-OP-001",
           "operation": "EX-05-GENERATOR-ACT-QUEUE",
           "specId": "EX-05-GENERATOR-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-05-GENERATOR-FN-02"
         }
       ]
     },
@@ -13619,24 +13682,24 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-05-JOBS-FN-01",
-          "handlerId": "INT-HANDLER-EX-05-JOBS-FN-01",
+          "externalFunctionId": "EX-05-JOBS-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-05-JOBS-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-05-JOBS-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-05-JOBS-FN-01",
           "semanticFunctionId": "EX-05-JOBS-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-05-JOBS-FN-02",
-          "handlerId": "INT-HANDLER-EX-05-JOBS-FN-02",
+          "externalFunctionId": "EX-05-JOBS-FUNC-RETRY",
+          "handlerId": "INT-HANDLER-EX-05-JOBS-FUNC-RETRY",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-05-JOBS-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-05-JOBS-FN-02",
           "semanticFunctionId": "EX-05-JOBS-FUNC-RETRY",
           "semanticOperation": "EX-05-JOBS-ACT-RETRY",
@@ -13777,11 +13840,11 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 2,
         "unboundFunctionIds": [
-          "EX-05-JOBS-FN-01",
-          "EX-05-JOBS-FN-02"
+          "EX-05-JOBS-FUNC-RENDER",
+          "EX-05-JOBS-FUNC-RETRY"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -14010,20 +14073,22 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-05-JOBS-FN-01",
+          "internalFunctionId": "EX-05-JOBS-FUNC-RENDER",
           "catalogFunctionId": "EX-05-JOBS-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-05-JOBS-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-05-JOBS-FN-01"
         },
         {
-          "internalFunctionId": "EX-05-JOBS-FN-02",
+          "internalFunctionId": "EX-05-JOBS-FUNC-RETRY",
           "catalogFunctionId": "EX-05-JOBS-FUNC-OP-001",
           "operation": "EX-05-JOBS-ACT-RETRY",
           "specId": "EX-05-JOBS-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-05-JOBS-FN-02"
         }
       ]
     },
@@ -14164,36 +14229,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-05-QUALITY-FN-01",
-          "handlerId": "INT-HANDLER-EX-05-QUALITY-FN-01",
+          "externalFunctionId": "EX-05-QUALITY-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-05-QUALITY-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-05-QUALITY-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-05-QUALITY-FN-01",
           "semanticFunctionId": "EX-05-QUALITY-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-05-QUALITY-FN-02",
-          "handlerId": "INT-HANDLER-EX-05-QUALITY-FN-02",
+          "externalFunctionId": "EX-05-QUALITY-FUNC-APPROVE",
+          "handlerId": "INT-HANDLER-EX-05-QUALITY-FUNC-APPROVE",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-05-QUALITY-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-05-QUALITY-FN-02",
           "semanticFunctionId": "EX-05-QUALITY-FUNC-APPROVE",
           "semanticOperation": "EX-05-QUALITY-ACT-APPROVE",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-05-QUALITY-FN-03",
-          "handlerId": "INT-HANDLER-EX-05-QUALITY-FN-03",
+          "externalFunctionId": "EX-05-QUALITY-FUNC-REJECT",
+          "handlerId": "INT-HANDLER-EX-05-QUALITY-FUNC-REJECT",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-05-QUALITY-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-05-QUALITY-FN-03",
           "semanticFunctionId": "EX-05-QUALITY-FUNC-REJECT",
           "semanticOperation": "EX-05-QUALITY-ACT-REJECT",
@@ -14313,12 +14378,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-05-QUALITY-FN-01",
-          "EX-05-QUALITY-FN-02",
-          "EX-05-QUALITY-FN-03"
+          "EX-05-QUALITY-FUNC-RENDER",
+          "EX-05-QUALITY-FUNC-APPROVE",
+          "EX-05-QUALITY-FUNC-REJECT"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -14551,28 +14616,31 @@
       ],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-05-QUALITY-FN-01",
+          "internalFunctionId": "EX-05-QUALITY-FUNC-RENDER",
           "catalogFunctionId": "EX-05-QUALITY-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-05-QUALITY-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-05-QUALITY-FN-01"
         },
         {
-          "internalFunctionId": "EX-05-QUALITY-FN-02",
+          "internalFunctionId": "EX-05-QUALITY-FUNC-APPROVE",
           "catalogFunctionId": "EX-05-QUALITY-FUNC-OP-001",
           "operation": "EX-05-QUALITY-ACT-APPROVE",
           "specId": "EX-05-QUALITY-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-05-QUALITY-FN-02"
         },
         {
-          "internalFunctionId": "EX-05-QUALITY-FN-03",
+          "internalFunctionId": "EX-05-QUALITY-FUNC-REJECT",
           "catalogFunctionId": "EX-05-QUALITY-FUNC-OP-002",
           "operation": "EX-05-QUALITY-ACT-REJECT",
           "specId": "EX-05-QUALITY-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-05-QUALITY-FN-03"
         }
       ]
     },
@@ -14741,36 +14809,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-06-UI-LIST-FN-01",
-          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-01",
+          "externalFunctionId": "EX-06-UI-LIST-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-06-UI-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-06-UI-LIST-FN-01",
           "semanticFunctionId": "EX-06-UI-LIST-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-06-UI-LIST-FN-02",
-          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-02",
+          "externalFunctionId": "EX-06-UI-LIST-FUNC-LIST",
+          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FUNC-LIST",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-06-UI-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-06-UI-LIST-FN-02",
           "semanticFunctionId": "EX-06-UI-LIST-FUNC-LIST",
           "semanticOperation": "list",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-06-UI-LIST-FN-03",
-          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-03",
+          "externalFunctionId": "EX-06-UI-LIST-FUNC-INSPECT",
+          "handlerId": "INT-HANDLER-EX-06-UI-LIST-FUNC-INSPECT",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-06-UI-LIST-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-06-UI-LIST-FN-03",
           "semanticFunctionId": "EX-06-UI-LIST-FUNC-INSPECT",
           "semanticOperation": "inspect",
@@ -14890,12 +14958,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-06-UI-LIST-FN-01",
-          "EX-06-UI-LIST-FN-02",
-          "EX-06-UI-LIST-FN-03"
+          "EX-06-UI-LIST-FUNC-RENDER",
+          "EX-06-UI-LIST-FUNC-LIST",
+          "EX-06-UI-LIST-FUNC-INSPECT"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -15075,28 +15143,31 @@
       "uiElementContracts": [],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-06-UI-LIST-FN-01",
+          "internalFunctionId": "EX-06-UI-LIST-FUNC-RENDER",
           "catalogFunctionId": "EX-06-UI-LIST-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-06-UI-LIST-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-06-UI-LIST-FN-01"
         },
         {
-          "internalFunctionId": "EX-06-UI-LIST-FN-02",
+          "internalFunctionId": "EX-06-UI-LIST-FUNC-LIST",
           "catalogFunctionId": "EX-06-UI-LIST-FUNC-OP-001",
           "operation": "list",
           "specId": "EX-06-UI-LIST-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-06-UI-LIST-FN-02"
         },
         {
-          "internalFunctionId": "EX-06-UI-LIST-FN-03",
+          "internalFunctionId": "EX-06-UI-LIST-FUNC-INSPECT",
           "catalogFunctionId": "EX-06-UI-LIST-FUNC-OP-002",
           "operation": "inspect",
           "specId": "EX-06-UI-LIST-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-06-UI-LIST-FN-03"
         }
       ]
     },
@@ -15251,36 +15322,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-07-BINDINGS-LIST-FN-01",
-          "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FN-01",
+          "externalFunctionId": "EX-07-BINDINGS-LIST-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-07-BINDINGS-LIST-FN-01",
           "semanticFunctionId": "EX-07-BINDINGS-LIST-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-07-BINDINGS-LIST-FN-02",
-          "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FN-02",
+          "externalFunctionId": "EX-07-BINDINGS-LIST-FUNC-LIST",
+          "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FUNC-LIST",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-07-BINDINGS-LIST-FN-02",
           "semanticFunctionId": "EX-07-BINDINGS-LIST-FUNC-LIST",
           "semanticOperation": "list",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-07-BINDINGS-LIST-FN-03",
-          "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FN-03",
+          "externalFunctionId": "EX-07-BINDINGS-LIST-FUNC-INSPECT",
+          "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FUNC-INSPECT",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-07-BINDINGS-LIST-FN-03",
           "semanticFunctionId": "EX-07-BINDINGS-LIST-FUNC-INSPECT",
           "semanticOperation": "inspect",
@@ -15400,12 +15471,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-07-BINDINGS-LIST-FN-01",
-          "EX-07-BINDINGS-LIST-FN-02",
-          "EX-07-BINDINGS-LIST-FN-03"
+          "EX-07-BINDINGS-LIST-FUNC-RENDER",
+          "EX-07-BINDINGS-LIST-FUNC-LIST",
+          "EX-07-BINDINGS-LIST-FUNC-INSPECT"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -15556,28 +15627,31 @@
       "uiElementContracts": [],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-07-BINDINGS-LIST-FN-01",
+          "internalFunctionId": "EX-07-BINDINGS-LIST-FUNC-RENDER",
           "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-07-BINDINGS-LIST-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-07-BINDINGS-LIST-FN-01"
         },
         {
-          "internalFunctionId": "EX-07-BINDINGS-LIST-FN-02",
+          "internalFunctionId": "EX-07-BINDINGS-LIST-FUNC-LIST",
           "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-OP-001",
           "operation": "list",
           "specId": "EX-07-BINDINGS-LIST-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-07-BINDINGS-LIST-FN-02"
         },
         {
-          "internalFunctionId": "EX-07-BINDINGS-LIST-FN-03",
+          "internalFunctionId": "EX-07-BINDINGS-LIST-FUNC-INSPECT",
           "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-OP-002",
           "operation": "inspect",
           "specId": "EX-07-BINDINGS-LIST-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-07-BINDINGS-LIST-FN-03"
         }
       ]
     },
@@ -15746,36 +15820,36 @@
       },
       "functions": [
         {
-          "externalFunctionId": "EX-08-CHARACTER-LIST-FN-01",
-          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-01",
+          "externalFunctionId": "EX-08-CHARACTER-LIST-FUNC-RENDER",
+          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FUNC-RENDER",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-08-CHARACTER-LIST-FN-01",
           "semanticFunctionId": "EX-08-CHARACTER-LIST-FUNC-RENDER",
           "semanticOperation": "render",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-08-CHARACTER-LIST-FN-02",
-          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-02",
+          "externalFunctionId": "EX-08-CHARACTER-LIST-FUNC-LIST",
+          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FUNC-LIST",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-08-CHARACTER-LIST-FN-02",
           "semanticFunctionId": "EX-08-CHARACTER-LIST-FUNC-LIST",
           "semanticOperation": "list",
           "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
-          "externalFunctionId": "EX-08-CHARACTER-LIST-FN-03",
-          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-03",
+          "externalFunctionId": "EX-08-CHARACTER-LIST-FUNC-INSPECT",
+          "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FUNC-INSPECT",
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "catalogMappingStatus": "semantic-catalog-operation-linked-not-executable",
           "legacyInternalFunctionId": "EX-08-CHARACTER-LIST-FN-03",
           "semanticFunctionId": "EX-08-CHARACTER-LIST-FUNC-INSPECT",
           "semanticOperation": "inspect",
@@ -15895,12 +15969,12 @@
       },
       "functionBindingPolicy": {
         "status": "unresolved-requires-actual-program-contract",
-        "rule": "never assign program ID by name similarity",
+        "rule": "semantic function IDs are authoritative; legacy aliases historical only; program IDs require verified implementation",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-08-CHARACTER-LIST-FN-01",
-          "EX-08-CHARACTER-LIST-FN-02",
-          "EX-08-CHARACTER-LIST-FN-03"
+          "EX-08-CHARACTER-LIST-FUNC-RENDER",
+          "EX-08-CHARACTER-LIST-FUNC-LIST",
+          "EX-08-CHARACTER-LIST-FUNC-INSPECT"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -16080,28 +16154,31 @@
       "uiElementContracts": [],
       "functionContractAudit": [
         {
-          "internalFunctionId": "EX-08-CHARACTER-LIST-FN-01",
+          "internalFunctionId": "EX-08-CHARACTER-LIST-FUNC-RENDER",
           "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-RENDER",
           "operation": "render",
           "specId": "EX-08-CHARACTER-LIST-SPEC-UI-RENDER",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-08-CHARACTER-LIST-FN-01"
         },
         {
-          "internalFunctionId": "EX-08-CHARACTER-LIST-FN-02",
+          "internalFunctionId": "EX-08-CHARACTER-LIST-FUNC-LIST",
           "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-OP-001",
           "operation": "list",
           "specId": "EX-08-CHARACTER-LIST-SPEC-OP-001",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-08-CHARACTER-LIST-FN-02"
         },
         {
-          "internalFunctionId": "EX-08-CHARACTER-LIST-FN-03",
+          "internalFunctionId": "EX-08-CHARACTER-LIST-FUNC-INSPECT",
           "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-OP-002",
           "operation": "inspect",
           "specId": "EX-08-CHARACTER-LIST-SPEC-OP-002",
           "programId": null,
-          "verification": "provisional-ordinal-only-not-runtime"
+          "verification": "semantic-catalog-operation-linked-not-runtime",
+          "legacyInternalFunctionId": "EX-08-CHARACTER-LIST-FN-03"
         }
       ]
     }
@@ -16134,7 +16211,7 @@
     "functionCatalogCrosswalk": {
       "linkedOrdinalCandidates": 77,
       "totalInternalFunctions": 77,
-      "status": "19-orphan-placeholders-retired-77-ordinal-candidates-not-semantic-verified",
+      "status": "77-semantic-IDs-migrated-program-bindings-unverified",
       "rule": "historicalUnmapped is a tombstone list only, never a live function list",
       "unmappedCount": 0,
       "acceptanceGates": [
@@ -16303,7 +16380,9 @@
       "activeBindingCount": 77,
       "screenCountsReconciled": 14,
       "semanticCatalogLinked": 77,
-      "semanticMappingStatus": "77-provisional-legacy-IDs-linked-to-declared-operations-no-program-verification"
+      "semanticMappingStatus": "77-provisional-legacy-IDs-linked-to-declared-operations-no-program-verification",
+      "activeIdScheme": "semantic-operation",
+      "migratedActiveIds": 77
     },
     "mobileInteractionSpecification": "28/28 screens: touch targets, safe areas, font sizes, scrolling, focus, overflow and orientation rules defined; device acceptance pending",
     "navigationReferenceAudit": {
