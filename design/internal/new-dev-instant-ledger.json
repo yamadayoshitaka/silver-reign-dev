@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 61,
+  "completedChildren": 62,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -2941,8 +2941,28 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "cf16c624b5e69bcc7f548df58c6aa7198c475344",
+          "changedFiles": [
+            "src/core/registered-actor-runtime.mjs",
+            "src/viewer/registered-walk-character.mjs",
+            "tests/registered-actor-runtime.test.mjs",
+            "tests/p245-fall-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53171140279,
+          "ciCommit": "cf16c624b5e69bcc7f548df58c6aa7198c475344",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+          ],
+          "acceptanceDetails": "Regression acceptance: full P245 real-GLB workflow 53171140279 passed fall/down/recover/idle, 3.1s first HP damage (3s threshold at 0.1s tick), four SHA-distinct screenshots, 15,570 skin vertices and foot/torso clearance above L1. Core 53171528285 and Android 53171528303 successful. Uses deterministic QA slope; no claim of Erindor coastal test."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
