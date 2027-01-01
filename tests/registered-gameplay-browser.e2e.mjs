@@ -59,8 +59,8 @@ try{
     const comparison=compareRegisteredRenderMetrics(first,second);
     return {revisionId:comparison.revisionId,phase:comparison.phase,detailRegionSerial:comparison.detailRegionSerial,
      cameraKey:comparison.cameraKey,qualitySignature:comparison.qualitySignature,
-     before:{drawCalls:first.drawCalls,triangles:first.triangles,frameTimeMs:first.frameTimeMs},
-     after:{drawCalls:second.drawCalls,triangles:second.triangles,frameTimeMs:second.frameTimeMs},
+     before:{drawCalls:first.drawCalls,triangles:first.triangles,frameTimeMs:first.frameTimeMs,frameSampleCount:first.frameSampleCount},
+     after:{drawCalls:second.drawCalls,triangles:second.triangles,frameTimeMs:second.frameTimeMs,frameSampleCount:second.frameSampleCount},
      delta:comparison.delta,resourceDelta:comparison.resourceDelta,measured:comparison.measured,qualityVerifiedExternally:comparison.qualityVerifiedExternally,attempts:attempt+1};
    }catch(error){lastError=error.message}
   }
@@ -70,6 +70,7 @@ try{
  assert.equal(stationary.qualityVerifiedExternally,false);
  assert.ok(stationary.before.drawCalls>0&&stationary.after.drawCalls>0);
  assert.ok(stationary.before.frameTimeMs>0&&stationary.after.frameTimeMs>0,'real WebGL animation frame sampling windows must contain positive elapsed time');
+ assert.ok(stationary.before.frameSampleCount>0&&stationary.after.frameSampleCount>0,'real WebGL timing must be backed by sampled frames');
  assert.equal(stationary.before.drawCalls,stationary.after.drawCalls,'same-scene idle WebGL draw calls must remain stable');
  assert.equal(stationary.before.triangles,stationary.after.triangles,'same-scene idle WebGL triangles must remain stable');
  assert.ok(stationary.resourceDelta&&Object.values(stationary.resourceDelta).every(Number.isFinite),'real scene must report finite measured resource deltas');
