@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-25-STAGE-EDITOR",
+  "approval": "proposed-awaiting-visual-review",
+  "createdOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "purpose": "edit internal content of a stage, distinct from stage registry/placement",
+  "layout": {
+    "header": "stage selection, layer, 2D/3D preview, save",
+    "left": "base and registered object palettes",
+    "center": "2D stage map editor",
+    "right": "selected placement properties, coordinates, dimensions, rotation, references",
+    "footer": "validation and save-to-generation status"
+  },
+  "rules": [
+    "reuse continent 2D editor and 3D generator, scoped by stage ID",
+    "2D stage placement data is sole source of truth",
+    "stage master and stage instance are distinct",
+    "all base and objects require registered IDs",
+    "save triggers validation, optimization and 3D generation",
+    "do not modify old DEV lines or publish",
+    "nested stage placement remains undecided"
+  ]
+}
