@@ -584,7 +584,7 @@
     },
     {
       "path": "index.html",
-      "blobSha": "11a84a7a89fde50284374d157ebeb469c7b9f24e",
+      "blobSha": "4d7ac44628f7354bcf47fc676de695f9640d49a2",
       "exists": true,
       "kind": "ui",
       "references": [
@@ -597,7 +597,7 @@
     },
     {
       "path": "tests/pages-entry.test.mjs",
-      "blobSha": "6215624f173e0a324e9516bb1febe0a079df18c2",
+      "blobSha": "48bde949ea3381bb0496eb12a389121b1c8f46f9",
       "exists": true,
       "kind": "code",
       "references": [
@@ -616,15 +616,6 @@
       ],
       "verifiedBy": "GitHub create_blob",
       "contentLength": 675
-    },
-    {
-      "path": "mock/index.html",
-      "exists": true,
-      "kind": "ui",
-      "references": [],
-      "verifiedBy": "GitHub create_blob",
-      "blobSha": "96ecc10026898729dfc91ef162969df10d63d33c",
-      "contentLength": 21431
     },
     {
       "path": "scripts/audit-inventory-coverage.mjs",
@@ -736,7 +727,7 @@
     },
     {
       "path": "design/external.json",
-      "blobSha": "0f63e1f52a877afcfa6059718ddbe5b5a62697f0",
+      "blobSha": "395ec8d58ab5958bc6f9100bee03aee4f32058c0",
       "exists": true,
       "kind": "json",
       "references": [],
@@ -862,7 +853,7 @@
     },
     {
       "path": "design/screens.json",
-      "blobSha": "dab616c276bc426962598d510a5741b3e580b4de",
+      "blobSha": "e6f44d0071b15744a8dfb5dd2ff0fcd608c60ed7",
       "exists": true,
       "kind": "json",
       "references": [],
@@ -1427,7 +1418,7 @@
     },
     {
       "path": "tests/walk3d-browser.e2e.mjs",
-      "blobSha": "c39f7429f82a6e2b38c2fe75c3d91d14a41db1b3",
+      "blobSha": "93abb77d60be49e252b1c8dfeef5ff124be1a40d",
       "exists": true,
       "kind": "code",
       "references": [
@@ -1501,16 +1492,8 @@
       "contentLength": 3079
     },
     {
-      "path": "ui/screen.html",
-      "blobSha": "ce2195f69d2d40e92732dade8389b9ef48d016cc",
-      "exists": true,
-      "kind": "code",
-      "references": [],
-      "verifiedBy": "GitHub tree"
-    },
-    {
       "path": "design/screen-layouts.json",
-      "blobSha": "65c2866894a54b6cec75847d7d55aabdbead1f95",
+      "blobSha": "17fbfc46c30559f3a72c9cd4be89a70ff27ec75d",
       "exists": true,
       "kind": "design",
       "references": [],
@@ -3806,7 +3789,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "index.html",
       "exists": true,
-      "blobSha": "11a84a7a89fde50284374d157ebeb469c7b9f24e",
+      "blobSha": "4d7ac44628f7354bcf47fc676de695f9640d49a2",
       "version": 4,
       "dependencies": [],
       "dependents": [],
@@ -3848,7 +3831,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/pages-entry.test.mjs",
       "exists": true,
-      "blobSha": "6215624f173e0a324e9516bb1febe0a079df18c2",
+      "blobSha": "48bde949ea3381bb0496eb12a389121b1c8f46f9",
       "version": 7,
       "dependencies": [],
       "dependents": [
@@ -3923,43 +3906,6 @@
         "contentLength": 675
       },
       "changeHistory": [],
-      "ciEvidence": {
-        "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
-        "runId": 53034704524,
-        "result": "success",
-        "scope": "core inventory and suite validation"
-      },
-      "ciRunId": 53034704524
-    },
-    {
-      "assetId": "FILE-055",
-      "kind": "ui",
-      "repository": "yamadayoshitaka/silver-reign-dev",
-      "path": "mock/index.html",
-      "exists": true,
-      "version": 2,
-      "dependencies": [],
-      "dependents": [],
-      "externalDesignIds": [
-        "EX-00-MENU"
-      ],
-      "lifecycleStatus": "active",
-      "contentMetadata": {
-        "contentLength": 21431
-      },
-      "changeHistory": [
-        {
-          "date": "2027-01-01",
-          "reason": "Five-menu navigation with external design IDs",
-          "blobSha": "bd88fcdfb0b905c4f4250a8dbd12418c3f4e81fc"
-        },
-        {
-          "date": "2027-01-01",
-          "reason": "Open mock destination screen directly from Pages menu deep link",
-          "blobSha": "42fec96945325d0bc025d1743ddbe89f8f54c379"
-        }
-      ],
-      "blobSha": "96ecc10026898729dfc91ef162969df10d63d33c",
       "ciEvidence": {
         "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
         "runId": 53034704524,
@@ -4297,7 +4243,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/external.json",
       "exists": true,
-      "blobSha": "0f63e1f52a877afcfa6059718ddbe5b5a62697f0",
+      "blobSha": "395ec8d58ab5958bc6f9100bee03aee4f32058c0",
       "version": 1,
       "dependencies": [],
       "dependents": [],
@@ -4635,7 +4581,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/screens.json",
       "exists": true,
-      "blobSha": "dab616c276bc426962598d510a5741b3e580b4de",
+      "blobSha": "e6f44d0071b15744a8dfb5dd2ff0fcd608c60ed7",
       "version": 1,
       "dependencies": [],
       "dependents": [],
@@ -7735,7 +7681,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/walk3d-browser.e2e.mjs",
       "exists": true,
-      "blobSha": "c39f7429f82a6e2b38c2fe75c3d91d14a41db1b3",
+      "blobSha": "93abb77d60be49e252b1c8dfeef5ff124be1a40d",
       "version": 3,
       "dependencies": [
         {
@@ -8106,36 +8052,12 @@
       "ciRunId": 53037574508
     },
     {
-      "assetId": "FILE-141",
-      "kind": "code",
-      "repository": "yamadayoshitaka/silver-reign-dev",
-      "path": "ui/screen.html",
-      "exists": true,
-      "blobSha": "ce2195f69d2d40e92732dade8389b9ef48d016cc",
-      "version": 1,
-      "dependencies": [],
-      "dependents": [],
-      "externalDesignIds": [
-        "EX-00-MENU"
-      ],
-      "lifecycleStatus": "active",
-      "changeHistory": [
-        {
-          "event": "registered-new-file",
-          "date": "2027-01-01",
-          "blobSha": "440f8f3628868b9a3d1fd0ad8144a016ec4c43b1"
-        }
-      ],
-      "license": "project-code",
-      "qualityStatus": "test-stage-or-design"
-    },
-    {
       "assetId": "FILE-142",
       "kind": "design",
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/screen-layouts.json",
       "exists": true,
-      "blobSha": "65c2866894a54b6cec75847d7d55aabdbead1f95",
+      "blobSha": "17fbfc46c30559f3a72c9cd4be89a70ff27ec75d",
       "version": 1,
       "dependencies": [
         {
