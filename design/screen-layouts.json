@@ -36,7 +36,7 @@
     {
       "screenId": "EX-00-MENU",
       "title": "開発メニュー",
-      "route": "/screens/ex-00-menu/",
+      "route": null,
       "sections": [
         "8機能の大きなメニューカード",
         "公開・テスト環境の区別"
@@ -191,12 +191,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-00-menu/"
     },
     {
       "screenId": "EX-01-WORLD-LIST",
       "title": "世界一覧",
-      "route": "/screens/ex-01-world-list/",
+      "route": null,
       "sections": [
         "検索・絞り込み",
         "一覧カード",
@@ -323,12 +324,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-01-world-list/"
     },
     {
       "screenId": "EX-01-WORLD-DETAIL",
       "title": "世界詳細",
-      "route": "/screens/ex-01-world-detail/",
+      "route": null,
       "sections": [
         "選択項目の概要",
         "関連項目",
@@ -461,12 +463,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-01-world-detail/"
     },
     {
       "screenId": "EX-01-WORLD-EDIT",
       "title": "世界編集",
-      "route": "/screens/ex-01-world-edit/",
+      "route": null,
       "sections": [
         "編集対象の概要",
         "編集フォーム",
@@ -586,12 +589,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-01-world-edit/"
     },
     {
       "screenId": "EX-01-CONTINENT-LIST",
       "title": "大陸一覧",
-      "route": "/screens/ex-01-continent-list/",
+      "route": null,
       "sections": [
         "検索・絞り込み",
         "一覧カード",
@@ -718,12 +722,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-01-continent-list/"
     },
     {
       "screenId": "EX-01-CONTINENT-DETAIL",
       "title": "大陸詳細",
-      "route": "/screens/ex-01-continent-detail/",
+      "route": null,
       "sections": [
         "選択項目の概要",
         "関連項目",
@@ -856,12 +861,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-01-continent-detail/"
     },
     {
       "screenId": "EX-01-CONTINENT-EDIT",
       "title": "大陸編集",
-      "route": "/screens/ex-01-continent-edit/",
+      "route": null,
       "sections": [
         "編集対象の概要",
         "編集フォーム",
@@ -981,12 +987,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-01-continent-edit/"
     },
     {
       "screenId": "EX-01-STAGE-LIST",
       "title": "ステージ一覧",
-      "route": "/screens/ex-01-stage-list/",
+      "route": null,
       "sections": [
         "検索・絞り込み",
         "一覧カード",
@@ -1113,12 +1120,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-01-stage-list/"
     },
     {
       "screenId": "EX-01-STAGE-DETAIL",
       "title": "ステージ詳細",
-      "route": "/screens/ex-01-stage-detail/",
+      "route": null,
       "sections": [
         "選択項目の概要",
         "関連項目",
@@ -1251,12 +1259,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-01-stage-detail/"
     },
     {
       "screenId": "EX-01-STAGE-EDIT",
       "title": "ステージ編集",
-      "route": "/screens/ex-01-stage-edit/",
+      "route": null,
       "sections": [
         "編集対象の概要",
         "編集フォーム",
@@ -1376,12 +1385,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-01-stage-edit/"
     },
     {
       "screenId": "EX-01-MAP2D-EDIT",
       "title": "2D区画編集",
-      "route": "/screens/ex-01-map2d-edit/",
+      "route": null,
       "sections": [
         "800区画マップ",
         "区画選択",
@@ -1550,12 +1560,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-01-map2d-edit/"
     },
     {
       "screenId": "EX-01-MAP3D-PREVIEW",
       "title": "3Dプレビュー",
-      "route": "/screens/ex-01-map3d-preview/",
+      "route": null,
       "sections": [
         "3D描画キャンバス",
         "HP・レーダー・左スティック・攻撃",
@@ -1689,12 +1700,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-01-map3d-preview/"
     },
     {
       "screenId": "EX-02-OBJECT-LIST",
       "title": "オブジェクト一覧",
-      "route": "/screens/ex-02-object-list/",
+      "route": null,
       "sections": [
         "ベース/オブジェクト/ASSY/人物のカテゴリ",
         "画像付き素材カード",
@@ -1821,12 +1833,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-02-object-list/"
     },
     {
       "screenId": "EX-02-OBJECT-DETAIL",
       "title": "オブジェクト詳細",
-      "route": "/screens/ex-02-object-detail/",
+      "route": null,
       "sections": [
         "3Dプレビュー",
         "第1層形状・第2層PBR・第3層構成",
@@ -1973,12 +1986,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-02-object-detail/"
     },
     {
       "screenId": "EX-02-OBJECT-EDIT",
       "title": "オブジェクト編集",
-      "route": "/screens/ex-02-object-edit/",
+      "route": null,
       "sections": [
         "登録済みマスタ選択",
         "名称・分類・参照ID",
@@ -2112,12 +2126,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-02-object-edit/"
     },
     {
       "screenId": "EX-02-PARTS",
       "title": "部品構成",
-      "route": "/screens/ex-02-parts/",
+      "route": null,
       "sections": [
         "部品ツリー",
         "各部品の材質・質量・コライダー",
@@ -2237,12 +2252,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-02-parts/"
     },
     {
       "screenId": "EX-03-BUILDING-LIST",
       "title": "建造物一覧",
-      "route": "/screens/ex-03-building-list/",
+      "route": null,
       "sections": [
         "建造物カード",
         "検索・品質状態",
@@ -2369,12 +2385,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-03-building-list/"
     },
     {
       "screenId": "EX-03-BUILDING-EDIT",
       "title": "建造物編集",
-      "route": "/screens/ex-03-building-edit/",
+      "route": null,
       "sections": [
         "3Dプレビュー",
         "部品構成",
@@ -2501,12 +2518,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-03-building-edit/"
     },
     {
       "screenId": "EX-03-ASSY-EDIT",
       "title": "ASSY構成編集",
-      "route": "/screens/ex-03-assy-edit/",
+      "route": null,
       "sections": [
         "ASSY階層ツリー",
         "部品追加・削除",
@@ -2626,12 +2644,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-03-assy-edit/"
     },
     {
       "screenId": "EX-04-AUDIO-LIST",
       "title": "音源一覧",
-      "route": "/screens/ex-04-audio-list/",
+      "route": null,
       "sections": [
         "BGM/効果音/環境音タブ",
         "音源カード",
@@ -2758,12 +2777,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-04-audio-list/"
     },
     {
       "screenId": "EX-04-AUDIO-DETAIL",
       "title": "音源詳細",
-      "route": "/screens/ex-04-audio-detail/",
+      "route": null,
       "sections": [
         "試聴",
         "音源メタデータ",
@@ -2904,12 +2924,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-04-audio-detail/"
     },
     {
       "screenId": "EX-04-AUDIO-BIND",
       "title": "音源紐付け",
-      "route": "/screens/ex-04-audio-bind/",
+      "route": null,
       "sections": [
         "対象エリア/建造物/イベント選択",
         "音源選択",
@@ -3029,12 +3050,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-04-audio-bind/"
     },
     {
       "screenId": "EX-05-GENERATOR",
       "title": "生成設定",
-      "route": "/screens/ex-05-generator/",
+      "route": null,
       "sections": [
         "生成対象選択",
         "第1層/第2層/第3層設定",
@@ -3175,12 +3197,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-05-generator/"
     },
     {
       "screenId": "EX-05-JOBS",
       "title": "生成ジョブ一覧",
-      "route": "/screens/ex-05-jobs/",
+      "route": null,
       "sections": [
         "生成ジョブ一覧",
         "実行状態・ログ",
@@ -3307,12 +3330,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-05-jobs/"
     },
     {
       "screenId": "EX-05-QUALITY",
       "title": "品質検証",
-      "route": "/screens/ex-05-quality/",
+      "route": null,
       "sections": [
         "モデルプレビュー",
         "品質ゲート",
@@ -3432,12 +3456,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-05-quality/"
     },
     {
       "screenId": "EX-06-UI-LIST",
       "title": "UI管理",
-      "route": "/screens/ex-06-ui-list/",
+      "route": null,
       "sections": [
         "画面一覧",
         "UI部品配置プレビュー",
@@ -3585,12 +3610,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-06-ui-list/"
     },
     {
       "screenId": "EX-07-BINDINGS-LIST",
       "title": "割り当て管理",
-      "route": "/screens/ex-07-bindings-list/",
+      "route": null,
       "sections": [
         "対象選択：UI/キャラ/ステージ/オブジェクト",
         "イベント→プログラム→アクションの対応表",
@@ -3724,12 +3750,13 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-07-bindings-list/"
     },
     {
       "screenId": "EX-08-CHARACTER-LIST",
       "title": "キャラクター管理",
-      "route": "/screens/ex-08-character-list/",
+      "route": null,
       "sections": [
         "人物カードと3Dプレビュー",
         "骨格・スキニング互換性",
@@ -3877,7 +3904,8 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending"
+      "layoutReviewStatus": "contract-complete-visual-approval-pending",
+      "reservedRoutePath": "/screens/ex-08-character-list/"
     }
   ],
   "acceptance": [
@@ -3915,6 +3943,7 @@
     "screens": 28,
     "sections": 96,
     "uniqueRoutes": 28,
-    "acceptanceStatus": "design-contract-complete-visual-review-pending"
+    "acceptanceStatus": "design-contract-complete-visual-review-pending",
+    "routePolicy": "reservedRoutePath is a specification only; route stays null until deployed"
   }
 }
