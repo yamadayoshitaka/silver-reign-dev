@@ -13,7 +13,14 @@ function viewport(THREE,OrbitControls,container,{pixelRatio=1.5,background='#b8c
  const fit=()=>{const w=container.clientWidth,h=container.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}};
  const observer=new ResizeObserver(fit);observer.observe(container);fit();
  const clock=new THREE.Clock();let frame=0,disposed=false;const cleanup=[];
- function start(update=()=>{}){function loop(){if(disposed||!container.isConnected){dispose();return}frame=requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.1);if(controls.enabled)controls.update();update(dt);renderer.render(scene,camera);container.dataset.drawCalls=String(renderer.info.render.calls);container.dataset.triangles=String(renderer.info.render.triangles)}loop()}
+ function start(update=()=>{}){function loop(){if(disposed||!container.isConnected){dispose();return}frame=requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.1);if(controls.enabled)controls.update();update(dt);renderer.render(scene,camera);container.dataset.drawCalls=String(renderer.info.render.calls);container.dataset.triangles=String(renderer.info.render.triangles);
+  if(container.dataset.gameplayReady==='true'){
+   const action=container.dataset.actionId??'',motion=container.dataset.motionId??'';
+   const phase=action.includes('slash')||motion.toLowerCase().includes('attack')?'attack':container.dataset.actorMoving==='true'?'walk':'idle';
+   const key='rendererMetrics'+phase[0].toUpperCase()+phase.slice(1);
+   const snapshot={revisionId:container.dataset.revisionId,phase,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,frameTimeMs:dt*1000,source:'actual-three-renderer-info'};
+   container.dataset[key]=JSON.stringify(snapshot);
+  }}loop()}
  function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);observer.disconnect();for(const fn of cleanup)fn();controls.dispose();const seen=new Set(),release=x=>{if(x&&typeof x.dispose==='function'&&!seen.has(x)){seen.add(x);x.dispose()}};scene.traverse(o=>{release(o.geometry);for(const m of [].concat(o.material??[])){for(const v of Object.values(m))if(v?.isTexture)release(v);release(m)}});renderer.dispose();renderer.domElement.remove()}
  return {scene,renderer,camera,controls,ambient,sun,start,dispose,cleanup};
 }
