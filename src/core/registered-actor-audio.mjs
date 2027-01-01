@@ -37,6 +37,11 @@ export function buildRegisteredActorAudio({master,sourceManifest,sourceBindings}
   bgm(stageId=null){
    if(stageId!==null&&!stages.has(stageId))throw Error('Unknown explicit stage instance: '+stageId);
    return tracks.get(stageId===null?root.bgmId:stages.get(stageId).bgmId);
+  },
+  bgmForConditions({stageId=null,timeOfDay='day'}={}){
+   if(!['day','night'].includes(timeOfDay))throw Error('Unregistered time-of-day condition');
+   // Pinned DEV2 source has no approved day/night override; retain the exact registered ID.
+   return this.bgm(stageId);
   }
  };
 }
@@ -47,9 +52,9 @@ export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new
  }
  const release=a=>{a.pause?.();a.removeAttribute?.('src');a.src='';a.load?.();};
  function stopBgm(){if(player)release(player);player=null;current=null}
- function start(stageId=null){
+ function start(stageId=null,conditions={}){
   if(disposed)return Promise.resolve(false);
-  const track=catalog.bgm(stageId);
+  const track=catalog.bgmForConditions({stageId,...conditions});
   // A second gesture during a pending play() must not create a duplicate player.
   if(player&&current===track.id)return Promise.resolve(false);
   stopBgm();const a=make(track.path,catalog.policy.bgmVolume,true);player=a;current=track.id;
