@@ -3270,8 +3270,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "7787879eaebf48cc8b1187e56720fda2f871eff1",
-      "contentLength": 2742
+      "blobSha": "8394d56f1390a4d051a2bb949daf06ab16c78ad5",
+      "contentLength": 2692
     }
   ],
   "notVerified": [
@@ -18489,7 +18489,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/infrastructure-acceptance.test.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18522,11 +18522,18 @@
           "previousBlobSha": "5668c677f102823e6b97b7b83551605578b1460e",
           "blobSha": "7787879eaebf48cc8b1187e56720fda2f871eff1",
           "note": "Fix regression fixtures after shared UI and partial INF-03 evidence"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "7787879eaebf48cc8b1187e56720fda2f871eff1",
+          "blobSha": "8394d56f1390a4d051a2bb949daf06ab16c78ad5",
+          "note": "Keep INF acceptance test aligned with audited ledger; preserve missing-evidence negative test"
         }
       ],
-      "blobSha": "7787879eaebf48cc8b1187e56720fda2f871eff1",
+      "blobSha": "8394d56f1390a4d051a2bb949daf06ab16c78ad5",
       "contentMetadata": {
-        "contentLength": 2742
+        "contentLength": 2692
       }
     },
     {
