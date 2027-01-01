@@ -2867,8 +2867,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "ab2d405ea94c3040a9671a2ac84114f29674a06e",
-      "contentLength": 42367,
+      "blobSha": "956dc186832ee102b4d5f08b1b875b0ea5212e41",
+      "contentLength": 43521,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2885,8 +2885,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "ec5bd70b317127224f33c2a6710855139b87c4cc",
-      "contentLength": 85613,
+      "blobSha": "652d95d28849f422285df49b54aaea0f97fff743",
+      "contentLength": 87365,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3198,8 +3198,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "08bea5a13b6d5ec9f694a96e20ca12d6d64a8b5a",
-      "contentLength": 234608,
+      "blobSha": "30fa83e274c89ab120aa3fa8bc6991356832dcdc",
+      "contentLength": 246086,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3448,6 +3448,15 @@
       "references": [],
       "blobSha": "f8681cce24ac85dc3d48f9ff23608ddf0b81370e",
       "contentLength": 5222,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "design/internal/new-dev-parallel-wave-ci-evidence.json",
+      "kind": "json",
+      "exists": true,
+      "references": [],
+      "blobSha": "916b0bf8cd10c20e384b5cf26035de578e2cffa9",
+      "contentLength": 4047,
       "verifiedBy": "exact local Git blob hash"
     }
   ],
@@ -16755,7 +16764,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 75,
+      "version": 76,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17285,11 +17294,18 @@
           "previousBlobSha": "695a4e4d425c9a8dc04377a8fe293ecd2b533932",
           "blobSha": "ab2d405ea94c3040a9671a2ac84114f29674a06e",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "ab2d405ea94c3040a9671a2ac84114f29674a06e",
+          "blobSha": "956dc186832ee102b4d5f08b1b875b0ea5212e41",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "ab2d405ea94c3040a9671a2ac84114f29674a06e",
+      "blobSha": "956dc186832ee102b4d5f08b1b875b0ea5212e41",
       "contentMetadata": {
-        "contentLength": 42367
+        "contentLength": 43521
       }
     },
     {
@@ -17323,7 +17339,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-batch-ledger.json",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17349,11 +17365,18 @@
           "previousBlobSha": "50a99499980602cc6fd243a99c8f0435185a0a5f",
           "blobSha": "ec5bd70b317127224f33c2a6710855139b87c4cc",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "ec5bd70b317127224f33c2a6710855139b87c4cc",
+          "blobSha": "652d95d28849f422285df49b54aaea0f97fff743",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "ec5bd70b317127224f33c2a6710855139b87c4cc",
+      "blobSha": "652d95d28849f422285df49b54aaea0f97fff743",
       "contentMetadata": {
-        "contentLength": 85613
+        "contentLength": 87365
       }
     },
     {
@@ -18944,7 +18967,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 38,
+      "version": 39,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -19215,11 +19238,18 @@
           "previousBlobSha": "b0f66bfe4ae4a5008c7a2a85db72bc21b919d1ed",
           "blobSha": "08bea5a13b6d5ec9f694a96e20ca12d6d64a8b5a",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "08bea5a13b6d5ec9f694a96e20ca12d6d64a8b5a",
+          "blobSha": "30fa83e274c89ab120aa3fa8bc6991356832dcdc",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "08bea5a13b6d5ec9f694a96e20ca12d6d64a8b5a",
+      "blobSha": "30fa83e274c89ab120aa3fa8bc6991356832dcdc",
       "contentMetadata": {
-        "contentLength": 234608
+        "contentLength": 246086
       }
     },
     {
@@ -20248,6 +20278,31 @@
       "blobSha": "f8681cce24ac85dc3d48f9ff23608ddf0b81370e",
       "contentMetadata": {
         "contentLength": 5222
+      }
+    },
+    {
+      "assetId": "FILE-329",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/new-dev-parallel-wave-ci-evidence.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "916b0bf8cd10c20e384b5cf26035de578e2cffa9",
+          "note": "New DEV change; CI verification pending"
+        }
+      ],
+      "blobSha": "916b0bf8cd10c20e384b5cf26035de578e2cffa9",
+      "contentMetadata": {
+        "contentLength": 4047
       }
     }
   ]

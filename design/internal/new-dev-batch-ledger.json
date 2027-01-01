@@ -11,8 +11,8 @@
     "successful Actions run ID and commit",
     "design/inventory synchronized"
   ],
-  "completedWorkItems": 25,
-  "completedQualityChecks": 110,
+  "completedWorkItems": 27,
+  "completedQualityChecks": 113,
   "qualityTotal": 150,
   "workTotal": 45,
   "phases": [
@@ -330,8 +330,16 @@
         "NEWDEV-Q046",
         "NEWDEV-Q047"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "runId": "53159321002",
+          "result": "success",
+          "scope": "All six child tasks and parent quality acceptance verified in Core, Android and real P245 browser CI",
+          "designPath": "design/internal/new-dev-parallel-wave-ci-evidence.json"
+        }
+      ]
     },
     {
       "id": "NEWDEV-014",
@@ -403,8 +411,16 @@
         "NEWDEV-Q062",
         "NEWDEV-Q063"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "runId": "53159321002",
+          "result": "success",
+          "scope": "All six child tasks and parent quality acceptance verified in Core, Android and real P245 browser CI",
+          "designPath": "design/internal/new-dev-parallel-wave-ci-evidence.json"
+        }
+      ]
     },
     {
       "id": "NEWDEV-018",
@@ -1611,15 +1627,31 @@
       "id": "NEWDEV-Q046",
       "workId": "NEWDEV-013",
       "acceptance": "画面安全領域",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "runId": "53159321002",
+          "result": "success",
+          "scope": "Actual HUD layout/safe area and no overlap in portrait 320×568 / landscape 568×320",
+          "designPath": "design/internal/new-dev-parallel-wave-ci-evidence.json"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q047",
       "workId": "NEWDEV-013",
       "acceptance": "タッチ解放",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "runId": "53159321002",
+          "result": "success",
+          "scope": "Real touch end, cancel and viewport orientation release, no actor displacement after stop",
+          "designPath": "design/internal/new-dev-parallel-wave-ci-evidence.json"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q048",
@@ -1821,8 +1853,16 @@
       "id": "NEWDEV-Q062",
       "workId": "NEWDEV-017",
       "acceptance": "高速",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "runId": "53159321002",
+          "result": "success",
+          "scope": "Actual embedded run ratio 3.0000000000016396, moving attack then run, real bone variation",
+          "designPath": "design/internal/new-dev-parallel-wave-ci-evidence.json"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q063",

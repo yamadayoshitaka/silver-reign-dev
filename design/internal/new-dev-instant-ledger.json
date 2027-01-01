@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 35,
+  "completedChildren": 45,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -881,7 +881,8 @@
         "src/ui/atomic-gameplay-overlay.mjs",
         "src/ui/registered-gameplay-controls.mjs",
         "design/ui-atomic-masters.json",
-        "tests/atomic-gameplay-overlay.test.mjs"
+        "tests/atomic-gameplay-overlay.test.mjs",
+        "design/internal/new-dev-parallel-wave-ci-evidence.json"
       ],
       "writeLocks": [
         "src/ui/atomic-gameplay-overlay.mjs",
@@ -909,8 +910,34 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "changedFiles": [
+            "tests/registered-gameplay-hud-browser.mjs",
+            "mock30/style.css",
+            "src/ui/atomic-gameplay-overlay.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53159321002,
+          "ciCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53159321057,
+            53159320897,
+            53159320891,
+            53159320882
+          ],
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-parallel-wave-ci-evidence.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Real registered P245 GLB browser: 320×568 and 568×320, visible non-overlapping registered lever/attack/speed/dive, touch end/cancel and orientation release stop movement."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-06-UI-MANAGEMENT-STUDIO",
@@ -931,7 +958,8 @@
         "src/ui/atomic-gameplay-overlay.mjs",
         "src/ui/registered-gameplay-controls.mjs",
         "design/ui-atomic-masters.json",
-        "tests/atomic-gameplay-overlay.test.mjs"
+        "tests/atomic-gameplay-overlay.test.mjs",
+        "design/internal/new-dev-parallel-wave-ci-evidence.json"
       ],
       "writeLocks": [
         "src/ui/atomic-gameplay-overlay.mjs",
@@ -959,8 +987,35 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "changedFiles": [
+            "design/ui-atomic-masters.json",
+            "design/registered-gameplay-view-masters.json",
+            "src/ui/registered-gameplay-controls.mjs",
+            "tests/registered-gameplay-hud-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53159321002,
+          "ciCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53159321057,
+            53159320897,
+            53159320891,
+            53159320882
+          ],
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-parallel-wave-ci-evidence.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Real HUD browser confirms test placement IDs and unchanged production storage; Core validates atomic master and references; complete CI success."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-06-UI-MANAGEMENT-STUDIO",
@@ -980,7 +1035,8 @@
         "src/viewer/registered-walk-character.mjs",
         "design/p245-dev-viewer-character.json",
         "tests/registered-walk-character.test.mjs",
-        "tests/registered-gameplay-browser.e2e.mjs"
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/internal/new-dev-parallel-wave-ci-evidence.json"
       ],
       "writeLocks": [],
       "dependsOn": [],
@@ -1001,8 +1057,34 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "changedFiles": [
+            "design/p245-dev-viewer-character.json",
+            "src/viewer/registered-walk-character.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53159321002,
+          "ciCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53159321057,
+            53159320897,
+            53159320891,
+            53159320882
+          ],
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-parallel-wave-ci-evidence.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Registered actual P245 embedded run clip, unique registered motion ID MOT-P245-DEV-RUN and varying skeletal track; no derived fast-motion fallback."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-06-UI-MANAGEMENT-STUDIO",
@@ -1022,7 +1104,8 @@
         "src/viewer/registered-walk-character.mjs",
         "design/p245-dev-viewer-character.json",
         "tests/registered-walk-character.test.mjs",
-        "tests/registered-gameplay-browser.e2e.mjs"
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/internal/new-dev-parallel-wave-ci-evidence.json"
       ],
       "writeLocks": [
         "src/viewer/registered-walk-character.mjs",
@@ -1049,8 +1132,34 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "changedFiles": [
+            "src/core/registered-actor-runtime.mjs",
+            "tests/registered-actor-runtime.test.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53159321002,
+          "ciCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53159321057,
+            53159320897,
+            53159320891,
+            53159320882
+          ],
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-parallel-wave-ci-evidence.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Horse mode selects actual run only while moving, and idle after release, tested in real browser and registered actor runtime tests."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-06-UI-MANAGEMENT-STUDIO",
@@ -1070,7 +1179,8 @@
         "src/viewer/registered-walk-character.mjs",
         "design/p245-dev-viewer-character.json",
         "tests/registered-walk-character.test.mjs",
-        "tests/registered-gameplay-browser.e2e.mjs"
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/internal/new-dev-parallel-wave-ci-evidence.json"
       ],
       "writeLocks": [
         "src/viewer/registered-walk-character.mjs",
@@ -1098,8 +1208,34 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "changedFiles": [
+            "src/viewer/registered-walk-character.mjs",
+            "tests/registered-walk-character.test.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53159321002,
+          "ciCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53159321057,
+            53159320897,
+            53159320891,
+            53159320882
+          ],
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-parallel-wave-ci-evidence.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Actual embedded run motion bone pose signature changes between two measured simulation times."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-06-UI-MANAGEMENT-STUDIO",
@@ -1119,7 +1255,8 @@
         "src/viewer/registered-walk-character.mjs",
         "design/p245-dev-viewer-character.json",
         "tests/registered-walk-character.test.mjs",
-        "tests/registered-gameplay-browser.e2e.mjs"
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/internal/new-dev-parallel-wave-ci-evidence.json"
       ],
       "writeLocks": [
         "src/viewer/registered-walk-character.mjs",
@@ -1147,8 +1284,33 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "changedFiles": [
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53159321002,
+          "ciCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53159321057,
+            53159320897,
+            53159320891,
+            53159320882
+          ],
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-parallel-wave-ci-evidence.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Measured human 9.913728772748984m/s vs horse 29.741186318263207m/s, ratio 3.0000000000016396; simulation clock, actual saved world, real GLB."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-06-UI-MANAGEMENT-STUDIO",
@@ -1168,7 +1330,8 @@
         "src/viewer/registered-walk-character.mjs",
         "design/p245-dev-viewer-character.json",
         "tests/registered-walk-character.test.mjs",
-        "tests/registered-gameplay-browser.e2e.mjs"
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/internal/new-dev-parallel-wave-ci-evidence.json"
       ],
       "writeLocks": [
         "src/viewer/registered-walk-character.mjs",
@@ -1195,8 +1358,34 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "changedFiles": [
+            "src/core/registered-actor-runtime.mjs",
+            "tests/registered-actor-runtime.test.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53159321002,
+          "ciCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53159321057,
+            53159320897,
+            53159320891,
+            53159320882
+          ],
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-parallel-wave-ci-evidence.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Real embedded run → registered slash_down → resumed moving embedded run → idle, actual pointer/keyboard operation; actor regression succeeds."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-06-UI-MANAGEMENT-STUDIO",
@@ -1216,7 +1405,8 @@
         "src/viewer/registered-walk-character.mjs",
         "design/p245-dev-viewer-character.json",
         "tests/registered-walk-character.test.mjs",
-        "tests/registered-gameplay-browser.e2e.mjs"
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/internal/new-dev-parallel-wave-ci-evidence.json"
       ],
       "writeLocks": [
         "src/viewer/registered-walk-character.mjs",
@@ -1244,8 +1434,33 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "changedFiles": [
+            "tests/registered-gameplay-browser.e2e.mjs",
+            "design/internal/new-dev-parallel-wave-ci-evidence.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53159321002,
+          "ciCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53159321057,
+            53159320897,
+            53159320891,
+            53159320882
+          ],
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-parallel-wave-ci-evidence.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Real P245 workflow success with run motion ID and speed/bone evidence logged, persisted in parallel-wave CI evidence."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-06-UI-MANAGEMENT-STUDIO",
@@ -5799,7 +6014,8 @@
         "src/viewer/registered-dev2-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs",
         "tests/registered-gameplay-browser.e2e.mjs",
-        "design/mobile-usability-audit.json"
+        "design/mobile-usability-audit.json",
+        "design/internal/new-dev-parallel-wave-ci-evidence.json"
       ],
       "writeLocks": [
         "src/viewer/registered-dev2-three.mjs",
@@ -5827,8 +6043,33 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "changedFiles": [
+            "src/viewer/registered-dev2-three.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53159321002,
+          "ciCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53159321057,
+            53159320897,
+            53159320891,
+            53159320882
+          ],
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-parallel-wave-ci-evidence.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Actual Three renderer metrics for idle/walk/attack: 459 calls, 782590 triangles in real saved world and character; recorded per-phase."
+        }
+      ],
       "externalDesignIds": [
         "EX-16-OPTIMIZATION-LOD-STUDIO",
         "EX-13-QUALITY-TEST-STUDIO"
@@ -5847,7 +6088,8 @@
         "src/viewer/registered-dev2-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs",
         "tests/registered-gameplay-browser.e2e.mjs",
-        "design/mobile-usability-audit.json"
+        "design/mobile-usability-audit.json",
+        "design/internal/new-dev-parallel-wave-ci-evidence.json"
       ],
       "writeLocks": [
         "src/viewer/registered-dev2-three.mjs",
@@ -5875,8 +6117,34 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "changedFiles": [
+            "src/viewer/registered-dev2-three.mjs",
+            "design/mobile-usability-audit.json",
+            "tests/registered-gameplay-browser.e2e.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53159321002,
+          "ciCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53159321057,
+            53159320897,
+            53159320891,
+            53159320882
+          ],
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-parallel-wave-ci-evidence.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Actual mounted scene resource byte estimate: geometry 37665420, instance 774204, texture including estimated mips 27450556, total 65890180 bytes, textureCount 47 and geometryCount 387. GLB actual file 38715188 bytes. Method documented, not device/GPU memory."
+        }
+      ],
       "externalDesignIds": [
         "EX-16-OPTIMIZATION-LOD-STUDIO",
         "EX-13-QUALITY-TEST-STUDIO"
@@ -6899,6 +7167,10 @@
       "kind": "blob"
     },
     "tests/registered-component-colliders.test.mjs": {
+      "status": "planned-new",
+      "kind": "blob"
+    },
+    "design/internal/new-dev-parallel-wave-ci-evidence.json": {
       "status": "planned-new",
       "kind": "blob"
     }

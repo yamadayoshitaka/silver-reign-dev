@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "testOnly": true,
+  "testedCommit": "6d93a0edc157eabe43cbac2fbd88ed3e1a7c3a47",
+  "workflowRuns": {
+    "core": 53159321057,
+    "androidPackage": 53159320897,
+    "walk3dBrowser": 53159320891,
+    "mock30Browser": 53159320882,
+    "p245": 53159321002
+  },
+  "allConclusions": "success",
+  "sourceGLB": {
+    "id": "ASSET-P245-DOCKED-DEV",
+    "path": "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
+    "bytes": 38715188,
+    "clipCount": 71,
+    "skinCount": 2,
+    "actorTriangles": 334602
+  },
+  "speed": {
+    "humanSpeed": {
+      "speed": 9.913728772748984,
+      "dt": 0.09999999999999998,
+      "source": "embedded-glb",
+      "motionId": "MOT-P245-DEV-WALK",
+      "poseChanged": false
+    },
+    "horseSpeed": {
+      "speed": 29.741186318263207,
+      "dt": 0.12740000000002327,
+      "source": "embedded-glb",
+      "motionId": "MOT-P245-DEV-RUN",
+      "poseChanged": true
+    },
+    "speedRatio": 3.0000000000016396
+  },
+  "run": {
+    "motionId": "MOT-P245-DEV-RUN",
+    "source": "embedded-glb",
+    "speed": 29.741186318263207,
+    "simulationSeconds": 0.12740000000002327,
+    "poseChanged": true
+  },
+  "hud": {
+    "portrait": [
+      320,
+      568
+    ],
+    "landscape": [
+      568,
+      320
+    ],
+    "ids": [
+      "UI-GAME-LEVER",
+      "UI-GAME-ATTACK",
+      "UI-GAME-SPEED-MODE",
+      "UI-GAME-DIVE"
+    ]
+  },
+  "rendererMetrics": {
+    "idle": {
+      "revisionId": "ERD-REGISTERED-REVISION-001",
+      "phase": "idle",
+      "drawCalls": 459,
+      "triangles": 782590,
+      "frameTimeMs": 2463.600000000006,
+      "geometryCount": 387,
+      "textureCount": 47,
+      "resources": {
+        "geometryBytes": 37665420,
+        "instanceBytes": 774204,
+        "textureBaseBytes": 20591104,
+        "textureEstimatedMipBytes": 27450556,
+        "estimatedTotalBytes": 65890180,
+        "unknownTextureCount": 0,
+        "method": "unique-array-byte-length + image RGBA8 fallback with approximate mip chain; mounted resources only, not measured GPU usage"
+      },
+      "detailRegionSerial": 0,
+      "source": "actual-three-renderer-info"
+    },
+    "walk": {
+      "revisionId": "ERD-REGISTERED-REVISION-001",
+      "phase": "walk",
+      "drawCalls": 459,
+      "triangles": 782590,
+      "frameTimeMs": 571.5,
+      "geometryCount": 387,
+      "textureCount": 47,
+      "resources": {
+        "geometryBytes": 37665420,
+        "instanceBytes": 774204,
+        "textureBaseBytes": 20591104,
+        "textureEstimatedMipBytes": 27450556,
+        "estimatedTotalBytes": 65890180,
+        "unknownTextureCount": 0,
+        "method": "unique-array-byte-length + image RGBA8 fallback with approximate mip chain; mounted resources only, not measured GPU usage"
+      },
+      "detailRegionSerial": 0,
+      "source": "actual-three-renderer-info"
+    },
+    "attack": {
+      "revisionId": "ERD-REGISTERED-REVISION-001",
+      "phase": "attack",
+      "drawCalls": 459,
+      "triangles": 782590,
+      "frameTimeMs": 369.80000000001746,
+      "geometryCount": 387,
+      "textureCount": 47,
+      "resources": {
+        "geometryBytes": 37665420,
+        "instanceBytes": 774204,
+        "textureBaseBytes": 20591104,
+        "textureEstimatedMipBytes": 27450556,
+        "estimatedTotalBytes": 65890180,
+        "unknownTextureCount": 0,
+        "method": "unique-array-byte-length + image RGBA8 fallback with approximate mip chain; mounted resources only, not measured GPU usage"
+      },
+      "detailRegionSerial": 0,
+      "source": "actual-three-renderer-info"
+    }
+  },
+  "revision": {
+    "id": "ERD-REGISTERED-REVISION-001",
+    "bases": 800,
+    "roads": 105,
+    "layer3": 3019,
+    "regionSerial": 0,
+    "prefetchReady": true
+  },
+  "limitations": [
+    "Software WebGL renderer timing is not Pixel 8a real-device performance.",
+    "Region serial zero: no real multi-region traversal acceptance.",
+    "No full down/swim/river/waterfall/approved building real asset verification.",
+    "No production or development publication authorization."
+  ]
+}
