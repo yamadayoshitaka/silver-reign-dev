@@ -132,9 +132,23 @@ test('87 operation-semantic function IDs are unique and 77 internal aliases reso
   assert.ok(c,fn.catalogFunctionId);
   assert.equal(fn.semanticFunctionId,c.semanticFunctionId);
   assert.equal(fn.semanticOperation,c.operation);
-  assert.equal(fn.legacyInternalFunctionId,fn.externalFunctionId);
+  assert.equal(fn.externalFunctionId,fn.semanticFunctionId);
+  assert.ok(fn.legacyInternalFunctionId.endsWith('-FN-'+fn.legacyInternalFunctionId.split('-FN-').at(-1)));
+  assert.equal(fn.handlerId,'INT-HANDLER-'+fn.semanticFunctionId);
   assert.equal(fn.programId,null);
   count++;
  }
  assert.equal(count,77);
+});
+
+test('canonical function IDs and per-screen binding policies use semantic IDs only',()=>{
+ for(const screen of internal.screens){
+  const ids=new Set(screen.functions.map(x=>x.semanticFunctionId));
+  assert.equal(ids.size,screen.functions.length);
+  for(const id of screen.functionBindingPolicy.unboundFunctionIds)assert.ok(ids.has(id),id);
+  for(const audit of screen.functionContractAudit){
+   assert.ok(ids.has(audit.internalFunctionId),audit.internalFunctionId);
+   assert.equal(audit.verification,'semantic-catalog-operation-linked-not-runtime');
+  }
+ }
 });
