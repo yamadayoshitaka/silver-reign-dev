@@ -339,3 +339,24 @@ test('all registered action audio IDs resolve, and missing approved water effect
   }
  }
 });
+
+test('malformed audio IDs are rejected at catalog construction',()=>{
+ const invalid=structuredClone(master);invalid.bindings[0].event=' ';
+ assert.throws(()=>buildRegisteredActorAudio({master:invalid,sourceManifest,sourceBindings}),/Invalid action audio binding/);
+ const bad=structuredClone(sourceBindings);bad.stages[0].instanceId=' ';
+ assert.throws(()=>buildRegisteredActorAudio({master,sourceManifest,sourceBindings:bad}),/Invalid stage BGM binding/);
+});
+test('stopping effects clears last effect and permits replay',async()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/',audioFactory:()=>({play(){return Promise.resolve()},pause(){},load(){},addEventListener(){}})});
+ await audio.start();await audio.emit('ACT-DEV2-slash_down','start');
+ assert.ok(audio.getState().lastEffectId);
+ assert.equal(audio.stopEffects(),1);
+ assert.equal(audio.getState().lastEffectId,null);
+ assert.equal(await audio.emit('ACT-DEV2-slash_down','start'),'kenney_rpg_knifeSlice');audio.dispose();
+});
+test('late failed effect after dispose does not report obsolete error',async()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});let rejectEffect;const errors=[];let calls=0;
+ const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/',onError:e=>errors.push(e),audioFactory:()=>({play(){return ++calls===1?Promise.resolve():new Promise((_,reject)=>{rejectEffect=reject})},pause(){},load(){},addEventListener(){}})});
+ await audio.start();const pending=audio.emit('ACT-DEV2-slash_down','start');audio.dispose();rejectEffect(Error('obsolete'));assert.equal(await pending,null);assert.equal(errors.length,0);
+});

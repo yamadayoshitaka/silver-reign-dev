@@ -2,35 +2,36 @@
 const finite=Number.isFinite;
 const local=p=>typeof p==='string'&&/^assets\/migration\/dev2-character-audio\/(?:effects\/)?[A-Za-z0-9_-]+\.(?:ogg|mp3)$/.test(p);
 const validVolume=v=>finite(v)&&v>=0&&v<=1;
+const validId=v=>typeof v==='string'&&v.trim().length>0;
 export function buildRegisteredActorAudio({master,sourceManifest,sourceBindings,actorMaster=null}){
  if(master?.status!=='test-only'||master.formalPlacementAllowed!==false||sourceManifest?.formalPlacementAllowed!==false||
  !validVolume(master?.policy?.effectVolume)||!validVolume(master?.policy?.bgmVolume)||!Number.isInteger(master?.policy?.maxVoices)||master.policy.maxVoices<1||master.policy.maxVoices>24)throw Error('Invalid test audio master');
  const effects=new Map(),tracks=new Map(),bindings=new Map();
  const registeredActions=actorMaster?new Set(actorMaster.actions?.map(a=>a.actionId)??[]):null;
- if(actorMaster&&(!actorMaster.actions?.length||registeredActions.size!==actorMaster.actions.length))throw Error('Invalid actor master action IDs');
+ if(actorMaster&&(!actorMaster.actions?.length||registeredActions.size!==actorMaster.actions.length||[...registeredActions].some(id=>!validId(id))))throw Error('Invalid actor master action IDs');
  for(const a of master.effects??[]){
-  if(!a.id||effects.has(a.id)||!local(a.path)||!a.status?.startsWith('test-only-byte-and-decode-verified')||
+  if(!validId(a.id)||effects.has(a.id)||!local(a.path)||!a.status?.startsWith('test-only-byte-and-decode-verified')||
      !a.sourceRegistry?.licenseVerified||!a.sourceRegistry?.commercialUse||!a.sourceRegistry?.redistributionAllowed||
      a.sourceRegistry?.category!=='effect'||!/^([a-f0-9]{40})$/.test(a.sourceBlobSha))throw Error('Invalid imported effect');
   effects.set(a.id,a);
  }
  for(const t of sourceManifest.tracks??[]){
-  if(!t.proposedNewId||tracks.has(t.proposedNewId)||!local(t.localPath)||t.formalPlacementAllowed!==false||
+  if(!validId(t.proposedNewId)||tracks.has(t.proposedNewId)||!local(t.localPath)||t.formalPlacementAllowed!==false||
     !t.licenseVerifiedInSourceRegistry||!t.redistributionAllowedInSourceRegistry||!t.verification?.gitBlobMatches||!t.verification?.ffmpegFullDecode)throw Error('Invalid migrated BGM');
   tracks.set(t.proposedNewId,{id:t.proposedNewId,path:t.localPath,sourceBlobSha:t.sourceBlobSha,title:t.title,source:t});
  }
  const root=sourceBindings?.continent;
- if(root?.kind!=='continent'||!root.instanceId||root.parentInstanceId||!tracks.has(root.bgmId)||
+ if(root?.kind!=='continent'||!validId(root.instanceId)||root.parentInstanceId||!tracks.has(root.bgmId)||
    sourceManifest?.continentBgm?.proposedNewContinentId!==root.instanceId||sourceManifest?.continentBgm?.proposedNewBgmId!==root.bgmId)throw Error('Invalid continent BGM binding');
  const stages=new Map();
  for(const s of sourceBindings.stages??[]){
-  if(s.kind!=='stage'||!s.instanceId||s.instanceId===root.instanceId||s.parentInstanceId!==root.instanceId||stages.has(s.instanceId)||!tracks.has(s.bgmId)||
+  if(s.kind!=='stage'||!validId(s.instanceId)||s.instanceId===root.instanceId||s.parentInstanceId!==root.instanceId||stages.has(s.instanceId)||!tracks.has(s.bgmId)||
      !sourceManifest.continentBgm.stages.some(t=>t.proposedNewId===s.instanceId&&t.bgmId===s.bgmId))throw Error('Invalid stage BGM binding');
   stages.set(s.instanceId,s);
  }
  for(const b of master.bindings??[]){
   const k=b.actionId+'::'+b.event;
-  if(!b.actionId||!b.event||bindings.has(k)||!effects.has(b.audioId)||registeredActions&&!registeredActions.has(b.actionId))throw Error('Invalid action audio binding');
+  if(!validId(b.actionId)||!validId(b.event)||bindings.has(k)||!effects.has(b.audioId)||registeredActions&&!registeredActions.has(b.actionId))throw Error('Invalid action audio binding');
   bindings.set(k,b.audioId);
  }
  return {
@@ -50,10 +51,12 @@ export function buildRegisteredActorAudio({master,sourceManifest,sourceBindings,
 export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new Audio(),onError=()=>{}}){
  const voices=new Set(),activeEffects=new Set();let player=null,current=null,disposed=false,unlocked=false,lastEffectId=null;
  function make(path,volume,loop=false){
-  const a=audioFactory();a.src=new URL(path,rootUrl).href;a.volume=volume;a.loop=loop;a.preload='none';return a;
+  if(!local(path))throw Error('Unregistered local audio path');
+  const root=new URL(rootUrl);if(!['http:','https:','file:'].includes(root.protocol))throw Error('Invalid audio asset origin');
+  const a=audioFactory();a.src=new URL(path,root).href;a.volume=volume;a.loop=loop;a.preload='none';return a;
  }
- const release=a=>{a.pause?.();a.removeAttribute?.('src');a.src='';a.load?.();};
- function stopBgm(){if(player)release(player);player=null;current=null}
+ const release=a=>{try{a.pause?.()}finally{a.removeAttribute?.('src');a.src='';a.load?.()}};
+ function stopBgm(){const previous=player;player=null;current=null;if(previous)release(previous)}
  // Master-driven runtime volume update, applied to all currently playing registered voices.
  function setVolumes({bgmVolume=catalog.policy.bgmVolume,effectVolume=catalog.policy.effectVolume}={}){
   if(disposed||!validVolume(bgmVolume)||!validVolume(effectVolume))throw Error('Invalid registered audio volume');
@@ -76,15 +79,16 @@ export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new
   catch(e){if(player!==a||disposed){release(a);return Promise.resolve(false);}stopBgm();onError(e);return Promise.reject(e);}
  }
  async function emit(actionId,event){
+  if(disposed)return null;
   const effect=catalog.effect(actionId,event);
   if(disposed||!unlocked||!effect||voices.size>=catalog.policy.maxVoices||activeEffects.has(effect.id))return null;
   const a=make(effect.path,catalog.policy.effectVolume);
   voices.add(a);activeEffects.add(effect.id);
   const done=()=>{if(voices.delete(a)){activeEffects.delete(effect.id);release(a)}};
   a.addEventListener?.('ended',done,{once:true});a.addEventListener?.('error',done,{once:true});
-  try{await a.play();if(disposed||!voices.has(a))return null;lastEffectId=effect.id;return effect.id}catch(e){done();onError(e);return null;}
+  try{await a.play();if(disposed||!voices.has(a))return null;lastEffectId=effect.id;return effect.id}catch(e){done();if(!disposed)onError(e);return null;}
  }
  // Explicit scene/character transition cleanup; prevent stale effects carrying into a new stage.
- function stopEffects(){let count=0;for(const a of [...voices]){voices.delete(a);release(a);count++;}activeEffects.clear();return count;}
- return {start,emit,stopBgm,stopEffects,setVolumes,getState:()=>({unlocked,current,voices:voices.size,lastEffectId}),dispose(){if(disposed)return;disposed=true;stopBgm();for(const a of voices)release(a);voices.clear();activeEffects.clear();}};
+ function stopEffects(){let count=0;for(const a of [...voices]){voices.delete(a);release(a);count++;}activeEffects.clear();lastEffectId=null;return count;}
+ return {start,emit,stopBgm,stopEffects,setVolumes,getState:()=>({unlocked,current,voices:voices.size,lastEffectId}),dispose(){if(disposed)return;disposed=true;stopBgm();stopEffects();}};
 }
