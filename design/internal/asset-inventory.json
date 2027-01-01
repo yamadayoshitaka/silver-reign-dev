@@ -2892,8 +2892,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "b81a8db14bddbebd23a0cfa29ead712cf17ba4bf",
-      "contentLength": 6383,
+      "blobSha": "ef9018ba91db8bd8b0741d83d038e87e51437ce8",
+      "contentLength": 6811,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3015,8 +3015,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "eff1d8bc125af791f091c20023fb8d2aa74f8b08",
-      "contentLength": 4807,
+      "blobSha": "17512b3ea5e8e23e756510bd96416782c66673d6",
+      "contentLength": 4854,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3116,8 +3116,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "25128b8dec99596e2e0b3295ec8eb6da5050ddb8",
-      "contentLength": 3628,
+      "blobSha": "5ef02a8c1783388d170014413559d271b52bf43f",
+      "contentLength": 4767,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -15857,7 +15857,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/registered-actor-audio.json",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15876,11 +15876,18 @@
           "previousBlobSha": "10137a923d459b83c9544f472de2b393f69f2806",
           "blobSha": "b81a8db14bddbebd23a0cfa29ead712cf17ba4bf",
           "note": "Parallel HUD S04 and BGM S01 audits; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "b81a8db14bddbebd23a0cfa29ead712cf17ba4bf",
+          "blobSha": "ef9018ba91db8bd8b0741d83d038e87e51437ce8",
+          "note": "S02 BGM inheritance and integrity; CI pending"
         }
       ],
-      "blobSha": "b81a8db14bddbebd23a0cfa29ead712cf17ba4bf",
+      "blobSha": "ef9018ba91db8bd8b0741d83d038e87e51437ce8",
       "contentMetadata": {
-        "contentLength": 6383
+        "contentLength": 6811
       }
     },
     {
@@ -16283,7 +16290,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-actor-audio.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [
         {
@@ -16313,11 +16320,18 @@
           "previousBlobSha": "80ae4ef76d6c34618f2a63d813d4927be42fbf05",
           "blobSha": "eff1d8bc125af791f091c20023fb8d2aa74f8b08",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "eff1d8bc125af791f091c20023fb8d2aa74f8b08",
+          "blobSha": "17512b3ea5e8e23e756510bd96416782c66673d6",
+          "note": "S02 BGM inheritance and integrity; CI pending"
         }
       ],
-      "blobSha": "eff1d8bc125af791f091c20023fb8d2aa74f8b08",
+      "blobSha": "17512b3ea5e8e23e756510bd96416782c66673d6",
       "contentMetadata": {
-        "contentLength": 4807
+        "contentLength": 4854
       }
     },
     {
@@ -16690,7 +16704,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-audio.test.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-287",
@@ -16715,11 +16729,18 @@
           "previousBlobSha": "521b88be7f6ae8de68d9a210501d6c2ca6de4909",
           "blobSha": "25128b8dec99596e2e0b3295ec8eb6da5050ddb8",
           "note": "Parallel HUD S04 and BGM S01 audits; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "25128b8dec99596e2e0b3295ec8eb6da5050ddb8",
+          "blobSha": "5ef02a8c1783388d170014413559d271b52bf43f",
+          "note": "S02 BGM inheritance and integrity; CI pending"
         }
       ],
-      "blobSha": "25128b8dec99596e2e0b3295ec8eb6da5050ddb8",
+      "blobSha": "5ef02a8c1783388d170014413559d271b52bf43f",
       "contentMetadata": {
-        "contentLength": 3628
+        "contentLength": 4767
       }
     },
     {
