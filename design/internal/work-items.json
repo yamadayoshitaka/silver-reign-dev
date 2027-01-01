@@ -304,10 +304,10 @@
   },
   "screenRedesignWorkstream": {
     "scope": "新DEV管理画面28画面。既存DD-01〜DD-14とは別枠",
-    "status": "planned",
+    "status": "in-progress",
     "total": 42,
-    "completed": 0,
-    "remaining": 42,
+    "completed": 1,
+    "remaining": 41,
     "phases": {
       "design": 8,
       "implementation": 28,
@@ -361,8 +361,17 @@
         "id": "SCR-D07",
         "phase": "design",
         "title": "スマホ画面寸法・操作性設計",
-        "status": "not-started",
-        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+        "status": "completed",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする",
+        "evidence": {
+          "designPath": "design/internal/screen-master.json",
+          "scope": "28/28 mobile layout and interaction contracts",
+          "verifiedCommit": "79ea48e25847b14f53af526d42524ee5114c57b1",
+          "coreCiRunId": 53080428108,
+          "androidCiRunId": 53080428097,
+          "ciConclusion": "success",
+          "limitation": "design completed; actual device usability verification belongs to SCR-V04"
+        }
       },
       {
         "id": "SCR-D08",
