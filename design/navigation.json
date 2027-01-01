@@ -10,7 +10,22 @@
       "to": "EX-01-WORLD-LIST",
       "triggerUiId": "EX-00-MENU-UI-BTN-WORLD",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-00-MENU",
+        "targetScreenId": "EX-01-WORLD-LIST",
+        "triggerUiId": "EX-00-MENU-UI-BTN-WORLD",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-00-MENU-NAV-OBJECTS",
@@ -18,7 +33,22 @@
       "to": "EX-02-OBJECT-LIST",
       "triggerUiId": "EX-00-MENU-UI-BTN-OBJECTS",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-00-MENU",
+        "targetScreenId": "EX-02-OBJECT-LIST",
+        "triggerUiId": "EX-00-MENU-UI-BTN-OBJECTS",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-00-MENU-NAV-BUILDINGS",
@@ -26,7 +56,22 @@
       "to": "EX-03-BUILDING-LIST",
       "triggerUiId": "EX-00-MENU-UI-BTN-BUILDINGS",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-00-MENU",
+        "targetScreenId": "EX-03-BUILDING-LIST",
+        "triggerUiId": "EX-00-MENU-UI-BTN-BUILDINGS",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-00-MENU-NAV-AUDIO",
@@ -34,7 +79,22 @@
       "to": "EX-04-AUDIO-LIST",
       "triggerUiId": "EX-00-MENU-UI-BTN-AUDIO",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-00-MENU",
+        "targetScreenId": "EX-04-AUDIO-LIST",
+        "triggerUiId": "EX-00-MENU-UI-BTN-AUDIO",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-00-MENU-NAV-GENERATOR",
@@ -42,7 +102,22 @@
       "to": "EX-05-GENERATOR",
       "triggerUiId": "EX-00-MENU-UI-BTN-GENERATOR",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-00-MENU",
+        "targetScreenId": "EX-05-GENERATOR",
+        "triggerUiId": "EX-00-MENU-UI-BTN-GENERATOR",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-01-WORLD-LIST-NAV-OPEN",
@@ -50,7 +125,22 @@
       "to": "EX-01-WORLD-DETAIL",
       "triggerUiId": "EX-01-WORLD-LIST-UI-BTN-OPEN",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-01-WORLD-LIST",
+        "targetScreenId": "EX-01-WORLD-DETAIL",
+        "triggerUiId": "EX-01-WORLD-LIST-UI-BTN-OPEN",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-01-WORLD-DETAIL-NAV-EDIT",
@@ -58,7 +148,22 @@
       "to": "EX-01-WORLD-EDIT",
       "triggerUiId": "EX-01-WORLD-DETAIL-UI-BTN-EDIT",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-01-WORLD-DETAIL",
+        "targetScreenId": "EX-01-WORLD-EDIT",
+        "triggerUiId": "EX-01-WORLD-DETAIL-UI-BTN-EDIT",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-01-WORLD-DETAIL-NAV-CONTINENTS",
@@ -66,7 +171,22 @@
       "to": "EX-01-CONTINENT-LIST",
       "triggerUiId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-01-WORLD-DETAIL",
+        "targetScreenId": "EX-01-CONTINENT-LIST",
+        "triggerUiId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-01-CONTINENT-LIST-NAV-OPEN",
@@ -74,7 +194,22 @@
       "to": "EX-01-CONTINENT-DETAIL",
       "triggerUiId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-01-CONTINENT-LIST",
+        "targetScreenId": "EX-01-CONTINENT-DETAIL",
+        "triggerUiId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-01-CONTINENT-DETAIL-NAV-EDIT",
@@ -82,7 +217,22 @@
       "to": "EX-01-CONTINENT-EDIT",
       "triggerUiId": "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-01-CONTINENT-DETAIL",
+        "targetScreenId": "EX-01-CONTINENT-EDIT",
+        "triggerUiId": "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-01-CONTINENT-DETAIL-NAV-STAGES",
@@ -90,7 +240,22 @@
       "to": "EX-01-STAGE-LIST",
       "triggerUiId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-01-CONTINENT-DETAIL",
+        "targetScreenId": "EX-01-STAGE-LIST",
+        "triggerUiId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-01-STAGE-LIST-NAV-OPEN",
@@ -98,7 +263,22 @@
       "to": "EX-01-STAGE-DETAIL",
       "triggerUiId": "EX-01-STAGE-LIST-UI-BTN-OPEN",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-01-STAGE-LIST",
+        "targetScreenId": "EX-01-STAGE-DETAIL",
+        "triggerUiId": "EX-01-STAGE-LIST-UI-BTN-OPEN",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-01-STAGE-DETAIL-NAV-EDIT",
@@ -106,7 +286,22 @@
       "to": "EX-01-STAGE-EDIT",
       "triggerUiId": "EX-01-STAGE-DETAIL-UI-BTN-EDIT",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-01-STAGE-DETAIL",
+        "targetScreenId": "EX-01-STAGE-EDIT",
+        "triggerUiId": "EX-01-STAGE-DETAIL-UI-BTN-EDIT",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-01-STAGE-DETAIL-NAV-MAP2D",
@@ -114,7 +309,22 @@
       "to": "EX-01-MAP2D-EDIT",
       "triggerUiId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-01-STAGE-DETAIL",
+        "targetScreenId": "EX-01-MAP2D-EDIT",
+        "triggerUiId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-01-MAP2D-EDIT-NAV-PREVIEW",
@@ -122,7 +332,22 @@
       "to": "EX-01-MAP3D-PREVIEW",
       "triggerUiId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-01-MAP2D-EDIT",
+        "targetScreenId": "EX-01-MAP3D-PREVIEW",
+        "triggerUiId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-02-OBJECT-LIST-NAV-OPEN",
@@ -130,7 +355,22 @@
       "to": "EX-02-OBJECT-DETAIL",
       "triggerUiId": "EX-02-OBJECT-LIST-UI-BTN-OPEN",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-02-OBJECT-LIST",
+        "targetScreenId": "EX-02-OBJECT-DETAIL",
+        "triggerUiId": "EX-02-OBJECT-LIST-UI-BTN-OPEN",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-02-OBJECT-DETAIL-NAV-EDIT",
@@ -138,7 +378,22 @@
       "to": "EX-02-OBJECT-EDIT",
       "triggerUiId": "EX-02-OBJECT-DETAIL-UI-BTN-EDIT",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-02-OBJECT-DETAIL",
+        "targetScreenId": "EX-02-OBJECT-EDIT",
+        "triggerUiId": "EX-02-OBJECT-DETAIL-UI-BTN-EDIT",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-02-OBJECT-DETAIL-NAV-PARTS",
@@ -146,7 +401,22 @@
       "to": "EX-02-PARTS",
       "triggerUiId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-02-OBJECT-DETAIL",
+        "targetScreenId": "EX-02-PARTS",
+        "triggerUiId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-03-BUILDING-LIST-NAV-EDIT",
@@ -154,7 +424,22 @@
       "to": "EX-03-BUILDING-EDIT",
       "triggerUiId": "EX-03-BUILDING-LIST-UI-BTN-EDIT",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-03-BUILDING-LIST",
+        "targetScreenId": "EX-03-BUILDING-EDIT",
+        "triggerUiId": "EX-03-BUILDING-LIST-UI-BTN-EDIT",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-03-BUILDING-EDIT-NAV-ASSY",
@@ -162,7 +447,22 @@
       "to": "EX-03-ASSY-EDIT",
       "triggerUiId": "EX-03-BUILDING-EDIT-UI-BTN-ASSY",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-03-BUILDING-EDIT",
+        "targetScreenId": "EX-03-ASSY-EDIT",
+        "triggerUiId": "EX-03-BUILDING-EDIT-UI-BTN-ASSY",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-04-AUDIO-LIST-NAV-OPEN",
@@ -170,7 +470,22 @@
       "to": "EX-04-AUDIO-DETAIL",
       "triggerUiId": "EX-04-AUDIO-LIST-UI-BTN-OPEN",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-04-AUDIO-LIST",
+        "targetScreenId": "EX-04-AUDIO-DETAIL",
+        "triggerUiId": "EX-04-AUDIO-LIST-UI-BTN-OPEN",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-04-AUDIO-DETAIL-NAV-BIND",
@@ -178,7 +493,22 @@
       "to": "EX-04-AUDIO-BIND",
       "triggerUiId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-04-AUDIO-DETAIL",
+        "targetScreenId": "EX-04-AUDIO-BIND",
+        "triggerUiId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-05-GENERATOR-NAV-JOBS",
@@ -186,7 +516,22 @@
       "to": "EX-05-JOBS",
       "triggerUiId": "EX-05-GENERATOR-UI-BTN-JOBS",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-05-GENERATOR",
+        "targetScreenId": "EX-05-JOBS",
+        "triggerUiId": "EX-05-GENERATOR-UI-BTN-JOBS",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-05-JOBS-NAV-QUALITY",
@@ -194,7 +539,22 @@
       "to": "EX-05-QUALITY",
       "triggerUiId": "EX-05-JOBS-UI-BTN-QUALITY",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-05-JOBS",
+        "targetScreenId": "EX-05-QUALITY",
+        "triggerUiId": "EX-05-JOBS-UI-BTN-QUALITY",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-00-MENU-NAV-UI",
@@ -202,7 +562,22 @@
       "to": "EX-06-UI-LIST",
       "triggerUiId": "EX-00-MENU-UI-BTN-UI",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-00-MENU",
+        "targetScreenId": "EX-06-UI-LIST",
+        "triggerUiId": "EX-00-MENU-UI-BTN-UI",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-00-MENU-NAV-BINDINGS",
@@ -210,7 +585,22 @@
       "to": "EX-07-BINDINGS-LIST",
       "triggerUiId": "EX-00-MENU-UI-BTN-BINDINGS",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-00-MENU",
+        "targetScreenId": "EX-07-BINDINGS-LIST",
+        "triggerUiId": "EX-00-MENU-UI-BTN-BINDINGS",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     },
     {
       "id": "EX-00-MENU-NAV-CHARACTERS",
@@ -218,7 +608,22 @@
       "to": "EX-08-CHARACTER-LIST",
       "triggerUiId": "EX-00-MENU-UI-BTN-CHARACTERS",
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "transitionContract": {
+        "sourceScreenId": "EX-00-MENU",
+        "targetScreenId": "EX-08-CHARACTER-LIST",
+        "triggerUiId": "EX-00-MENU-UI-BTN-CHARACTERS",
+        "preconditions": [
+          "source-screen-registered",
+          "target-screen-registered",
+          "permission-by-function-id",
+          "unsaved-changes-confirm-if-dirty"
+        ],
+        "onSuccess": "push-history-and-navigate-by-screen-registry",
+        "onFailure": "stay-on-current-screen-and-show-registered-error-state",
+        "back": "browser-history-if-registered-else-menu",
+        "deepLink": "resolve-by-screen-registry"
+      }
     }
   ],
   "guardRules": [
@@ -239,7 +644,10 @@
     "screenCount": 25,
     "transitionCount": 24,
     "allEndpointsExist": true,
-    "uniqueTransitionIds": true
+    "uniqueTransitionIds": true,
+    "edgeCount": 27,
+    "screenCoverage": "all eight menu sections",
+    "runtimeStatus": "contract-only-not-implemented"
   },
   "approval": "pending"
 }
