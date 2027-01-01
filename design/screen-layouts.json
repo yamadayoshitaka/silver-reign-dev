@@ -95,8 +95,7 @@
       "approval": "pending",
       "layoutId": "EX-00-MENU-LAYOUT",
       "functionIds": [
-        "EX-00-MENU-FN-01",
-        "EX-00-MENU-FN-02"
+        "EX-00-MENU-FUNC-RENDER"
       ],
       "sectionContracts": [
         {
@@ -215,9 +214,9 @@
       "approval": "pending",
       "layoutId": "EX-01-WORLD-LIST-LAYOUT",
       "functionIds": [
-        "EX-01-WORLD-LIST-FN-01",
-        "EX-01-WORLD-LIST-FN-02",
-        "EX-01-WORLD-LIST-FN-03"
+        "EX-01-WORLD-LIST-FUNC-RENDER",
+        "EX-01-WORLD-LIST-FUNC-LIST",
+        "EX-01-WORLD-LIST-FUNC-SELECT"
       ],
       "sectionContracts": [
         {
@@ -354,9 +353,9 @@
       "approval": "pending",
       "layoutId": "EX-01-WORLD-DETAIL-LAYOUT",
       "functionIds": [
-        "EX-01-WORLD-DETAIL-FN-01",
-        "EX-01-WORLD-DETAIL-FN-02",
-        "EX-01-WORLD-DETAIL-FN-03"
+        "EX-01-WORLD-DETAIL-FUNC-RENDER",
+        "EX-01-WORLD-DETAIL-FUNC-READ",
+        "EX-01-WORLD-DETAIL-FUNC-NAVIGATE"
       ],
       "sectionContracts": [
         {
@@ -480,9 +479,9 @@
       "approval": "pending",
       "layoutId": "EX-01-WORLD-EDIT-LAYOUT",
       "functionIds": [
-        "EX-01-WORLD-EDIT-FN-01",
-        "EX-01-WORLD-EDIT-FN-02",
-        "EX-01-WORLD-EDIT-FN-03"
+        "EX-01-WORLD-EDIT-FUNC-RENDER",
+        "EX-01-WORLD-EDIT-FUNC-UPDATE",
+        "EX-01-WORLD-EDIT-FUNC-VALIDATE"
       ],
       "sectionContracts": [
         {
@@ -613,9 +612,9 @@
       "approval": "pending",
       "layoutId": "EX-01-CONTINENT-LIST-LAYOUT",
       "functionIds": [
-        "EX-01-CONTINENT-LIST-FN-01",
-        "EX-01-CONTINENT-LIST-FN-02",
-        "EX-01-CONTINENT-LIST-FN-03"
+        "EX-01-CONTINENT-LIST-FUNC-RENDER",
+        "EX-01-CONTINENT-LIST-FUNC-LIST",
+        "EX-01-CONTINENT-LIST-FUNC-SELECT"
       ],
       "sectionContracts": [
         {
@@ -752,9 +751,9 @@
       "approval": "pending",
       "layoutId": "EX-01-CONTINENT-DETAIL-LAYOUT",
       "functionIds": [
-        "EX-01-CONTINENT-DETAIL-FN-01",
-        "EX-01-CONTINENT-DETAIL-FN-02",
-        "EX-01-CONTINENT-DETAIL-FN-03"
+        "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
+        "EX-01-CONTINENT-DETAIL-FUNC-READ",
+        "EX-01-CONTINENT-DETAIL-FUNC-NAVIGATE"
       ],
       "sectionContracts": [
         {
@@ -878,9 +877,9 @@
       "approval": "pending",
       "layoutId": "EX-01-CONTINENT-EDIT-LAYOUT",
       "functionIds": [
-        "EX-01-CONTINENT-EDIT-FN-01",
-        "EX-01-CONTINENT-EDIT-FN-02",
-        "EX-01-CONTINENT-EDIT-FN-03"
+        "EX-01-CONTINENT-EDIT-FUNC-RENDER",
+        "EX-01-CONTINENT-EDIT-FUNC-UPDATE",
+        "EX-01-CONTINENT-EDIT-FUNC-VALIDATE"
       ],
       "sectionContracts": [
         {
@@ -1011,9 +1010,9 @@
       "approval": "pending",
       "layoutId": "EX-01-STAGE-LIST-LAYOUT",
       "functionIds": [
-        "EX-01-STAGE-LIST-FN-01",
-        "EX-01-STAGE-LIST-FN-02",
-        "EX-01-STAGE-LIST-FN-03"
+        "EX-01-STAGE-LIST-FUNC-RENDER",
+        "EX-01-STAGE-LIST-FUNC-LIST",
+        "EX-01-STAGE-LIST-FUNC-SELECT"
       ],
       "sectionContracts": [
         {
@@ -1150,9 +1149,9 @@
       "approval": "pending",
       "layoutId": "EX-01-STAGE-DETAIL-LAYOUT",
       "functionIds": [
-        "EX-01-STAGE-DETAIL-FN-01",
-        "EX-01-STAGE-DETAIL-FN-02",
-        "EX-01-STAGE-DETAIL-FN-03"
+        "EX-01-STAGE-DETAIL-FUNC-RENDER",
+        "EX-01-STAGE-DETAIL-FUNC-READ",
+        "EX-01-STAGE-DETAIL-FUNC-NAVIGATE"
       ],
       "sectionContracts": [
         {
@@ -1276,9 +1275,9 @@
       "approval": "pending",
       "layoutId": "EX-01-STAGE-EDIT-LAYOUT",
       "functionIds": [
-        "EX-01-STAGE-EDIT-FN-01",
-        "EX-01-STAGE-EDIT-FN-02",
-        "EX-01-STAGE-EDIT-FN-03"
+        "EX-01-STAGE-EDIT-FUNC-RENDER",
+        "EX-01-STAGE-EDIT-FUNC-UPDATE",
+        "EX-01-STAGE-EDIT-FUNC-VALIDATE"
       ],
       "sectionContracts": [
         {
@@ -1412,12 +1411,11 @@
       "approval": "pending",
       "layoutId": "EX-01-MAP2D-EDIT-LAYOUT",
       "functionIds": [
-        "EX-01-MAP2D-EDIT-FN-01",
-        "EX-01-MAP2D-EDIT-FN-02",
-        "EX-01-MAP2D-EDIT-FN-03",
-        "EX-01-MAP2D-EDIT-FN-04",
-        "EX-01-MAP2D-EDIT-FN-05",
-        "EX-01-MAP2D-EDIT-FN-06"
+        "EX-01-MAP2D-EDIT-FUNC-RENDER",
+        "EX-01-MAP2D-EDIT-FUNC-PLACE",
+        "EX-01-MAP2D-EDIT-FUNC-REMOVE",
+        "EX-01-MAP2D-EDIT-FUNC-SAVE",
+        "EX-01-MAP2D-EDIT-FUNC-PREVIEW"
       ],
       "sectionContracts": [
         {
@@ -1578,10 +1576,9 @@
       "approval": "pending",
       "layoutId": "EX-01-MAP3D-PREVIEW-LAYOUT",
       "functionIds": [
-        "EX-01-MAP3D-PREVIEW-FN-01",
-        "EX-01-MAP3D-PREVIEW-FN-02",
-        "EX-01-MAP3D-PREVIEW-FN-03",
-        "EX-01-MAP3D-PREVIEW-FN-04"
+        "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
+        "EX-01-MAP3D-PREVIEW-FUNC-RELOAD",
+        "EX-01-MAP3D-PREVIEW-FUNC-BACK2D"
       ],
       "sectionContracts": [
         {
@@ -1724,9 +1721,9 @@
       "approval": "pending",
       "layoutId": "EX-02-OBJECT-LIST-LAYOUT",
       "functionIds": [
-        "EX-02-OBJECT-LIST-FN-01",
-        "EX-02-OBJECT-LIST-FN-02",
-        "EX-02-OBJECT-LIST-FN-03"
+        "EX-02-OBJECT-LIST-FUNC-RENDER",
+        "EX-02-OBJECT-LIST-FUNC-FILTER",
+        "EX-02-OBJECT-LIST-FUNC-SELECT"
       ],
       "sectionContracts": [
         {
@@ -1864,10 +1861,9 @@
       "approval": "pending",
       "layoutId": "EX-02-OBJECT-DETAIL-LAYOUT",
       "functionIds": [
-        "EX-02-OBJECT-DETAIL-FN-01",
-        "EX-02-OBJECT-DETAIL-FN-02",
-        "EX-02-OBJECT-DETAIL-FN-03",
-        "EX-02-OBJECT-DETAIL-FN-04"
+        "EX-02-OBJECT-DETAIL-FUNC-RENDER",
+        "EX-02-OBJECT-DETAIL-FUNC-READ",
+        "EX-02-OBJECT-DETAIL-FUNC-INSPECT-MASTER-LINKS"
       ],
       "sectionContracts": [
         {
@@ -2004,10 +2000,10 @@
       "approval": "pending",
       "layoutId": "EX-02-OBJECT-EDIT-LAYOUT",
       "functionIds": [
-        "EX-02-OBJECT-EDIT-FN-01",
-        "EX-02-OBJECT-EDIT-FN-02",
-        "EX-02-OBJECT-EDIT-FN-03",
-        "EX-02-OBJECT-EDIT-FN-04"
+        "EX-02-OBJECT-EDIT-FUNC-RENDER",
+        "EX-02-OBJECT-EDIT-FUNC-VALIDATE",
+        "EX-02-OBJECT-EDIT-FUNC-UPDATE-DRAFT",
+        "EX-02-OBJECT-EDIT-FUNC-SUBMIT-FOR-REVIEW"
       ],
       "sectionContracts": [
         {
@@ -2143,9 +2139,9 @@
       "approval": "pending",
       "layoutId": "EX-02-PARTS-LAYOUT",
       "functionIds": [
-        "EX-02-PARTS-FN-01",
-        "EX-02-PARTS-FN-02",
-        "EX-02-PARTS-FN-03"
+        "EX-02-PARTS-FUNC-RENDER",
+        "EX-02-PARTS-FUNC-INSPECT-ASSEMBLY",
+        "EX-02-PARTS-FUNC-LINK-COMPONENTS"
       ],
       "sectionContracts": [
         {
@@ -2276,9 +2272,7 @@
       "approval": "pending",
       "layoutId": "EX-03-BUILDING-LIST-LAYOUT",
       "functionIds": [
-        "EX-03-BUILDING-LIST-FN-01",
-        "EX-03-BUILDING-LIST-FN-02",
-        "EX-03-BUILDING-LIST-FN-03"
+        "EX-03-BUILDING-LIST-FUNC-RENDER"
       ],
       "sectionContracts": [
         {
@@ -2409,9 +2403,8 @@
       "approval": "pending",
       "layoutId": "EX-03-BUILDING-EDIT-LAYOUT",
       "functionIds": [
-        "EX-03-BUILDING-EDIT-FN-01",
-        "EX-03-BUILDING-EDIT-FN-02",
-        "EX-03-BUILDING-EDIT-FN-03"
+        "EX-03-BUILDING-EDIT-FUNC-RENDER",
+        "EX-03-BUILDING-EDIT-FUNC-SAVE"
       ],
       "sectionContracts": [
         {
@@ -2535,9 +2528,9 @@
       "approval": "pending",
       "layoutId": "EX-03-ASSY-EDIT-LAYOUT",
       "functionIds": [
-        "EX-03-ASSY-EDIT-FN-01",
-        "EX-03-ASSY-EDIT-FN-02",
-        "EX-03-ASSY-EDIT-FN-03"
+        "EX-03-ASSY-EDIT-FUNC-RENDER",
+        "EX-03-ASSY-EDIT-FUNC-ADD",
+        "EX-03-ASSY-EDIT-FUNC-SAVE"
       ],
       "sectionContracts": [
         {
@@ -2668,9 +2661,8 @@
       "approval": "pending",
       "layoutId": "EX-04-AUDIO-LIST-LAYOUT",
       "functionIds": [
-        "EX-04-AUDIO-LIST-FN-01",
-        "EX-04-AUDIO-LIST-FN-02",
-        "EX-04-AUDIO-LIST-FN-03"
+        "EX-04-AUDIO-LIST-FUNC-RENDER",
+        "EX-04-AUDIO-LIST-FUNC-SEARCH"
       ],
       "sectionContracts": [
         {
@@ -2802,10 +2794,8 @@
       "approval": "pending",
       "layoutId": "EX-04-AUDIO-DETAIL-LAYOUT",
       "functionIds": [
-        "EX-04-AUDIO-DETAIL-FN-01",
-        "EX-04-AUDIO-DETAIL-FN-02",
-        "EX-04-AUDIO-DETAIL-FN-03",
-        "EX-04-AUDIO-DETAIL-FN-04"
+        "EX-04-AUDIO-DETAIL-FUNC-RENDER",
+        "EX-04-AUDIO-DETAIL-FUNC-PREVIEW"
       ],
       "sectionContracts": [
         {
@@ -2941,9 +2931,8 @@
       "approval": "pending",
       "layoutId": "EX-04-AUDIO-BIND-LAYOUT",
       "functionIds": [
-        "EX-04-AUDIO-BIND-FN-01",
-        "EX-04-AUDIO-BIND-FN-02",
-        "EX-04-AUDIO-BIND-FN-03"
+        "EX-04-AUDIO-BIND-FUNC-RENDER",
+        "EX-04-AUDIO-BIND-FUNC-SAVE"
       ],
       "sectionContracts": [
         {
@@ -3075,10 +3064,8 @@
       "approval": "pending",
       "layoutId": "EX-05-GENERATOR-LAYOUT",
       "functionIds": [
-        "EX-05-GENERATOR-FN-01",
-        "EX-05-GENERATOR-FN-02",
-        "EX-05-GENERATOR-FN-03",
-        "EX-05-GENERATOR-FN-04"
+        "EX-05-GENERATOR-FUNC-RENDER",
+        "EX-05-GENERATOR-FUNC-QUEUE"
       ],
       "sectionContracts": [
         {
@@ -3221,9 +3208,8 @@
       "approval": "pending",
       "layoutId": "EX-05-JOBS-LAYOUT",
       "functionIds": [
-        "EX-05-JOBS-FN-01",
-        "EX-05-JOBS-FN-02",
-        "EX-05-JOBS-FN-03"
+        "EX-05-JOBS-FUNC-RENDER",
+        "EX-05-JOBS-FUNC-RETRY"
       ],
       "sectionContracts": [
         {
@@ -3347,9 +3333,9 @@
       "approval": "pending",
       "layoutId": "EX-05-QUALITY-LAYOUT",
       "functionIds": [
-        "EX-05-QUALITY-FN-01",
-        "EX-05-QUALITY-FN-02",
-        "EX-05-QUALITY-FN-03"
+        "EX-05-QUALITY-FUNC-RENDER",
+        "EX-05-QUALITY-FUNC-APPROVE",
+        "EX-05-QUALITY-FUNC-REJECT"
       ],
       "sectionContracts": [
         {
@@ -3475,11 +3461,9 @@
       "approval": "pending",
       "layoutId": "EX-06-UI-LIST-LAYOUT",
       "functionIds": [
-        "EX-06-UI-LIST-FN-01",
-        "EX-06-UI-LIST-FN-02",
-        "EX-06-UI-LIST-FN-03",
-        "EX-06-UI-LIST-FN-04",
-        "EX-06-UI-LIST-FN-05"
+        "EX-06-UI-LIST-FUNC-RENDER",
+        "EX-06-UI-LIST-FUNC-LIST",
+        "EX-06-UI-LIST-FUNC-INSPECT"
       ],
       "sectionContracts": [
         {
@@ -3628,10 +3612,9 @@
       "approval": "pending",
       "layoutId": "EX-07-BINDINGS-LIST-LAYOUT",
       "functionIds": [
-        "EX-07-BINDINGS-LIST-FN-01",
-        "EX-07-BINDINGS-LIST-FN-02",
-        "EX-07-BINDINGS-LIST-FN-03",
-        "EX-07-BINDINGS-LIST-FN-04"
+        "EX-07-BINDINGS-LIST-FUNC-RENDER",
+        "EX-07-BINDINGS-LIST-FUNC-LIST",
+        "EX-07-BINDINGS-LIST-FUNC-INSPECT"
       ],
       "sectionContracts": [
         {
@@ -3769,11 +3752,9 @@
       "approval": "pending",
       "layoutId": "EX-08-CHARACTER-LIST-LAYOUT",
       "functionIds": [
-        "EX-08-CHARACTER-LIST-FN-01",
-        "EX-08-CHARACTER-LIST-FN-02",
-        "EX-08-CHARACTER-LIST-FN-03",
-        "EX-08-CHARACTER-LIST-FN-04",
-        "EX-08-CHARACTER-LIST-FN-05"
+        "EX-08-CHARACTER-LIST-FUNC-RENDER",
+        "EX-08-CHARACTER-LIST-FUNC-LIST",
+        "EX-08-CHARACTER-LIST-FUNC-INSPECT"
       ],
       "sectionContracts": [
         {
@@ -3945,5 +3926,12 @@
     "uniqueRoutes": 28,
     "acceptanceStatus": "design-contract-complete-visual-review-pending",
     "routePolicy": "reservedRoutePath is a specification only; route stays null until deployed"
+  },
+  "functionIdMigration": {
+    "status": "canonical-semantic-only",
+    "migratedLegacyReferences": 77,
+    "retiredOrphanReferencesRemoved": 19,
+    "source": "design/internal/screen-master.json",
+    "rule": "only real external function contracts remain; no fabricated functions"
   }
 }
