@@ -233,3 +233,26 @@ export function releaseRegisteredDetailRegion(region){
  region.railLodBatches=[];
  return {releasedInstances:meshes};
 }
+
+/** Locate a traversable land-to-sea crossing in the actual saved L1 heightfield. */
+export function findRegisteredShoreline(plan,{stride=1,minimumWaterDepth=1.8}={}){
+ const {collider,seaLevel}=plan??{};
+ if(collider?.type!=='heightfield'||!Number.isFinite(seaLevel)||!Number.isInteger(stride)||stride<1||!Number.isFinite(minimumWaterDepth)||minimumWaterDepth<=0)throw Error('Invalid saved shoreline search');
+ const {width,depth,cellSizeMeters,originX,originZ}=collider;
+ let best=null;
+ for(let z=2;z<depth-2;z+=stride)for(let x=2;x<width-2;x+=stride){
+  const land={x:originX+x*cellSizeMeters,z:originZ+z*cellSizeMeters};
+  const landY=sampleTerrainHeight(collider,land.x,land.z);
+  if(landY===null||landY<seaLevel+.15||landY>seaLevel+1.4)continue;
+  for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){
+   const water={x:land.x+dx*cellSizeMeters*2,z:land.z+dz*cellSizeMeters*2};
+   const waterY=sampleTerrainHeight(collider,water.x,water.z);
+   if(waterY===null||waterY>seaLevel-minimumWaterDepth)continue;
+   const midpoint=sampleTerrainHeight(collider,land.x+dx*cellSizeMeters,land.z+dz*cellSizeMeters);
+   if(midpoint===null||midpoint>landY+.3)continue;
+   const candidate={land,water,landY,waterTerrainY:waterY,seaLevel,source:'registered-saved-L1',revisionId:plan.revisionId};
+   if(!best||landY<best.landY)best=candidate;
+  }
+ }
+ return best;
+}
