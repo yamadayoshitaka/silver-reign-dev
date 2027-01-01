@@ -745,12 +745,12 @@
     },
     {
       "path": "design/function-spec-catalog.json",
-      "blobSha": "2ffd547f8badeab4748169df61ff54edb6f2aec1",
+      "blobSha": "9d6c7ea1b35706037da6f7cac12f9cf699526cc6",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "GitHub recursive tree",
-      "contentLength": 144718
+      "contentLength": 140053
     },
     {
       "path": "design/generator-quality.json",
@@ -1501,12 +1501,12 @@
     },
     {
       "path": "design/internal/screen-master.json",
-      "blobSha": "46f380f94c1fae08d225fe64364a06f940135c70",
+      "blobSha": "875b71e3188ffcfb1f8891495e09521892bb9137",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "GitHub blob SHA",
-      "contentLength": 525636
+      "contentLength": 525834
     },
     {
       "path": "design/internal/data-driven-architecture.json",
@@ -1519,12 +1519,12 @@
     },
     {
       "path": "tests/screen-internal-design.test.mjs",
-      "blobSha": "41e86e55e5ed8e67c4529999b6e3bb2ec1e56f7a",
+      "blobSha": "670aff69199654af3266a2f24c0cbbcda728694d",
       "exists": true,
       "kind": "javascript",
       "references": [],
       "verifiedBy": "GitHub blob SHA",
-      "contentLength": 3416
+      "contentLength": 3759
     },
     {
       "path": "src/core/screen-registry.mjs",
@@ -4354,16 +4354,24 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/function-spec-catalog.json",
       "exists": true,
-      "blobSha": "2ffd547f8badeab4748169df61ff54edb6f2aec1",
-      "version": 1,
+      "blobSha": "9d6c7ea1b35706037da6f7cac12f9cf699526cc6",
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 144718
+        "contentLength": 140053
       },
-      "changeHistory": [],
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "2ffd547f8badeab4748169df61ff54edb6f2aec1",
+          "blobSha": "9d6c7ea1b35706037da6f7cac12f9cf699526cc6",
+          "note": "retire orphan placeholder IDs; CI pending"
+        }
+      ],
       "ciEvidence": {
         "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
         "runId": 53034704524,
@@ -8167,8 +8175,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/screen-master.json",
       "exists": true,
-      "blobSha": "46f380f94c1fae08d225fe64364a06f940135c70",
-      "version": 1,
+      "blobSha": "875b71e3188ffcfb1f8891495e09521892bb9137",
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -8176,9 +8184,17 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 525636
+        "contentLength": 525834
       },
-      "changeHistory": [],
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "46f380f94c1fae08d225fe64364a06f940135c70",
+          "blobSha": "875b71e3188ffcfb1f8891495e09521892bb9137",
+          "note": "retire orphan placeholder IDs; CI pending"
+        }
+      ],
       "ciRunId": null,
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "design-draft",
@@ -8228,8 +8244,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/screen-internal-design.test.mjs",
       "exists": true,
-      "blobSha": "41e86e55e5ed8e67c4529999b6e3bb2ec1e56f7a",
-      "version": 2,
+      "blobSha": "670aff69199654af3266a2f24c0cbbcda728694d",
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -8237,7 +8253,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3416
+        "contentLength": 3759
       },
       "changeHistory": [
         {
@@ -8246,6 +8262,13 @@
           "previousBlobSha": "8d9344fe0ca77b5b2dc479c236d941c15542b1ad",
           "blobSha": "41e86e55e5ed8e67c4529999b6e3bb2ec1e56f7a",
           "note": "Design regression tests; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "41e86e55e5ed8e67c4529999b6e3bb2ec1e56f7a",
+          "blobSha": "670aff69199654af3266a2f24c0cbbcda728694d",
+          "note": "retire orphan placeholder IDs; CI pending"
         }
       ],
       "ciRunId": null,
