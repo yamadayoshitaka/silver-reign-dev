@@ -3096,8 +3096,8 @@
         "src/core/registered-base-colliders.mjs",
         "src/core/dev2-environment-runtime.mjs"
       ],
-      "blobSha": "8bfabc4bae010f9f8a6a8b648e48aaf38e0a02ea",
-      "contentLength": 10926,
+      "blobSha": "725a3856b2edeae78d6be530acdad5a3f58ecb44",
+      "contentLength": 12197,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "1ec92f2bb0264f0121b36d4aca7ac84cde4fe384",
-      "contentLength": 207491,
+      "blobSha": "e3f7a639dd6f55601d0559d4bd6bbfc1d2060c83",
+      "contentLength": 208364,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17732,7 +17732,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/dev2-world-runtime.test.mjs",
       "exists": true,
-      "version": 6,
+      "version": 7,
       "dependencies": [
         {
           "targetId": "FILE-261",
@@ -17800,11 +17800,18 @@
           "previousBlobSha": "583be887e10076c9080d665241516c606fe43711",
           "blobSha": "8bfabc4bae010f9f8a6a8b648e48aaf38e0a02ea",
           "note": "Parallel independent group C/F: audio playback failure handling and cloud mobile-budget validation"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "8bfabc4bae010f9f8a6a8b648e48aaf38e0a02ea",
+          "blobSha": "725a3856b2edeae78d6be530acdad5a3f58ecb44",
+          "note": "Verified cloud step completion and seasonal solar/lunar weather regression"
         }
       ],
-      "blobSha": "8bfabc4bae010f9f8a6a8b648e48aaf38e0a02ea",
+      "blobSha": "725a3856b2edeae78d6be530acdad5a3f58ecb44",
       "contentMetadata": {
-        "contentLength": 10926
+        "contentLength": 12197
       }
     },
     {
@@ -18128,7 +18135,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 10,
+      "version": 11,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18203,11 +18210,18 @@
           "previousBlobSha": "171e5a36154c9619691ef89d65cf0d46a7310919",
           "blobSha": "1ec92f2bb0264f0121b36d4aca7ac84cde4fe384",
           "note": "Verified star-weather task completion and cloud instancing/drift regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "1ec92f2bb0264f0121b36d4aca7ac84cde4fe384",
+          "blobSha": "e3f7a639dd6f55601d0559d4bd6bbfc1d2060c83",
+          "note": "Verified cloud step completion and seasonal solar/lunar weather regression"
         }
       ],
-      "blobSha": "1ec92f2bb0264f0121b36d4aca7ac84cde4fe384",
+      "blobSha": "e3f7a639dd6f55601d0559d4bd6bbfc1d2060c83",
       "contentMetadata": {
-        "contentLength": 207491
+        "contentLength": 208364
       }
     },
     {
