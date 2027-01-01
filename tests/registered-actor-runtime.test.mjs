@@ -308,10 +308,10 @@ test('down/recover pose support is active only in grounded registered action sta
 });
 
 test('dynamic measured face sensor and dive input control actual submerged transition',async()=>{
- let faceHeight=1.6;
+ let faceHeight=.5;
  const {actor}=create({collider:field(-6),spawn:{x:2,z:4,footY:-.5},waterAt:()=>0,faceOffsetM:()=>faceHeight});
  let s=await frame(actor);
- assert.equal(s.measuredFaceOffsetM,1.6);
+ assert.equal(s.measuredFaceOffsetM,.5);
  assert.equal(s.swimming,true);
  assert.equal(s.submerged,false);
  faceHeight=.2;
@@ -320,10 +320,10 @@ test('dynamic measured face sensor and dive input control actual submerged trans
  assert.equal(s.diving,true);
  assert.equal(s.clipName,'dive');
  assert.equal(s.submerged,true);
- faceHeight=1.6;
+ faceHeight=.5;
  let surfaced=false;
  for(let i=0;i<60;i++){s=await frame(actor,{dive:false});if(!s.submerged){surfaced=true;break}}
  assert.ok(surfaced);
- assert.equal(s.measuredFaceOffsetM,1.6);
+ assert.equal(s.measuredFaceOffsetM,.5);
  assert.equal(s.air,30);
 });
