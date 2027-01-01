@@ -36,7 +36,7 @@ export function createRegisteredActorRuntime({
  attackQueued:0,activeAttack:null,downTimer:0,recoverTimer:0,landingTimer:0};
  if(!finite(state.footY))throw Error('Invalid foot elevation');
  let attackQueue=[],attackStage=0,deferred=false,footstepClock=0,closed=false;
- const snapshot=()=>({...state,attackQueued:attackQueue.length+(deferred?1:0)});
+ const snapshot=()=>({...state,groundPoseSupportActive:state.grounded&&!state.swimming&&state.hp>0&&['down','recover'].some(role=>state.actionId===actions.get(role)?.actionId),attackQueued:attackQueue.length+(deferred?1:0)});
  const sound=(actionId,event)=>{try{Promise.resolve(emitAudio(actionId,event)).catch(onError)}catch(e){onError(e)}};
  const face=()=>{const f=typeof faceOffsetM==='function'?faceOffsetM():faceOffsetM;if(!finite(f)||f<=0)throw Error('Invalid measured face offset');return f;};
  const soundEvent='start';
@@ -128,6 +128,7 @@ export function createRegisteredActorRuntime({
    const registeredWater=resolveRegisteredWaterDepth({collider,x:state.x,z:state.z,waterY:waterAt(state.x,state.z)});
    if(!registeredWater)throw Error('Water query outside saved L1 terrain');
    const {waterY,terrainY}=registeredWater,faceHeight=face();
+   state.measuredFaceOffsetM=faceHeight;
    // Canonical source requires actual neck/face immersion, not only water below avatar.
    if(state.hp>0)state.swimming=finite(waterY)&&shouldEnterSwimming({waterY,terrainY,avatarY:state.footY,neckHeightM:faceHeight,wasSwimming:state.swimming});
    if(state.swimming&&finite(waterY)){
