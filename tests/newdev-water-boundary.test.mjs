@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {stepWaterVitals} from '../src/core/dev2-physics/water-vitals.mjs';
+import {terrainWeatherFrame} from '../src/core/dev2-environment-runtime.mjs';
 import {stepDive} from '../src/core/dev2-physics/terrain-dive.mjs';
 import {swimFaceState,SURFACE_FACE_CLEARANCE_M} from '../src/core/dev2-physics/swim-face-clearance.mjs';
 import {shouldEnterSwimming} from '../src/core/dev2-physics/terrain-swim-transition.mjs';
@@ -38,4 +39,20 @@ test('swimming entry and buoyancy share measured face clearance',()=>{
  assert.ok(pose.y>=terrainY+0.15);
  assert.ok(SURFACE_FACE_CLEARANCE_M>0);
  assert.equal(shouldEnterSwimming({waterY,terrainY:waterY-neckHeightM-0.1,avatarY:-2,neckHeightM}),false);
+});
+
+test('resurfacing resets breath timer even for a drowned actor',()=>{
+ const state={hp:0,stamina:0,underwaterSeconds:30,air:0};
+ const result=stepWaterVitals(state,{dt:0.1,swimming:false,submerged:false,rules});
+ assert.equal(result.underwaterSeconds,0);
+ assert.equal(result.air,30);
+ assert.equal(result.hp,0);
+ assert.equal(result.drowned,false);
+});
+test('weather material classifier does not mistake lava for water',()=>{
+ const policy={snowWeatherCoverage:.7,winterCoverage:.4,roadSnowFactor:.5,roadWetnessFactor:.2,otherWetnessFactor:.8};
+ const frame={weather:'rain',season:'summer'};
+ assert.equal(terrainWeatherFrame('LAVA_FIELD',frame,policy).water,false);
+ assert.equal(terrainWeatherFrame('LAVA_FIELD',frame,policy).wetness,.8);
+ assert.equal(terrainWeatherFrame('OCEAN',frame,policy).water,true);
 });
