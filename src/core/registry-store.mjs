@@ -71,5 +71,7 @@ export function createRegistryStore(filePath){
   sharedQueues.set(key,settled);
   try{return await task}finally{if(sharedQueues.get(key)===settled)sharedQueues.delete(key)}
  }
- // Impact previews must observe a committed snapshot, never an in-flight rename.\n // The same cross-process lock used by writes prevents stale master impact reports.\n return {apply,read:()=>openRegistry(filePath),inspectUpdate:async(id,patch)=>withFileLock(key,async()=>inspectUpdate(await openRegistry(filePath),id,patch))};
+ // Impact previews must observe a committed snapshot, never an in-flight rename.
+ // The same cross-process lock used by writes prevents stale master impact reports.
+ return {apply,read:()=>openRegistry(filePath),inspectUpdate:async(id,patch)=>withFileLock(key,async()=>inspectUpdate(await openRegistry(filePath),id,patch))};
 }
