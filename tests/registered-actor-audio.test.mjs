@@ -295,3 +295,18 @@ test('changing stage BGM releases previous scene effects without interrupting th
  assert.equal(await audio.emit('ACT-DEV2-slash_down','start'),'kenney_rpg_knifeSlice');
  audio.dispose();
 });
+
+test('registered audio volume controls update active BGM and effects without restarting',async()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ const made=[];
+ const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/',audioFactory:()=>{
+  const a={play(){return Promise.resolve()},pause(){},load(){},addEventListener(){}};made.push(a);return a;
+ }});
+ await audio.start();
+ await audio.emit('ACT-DEV2-slash_down','start');
+ assert.deepEqual(audio.setVolumes({bgmVolume:.2,effectVolume:.3}),{bgmVolume:.2,effectVolume:.3});
+ assert.equal(made[0].volume,.2);assert.equal(made[1].volume,.3);
+ assert.throws(()=>audio.setVolumes({effectVolume:2}),/Invalid registered audio volume/);
+ assert.equal(made.length,2);
+ audio.dispose();
+});

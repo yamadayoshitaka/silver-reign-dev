@@ -52,6 +52,14 @@ export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new
  }
  const release=a=>{a.pause?.();a.removeAttribute?.('src');a.src='';a.load?.();};
  function stopBgm(){if(player)release(player);player=null;current=null}
+ // Master-driven runtime volume update, applied to all currently playing registered voices.
+ function setVolumes({bgmVolume=catalog.policy.bgmVolume,effectVolume=catalog.policy.effectVolume}={}){
+  if(disposed||!validVolume(bgmVolume)||!validVolume(effectVolume))throw Error('Invalid registered audio volume');
+  if(player)player.volume=bgmVolume;
+  for(const voice of voices)voice.volume=effectVolume;
+  catalog.policy={...catalog.policy,bgmVolume,effectVolume};
+  return {bgmVolume,effectVolume};
+ }
  function start(stageId=null,conditions={}){
   if(disposed)return Promise.resolve(false);
   const track=catalog.bgmForConditions({stageId,...conditions});
@@ -76,5 +84,5 @@ export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new
  }
  // Explicit scene/character transition cleanup; prevent stale effects carrying into a new stage.
  function stopEffects(){let count=0;for(const a of [...voices]){voices.delete(a);release(a);count++;}activeEffects.clear();return count;}
- return {start,emit,stopBgm,stopEffects,getState:()=>({unlocked,current,voices:voices.size,lastEffectId}),dispose(){if(disposed)return;disposed=true;stopBgm();for(const a of voices)release(a);voices.clear();activeEffects.clear();}};
+ return {start,emit,stopBgm,stopEffects,setVolumes,getState:()=>({unlocked,current,voices:voices.size,lastEffectId}),dispose(){if(disposed)return;disposed=true;stopBgm();for(const a of voices)release(a);voices.clear();activeEffects.clear();}};
 }

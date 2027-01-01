@@ -89,6 +89,20 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
   require(nonempty(baseInstanceId)&&nonempty(placementId),'invalid placement query');
   return [...(byBase.get(baseInstanceId)??[])].map(id=>rows.get(id)).filter(row=>row.placementId===placementId);
  }
+ // Replace a saved placement atomically: validate all incoming solids before removing the old ones.
+ function replacePlacement(baseInstanceId,placementId,replacements){
+  require(nonempty(baseInstanceId)&&nonempty(placementId)&&Array.isArray(replacements),'invalid placement replacement');
+  const previous=forPlacement(baseInstanceId,placementId);
+  const inserted=[];
+  try{
+   for(const row of replacements){
+    require(row?.baseInstanceId===baseInstanceId&&row?.placementId===placementId,'replacement owner mismatch');
+    inserted.push(register({...row,childIndex:JSON.stringify(['replacement',row.childIndex])}));
+   }
+  }catch(error){for(const id of inserted)removeComponent(id);throw error}
+  for(const row of previous)removeComponent(row.id);
+  return inserted;
+ }
  function nearby(x,z,radius){
   const ids=new Set();
   for(let a=Math.floor((x-radius)/size);a<=Math.floor((x+radius)/size);a++)
@@ -113,7 +127,7 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
   for(let j=0;j<n;j++){const yy=from.footY+(endY-from.footY)*(j+1)/n;if(!canMove(x+sx,z+sz,yy)){if(sx)canMove(x+sx,z,yy);if(sz)canMove(x,z+sz,yy)}}
   return {x,z,contacts:[...hits].map(id=>rows.get(id)),blocked:hits.size>0};
  }
- return {revisionId,terrain,register,removeComponent,removePlacement,clearBase,forPlacement,sweep,list:()=>[...rows.values()],forBase:id=>[...(byBase.get(id)??[])].map(k=>rows.get(k))};
+ return {revisionId,terrain,register,removeComponent,removePlacement,clearBase,forPlacement,replacePlacement,sweep,list:()=>[...rows.values()],forBase:id=>[...(byBase.get(id)??[])].map(k=>rows.get(k))};
 }
 // Three.js Y rotation maps local (x,z) to (cos*x+sin*z, -sin*x+cos*z).
 function componentTransform(r,c,unit){

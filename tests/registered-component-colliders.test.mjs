@@ -83,3 +83,18 @@ test('registered placement inspection is scoped to its own base and placement ID
  assert.equal(i.forPlacement('base-instance','neighbor').length,1);
  assert.throws(()=>i.forPlacement('','neighbor'),/invalid placement query/);
 });
+
+test('registered placement replacement rolls back invalid component and commits valid collider update',()=>{
+ const instance={...row,masterId:'registered-components-test',x:0,y:0,z:0,rotation:0,scale:1};
+ const part={componentId:'wall',materialId:'registered-wall',shape:'registered_box',halfExtentsM:[.5,1,.5],centerHeightM:1};
+ const i=build({collisionComponents:[part]},instance);
+ const original=i.forPlacement('base-instance','placement')[0];
+ const updated={...original,x:8,childIndex:1};
+ assert.throws(()=>i.replacePlacement('base-instance','placement',[updated,{...updated,componentId:'bad',radius:-1,shape:'cylinder'}]),/invalid collider dimensions/);
+ assert.equal(i.forPlacement('base-instance','placement').length,1);
+ assert.equal(i.forPlacement('base-instance','placement')[0].id,original.id);
+ const ids=i.replacePlacement('base-instance','placement',[updated]);
+ assert.equal(ids.length,1);assert.equal(i.forPlacement('base-instance','placement')[0].x,8);
+ assert.equal(i.removeComponent(original.id),false);
+ assert.throws(()=>i.replacePlacement('base-instance','placement',[{...updated,baseInstanceId:'other'}]),/replacement owner mismatch/);
+});

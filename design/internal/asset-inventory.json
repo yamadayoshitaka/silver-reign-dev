@@ -3019,8 +3019,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "a9392abad721e3f2fba6915cc5fd3e4a5623b806",
-      "contentLength": 5837,
+      "blobSha": "f950e7d8f17189852901f9cf93c48a259c36eecc",
+      "contentLength": 6351,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3048,8 +3048,8 @@
         "src/core/terrain-layer1.mjs",
         "src/core/registered-dev2-scene-plan.mjs"
       ],
-      "blobSha": "e09e528b79e8ee4c352e6e82678881b2d909a178",
-      "contentLength": 12973,
+      "blobSha": "c0b716bed91b8fb8ab0e17cc4683165bb87c41ab",
+      "contentLength": 13766,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3122,8 +3122,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "a90ace6250829af3b70c8640ee6be973f9eb404b",
-      "contentLength": 16725,
+      "blobSha": "1f6b3b85cb81bb6fb2dfa5eedfe54ffa2c40db24",
+      "contentLength": 17521,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3428,8 +3428,8 @@
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json"
       ],
-      "blobSha": "2125e7144944d8bfdc54549f8056637eb77eb743",
-      "contentLength": 6159,
+      "blobSha": "4371ffdb4d3608f4c600a04276bf4d89a01de28b",
+      "contentLength": 7326,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18319,7 +18319,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-actor-audio.mjs",
       "exists": true,
-      "version": 11,
+      "version": 12,
       "dependencies": [],
       "dependents": [
         {
@@ -18412,11 +18412,18 @@
           "previousBlobSha": "50944336eb60cfd733157934f93c8af5f304c51a",
           "blobSha": "a9392abad721e3f2fba6915cc5fd3e4a5623b806",
           "note": "Stage BGM changes release prior effect voices; collision placement inspection is scoped to registered ownership"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "a9392abad721e3f2fba6915cc5fd3e4a5623b806",
+          "blobSha": "f950e7d8f17189852901f9cf93c48a259c36eecc",
+          "note": "Atomic registered placement collider replacement and runtime audio volume updates"
         }
       ],
-      "blobSha": "a9392abad721e3f2fba6915cc5fd3e4a5623b806",
+      "blobSha": "f950e7d8f17189852901f9cf93c48a259c36eecc",
       "contentMetadata": {
-        "contentLength": 5837
+        "contentLength": 6351
       }
     },
     {
@@ -18511,7 +18518,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-base-colliders.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -18583,11 +18590,18 @@
           "previousBlobSha": "9eb7b78c5449a36513266efc37ea68d86aae521c",
           "blobSha": "e09e528b79e8ee4c352e6e82678881b2d909a178",
           "note": "Stage BGM changes release prior effect voices; collision placement inspection is scoped to registered ownership"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "e09e528b79e8ee4c352e6e82678881b2d909a178",
+          "blobSha": "c0b716bed91b8fb8ab0e17cc4683165bb87c41ab",
+          "note": "Atomic registered placement collider replacement and runtime audio volume updates"
         }
       ],
-      "blobSha": "e09e528b79e8ee4c352e6e82678881b2d909a178",
+      "blobSha": "c0b716bed91b8fb8ab0e17cc4683165bb87c41ab",
       "contentMetadata": {
-        "contentLength": 12973
+        "contentLength": 13766
       }
     },
     {
@@ -18916,7 +18930,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-audio.test.mjs",
       "exists": true,
-      "version": 17,
+      "version": 18,
       "dependencies": [
         {
           "targetId": "FILE-287",
@@ -19046,11 +19060,18 @@
           "previousBlobSha": "af4e177334161ca5b56647e574e6d37c8f50bd81",
           "blobSha": "a90ace6250829af3b70c8640ee6be973f9eb404b",
           "note": "Stage BGM changes release prior effect voices; collision placement inspection is scoped to registered ownership"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "a90ace6250829af3b70c8640ee6be973f9eb404b",
+          "blobSha": "1f6b3b85cb81bb6fb2dfa5eedfe54ffa2c40db24",
+          "note": "Atomic registered placement collider replacement and runtime audio volume updates"
         }
       ],
-      "blobSha": "a90ace6250829af3b70c8640ee6be973f9eb404b",
+      "blobSha": "1f6b3b85cb81bb6fb2dfa5eedfe54ffa2c40db24",
       "contentMetadata": {
-        "contentLength": 16725
+        "contentLength": 17521
       }
     },
     {
@@ -20743,7 +20764,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-component-colliders.test.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-289",
@@ -20787,11 +20808,18 @@
           "previousBlobSha": "9952194f9cd3beb9726adaf80409103a0a794dcb",
           "blobSha": "2125e7144944d8bfdc54549f8056637eb77eb743",
           "note": "Stage BGM changes release prior effect voices; collision placement inspection is scoped to registered ownership"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "2125e7144944d8bfdc54549f8056637eb77eb743",
+          "blobSha": "4371ffdb4d3608f4c600a04276bf4d89a01de28b",
+          "note": "Atomic registered placement collider replacement and runtime audio volume updates"
         }
       ],
-      "blobSha": "2125e7144944d8bfdc54549f8056637eb77eb743",
+      "blobSha": "4371ffdb4d3608f4c600a04276bf4d89a01de28b",
       "contentMetadata": {
-        "contentLength": 6159
+        "contentLength": 7326
       }
     },
     {
