@@ -1501,12 +1501,12 @@
     },
     {
       "path": "design/internal/screen-master.json",
-      "blobSha": "4a0bd571cd6f03e76ee36d0d53f689b19a735316",
+      "blobSha": "f72fb8863819c2e2217a9fa818f714a4503e683b",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "GitHub blob SHA",
-      "contentLength": 520400
+      "contentLength": 520592
     },
     {
       "path": "design/internal/data-driven-architecture.json",
@@ -1519,12 +1519,12 @@
     },
     {
       "path": "tests/screen-internal-design.test.mjs",
-      "blobSha": "d8bd9cda9e5ef2c05597dac20fe51c8961e03da9",
+      "blobSha": "2a34ab1e897c88a802d2b92b309493eb8d2b8c9e",
       "exists": true,
       "kind": "javascript",
       "references": [],
       "verifiedBy": "GitHub blob SHA",
-      "contentLength": 4203
+      "contentLength": 5341
     },
     {
       "path": "src/core/screen-registry.mjs",
@@ -8175,8 +8175,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/screen-master.json",
       "exists": true,
-      "blobSha": "4a0bd571cd6f03e76ee36d0d53f689b19a735316",
-      "version": 3,
+      "blobSha": "f72fb8863819c2e2217a9fa818f714a4503e683b",
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -8184,7 +8184,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 520400
+        "contentLength": 520592
       },
       "changeHistory": [
         {
@@ -8200,6 +8200,13 @@
           "previousBlobSha": "875b71e3188ffcfb1f8891495e09521892bb9137",
           "blobSha": "4a0bd571cd6f03e76ee36d0d53f689b19a735316",
           "note": "remove stale retired references and add test; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "4a0bd571cd6f03e76ee36d0d53f689b19a735316",
+          "blobSha": "f72fb8863819c2e2217a9fa818f714a4503e683b",
+          "note": "active/historical function crosswalk audit; CI pending"
         }
       ],
       "ciRunId": null,
@@ -8251,8 +8258,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/screen-internal-design.test.mjs",
       "exists": true,
-      "blobSha": "d8bd9cda9e5ef2c05597dac20fe51c8961e03da9",
-      "version": 4,
+      "blobSha": "2a34ab1e897c88a802d2b92b309493eb8d2b8c9e",
+      "version": 5,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -8260,7 +8267,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4203
+        "contentLength": 5341
       },
       "changeHistory": [
         {
@@ -8283,6 +8290,13 @@
           "previousBlobSha": "670aff69199654af3266a2f24c0cbbcda728694d",
           "blobSha": "d8bd9cda9e5ef2c05597dac20fe51c8961e03da9",
           "note": "remove stale retired references and add test; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "d8bd9cda9e5ef2c05597dac20fe51c8961e03da9",
+          "blobSha": "2a34ab1e897c88a802d2b92b309493eb8d2b8c9e",
+          "note": "active/historical function crosswalk audit; CI pending"
         }
       ],
       "ciRunId": null,
