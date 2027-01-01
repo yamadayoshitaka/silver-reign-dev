@@ -47,3 +47,30 @@ export function createBrowserRegistryStore({storage,key="silver-reign-registry-v
  async function importSnapshot(json){const state=importRegistrySnapshot(json);write(state);return state}
  return {read:async()=>read(),apply,exportSnapshot,importSnapshot,exportSharedOperations,acknowledgeSharedOperations,readPendingSharedOperations:async()=>structuredClone(pending())};
 }
+
+// INF-03: verify receipt against the actual public development branch and committed inventory.
+export async function verifySharedRegistryReceipt({remoteReceipt,expectedOperations,fetchImpl=globalThis.fetch,cryptoImpl=globalThis.crypto}){
+ if(!remoteReceipt||!Array.isArray(expectedOperations)||!expectedOperations.length||typeof fetchImpl!=="function"||!cryptoImpl?.subtle)return false;
+ const {commitSha,inventorySha256,operationCount}=remoteReceipt;
+ if(!/^[a-f0-9]{40}$/.test(commitSha??"")||!/^[a-f0-9]{64}$/.test(inventorySha256??"")||operationCount!==expectedOperations.length)return false;
+ const base="https://api.github.com/repos/yamadayoshitaka/silver-reign-dev",headers={Accept:"application/vnd.github+json"};
+ try{
+  const branch=await fetchImpl(base+"/branches/dev-walk3d",{headers,cache:"no-store"});
+  if(!branch.ok||(await branch.json()).commit?.sha!==commitSha)return false;
+  const file=await fetchImpl(base+"/contents/design/internal/asset-inventory.json?ref="+commitSha,{headers,cache:"no-store"});
+  if(!file.ok)return false;
+  const response=await file.json();
+  if(response.encoding!=="base64"||typeof response.content!=="string")return false;
+  const bytes=Uint8Array.from(atob(response.content.replace(/\\s/g,"")),c=>c.charCodeAt(0));
+  const digest=Array.from(new Uint8Array(await cryptoImpl.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
+  if(digest!==inventorySha256)return false;
+  const inventory=JSON.parse(new TextDecoder().decode(bytes));
+  return expectedOperations.every(op=>{
+   const id=op.type==="create"?op.record?.id:op.id;
+   const record=inventory.records?.find(x=>x.assetId===id);
+   if(op.type==="delete")return record?.lifecycleStatus==="deleted";
+   if(op.type==="create")return record?.assetId===id&&record.repository==="yamadayoshitaka/silver-reign-dev";
+   return op.type==="update"&&Number.isInteger(op.expectedVersion)&&record?.version>op.expectedVersion;
+  });
+ }catch{return false}
+}

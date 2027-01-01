@@ -525,7 +525,7 @@
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
-      "blobSha": "f5332901217292a5abda517452c51b44490ff5f4",
+      "blobSha": "38420b9c37c0181d34e2fd4d16d90cf7209c4d5d",
       "exists": true,
       "kind": "code",
       "references": [
@@ -533,11 +533,11 @@
         "src/ui/registry-transfer.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4679
+      "contentLength": 6648
     },
     {
       "path": "prototype/data-driven/registry.html",
-      "blobSha": "ace707189ffe15f7d91fba06d91234090dcfae0b",
+      "blobSha": "e5abc95277e427f2217da43313434c5171f1de8f",
       "exists": true,
       "kind": "ui",
       "references": [
@@ -545,7 +545,7 @@
         "src/ui/registry-management-page.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1546
+      "contentLength": 1782
     },
     {
       "path": "tests/browser-registry-store.test.mjs",
@@ -5728,8 +5728,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/browser-registry-store.mjs",
       "exists": true,
-      "blobSha": "f5332901217292a5abda517452c51b44490ff5f4",
-      "version": 14,
+      "blobSha": "38420b9c37c0181d34e2fd4d16d90cf7209c4d5d",
+      "version": 15,
       "dependencies": [
         {
           "targetId": "FILE-009",
@@ -5765,7 +5765,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4679
+        "contentLength": 6648
       },
       "changeHistory": [
         {
@@ -5858,6 +5858,13 @@
           "previousBlobSha": "b80bea1939f1c53132890e74b9857748b8321ffb",
           "blobSha": "f5332901217292a5abda517452c51b44490ff5f4",
           "note": "Require independently verified remote receipt before clearing pending CRUD operations"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "f5332901217292a5abda517452c51b44490ff5f4",
+          "blobSha": "38420b9c37c0181d34e2fd4d16d90cf7209c4d5d",
+          "note": "Wire browser acknowledgement to authenticated remote commit and SHA-256 inventory verification"
         }
       ],
       "ciEvidence": {
@@ -5874,8 +5881,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "prototype/data-driven/registry.html",
       "exists": true,
-      "blobSha": "ace707189ffe15f7d91fba06d91234090dcfae0b",
-      "version": 1,
+      "blobSha": "e5abc95277e427f2217da43313434c5171f1de8f",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-047",
@@ -5901,9 +5908,17 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1546
+        "contentLength": 1782
       },
-      "changeHistory": [],
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "ace707189ffe15f7d91fba06d91234090dcfae0b",
+          "blobSha": "e5abc95277e427f2217da43313434c5171f1de8f",
+          "note": "Wire browser acknowledgement to authenticated remote commit and SHA-256 inventory verification"
+        }
+      ],
       "ciEvidence": {
         "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
         "runId": 53034704524,

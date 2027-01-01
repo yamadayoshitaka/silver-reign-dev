@@ -2,8 +2,8 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SILVER REIGN マスタ管理</title><style>body{font:16px system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;background:#111827;color:#f3f4f6}section,div{margin:.6rem 0}label{display:block;margin:.5rem 0}input,textarea,select,button{font:inherit;padding:.4rem;margin:.25rem;background:#fff;color:#111}button{cursor:pointer}#error{color:#fca5a5}</style></head>
 <body><h1>マスタ管理</h1><p>登録内容はこのブラウザのローカルストレージに保存されます。GitHubや共有データは変更されません。</p><p id="error" role="alert"></p><main id="registry"></main>
 <script type="module">
-import {createBrowserRegistryStore} from "../../src/ui/browser-registry-store.mjs";
+import {createBrowserRegistryStore,verifySharedRegistryReceipt} from "../../src/ui/browser-registry-store.mjs";
 import {mountRegistryManagementPage} from "../../src/ui/registry-management-page.mjs";
 const schema={type:"object",required:["id","kind"],properties:{id:{type:"string",title:"マスタID"},kind:{type:"string",title:"種別",enum:["geometry","material","texture","audio","object","terrain","assembly","stage-instance","assembly-part","action","motion"]},name:{type:"string",title:"名前"},assetPath:{type:"string",title:"実ファイルパス"},qualityStatus:{type:"string",title:"品質状態"},references:{type:"array",title:"参照ID一覧"},protected:{type:"boolean",title:"保護対象"}}};
-try{await mountRegistryManagementPage({document,container:document.getElementById("registry"),schema,store:createBrowserRegistryStore({storage:localStorage})})}catch(error){document.getElementById("error").textContent=error.message}
+try{await mountRegistryManagementPage({document,container:document.getElementById("registry"),schema,store:createBrowserRegistryStore({storage:localStorage,verifyRemoteReceipt:verifySharedRegistryReceipt})})}catch(error){document.getElementById("error").textContent=error.message}
 </script></body></html>
