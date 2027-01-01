@@ -2275,6 +2275,42 @@
       ],
       "verifiedBy": "local exact Git blob hash",
       "contentLength": 3697
+    },
+    {
+      "path": "design/character-management-registry.json",
+      "blobSha": "90d1e6702ea22c3e02826d0bac3f80978e0cd813",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1455
+    },
+    {
+      "path": "scripts/blender-p245-neck-merge.py",
+      "blobSha": "0119fc52aad3e8b0c17315845ce6a8664e5ddc5c",
+      "exists": true,
+      "kind": "program",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 4415
+    },
+    {
+      "path": "src/core/erindor-master-adoption-gate.mjs",
+      "blobSha": "7fcca9c817668425f38f18e5b4fbd5a7ffa7be3f",
+      "exists": true,
+      "kind": "code",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 2426
+    },
+    {
+      "path": "tests/erindor-master-adoption-gate.test.mjs",
+      "blobSha": "8923e4a14f2a9bc55951e19f6fd20bd66ccf57b6",
+      "exists": true,
+      "kind": "test",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file",
+      "contentLength": 1730
     }
   ],
   "notVerified": [
@@ -12400,6 +12436,102 @@
       "blobSha": "c84969cddfdab0af28774094ca102b9c415f97ba",
       "contentMetadata": {
         "contentLength": 3697
+      }
+    },
+    {
+      "assetId": "FILE-210",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/character-management-registry.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "90d1e6702ea22c3e02826d0bac3f80978e0cd813",
+          "note": "Register existing tracked file for DD-01 coverage"
+        }
+      ],
+      "blobSha": "90d1e6702ea22c3e02826d0bac3f80978e0cd813",
+      "contentMetadata": {
+        "contentLength": 1455
+      }
+    },
+    {
+      "assetId": "FILE-211",
+      "kind": "program",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "scripts/blender-p245-neck-merge.py",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "0119fc52aad3e8b0c17315845ce6a8664e5ddc5c",
+          "note": "Register existing tracked file for DD-01 coverage"
+        }
+      ],
+      "blobSha": "0119fc52aad3e8b0c17315845ce6a8664e5ddc5c",
+      "contentMetadata": {
+        "contentLength": 4415
+      }
+    },
+    {
+      "assetId": "FILE-212",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/core/erindor-master-adoption-gate.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "7fcca9c817668425f38f18e5b4fbd5a7ffa7be3f",
+          "note": "Register existing tracked file for DD-01 coverage"
+        }
+      ],
+      "blobSha": "7fcca9c817668425f38f18e5b4fbd5a7ffa7be3f",
+      "contentMetadata": {
+        "contentLength": 2426
+      }
+    },
+    {
+      "assetId": "FILE-213",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/erindor-master-adoption-gate.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "8923e4a14f2a9bc55951e19f6fd20bd66ccf57b6",
+          "note": "Register existing tracked file for DD-01 coverage"
+        }
+      ],
+      "blobSha": "8923e4a14f2a9bc55951e19f6fd20bd66ccf57b6",
+      "contentMetadata": {
+        "contentLength": 1730
       }
     }
   ]
