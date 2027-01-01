@@ -243,3 +243,5 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 - Shared CRUD management UI now exposes explicit per-asset metadata JSON for browser-to-inventory export, validates object shape, and clears stale preview on invalid input. Export is not a remote write; INF-03 remains open.
 
 - Shared browser draft metadata is now allowlisted to repository/path/dependency fields, rejects absolute/traversal paths and non-string dependency IDs, and cannot override the source master identity or kind. Regression tests cover rejected metadata. This is a guard, not proof of authenticated remote persistence.
+
+- Integration regression now feeds an actual browser-store shared draft (explicit asset metadata and remote approval) into the real inventory persistence CLI against an isolated inventory. It verifies persisted ID/path, duplicate replay rollback and the unchanged pending browser journal. Authenticated GitHub remote commit remains a separate acceptance gate.

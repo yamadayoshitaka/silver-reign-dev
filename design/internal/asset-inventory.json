@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "94692710c05110d64a303e9d09639a5915233894",
-      "contentLength": 36859,
+      "blobSha": "752d8d0493226a6b12bb7c567fe9db18a593d56a",
+      "contentLength": 37220,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3235,8 +3235,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "b78642d5546f878a9dcf7f2fe101b5a20e795bc3",
-      "contentLength": 7914,
+      "blobSha": "767377c3c85aefc909e552986a35c1163cc123b6",
+      "contentLength": 9631,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -16171,7 +16171,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 68,
+      "version": 69,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16652,11 +16652,18 @@
           "previousBlobSha": "6d56b9014c0c2af7ddf705d58c0f492e1a12df57",
           "blobSha": "94692710c05110d64a303e9d09639a5915233894",
           "note": "Reject unsafe browser shared asset metadata"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "94692710c05110d64a303e9d09639a5915233894",
+          "blobSha": "752d8d0493226a6b12bb7c567fe9db18a593d56a",
+          "note": "Browser-to-CLI persisted shared CRUD integration regression"
         }
       ],
-      "blobSha": "94692710c05110d64a303e9d09639a5915233894",
+      "blobSha": "752d8d0493226a6b12bb7c567fe9db18a593d56a",
       "contentMetadata": {
-        "contentLength": 36859
+        "contentLength": 37220
       }
     },
     {
@@ -18171,7 +18178,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/inventory-persistence.test.mjs",
       "exists": true,
-      "version": 7,
+      "version": 8,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18225,11 +18232,18 @@
           "previousBlobSha": "4f35bf5aeec912138f617a4660e037f335fe43ed",
           "blobSha": "b78642d5546f878a9dcf7f2fe101b5a20e795bc3",
           "note": "Require shared delete approval and asset revision"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "b78642d5546f878a9dcf7f2fe101b5a20e795bc3",
+          "blobSha": "767377c3c85aefc909e552986a35c1163cc123b6",
+          "note": "Browser-to-CLI persisted shared CRUD integration regression"
         }
       ],
-      "blobSha": "b78642d5546f878a9dcf7f2fe101b5a20e795bc3",
+      "blobSha": "767377c3c85aefc909e552986a35c1163cc123b6",
       "contentMetadata": {
-        "contentLength": 7914
+        "contentLength": 9631
       }
     },
     {

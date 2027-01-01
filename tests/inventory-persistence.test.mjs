@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 const script=new URL('../scripts/apply-inventory-mutations.mjs',import.meta.url).pathname;
+import {createBrowserRegistryStore} from '../src/ui/browser-registry-store.mjs';
 const rec=id=>({assetId:id,kind:'json',repository:'test/repo',path:id+'.json',exists:false,dependencies:[],dependents:[],externalDesignIds:[],lifecycleStatus:'draft',version:1});
 test('batch persistence dry run, atomic write, duplicate rollback and exclusive lock',async()=>{
  const dir=await mkdtemp(join(tmpdir(),'registry-test-'));
@@ -101,5 +102,26 @@ test('shared draft delete requires explicit approval and matching version',async
   draft.confirmDestructive=true;draft.operations[0].expectedVersion=2;await writeFile(request,JSON.stringify(draft));assert.throws(run);
   draft.operations[0].expectedVersion=1;await writeFile(request,JSON.stringify(draft));assert.match(run(),/"saved": true/);
   assert.equal(JSON.parse(await readFile(registry,'utf8')).records[0].lifecycleStatus,'deleted');
+ }finally{await rm(dir,{recursive:true,force:true})}
+});
+
+test('browser shared draft export persists through the real inventory CLI and rejects duplicate replay',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'browser-to-inventory-'));
+ const registry=join(dir,'inventory.json'),request=join(dir,'request.json');
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const browser=createBrowserRegistryStore({storage,key:'integrated'});
+ const env={...process.env,NODE_ENV:'test',INVENTORY_TEST_FILE:registry,INVENTORY_MUTATION_DRY_RUN:'0'};
+ try{
+  await writeFile(registry,JSON.stringify({schemaVersion:1,records:[]}));
+  await browser.apply({type:'create',record:{id:'MAT-INTEGRATED',kind:'material',references:[]}});
+  const assetMetadata={'MAT-INTEGRATED':{repository:'yamadayoshitaka/silver-reign-dev',path:'assets/MAT-INTEGRATED.json',dependencies:[],dependents:[],externalDesignIds:[]}};
+  const draft=await browser.exportSharedOperations({assetMetadata,confirmRemoteCommit:true});
+  await writeFile(request,draft);
+  assert.match(execFileSync(process.execPath,[script,request],{env,encoding:'utf8'}),/"saved": true/);
+  const saved=JSON.parse(await readFile(registry,'utf8'));
+  assert.equal(saved.records.length,1);assert.equal(saved.records[0].assetId,'MAT-INTEGRATED');assert.equal(saved.records[0].path,'assets/MAT-INTEGRATED.json');
+  assert.throws(()=>execFileSync(process.execPath,[script,request],{env,stdio:'pipe'}));
+  assert.deepEqual(JSON.parse(await readFile(registry,'utf8')),saved);
+  assert.equal(JSON.parse(await browser.exportSharedOperations()).operations.length,1);
  }finally{await rm(dir,{recursive:true,force:true})}
 });
