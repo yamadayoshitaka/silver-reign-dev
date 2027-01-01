@@ -49,7 +49,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-00-MENU-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-00-MENU-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-00-MENU-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-00-MENU-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-00-MENU-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-00-MENU-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-00-MENU-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-00-MENU-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-01-WORLD-LIST",
@@ -153,7 +194,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-01-WORLD-LIST-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-01-WORLD-LIST-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-01-WORLD-LIST-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-01-WORLD-LIST-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-01-WORLD-LIST-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-01-WORLD-LIST-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-01-WORLD-LIST-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-01-WORLD-LIST-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-01-WORLD-DETAIL",
@@ -259,7 +341,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-01-WORLD-DETAIL-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-01-WORLD-DETAIL-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-01-WORLD-DETAIL-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-01-WORLD-DETAIL-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-01-WORLD-DETAIL-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-01-WORLD-DETAIL-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-01-WORLD-DETAIL-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-01-WORLD-DETAIL-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-01-WORLD-EDIT",
@@ -421,7 +544,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-01-WORLD-EDIT-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-01-WORLD-EDIT-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-01-WORLD-EDIT-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-01-WORLD-EDIT-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-01-WORLD-EDIT-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-01-WORLD-EDIT-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-01-WORLD-EDIT-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-01-WORLD-EDIT-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-01-CONTINENT-LIST",
@@ -525,7 +689,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-01-CONTINENT-LIST-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-01-CONTINENT-LIST-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-01-CONTINENT-LIST-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-01-CONTINENT-LIST-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-01-CONTINENT-LIST-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-01-CONTINENT-LIST-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-01-CONTINENT-LIST-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-01-CONTINENT-LIST-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-01-CONTINENT-DETAIL",
@@ -631,7 +836,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-01-CONTINENT-DETAIL-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-01-CONTINENT-DETAIL-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-01-CONTINENT-DETAIL-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-01-CONTINENT-DETAIL-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-01-CONTINENT-DETAIL-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-01-CONTINENT-DETAIL-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-01-CONTINENT-DETAIL-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-01-CONTINENT-DETAIL-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-01-CONTINENT-EDIT",
@@ -793,7 +1039,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-01-CONTINENT-EDIT-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-01-CONTINENT-EDIT-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-01-CONTINENT-EDIT-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-01-CONTINENT-EDIT-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-01-CONTINENT-EDIT-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-01-CONTINENT-EDIT-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-01-CONTINENT-EDIT-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-01-CONTINENT-EDIT-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-01-STAGE-LIST",
@@ -897,7 +1184,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-01-STAGE-LIST-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-01-STAGE-LIST-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-01-STAGE-LIST-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-01-STAGE-LIST-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-01-STAGE-LIST-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-01-STAGE-LIST-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-01-STAGE-LIST-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-01-STAGE-LIST-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-01-STAGE-DETAIL",
@@ -1003,7 +1331,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-01-STAGE-DETAIL-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-01-STAGE-DETAIL-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-01-STAGE-DETAIL-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-01-STAGE-DETAIL-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-01-STAGE-DETAIL-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-01-STAGE-DETAIL-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-01-STAGE-DETAIL-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-01-STAGE-DETAIL-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-01-STAGE-EDIT",
@@ -1257,7 +1626,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-01-STAGE-EDIT-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-01-STAGE-EDIT-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-01-STAGE-EDIT-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-01-STAGE-EDIT-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-01-STAGE-EDIT-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-01-STAGE-EDIT-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-01-MAP2D-EDIT",
@@ -1428,7 +1838,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-01-MAP2D-EDIT-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-01-MAP2D-EDIT-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-01-MAP2D-EDIT-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-01-MAP2D-EDIT-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-01-MAP2D-EDIT-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-01-MAP2D-EDIT-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-01-MAP2D-EDIT-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-01-MAP2D-EDIT-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-01-MAP3D-PREVIEW",
@@ -1536,7 +1987,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-01-MAP3D-PREVIEW-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-01-MAP3D-PREVIEW-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-01-MAP3D-PREVIEW-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-01-MAP3D-PREVIEW-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-01-MAP3D-PREVIEW-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-01-MAP3D-PREVIEW-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-01-MAP3D-PREVIEW-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-01-MAP3D-PREVIEW-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-02-OBJECT-LIST",
@@ -1671,7 +2163,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-02-OBJECT-LIST-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-02-OBJECT-LIST-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-02-OBJECT-LIST-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-02-OBJECT-LIST-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-02-OBJECT-LIST-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-02-OBJECT-LIST-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-02-OBJECT-LIST-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-02-OBJECT-LIST-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-02-OBJECT-DETAIL",
@@ -1781,7 +2314,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-02-OBJECT-DETAIL-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-02-OBJECT-DETAIL-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-02-OBJECT-DETAIL-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-02-OBJECT-DETAIL-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-02-OBJECT-DETAIL-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-02-OBJECT-DETAIL-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-02-OBJECT-DETAIL-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-02-OBJECT-DETAIL-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-02-OBJECT-EDIT",
@@ -1917,7 +2491,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-02-OBJECT-EDIT-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-02-OBJECT-EDIT-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-02-OBJECT-EDIT-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-02-OBJECT-EDIT-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-02-OBJECT-EDIT-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-02-OBJECT-EDIT-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-02-OBJECT-EDIT-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-02-OBJECT-EDIT-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-02-PARTS",
@@ -2021,7 +2636,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-02-PARTS-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-02-PARTS-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-02-PARTS-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-02-PARTS-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-02-PARTS-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-02-PARTS-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-02-PARTS-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-02-PARTS-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-03-BUILDING-LIST",
@@ -2066,7 +2722,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-03-BUILDING-LIST-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-03-BUILDING-LIST-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-03-BUILDING-LIST-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-03-BUILDING-LIST-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-03-BUILDING-LIST-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-03-BUILDING-LIST-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-03-BUILDING-LIST-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-03-BUILDING-LIST-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-03-BUILDING-EDIT",
@@ -2144,7 +2841,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-03-BUILDING-EDIT-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-03-BUILDING-EDIT-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-03-BUILDING-EDIT-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-03-BUILDING-EDIT-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-03-BUILDING-EDIT-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-03-BUILDING-EDIT-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-03-BUILDING-EDIT-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-03-BUILDING-EDIT-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-03-ASSY-EDIT",
@@ -2251,7 +2989,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-03-ASSY-EDIT-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-03-ASSY-EDIT-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-03-ASSY-EDIT-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-03-ASSY-EDIT-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-03-ASSY-EDIT-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-03-ASSY-EDIT-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-03-ASSY-EDIT-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-03-ASSY-EDIT-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-04-AUDIO-LIST",
@@ -2327,7 +3106,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-04-AUDIO-LIST-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-04-AUDIO-LIST-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-04-AUDIO-LIST-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-04-AUDIO-LIST-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-04-AUDIO-LIST-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-04-AUDIO-LIST-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-04-AUDIO-LIST-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-04-AUDIO-LIST-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-04-AUDIO-DETAIL",
@@ -2403,7 +3223,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-04-AUDIO-DETAIL-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-04-AUDIO-DETAIL-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-04-AUDIO-DETAIL-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-04-AUDIO-DETAIL-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-04-AUDIO-DETAIL-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-04-AUDIO-DETAIL-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-04-AUDIO-DETAIL-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-04-AUDIO-DETAIL-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-04-AUDIO-BIND",
@@ -2479,7 +3340,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-04-AUDIO-BIND-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-04-AUDIO-BIND-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-04-AUDIO-BIND-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-04-AUDIO-BIND-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-04-AUDIO-BIND-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-04-AUDIO-BIND-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-04-AUDIO-BIND-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-04-AUDIO-BIND-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-05-GENERATOR",
@@ -2557,7 +3459,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-05-GENERATOR-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-05-GENERATOR-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-05-GENERATOR-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-05-GENERATOR-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-05-GENERATOR-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-05-GENERATOR-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-05-GENERATOR-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-05-GENERATOR-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-05-JOBS",
@@ -2634,7 +3577,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-05-JOBS-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-05-JOBS-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-05-JOBS-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-05-JOBS-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-05-JOBS-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-05-JOBS-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-05-JOBS-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-05-JOBS-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-05-QUALITY",
@@ -2738,7 +3722,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-05-QUALITY-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-05-QUALITY-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-05-QUALITY-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-05-QUALITY-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-05-QUALITY-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-05-QUALITY-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-05-QUALITY-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-05-QUALITY-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-06-UI-LIST",
@@ -2834,7 +3859,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-06-UI-LIST-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-06-UI-LIST-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-06-UI-LIST-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-06-UI-LIST-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-06-UI-LIST-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-06-UI-LIST-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-06-UI-LIST-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-06-UI-LIST-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-07-BINDINGS-LIST",
@@ -2930,7 +3996,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-07-BINDINGS-LIST-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-07-BINDINGS-LIST-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-07-BINDINGS-LIST-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-07-BINDINGS-LIST-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-07-BINDINGS-LIST-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-07-BINDINGS-LIST-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-07-BINDINGS-LIST-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-07-BINDINGS-LIST-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     },
     {
       "screenId": "EX-08-CHARACTER-LIST",
@@ -3026,7 +4133,48 @@
           ],
           "implementationStatus": "not-implemented"
         }
-      ]
+      ],
+      "validationContract": {
+        "status": "proposed-design",
+        "rules": [
+          {
+            "id": "EX-08-CHARACTER-LIST-VAL-REQUIRED",
+            "when": "submit",
+            "check": "required fields present and schema types valid",
+            "onFailure": "field-error-no-save"
+          },
+          {
+            "id": "EX-08-CHARACTER-LIST-VAL-REFERENCE",
+            "when": "save-or-delete",
+            "check": "all referenced master, instance and program IDs exist and permitted",
+            "onFailure": "reject-with-reference-details"
+          },
+          {
+            "id": "EX-08-CHARACTER-LIST-VAL-REVISION",
+            "when": "update-or-delete",
+            "check": "expected revision equals stored revision",
+            "onFailure": "conflict-no-overwrite"
+          },
+          {
+            "id": "EX-08-CHARACTER-LIST-VAL-ENVIRONMENT",
+            "when": "publish",
+            "check": "test acceptance and explicit approval completed",
+            "onFailure": "publication-blocked"
+          }
+        ],
+        "confirmation": {
+          "delete": "show impacted dependent IDs and require explicit confirmation",
+          "publish": "show target environment, changed IDs and version before confirmation",
+          "unsavedNavigation": "prompt save discard or cancel"
+        },
+        "errorStates": {
+          "invalidInput": "EX-08-CHARACTER-LIST-SPEC-ERR-INVALID-INPUT",
+          "unavailable": "EX-08-CHARACTER-LIST-SPEC-ERR-UNAVAILABLE",
+          "referenceConflict": "EX-08-CHARACTER-LIST-ERR-REFERENCE-CONFLICT",
+          "revisionConflict": "EX-08-CHARACTER-LIST-ERR-REVISION-CONFLICT"
+        },
+        "runtimeStatus": "not-implemented"
+      }
     }
   ],
   "rules": [
@@ -3170,5 +4318,15 @@
     ],
     "acceptanceGate": "zero missing mappings with reviewed semantics; ordinal-only mapping not accepted",
     "status": "blocked-pending-external-function-specification"
+  },
+  "validationCoverage": {
+    "screens": 28,
+    "ruleCount": 112,
+    "confirmationActions": [
+      "delete",
+      "publish",
+      "unsaved-navigation"
+    ],
+    "status": "design-contract-only-runtime-validation-pending"
   }
 }
