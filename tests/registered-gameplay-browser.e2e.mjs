@@ -27,6 +27,7 @@ try{
  assert.ok((await get()).bgmId);
  const select=p.locator('[data-ui-master-id="UI-GAME-SPEED-MODE"]');await select.selectOption('horse');await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.speedMode==='horse');
  await attack.click();await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.actionId==='ACT-DEV2-slash_down',null,{timeout:30000});
+ await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.lastEffectId==='kenney_rpg_knifeSlice',null,{timeout:30000});
  await p.screenshot({path:'registered-gameplay.png'});
  const before=await get(),canvas=await box.locator('canvas').first().boundingBox();
  await p.mouse.move(canvas.x+canvas.width*.72,canvas.y+canvas.height*.25);await p.mouse.down();await p.mouse.move(canvas.x+canvas.width*.9,canvas.y+canvas.height*.25,{steps:4});await p.mouse.up();

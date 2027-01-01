@@ -96,7 +96,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
   // Render first frame before declaring success; canvas must be actually mounted.
   if(!container.isConnected){v.dispose();return}
   v.renderer.render(scene,camera);
-  Object.assign(container.dataset,{sceneReady:'true',revisionId:plan.revisionId,bases:String(plan.counts.bases),surfaces:String(plan.counts.surfaces),roads:String(plan.counts.roads),layer3:String(plan.counts.layer3),vegetationInstances:String(detail.count),railInstances:String(railCount),budgetSkipped:String(detail.skipped),triangles:String(v.renderer.info.render.triangles)});
+  Object.assign(container.dataset,{sceneReady:'true',drawCalls:String(v.renderer.info.render.calls),revisionId:plan.revisionId,bases:String(plan.counts.bases),surfaces:String(plan.counts.surfaces),roads:String(plan.counts.roads),layer3:String(plan.counts.layer3),vegetationInstances:String(detail.count),railInstances:String(railCount),budgetSkipped:String(detail.skipped),triangles:String(v.renderer.info.render.triangles)});
   const env=gameplay?mountDev2Environment({THREE,scene,camera,container,master:gameplay.environmentMaster,profile:worldProfile.environment,terrainMaterials:matCache,ambient:v.ambient,sun:v.sun}):null;
   if(env){v.environment=env;v.cleanup.push(()=>env.dispose())}
   let player=null;

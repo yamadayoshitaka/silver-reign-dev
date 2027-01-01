@@ -19,3 +19,8 @@ Existing common CRUD projection now exposes UI/event/program/action/motion/audio
 
 ## Evidence
 Local focused unit tests cover event geometry, registered skeletal adapter, actor state/attack/audio, source weather and collision. Local Blender model generation/structural test evidence is separate from CI. Branch-level CI and full browser validation determine quality gate; not all 150 checks are passed at initial commit. Ledger: `new-dev-batch-ledger.json` (45 items / 150 explicit acceptance checks). Keep CI run IDs and actual saved model hash after execution. No deployment job is present in this change.
+
+### First CI and durable asset
+- Implementation `d17d8dafc3f34ed42c861367f8669e7939405713`; core run 53116137450 successful: 171/171, inventory and full-world cache with 37,407 solid components. 30-screen, L1 browser and Android build runs 53116137434, 53116137487, 53116137451 successful.
+- P245 run 53116137432 passed exact structural and isolated browser/mobile test steps; saved `022d6c62618651ef50f4a9dbef152b3b78ac7e68`, model 38,715,188 bytes / SHA256 6681670bb1d59cd342e0e8ab5422fee5d0dd949655a61fc6f89ad2e1a7faed22; 334,602 triangles and 435 draw calls standalone. 71 clips, 960 neck vertices, 192 exact source-rim contacts, drift <0.0005m verified. No physical Pixel acceptance or welded topology claim.
+- Integrated gate failed due scene-ready flag preceding draw-call attribute. Fix publishes the first rendered call count atomically, includes measured head bone water sensor and one pending audio-start promise, and adds exact browser effect-playback evidence. Reuse prior verified merged bytes only if SHA and generation input Git diff pass; no rebuild on unrelated runtime changes.

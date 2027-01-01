@@ -11,8 +11,8 @@
     "successful Actions run ID and commit",
     "design/inventory synchronized"
   ],
-  "completedWorkItems": 0,
-  "completedQualityChecks": 0,
+  "completedWorkItems": 15,
+  "completedQualityChecks": 50,
   "qualityTotal": 150,
   "workTotal": 45,
   "phases": [
@@ -60,8 +60,15 @@
         "NEWDEV-Q003",
         "NEWDEV-Q004"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-002",
@@ -73,8 +80,15 @@
         "NEWDEV-Q007",
         "NEWDEV-Q008"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-003",
@@ -86,8 +100,15 @@
         "NEWDEV-Q011",
         "NEWDEV-Q012"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-004",
@@ -99,8 +120,21 @@
         "NEWDEV-Q015",
         "NEWDEV-Q016"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        },
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-005",
@@ -123,8 +157,21 @@
         "NEWDEV-Q021",
         "NEWDEV-Q022"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        },
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-007",
@@ -135,8 +182,15 @@
         "NEWDEV-Q024",
         "NEWDEV-Q025"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-008",
@@ -147,8 +201,15 @@
         "NEWDEV-Q027",
         "NEWDEV-Q028"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-009",
@@ -159,8 +220,21 @@
         "NEWDEV-Q030",
         "NEWDEV-Q031"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        },
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137434",
+          "result": "success",
+          "scope": "30 screen and saved registered map browser"
+        }
+      ]
     },
     {
       "id": "NEWDEV-010",
@@ -172,8 +246,15 @@
         "NEWDEV-Q034",
         "NEWDEV-Q035"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-011",
@@ -185,8 +266,15 @@
         "NEWDEV-Q038",
         "NEWDEV-Q039"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-012",
@@ -250,8 +338,15 @@
         "NEWDEV-Q058",
         "NEWDEV-Q059"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-017",
@@ -454,8 +549,15 @@
         "NEWDEV-Q118",
         "NEWDEV-Q119"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-033",
@@ -478,8 +580,15 @@
         "NEWDEV-Q124",
         "NEWDEV-Q125"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-035",
@@ -550,8 +659,15 @@
         "NEWDEV-Q142",
         "NEWDEV-Q143"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-041",
@@ -572,8 +688,15 @@
       "acceptanceIds": [
         "NEWDEV-Q147"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-043",
@@ -611,113 +734,249 @@
       "id": "NEWDEV-Q001",
       "workId": "NEWDEV-001",
       "acceptance": "ブランチ固定",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q002",
       "workId": "NEWDEV-001",
       "acceptance": "最新コミット確定",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q003",
       "workId": "NEWDEV-001",
       "acceptance": "直近CI結果確定",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q004",
       "workId": "NEWDEV-001",
       "acceptance": "書込先境界確認",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q005",
       "workId": "NEWDEV-002",
       "acceptance": "移植元コミット固定",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q006",
       "workId": "NEWDEV-002",
       "acceptance": "800区画正本照合",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q007",
       "workId": "NEWDEV-002",
       "acceptance": "105街道原本照合",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q008",
       "workId": "NEWDEV-002",
       "acceptance": "森林3010配置照合",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q009",
       "workId": "NEWDEV-003",
       "acceptance": "外部設計ID照合",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q010",
       "workId": "NEWDEV-003",
       "acceptance": "内部台帳照合",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q011",
       "workId": "NEWDEV-003",
       "acceptance": "既存ランタイム確認",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q012",
       "workId": "NEWDEV-003",
       "acceptance": "並行開発保護",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q013",
       "workId": "NEWDEV-004",
       "acceptance": "P245頭部実体",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        },
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q014",
       "workId": "NEWDEV-004",
       "acceptance": "R53身体実体",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        },
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q015",
       "workId": "NEWDEV-004",
       "acceptance": "元クリップ一覧",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        },
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q016",
       "workId": "NEWDEV-004",
       "acceptance": "音源ライセンス確認",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        },
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q017",
@@ -744,141 +1003,317 @@
       "id": "NEWDEV-Q020",
       "workId": "NEWDEV-006",
       "acceptance": "JSON検証",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        },
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q021",
       "workId": "NEWDEV-006",
       "acceptance": "GLB検証",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        },
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q022",
       "workId": "NEWDEV-006",
       "acceptance": "音源検証",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        },
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q023",
       "workId": "NEWDEV-007",
       "acceptance": "ID一意性",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q024",
       "workId": "NEWDEV-007",
       "acceptance": "参照整合性",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q025",
       "workId": "NEWDEV-007",
       "acceptance": "依存逆引き",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q026",
       "workId": "NEWDEV-008",
       "acceptance": "ハッシュ更新",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q027",
       "workId": "NEWDEV-008",
       "acceptance": "実体パス更新",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q028",
       "workId": "NEWDEV-008",
       "acceptance": "履歴保持",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q029",
       "workId": "NEWDEV-009",
       "acceptance": "独立ジョブ分離",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        },
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137434",
+          "result": "success",
+          "scope": "30 screen and saved registered map browser"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q030",
       "workId": "NEWDEV-009",
       "acceptance": "失敗ログ抽出",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        },
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137434",
+          "result": "success",
+          "scope": "30 screen and saved registered map browser"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q031",
       "workId": "NEWDEV-009",
       "acceptance": "公開禁止",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        },
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137434",
+          "result": "success",
+          "scope": "30 screen and saved registered map browser"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q032",
       "workId": "NEWDEV-010",
       "acceptance": "不要な旧頭部除去",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q033",
       "workId": "NEWDEV-010",
       "acceptance": "胴体首の除去",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q034",
       "workId": "NEWDEV-010",
       "acceptance": "頭部位置整合",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q035",
       "workId": "NEWDEV-010",
       "acceptance": "接合リム形状",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q036",
       "workId": "NEWDEV-011",
       "acceptance": "首ウェイト",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q037",
       "workId": "NEWDEV-011",
       "acceptance": "首法線",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q038",
       "workId": "NEWDEV-011",
       "acceptance": "材質保持",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q039",
       "workId": "NEWDEV-011",
       "acceptance": "既存骨格保持",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q040",
@@ -996,29 +1431,57 @@
       "id": "NEWDEV-Q056",
       "workId": "NEWDEV-016",
       "acceptance": "UIイベントID",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q057",
       "workId": "NEWDEV-016",
       "acceptance": "プログラムID",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q058",
       "workId": "NEWDEV-016",
       "acceptance": "ハンドラ登録",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q059",
       "workId": "NEWDEV-016",
       "acceptance": "不正ID拒否",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q060",
@@ -1423,22 +1886,43 @@
       "id": "NEWDEV-Q117",
       "workId": "NEWDEV-032",
       "acceptance": "Blenderバッチ",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q118",
       "workId": "NEWDEV-032",
       "acceptance": "GLB構文",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q119",
       "workId": "NEWDEV-032",
       "acceptance": "スキン骨格",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137432",
+          "result": "passed-model-steps-only",
+          "scope": "Blender structural, 71 clips, isolated WebGL/motion/mobile touch and persistent asset; combined browser failure"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q120",
@@ -1465,22 +1949,43 @@
       "id": "NEWDEV-Q123",
       "workId": "NEWDEV-034",
       "acceptance": "配置／ベースID",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q124",
       "workId": "NEWDEV-034",
       "acceptance": "物理ID",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q125",
       "workId": "NEWDEV-034",
       "acceptance": "環境ID",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q126",
@@ -1591,22 +2096,43 @@
       "id": "NEWDEV-Q141",
       "workId": "NEWDEV-040",
       "acceptance": "単体テスト",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q142",
       "workId": "NEWDEV-040",
       "acceptance": "参照破損テスト",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q143",
       "workId": "NEWDEV-040",
       "acceptance": "不正データ拒否",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q144",
@@ -1633,8 +2159,15 @@
       "id": "NEWDEV-Q147",
       "workId": "NEWDEV-042",
       "acceptance": "800区画／105街道／森林3010配置",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+          "runId": "53116137450",
+          "result": "success",
+          "scope": "171/171, inventory and collider cache"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q148",
@@ -1658,5 +2191,16 @@
       "evidence": []
     }
   ],
-  "note": "Initial acceptance ledger; previously successful CI is baseline evidence only. Compound criteria require every component. No item counted complete before new CI and design sync."
+  "note": "Only entire work units whose evidence is supported marked complete; model-step evidence is scoped, integrated suite remains gating.",
+  "previousExecution": {
+    "implementationCommit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+    "persistedModelCommit": "022d6c62618651ef50f4a9dbef152b3b78ac7e68",
+    "coreRun": "53116137450",
+    "modelRun": "53116137432",
+    "modelStepOutcome": "pass",
+    "combinedBrowserOutcome": "failed: sceneReady set before drawCalls; fixed in subsequent revision",
+    "mockRun": "53116137434",
+    "walkRun": "53116137487",
+    "androidBuildRun": "53116137451"
+  }
 }

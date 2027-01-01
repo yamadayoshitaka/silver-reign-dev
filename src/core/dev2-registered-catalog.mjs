@@ -97,7 +97,7 @@ export function buildRegisteredDev2Catalog(input){
  for(const rec of characterRegistry.records){
   const rig='RIG-P245-DOCKED-DEV';
   d.rig.push(row('rigId',rig,{name:'P245 結合検証骨格'}));
-  d.asset.push(row('assetId',rec.modelAssetId,{name:rec.name,category:'GLB',path:rec.modelAssetPath,qualityStatus:'検証中',sourceDefinition:serial({generated:true,artifactSource:rec.artifactSource,formalPlacementAllowed:false})}));
+  d.asset.push(row('assetId',rec.modelAssetId,{name:rec.name,category:'GLB',path:rec.modelAssetPath,...(rec.modelBlobSha?{hash:rec.modelBlobSha}:{}),qualityStatus:'検証中',sourceDefinition:serial({generated:true,artifactSource:rec.artifactSource,formalPlacementAllowed:false})}));
   const actions=[];
   for(const m of characterProfile.motionMasters){
    need(m.modelId===rec.modelAssetId,'P245 model/clip mismatch');

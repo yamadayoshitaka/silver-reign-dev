@@ -227,6 +227,13 @@ export async function loadRegisteredWalkCharacter({
       },
       hasClip(name) {return extraClips.has(name);},
       candidateClipNames:[...candidateClipNames],
+      getFaceOffsetM(sensor){
+        const attachment=gltf.scene.getObjectByName(sensor.attachmentName);
+        if(!attachment?.parent?.isBone)throw Error('Registered face sensor bone missing');
+        const head=attachment.parent.getWorldPosition(new THREE.Vector3());
+        const feet=root.getWorldPosition(new THREE.Vector3());
+        return Math.max(sensor.minMeters,Math.min(sensor.maxMeters,head.y-feet.y+sensor.offsetMeters));
+      },
       playClip,
       stopClip,
       getActiveMotionId() { return externalActionRuntime ? extraClips.get(externalClip)?.master.id??null : registered.get(activeRole)?.id ?? null; },

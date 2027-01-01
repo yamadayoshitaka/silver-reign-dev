@@ -41,7 +41,7 @@ export function buildRegisteredActorAudio({master,sourceManifest,sourceBindings}
  };
 }
 export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new Audio(),onError=()=>{}}){
- const voices=new Set();let player=null,current=null,disposed=false,unlocked=false;
+ const voices=new Set();let player=null,current=null,disposed=false,unlocked=false,lastEffectId=null;
  function make(path,volume,loop=false){
   const a=audioFactory();a.src=new URL(path,rootUrl).href;a.volume=volume;a.loop=loop;a.preload='none';return a;
  }
@@ -65,7 +65,7 @@ export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new
   voices.add(a);
   const done=()=>{if(voices.delete(a))release(a)};
   a.addEventListener?.('ended',done,{once:true});a.addEventListener?.('error',done,{once:true});
-  try{await a.play();return disposed||!voices.has(a)?null:effect.id}catch(e){done();onError(e);return null;}
+  try{await a.play();if(!disposed)lastEffectId=effect.id;return disposed||!voices.has(a)?null:effect.id}catch(e){done();onError(e);return null;}
  }
- return {start,emit,stopBgm,getState:()=>({unlocked,current,voices:voices.size}),dispose(){if(disposed)return;disposed=true;stopBgm();for(const a of voices)release(a);voices.clear();}};
+ return {start,emit,stopBgm,getState:()=>({unlocked,current,voices:voices.size,lastEffectId}),dispose(){if(disposed)return;disposed=true;stopBgm();for(const a of voices)release(a);voices.clear();}};
 }

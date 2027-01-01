@@ -424,5 +424,12 @@
     "Land/down/recover duration uses DEV2 fallback physical state durations; motion completion can complete those transitions only when that exact clip is playing.",
     "Fall damage and water integration use copied DEV2 source functions.",
     "New DEV event-only entry/surface/exit/damage roles have no invented motion."
-  ]
+  ],
+  "faceWaterSensor": {
+    "attachmentName": "P245_DockingCandidate_HeadAttachment",
+    "offsetMeters": 0.08,
+    "minMeters": 0.25,
+    "maxMeters": 2.4,
+    "source": "DEV2 erindor-walk-prototype.html: measured head/neck world Y + .08 clamped .25..2.4"
+  }
 }

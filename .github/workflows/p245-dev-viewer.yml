@@ -13,10 +13,18 @@ on:
       - 'design/p245-dev-viewer-character.json'
       - 'prototype/data-driven/erindor-p245-dev.html'
       - 'tests/p245-dev-viewer.e2e.mjs'
+      - 'tests/registered-gameplay-browser.e2e.mjs'
+      - 'src/viewer/**'
+      - 'src/core/**'
+      - 'src/ui/**'
+      - 'mock30/**'
+      - 'design/registered-*.json'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
   dev-viewer:
+    if: github.ref == 'refs/heads/dev-walk3d'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
@@ -24,12 +32,40 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Reuse SHA-verified persistent merged bytes when generation inputs are unchanged
+        id: existing
+        run: |
+          set -euo pipefail
+          model=assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb
+          report=data/migration/dev2-character-audio/p245-merged-build-report.json
+          mkdir -p candidate-inspection
+          reuse=false
+          if test -s "$model" && test -s "$report"; then
+            source=$(python3 -c 'import json;print(json.load(open("data/migration/dev2-character-audio/p245-merged-build-report.json"))["sourceCommit"])')
+            if git cat-file -e "$source^{commit}" 2>/dev/null || git fetch --depth=1 origin "$source"; then
+              if git diff --quiet "$source" HEAD -- assets/migration/dev2-character-audio/commander-female_P245_ACTION_REVIEW.glb assets/migration/dev2-character-audio/dev2-inspection-body.glb scripts/build-p245-docking-candidate.py scripts/blender-p245-neck-merge.py scripts/optimize-p245-dev.mjs; then
+                python3 - "$model" "$report" <<'PY_CHECK'
+          import hashlib,json,sys
+          from pathlib import Path
+          model,report=map(Path,sys.argv[1:]);r=json.loads(report.read_text())
+          assert r['formalPlacementAllowed'] is False and r['qualityStatus']=='browser-verified-test-only'
+          assert r['modelSha256']==hashlib.sha256(model.read_bytes()).hexdigest() and r['bytes']==model.stat().st_size
+          Path('candidate-inspection/optimization.json').write_text(json.dumps(r['optimization'],indent=2)+'\n')
+          Path('candidate-inspection/blender-neck-report.json').write_text(json.dumps(r['seam'],indent=2)+'\n')
+          PY_CHECK
+                reuse=true
+              fi
+            fi
+          fi
+          echo "reuse=$reuse" >> "$GITHUB_OUTPUT"
       - name: Build exact P245 candidate and install only required tools
         run: |
-          python3 scripts/build-p245-docking-candidate.py --output candidate-inspection
+          if test "${{ steps.existing.outputs.reuse }}" != true; then python3 scripts/build-p245-docking-candidate.py --output candidate-inspection; fi
           npm install --no-save --no-package-lock --ignore-scripts @gltf-transform/core@4.1.1 @gltf-transform/extensions@4.1.1 @gltf-transform/functions@4.1.1 meshoptimizer@0.22.0 playwright@1.51.1 three@0.170.0
           mkdir -p vendor/three
           mkdir -p vendor/three/examples/jsm/{loaders,utils,controls}
@@ -38,6 +74,7 @@ jobs:
           cp node_modules/three/examples/jsm/utils/BufferGeometryUtils.js vendor/three/examples/jsm/utils/
           cp node_modules/three/examples/jsm/controls/OrbitControls.js vendor/three/examples/jsm/controls/
       - name: Fit actual Blender neck seam and validate source clip/skin preservation
+        if: steps.existing.outputs.reuse != 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y blender
@@ -58,7 +95,7 @@ jobs:
           trap 'kill "$server" || true' EXIT
           node tests/p245-dev-viewer.e2e.mjs
       - name: Persist only validated development asset on target branch
-        if: github.ref == 'refs/heads/dev-walk3d'
+        if: github.ref == 'refs/heads/dev-walk3d' && steps.existing.outputs.reuse != 'true'
         run: |
           set -euo pipefail
           model=assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb

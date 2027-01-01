@@ -10,14 +10,14 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
  const record=characterRegistry.records.find(r=>r.id===characterProfile.characterMaster.id);
  if(!record||record.id!=='CHAR-P245-DOCKED-DEV'||record.modelAssetId!==characterProfile.modelAsset.id||!record.modelAssetPath.includes('P245_SWORDSWOMAN_MERGED.glb')||!characterProfile.modelAsset.assetPath.includes('P245_SWORDSWOMAN_MERGED.glb'))throw Error('結合GLB実体未登録');
  const {scene,camera,controls,renderer}=viewport,cp=viewMaster.camera;
- let actor=null,character=null,overlay=null,viewControls=null,disposed=false,pending=false,input={x:0,y:0},speedMode=viewMaster.profiles.test.defaultSpeed,dive=false,angle=cp.initialYawRadians;
+ let actor=null,character=null,overlay=null,viewControls=null,disposed=false,pending=false,audioPending=false,input={x:0,y:0},speedMode=viewMaster.profiles.test.defaultSpeed,dive=false,angle=cp.initialYawRadians;
  const settings=container.ownerDocument.defaultView?.localStorage;
  const onError=e=>{container.dataset.gameplayError=e?.message??String(e)};
  try{
   if(!audio){const catalog=buildRegisteredActorAudio({master:gameplay.audioMaster,sourceManifest:gameplay.audioManifest,sourceBindings:gameplay.sourceBindings});audio=createRegisteredActorAudio({catalog,rootUrl:new URL('../../',import.meta.url).href,onError});}
   character=await loadRegisteredWalkCharacter({THREE,GLTFLoader,scene,...characterProfile,assetBaseUrl:'../',externalActionRuntime:true,candidateMotionRequests:actorMaster.actions,onMotionFinished:clip=>{if(actor&&!disposed)Promise.resolve(actor.motionFinished(clip)).catch(onError)}});
   // No silently fabricated fallback actor/action. Missing named clips remain visible in state.
-  actor=createRegisteredActorRuntime({collider:plan.collider,policy:physicsPolicy,master:actorMaster,spawn:{x:plan.focus.x,z:plan.focus.z},waterAt:()=>plan.seaLevel,hasMotion:name=>character.hasClip(name),playMotion:(name,opts)=>character.playClip(name,opts),stopMotion:()=>character.stopClip(),emitAudio:(actionId,event)=>audio?.emit(actionId,event),onError,
+  actor=createRegisteredActorRuntime({collider:plan.collider,policy:physicsPolicy,master:actorMaster,spawn:{x:plan.focus.x,z:plan.focus.z},waterAt:()=>plan.seaLevel,faceOffsetM:()=>character.getFaceOffsetM(actorMaster.faceWaterSensor),hasMotion:name=>character.hasClip(name),playMotion:(name,opts)=>character.playClip(name,opts),stopMotion:()=>character.stopClip(),emitAudio:(actionId,event)=>audio?.emit(actionId,event),onError,
    sweepHorizontal:({x,z,targetX,targetZ,footY,radius,height})=>{
     // Until detail streaming is integrated, never allow traversal beyond displayed collider radius.
     const limit=plan.policy.detailRadiusMeters-radius-2;
@@ -26,7 +26,7 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
     container.dataset.contactCount=String(result.contacts.length);return result;
    }});
   controls.enabled=false;
-  const startAudio=()=>{try{const p=audio?.start();if(p?.catch)p.catch(onError)}catch(e){onError(e)}};
+  const startAudio=()=>{if(audioPending||audio?.getState?.().unlocked)return;try{audioPending=true;Promise.resolve(audio?.start()).catch(onError).finally(()=>{audioPending=false})}catch(e){audioPending=false;onError(e)}};
   overlay=mountGameplayOverlay({container,masterConfig:uiMaster,eventBindings,environment:'test',storage:settings,onError,handlers:{
    'movement.analog':({payload})=>{input={x:payload.x,y:payload.y};if(payload.strength>0)startAudio()},
    'combat.attack':()=>{startAudio();return actor.attack()}
@@ -43,7 +43,7 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
   const show=state=>{
    const tx=state.x-Math.sin(angle)*cp.distanceMeters,tz=state.z-Math.cos(angle)*cp.distanceMeters;
    camera.position.set(tx,state.footY+cp.heightMeters,tz);camera.lookAt(state.x,state.footY+cp.targetHeightMeters,state.z);
-   Object.assign(container.dataset,{actorX:String(state.x),actorZ:String(state.z),footY:String(state.footY),grounded:String(state.grounded),speedMode,characterId:record.id,motionId:character.getActiveMotionId()??'',actionId:state.actionId??'',motionMissing:String(state.motionMissing??false),hp:String(state.hp),swimming:String(state.swimming),submerged:String(state.submerged),attackQueued:String(state.attackQueued??0),cameraYaw:String(angle),bgmId:audio?.getState?.().current??"",audioUnlocked:String(audio?.getState?.().unlocked??false)});
+   Object.assign(container.dataset,{actorX:String(state.x),actorZ:String(state.z),footY:String(state.footY),grounded:String(state.grounded),speedMode,characterId:record.id,motionId:character.getActiveMotionId()??'',actionId:state.actionId??'',motionMissing:String(state.motionMissing??false),hp:String(state.hp),swimming:String(state.swimming),submerged:String(state.submerged),attackQueued:String(state.attackQueued??0),cameraYaw:String(angle),bgmId:audio?.getState?.().current??"",audioUnlocked:String(audio?.getState?.().unlocked??false),lastEffectId:audio?.getState?.().lastEffectId??''});
   };
   const initial=actor.getState();character.update(initial,0);show(initial);
   container.dataset.candidateMotions=character.candidateClipNames.join(',');container.dataset.gameplayReady='true';
