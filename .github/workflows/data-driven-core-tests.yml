@@ -143,7 +143,7 @@ jobs:
           const after=JSON.parse(await readFile(path,'utf8'));
           if(after.records.length!==before.records.length+1||!after.records.some(r=>r.assetId===record.assetId))throw Error('Isolated persistence failed');
           NODE
-          node scripts/validate-internal-inventory.mjs
+          node --input-type=module -e 'import {readFileSync} from "node:fs";import {validateInventory,assertActiveReferenceIntegrity} from "./src/core/inventory-integrity.mjs";const inv=JSON.parse(readFileSync("design/internal/asset-inventory.json","utf8"));validateInventory(inv);assertActiveReferenceIntegrity(inv);if(!inv.records.some(x=>x.assetId==="INF03-REMOTE-ACCEPTANCE"&&x.exists===false&&x.lifecycleStatus==="draft"))throw Error("Isolated draft fixture missing")'
           git add design/internal/asset-inventory.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
