@@ -2983,8 +2983,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "5ff67c65ca5a6b098e61c1e33f86318da6aaa188",
-      "contentLength": 3330,
+      "blobSha": "85567dc72ac796f316a0489c006b10af0371ca6c",
+      "contentLength": 3574,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3140,8 +3140,8 @@
         "src/core/terrain-locomotion.mjs",
         "data/migration/dev2-erindor/source-manifest.json"
       ],
-      "blobSha": "104eb0a1b555e54236d2c2bf6edf615d587a23db",
-      "contentLength": 25857,
+      "blobSha": "9466ca9a15352f0c4aba2776ab0131c5b5823805",
+      "contentLength": 26212,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18040,7 +18040,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/terrain-capsule-physics.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [
         {
@@ -18077,11 +18077,18 @@
           "previousBlobSha": "e39097e458f32b5ad60747452a61fb19a40dab47",
           "blobSha": "5ff67c65ca5a6b098e61c1e33f86318da6aaa188",
           "note": "Preserve ground fall state on paused frames with regression test"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "5ff67c65ca5a6b098e61c1e33f86318da6aaa188",
+          "blobSha": "85567dc72ac796f316a0489c006b10af0371ca6c",
+          "note": "Validate ground fall inputs and regression coverage"
         }
       ],
-      "blobSha": "5ff67c65ca5a6b098e61c1e33f86318da6aaa188",
+      "blobSha": "85567dc72ac796f316a0489c006b10af0371ca6c",
       "contentMetadata": {
-        "contentLength": 3330
+        "contentLength": 3574
       }
     },
     {
@@ -18933,7 +18940,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 21,
+      "version": 22,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -19126,11 +19133,18 @@
           "previousBlobSha": "8f49c807c9a78889544d90faa5291426d241692b",
           "blobSha": "104eb0a1b555e54236d2c2bf6edf615d587a23db",
           "note": "Preserve ground fall state on paused frames with regression test"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "104eb0a1b555e54236d2c2bf6edf615d587a23db",
+          "blobSha": "9466ca9a15352f0c4aba2776ab0131c5b5823805",
+          "note": "Validate ground fall inputs and regression coverage"
         }
       ],
-      "blobSha": "104eb0a1b555e54236d2c2bf6edf615d587a23db",
+      "blobSha": "9466ca9a15352f0c4aba2776ab0131c5b5823805",
       "contentMetadata": {
-        "contentLength": 25857
+        "contentLength": 26212
       }
     },
     {
