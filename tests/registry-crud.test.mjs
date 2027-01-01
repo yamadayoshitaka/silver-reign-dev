@@ -41,3 +41,10 @@ test("cascade cannot silently rebind a protected dependent",()=>{
 test("rebind requires an existing registered replacement",()=>{
  assert.throws(()=>transact(base,{type:"delete",id:"MAT-A",expectedVersion:1,confirmImpact:true,replacements:[{dependentId:"OBJ-A",action:"rebind",toId:"UNKNOWN"}]}),{code:"INVALID_DEPENDENCY_PLAN"});
 });
+
+test("reject whitespace IDs and kinds",()=>{assert.throws(()=>transact(base,{type:"create",record:{id:"  ",references:[]}}),{code:"DUPLICATE_OR_INVALID"});assert.throws(()=>transact(base,{type:"create",record:{id:"X",kind:" ",references:[]}}),{code:"INVALID_RECORD_KIND"})});
+test("reject whitespace and malformed reference objects",()=>{for(const references of [[" "],[{targetId:"A",required:"false"}],[{targetId:"A",required:null}]])assert.throws(()=>transact(base,{type:"create",record:{id:"X",references}}),{code:"INVALID_REFERENCES"})});
+test("reject whitespace geometry asset path",()=>assert.throws(()=>transact(base,{type:"create",record:{id:"G",kind:"geometry",assetPath:" ",references:[]}}),{code:"INVALID_ASSET_PATH"}));
+test("protecting existing record requires explicit approval",()=>{assert.throws(()=>transact(base,{type:"update",id:"MAT-A",expectedVersion:1,patch:{protected:true}}),{code:"PROTECTED_ASSET"});assert.equal(transact(base,{type:"update",id:"MAT-A",expectedVersion:1,patch:{protected:true},protectedApproval:true}).result.protected,true)});
+test("active record cannot be deleted",()=>assert.throws(()=>transact({records:[{id:"LIVE",version:1,runtimeActive:true,references:[]}]},{type:"delete",id:"LIVE",expectedVersion:1}),{code:"ACTIVE_RECORD_DELETE"}));
+test("active dependent cannot be detached by cascade",()=>{const state={records:[{id:"A",version:1,references:[]},{id:"LIVE",version:1,runtimeActive:true,references:[{targetId:"A",required:false}]}]};assert.throws(()=>transact(state,{type:"delete",id:"A",expectedVersion:1,confirmImpact:true,replacements:[{dependentId:"LIVE",action:"detach"}]}),{code:"ACTIVE_DEPENDENT"})});
