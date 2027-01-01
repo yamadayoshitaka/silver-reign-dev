@@ -29,7 +29,8 @@ test("immutable registry CRUD validates references, revisions, and guarded delet
  assert.equal(created.records.length,2);
  assert.throws(()=>mutateInventory(created,"create",record("a")),{code:"INVENTORY_DUPLICATE"});
  assert.throws(()=>mutateInventory(original,"create",record("c",[{targetId:"unknown",relation:"uses",required:true}])) ,{code:"INVENTORY_MISSING_REFERENCE"});
- assert.throws(()=>mutateInventory(created,"delete","a"),{code:"INVENTORY_DELETE_PROTECTED"});
+ const active={...created,records:created.records.map(x=>({...x,exists:true,blobSha:"0".repeat(40),lifecycleStatus:"active"}))};
+ assert.throws(()=>mutateInventory(active,"delete","a"),{code:"INVENTORY_DELETE_PROTECTED"});
  const updated=mutateInventory(created,"update",{...created.records[1],path:"new-b.json"});
  assert.equal(updated.records[1].version,2);
  assert.equal(created.records[1].path,"b.json");
