@@ -105,3 +105,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-08 persistence integration regression
 - Added `tests/inventory-persistence.test.mjs` using a temporary isolated registry selected only with `NODE_ENV=test` and `INVENTORY_TEST_FILE`. It exercises dry-run without changes, atomic save, duplicate-ID rejection preserving previous bytes, and exclusive lock refusal. The writer now compares the exact SHA256 of the original snapshot before saving. Full CI validation is required before promoting INF-08.
+
+### INF-08 completed (verified)
+- Commit `df0a24747373eef66a71f1cec985a8f7f65b251b`: core CI `53122110961` success and Android CI `53122110976` success, including persistence regression coverage. Exclusive cooperative local writers, dry-run, SHA256 revision check, atomic rename and failed-operation rollback meet the INF-08 local write-coordination acceptance. Cross-repository distributed transaction is out of scope. Infrastructure completed 2/10; INF-03/04/05/06/07/09/10 remain independently gated.
