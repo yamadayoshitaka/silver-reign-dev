@@ -117,3 +117,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-09 transaction rollback regression
 - Added a two-step batch regression where the first create succeeds in memory but the second duplicate create fails. The persistence CLI must leave the on-disk inventory unchanged. INF-09 remains pending until CI and retry/rollback acceptance beyond this case are established.
+
+### INF-09 bounded contention retry
+- Registry CLI supports `INVENTORY_LOCK_RETRIES=0..5` (default 0), waiting 100ms, 200ms, ... on `EEXIST` only. The original inventory SHA256 is still checked after acquiring the lock, so stale snapshots are rejected rather than overwritten. Added persistent-lock exhaustion regression; combined with batch rollback tests. No automatic stale-lock deletion. CI acceptance pending.
