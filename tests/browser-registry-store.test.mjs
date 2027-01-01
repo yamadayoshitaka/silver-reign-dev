@@ -43,3 +43,11 @@ test("bounded shared operation journal rejects overflow before local write",asyn
  await assert.rejects(store.apply({type:"create",record:{id:"A",kind:"material",references:[]}}),/journal limit reached/);
  assert.equal(data.has("bounded"),false);
 });
+
+test("concurrent local registry change is rejected before overwriting state",async()=>{
+ const data=new Map();let reads=0;
+ const storage={getItem(k){if(k==="race"&&++reads===2)data.set(k,JSON.stringify({records:[{id:"OTHER",version:1,references:[]}],tombstones:[]}));return data.get(k)??null},setItem:(k,v)=>data.set(k,v)};
+ const store=createBrowserRegistryStore({storage,key:"race"});
+ await assert.rejects(store.apply({type:"create",record:{id:"A",kind:"material",references:[]}}),/REGISTRY_CONFLICT/);
+ assert.deepEqual(JSON.parse(data.get("race")).records.map(x=>x.id),["OTHER"]);
+});

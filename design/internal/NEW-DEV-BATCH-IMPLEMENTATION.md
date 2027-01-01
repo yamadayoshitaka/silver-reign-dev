@@ -203,3 +203,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-03 draft journal safety limits
 - Reject malformed persisted operation journals and stop local writes at 1000 pending operations rather than silently losing unshared changes. Regression tests confirm fail-closed behavior and unchanged local registry. This does not replace authenticated remote persistence.
+
+### INF-03 browser concurrency guard
+- Browser transactions now compare the initial registry snapshot against storage immediately before writing and fail on intervening edits. This reduces accidental stale overwrites; localStorage cannot provide cross-tab atomic compare-and-swap, so authenticated shared remote commits with branch leases are still required.

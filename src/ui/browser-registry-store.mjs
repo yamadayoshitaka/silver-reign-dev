@@ -9,12 +9,16 @@ export function createBrowserRegistryStore({storage,key="silver-reign-registry-v
  function pending(){const raw=storage.getItem(pendingKey);const operations=raw?JSON.parse(raw):[];if(!Array.isArray(operations)||operations.length>1000||operations.some(op=>!op||typeof op!=="object"||!["create","update","delete"].includes(op.type)))throw Error("invalid pending shared operations");return operations}
  async function exportSharedOperations(){return JSON.stringify({format:"silver-reign-shared-operations",schemaVersion:1,source:"browser-local-draft",applied:false,operations:pending()},null,2)+"\n"}
  async function apply(op){
-  const {state,result}=transact(read(),op);
+  const original=storage.getItem(key);
+  const {state,result}=transact(original?JSON.parse(original):{records:[],tombstones:[]},op);
   if(op.type!=="read"){
    const operations=pending();
    if(operations.length>=1000)throw Error("shared operation journal limit reached; export and reconcile before continuing");
    const next=[...operations,structuredClone(op)];
    const previous=storage.getItem(key);
+   if(previous!==original)throw Error("REGISTRY_CONFLICT: local registry changed during transaction");
+   const journalSnapshot=storage.getItem(pendingKey);
+   if((journalSnapshot?JSON.stringify(JSON.parse(journalSnapshot)):JSON.stringify([]))!==JSON.stringify(operations))throw Error("REGISTRY_CONFLICT: pending journal changed during transaction");
    write(state);
    try{storage.setItem(pendingKey,JSON.stringify(next))}
    catch(error){try{if(previous===null&&storage.removeItem)storage.removeItem(key);else if(previous!==null)storage.setItem(key,previous)}catch{throw Error("REGISTRY_PARTIAL_WRITE: local rollback failed")}throw error}

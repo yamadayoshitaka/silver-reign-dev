@@ -525,7 +525,7 @@
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
-      "blobSha": "7e22164b11b0f5a0f34b365c17f610d26d8f3f6f",
+      "blobSha": "07ccbe52b200201efddaf1daf744c648dacd2120",
       "exists": true,
       "kind": "code",
       "references": [
@@ -533,7 +533,7 @@
         "src/ui/registry-transfer.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2135
+      "contentLength": 2575
     },
     {
       "path": "prototype/data-driven/registry.html",
@@ -549,7 +549,7 @@
     },
     {
       "path": "tests/browser-registry-store.test.mjs",
-      "blobSha": "00d3acd47ff2f560097a0725b9ef1ee5a0ab1abc",
+      "blobSha": "260796fd82f16d6c36b693ffa782a5349d5f48de",
       "exists": true,
       "kind": "code",
       "references": [
@@ -557,7 +557,7 @@
         "prototype/data-driven/registry.html"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4182
+      "contentLength": 4774
     },
     {
       "path": "src/ui/registry-transfer.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "982498fd6299236c696c828427ef62b4a29d444c",
-      "contentLength": 30762,
+      "blobSha": "df92baab0ac0d7c8582afb8a26642c5ccabbb3df",
+      "contentLength": 31122,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -5651,8 +5651,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/browser-registry-store.mjs",
       "exists": true,
-      "blobSha": "7e22164b11b0f5a0f34b365c17f610d26d8f3f6f",
-      "version": 6,
+      "blobSha": "07ccbe52b200201efddaf1daf744c648dacd2120",
+      "version": 7,
       "dependencies": [
         {
           "targetId": "FILE-009",
@@ -5688,7 +5688,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2135
+        "contentLength": 2575
       },
       "changeHistory": [
         {
@@ -5725,6 +5725,13 @@
           "previousBlobSha": "54e9e7fd80973dced2503fc58b8e7a06816b4a1c",
           "blobSha": "7e22164b11b0f5a0f34b365c17f610d26d8f3f6f",
           "note": "Bound and validate pending shared CRUD journal"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "7e22164b11b0f5a0f34b365c17f610d26d8f3f6f",
+          "blobSha": "07ccbe52b200201efddaf1daf744c648dacd2120",
+          "note": "Detect stale local registry transaction"
         }
       ],
       "ciEvidence": {
@@ -5785,8 +5792,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/browser-registry-store.test.mjs",
       "exists": true,
-      "blobSha": "00d3acd47ff2f560097a0725b9ef1ee5a0ab1abc",
-      "version": 5,
+      "blobSha": "260796fd82f16d6c36b693ffa782a5349d5f48de",
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-047",
@@ -5809,7 +5816,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4182
+        "contentLength": 4774
       },
       "changeHistory": [
         {
@@ -5839,6 +5846,13 @@
           "previousBlobSha": "3f38fc921587b9e8d37dcf4de6ae08e49c1734ba",
           "blobSha": "00d3acd47ff2f560097a0725b9ef1ee5a0ab1abc",
           "note": "Bound and validate pending shared CRUD journal"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "00d3acd47ff2f560097a0725b9ef1ee5a0ab1abc",
+          "blobSha": "260796fd82f16d6c36b693ffa782a5349d5f48de",
+          "note": "Detect stale local registry transaction"
         }
       ],
       "ciEvidence": {
@@ -16059,7 +16073,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 54,
+      "version": 55,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16442,11 +16456,18 @@
           "previousBlobSha": "d6839b3e8406f8724141b5b2cdd467817215478b",
           "blobSha": "982498fd6299236c696c828427ef62b4a29d444c",
           "note": "Bound and validate pending shared CRUD journal"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "982498fd6299236c696c828427ef62b4a29d444c",
+          "blobSha": "df92baab0ac0d7c8582afb8a26642c5ccabbb3df",
+          "note": "Detect stale local registry transaction"
         }
       ],
-      "blobSha": "982498fd6299236c696c828427ef62b4a29d444c",
+      "blobSha": "df92baab0ac0d7c8582afb8a26642c5ccabbb3df",
       "contentMetadata": {
-        "contentLength": 30762
+        "contentLength": 31122
       }
     },
     {
