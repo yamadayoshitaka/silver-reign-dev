@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 52,
+  "completedChildren": 53,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -4666,8 +4666,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "c87fe3676a59c753471b69b902f682dbb64ba621",
+          "changedFiles": [
+            "src/core/registered-dev2-scene-plan.mjs",
+            "src/viewer/registered-dev2-three.mjs",
+            "tests/registered-dev2-scene.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53167045955,
+          "ciCommit": "c87fe3676a59c753471b69b902f682dbb64ba621",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53167046015
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Recursive release of each streamed InstancedMesh GPU buffer, without disposing cached shared GLB geometry/material. Nested group and repeated release regression passes. Core, Android and shared-registry CI succeeded; physical GPU heap leak measurements not claimed."
+        }
+      ],
       "externalDesignIds": [
         "EX-16-OPTIMIZATION-LOD-STUDIO",
         "EX-13-QUALITY-TEST-STUDIO"
