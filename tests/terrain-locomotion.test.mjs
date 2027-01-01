@@ -33,3 +33,9 @@ test("input diagonal speed bounded; invalid physics data fails safe",()=>{
  assert.throws(()=>stepTerrainActor(c,a,{x:0,y:0},1,p));
  assert.throws(()=>spawnTerrainActor(c,{x:0,z:0},p));
 });
+
+test('invalid locomotion master geometry is rejected',()=>{for(const patch of [{id:' '},{skinWidth:p.radius},{maxStepHeight:p.height+1},{snapDistance:p.height+1}])assert.throws(()=>spawnTerrainActor(terrain(()=>0),{x:3,z:3},{...p,...patch}),/Invalid locomotion master/);});
+test('terrain support rejects non-finite focus and malformed collider',()=>{const c=terrain(()=>0);assert.equal(terrainSupport(c,NaN,3,p),null);assert.equal(terrainSupport({...c,heights:[]},3,3,p),null);});
+test('actor spawn rejects malformed coordinates',()=>assert.throws(()=>spawnTerrainActor(terrain(()=>0),{x:NaN,z:3},p),/Invalid actor spawn coordinates/));
+test('physics frame requires boolean grounded and finite movement',()=>{const c=terrain(()=>0),a=spawnTerrainActor(c,{x:3,z:3},p);assert.throws(()=>stepTerrainActor(c,{...a,grounded:null},{x:0,y:0},.05,p),/Invalid physics frame/);assert.throws(()=>stepTerrainActor(c,a,{x:Infinity,y:0},.05,p),/Invalid physics frame/);});
+test('substep budget rejects unbounded velocity without a partial update',()=>{const c=terrain(()=>0),a=spawnTerrainActor(c,{x:3,z:3},p);assert.throws(()=>stepTerrainActor(c,{...a,velocityY:1e10,grounded:false},{x:0,y:0},.05,p),/Physics substep budget exceeded/);assert.equal(a.footY,p.skinWidth);});

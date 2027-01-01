@@ -3,11 +3,13 @@
 import {sampleTerrainHeight} from "./terrain-layer1.mjs";
 const finite = Number.isFinite;
 export function validateLocomotionPolicy(p) {
-  if (!p?.id || !["speed","gravity","radius","height","skinWidth","maxSlopeDegrees","maxStepHeight","snapDistance","maxSubstep","maxFrameSeconds"].every(k=>finite(p[k])&&p[k]>0) ||
-      p.height<2*p.radius || p.maxSlopeDegrees>=90 || p.maxSubstep>p.radius/2 || p.maxFrameSeconds>0.25) throw Error("Invalid locomotion master");
+  if (typeof p?.id!=='string'||!p.id.trim() || !["speed","gravity","radius","height","skinWidth","maxSlopeDegrees","maxStepHeight","snapDistance","maxSubstep","maxFrameSeconds"].every(k=>finite(p[k])&&p[k]>0) ||
+      p.height<2*p.radius || p.maxSlopeDegrees>=90 || p.maxSubstep>p.radius/2 || p.maxFrameSeconds>0.25 || p.skinWidth>=p.radius || p.maxStepHeight>p.height || p.snapDistance>p.height) throw Error("Invalid locomotion master");
   return p;
 }
 export function terrainSupport(collider,x,z,p) {
+  if(!finite(x)||!finite(z)||!p||!finite(p.radius)||p.radius<=0||!finite(p.skinWidth)||p.skinWidth<0)return null;
+  if(!collider||!finite(collider.originX)||!finite(collider.originZ)||!finite(collider.cellSizeMeters)||collider.cellSizeMeters<=0||!Number.isSafeInteger(collider.width)||!Number.isSafeInteger(collider.depth)||collider.width<2||collider.depth<2||!collider.heights||collider.heights.length!==collider.width*collider.depth)return null;
   const center=sampleTerrainHeight(collider,x,z);
   if(center===null)return null;
   let h=center;
@@ -30,19 +32,24 @@ export function terrainSupport(collider,x,z,p) {
   // Exact normal of triangle under the center, not visual PBR normal maps.
   const fx=(x-originX)/s,fz=(z-originZ)/s,ix=Math.min(Math.floor(fx),width-2),iz=Math.min(Math.floor(fz),depth-2);
   const A=collider.heights[iz*width+ix],B=collider.heights[iz*width+ix+1],C=collider.heights[(iz+1)*width+ix],D=collider.heights[(iz+1)*width+ix+1];
+  if(![A,B,C,D].every(finite))return null;
   const upper=fx-ix+fz-iz>1,dx=(upper?D-C:B-A)/s,dz=(upper?D-B:C-A)/s;
+  if(!finite(h)||!finite(dx)||!finite(dz)||!finite(h+p.skinWidth))return null;
   return {footY:h+p.skinWidth,normal:{x:-dx/Math.hypot(dx,1,dz),y:1/Math.hypot(dx,1,dz),z:-dz/Math.hypot(dx,1,dz)},slope:Math.atan(Math.hypot(dx,dz))*180/Math.PI};
 }
 export function spawnTerrainActor(collider,spawn,policy){
-  const p=validateLocomotionPolicy(policy), contact=terrainSupport(collider,spawn.x,spawn.z,p);
+  const p=validateLocomotionPolicy(policy);
+  if(!spawn||!finite(spawn.x)||!finite(spawn.z))throw Error('Invalid actor spawn coordinates');
+  const contact=terrainSupport(collider,spawn.x,spawn.z,p);
   if(!contact||contact.slope>p.maxSlopeDegrees)throw Error("Spawn is outside walkable L1");
   return {x:spawn.x,z:spawn.z,footY:contact.footY,velocityY:0,grounded:true,moving:false,yaw:0};
 }
 export function stepTerrainActor(collider,state,input,seconds,policy) {
   const p=validateLocomotionPolicy(policy);
-  if(![state.x,state.z,state.footY,state.velocityY,state.yaw,input.x,input.y,seconds].every(finite)||seconds<0||seconds>p.maxFrameSeconds)throw Error("Invalid physics frame");
+  if(!state||!input||typeof state.grounded!=='boolean'||![state.x,state.z,state.footY,state.velocityY,state.yaw,input.x,input.y,seconds].every(finite)||seconds<0||seconds>p.maxFrameSeconds)throw Error("Invalid physics frame");
   const length=Math.max(1,Math.hypot(input.x,input.y)), vx=input.x/length*p.speed, vz=input.y/length*p.speed;
   const steps=Math.max(1,Math.ceil(Math.max(Math.hypot(vx,vz)*seconds,Math.abs(state.velocityY)*seconds+p.gravity*seconds*seconds)/p.maxSubstep));
+  if(!Number.isSafeInteger(steps)||steps>10000)throw Error('Physics substep budget exceeded');
   const dt=seconds/steps, next={...state};next.moving=false;
   for(let i=0;i<steps;i++){
     const from=terrainSupport(collider,next.x,next.z,p);
@@ -63,10 +70,12 @@ export function stepTerrainActor(collider,state,input,seconds,policy) {
       if(move(vx*dt,vz*dt)||(vx&&move(vx*dt,0))||(vz&&move(0,vz*dt))){next.moving=true;next.yaw=Math.atan2(vx,vz);}
     }
     const ground=terrainSupport(collider,next.x,next.z,p);
+    if(!ground)throw Error('Actor is outside L1 collider');
     if(!next.grounded){
       next.velocityY-=p.gravity*dt;next.footY+=next.velocityY*dt;
       if(next.velocityY<=0&&next.footY<=ground.footY){next.footY=ground.footY;next.velocityY=0;next.grounded=true;}
     }
   }
+  if(![next.x,next.z,next.footY,next.velocityY,next.yaw].every(finite))throw Error('Non-finite actor physics state');
   return next;
 }
