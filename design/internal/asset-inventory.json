@@ -3317,6 +3317,15 @@
       "blobSha": "8d13bd2e406f345babbf66290cc9ec68549b63b2",
       "contentLength": 1306,
       "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "tests/dev2-delta-import.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [],
+      "blobSha": "34018efcb31513bacc4a9a943b278239dab7ccd9",
+      "contentLength": 1440,
+      "verifiedBy": "exact Git blob SHA"
     }
   ],
   "notVerified": [
@@ -19074,6 +19083,31 @@
       "contentMetadata": {
         "contentLength": 1306
       }
+    },
+    {
+      "assetId": "FILE-316",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/dev2-delta-import.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "34018efcb31513bacc4a9a943b278239dab7ccd9",
+      "contentMetadata": {
+        "contentLength": 1440
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "34018efcb31513bacc4a9a943b278239dab7ccd9",
+          "note": "DEV2 delta regression matrix"
+        }
+      ]
     }
   ]
 }
