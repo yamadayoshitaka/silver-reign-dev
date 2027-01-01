@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "b0e6797797ad13a034cad1351af0ea6e3b6fc514",
-      "contentLength": 21286,
+      "blobSha": "80a38cf6e97cb72f1c6a3a9a501105d068c2f55a",
+      "contentLength": 21607,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3235,8 +3235,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "85c49dade8c110a948bd113f532fbc228fa47f36",
-      "contentLength": 1837,
+      "blobSha": "d7653dcb4f7805b1058e9330b3b3d500dbd0bd11",
+      "contentLength": 2164,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -15860,7 +15860,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 25,
+      "version": 26,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16040,11 +16040,18 @@
           "previousBlobSha": "a25f2488236022ecbbe4ece6268b6a617958e7b0",
           "blobSha": "b0e6797797ad13a034cad1351af0ea6e3b6fc514",
           "note": "INF-02 completed with passing core and Android CI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "b0e6797797ad13a034cad1351af0ea6e3b6fc514",
+          "blobSha": "80a38cf6e97cb72f1c6a3a9a501105d068c2f55a",
+          "note": "INF-09 atomic batch rollback regression"
         }
       ],
-      "blobSha": "b0e6797797ad13a034cad1351af0ea6e3b6fc514",
+      "blobSha": "80a38cf6e97cb72f1c6a3a9a501105d068c2f55a",
       "contentMetadata": {
-        "contentLength": 21286
+        "contentLength": 21607
       }
     },
     {
@@ -17454,7 +17461,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/inventory-persistence.test.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17466,11 +17473,18 @@
           "previousBlobSha": null,
           "blobSha": "85c49dade8c110a948bd113f532fbc228fa47f36",
           "note": "Registry persistence regression and exact SHA; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "85c49dade8c110a948bd113f532fbc228fa47f36",
+          "blobSha": "d7653dcb4f7805b1058e9330b3b3d500dbd0bd11",
+          "note": "INF-09 atomic batch rollback regression"
         }
       ],
-      "blobSha": "85c49dade8c110a948bd113f532fbc228fa47f36",
+      "blobSha": "d7653dcb4f7805b1058e9330b3b3d500dbd0bd11",
       "contentMetadata": {
-        "contentLength": 1837
+        "contentLength": 2164
       }
     }
   ]
