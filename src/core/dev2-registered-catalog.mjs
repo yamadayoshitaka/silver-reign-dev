@@ -125,6 +125,16 @@ export function buildRegisteredDev2Catalog(input){
    let r=d.action.find(x=>x.actionId===a.actionId);
    if(!r){r=row('actionId',a.actionId,{name:a.role,category:'physics',sourceDefinition:serial(a)});d.action.push(r)}
    r.eventId=a.eventId;r.programId=events.find(e=>e.id===a.eventId).programId;
+   if(!a.transitionOnly){
+    const motion=characterProfile.motionMasters.find(m=>m.id===a.requestedMotionId);
+    need(motion?.modelId===characterProfile.modelAsset.id&&motion.clipName===a.clipName,
+     'actor motion ID/GLB clip mismatch '+a.role);
+    need(d.motion.some(m=>m.motionId===motion.id&&m.assetId===motion.modelId),
+     'actor motion not registered '+a.role);
+    r.motionId=motion.id;
+    r.sourceDefinition=serial({actorRole:a.role,clipName:a.clipName,registrationStatus:a.registrationStatus,qualityStatus:motion.qualityStatus,source:motion.source??'embedded-original-unverified',formalPlacementAllowed:false});
+   }
+
   }
   for(const b of input.audioMaster.bindings){
    const id='SE-DEV2-'+b.actionId+'-'+b.event,r=d.action.find(x=>x.actionId===b.actionId);
