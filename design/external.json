@@ -398,5 +398,12 @@
     "status": "draft-pending-review",
     "screenCount": 25,
     "approval": "pending"
-  }
+  },
+  "designScope": "画面遷移・画面設計・機能設計（画面ごとの表示内容・操作・入出力・状態・受入条件）",
+  "designSections": [
+    "画面遷移",
+    "画面設計",
+    "機能設計"
+  ],
+  "internalDesignBoundary": "実体ファイル・具体的なデータインスタンス・プログラム実装・参照依存台帳は内部設計で管理"
 }
