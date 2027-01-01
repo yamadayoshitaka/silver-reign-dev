@@ -5,6 +5,7 @@ import {loadRegisteredWalkCharacter} from './registered-walk-character.mjs';
 import {createRegisteredActorRuntime} from '../core/registered-actor-runtime.mjs';
 import {buildRegisteredActorAudio,createRegisteredActorAudio} from '../core/registered-actor-audio.mjs';
 import {createEventDispatcher} from '../core/event-dispatcher.mjs';
+import {prefetchRegisteredSceneRegion} from '../core/registered-dev2-scene-plan.mjs';
 export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewport,plan,gameplay,colliderIndex,audio}){
  const {characterProfile,characterRegistry,physicsPolicy,actorMaster,uiMaster,eventBindings,viewMaster}=gameplay;
  const record=characterRegistry.records.find(r=>r.id===characterProfile.characterMaster.id);
@@ -22,6 +23,15 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
     // Until detail streaming is integrated, never allow traversal beyond displayed collider radius.
     const limit=plan.policy.detailRadiusMeters-radius-2;
     if(Math.hypot(targetX-plan.focus.x,targetZ-plan.focus.z)>limit){container.dataset.detailBoundary='true';return {x,z}}
+    // Authorize the destination against the exact saved revision before collision movement.
+    // This is a synchronous registered-plan prefetch; it does not claim streamed rendering.
+    try {
+     const ticket=prefetchRegisteredSceneRegion(plan,{x:targetX,z:targetZ,radiusMeters:Math.max(radius,1)});
+     if(ticket.revisionId!==plan.revisionId||!ticket.cells.length)throw Error('Stale registered movement region');
+     container.dataset.prefetchRevision=ticket.revisionId;
+     container.dataset.prefetchCells=String(ticket.cells.length);
+     container.dataset.prefetchReady='true';
+    }catch(e){container.dataset.prefetchReady='false';container.dataset.prefetchError=e.message;return {x,z}}
     const result=colliderIndex.sweep({x,z,footY},{x:targetX,z:targetZ},{radius,height});
     container.dataset.contactCount=String(result.contacts.length);return result;
    }});
