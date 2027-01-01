@@ -213,3 +213,23 @@ export function validateRegisteredRailLodBounds(byLevel,policy){
  }
  return canonical;
 }
+
+/** Release a streamed detail region without disposing shared registered GLB geometry/material. */
+export function releaseRegisteredDetailRegion(region){
+ if(!region?.group||!Array.isArray(region.group.children))throw Error('Invalid registered detail region');
+ const group=region.group;
+ group.removeFromParent();
+ let meshes=0;
+ const releaseChildren=parent=>{
+  for(const child of [...parent.children]){
+   if(Array.isArray(child.children)&&child.children.length)releaseChildren(child);
+   child.removeFromParent();
+   // InstancedMesh.dispose frees its per-instance GPU buffers; geometry/material
+   // belong to the bounded master caches and must survive a region swap.
+   if(child.isInstancedMesh){child.dispose();meshes++}
+  }
+ };
+ releaseChildren(group);
+ region.railLodBatches=[];
+ return {releasedInstances:meshes};
+}
