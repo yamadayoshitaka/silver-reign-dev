@@ -1,11 +1,12 @@
 // Synchronize only supplied changed development files. Existing IDs and historical records are retained.
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,writeFile,rename,unlink,mkdir,rmdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {resolve,relative,dirname,posix} from 'node:path';
 const root=resolve(import.meta.dirname,'..');
 const inventoryPath='design/internal/asset-inventory.json';
-const inventory=JSON.parse(await readFile(resolve(root,inventoryPath),'utf8'));
+const initialText=await readFile(resolve(root,inventoryPath),'utf8');
+const inventory=JSON.parse(initialText);
 const byPath=new Map(inventory.records.map(x=>[x.path,x])),verified=new Map(inventory.verifiedFiles.map(x=>[x.path,x]));
 const ids=new Set(inventory.records.map(x=>x.assetId));
 const date=new Date().toISOString().slice(0,10);
@@ -13,11 +14,12 @@ const date=new Date().toISOString().slice(0,10);
 // Explicit paths remain supported for controlled single-file updates.
 const args=process.argv.slice(2);
 const gitChanged=args.includes('--git-changed');
+const checkOnly=args.includes('--check');
 const baseAt=args.indexOf('--base');
 if(baseAt>=0&&!gitChanged)throw Error('--base requires --git-changed');
 const base=baseAt>=0?args[baseAt+1]:undefined;
 if(baseAt>=0&&(!base||base.startsWith('-')||!/^[a-zA-Z0-9_./^-]+$/.test(base)))throw Error('Invalid --base ref');
-const excluded=new Set(['--git-changed','--base',base]);
+const excluded=new Set(['--git-changed','--check','--base',base]);
 const explicit=args.filter(x=>!excluded.has(x));
 // Reject deleted or untracked paths rather than silently inventing inventory records.
 const invalidArgs=explicit.filter(x=>x.startsWith('--'));
@@ -61,5 +63,18 @@ const {validateInventory,reconcileInventoryReferences,assertActiveReferenceInteg
 const normalized=reconcileInventoryReferences(inventory);
 validateInventory(normalized);
 assertActiveReferenceIntegrity(normalized);
-await writeFile(resolve(root,inventoryPath),JSON.stringify(normalized,null,2)+'\n');
-console.log('Synchronized',paths.length,'development files; pending CI');
+const output=JSON.stringify(normalized,null,2)+'\n';
+if(checkOnly){
+ if(initialText!==output)throw Error('Inventory synchronization required');
+ console.log('Inventory verified:',paths.length);
+}else{
+ const lock=resolve(root,inventoryPath+'.lock'),tmp=resolve(root,inventoryPath+'.sync-'+process.pid);
+ await mkdir(lock);
+ try{
+  if(await readFile(resolve(root,inventoryPath),'utf8')!==initialText)throw Error('Inventory changed concurrently');
+  await writeFile(tmp,output,{flag:'wx'});
+  await rename(tmp,resolve(root,inventoryPath));
+ }catch(e){await unlink(tmp).catch(()=>{});throw e}
+ finally{await rmdir(lock)}
+ console.log('Synchronized',paths.length,'development files; pending CI');
+}

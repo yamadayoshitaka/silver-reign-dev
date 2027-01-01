@@ -85,7 +85,7 @@
       "id": "INF-05",
       "title": "Automatic inventory and source hash sync",
       "status": "in_progress",
-      "details": "Git-diff inventory sync implemented; end-to-end registration pipeline pending.",
+      "details": "Atomic sync and read-only check implemented; registration pipeline CI acceptance pending.",
       "evidence": null
     },
     {

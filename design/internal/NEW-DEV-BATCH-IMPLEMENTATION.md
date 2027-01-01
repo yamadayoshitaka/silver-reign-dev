@@ -157,3 +157,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 ### INF-04 certified; INF-05 synchronization hardening
 - INF-04 certified by core CI `53125029481` and Android CI `53125029494` at `682159adaffbf6f62c732e324f4ecfa18c8a064d`; infrastructure 7/10.
 - Inventory synchronization now rejects unknown CLI flags and validates/reconciles the dependency graph before persisting. CI acceptance for INF-05 remains pending.
+
+### INF-05 synchronization hardening
+- Inventory sync supports non-writing `--check`, exclusive lock, stale snapshot rejection, atomic rename and temporary file cleanup. End-to-end CI acceptance remains pending.
