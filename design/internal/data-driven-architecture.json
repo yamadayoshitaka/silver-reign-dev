@@ -766,5 +766,34 @@
       "production": "isolated configuration and storage; gated promotion only"
     },
     "runtimeImplementation": "not-implemented"
+  },
+  "semanticReconciliationReview": {
+    "status": "blocked-pending-reviewed-semantics",
+    "source": "design/function-spec-catalog.json#internalFunctionReconciliation.missingMappings",
+    "reviewCriteria": [
+      "UI trigger and exact screen",
+      "operation meaning and side effects",
+      "input/output and error contracts",
+      "external function ID and handler ID",
+      "registered program ID and test evidence"
+    ],
+    "unresolvedByScreen": {
+      "EX-00-MENU": 1,
+      "EX-01-MAP2D-EDIT": 1,
+      "EX-01-MAP3D-PREVIEW": 1,
+      "EX-02-OBJECT-DETAIL": 1,
+      "EX-03-BUILDING-LIST": 2,
+      "EX-03-BUILDING-EDIT": 1,
+      "EX-04-AUDIO-LIST": 1,
+      "EX-04-AUDIO-DETAIL": 2,
+      "EX-04-AUDIO-BIND": 1,
+      "EX-05-GENERATOR": 2,
+      "EX-05-JOBS": 1,
+      "EX-06-UI-LIST": 2,
+      "EX-07-BINDINGS-LIST": 1,
+      "EX-08-CHARACTER-LIST": 2
+    },
+    "rule": "Never infer semantics from function ordinal, screen proximity or similar operation names. All unresolved mappings retain null programId and remain disabled.",
+    "count": 19
   }
 }
