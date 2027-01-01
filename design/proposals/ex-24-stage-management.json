@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "screenId": "EX-24-STAGE-MANAGEMENT",
-  "approval": "proposed-awaiting-visual-review",
+  "approval": "approved",
   "createdOn": "2027-01-01",
   "implementationStatus": "not-implemented",
   "parent": "continent",
@@ -24,6 +24,8 @@
     "2D saved data is canonical",
     "stage is independently ID-managed",
     "nested stages remain undecided",
-    "existing 28 approvals remain unchanged"
-  ]
+    "existing 28 approvals remain unchanged",
+    "visual screen mock approved by user"
+  ],
+  "approvedOn": "2027-01-01"
 }
