@@ -93,3 +93,23 @@ test('repeated BGM start while play is pending does not allocate a duplicate pla
  assert.equal(audio.getState().unlocked,true);
  audio.dispose();
 });
+
+test('pinned walk, run and landing events resolve to distinct verified OGG binaries',()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ const expected=[
+  ['ACT-DEV2-walk','footstep','kenney_impact_footstep_grass_000'],
+  ['ACT-DEV2-run','footstep','kenney_impact_footstep_grass_000'],
+  ['ACT-DEV2-land','start','kenney_impact_impactSoft_medium_000']
+ ];
+ for(const [action,event,id] of expected){
+  const effect=catalog.effect(action,event);
+  assert.equal(effect?.id,id,action+'::'+event);
+  assert.equal(effect.sourceRegistry.license,'CC0-1.0');
+  assert.equal(effect.sourceRegistry.redistributionAllowed,true);
+  const bytes=fs.readFileSync(new URL('../'+effect.path,import.meta.url));
+  assert.equal(bytes.length,effect.bytes);
+  assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\\0').update(bytes).digest('hex'),effect.sourceBlobSha);
+ }
+ assert.equal(catalog.effect('ACT-DEV2-land','footstep'),null);
+ assert.equal(catalog.effect('ACT-DEV2-swim','start'),null);
+});
