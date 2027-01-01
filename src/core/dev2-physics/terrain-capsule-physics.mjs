@@ -31,6 +31,8 @@ export function sweepCapsule({x,z,y,targetX,targetZ,height,radius=.3,maxSlopeDeg
 }
 export function stepGroundVertical({y,velocity=0,fallStartY=null,fallSeconds=0,supportY,dt,hp,stepM=.35}){
  const tickDamage=(from,to)=>Math.max(0,Math.floor(to)-Math.max(2,Math.floor(from)))*10;
+ // Paused frames must not advance fall timers or apply gravity.
+ if(dt===0&&y!==null)return {y,velocity,fallStartY,fallSeconds,hp,landed:false,down:false};
  if(y===null)return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp,landed:false,down:false};
  if(fallStartY===null&&supportY>=y-stepM&&velocity<=0)return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp,landed:false,down:false};
  const nextSeconds=fallSeconds+dt;
