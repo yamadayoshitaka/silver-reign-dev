@@ -2941,8 +2941,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "c52793194536598f6e196d994477ba48a5003eae",
-      "contentLength": 4746,
+      "blobSha": "824294eb20aef026d6a56c64b67370a8b29add39",
+      "contentLength": 4994,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3015,8 +3015,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "5f3be01d2e2f0e453ccbcba232faf6a6741d4e7a",
-      "contentLength": 4959,
+      "blobSha": "18603c3d1bdaadc9ee90000100f5e588e8f71890",
+      "contentLength": 5026,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3096,8 +3096,8 @@
         "src/core/registered-base-colliders.mjs",
         "src/core/dev2-environment-runtime.mjs"
       ],
-      "blobSha": "583be887e10076c9080d665241516c606fe43711",
-      "contentLength": 10421,
+      "blobSha": "8bfabc4bae010f9f8a6a8b648e48aaf38e0a02ea",
+      "contentLength": 10926,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3116,8 +3116,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "3ebc788c5154378b22ffcc111d8a2d79170f10cd",
-      "contentLength": 9064,
+      "blobSha": "f546ec26da3c52e3d03a756dbeea5d9452abb78c",
+      "contentLength": 9706,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17088,7 +17088,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-environment-runtime.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [
         {
@@ -17118,11 +17118,18 @@
           "previousBlobSha": "482eb78a413fcb465a233f39195dcf80029b2cde",
           "blobSha": "c52793194536598f6e196d994477ba48a5003eae",
           "note": "Night stars suppressed under all registered cloudy/rain/snow/storm weather; regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "c52793194536598f6e196d994477ba48a5003eae",
+          "blobSha": "824294eb20aef026d6a56c64b67370a8b29add39",
+          "note": "Parallel independent group C/F: audio playback failure handling and cloud mobile-budget validation"
         }
       ],
-      "blobSha": "c52793194536598f6e196d994477ba48a5003eae",
+      "blobSha": "824294eb20aef026d6a56c64b67370a8b29add39",
       "contentMetadata": {
-        "contentLength": 4746
+        "contentLength": 4994
       }
     },
     {
@@ -17354,7 +17361,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-actor-audio.mjs",
       "exists": true,
-      "version": 6,
+      "version": 7,
       "dependencies": [],
       "dependents": [
         {
@@ -17412,11 +17419,18 @@
           "previousBlobSha": "ad2ad70cd79db10297b01d5c10569c5ad877f45a",
           "blobSha": "5f3be01d2e2f0e453ccbcba232faf6a6741d4e7a",
           "note": "Prevent stale effect playback promise from updating disposed audio state"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "5f3be01d2e2f0e453ccbcba232faf6a6741d4e7a",
+          "blobSha": "18603c3d1bdaadc9ee90000100f5e588e8f71890",
+          "note": "Parallel independent group C/F: audio playback failure handling and cloud mobile-budget validation"
         }
       ],
-      "blobSha": "5f3be01d2e2f0e453ccbcba232faf6a6741d4e7a",
+      "blobSha": "18603c3d1bdaadc9ee90000100f5e588e8f71890",
       "contentMetadata": {
-        "contentLength": 4959
+        "contentLength": 5026
       }
     },
     {
@@ -17718,7 +17732,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/dev2-world-runtime.test.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-261",
@@ -17779,11 +17793,18 @@
           "previousBlobSha": "de0ffeab6efeec388a7f9644d63ef4c5a597030b",
           "blobSha": "583be887e10076c9080d665241516c606fe43711",
           "note": "Verified star-weather task completion and cloud instancing/drift regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "583be887e10076c9080d665241516c606fe43711",
+          "blobSha": "8bfabc4bae010f9f8a6a8b648e48aaf38e0a02ea",
+          "note": "Parallel independent group C/F: audio playback failure handling and cloud mobile-budget validation"
         }
       ],
-      "blobSha": "583be887e10076c9080d665241516c606fe43711",
+      "blobSha": "8bfabc4bae010f9f8a6a8b648e48aaf38e0a02ea",
       "contentMetadata": {
-        "contentLength": 10421
+        "contentLength": 10926
       }
     },
     {
@@ -17817,7 +17838,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-audio.test.mjs",
       "exists": true,
-      "version": 9,
+      "version": 10,
       "dependencies": [
         {
           "targetId": "FILE-287",
@@ -17891,11 +17912,18 @@
           "previousBlobSha": "220f2a4184fc8cd77d48ecc4e2a7621a940262ac",
           "blobSha": "3ebc788c5154378b22ffcc111d8a2d79170f10cd",
           "note": "Prevent stale effect playback promise from updating disposed audio state"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "3ebc788c5154378b22ffcc111d8a2d79170f10cd",
+          "blobSha": "f546ec26da3c52e3d03a756dbeea5d9452abb78c",
+          "note": "Parallel independent group C/F: audio playback failure handling and cloud mobile-budget validation"
         }
       ],
-      "blobSha": "3ebc788c5154378b22ffcc111d8a2d79170f10cd",
+      "blobSha": "f546ec26da3c52e3d03a756dbeea5d9452abb78c",
       "contentMetadata": {
-        "contentLength": 9064
+        "contentLength": 9706
       }
     },
     {
