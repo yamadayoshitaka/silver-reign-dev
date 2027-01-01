@@ -3015,8 +3015,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "18603c3d1bdaadc9ee90000100f5e588e8f71890",
-      "contentLength": 5026,
+      "blobSha": "d9bf55427a7cc4d07b6b958382cc01fd28368adb",
+      "contentLength": 5345,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3116,8 +3116,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "e6b0db21cf650a92b6674aab79ce2d9b8307646b",
-      "contentLength": 10379,
+      "blobSha": "4d585e4260a55dd91b99bf8b8f44ce786052392f",
+      "contentLength": 11313,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17570,7 +17570,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-actor-audio.mjs",
       "exists": true,
-      "version": 7,
+      "version": 8,
       "dependencies": [],
       "dependents": [
         {
@@ -17635,11 +17635,18 @@
           "previousBlobSha": "5f3be01d2e2f0e453ccbcba232faf6a6741d4e7a",
           "blobSha": "18603c3d1bdaadc9ee90000100f5e588e8f71890",
           "note": "Parallel independent group C/F: audio playback failure handling and cloud mobile-budget validation"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "18603c3d1bdaadc9ee90000100f5e588e8f71890",
+          "blobSha": "d9bf55427a7cc4d07b6b958382cc01fd28368adb",
+          "note": "Day/night source-pinned BGM resolution and no duplicate playback"
         }
       ],
-      "blobSha": "18603c3d1bdaadc9ee90000100f5e588e8f71890",
+      "blobSha": "d9bf55427a7cc4d07b6b958382cc01fd28368adb",
       "contentMetadata": {
-        "contentLength": 5026
+        "contentLength": 5345
       }
     },
     {
@@ -18068,7 +18075,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-audio.test.mjs",
       "exists": true,
-      "version": 11,
+      "version": 12,
       "dependencies": [
         {
           "targetId": "FILE-287",
@@ -18156,11 +18163,18 @@
           "previousBlobSha": "f546ec26da3c52e3d03a756dbeea5d9452abb78c",
           "blobSha": "e6b0db21cf650a92b6674aab79ce2d9b8307646b",
           "note": "Source-pinned day/night BGM audit regression; no fabricated night track"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e6b0db21cf650a92b6674aab79ce2d9b8307646b",
+          "blobSha": "4d585e4260a55dd91b99bf8b8f44ce786052392f",
+          "note": "Day/night source-pinned BGM resolution and no duplicate playback"
         }
       ],
-      "blobSha": "e6b0db21cf650a92b6674aab79ce2d9b8307646b",
+      "blobSha": "4d585e4260a55dd91b99bf8b8f44ce786052392f",
       "contentMetadata": {
-        "contentLength": 10379
+        "contentLength": 11313
       }
     },
     {
