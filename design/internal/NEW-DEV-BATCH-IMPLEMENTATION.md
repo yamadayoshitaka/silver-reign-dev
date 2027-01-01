@@ -227,3 +227,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### Shared deletion approval and revision check
 - A browser shared draft containing deletion now requires `confirmDestructive:true` at the request envelope and an `expectedVersion` matching the current asset revision. Without either condition the persistent CLI rejects the batch without writes. Existing reverse-reference protection still applies.
+
+### INF-03 GitHub Actions authenticated persistence route
+- Data-driven core workflow now accepts optional `shared_operations_base64` on manual dispatch **only on dev-walk3d**. A valid UTF-8 JSON shared draft must include `confirmRemoteCommit:true`; deletion additionally requires `confirmDestructive:true` and matching asset revision. A dedicated job has scoped contents:write, serializes registry commits, dry-runs then atomically applies changes, validates inventory, and commits **only** `design/internal/asset-inventory.json` using the GitHub Actions token. No token is exposed to browser JavaScript. Default push/test jobs retain read-only permissions. Actual remote dispatch/commit has not yet been exercised; INF-03 remains in progress until verified.

@@ -12,6 +12,11 @@ on:
       - 'scripts/**'
       - '.github/workflows/data-driven-core-tests.yml'
   workflow_dispatch:
+    inputs:
+      shared_operations_base64:
+        description: "Optional base64 UTF-8 shared CRUD request; dev-walk3d only, explicit approval required"
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
@@ -60,3 +65,45 @@ jobs:
           name: registered-dev2-collider-cache
           path: build/dev2-world/collider-cache.json
           retention-days: 7
+
+  shared-registry-commit:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev-walk3d' && inputs.shared_operations_base64 != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: silver-reign-shared-registry-dev-walk3d
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev-walk3d
+          persist-credentials: true
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Decode explicitly supplied shared CRUD request
+        env:
+          SHARED_REQUEST_BASE64: ${{ inputs.shared_operations_base64 }}
+        run: |
+          node --input-type=module -e 'import {writeFileSync} from "node:fs";const s=process.env.SHARED_REQUEST_BASE64;if(!s||s.length>200000||!/^[A-Za-z0-9+/]*={0,2}$/.test(s)||s.length%4!==0)throw Error("Invalid base64 request");const data=Buffer.from(s,"base64");if(data.length>150000)throw Error("Request too large");const request=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(data));if(request.format!=="silver-reign-shared-operations"||request.applied!==false||request.confirmRemoteCommit!==true)throw Error("Explicit remote commit approval required");writeFileSync(process.env.RUNNER_TEMP+"/shared-operations.json",JSON.stringify(request))'
+      - name: Validate shared changes without modifying inventory
+        run: node scripts/apply-inventory-mutations.mjs "$RUNNER_TEMP/shared-operations.json"
+      - name: Persist approved shared changes and validate inventory
+        env:
+          INVENTORY_MUTATION_DRY_RUN: '0'
+        run: |
+          node scripts/apply-inventory-mutations.mjs "$RUNNER_TEMP/shared-operations.json"
+          node scripts/validate-internal-inventory.mjs
+      - name: Commit shared registry only to protected development scope
+        run: |
+          test "$(git branch --show-current)" = "dev-walk3d"
+          git diff --exit-code -- . ':!design/internal/asset-inventory.json'
+          git add -- design/internal/asset-inventory.json
+          git diff --cached --quiet && { echo "No registry changes"; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(registry): persist approved shared CRUD operations"
+          git push origin HEAD:refs/heads/dev-walk3d
