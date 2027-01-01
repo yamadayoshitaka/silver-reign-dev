@@ -23,6 +23,23 @@ try{
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.rendererMetricsIdle,{},{timeout:30000});
  const idleMetrics=JSON.parse((await get()).rendererMetricsIdle);
  assert.ok(idleMetrics.triangles>0&&idleMetrics.drawCalls>0);
+ // Compare only real WebGL snapshots at the same stationary actor/camera and detail epoch.
+ const stationary=await box.evaluate(async container=>{
+  const {compareRegisteredRenderMetrics}=await import('/src/viewer/registered-dev2-three.mjs');
+  const first=JSON.parse(container.dataset.rendererMetricsIdle);
+  await new Promise(resolve=>setTimeout(resolve,650));
+  const second=JSON.parse(container.dataset.rendererMetricsIdle);
+  const comparison=compareRegisteredRenderMetrics(first,second);
+  return {revisionId:comparison.revisionId,phase:comparison.phase,detailRegionSerial:comparison.detailRegionSerial,
+   before:{drawCalls:first.drawCalls,triangles:first.triangles,frameTimeMs:first.frameTimeMs},
+   after:{drawCalls:second.drawCalls,triangles:second.triangles,frameTimeMs:second.frameTimeMs},
+   delta:comparison.delta,measured:comparison.measured,qualityVerifiedExternally:comparison.qualityVerifiedExternally};
+ });
+ assert.equal(stationary.measured,true);
+ assert.equal(stationary.qualityVerifiedExternally,false);
+ assert.ok(stationary.before.drawCalls>0&&stationary.after.drawCalls>0);
+ console.log('REGISTERED_WEBGL_SAME_SCENE_REAL_MEASURED',JSON.stringify(stationary));
+
  const railLod=JSON.parse((await get()).railLodCounts);
  assert.equal(railLod.near+railLod.mid+railLod.far,+(await get()).railInstances);
  assert.ok(railLod.near+railLod.mid+railLod.far>0);
