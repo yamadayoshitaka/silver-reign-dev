@@ -102,12 +102,12 @@
     },
     {
       "path": "src/core/inventory-integrity.mjs",
-      "blobSha": "bc3e9cd4bb371b945050f4fea44d727c4702aac6",
+      "blobSha": "acd2ecf2050739a29f2826300cf65dd8ecc02cbe",
       "exists": true,
       "kind": "code",
       "references": [],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4644
+      "contentLength": 5249
     },
     {
       "path": "schemas/internal-asset-inventory.schema.json",
@@ -165,14 +165,14 @@
     },
     {
       "path": "tests/inventory-integrity.test.mjs",
-      "blobSha": "6042843054460865498130d20e0ce78c9241f211",
+      "blobSha": "95fe6e28bca94660733bc9dc4a4ddf7287eef27d",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/inventory-integrity.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3887
+      "contentLength": 4501
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "620158180449b68748a756622e89d7bfa179cad6",
-      "contentLength": 16023,
+      "blobSha": "66c7d43c555b499bbadb32d49a6c62d2fc386dce",
+      "contentLength": 16490,
       "verifiedBy": "exact Git blob hash"
     },
     {
@@ -3747,8 +3747,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/inventory-integrity.mjs",
       "exists": true,
-      "blobSha": "bc3e9cd4bb371b945050f4fea44d727c4702aac6",
-      "version": 3,
+      "blobSha": "acd2ecf2050739a29f2826300cf65dd8ecc02cbe",
+      "version": 4,
       "dependencies": [],
       "dependents": [
         {
@@ -3765,7 +3765,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4644
+        "contentLength": 5249
       },
       "changeHistory": [
         {
@@ -3781,6 +3781,13 @@
           "previousBlobSha": "e7f1649483324df8377677c8c2ff14738a18d22e",
           "blobSha": "bc3e9cd4bb371b945050f4fea44d727c4702aac6",
           "note": "Immutable CRUD prototype; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "bc3e9cd4bb371b945050f4fea44d727c4702aac6",
+          "blobSha": "acd2ecf2050739a29f2826300cf65dd8ecc02cbe",
+          "note": "Reciprocal reference graph normalization; CI pending"
         }
       ],
       "ciEvidence": {
@@ -4002,8 +4009,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/inventory-integrity.test.mjs",
       "exists": true,
-      "blobSha": "6042843054460865498130d20e0ce78c9241f211",
-      "version": 4,
+      "blobSha": "95fe6e28bca94660733bc9dc4a4ddf7287eef27d",
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-011",
@@ -4021,7 +4028,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3887
+        "contentLength": 4501
       },
       "changeHistory": [
         {
@@ -4044,6 +4051,13 @@
           "previousBlobSha": "cbecbad8f9d1d8e7c90606e13fe0bee17cf8d2b1",
           "blobSha": "6042843054460865498130d20e0ce78c9241f211",
           "note": "Correct active dependent regression test"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "6042843054460865498130d20e0ce78c9241f211",
+          "blobSha": "95fe6e28bca94660733bc9dc4a4ddf7287eef27d",
+          "note": "Reciprocal reference graph normalization; CI pending"
         }
       ],
       "ciEvidence": {
@@ -15763,7 +15777,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 14,
+      "version": 15,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15866,11 +15880,18 @@
           "previousBlobSha": "fbf5753f6b910d2070744320ad4f9adbb3669cb8",
           "blobSha": "620158180449b68748a756622e89d7bfa179cad6",
           "note": "Immutable CRUD prototype; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "620158180449b68748a756622e89d7bfa179cad6",
+          "blobSha": "66c7d43c555b499bbadb32d49a6c62d2fc386dce",
+          "note": "Reciprocal reference graph normalization; CI pending"
         }
       ],
-      "blobSha": "620158180449b68748a756622e89d7bfa179cad6",
+      "blobSha": "66c7d43c555b499bbadb32d49a6c62d2fc386dce",
       "contentMetadata": {
-        "contentLength": 16023
+        "contentLength": 16490
       }
     },
     {
