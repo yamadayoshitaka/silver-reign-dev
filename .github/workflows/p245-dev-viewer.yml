@@ -1,30 +1,12 @@
 name: P245 Erindor dev viewer quality gate
+# Run the expensive integrated browser/GLB gate once per verified batch,
+# not on every independent source-file commit. The batch ledger is the trigger.
 on:
   push:
     branches: [dev-walk3d]
     paths:
+      - 'design/internal/new-dev-parallel-wave-ci-evidence.json'
       - '.github/workflows/p245-dev-viewer.yml'
-      - 'scripts/optimize-p245-dev.mjs'
-      - 'scripts/bake-p245-physics-clips.mjs'
-      - 'scripts/stage-p245-physics-registration.mjs'
-      - 'tests/p245-fall-browser.mjs'
-      - 'design/internal/asset-inventory.json'
-      - 'tests/p245-physics-bake.test.mjs'
-      - 'scripts/build-p245-docking-candidate.py'
-      - 'scripts/sync-dev-inventory.mjs'
-      - 'design/character-management-registry.json'
-      - 'tests/p245-merged-structure.test.py'
-      - 'scripts/blender-p245-neck-merge.py'
-      - 'design/p245-dev-viewer-character.json'
-      - 'prototype/data-driven/erindor-p245-dev.html'
-      - 'tests/p245-dev-viewer.e2e.mjs'
-      - 'tests/registered-gameplay-browser.e2e.mjs'
-      - 'tests/mock30-browser.e2e.mjs'
-      - 'src/viewer/**'
-      - 'src/core/**'
-      - 'src/ui/**'
-      - 'mock30/**'
-      - 'design/registered-*.json'
   workflow_dispatch:
 permissions:
   contents: write
