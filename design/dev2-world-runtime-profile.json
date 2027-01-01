@@ -26,21 +26,24 @@
     "materialAliases": {
       "timber-oak": "MAT-DEV2-WOOD_DARK_OAK"
     },
-    "supplementalColliders": {
-      "ERD_FIELD_ROCK_INSTANCED_V1": {
-        "componentId": "rock-body-test",
-        "materialId": "MAT-DEV2-STONE_GREY_DRAFT",
-        "halfExtentsFactors": [
-          0.65,
-          0.377,
-          0.5525
-        ],
-        "centerHeightFactor": 0.31,
-        "status": "test-only",
-        "note": "Conservative rotated bounds from registered renderer's IcosahedronGeometry(size * .65), scale(1,.58,.85), translateY(size*.31). The DEV2 collisionComponents source was empty; this is a new test-only collider pending contact/visual approval."
-      }
+    "supplementalColliders": {},
+    "materialAliasNote": "Existing DEV2 timber-oak contact identity is retained; the new DEV test alias points to registered WOOD_DARK_OAK; not formal physical equivalence approval.",
+    "collisionComponentOverrides": {
+      "ERD_FIELD_ROCK_INSTANCED_V1": [
+        {
+          "componentId": "rock-body-test",
+          "materialId": "MAT-DEV2-STONE_GREY_DRAFT",
+          "shape": "registered_box",
+          "halfExtentsM": [
+            0.65,
+            0.377,
+            0.5525
+          ],
+          "centerHeightM": 0.31
+        }
+      ]
     },
-    "materialAliasNote": "Existing DEV2 timber-oak contact identity is retained; the new DEV test alias points to registered WOOD_DARK_OAK; not formal physical equivalence approval."
+    "collisionOverrideNote": "Test-only declarative rock collider matches existing renderer IcosahedronGeometry dimensions and registered instance transforms; not a GLB silhouette measurement."
   },
   "environment": {
     "id": "ENV-DEV2-SKY-RUNTIME-TEST",
