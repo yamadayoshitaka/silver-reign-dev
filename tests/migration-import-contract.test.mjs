@@ -15,3 +15,13 @@ test('pinned import candidate enforces path hash type and non-placement',()=>{
   assert.equal(validateMigrationImport({...entry,format,localPath},contract).placementAllowed,false);
  }
 });
+
+test('delta plan skips identical source and content, retains removed references for review',async()=>{
+ const {planMigrationDelta}=await import('../scripts/import-dev2-delta.mjs');
+ const other={...entry,localPath:'assets/migration/dev2-character-audio/old.glb'};
+ assert.deepEqual(planMigrationDelta([entry],[entry],contract).map(x=>x.action),['skip']);
+ assert.equal(planMigrationDelta([{...entry,localSha256:'d'.repeat(64)}],[entry],contract)[0].action,'review');
+ assert.equal(planMigrationDelta([entry],[entry,other],contract).find(x=>x.localPath===other.localPath).action,'retain');
+ assert.throws(()=>planMigrationDelta([entry,entry],[],contract),/Duplicate source/);
+ assert.throws(()=>planMigrationDelta([],[entry,entry],contract),/Duplicate local/);
+});
