@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "4c4d1db671112a2b090fb74f66283bcc34478ebf",
-      "contentLength": 18679,
+      "blobSha": "90ce1451af5472e1561333ea1b9b446d4a3b99e2",
+      "contentLength": 19222,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3219,6 +3219,15 @@
       "references": [],
       "blobSha": "37cf7ab056646f0acabcef033aa90379cf8a9097",
       "contentLength": 1199,
+      "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "design/internal/new-dev-infrastructure-ledger.json",
+      "kind": "json",
+      "exists": true,
+      "references": [],
+      "blobSha": "c0181d40177796e4eba4284dc958ca27da6096a3",
+      "contentLength": 2778,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -15828,7 +15837,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 19,
+      "version": 20,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15966,11 +15975,18 @@
           "previousBlobSha": "12226ebae5d2e220b2285fd36e5b730d87bc3b66",
           "blobSha": "4c4d1db671112a2b090fb74f66283bcc34478ebf",
           "note": "Batch persistence entry point; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "4c4d1db671112a2b090fb74f66283bcc34478ebf",
+          "blobSha": "90ce1451af5472e1561333ea1b9b446d4a3b99e2",
+          "note": "INF gate ledger and audited completion; CI pending"
         }
       ],
-      "blobSha": "4c4d1db671112a2b090fb74f66283bcc34478ebf",
+      "blobSha": "90ce1451af5472e1561333ea1b9b446d4a3b99e2",
       "contentMetadata": {
-        "contentLength": 18679
+        "contentLength": 19222
       }
     },
     {
@@ -17319,6 +17335,31 @@
       "blobSha": "37cf7ab056646f0acabcef033aa90379cf8a9097",
       "contentMetadata": {
         "contentLength": 1199
+      }
+    },
+    {
+      "assetId": "FILE-306",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/new-dev-infrastructure-ledger.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "c0181d40177796e4eba4284dc958ca27da6096a3",
+          "note": "INF gate ledger and audited completion; CI pending"
+        }
+      ],
+      "blobSha": "c0181d40177796e4eba4284dc958ca27da6096a3",
+      "contentMetadata": {
+        "contentLength": 2778
       }
     }
   ]
