@@ -123,3 +123,17 @@ test("mount fails before adding DOM when a registered program handler is missing
   assert.throws(() => mountGameplayOverlay({container, masterConfig:config, eventBindings:bindings, handlers:{}}), /Missing gameplay handler/);
   assert.equal(container.children.length, 0);
 });
+
+test("HUD uses CSS safe-area clamps without changing atomic master geometry", () => {
+  const container = fakeHost();
+  const handlers = Object.fromEntries(bindings.programs.map(program => [program.handlerKey, () => {}]));
+  const runtime = mountGameplayOverlay({container, masterConfig:config, eventBindings:bindings, handlers});
+  const [lever, attack] = container.children[0].children;
+  for (const control of [lever, attack]) {
+    assert.match(control.style.bottom, /safe-area-inset-bottom/);
+    assert.match(control.style.bottom, /safe-area-inset-top/);
+  }
+  assert.match(lever.style.left, /clamp/);
+  assert.match(attack.style.right, /clamp/);
+  runtime.dispose();
+});
