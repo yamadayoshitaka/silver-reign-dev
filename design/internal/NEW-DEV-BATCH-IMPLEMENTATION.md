@@ -84,3 +84,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-04 reciprocal reference graph
 - Added `reconcileInventoryReferences` to derive deterministic reverse references from forward dependencies; preserves source immutability and is idempotent. Regression test verifies exact reverse edges and repeat execution. Integration into registration transaction/persistence remains pending. CI baseline eb d9a7b2 (full SHA ebd9a7b28f217e169c65b93fa9dfb47f9a64108d) core 53120890433 and Android 53120890444 both successful.
+
+### INF-03/INF-04 CRUD integration
+- `mutateInventory` now invokes `reconcileInventoryReferences` before validating and returning every create/update/delete result, so reverse edges cannot remain stale after a registry mutation. Added regression test for creating a reference, moving it to a different target on update, and preserving the input snapshot. File persistence and all-master UI wiring remain pending. Baseline commit 14c15053aea058e3ac3caa93b10403c4e877ac23 passed core 53121036961 and Android 53121036968.
