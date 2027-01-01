@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 59,
+  "completedChildren": 60,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -2806,8 +2806,29 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "dfce05fd6aabe5be4e55281eee296af86bd8ea68",
+          "changedFiles": [
+            "tests/registered-actor-runtime.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53169674450,
+          "ciCommit": "dfce05fd6aabe5be4e55281eee296af86bd8ea68",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53169674519
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/p245-dev-viewer-character.json"
+          ],
+          "acceptanceDetails": "Saved L1 sloped terrain integration validates HP decrease after >3s fall, capsule foot support across down/recover, action-gated ground pose support, and return to idle; Core and Android CI succeeded. Coastal L1 synthetic integration also passed, but separate NEWDEV-024-S05 remains pending actual Erindor browser GLB run."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
