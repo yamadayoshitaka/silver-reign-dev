@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-18-GAME-SETTINGS",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "tabs": [
+    "controls",
+    "camera",
+    "graphics",
+    "audio",
+    "debug"
+  ],
+  "rules": [
+    "accessible from 3D gameplay screen",
+    "settings split between development/test and production persistence",
+    "setting fields, defaults, persistence targets and event IDs defined by masters",
+    "camera behind character by default",
+    "optional one-third movement speed",
+    "debug overlay FPS, coordinates, colliders and event logs",
+    "mock only, no actual persistence"
+  ]
+}
