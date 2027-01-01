@@ -817,12 +817,12 @@
     },
     {
       "path": "design/navigation.json",
-      "blobSha": "2a7fcd3986011e31f0d03d57f258250a104a6bb6",
+      "blobSha": "be7f211fe804263f473b2dad6008e9db228be4bf",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "GitHub recursive tree",
-      "contentLength": 6207
+      "contentLength": 24214
     },
     {
       "path": "design/physics.json",
@@ -4548,7 +4548,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/navigation.json",
       "exists": true,
-      "blobSha": "2a7fcd3986011e31f0d03d57f258250a104a6bb6",
+      "blobSha": "be7f211fe804263f473b2dad6008e9db228be4bf",
       "version": 1,
       "dependencies": [],
       "dependents": [
@@ -4561,7 +4561,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 6207
+        "contentLength": 24214
       },
       "changeHistory": [],
       "ciEvidence": {
