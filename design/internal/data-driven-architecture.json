@@ -284,5 +284,261 @@
     "登録済みテストマスタを使用したCRUDと2D→3D結合テスト",
     "CI成功"
   ],
-  "verificationStatus": "not-run"
+  "verificationStatus": "not-run",
+  "programCiTraceability": {
+    "schemaVersion": 1,
+    "policy": "source files remain in Git; program IDs and verification evidence remain in JSON; no CI pass inferred from design",
+    "programs": [
+      {
+        "programId": "PRG-REGISTRY-CRUD",
+        "sourcePath": "src/core/registry-crud.mjs",
+        "role": "登録・更新・削除",
+        "sourceType": "git",
+        "ci": {
+          "workflow": "Data-driven core validation",
+          "requiredChecks": [
+            "inventory-integrity",
+            "node-unit-tests"
+          ],
+          "lastVerifiedCommit": null,
+          "lastRunId": null,
+          "lastConclusion": "not-attributed-to-program",
+          "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program"
+        },
+        "relations": {
+          "externalFunctionIds": [],
+          "uiEventIds": [],
+          "testFilePaths": []
+        },
+        "changePolicy": {
+          "onSourceChange": "invalidate-program-verification",
+          "onDependencyChange": "rerun-dependent-tests",
+          "onFailure": "block-completed-status"
+        }
+      },
+      {
+        "programId": "PRG-REGISTRY-STORE",
+        "sourcePath": "src/core/registry-store.mjs",
+        "role": "マスタ保存",
+        "sourceType": "git",
+        "ci": {
+          "workflow": "Data-driven core validation",
+          "requiredChecks": [
+            "inventory-integrity",
+            "node-unit-tests"
+          ],
+          "lastVerifiedCommit": null,
+          "lastRunId": null,
+          "lastConclusion": "not-attributed-to-program",
+          "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program"
+        },
+        "relations": {
+          "externalFunctionIds": [],
+          "uiEventIds": [],
+          "testFilePaths": []
+        },
+        "changePolicy": {
+          "onSourceChange": "invalidate-program-verification",
+          "onDependencyChange": "rerun-dependent-tests",
+          "onFailure": "block-completed-status"
+        }
+      },
+      {
+        "programId": "PRG-EVENT-DISPATCH",
+        "sourcePath": "src/core/event-dispatcher.mjs",
+        "role": "イベント分配",
+        "sourceType": "git",
+        "ci": {
+          "workflow": "Data-driven core validation",
+          "requiredChecks": [
+            "inventory-integrity",
+            "node-unit-tests"
+          ],
+          "lastVerifiedCommit": null,
+          "lastRunId": null,
+          "lastConclusion": "not-attributed-to-program",
+          "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program"
+        },
+        "relations": {
+          "externalFunctionIds": [],
+          "uiEventIds": [],
+          "testFilePaths": []
+        },
+        "changePolicy": {
+          "onSourceChange": "invalidate-program-verification",
+          "onDependencyChange": "rerun-dependent-tests",
+          "onFailure": "block-completed-status"
+        }
+      },
+      {
+        "programId": "PRG-STAGE-STORE",
+        "sourcePath": "src/core/stage-store.mjs",
+        "role": "2Dステージ保存",
+        "sourceType": "git",
+        "ci": {
+          "workflow": "Data-driven core validation",
+          "requiredChecks": [
+            "inventory-integrity",
+            "node-unit-tests"
+          ],
+          "lastVerifiedCommit": null,
+          "lastRunId": null,
+          "lastConclusion": "not-attributed-to-program",
+          "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program"
+        },
+        "relations": {
+          "externalFunctionIds": [],
+          "uiEventIds": [],
+          "testFilePaths": []
+        },
+        "changePolicy": {
+          "onSourceChange": "invalidate-program-verification",
+          "onDependencyChange": "rerun-dependent-tests",
+          "onFailure": "block-completed-status"
+        }
+      },
+      {
+        "programId": "PRG-SCENE-PLAN",
+        "sourcePath": "src/core/scene-render-plan.mjs",
+        "role": "保存2Dから描画計画",
+        "sourceType": "git",
+        "ci": {
+          "workflow": "Data-driven core validation",
+          "requiredChecks": [
+            "inventory-integrity",
+            "node-unit-tests"
+          ],
+          "lastVerifiedCommit": null,
+          "lastRunId": null,
+          "lastConclusion": "not-attributed-to-program",
+          "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program"
+        },
+        "relations": {
+          "externalFunctionIds": [],
+          "uiEventIds": [],
+          "testFilePaths": []
+        },
+        "changePolicy": {
+          "onSourceChange": "invalidate-program-verification",
+          "onDependencyChange": "rerun-dependent-tests",
+          "onFailure": "block-completed-status"
+        }
+      },
+      {
+        "programId": "PRG-UI-CONTROLLER",
+        "sourcePath": "src/ui/registry-controller.mjs",
+        "role": "共通UI制御",
+        "sourceType": "git",
+        "ci": {
+          "workflow": "Data-driven core validation",
+          "requiredChecks": [
+            "inventory-integrity",
+            "node-unit-tests"
+          ],
+          "lastVerifiedCommit": null,
+          "lastRunId": null,
+          "lastConclusion": "not-attributed-to-program",
+          "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program"
+        },
+        "relations": {
+          "externalFunctionIds": [],
+          "uiEventIds": [],
+          "testFilePaths": []
+        },
+        "changePolicy": {
+          "onSourceChange": "invalidate-program-verification",
+          "onDependencyChange": "rerun-dependent-tests",
+          "onFailure": "block-completed-status"
+        }
+      },
+      {
+        "programId": "PRG-3D-RENDER",
+        "sourcePath": "src/viewer/render-scene-three.mjs",
+        "role": "3D表示",
+        "sourceType": "git",
+        "ci": {
+          "workflow": "Data-driven core validation",
+          "requiredChecks": [
+            "inventory-integrity",
+            "node-unit-tests"
+          ],
+          "lastVerifiedCommit": null,
+          "lastRunId": null,
+          "lastConclusion": "not-attributed-to-program",
+          "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program"
+        },
+        "relations": {
+          "externalFunctionIds": [],
+          "uiEventIds": [],
+          "testFilePaths": []
+        },
+        "changePolicy": {
+          "onSourceChange": "invalidate-program-verification",
+          "onDependencyChange": "rerun-dependent-tests",
+          "onFailure": "block-completed-status"
+        }
+      },
+      {
+        "programId": "PRG-SCREEN-REGISTRY",
+        "sourcePath": "src/core/screen-registry.mjs",
+        "role": "画面ID・URL・イベント遷移",
+        "sourceType": "git",
+        "ci": {
+          "workflow": "Data-driven core validation",
+          "requiredChecks": [
+            "inventory-integrity",
+            "node-unit-tests"
+          ],
+          "lastVerifiedCommit": null,
+          "lastRunId": null,
+          "lastConclusion": "not-attributed-to-program",
+          "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program"
+        },
+        "relations": {
+          "externalFunctionIds": [],
+          "uiEventIds": [],
+          "testFilePaths": []
+        },
+        "changePolicy": {
+          "onSourceChange": "invalidate-program-verification",
+          "onDependencyChange": "rerun-dependent-tests",
+          "onFailure": "block-completed-status"
+        }
+      },
+      {
+        "programId": "PRG-SCREEN-DATA-BINDING",
+        "sourcePath": "src/core/screen-data-binding.mjs",
+        "role": "画面のマスタ・インスタンス参照",
+        "sourceType": "git",
+        "ci": {
+          "workflow": "Data-driven core validation",
+          "requiredChecks": [
+            "inventory-integrity",
+            "node-unit-tests"
+          ],
+          "lastVerifiedCommit": null,
+          "lastRunId": null,
+          "lastConclusion": "not-attributed-to-program",
+          "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program"
+        },
+        "relations": {
+          "externalFunctionIds": [],
+          "uiEventIds": [],
+          "testFilePaths": []
+        },
+        "changePolicy": {
+          "onSourceChange": "invalidate-program-verification",
+          "onDependencyChange": "rerun-dependent-tests",
+          "onFailure": "block-completed-status"
+        }
+      }
+    ],
+    "integrityRules": [
+      "programId unique",
+      "sourcePath must exist in asset inventory",
+      "UI event -> function -> program must resolve before activation",
+      "CI evidence must include run ID and commit SHA",
+      "a passing workflow does not imply every program is covered"
+    ]
+  }
 }
