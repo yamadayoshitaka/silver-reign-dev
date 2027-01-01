@@ -2979,8 +2979,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "9c05bc2c25799ad758ac1f24f755eac4c9771078",
-      "contentLength": 2969,
+      "blobSha": "e39097e458f32b5ad60747452a61fb19a40dab47",
+      "contentLength": 3173,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2988,8 +2988,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "0bf37191d779e68ecd4c2268feda54fc0ba5975a",
-      "contentLength": 1047,
+      "blobSha": "43cecafe6967bf0ca5d56380197c08b6b87c073c",
+      "contentLength": 1064,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2997,8 +2997,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "e67b26f8b5d44fd42b9c67ffc5f4332bcf18b744",
-      "contentLength": 1048,
+      "blobSha": "87b3d2f349e5d632307e66e39ad8170b5fc49490",
+      "contentLength": 1065,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3129,8 +3129,8 @@
         "src/core/terrain-layer1.mjs",
         "design/registered-actor-runtime.json"
       ],
-      "blobSha": "e69f63ce058afc9f49bb12a5590d230cef52b381",
-      "contentLength": 4616,
+      "blobSha": "f2540544461ad4abf14d6dfc7e7552b5486c8db5",
+      "contentLength": 5456,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17274,7 +17274,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/terrain-capsule-physics.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -17292,11 +17292,18 @@
           "previousBlobSha": null,
           "blobSha": "9c05bc2c25799ad758ac1f24f755eac4c9771078",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "9c05bc2c25799ad758ac1f24f755eac4c9771078",
+          "blobSha": "e39097e458f32b5ad60747452a61fb19a40dab47",
+          "note": "Independent terrain sweep and swimming/dive geometry parameter hardening"
         }
       ],
-      "blobSha": "9c05bc2c25799ad758ac1f24f755eac4c9771078",
+      "blobSha": "e39097e458f32b5ad60747452a61fb19a40dab47",
       "contentMetadata": {
-        "contentLength": 2969
+        "contentLength": 3173
       }
     },
     {
@@ -17305,7 +17312,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/terrain-dive.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -17323,11 +17330,18 @@
           "previousBlobSha": null,
           "blobSha": "0bf37191d779e68ecd4c2268feda54fc0ba5975a",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "0bf37191d779e68ecd4c2268feda54fc0ba5975a",
+          "blobSha": "43cecafe6967bf0ca5d56380197c08b6b87c073c",
+          "note": "Independent terrain sweep and swimming/dive geometry parameter hardening"
         }
       ],
-      "blobSha": "0bf37191d779e68ecd4c2268feda54fc0ba5975a",
+      "blobSha": "43cecafe6967bf0ca5d56380197c08b6b87c073c",
       "contentMetadata": {
-        "contentLength": 1047
+        "contentLength": 1064
       }
     },
     {
@@ -17336,7 +17350,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/terrain-swim-transition.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -17354,11 +17368,18 @@
           "previousBlobSha": null,
           "blobSha": "e67b26f8b5d44fd42b9c67ffc5f4332bcf18b744",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e67b26f8b5d44fd42b9c67ffc5f4332bcf18b744",
+          "blobSha": "87b3d2f349e5d632307e66e39ad8170b5fc49490",
+          "note": "Independent terrain sweep and swimming/dive geometry parameter hardening"
         }
       ],
-      "blobSha": "e67b26f8b5d44fd42b9c67ffc5f4332bcf18b744",
+      "blobSha": "87b3d2f349e5d632307e66e39ad8170b5fc49490",
       "contentMetadata": {
-        "contentLength": 1048
+        "contentLength": 1065
       }
     },
     {
@@ -17976,7 +17997,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -18004,11 +18025,18 @@
           "previousBlobSha": null,
           "blobSha": "e69f63ce058afc9f49bb12a5590d230cef52b381",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e69f63ce058afc9f49bb12a5590d230cef52b381",
+          "blobSha": "f2540544461ad4abf14d6dfc7e7552b5486c8db5",
+          "note": "Independent terrain sweep and swimming/dive geometry parameter hardening"
         }
       ],
-      "blobSha": "e69f63ce058afc9f49bb12a5590d230cef52b381",
+      "blobSha": "f2540544461ad4abf14d6dfc7e7552b5486c8db5",
       "contentMetadata": {
-        "contentLength": 4616
+        "contentLength": 5456
       }
     },
     {
