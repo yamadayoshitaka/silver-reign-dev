@@ -97,12 +97,16 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
 /** Build from shared rendered instances. Material IDs are checked against registered master IDs. */
 export function buildRegisteredBaseColliders({plan,detail,rails,policy,materialIds,railBoundsByPath}){
  const index=createRegisteredColliderIndex({revisionId:plan.revisionId,cells:plan.cells,policy,terrain:plan.collider});
- const resolveMaterial=id=>{const mapped=policy.materialAliases[id]??id;require(materialIds.has(mapped),'unregistered material '+id);return mapped};
+ const resolveMaterial=id=>{const mapped=policy.materialAliases?.[id]??id;require(materialIds.has(mapped),'unregistered material '+id);return mapped};
  const add=(row,component,shape)=>index.register({baseId:row.baseId,baseInstanceId:row.baseInstanceId,placementId:row.placementId,masterId:row.masterId,childIndex:row.childIndex,componentId:component.componentId,sourceMaterialId:component.materialId,materialId:resolveMaterial(component.materialId),...shape});
  for(const {recipe,instances} of detail.entries.values())for(const r of instances){
   const components=recipe.collisionComponents;
   require(Array.isArray(components),'missing solid/non-solid declaration '+r.masterId);
-  for(const c of components){
+  require(finite(r.scale)&&r.scale>0&&finite(r.rotation)&&[r.x,r.y,r.z].every(finite),'invalid registered instance transform');
+  const override=policy.collisionComponentOverrides?.[r.masterId];
+  require(override===undefined||Array.isArray(override),'invalid collider override '+r.masterId);
+  const activeComponents=override??components;
+  for(const c of activeComponents){
    if(c.shape==='registered_trunk_radius'){
     add(r,c,{shape:'cylinder',x:r.x,z:r.z,minY:r.y,maxY:r.y+recipe.dimensions.height_m*policy.treeTrunkHeightFactor*r.scale,radius:recipe.dimensions.trunk_diameter_m*r.scale/2});
    }else if(c.shape==='registered_box'){
@@ -115,7 +119,7 @@ export function buildRegisteredBaseColliders({plan,detail,rails,policy,materialI
     add(r,c,{shape:'cylinder',x:r.x,z:r.z,minY:r.y+(c.baseHeightM??0)*r.scale,maxY:r.y+((c.baseHeightM??0)+c.heightM)*r.scale,radius:c.radiusM*r.scale});
    }else require(false,'unsupported registered vegetation collider '+c.shape);
   }
-  const extra=policy.supplementalColliders[r.masterId];
+  const extra=override===undefined?policy.supplementalColliders?.[r.masterId]:null;
   if(extra){const d=recipe.dimensions.height_m*r.scale,[hx,hy,hz]=extra.halfExtentsFactors;
    add(r,extra,{shape:'box',x:r.x,z:r.z,yaw:r.rotation,halfX:hx*d,halfZ:hz*d,minY:r.y+Math.max(0,(extra.centerHeightFactor-hy)*d),maxY:r.y+(extra.centerHeightFactor+hy)*d});
   }
