@@ -149,7 +149,9 @@ export function createRegisteredActorRuntime({
     }
    }
    const actualSub=finite(waterY)&&swimFaceState({feetY:state.footY,faceOffsetM:faceHeight,waterY,diving:state.diving}).submerged;
-   state.submerged=actualSub;
+   // Only an active registered swimming state may advance the drowning clock.
+   // A shore/land transition must clear residual face immersion immediately.
+   state.submerged=state.swimming&&actualSub;
    const hpBeforeWater=state.hp;
    Object.assign(state,stepWaterVitals(state,{dt:h,swimming:state.swimming,submerged:state.submerged,rules:m.vitals}));
    if(state.hp<hpBeforeWater)actionEvents.add('waterDamage');
