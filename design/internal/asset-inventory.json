@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "2515b518df3df49442d731883aef6825f37256cd",
-      "contentLength": 224742,
+      "blobSha": "41cfd014a757e6080b9d4ef01c66a3aabcca6b9e",
+      "contentLength": 226476,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -18407,7 +18407,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 29,
+      "version": 30,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18615,11 +18615,18 @@
           "previousBlobSha": "e50394e1185e98ca84e3cd86c89bb41afd272c6b",
           "blobSha": "2515b518df3df49442d731883aef6825f37256cd",
           "note": "Replanned remaining tasks into 12-way CI-efficient dependency-safe batches"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "2515b518df3df49442d731883aef6825f37256cd",
+          "blobSha": "41cfd014a757e6080b9d4ef01c66a3aabcca6b9e",
+          "note": "Accepted BGM inheritance and comparable benchmark contract after dual CI"
         }
       ],
-      "blobSha": "2515b518df3df49442d731883aef6825f37256cd",
+      "blobSha": "41cfd014a757e6080b9d4ef01c66a3aabcca6b9e",
       "contentMetadata": {
-        "contentLength": 224742
+        "contentLength": 226476
       }
     },
     {
