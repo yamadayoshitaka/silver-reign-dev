@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "22f73d4880f6f40099227b5c0413f7b41e52facb",
-      "contentLength": 20092,
+      "blobSha": "0e35208c5b6e45bec4bcf6d9c71da9635cc5cb73",
+      "contentLength": 20597,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3226,8 +3226,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "c0181d40177796e4eba4284dc958ca27da6096a3",
-      "contentLength": 2778,
+      "blobSha": "aca25e57ea87cbfba3dedfc98f34953c13baafb0",
+      "contentLength": 3698,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -15846,7 +15846,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 22,
+      "version": 23,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16005,11 +16005,18 @@
           "previousBlobSha": "b0646b85c2ea7908bbed40249fd4ea3500a01e68",
           "blobSha": "22f73d4880f6f40099227b5c0413f7b41e52facb",
           "note": "Registry persistence regression and exact SHA; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "22f73d4880f6f40099227b5c0413f7b41e52facb",
+          "blobSha": "0e35208c5b6e45bec4bcf6d9c71da9635cc5cb73",
+          "note": "INF-08 CI certified complete"
         }
       ],
-      "blobSha": "22f73d4880f6f40099227b5c0413f7b41e52facb",
+      "blobSha": "0e35208c5b6e45bec4bcf6d9c71da9635cc5cb73",
       "contentMetadata": {
-        "contentLength": 20092
+        "contentLength": 20597
       }
     },
     {
@@ -17380,7 +17387,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-infrastructure-ledger.json",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17392,11 +17399,18 @@
           "previousBlobSha": null,
           "blobSha": "c0181d40177796e4eba4284dc958ca27da6096a3",
           "note": "INF gate ledger and audited completion; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "c0181d40177796e4eba4284dc958ca27da6096a3",
+          "blobSha": "aca25e57ea87cbfba3dedfc98f34953c13baafb0",
+          "note": "INF-08 CI certified complete"
         }
       ],
-      "blobSha": "c0181d40177796e4eba4284dc958ca27da6096a3",
+      "blobSha": "aca25e57ea87cbfba3dedfc98f34953c13baafb0",
       "contentMetadata": {
-        "contentLength": 2778
+        "contentLength": 3698
       }
     },
     {
