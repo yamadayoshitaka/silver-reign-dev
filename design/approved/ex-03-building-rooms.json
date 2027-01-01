@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-03-BUILDING-LIST",
+  "approval": "approved-with-user-amendment",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "scope": "building shell and room subdivision; furnishings and interior props are registered object placements, not building master geometry",
+  "layout": {
+    "left": "building > floor > room > placed object tree",
+    "right": "primary 3D building and room viewer",
+    "actions": [
+      "edit",
+      "camera-reset",
+      "delete"
+    ],
+    "roomSelection": "show selected room and its registered placed objects"
+  },
+  "model": {
+    "buildingMaster": [
+      "buildingId",
+      "shellGeometryRef",
+      "floorIds",
+      "version"
+    ],
+    "floor": [
+      "floorId",
+      "buildingId",
+      "level",
+      "roomIds"
+    ],
+    "room": [
+      "roomId",
+      "floorId",
+      "geometry",
+      "purpose",
+      "connections"
+    ],
+    "interiorPlacement": [
+      "instanceId",
+      "roomId",
+      "registeredObjectMasterId",
+      "position",
+      "rotation",
+      "scale",
+      "version"
+    ]
+  },
+  "rules": [
+    "building editing focuses on shell and room layout",
+    "registered objects reused for furnishings and decoration",
+    "interior placement must not mutate object master",
+    "2D room layout and placements are canonical; 3D is generated from saved data",
+    "deletion guards protect referenced rooms and instances",
+    "all IDs and UI event bindings are data-driven",
+    "actual GLB viewer and save behavior not yet implemented"
+  ],
+  "notes": "Approved visual layout and subsequent user requirement amendment; illustrative objects are not registered assets"
+}
