@@ -9,7 +9,7 @@ const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);
 await MeshoptSimplifier.ready;
 const doc=await io.read(input);
 const root=doc.getRoot();
-const stats=()=>({triangles:root.listMeshes().flatMap(m=>m.listPrimitives()).reduce((n,p)=>n+(p.getIndices()?.getCount()??p.getAttribute('POSITION').getCount())/3,0),clips:root.listAnimations().map(a=>a.getName()).sort(),skins:root.listSkins().length});
+const stats=()=>({triangles:root.listMeshes().flatMap(m=>m.listPrimitives()).reduce((n,p)=>n+(p.getIndices()?.getCount()??p.getAttribute('POSITION').getCount())/3,0),clips:root.listAnimations().map(a=>a.getName()).sort(),skins:new Set(root.listNodes().map(n=>n.getSkin()).filter(Boolean)).size});
 const before=stats();let hair=0;
 for(const mesh of root.listMeshes()){
  if(!mesh.getName().startsWith('Wig_'))continue;

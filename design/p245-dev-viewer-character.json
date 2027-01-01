@@ -17,10 +17,11 @@
   },
   "modelAsset": {
     "id": "ASSET-P245-DOCKED-DEV",
-    "assetPath": "candidate-inspection/P245_DOCKED_DEV.glb",
+    "assetPath": "candidate-inspection/P245_DOCKED_DEV.glb.gz",
     "qualityStatus": "test-only",
     "formalPlacementAllowed": false,
-    "isP245": true
+    "isP245": true,
+    "transportEncoding": "gzip"
   },
   "motionMasters": [
     {

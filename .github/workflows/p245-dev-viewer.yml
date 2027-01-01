@@ -24,6 +24,8 @@ jobs:
           python3 scripts/build-p245-docking-candidate.py --output candidate-inspection
           npm install --no-save --no-package-lock --ignore-scripts @gltf-transform/core@4.1.1 @gltf-transform/extensions@4.1.1 @gltf-transform/functions@4.1.1 meshoptimizer@0.22.0 playwright@1.51.1 three@0.170.0
           node scripts/optimize-p245-dev.mjs candidate-inspection/P245_DOCKED_CANDIDATE.glb candidate-inspection/P245_DOCKED_DEV.glb candidate-inspection/optimization.json
+          gzip -n -6 -c candidate-inspection/P245_DOCKED_DEV.glb > candidate-inspection/P245_DOCKED_DEV.glb.gz
+          test "$(wc -c < candidate-inspection/P245_DOCKED_DEV.glb.gz)" -lt 25000000
           mkdir -p vendor/three
           mkdir -p vendor/three/examples/jsm/{loaders,utils}
           cp -a node_modules/three/build vendor/three/
@@ -45,7 +47,7 @@ jobs:
           cp design/{p245-dev-viewer-character,walk3d-runtime-masters,ui-atomic-masters,event-program-bindings}.json "$RUNNER_TEMP/dev-viewer/design/"
           cp data/migration/erindor-test-stage.json "$RUNNER_TEMP/dev-viewer/data/migration/"
           cp -a data/migration/dev2-erindor "$RUNNER_TEMP/dev-viewer/data/migration/"
-          cp candidate-inspection/P245_DOCKED_DEV.glb candidate-inspection/optimization.json "$RUNNER_TEMP/dev-viewer/candidate-inspection/"
+          cp candidate-inspection/P245_DOCKED_DEV.glb.gz candidate-inspection/optimization.json "$RUNNER_TEMP/dev-viewer/candidate-inspection/"
           printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=prototype/data-driven/erindor-p245-dev.html"><a href="prototype/data-driven/erindor-p245-dev.html">エリンドル開発専用3D</a>' > "$RUNNER_TEMP/dev-viewer/index.html"
           printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/dev-viewer/DEV-COMMIT.txt"
       - uses: actions/upload-artifact@v4

@@ -71,4 +71,18 @@ try{
  await page.waitForFunction(()=>document.querySelector('#viewport').dataset.motionId==='MOT-P245-DEV-IDLE',null,{timeout:60000});
  assert.deepEqual(errors,[]);
  await page.screenshot({path:'candidate-inspection/dev-entry.png'});
+ const mobile=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+ const mobileErrors=[];mobile.on('pageerror',e=>mobileErrors.push(e.message));
+ await mobile.goto(origin+'/prototype/data-driven/erindor-p245-dev.html');
+ await mobile.waitForFunction(()=>document.querySelector('#viewport').dataset.motionId==='MOT-P245-DEV-IDLE',null,{timeout:60000});
+ const mobileLever=await mobile.locator('[data-ui-master-id="UI-GAME-LEVER"]').boundingBox();assert.ok(mobileLever);
+ const start=await mobile.evaluate(()=>Number(document.querySelector('#viewport').dataset.actorZ));
+ const session=await mobile.context().newCDPSession(mobile);
+ const x=mobileLever.x+mobileLever.width/2,y=mobileLever.y+mobileLever.height/2;
+ await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+ await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:mobileLever.y+mobileLever.height*.05}]});
+ await mobile.waitForFunction(z=>Number(document.querySelector('#viewport').dataset.actorZ)<z-.2&&document.querySelector('#viewport').dataset.motionId==='MOT-P245-DEV-WALK',start,{timeout:30000});
+ await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ assert.deepEqual(mobileErrors,[]);await mobile.screenshot({path:'candidate-inspection/dev-mobile.png'});console.log('P245_DEV_MOBILE_TOUCH_PASS');
+ 
 }finally{await browser.close()}

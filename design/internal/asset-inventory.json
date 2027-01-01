@@ -1459,14 +1459,14 @@
     },
     {
       "path": "src/viewer/registered-walk-character.mjs",
-      "blobSha": "9b74c6e5428f6edd7bcff430291583638607f8d0",
+      "blobSha": "30af599acc7c37dcbab9750c358289f472f49cbc",
       "exists": true,
       "kind": "code",
       "references": [
         "data/migration/dev2-character-audio/source-manifest.json"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 9305
+      "contentLength": 10015
     },
     {
       "path": "tests/registered-walk-character.test.mjs",
@@ -2217,25 +2217,25 @@
     },
     {
       "path": "scripts/optimize-p245-dev.mjs",
-      "blobSha": "82a95744797926d1ac56d2c22d76203162c77526",
+      "blobSha": "f402f62b9e32778a4cd960fb200d9b2e870bf8ed",
       "exists": true,
       "kind": "code",
       "references": [
         "scripts/build-p245-docking-candidate.py"
       ],
       "verifiedBy": "local exact Git blob hash",
-      "contentLength": 2744
+      "contentLength": 2787
     },
     {
       "path": "design/p245-dev-viewer-character.json",
-      "blobSha": "68184a6b544920a5812b5223250c1bc43c386ee3",
+      "blobSha": "66e93af1014b15b5594baf976c09b0d3aba118fe",
       "exists": true,
       "kind": "json",
       "references": [
         "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json"
       ],
       "verifiedBy": "local exact Git blob hash",
-      "contentLength": 1454
+      "contentLength": 1490
     },
     {
       "path": "prototype/data-driven/erindor-p245-dev.html",
@@ -2253,7 +2253,7 @@
     },
     {
       "path": "tests/p245-dev-viewer.e2e.mjs",
-      "blobSha": "b9b3db63c9fa9e548e645785c0b57a96cd464b0c",
+      "blobSha": "bfe6446dfb4f81cbc58359080f2337e4c79c6bda",
       "exists": true,
       "kind": "test",
       "references": [
@@ -2261,11 +2261,11 @@
         "design/p245-dev-viewer-character.json"
       ],
       "verifiedBy": "local exact Git blob hash",
-      "contentLength": 6653
+      "contentLength": 8061
     },
     {
       "path": ".github/workflows/p245-dev-viewer.yml",
-      "blobSha": "eaccdcafc521fc9d6bf27673892c5353c614d589",
+      "blobSha": "c15c0ae2803dacf1c7105b1b2a1e750e4360e9ed",
       "exists": true,
       "kind": "workflow",
       "references": [
@@ -2274,7 +2274,7 @@
         "prototype/data-driven/erindor-p245-dev.html"
       ],
       "verifiedBy": "local exact Git blob hash",
-      "contentLength": 3498
+      "contentLength": 3697
     }
   ],
   "notVerified": [
@@ -9011,7 +9011,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-walk-character.mjs",
       "exists": true,
-      "blobSha": "9b74c6e5428f6edd7bcff430291583638607f8d0",
+      "blobSha": "30af599acc7c37dcbab9750c358289f472f49cbc",
       "version": 1,
       "dependencies": [
         {
@@ -9043,7 +9043,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 9305
+        "contentLength": 10015
       },
       "changeHistory": [
         {
@@ -12207,9 +12207,9 @@
           "note": "Development-only P245 optimized viewer quality gate; CI pending"
         }
       ],
-      "blobSha": "82a95744797926d1ac56d2c22d76203162c77526",
+      "blobSha": "f402f62b9e32778a4cd960fb200d9b2e870bf8ed",
       "contentMetadata": {
-        "contentLength": 2744
+        "contentLength": 2787
       }
     },
     {
@@ -12251,9 +12251,9 @@
           "note": "Development-only P245 optimized viewer quality gate; CI pending"
         }
       ],
-      "blobSha": "68184a6b544920a5812b5223250c1bc43c386ee3",
+      "blobSha": "66e93af1014b15b5594baf976c09b0d3aba118fe",
       "contentMetadata": {
-        "contentLength": 1454
+        "contentLength": 1490
       }
     },
     {
@@ -12354,9 +12354,9 @@
           "note": "Development-only P245 optimized viewer quality gate; CI pending"
         }
       ],
-      "blobSha": "b9b3db63c9fa9e548e645785c0b57a96cd464b0c",
+      "blobSha": "bfe6446dfb4f81cbc58359080f2337e4c79c6bda",
       "contentMetadata": {
-        "contentLength": 6653
+        "contentLength": 8061
       }
     },
     {
@@ -12397,9 +12397,9 @@
           "note": "Development-only P245 optimized viewer quality gate; CI pending"
         }
       ],
-      "blobSha": "eaccdcafc521fc9d6bf27673892c5353c614d589",
+      "blobSha": "c15c0ae2803dacf1c7105b1b2a1e750e4360e9ed",
       "contentMetadata": {
-        "contentLength": 3498
+        "contentLength": 3697
       }
     }
   ]

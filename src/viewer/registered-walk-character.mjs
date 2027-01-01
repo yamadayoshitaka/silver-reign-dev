@@ -3,8 +3,8 @@
 const finite = Number.isFinite;
 const hasId = row => typeof row?.id === "string" && row.id.length > 0;
 const motionRoles = ["idle", "walk", "attack"];
-function modelUrl(base, path) {
-  if (typeof path !== "string" || !path.endsWith(".glb") || !/^[a-zA-Z0-9_./-]+$/.test(path) ||
+function modelUrl(base, path, encoding) {
+  if (typeof path !== "string" || !(encoding==="gzip" ? path.endsWith(".glb.gz") : path.endsWith(".glb")) || !/^[a-zA-Z0-9_./-]+$/.test(path) ||
       path.startsWith("/") || path.split("/").some(segment => !segment || segment === "." || segment === "..")) {
     throw Error("Invalid local registered model path");
   }
@@ -110,7 +110,7 @@ export async function loadRegisteredWalkCharacter({
     throw Error("Missing Three.js character adapter");
   }
   const registered = validateRegistration(characterMaster, modelAsset, motionMasters);
-  const url = modelUrl(assetBaseUrl, modelAsset.assetPath);
+  const url = modelUrl(assetBaseUrl, modelAsset.assetPath, modelAsset.transportEncoding);
   const manager = new THREE.LoadingManager();
   // Do not follow external URIs or implicit unregistered local dependencies in a GLB.
   manager.setURLModifier(resource => {
@@ -118,7 +118,14 @@ export async function loadRegisteredWalkCharacter({
     throw Error("Unregistered character GLB dependency: " + resource);
   });
   const loader = new GLTFLoader(manager);
-  const gltf = await new Promise((resolve, reject) => loader.load(url, resolve, undefined, reject));
+  const gltf = modelAsset.transportEncoding === "gzip" ? await (async () => {
+    const response = await fetch(url);
+    if (!response.ok || !response.body) throw Error("Registered gzip GLB fetch failed: " + response.status);
+    // Static development package uses a bounded gzip transport, not a different artwork.
+    const bytes = await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    if (bytes.byteLength > 64 * 1024 * 1024) throw Error("Registered GLB exceeds development transport limit");
+    return new Promise((resolve, reject) => loader.parse(bytes, "", resolve, reject));
+  })() : await new Promise((resolve, reject) => loader.load(url, resolve, undefined, reject));
   let root, mixer;
   try {
     const clips = extractClips(gltf, registered);
