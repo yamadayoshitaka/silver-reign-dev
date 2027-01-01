@@ -27,3 +27,18 @@ test('saved revision resolves only registered assets, near detail is determinist
  assert.equal(s.latestMap('continent',catalog.continentId).snapshot.find(x=>x.instanceId===v.instanceId).conditions,old);
  const r=s.saveMap('continent',catalog.continentId);assert.notEqual(r.revisionId,revision.revisionId);assert.equal(planRegisteredDev2Scene({store:s,catalog,revision:r}).counts.registered,4724);
 });
+
+test('detail radius and vegetation budget are finite registered positive values',()=>{
+ const s=store(),revision=s.latestMap('continent',catalog.continentId);
+ const original=catalog.renderPolicy;
+ try{
+  for(const patch of [{detailRadiusMeters:0},{detailRadiusMeters:Infinity},{maxVegetationInstances:0},{maxVegetationInstances:1.5}]){
+   catalog.renderPolicy={...original,...patch};
+   assert.throws(()=>planRegisteredDev2Scene({store:s,catalog,revision}),/詳細描画の半径・配置上限不正/);
+  }
+ }finally{catalog.renderPolicy=original}
+ const plan=planRegisteredDev2Scene({store:s,catalog,revision});
+ assert.equal(plan.revisionId,revision.revisionId);
+ assert.ok(plan.cells.length>0);
+ assert.ok(Number.isFinite(plan.focus.x)&&Number.isFinite(plan.focus.z));
+});
