@@ -525,7 +525,7 @@
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
-      "blobSha": "c523d3c64a615b255a96d4f8b7c8e415f627119e",
+      "blobSha": "440f609007925afb490ba2c5155d6d0de5f49e81",
       "exists": true,
       "kind": "code",
       "references": [
@@ -533,7 +533,7 @@
         "src/ui/registry-transfer.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4060
+      "contentLength": 4059
     },
     {
       "path": "prototype/data-driven/registry.html",
@@ -5672,8 +5672,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/browser-registry-store.mjs",
       "exists": true,
-      "blobSha": "c523d3c64a615b255a96d4f8b7c8e415f627119e",
-      "version": 10,
+      "blobSha": "440f609007925afb490ba2c5155d6d0de5f49e81",
+      "version": 11,
       "dependencies": [
         {
           "targetId": "FILE-009",
@@ -5709,7 +5709,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4060
+        "contentLength": 4059
       },
       "changeHistory": [
         {
@@ -5774,6 +5774,13 @@
           "previousBlobSha": "54b13fb6660cb3553ff295337161aec2c4dd326f",
           "blobSha": "c523d3c64a615b255a96d4f8b7c8e415f627119e",
           "note": "Explicit browser shared asset metadata adapter"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "c523d3c64a615b255a96d4f8b7c8e415f627119e",
+          "blobSha": "440f609007925afb490ba2c5155d6d0de5f49e81",
+          "note": "Fix JSON newline regression observed in Core CI"
         }
       ],
       "ciEvidence": {

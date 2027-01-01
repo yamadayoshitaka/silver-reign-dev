@@ -15,7 +15,7 @@ export function createBrowserRegistryStore({storage,key="silver-reign-registry-v
    if(!metadata.path||metadata.repository!=="yamadayoshitaka/silver-reign-dev"||!Array.isArray(metadata.dependencies)||!Array.isArray(metadata.dependents)||!Array.isArray(metadata.externalDesignIds))throw Error("SHARED_DRAFT_ASSET_METADATA_REQUIRED: "+id);
    return {type:"create",record:{...op.record,...metadata,id,assetId:id,exists:false,version:1,lifecycleStatus:"draft"}};
   });
-  return JSON.stringify({format:"silver-reign-shared-operations",schemaVersion:1,source:"browser-local-draft",applied:false,...(confirmRemoteCommit?{confirmRemoteCommit:true}:{}),...(confirmDestructive?{confirmDestructive:true}:{}),operations},null,2)+"\\n";
+  return JSON.stringify({format:"silver-reign-shared-operations",schemaVersion:1,source:"browser-local-draft",applied:false,...(confirmRemoteCommit?{confirmRemoteCommit:true}:{}),...(confirmDestructive?{confirmDestructive:true}:{}),operations},null,2)+"\n";
  }
  async function apply(op){
   const original=storage.getItem(key);
