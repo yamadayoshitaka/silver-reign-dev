@@ -7,6 +7,50 @@ import {verifyRegisteredGameplayHud} from './registered-gameplay-hud-browser.mjs
 assert.ok(existsSync(new URL('../assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb',import.meta.url)),'Persistent merged GLB missing');
 const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try{
+
+ // Real saved Erindor shoreline: no synthetic terrain, dummy actor, or clip bypass.
+ const shorePage=await browser.newPage({viewport:{width:393,height:873},deviceScaleFactor:1});
+ try{
+  await shorePage.goto(root+'/mock30/?registeredShoreTest=1#/ex-01-map2d-edit');
+  await shorePage.waitForSelector('.erindor-grid .tile');
+  await shorePage.locator('.erindor-grid .tile').nth(379).click();
+  await shorePage.getByRole('button',{name:'3Dプレビュー',exact:true}).click();
+  const shoreBox=shorePage.locator('[data-gameplay-ready="true"]');
+  await shoreBox.waitFor({timeout:180000});
+  const result=await shoreBox.evaluate(async node=>{
+   const shore=JSON.parse(node.dataset.shoreline);
+   if(shore.source!=='registered-saved-L1'||!(shore.landY>shore.seaLevel)||!(shore.waterTerrainY<shore.seaLevel))throw Error('Not a real saved shoreline');
+   const step=node.__registeredShoreStep;if(typeof step!=='function')throw Error('Real registered actor driver unavailable');
+   const dx=shore.water.x-shore.land.x,dz=shore.water.z-shore.land.z,d=Math.hypot(dx,dz);
+   const direction={x:dx/d,z:dz/d};
+   let entered=null,swam=null,dived=null,surfaced=null,exited=null;
+   for(let i=0;i<1200;i++){
+    const s=await step({...direction,dt:1/30});
+    if(s.swimming&&!entered)entered={...s};
+    if(s.swimming&&s.moving&&s.clipName==='swim'&&s.motionSource==='embedded-glb'){swam={...s};break}
+    if(s.hp<=0)throw Error('Actor died before swimming');
+   }
+   if(!entered||!swam)throw Error('Saved shoreline did not trigger embedded GLB swim');
+   for(let i=0;i<300;i++){
+    const s=await step({x:0,z:0,dive:true,dt:1/30});
+    if(s.swimming&&s.submerged&&s.clipName==='dive'&&s.motionSource==='embedded-glb'){dived={...s};break}
+   }
+   if(!dived)throw Error('Real water dive/face immersion failed');
+   for(let i=0;i<360;i++){
+    const s=await step({x:0,z:0,dive:false,dt:1/30});
+    if(s.swimming&&!s.submerged){surfaced={...s};break}
+   }
+   if(!surfaced)throw Error('Surface transition failed');
+   for(let i=0;i<1200;i++){
+    const s=await step({x:-direction.x,z:-direction.z,dt:1/30});
+    if(!s.swimming&&s.grounded&&s.hp>0){exited={...s};break}
+   }
+   if(!exited)throw Error('Shore exit and landing failed');
+   return {shore,entered:entered.clipName,swam:swam.clipName,dived:dived.clipName,surfaced:surfaced.clipName,exited:exited.clipName,health:exited.hp};
+  });
+  assert.equal(result.swam,'swim');assert.equal(result.dived,'dive');assert.ok(result.health>0);
+  console.log('REGISTERED_REAL_ERINDOR_SHORE_SWIM_DIVE_LAND_PASS',JSON.stringify(result));
+ }finally{await shorePage.close()}
  const p=await browser.newPage({viewport:{width:393,height:873},deviceScaleFactor:2,isMobile:true,hasTouch:true});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
  const root=process.env.REGISTERED_BROWSER_ORIGIN??'http://127.0.0.1:8769';

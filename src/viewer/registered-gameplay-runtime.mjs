@@ -66,11 +66,19 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
    camera.position.set(tx,state.footY+cp.heightMeters,tz);camera.lookAt(state.x,state.footY+cp.targetHeightMeters,state.z);
    Object.assign(container.dataset,{actorX:String(state.x),actorZ:String(state.z),actorMoving:String(state.moving===true),footY:String(state.footY),grounded:String(state.grounded),speedMode,characterId:record.id,motionId:character.getActiveMotionId()??'',clipName:state.clipName??'',activeAttack:state.activeAttack??'',motionSource:character.getActiveMotionSource?.()??'',bonePoseSignature:character.getBonePoseSignature?.()??'',physicsElapsedSeconds:String(state.elapsedSeconds??0),poseGroundCorrection:String(character.getGroundCorrectionM?.()??0),actionId:state.actionId??'',motionMissing:String(state.motionMissing??false),hp:String(state.hp),swimming:String(state.swimming),submerged:String(state.submerged),diving:String(state.diving===true),airSeconds:String(state.air),underwaterSeconds:String(state.underwaterSeconds),measuredFaceOffsetM:String(state.measuredFaceOffsetM??character.getFaceOffsetM(actorMaster.faceWaterSensor)),drowned:String(state.drowned===true),deathCause:state.deathCause??'',attackQueued:String(state.attackQueued??0),cameraYaw:String(angle),bgmId:audio?.getState?.().current??"",audioUnlocked:String(audio?.getState?.().unlocked??false),lastEffectId:audio?.getState?.().lastEffectId??''});
   };
+  if(new URLSearchParams(container.ownerDocument.defaultView.location.search).get('registeredShoreTest')==='1'){
+   // Test-only real physics + real embedded GLB driver; never installed in normal gameplay.
+   container.__registeredShoreStep=async ({x,z,dive=false,dt=1/30})=>{
+    if(disposed)throw Error('Gameplay disposed');
+    const state=await actor.tick({x,z,dive,speedMode:'human',dt});
+    character.update(state,dt);show(state);return {...state,motionSource:character.getActiveMotionSource?.()};
+   };
+  }
   const initial=actor.getState();character.update(initial,0);show(initial);
   container.dataset.candidateMotions=character.candidateClipNames.join(',');container.dataset.gameplayReady='true';
-  return {update(dt){if(disposed||pending)return;pending=true;
+  return {update(dt){if(disposed||pending||container.__registeredShoreStep)return;pending=true;
     dispatch(viewMaster.runtimeProgramBindings.ids.tick,{dt}).then(state=>{if(disposed)return;const current=state??actor.getState();return dispatch(viewMaster.runtimeProgramBindings.ids.pose,{state:current,dt}).then(()=>show(current))}).catch(onError).finally(()=>{pending=false})},
-   dispose(){if(disposed)return;disposed=true;viewControls?.dispose();overlay?.dispose();actor?.dispose();character?.dispose();audio?.dispose?.()}
+   dispose(){if(disposed)return;disposed=true;delete container.__registeredShoreStep;viewControls?.dispose();overlay?.dispose();actor?.dispose();character?.dispose();audio?.dispose?.()}
   };
  }catch(e){viewControls?.dispose();overlay?.dispose();actor?.dispose();character?.dispose();audio?.dispose?.();controls.enabled=true;throw e}
 }

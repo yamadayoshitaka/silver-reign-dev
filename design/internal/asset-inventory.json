@@ -2054,8 +2054,8 @@
         "src/core/registered-dev2-scene-plan.mjs",
         "src/viewer/registered-dev2-three.mjs"
       ],
-      "blobSha": "1fd22cbf07d7aadbe68e3150dde99c53b591bf11",
-      "contentLength": 12282,
+      "blobSha": "cd86296720db231927cd977a8eb1503a107ff228",
+      "contentLength": 11409,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3088,8 +3088,8 @@
         "src/core/terrain-layer1.mjs",
         "src/core/registered-dev2-scene-plan.mjs"
       ],
-      "blobSha": "86c6bd9a3936c12176aefa87cf285a6b8e72ad73",
-      "contentLength": 8507,
+      "blobSha": "413cb8c41751ba48d3b7cbf57287bb21420a602a",
+      "contentLength": 9070,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3152,8 +3152,8 @@
         "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
         "tests/registered-gameplay-hud-browser.mjs"
       ],
-      "blobSha": "9adf5d0e3b2445aee5156708f4153dc61f27d18d",
-      "contentLength": 15300,
+      "blobSha": "3d9643ec824511e285012121d699de3184a809fb",
+      "contentLength": 17880,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -13594,7 +13594,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/views.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-204",
@@ -13650,11 +13650,18 @@
           "previousBlobSha": "61a3bb9ced4b661c8163a372a73d4d1849cfc808",
           "blobSha": "1fd22cbf07d7aadbe68e3150dde99c53b591bf11",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "1fd22cbf07d7aadbe68e3150dde99c53b591bf11",
+          "blobSha": "cd86296720db231927cd977a8eb1503a107ff228",
+          "note": "Real saved Erindor shoreline swim dive surface and land browser acceptance; CI pending"
         }
       ],
-      "blobSha": "1fd22cbf07d7aadbe68e3150dde99c53b591bf11",
+      "blobSha": "cd86296720db231927cd977a8eb1503a107ff228",
       "contentMetadata": {
-        "contentLength": 12282
+        "contentLength": 11409
       },
       "ciRunId": null,
       "testResult": "local candidate projection test passed; CI pending"
@@ -18737,7 +18744,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-gameplay-runtime.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-119",
@@ -18817,11 +18824,18 @@
           "previousBlobSha": "26645df9403046008a172de820851a794256c589",
           "blobSha": "099a4b374b5a6726336929882da8d5304b3d219f",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "86c6bd9a3936c12176aefa87cf285a6b8e72ad73",
+          "blobSha": "413cb8c41751ba48d3b7cbf57287bb21420a602a",
+          "note": "Real saved Erindor shoreline swim dive surface and land browser acceptance; CI pending"
         }
       ],
-      "blobSha": "86c6bd9a3936c12176aefa87cf285a6b8e72ad73",
+      "blobSha": "413cb8c41751ba48d3b7cbf57287bb21420a602a",
       "contentMetadata": {
-        "contentLength": 8507
+        "contentLength": 9070
       }
     },
     {
@@ -19320,7 +19334,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-gameplay-browser.e2e.mjs",
       "exists": true,
-      "version": 8,
+      "version": 9,
       "dependencies": [
         {
           "targetId": "FILE-299",
@@ -19392,11 +19406,18 @@
           "previousBlobSha": "6f81599acd36d49c5b1f7b26144a0c3eaa78e0cd",
           "blobSha": "9adf5d0e3b2445aee5156708f4153dc61f27d18d",
           "note": "Prevent initial zero-duration real WebGL snapshot and verify actual positive sample"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "9adf5d0e3b2445aee5156708f4153dc61f27d18d",
+          "blobSha": "3d9643ec824511e285012121d699de3184a809fb",
+          "note": "Real saved Erindor shoreline swim dive surface and land browser acceptance; CI pending"
         }
       ],
-      "blobSha": "9adf5d0e3b2445aee5156708f4153dc61f27d18d",
+      "blobSha": "3d9643ec824511e285012121d699de3184a809fb",
       "contentMetadata": {
-        "contentLength": 15300
+        "contentLength": 17880
       }
     },
     {
