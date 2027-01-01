@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-22-LOG-ERROR-STUDIO",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "top": "filterable ERROR/WARN/INFO log list",
+    "bottom": "log details, trace origin and investigation status"
+  },
+  "rules": [
+    "logs linked to screen, function, event, program and job run IDs",
+    "trace failures to origin and related design",
+    "unresolved critical errors fail quality gate",
+    "sample logs only; no live error or CI integration"
+  ]
+}
