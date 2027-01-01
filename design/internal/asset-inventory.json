@@ -3506,8 +3506,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "a78a508b0faadac0079bf8754f4404a8c5821ed1",
-      "contentLength": 12358,
+      "blobSha": "6beb5555febfc0fbe63f421fa7da3beb4f7655fc",
+      "contentLength": 12889,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -20794,9 +20794,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "a78a508b0faadac0079bf8754f4404a8c5821ed1",
+      "blobSha": "6beb5555febfc0fbe63f421fa7da3beb4f7655fc",
       "contentMetadata": {
-        "contentLength": 12358
+        "contentLength": 12889
       }
     },
     {
