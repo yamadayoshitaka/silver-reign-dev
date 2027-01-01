@@ -306,8 +306,8 @@
     "scope": "新DEV管理画面28画面。既存DD-01〜DD-14とは別枠",
     "status": "in-progress",
     "total": 42,
-    "completed": 1,
-    "remaining": 41,
+    "completed": 2,
+    "remaining": 40,
     "phases": {
       "design": 8,
       "implementation": 28,
@@ -326,8 +326,19 @@
         "id": "SCR-D02",
         "phase": "design",
         "title": "全画面の遷移条件・戻り先確定",
-        "status": "not-started",
-        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+        "status": "completed",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする",
+        "evidence": {
+          "externalDesignPath": "design/navigation.json",
+          "internalDesignPath": "design/internal/screen-master.json",
+          "verifiedTransitions": 27,
+          "unmatchedTransitions": 0,
+          "verifiedCommit": "c17e56bf1d6e5f741c4a6f2bb310d268359ce9f7",
+          "coreCiRunId": 53082943376,
+          "androidCiRunId": 53082943359,
+          "ciConclusion": "success",
+          "limitation": "navigation design completed; deployed browser navigation remains implementation/verification scope"
+        }
       },
       {
         "id": "SCR-D03",
