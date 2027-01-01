@@ -791,7 +791,7 @@
     "recordSchema": "schemas/mock30-registry.schema.json"
   },
   "mock30Workstream": {
-    "status": "design-verified-mock-authorized",
+    "status": "mock-foundation-implemented-browser-pending",
     "items": [
       {
         "id": "M30-01",
@@ -836,12 +836,12 @@
       {
         "id": "M30-09",
         "task": "interactive-mock",
-        "status": "not-started"
+        "status": "implemented-partial-browser-pending"
       },
       {
         "id": "M30-10",
         "task": "mock-ci",
-        "status": "not-started"
+        "status": "configured-pending"
       },
       {
         "id": "M30-11",

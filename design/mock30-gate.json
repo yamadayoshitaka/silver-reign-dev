@@ -51,5 +51,16 @@
       53093365540
     ],
     "result": "success"
+  },
+  "mockImplementation": {
+    "status": "foundation-implemented-browser-verification-pending",
+    "declaredScreens": 30,
+    "localTests": "9/9 passed",
+    "browserLocal": "Chromium launcher exists but /usr/lib/chromium/chromium missing; CI required",
+    "limitations": [
+      "3D, GLB, audio, motion, optimization, jobs and release are simulated or disabled.",
+      "Individual visual fidelity and all controls require browser review; not accepted.",
+      "Development-only public endpoint not configured; existing Pages workflow not dispatched."
+    ]
   }
 }

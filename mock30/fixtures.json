@@ -1,0 +1,412 @@
+{
+  "world": [
+    {
+      "worldId": "TEST-WORLD-001",
+      "version": 1,
+      "environment": "test",
+      "name": "星環世界（テスト）",
+      "usageType": "test",
+      "description": "テスト領域。実データに接続しない"
+    }
+  ],
+  "world-placement": [
+    {
+      "instanceId": "TEST-WORLD-PLACEMENT-001",
+      "version": 1,
+      "environment": "test",
+      "worldId": "TEST-WORLD-001",
+      "continentId": "TEST-CONTINENT-001",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "continent": [
+    {
+      "continentId": "TEST-CONTINENT-001",
+      "version": 1,
+      "environment": "test",
+      "name": "エリンドル大陸（テスト）"
+    }
+  ],
+  "object": [
+    {
+      "objectId": "TEST-OBJECT-001",
+      "version": 1,
+      "environment": "test",
+      "name": "石の柱",
+      "category": "base"
+    }
+  ],
+  "building": [
+    {
+      "buildingId": "TEST-BUILDING-001",
+      "version": 1,
+      "environment": "test",
+      "name": "石造の館"
+    }
+  ],
+  "audio": [
+    {
+      "audioId": "TEST-AUDIO-001",
+      "version": 1,
+      "environment": "test",
+      "name": "BGMサンプル（無音）",
+      "category": "BGM"
+    }
+  ],
+  "generation": [
+    {
+      "jobId": "TEST-GENERATION-001",
+      "version": 1,
+      "environment": "test"
+    }
+  ],
+  "ui": [
+    {
+      "uiId": "TEST-UI-001",
+      "version": 1,
+      "environment": "test",
+      "name": "攻撃ボタン"
+    }
+  ],
+  "event": [
+    {
+      "eventId": "TEST-EVENT-001",
+      "version": 1,
+      "environment": "test",
+      "name": "テストイベント"
+    }
+  ],
+  "character": [
+    {
+      "characterId": "TEST-CHARACTER-001",
+      "version": 1,
+      "environment": "test",
+      "name": "検証用剣士"
+    }
+  ],
+  "action": [
+    {
+      "actionId": "TEST-ACTION-001",
+      "version": 1,
+      "environment": "test",
+      "name": "歩行",
+      "category": "movement"
+    }
+  ],
+  "motion": [
+    {
+      "motionId": "TEST-MOTION-001",
+      "version": 1,
+      "environment": "test",
+      "name": "歩行モーション（未接続）",
+      "category": "character"
+    }
+  ],
+  "material": [
+    {
+      "materialId": "TEST-MATERIAL-001",
+      "version": 1,
+      "environment": "test",
+      "name": "石材",
+      "category": "wood"
+    }
+  ],
+  "asset": [
+    {
+      "assetId": "TEST-ASSET-001",
+      "version": 1,
+      "environment": "test",
+      "name": "サンプルアセット（未登録）",
+      "category": "GLB"
+    }
+  ],
+  "test": [
+    {
+      "testId": "TEST-TEST-001",
+      "version": 1,
+      "environment": "test",
+      "name": "参照整合性（模擬）",
+      "category": "3D rendering"
+    }
+  ],
+  "master": [
+    {
+      "masterId": "TEST-MASTER-001",
+      "version": 1,
+      "environment": "test",
+      "masterKind": "world",
+      "targetId": "TEST-WORLD-001"
+    }
+  ],
+  "optimization": [
+    {
+      "profileId": "TEST-OPTIMIZATION-001",
+      "version": 1,
+      "environment": "test",
+      "name": "Pixel 8a向け"
+    }
+  ],
+  "environment": [
+    {
+      "environmentId": "TEST-ENVIRONMENT-001",
+      "version": 1,
+      "environment": "test",
+      "name": "晴天"
+    }
+  ],
+  "settings": [
+    {
+      "settingsId": "TEST-SETTINGS-001",
+      "version": 1,
+      "environment": "test"
+    }
+  ],
+  "dependency": [
+    {
+      "masterId": "TEST-DEPENDENCY-001",
+      "version": 1,
+      "environment": "test",
+      "masterKind": "world",
+      "targetId": "TEST-WORLD-001"
+    }
+  ],
+  "history": [
+    {
+      "revisionId": "TEST-HISTORY-001",
+      "version": 1,
+      "environment": "test"
+    }
+  ],
+  "batch": [
+    {
+      "jobId": "TEST-BATCH-001",
+      "version": 1,
+      "environment": "test",
+      "name": "3D生成ジョブ（模擬）",
+      "category": "3D generation"
+    }
+  ],
+  "log": [
+    {
+      "logId": "TEST-LOG-001",
+      "version": 1,
+      "environment": "test",
+      "level": "INFO"
+    }
+  ],
+  "release": [
+    {
+      "releaseId": "TEST-RELEASE-001",
+      "version": 1,
+      "environment": "test",
+      "channel": "development",
+      "qualityStatus": "未検証"
+    }
+  ],
+  "stage": [
+    {
+      "stageId": "TEST-STAGE-001",
+      "version": 1,
+      "environment": "test",
+      "name": "森のステージ（テスト）",
+      "continentId": "TEST-CONTINENT-001",
+      "bgmAudioId": "TEST-AUDIO-001",
+      "environmentId": "TEST-ENVIRONMENT-001"
+    }
+  ],
+  "program": [
+    {
+      "programId": "TEST-PROGRAM-001",
+      "version": 1,
+      "environment": "test",
+      "name": "テストプログラム"
+    }
+  ],
+  "rig": [
+    {
+      "rigId": "TEST-RIG-001",
+      "version": 1,
+      "environment": "test",
+      "name": "テスト骨格"
+    }
+  ],
+  "collider": [
+    {
+      "colliderId": "TEST-COLLIDER-001",
+      "version": 1,
+      "environment": "test",
+      "name": "テストコライダー"
+    }
+  ],
+  "floor": [
+    {
+      "floorId": "TEST-FLOOR-001",
+      "version": 1,
+      "environment": "test",
+      "buildingId": "TEST-BUILDING-001",
+      "level": 1,
+      "name": "1階"
+    }
+  ],
+  "room": [
+    {
+      "roomId": "TEST-ROOM-001",
+      "version": 1,
+      "environment": "test",
+      "floorId": "TEST-FLOOR-001",
+      "name": "玄関"
+    }
+  ],
+  "entrance": [
+    {
+      "entranceId": "TEST-ENTRANCE-001",
+      "version": 1,
+      "environment": "test",
+      "stageId": "TEST-STAGE-001",
+      "name": "出入口"
+    }
+  ],
+  "style": [
+    {
+      "styleId": "TEST-STYLE-001",
+      "version": 1,
+      "environment": "test",
+      "name": "紺銀テーマ"
+    }
+  ],
+  "base": [
+    {
+      "baseId": "TEST-BASE-001",
+      "version": 1,
+      "environment": "test",
+      "name": "草原ベース"
+    }
+  ],
+  "placement": [
+    {
+      "instanceId": "TEST-PLACEMENT-001",
+      "version": 1,
+      "environment": "test",
+      "scopeKind": "continent",
+      "scopeId": "TEST-CONTINENT-001",
+      "layer": 1,
+      "masterId": "TEST-BASE-001",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "masterKind": "base"
+    }
+  ],
+  "map-revision": [
+    {
+      "revisionId": "TEST-MAP-REVISION-001",
+      "version": 1,
+      "environment": "test",
+      "scopeKind": "continent",
+      "scopeId": "TEST-CONTINENT-001",
+      "state": "saved",
+      "snapshot": [
+        {
+          "instanceId": "TEST-PLACEMENT-001",
+          "version": 1,
+          "environment": "test",
+          "scopeKind": "continent",
+          "scopeId": "TEST-CONTINENT-001",
+          "layer": 1,
+          "masterId": "TEST-BASE-001",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "masterKind": "base"
+        }
+      ],
+      "sourceVersion": 1
+    }
+  ],
+  "stage-placement": [
+    {
+      "instanceId": "TEST-STAGE-PLACEMENT-001",
+      "version": 1,
+      "environment": "test",
+      "continentId": "TEST-CONTINENT-001",
+      "stageId": "TEST-STAGE-001",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "interior-placement": [
+    {
+      "instanceId": "TEST-INTERIOR-PLACEMENT-001",
+      "version": 1,
+      "environment": "test",
+      "roomId": "TEST-ROOM-001",
+      "objectId": "TEST-OBJECT-001",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

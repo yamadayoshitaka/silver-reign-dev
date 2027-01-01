@@ -1,0 +1,30 @@
+name: Isolated 30-screen mock browser validation
+on:
+  push:
+    branches: [dev-walk3d]
+    paths:
+      - 'mock30/**'
+      - 'design/internal/mock30-component-master.json'
+      - 'design/mock30-gate.json'
+      - 'tests/mock30*'
+      - '.github/workflows/mock30-browser.yml'
+permissions:
+  contents: read
+jobs:
+  mock-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Test isolated mock without deployment
+        run: |
+          python3 -m http.server 8769 --bind 127.0.0.1 > /tmp/mock30-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          node --test tests/mock30-runtime.test.mjs tests/mock30-design-integration.test.mjs
+          node tests/mock30-browser.e2e.mjs
