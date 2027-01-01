@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-13-QUALITY-TEST-STUDIO",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "left": "test category and test list",
+    "right": "test detail, run and logs",
+    "bottom": "quality gates"
+  },
+  "categories": [
+    "3D rendering",
+    "physics",
+    "game controls",
+    "data integrity",
+    "Android"
+  ],
+  "traceability": [
+    "externalDesignId",
+    "functionId",
+    "programId",
+    "testId"
+  ],
+  "gates": [
+    "functional acceptance",
+    "CI",
+    "Android device validation"
+  ],
+  "rules": [
+    "tests and expectations ID-driven",
+    "CI success alone does not mean acceptance",
+    "publish prohibited until all quality gates pass",
+    "mock did not execute tests or CI"
+  ]
+}
