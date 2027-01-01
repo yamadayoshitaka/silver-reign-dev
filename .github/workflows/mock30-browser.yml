@@ -1,18 +1,6 @@
 name: Isolated 30-screen mock browser validation
 on:
-  push:
-    branches: [dev-walk3d]
-    paths:
-      - 'mock30/**'
-      - 'src/core/**'
-      - 'src/viewer/**'
-      - 'data/migration/**'
-      - 'assets/migration/**'
-      - 'design/dev2-registered-test-profile.json'
-      - 'design/internal/mock30-component-master.json'
-      - 'design/mock30-gate.json'
-      - 'tests/mock30*'
-      - '.github/workflows/mock30-browser.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

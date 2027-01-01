@@ -2021,8 +2021,8 @@
       "exists": true,
       "kind": "document",
       "references": [],
-      "blobSha": "282bd196e4d4c4206252f4db6a6c788ad07444ae",
-      "contentLength": 2056,
+      "blobSha": "3eb887909b43f3852ab0611b1e8cae4b81b43a09",
+      "contentLength": 1696,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -3152,8 +3152,8 @@
         "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
         "tests/registered-gameplay-hud-browser.mjs"
       ],
-      "blobSha": "3d9643ec824511e285012121d699de3184a809fb",
-      "contentLength": 17880,
+      "blobSha": "ffd11fbfd19bf9bf5652c95d4c34a543b89bb6b5",
+      "contentLength": 17940,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -13492,7 +13492,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/mock30-browser.yml",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -13509,11 +13509,18 @@
           "date": "2027-01-01",
           "blobSha": "282bd196e4d4c4206252f4db6a6c788ad07444ae",
           "note": "Verify active camera view, near foliage, real rendered frame and animation evidence"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "282bd196e4d4c4206252f4db6a6c788ad07444ae",
+          "blobSha": "3eb887909b43f3852ab0611b1e8cae4b81b43a09",
+          "note": "Single P245 shoreline CI; other workflows manual-only to avoid five duplicate runs"
         }
       ],
-      "blobSha": "282bd196e4d4c4206252f4db6a6c788ad07444ae",
+      "blobSha": "3eb887909b43f3852ab0611b1e8cae4b81b43a09",
       "contentMetadata": {
-        "contentLength": 2056
+        "contentLength": 1696
       },
       "ciRunId": null,
       "testResult": "local-unit-pass-browser-pending"
@@ -19334,7 +19341,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-gameplay-browser.e2e.mjs",
       "exists": true,
-      "version": 9,
+      "version": 10,
       "dependencies": [
         {
           "targetId": "FILE-299",
@@ -19413,11 +19420,18 @@
           "previousBlobSha": "9adf5d0e3b2445aee5156708f4153dc61f27d18d",
           "blobSha": "3d9643ec824511e285012121d699de3184a809fb",
           "note": "Real saved Erindor shoreline swim dive surface and land browser acceptance; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "3d9643ec824511e285012121d699de3184a809fb",
+          "blobSha": "ffd11fbfd19bf9bf5652c95d4c34a543b89bb6b5",
+          "note": "Single P245 shoreline CI; other workflows manual-only to avoid five duplicate runs"
         }
       ],
-      "blobSha": "3d9643ec824511e285012121d699de3184a809fb",
+      "blobSha": "ffd11fbfd19bf9bf5652c95d4c34a543b89bb6b5",
       "contentMetadata": {
-        "contentLength": 17880
+        "contentLength": 17940
       }
     },
     {

@@ -11,7 +11,7 @@ try{
  // Real saved Erindor shoreline: no synthetic terrain, dummy actor, or clip bypass.
  const shorePage=await browser.newPage({viewport:{width:393,height:873},deviceScaleFactor:1});
  try{
-  await shorePage.goto(root+'/mock30/?registeredShoreTest=1#/ex-01-map2d-edit');
+  await shorePage.goto((process.env.REGISTERED_BROWSER_ORIGIN??'http://127.0.0.1:8769')+'/mock30/?registeredShoreTest=1#/ex-01-map2d-edit');
   await shorePage.waitForSelector('.erindor-grid .tile');
   await shorePage.locator('.erindor-grid .tile').nth(379).click();
   await shorePage.getByRole('button',{name:'3Dプレビュー',exact:true}).click();
