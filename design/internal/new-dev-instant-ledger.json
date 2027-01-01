@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 60,
+  "completedChildren": 61,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -2874,8 +2874,28 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "cf16c624b5e69bcc7f548df58c6aa7198c475344",
+          "changedFiles": [
+            "tests/p245-fall-browser.mjs",
+            "tests/mock30-browser.e2e.mjs",
+            ".github/workflows/p245-dev-viewer.yml",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53171140279,
+          "ciCommit": "cf16c624b5e69bcc7f548df58c6aa7198c475344",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+          ],
+          "acceptanceDetails": "Full P245 dev-viewer CI succeeded. Real embedded P245 GLB on L1 slope QA: 15,570 skinned vertices, foot 2,432, torso 1,236; down/recover per-frame 30 Hz anatomical clearances and four distinct screenshots, 3s HP fall damage, grounded recovery. Log P245_FALL_RECOVER_REAL_PASS and registered browser gameplay gate success; QA slope is not real Erindor coastline nor physical Pixel 8a."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
