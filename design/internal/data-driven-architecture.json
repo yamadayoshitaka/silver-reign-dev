@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "id": "INT-ARCH-001",
+  "status": "draft-for-test",
+  "designGoal": "画面/機能/データ/配置/イベント/プログラムをIDとスキーマで結合し、画面ごとのベタ書きを最小化",
+  "repository": "yamadayoshitaka/silver-reign-dev",
+  "branch": "dev-walk3d",
+  "idPolicy": {
+    "hierarchy": "EX-<area>-<screen>-<element>; INT-<type>-<number>",
+    "escape": "階層値内のハイフンは二重ハイフンにエスケープ",
+    "immutable": true,
+    "reference": "外部設計ID→内部設計ID→マスタID→実ファイル/プログラムID→テストID"
+  },
+  "folders": [
+    {
+      "path": "design/",
+      "role": "外部設計の正本",
+      "current": true
+    },
+    {
+      "path": "design/internal/",
+      "role": "内部設計・実体台帳・依存関係・画面定義",
+      "current": true
+    },
+    {
+      "path": "data/migration/",
+      "role": "移植元のテスト候補データ。正本ではなく由来を保持",
+      "current": true
+    },
+    {
+      "path": "src/core/",
+      "role": "登録・保存・イベント・描画計画の共通処理",
+      "current": true
+    },
+    {
+      "path": "src/ui/",
+      "role": "スキーマ駆動のUI部品・画面制御",
+      "current": true
+    },
+    {
+      "path": "src/viewer/",
+      "role": "3D描画と登録モデル読込",
+      "current": true
+    },
+    {
+      "path": "prototype/data-driven/",
+      "role": "既存検証用画面。新管理画面とは別",
+      "current": true
+    },
+    {
+      "path": "tests/",
+      "role": "自動テスト",
+      "current": true
+    },
+    {
+      "path": "data/masters/",
+      "role": "将来の正規マスタデータ",
+      "current": false
+    },
+    {
+      "path": "data/instances/",
+      "role": "将来の配置・画面インスタンス",
+      "current": false
+    },
+    {
+      "path": "data/bindings/",
+      "role": "将来のUI・イベント・プログラム・音源の結合台帳",
+      "current": false
+    },
+    {
+      "path": "data/revisions/",
+      "role": "将来の保存revision・変更履歴",
+      "current": false
+    },
+    {
+      "path": "ui/screens/",
+      "role": "将来の独立画面のエントリ",
+      "current": false
+    }
+  ],
+  "masters": [
+    {
+      "id": "INT-MASTER-SCREEN",
+      "key": "screenId",
+      "fields": [
+        "screenId",
+        "routeId",
+        "layoutId",
+        "componentIds",
+        "functionIds",
+        "permissionIds",
+        "revision"
+      ],
+      "refs": [
+        "INT-MASTER-ROUTE",
+        "INT-MASTER-UI"
+      ]
+    },
+    {
+      "id": "INT-MASTER-ROUTE",
+      "key": "routeId",
+      "fields": [
+        "routeId",
+        "screenId",
+        "path",
+        "backScreenId",
+        "guardIds"
+      ]
+    },
+    {
+      "id": "INT-MASTER-UI",
+      "key": "uiId",
+      "fields": [
+        "uiId",
+        "screenId",
+        "type",
+        "x",
+        "y",
+        "width",
+        "height",
+        "anchor",
+        "visible",
+        "enabled",
+        "eventIds",
+        "revision"
+      ]
+    },
+    {
+      "id": "INT-MASTER-EVENT",
+      "key": "eventId",
+      "fields": [
+        "eventId",
+        "uiId",
+        "programId",
+        "payloadSchemaId",
+        "guardId",
+        "resultEventIds"
+      ]
+    },
+    {
+      "id": "INT-MASTER-PROGRAM",
+      "key": "programId",
+      "fields": [
+        "programId",
+        "modulePath",
+        "exportName",
+        "inputSchemaId",
+        "outputSchemaId",
+        "permissionId",
+        "version"
+      ]
+    },
+    {
+      "id": "INT-MASTER-ASSET",
+      "key": "assetId",
+      "fields": [
+        "assetId",
+        "path",
+        "sha",
+        "type",
+        "license",
+        "quality",
+        "lod",
+        "dependencies",
+        "version"
+      ]
+    },
+    {
+      "id": "INT-MASTER-OBJECT",
+      "key": "objectId",
+      "fields": [
+        "objectId",
+        "assetIds",
+        "materialIds",
+        "colliderId",
+        "actionIds",
+        "revision"
+      ]
+    },
+    {
+      "id": "INT-MASTER-STAGE",
+      "key": "stageId",
+      "fields": [
+        "stageId",
+        "continentId",
+        "savedRevision",
+        "instanceIds",
+        "bgmBindingId"
+      ]
+    },
+    {
+      "id": "INT-MASTER-INSTANCE",
+      "key": "instanceId",
+      "fields": [
+        "instanceId",
+        "stageId",
+        "masterId",
+        "masterVersion",
+        "position",
+        "rotation",
+        "scale",
+        "layer",
+        "revision"
+      ]
+    },
+    {
+      "id": "INT-MASTER-MOTION",
+      "key": "motionId",
+      "fields": [
+        "motionId",
+        "characterId",
+        "clipAssetId",
+        "actionId",
+        "soundEventId"
+      ]
+    }
+  ],
+  "existingPrograms": [
+    {
+      "programId": "PRG-REGISTRY-CRUD",
+      "path": "src/core/registry-crud.mjs",
+      "role": "登録・更新・削除",
+      "status": "existing-requires-contract-validation"
+    },
+    {
+      "programId": "PRG-REGISTRY-STORE",
+      "path": "src/core/registry-store.mjs",
+      "role": "マスタ保存",
+      "status": "existing-requires-contract-validation"
+    },
+    {
+      "programId": "PRG-EVENT-DISPATCH",
+      "path": "src/core/event-dispatcher.mjs",
+      "role": "イベント分配",
+      "status": "existing-requires-contract-validation"
+    },
+    {
+      "programId": "PRG-STAGE-STORE",
+      "path": "src/core/stage-store.mjs",
+      "role": "2Dステージ保存",
+      "status": "existing-requires-contract-validation"
+    },
+    {
+      "programId": "PRG-SCENE-PLAN",
+      "path": "src/core/scene-render-plan.mjs",
+      "role": "保存2Dから描画計画",
+      "status": "existing-requires-contract-validation"
+    },
+    {
+      "programId": "PRG-UI-CONTROLLER",
+      "path": "src/ui/registry-controller.mjs",
+      "role": "共通UI制御",
+      "status": "existing-requires-contract-validation"
+    },
+    {
+      "programId": "PRG-3D-RENDER",
+      "path": "src/viewer/render-scene-three.mjs",
+      "role": "3D表示",
+      "status": "existing-requires-contract-validation"
+    }
+  ],
+  "runtimeFlow": [
+    "screenIdから画面マスタを解決",
+    "routeId→レイアウトとUIマスタを読み込む",
+    "UIイベントIDからプログラム台帳のprogramIdを解決",
+    "共通dispatcherがスキーマ検証・権限検証して処理を実行",
+    "CRUDは参照元/逆参照/版を検証し保存",
+    "2D保存revisionを確定して3D描画計画へ反映",
+    "テスト/本番は保存先を分離し同じ定義を使用"
+  ],
+  "constraints": [
+    "未登録アセットの直接表示禁止",
+    "削除時は参照保護と影響確認",
+    "移植候補データを自動的に本番登録しない",
+    "旧DEV2・マネキン・本番ライン変更禁止",
+    "独立画面のURLとUI IDは登録定義で管理",
+    "プログラムIDはモジュール実体の存在とexportをテストで検証"
+  ],
+  "acceptance": [
+    "全ID一意",
+    "外部画面28件の参照整合性",
+    "実パス/Blob SHA照合",
+    "イベント→プログラム参照とexport照合",
+    "登録済みテストマスタを使用したCRUDと2D→3D結合テスト",
+    "CI成功"
+  ],
+  "verificationStatus": "not-run"
+}
