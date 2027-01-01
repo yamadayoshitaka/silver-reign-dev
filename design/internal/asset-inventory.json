@@ -3088,8 +3088,8 @@
         "src/core/terrain-layer1.mjs",
         "src/core/registered-dev2-scene-plan.mjs"
       ],
-      "blobSha": "c9282f39ba91235fba5394316eb3c2ab4aded4b5",
-      "contentLength": 8456,
+      "blobSha": "86c6bd9a3936c12176aefa87cf285a6b8e72ad73",
+      "contentLength": 8507,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18638,9 +18638,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "c9282f39ba91235fba5394316eb3c2ab4aded4b5",
+      "blobSha": "86c6bd9a3936c12176aefa87cf285a6b8e72ad73",
       "contentMetadata": {
-        "contentLength": 8456
+        "contentLength": 8507
       }
     },
     {
