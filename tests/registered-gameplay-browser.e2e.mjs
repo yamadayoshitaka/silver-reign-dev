@@ -5,6 +5,7 @@ import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {verifyRegisteredGameplayHud} from './registered-gameplay-hud-browser.mjs';
 assert.ok(existsSync(new URL('../assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb',import.meta.url)),'Persistent merged GLB missing');
+const root=process.env.REGISTERED_BROWSER_ORIGIN??'http://127.0.0.1:8769';
 const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try{
 
@@ -53,7 +54,6 @@ try{
  }finally{await shorePage.close()}
  const p=await browser.newPage({viewport:{width:393,height:873},deviceScaleFactor:2,isMobile:true,hasTouch:true});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
- const root=process.env.REGISTERED_BROWSER_ORIGIN??'http://127.0.0.1:8769';
  await p.goto(root+'/mock30/#/ex-01-map2d-edit');
  await p.waitForSelector('.erindor-grid .tile');
  await p.locator('.erindor-grid .tile').nth(379).click();

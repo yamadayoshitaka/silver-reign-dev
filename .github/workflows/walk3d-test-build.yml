@@ -1,7 +1,5 @@
 name: Isolated Android walk3d test package
 on:
-  push:
-    branches: [dev-walk3d]
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,18 +1,5 @@
 name: Isolated walk3d browser validation
 on:
-  push:
-    branches: [dev-walk3d]
-    paths:
-      - 'data/migration/**'
-      - 'assets/migration/**'
-      - 'design/walk3d-runtime-masters.json'
-      - 'design/walk3d-inspection-character.json'
-      - 'design/ui-atomic-masters.json'
-      - 'design/event-program-bindings.json'
-      - 'src/**'
-      - 'prototype/data-driven/**'
-      - 'tests/**'
-      - '.github/workflows/walk3d-browser-tests.yml'
   workflow_dispatch:
 permissions:
   contents: read

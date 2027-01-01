@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "8067583a82c05203a84a27bdada53e45ca0ad7c1",
+      "blobSha": "bc432f7df489cede5d6deddc50056f41bc18bc17",
       "exists": true,
       "kind": "document",
       "references": [
@@ -217,7 +217,7 @@
         "tests/registered-walk-character.test.mjs"
       ],
       "verifiedBy": "exact Git blob SHA",
-      "contentLength": 13049
+      "contentLength": 12766
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -1374,14 +1374,14 @@
     },
     {
       "path": ".github/workflows/walk3d-browser-tests.yml",
-      "blobSha": "7a5a404468adfa6938baa57cd4e110593471fcfb",
+      "blobSha": "0eb8403f34a9a630bb7ad9e05c5993f8a0c352cf",
       "exists": true,
       "kind": "code",
       "references": [
         "tests/walk3d-browser.e2e.mjs"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 1252
+      "contentLength": 844
     },
     {
       "path": "design/internal/walk3d-work-items.json",
@@ -1484,7 +1484,7 @@
     },
     {
       "path": ".github/workflows/walk3d-test-build.yml",
-      "blobSha": "a70ff4396391fa84de9503278978f273b05fce4c",
+      "blobSha": "10871ea915eeb376e02f64c3d914444597ac402d",
       "exists": true,
       "kind": "code",
       "references": [
@@ -1492,7 +1492,7 @@
         "scripts/audit-inventory-coverage.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3056
+      "contentLength": 3021
     },
     {
       "path": "design/screen-layouts.json",
@@ -3152,8 +3152,8 @@
         "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
         "tests/registered-gameplay-hud-browser.mjs"
       ],
-      "blobSha": "ffd11fbfd19bf9bf5652c95d4c34a543b89bb6b5",
-      "contentLength": 17940,
+      "blobSha": "612966891e1a56d7311f4f737cda8b5178ad02cf",
+      "contentLength": 17939,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4534,8 +4534,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "8067583a82c05203a84a27bdada53e45ca0ad7c1",
-      "version": 17,
+      "blobSha": "bc432f7df489cede5d6deddc50056f41bc18bc17",
+      "version": 18,
       "dependencies": [
         {
           "targetId": "FILE-013",
@@ -4717,7 +4717,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 13049
+        "contentLength": 12766
       },
       "changeHistory": [
         {
@@ -4826,6 +4826,13 @@
           "previousBlobSha": "888adda1e0096560803f049398a5443292aa8158",
           "blobSha": "8067583a82c05203a84a27bdada53e45ca0ad7c1",
           "note": "Generate remote-verified shared commit receipt artifact"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "8067583a82c05203a84a27bdada53e45ca0ad7c1",
+          "blobSha": "bc432f7df489cede5d6deddc50056f41bc18bc17",
+          "note": "Repair automatic workflow fanout and real shoreline browser acceptance"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -10553,8 +10560,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/walk3d-browser-tests.yml",
       "exists": true,
-      "blobSha": "7a5a404468adfa6938baa57cd4e110593471fcfb",
-      "version": 4,
+      "blobSha": "0eb8403f34a9a630bb7ad9e05c5993f8a0c352cf",
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-134",
@@ -10569,7 +10576,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1252
+        "contentLength": 844
       },
       "changeHistory": [
         {
@@ -10612,6 +10619,13 @@
             "result": "success",
             "scope": "core inventory and suite validation"
           }
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "7a5a404468adfa6938baa57cd4e110593471fcfb",
+          "blobSha": "0eb8403f34a9a630bb7ad9e05c5993f8a0c352cf",
+          "note": "Repair automatic workflow fanout and real shoreline browser acceptance"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -11255,8 +11269,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/walk3d-test-build.yml",
       "exists": true,
-      "blobSha": "a70ff4396391fa84de9503278978f273b05fce4c",
-      "version": 1,
+      "blobSha": "10871ea915eeb376e02f64c3d914444597ac402d",
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -11265,13 +11279,20 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3056
+        "contentLength": 3021
       },
       "changeHistory": [
         {
           "event": "registered-new-file",
           "date": "2027-01-01",
           "blobSha": "a76995e4b511b012ede54e1a09ffcd46e4a09646"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "a70ff4396391fa84de9503278978f273b05fce4c",
+          "blobSha": "10871ea915eeb376e02f64c3d914444597ac402d",
+          "note": "Repair automatic workflow fanout and real shoreline browser acceptance"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -19341,7 +19362,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-gameplay-browser.e2e.mjs",
       "exists": true,
-      "version": 10,
+      "version": 11,
       "dependencies": [
         {
           "targetId": "FILE-299",
@@ -19427,11 +19448,18 @@
           "previousBlobSha": "3d9643ec824511e285012121d699de3184a809fb",
           "blobSha": "ffd11fbfd19bf9bf5652c95d4c34a543b89bb6b5",
           "note": "Single P245 shoreline CI; other workflows manual-only to avoid five duplicate runs"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "ffd11fbfd19bf9bf5652c95d4c34a543b89bb6b5",
+          "blobSha": "612966891e1a56d7311f4f737cda8b5178ad02cf",
+          "note": "Repair automatic workflow fanout and real shoreline browser acceptance"
         }
       ],
-      "blobSha": "ffd11fbfd19bf9bf5652c95d4c34a543b89bb6b5",
+      "blobSha": "612966891e1a56d7311f4f737cda8b5178ad02cf",
       "contentMetadata": {
-        "contentLength": 17940
+        "contentLength": 17939
       }
     },
     {
