@@ -273,25 +273,25 @@
     },
     {
       "path": "src/core/stage-store.mjs",
-      "blobSha": "36edcc2306e819eb02ef993dac884d0a49ce7cb3",
+      "blobSha": "3518605c1c94ea5801bbbd169c4594c9a91fbc99",
       "exists": true,
       "kind": "code",
       "references": [
         "prototype/data-driven/stage-core.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3138
+      "contentLength": 4076
     },
     {
       "path": "tests/stage-store.test.mjs",
-      "blobSha": "ad1f9c9f39bbc7afd1a8fd602b2b121807d98ec4",
+      "blobSha": "a993fe4ca27112b73821d251a56bb0942e62d177",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/stage-store.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4812
+      "contentLength": 5963
     },
     {
       "path": "src/core/scene-render-plan.mjs",
@@ -4834,8 +4834,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/stage-store.mjs",
       "exists": true,
-      "blobSha": "36edcc2306e819eb02ef993dac884d0a49ce7cb3",
-      "version": 5,
+      "blobSha": "3518605c1c94ea5801bbbd169c4594c9a91fbc99",
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-003",
@@ -4866,7 +4866,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3138
+        "contentLength": 4076
       },
       "changeHistory": [
         {
@@ -4896,6 +4896,13 @@
           "previousBlobSha": "0a837229b0ad9fca0f85c9929ff7de97f28248b1",
           "blobSha": "36edcc2306e819eb02ef993dac884d0a49ce7cb3",
           "note": "Fail closed on absent saved terrain; validate actual prefetch cells"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "36edcc2306e819eb02ef993dac884d0a49ce7cb3",
+          "blobSha": "3518605c1c94ea5801bbbd169c4594c9a91fbc99",
+          "note": "Add saved-revision prefetch movement authorization and regression"
         }
       ],
       "ciEvidence": {
@@ -4912,8 +4919,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/stage-store.test.mjs",
       "exists": true,
-      "blobSha": "ad1f9c9f39bbc7afd1a8fd602b2b121807d98ec4",
-      "version": 4,
+      "blobSha": "a993fe4ca27112b73821d251a56bb0942e62d177",
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-024",
@@ -4934,7 +4941,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4812
+        "contentLength": 5963
       },
       "changeHistory": [
         {
@@ -4957,6 +4964,13 @@
           "previousBlobSha": "704a65b227bf4145124bac93bd5965aff6ef8f73",
           "blobSha": "ad1f9c9f39bbc7afd1a8fd602b2b121807d98ec4",
           "note": "Fail closed on absent saved terrain; validate actual prefetch cells"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "ad1f9c9f39bbc7afd1a8fd602b2b121807d98ec4",
+          "blobSha": "a993fe4ca27112b73821d251a56bb0942e62d177",
+          "note": "Add saved-revision prefetch movement authorization and regression"
         }
       ],
       "ciEvidence": {
