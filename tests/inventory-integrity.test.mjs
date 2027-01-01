@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";
-import {validateInventory,reverseDependencies,impactedAssets,assertAssetDeletable,mutateInventory,reconcileInventoryReferences,InventoryError} from "../src/core/inventory-integrity.mjs";
+import {validateInventory,reverseDependencies,impactedAssets,assertAssetDeletable,mutateInventory,reconcileInventoryReferences,impactedByPaths,previewInventoryMutation,InventoryError} from "../src/core/inventory-integrity.mjs";
 const record=(assetId,dependencies=[])=>({assetId,kind:"json",repository:"example/repo",path:assetId+".json",exists:false,dependencies,dependents:[],externalDesignIds:[],lifecycleStatus:"draft"});
 test("valid records and reverse dependency",()=>{const data={schemaVersion:1,records:[record("a"),record("b",[{targetId:"a",relation:"uses",required:true}])]};assert.equal(validateInventory(data).recordCount,2);assert.deepEqual(reverseDependencies(data,"a"),["b"])});
 test("reject missing reference",()=>assert.throws(()=>validateInventory({schemaVersion:1,records:[record("b",[{targetId:"a",relation:"uses",required:true}])]}),{code:"INVENTORY_MISSING_REFERENCE"}));
@@ -56,4 +56,19 @@ test("CRUD automatically maintains reciprocal reference graph on create and upda
  assert.deepEqual(changed.records[0].dependents,[]);
  assert.deepEqual(changed.records[1].dependents,[{targetId:"c",relation:"uses",required:true}]);
  assert.deepEqual(created.records[0].dependents,[{targetId:"c",relation:"uses",required:true}]);
+});
+
+test("changed paths select only registered transitive impacts",()=>{
+ const data={schemaVersion:1,records:[record("a"),record("b",[{targetId:"a",relation:"uses",required:true}]),record("c",[{targetId:"b",relation:"uses",required:true}]),record("d")]};
+ assert.deepEqual(impactedByPaths(data,["a.json"]),["a","b","c"]);
+ assert.deepEqual(impactedByPaths(data,["untracked.json"]),[]);
+ assert.deepEqual(impactedByPaths(data,["a.json","d.json"]),["a","b","c","d"]);
+ assert.throws(()=>impactedByPaths(data,["../escape"]),{code:"INVENTORY_SCHEMA"});
+});
+test("mutation preview includes impacted IDs and leaves original untouched",()=>{
+ const original={schemaVersion:1,records:[{...record("a"),version:1},{...record("b",[{targetId:"a",relation:"uses",required:true}]),version:1}]};
+ const result=previewInventoryMutation(original,"update",{...original.records[0],path:"changed.json"});
+ assert.deepEqual(result.affected,["a","b"]);
+ assert.equal(result.inventory.records[0].path,"changed.json");
+ assert.equal(original.records[0].path,"a.json");
 });
