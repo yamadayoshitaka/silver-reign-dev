@@ -525,7 +525,7 @@
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
-      "blobSha": "84200e921fdc53590237dde788e160345268b0e1",
+      "blobSha": "54e9e7fd80973dced2503fc58b8e7a06816b4a1c",
       "exists": true,
       "kind": "code",
       "references": [
@@ -533,7 +533,7 @@
         "src/ui/registry-transfer.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1994
+      "contentLength": 1889
     },
     {
       "path": "prototype/data-driven/registry.html",
@@ -549,7 +549,7 @@
     },
     {
       "path": "tests/browser-registry-store.test.mjs",
-      "blobSha": "301f1093e0041592bab94f745f17e5cf4c711c65",
+      "blobSha": "3f38fc921587b9e8d37dcf4de6ae08e49c1734ba",
       "exists": true,
       "kind": "code",
       "references": [
@@ -557,7 +557,7 @@
         "prototype/data-driven/registry.html"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3104
+      "contentLength": 3145
     },
     {
       "path": "src/ui/registry-transfer.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "b8530b74b721297bca11fff5906192d24debb1cd",
-      "contentLength": 29674,
+      "blobSha": "c91d2148d9a76386c334967aacd108995fc52445",
+      "contentLength": 29984,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -5636,8 +5636,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/browser-registry-store.mjs",
       "exists": true,
-      "blobSha": "84200e921fdc53590237dde788e160345268b0e1",
-      "version": 4,
+      "blobSha": "54e9e7fd80973dced2503fc58b8e7a06816b4a1c",
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-009",
@@ -5673,7 +5673,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1994
+        "contentLength": 1889
       },
       "changeHistory": [
         {
@@ -5696,6 +5696,13 @@
           "previousBlobSha": "c920beb7be57fb3e3b2c64ffa6b13c1ecfa2b8f5",
           "blobSha": "84200e921fdc53590237dde788e160345268b0e1",
           "note": "INF-03 shared operation draft journal"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "84200e921fdc53590237dde788e160345268b0e1",
+          "blobSha": "54e9e7fd80973dced2503fc58b8e7a06816b4a1c",
+          "note": "Fix shared draft JSON and snapshot import regression"
         }
       ],
       "ciEvidence": {
@@ -5756,8 +5763,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/browser-registry-store.test.mjs",
       "exists": true,
-      "blobSha": "301f1093e0041592bab94f745f17e5cf4c711c65",
-      "version": 3,
+      "blobSha": "3f38fc921587b9e8d37dcf4de6ae08e49c1734ba",
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-047",
@@ -5780,7 +5787,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3104
+        "contentLength": 3145
       },
       "changeHistory": [
         {
@@ -5796,6 +5803,13 @@
           "previousBlobSha": "bf74b244410ec1335f89924909ae350718e4dc19",
           "blobSha": "301f1093e0041592bab94f745f17e5cf4c711c65",
           "note": "INF-03 shared operation draft journal"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "301f1093e0041592bab94f745f17e5cf4c711c65",
+          "blobSha": "3f38fc921587b9e8d37dcf4de6ae08e49c1734ba",
+          "note": "Fix shared draft JSON and snapshot import regression"
         }
       ],
       "ciEvidence": {
@@ -16016,7 +16030,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 50,
+      "version": 51,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16371,11 +16385,18 @@
           "previousBlobSha": "31bdf95f73064ab73394d411a7eaf5e23dfe8347",
           "blobSha": "b8530b74b721297bca11fff5906192d24debb1cd",
           "note": "INF-03 shared operation draft journal"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "b8530b74b721297bca11fff5906192d24debb1cd",
+          "blobSha": "c91d2148d9a76386c334967aacd108995fc52445",
+          "note": "Fix shared draft JSON and snapshot import regression"
         }
       ],
-      "blobSha": "b8530b74b721297bca11fff5906192d24debb1cd",
+      "blobSha": "c91d2148d9a76386c334967aacd108995fc52445",
       "contentMetadata": {
-        "contentLength": 29674
+        "contentLength": 29984
       }
     },
     {

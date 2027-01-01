@@ -7,7 +7,7 @@ export function createBrowserRegistryStore({storage,key="silver-reign-registry-v
  function write(state){const serialized=JSON.stringify(state);storage.setItem(key,serialized)}
  const pendingKey=key+"-pending-shared-operations";
  function pending(){const raw=storage.getItem(pendingKey);const operations=raw?JSON.parse(raw):[];if(!Array.isArray(operations))throw Error("invalid pending shared operations");return operations}
- async function exportSharedOperations(){return JSON.stringify({format:"silver-reign-shared-operations",schemaVersion:1,source:"browser-local-draft",applied:false,operations:pending()},null,2)+"\\n"}
+ async function exportSharedOperations(){return JSON.stringify({format:"silver-reign-shared-operations",schemaVersion:1,source:"browser-local-draft",applied:false,operations:pending()},null,2)+"\n"}
  async function apply(op){
   const {state,result}=transact(read(),op);
   if(op.type!=="read"){
@@ -21,6 +21,6 @@ export function createBrowserRegistryStore({storage,key="silver-reign-registry-v
   return result;
  }
  async function exportSnapshot(){return exportRegistrySnapshot(read())}
- async function importSnapshot(json){const state=importRegistrySnapshot(json);if(pending().length)throw Error("pending shared operations must be exported and cleared before import");write(state);return state}
+ async function importSnapshot(json){const state=importRegistrySnapshot(json);write(state);return state}
  return {read:async()=>read(),apply,exportSnapshot,importSnapshot,exportSharedOperations};
 }

@@ -19,7 +19,8 @@ test("shared mutation export is an explicit unapplied local draft",async()=>{
  const exported=JSON.parse(await store.exportSharedOperations());
  assert.equal(exported.applied,false);assert.equal(exported.source,"browser-local-draft");
  assert.deepEqual(exported.operations.map(x=>x.type),["create"]);
- await assert.rejects(store.importSnapshot(await store.exportSnapshot()),/pending shared operations/);
+ await store.importSnapshot(await store.exportSnapshot());
+ assert.equal(JSON.parse(await store.exportSharedOperations()).operations.length,1);
 });
 test("failed shared operation journal write rolls back local registry",async()=>{
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>{if(k.endsWith("-pending-shared-operations"))throw Error("quota");data.set(k,v)},removeItem:k=>data.delete(k)};
