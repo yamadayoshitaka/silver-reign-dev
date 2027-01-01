@@ -105,3 +105,12 @@ test('retired placeholders are referenced only in historical audit or tombstone 
  };
  walk(internal);
 });
+
+test('per-screen active function counts and unbound references are reconciled',()=>{
+ for(const screen of internal.screens){
+  assert.equal(screen.functionBindingPolicy.functionCount,screen.functions.length,screen.externalScreenId);
+  const ids=new Set(screen.functions.map(x=>x.externalFunctionId));
+  assert.equal(ids.size,screen.functions.length);
+  for(const id of screen.functionBindingPolicy.unboundFunctionIds) assert.ok(ids.has(id),id);
+ }
+});
