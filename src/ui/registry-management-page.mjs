@@ -13,6 +13,13 @@ export async function mountRegistryManagementPage({document,container,schema,sto
   importButton.type="button";importButton.textContent="JSONを読み込む（既存台帳を置換）";importButton.addEventListener("click",async()=>{try{if(!approval.checked)throw Error("既存台帳の置換には明示的な承認が必要です");const before=await store.exportSnapshot();await store.importSnapshot(data.value);backup.value=before;approval.checked=false;await refresh();status.textContent="JSONを読み込みました。置換前のバックアップを保持しています"}catch(error){status.textContent=error.message}});
   transfer.appendChild(data);transfer.appendChild(exportButton);transfer.appendChild(approvalLabel);transfer.appendChild(importButton);transfer.appendChild(backup);root.appendChild(transfer);
  }
+ if(store.exportSharedOperations){
+  const shared=document.createElement("section"),preview=document.createElement("textarea"),button=document.createElement("button");
+  preview.readOnly=true;preview.rows=8;preview.setAttribute("aria-label","共有台帳の変更要求JSON");
+  button.type="button";button.textContent="共有台帳向け変更要求を書き出す（未適用）";
+  button.addEventListener("click",async()=>{try{preview.value=await store.exportSharedOperations();status.textContent="変更要求を生成しました。共有台帳への適用は未実施です"}catch(error){status.textContent=error.message}});
+  shared.appendChild(button);shared.appendChild(preview);root.appendChild(shared);
+ }
  root.appendChild(list);root.appendChild(editor);root.appendChild(review);container.appendChild(root);
  const clear=node=>{while(node.firstChild)node.removeChild(node.firstChild)};
  const controller=createRegistryController({document,schema,store,container:editor,onChange:async event=>{status.textContent=event.ok?"保存しました":String(event.error?.message??"操作失敗");if(event.ok)await refresh()}});

@@ -185,3 +185,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-10 workflow wiring regressions
 - Added checks that the acceptance preflight runs before inventory validation and the full test suite, and that duplicate IDs or protected-scope drift fail closed.
+
+### INF-03 shared-operation UI staging
+- Generic registry page supports an optional `exportSharedOperations()` adapter to expose an explicit, read-only shared-inventory mutation request. The existing local-only adapter does not implement this capability, so no false shared-write affordance is shown. Shared persistent write backend and verification remain outstanding; no INF-03 completion credit.
