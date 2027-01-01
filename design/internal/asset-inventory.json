@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "888adda1e0096560803f049398a5443292aa8158",
+      "blobSha": "8067583a82c05203a84a27bdada53e45ca0ad7c1",
       "exists": true,
       "kind": "document",
       "references": [
@@ -217,7 +217,7 @@
         "tests/registered-walk-character.test.mjs"
       ],
       "verifiedBy": "exact Git blob SHA",
-      "contentLength": 11417
+      "contentLength": 13049
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -4233,8 +4233,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "888adda1e0096560803f049398a5443292aa8158",
-      "version": 16,
+      "blobSha": "8067583a82c05203a84a27bdada53e45ca0ad7c1",
+      "version": 17,
       "dependencies": [
         {
           "targetId": "FILE-013",
@@ -4416,7 +4416,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 11417
+        "contentLength": 13049
       },
       "changeHistory": [
         {
@@ -4518,6 +4518,13 @@
           "previousBlobSha": "8c92ae102e8480f2c98c785520aa839ca1bcfd86",
           "blobSha": "888adda1e0096560803f049398a5443292aa8158",
           "note": "Fix isolated draft remote acceptance validation"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "888adda1e0096560803f049398a5443292aa8158",
+          "blobSha": "8067583a82c05203a84a27bdada53e45ca0ad7c1",
+          "note": "Generate remote-verified shared commit receipt artifact"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",

@@ -198,3 +198,27 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(registry): persist approved shared CRUD operations"
           git push origin HEAD:refs/heads/dev-walk3d
+      - name: Verify committed inventory against remote and create receipt
+        run: |
+          set -euo pipefail
+          commit="$(git rev-parse HEAD)"
+          git fetch origin refs/heads/dev-walk3d
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          git show "FETCH_HEAD:design/internal/asset-inventory.json" > "$RUNNER_TEMP/remote-inventory.json"
+          node --input-type=module <<'NODE'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const request=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/shared-operations.json','utf8'));
+          const remote=readFileSync(process.env.RUNNER_TEMP+'/remote-inventory.json');
+          const inv=JSON.parse(remote.toString('utf8'));
+          const commitSha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          const receipt={repository:'yamadayoshitaka/silver-reign-dev',branch:'dev-walk3d',commitSha,applied:true,inventorySha256:createHash('sha256').update(remote).digest('hex'),operationCount:request.operations.length};
+          if(!/^[a-f0-9]{40}$/.test(commitSha)||!inv.records?.length||receipt.operationCount<1)throw Error('Invalid remote persistence receipt');
+          writeFileSync(process.env.RUNNER_TEMP+'/shared-registry-receipt.json',JSON.stringify(receipt,null,2)+'\\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shared-registry-verified-receipt
+          path: ${{ runner.temp }}/shared-registry-receipt.json
+          retention-days: 7
