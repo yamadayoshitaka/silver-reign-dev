@@ -5,11 +5,11 @@ import {SURFACE_FACE_CLEARANCE_M} from './swim-face-clearance.mjs';
 export function shouldEnterSwimming({waterY,terrainY,avatarY,neckHeightM,hasAvatar=true,wasSwimming=false}){
  if(![waterY,terrainY,neckHeightM].every(Number.isFinite)||neckHeightM<=0)throw Error('invalid swim transition');
  if(waterY<terrainY)return false; // Dry terrain above sea level is normal, not malformed water.
+ if(avatarY!==null&&avatarY!==undefined&&!Number.isFinite(avatarY))throw Error('invalid avatar elevation');
  // The dive controller keeps the feet at least 0.15m above seabed while
  // floating targets the neck 0.12m below the waterline: require 0.27m clearance.
  if(!hasAvatar||waterY-terrainY<neckHeightM+0.15+SURFACE_FACE_CLEARANCE_M)return false;
- if(avatarY===null)return true; // initial spawn in deep water
- if(!Number.isFinite(avatarY))throw Error('invalid avatar elevation');
+ if(avatarY===null||avatarY===undefined)return true; // initial spawn in deep water
  // Hysteresis: the swimming target is slightly ABOVE the entry threshold.
  // Preserve swimming until the seabed becomes too shallow, without toggling.
  if(wasSwimming&&avatarY<=waterY)return true;
