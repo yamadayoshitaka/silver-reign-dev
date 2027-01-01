@@ -1,7 +1,7 @@
 // T04/T05 transition guard: water below a cliff must not teleport a falling
 // avatar to the sea surface. The same layer-1 seabed height drives depth.
 export function shouldEnterSwimming({waterY,terrainY,avatarY,neckHeightM,hasAvatar=true,wasSwimming=false}){
- if(![waterY,terrainY,neckHeightM].every(Number.isFinite)||neckHeightM<=0)throw Error('invalid swim transition');
+ if(![waterY,terrainY,neckHeightM].every(Number.isFinite)||neckHeightM<=0||waterY<terrainY)throw Error('invalid swim transition');
  // The dive controller keeps the feet at least 0.15m above seabed while
  // floating targets the neck 0.12m below the waterline: require 0.27m clearance.
  if(!hasAvatar||waterY-terrainY<neckHeightM+0.27)return false;
