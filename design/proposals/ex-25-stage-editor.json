@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "screenId": "EX-25-STAGE-EDITOR",
-  "approval": "proposed-awaiting-visual-review",
+  "approval": "approved",
   "createdOn": "2027-01-01",
   "implementationStatus": "not-implemented",
   "purpose": "edit internal content of a stage, distinct from stage registry/placement",
@@ -20,5 +20,6 @@
     "save triggers validation, optimization and 3D generation",
     "do not modify old DEV lines or publish",
     "nested stage placement remains undecided"
-  ]
+  ],
+  "approvedOn": "2027-01-01"
 }
