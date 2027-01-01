@@ -288,3 +288,16 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 - Physics motion: offline GLB append from the existing DEV2 bone-keyframe candidate definitions for fall/land/swim/swim_tread/dive/drown; exact skin joint names required, existing source clips and mesh/skin/material bytes preserved. Existing model is untouched until P245 CI verifies embedded IDs, time-varying actual poses, slope integration, and full registered browser gates. Only then may CI persist the generated model/registry/report to dev-walk3d with exact hashes. Candidate/test-only, no formal visual or rights approval. Two offline format/regression tests pass.
 - Guardrail LOD: exact pinned source near/mid/far GLB assets 784/608/352 triangles, measured extents within registered 0.03m tolerance, near/mid imported as test-only assets with SHA provenance and schema-level reference protection. New test-only distances 25/75m; no source-authorized tree LOD GLBs, so existing foliage recipe/placement preserved and no invented vegetation asset. One registered visual instance per saved row, path cache, release region instance buffers; collider authority remains unchanged. Local focused LOD/stream tests pass 8/8; integrated actual WebGL and detailed resource comparison still needed.
 - Do not count additional tasks before CI. All previous environment and neck-capture completion evidence remains valid. Old DEV, DEV2, mannequin, production and saved 800/105/3010 counts protected.
+
+
+## NEWDEV-023-S01 — actual P245 down/recover skinned vertex minima (test-only)
+
+Actual Chromium/WebGL GLB verification in GitHub Actions run **53167662184**, job **164642286776** reached `P245_FALL_RECOVER_REAL_PASS` before the workflow later failed at an unrelated **asset-inventory hash validation** step. This is a successful *browser measurement phase*, not a claim that the entire P245 workflow passed.
+
+- Exact registered merged P245 GLB: `assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb`.
+- Saved L1 slope QA fixture: `TEST-P245-SLOPE-QA` (not the full Erindor continent).
+- Actual skinned vertex groups: **15,570 total**, **2,432 foot**, **1,236 torso**. Bone masks are derived from GLB skin weights and names.
+- Down clip: **27 sampled frames** at 30 Hz; raw foot minimum world Y **0.1018507176 m**, raw torso minimum world Y **0.0698698478 m**, corrected all-vertex minimum clearance **0.1150389704 m**; maximum visual correction **0 m**.
+- Recover clip: **92 sampled frames** at 30 Hz; raw foot minimum world Y **0.0755538376 m**, raw torso minimum world Y **0.0657332347 m**, corrected all-vertex minimum clearance **0.0362890680 m**; maximum visual correction **0 m**.
+- The measurement checks each frame's deformed skinned vertices against the saved L1 QA surface. It is **not** a physical-device performance result or a manual visual acceptance.
+- Source: `tests/p245-fall-browser.mjs`, browser log marker `P245_FALL_RECOVER_REAL_PASS`; regression coverage: `tests/registered-walk-character.test.mjs` and `tests/registered-actor-runtime.test.mjs`.
