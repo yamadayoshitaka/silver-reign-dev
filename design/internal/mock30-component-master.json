@@ -19958,6 +19958,26 @@
           "label": "audioIds",
           "type": "reference-array",
           "targetMasterKind": "audio"
+        },
+        {
+          "fieldId": "sourceDefinition",
+          "label": "元定義（JSON）",
+          "type": "string"
+        },
+        {
+          "fieldId": "definitionAssetId",
+          "label": "ASSY定義ファイル",
+          "type": "reference",
+          "targetMasterKind": "asset"
+        },
+        {
+          "fieldId": "renderStatus",
+          "label": "開発表示状態",
+          "type": "enum",
+          "values": [
+            "test-ready",
+            "source-only"
+          ]
         }
       ],
       "storageKey": "mock30:test:object",
@@ -20314,6 +20334,11 @@
           "fieldId": "endConditions",
           "label": "endConditions",
           "type": "string"
+        },
+        {
+          "fieldId": "sourceDefinition",
+          "label": "元定義（JSON）",
+          "type": "string"
         }
       ],
       "storageKey": "mock30:test:character",
@@ -20377,6 +20402,11 @@
           "fieldId": "endConditions",
           "label": "endConditions",
           "type": "string"
+        },
+        {
+          "fieldId": "sourceDefinition",
+          "label": "元定義（JSON）",
+          "type": "string"
         }
       ],
       "storageKey": "mock30:test:action",
@@ -20434,6 +20464,16 @@
           "fieldId": "loop",
           "label": "ループ",
           "type": "boolean"
+        },
+        {
+          "fieldId": "sourceDefinition",
+          "label": "元定義（JSON）",
+          "type": "string"
+        },
+        {
+          "fieldId": "clipName",
+          "label": "実クリップ名",
+          "type": "string"
         }
       ],
       "storageKey": "mock30:test:motion",
@@ -20505,6 +20545,17 @@
           "label": "destructionActionId",
           "type": "reference",
           "targetMasterKind": "action"
+        },
+        {
+          "fieldId": "sourceDefinition",
+          "label": "元定義（JSON）",
+          "type": "string"
+        },
+        {
+          "fieldId": "pbrAssetIds",
+          "label": "PBRマップ",
+          "type": "reference-array",
+          "targetMasterKind": "asset"
         }
       ],
       "storageKey": "mock30:test:material",
@@ -20531,7 +20582,8 @@
             "GLB",
             "image",
             "audio",
-            "motion"
+            "motion",
+            "data"
           ]
         },
         {
@@ -20554,6 +20606,11 @@
             "合格",
             "不合格"
           ]
+        },
+        {
+          "fieldId": "sourceDefinition",
+          "label": "元定義（JSON）",
+          "type": "string"
         }
       ],
       "storageKey": "mock30:test:asset",
@@ -20754,6 +20811,11 @@
           "label": "eventId",
           "type": "reference",
           "targetMasterKind": "event"
+        },
+        {
+          "fieldId": "sourceDefinition",
+          "label": "元定義（JSON）",
+          "type": "string"
         }
       ],
       "storageKey": "mock30:test:environment",
@@ -21032,6 +21094,11 @@
           "label": "entranceIds",
           "type": "reference-array",
           "targetMasterKind": "entrance"
+        },
+        {
+          "fieldId": "sourceDefinition",
+          "label": "元定義（JSON）",
+          "type": "string"
         }
       ],
       "storageKey": "mock30:test:stage",
@@ -21222,6 +21289,17 @@
           "fieldId": "name",
           "label": "名称",
           "type": "string"
+        },
+        {
+          "fieldId": "sourceDefinition",
+          "label": "元定義（JSON）",
+          "type": "string"
+        },
+        {
+          "fieldId": "assetId",
+          "label": "地形データ",
+          "type": "reference",
+          "targetMasterKind": "asset"
         }
       ],
       "storageKey": "mock30:test:base",

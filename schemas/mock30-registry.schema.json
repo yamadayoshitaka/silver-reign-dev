@@ -426,6 +426,19 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "sourceDefinition": {
+          "type": "string"
+        },
+        "definitionAssetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "renderStatus": {
+          "enum": [
+            "test-ready",
+            "source-only"
+          ]
         }
       },
       "required": [
@@ -768,6 +781,9 @@
         },
         "endConditions": {
           "type": "string"
+        },
+        "sourceDefinition": {
+          "type": "string"
         }
       },
       "required": [
@@ -825,6 +841,9 @@
         },
         "endConditions": {
           "type": "string"
+        },
+        "sourceDefinition": {
+          "type": "string"
         }
       },
       "required": [
@@ -878,6 +897,12 @@
         },
         "loop": {
           "type": "boolean"
+        },
+        "sourceDefinition": {
+          "type": "string"
+        },
+        "clipName": {
+          "type": "string"
         }
       },
       "required": [
@@ -941,6 +966,17 @@
         "destructionActionId": {
           "type": "string",
           "minLength": 1
+        },
+        "sourceDefinition": {
+          "type": "string"
+        },
+        "pbrAssetIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       },
       "required": [
@@ -973,7 +1009,8 @@
             "GLB",
             "image",
             "audio",
-            "motion"
+            "motion",
+            "data"
           ]
         },
         "path": {
@@ -989,6 +1026,9 @@
             "合格",
             "不合格"
           ]
+        },
+        "sourceDefinition": {
+          "type": "string"
         }
       },
       "required": [
@@ -1188,6 +1228,9 @@
         "eventId": {
           "type": "string",
           "minLength": 1
+        },
+        "sourceDefinition": {
+          "type": "string"
         }
       },
       "required": [
@@ -1490,6 +1533,9 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "sourceDefinition": {
+          "type": "string"
         }
       },
       "required": [
@@ -1743,6 +1789,13 @@
         },
         "name": {
           "type": "string"
+        },
+        "sourceDefinition": {
+          "type": "string"
+        },
+        "assetId": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "required": [

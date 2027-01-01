@@ -1,7 +1,7 @@
 import {chromium} from 'playwright';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 const roster=JSON.parse(readFileSync(new URL('../design/screen-integration-30.json',import.meta.url),'utf8'));
 const pres=JSON.parse(readFileSync(new URL('../mock30/presentation.json',import.meta.url),'utf8'));
-const browser=await chromium.launch({headless:true});try{
+const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{
  const p=await browser.newPage({viewport:{width:393,height:873},isMobile:true,hasTouch:true});const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());await p.goto('http://127.0.0.1:8769/mock30/?data=fixture');await p.waitForSelector('h1');
  const btn=(name)=>p.getByRole('button',{name,exact:true});const go=async(id)=>{const s=roster.screens.find(s=>s.id===id);await p.evaluate(id=>location.hash='#/'+id.toLowerCase(),id);await p.waitForFunction(name=>document.querySelector('h1')?.textContent===name,s.name);};
  assert.equal(await p.locator('.cards button').count(),8);await btn('管理ツール').click();assert.equal(await p.locator('.tools button').count(),14);await btn('世界管理').click();await p.waitForFunction(()=>document.querySelector('h1')?.textContent==='世界一覧');assert.ok(await p.locator('.record').count()>=3);
@@ -18,8 +18,22 @@ const browser=await chromium.launch({headless:true});try{
  await real.locator('.erindor-grid .tile').first().click();
  assert.ok(await real.locator('table').getByText('ERD-BP-0001',{exact:true}).count());
  assert.equal(await real.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+ await real.getByRole('button',{name:'3Dプレビュー',exact:true}).click();
+ await real.waitForSelector('[data-scene-ready="true"]',{timeout:120000});
+ const scene=real.locator('[data-scene-ready="true"]');
+ for(const [k,v] of Object.entries({bases:'800',surfaces:'800',roads:'105',layer3:'3019'}))assert.equal(await scene.getAttribute('data-'+k),v);
+ assert.ok(Number(await scene.getAttribute('data-triangles'))>100000);
  await real.goto('http://127.0.0.1:8769/mock30/#/ex-02-object-list');
- await real.waitForSelector('.record');assert.equal(await real.locator('.record').count(),35);
- await real.goto('http://127.0.0.1:8769/mock30/#/ex-08-character-studio');await real.waitForSelector('.record');assert.ok(await real.locator('.record').getByText('P245結合候補（歩行・品質未承認）',{exact:true}).count());assert.ok(await real.getByRole('link',{name:'結合候補のCI成果物（期限付き）'}).count());assert.deepEqual(realErrors,[]);await real.close();
+ await real.waitForSelector('.record');assert.equal(await real.locator('.record').count(),36);
+ await real.goto('http://127.0.0.1:8769/mock30/#/ex-08-character-studio');
+ await real.waitForSelector('.record');assert.ok(await real.locator('.record').getByText('CHAR-P245-DOCKED-DEV',{exact:true}).count());
+ await real.locator('.record').filter({hasText:'DEV2 R53'}).click();
+ await real.waitForSelector('[data-asset-ready="true"]',{timeout:120000});
+ const asset=real.locator('[data-asset-ready="true"]');assert.ok(Number(await asset.getAttribute('data-skin-count'))>0);
+ for(const motion of ['MOT-DEV2-idle','MOT-DEV2-walk','MOT-DEV2-slash_down']){
+  await real.locator('button[data-motion-id="'+motion+'"]').click();
+  await real.waitForFunction(id=>{const a=document.querySelector('[data-asset-ready]');return a?.dataset.motionId===id&&Number(a.dataset.motionTime)>0},motion);
+ }
+ assert.deepEqual(realErrors,[]);await real.close();
  assert.deepEqual(errors,[]);console.log('30 routes / 8 menu cards / 14 tools / create-delete / saved 2D-3D / debug and settings / tree-waveform-master-dependency-history / release protection / mobile width pass');
 }finally{await browser.close()}

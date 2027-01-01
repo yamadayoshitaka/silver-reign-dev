@@ -91,14 +91,14 @@
     },
     {
       "path": "src/core/registry-store.mjs",
-      "blobSha": "33eb0833577882b87889e133c949ae40f31f7486",
+      "blobSha": "4385938cf2b25c1c2ea5439975f902e85bfce467",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/registry-crud.mjs"
       ],
-      "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2905
+      "verifiedBy": "local exact Git blob hash",
+      "contentLength": 3261
     },
     {
       "path": "src/core/inventory-integrity.mjs",
@@ -154,14 +154,14 @@
     },
     {
       "path": "tests/registry-store.test.mjs",
-      "blobSha": "c7d44754022e53887c5ac888398290755955d1e3",
+      "blobSha": "3ba78f418fb39f401853cf8785d9d8fa12a073d6",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/registry-store.mjs"
       ],
-      "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4470
+      "verifiedBy": "local exact Git blob hash",
+      "contentLength": 4561
     },
     {
       "path": "tests/inventory-integrity.test.mjs",
@@ -1873,8 +1873,8 @@
       "exists": true,
       "kind": "document",
       "references": [],
-      "blobSha": "35be9e35e8e77c01688c09085dcefc0007b98e96",
-      "contentLength": 1502,
+      "blobSha": "dab413a5a4436170ad873e87f14f0fe3b5c024e1",
+      "contentLength": 3641,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1904,8 +1904,8 @@
         "design/navigation-30.json",
         "schemas/mock30-registry.schema.json"
       ],
-      "blobSha": "290245503c072d8daea78829387dccd08213b68c",
-      "contentLength": 752987,
+      "blobSha": "db0eb6f3b7f9c97a9fb0f8b6dfec6426544faada",
+      "contentLength": 755023,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1913,8 +1913,8 @@
       "exists": true,
       "kind": "json",
       "references": [],
-      "blobSha": "d2b5e88d8a33660d92e5fddde9ca77a09c513fdc",
-      "contentLength": 40291,
+      "blobSha": "6a85bbd78199154103a57c742dd99204ce3e5729",
+      "contentLength": 41468,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1946,8 +1946,8 @@
         "mock30/app.mjs",
         "mock30/style.css"
       ],
-      "blobSha": "961de28f83923f591150fc5ca1e0a4d242f13b35",
-      "contentLength": 525,
+      "blobSha": "80ec218e0a644f60ab3a44904bcdd0a1da7a6b4c",
+      "contentLength": 620,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1955,8 +1955,8 @@
       "exists": true,
       "kind": "document",
       "references": [],
-      "blobSha": "3db1e2afd86a9db6ac6852c8a590a4e62c84effb",
-      "contentLength": 14552,
+      "blobSha": "1661d03c994c0305d9525a13cfde6457054016fc",
+      "contentLength": 15563,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1982,10 +1982,11 @@
         "data/migration/dev2-erindor/source/object-registry.json",
         "data/migration/dev2-character-audio/source-manifest.json",
         "design/walk3d-runtime-masters.json",
-        "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json"
+        "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json",
+        "src/core/load-dev2-registered-catalog.mjs"
       ],
-      "blobSha": "14a562c8bc51518a7665fdf11a4c64b20bc601d1",
-      "contentLength": 27148,
+      "blobSha": "968a6e79efce2c6d4b0f540cb64deab91643fd7a",
+      "contentLength": 27135,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2008,8 +2009,8 @@
         "mock30/presentation.json",
         "mock30/app.mjs"
       ],
-      "blobSha": "cb5f6ca3362d204009c47eb4cfeee3c789c42aae",
-      "contentLength": 4811,
+      "blobSha": "8e6d84b8256f7316aa9e18cdbb0f79ea52fcd7c2",
+      "contentLength": 5769,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2017,8 +2018,8 @@
       "exists": true,
       "kind": "document",
       "references": [],
-      "blobSha": "ae324e07addf38702c3d3ed631202d7fa5bb80b9",
-      "contentLength": 1004,
+      "blobSha": "9eaeb4fc8ef9f67d3c0f9a8b8d79c3c407bed273",
+      "contentLength": 1788,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2046,10 +2047,12 @@
       "exists": true,
       "kind": "program",
       "references": [
-        "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json"
+        "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json",
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs"
       ],
-      "blobSha": "5c49cd55b9d3fab73a8a8017acbc1030dcad1e3b",
-      "contentLength": 9894,
+      "blobSha": "61a3bb9ced4b661c8163a372a73d4d1849cfc808",
+      "contentLength": 12126,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2311,6 +2314,493 @@
       "references": [],
       "verifiedBy": "GitHub fetch_file",
       "contentLength": 1730
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/cliff_slope_albedo.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "482a356c904f103238c17fc9caf318aec476789d",
+      "contentLength": 4644,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/cliff_slope_normal.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "697edf61dafa2da63d42c982f37ed10aaccce1ae",
+      "contentLength": 5764,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/cliff_slope_roughness.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "a2251b953ce4b51cd987f905b99ad0a29d33fb9e",
+      "contentLength": 3696,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/coast_inland_albedo.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "95a6d51e90efbaf026909011ec5688176b354ccd",
+      "contentLength": 3850,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/coast_inland_normal.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "fb9a72d3b58b5504555c303059b3fea5ad664fd4",
+      "contentLength": 4726,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/coast_inland_roughness.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "59151a512843183651ddd895af2626672f7f58a4",
+      "contentLength": 3202,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/forest_grass_albedo.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "4312b04b412eb21ec17a920f055cb88eebd6bc15",
+      "contentLength": 3862,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/forest_grass_normal.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "e510f27091c242fe8eec230e789498a6fd0d606f",
+      "contentLength": 4794,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/forest_grass_roughness.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "720628c88feb4e4e6ca6f0f9affef2dca1520327",
+      "contentLength": 3048,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_rock_albedo.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "7f552a542aa1177fa78435f9bb0cd307a0a5ff6f",
+      "contentLength": 4052,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_rock_normal.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "3b9e4d9e242735b61d4033a1f93223bcf52cd9de",
+      "contentLength": 4592,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_rock_roughness.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "0a94c12c325ba0988cbc022d935532900332886a",
+      "contentLength": 3044,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/mountain_pass_albedo.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "094cf6744be00b0ff48399260994515575cab1f5",
+      "contentLength": 4586,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/mountain_pass_normal.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "8074791bc1f72698c0796569a20039d269a8c2cf",
+      "contentLength": 4900,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/mountain_pass_roughness.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "c8f29e213b70c2a728107be574517d636d34672e",
+      "contentLength": 3212,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/plateau_albedo.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "689cb233b002f7e5303bd8c372ee6c09e5308c1b",
+      "contentLength": 3798,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/plateau_normal.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "b59d5ff1aeead9f3226f1834f420bf53bfb103ba",
+      "contentLength": 4532,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/plateau_roughness.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "74c14fd7c98fda726f9c8d974323266153f9c859",
+      "contentLength": 2972,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/riverbed_albedo.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "9ebfca609cf8dd0e89a52bf7a77a1fc57ba213f1",
+      "contentLength": 4224,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/riverbed_normal.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "60d61a35db0d14b32b7e5fd06f9ff99c206c2fbf",
+      "contentLength": 5118,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/riverbed_roughness.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "5ed3127bd70192284e85e7092d66283e7c70bd48",
+      "contentLength": 3458,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/road_gravel_albedo.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "0b83de63cd5a9b1d0ddccefef12ca72a8ba3c5d3",
+      "contentLength": 4372,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/road_gravel_normal.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "313727cbcd293df85e2b15c121de83c9c279c1f4",
+      "contentLength": 5436,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/road_gravel_roughness.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "bd340c43caf6e5f3370a0e5493c53a95de271d22",
+      "contentLength": 3592,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/snow_rock_albedo.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "868216296abde533930dd26a73d27e137b5d37cd",
+      "contentLength": 4434,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/snow_rock_normal.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "528fafd19043c7697a63d4c6e52ac0b4593d13c5",
+      "contentLength": 5906,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/snow_rock_roughness.webp",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "dd010b9c88a663d23d8c11c32ba8e560d0dce32e",
+      "contentLength": 3580,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/grass_albedo.png",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "9cac76e5cf4567de6f0efc6f2c39cb07f371dc99",
+      "contentLength": 2340117,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/grass_normal.png",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "72f56b66da033e83ef3abe51611d84281a8cce66",
+      "contentLength": 1414805,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/grass_roughness.png",
+      "exists": true,
+      "kind": "image",
+      "references": [],
+      "blobSha": "1767ced37915fe22602b07d8780c48b62298ae51",
+      "contentLength": 260233,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/far.glb",
+      "exists": true,
+      "kind": "glb",
+      "references": [],
+      "blobSha": "c2b44d2be1f0596f50aab8a7038ce6f1c00f722f",
+      "contentLength": 418900,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "data/migration/dev2-erindor/runtime-asset-manifest.json",
+      "exists": true,
+      "kind": "json",
+      "references": [
+        "data/migration/dev2-erindor/source/environment-master.json",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/cliff_slope_albedo.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/cliff_slope_normal.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/cliff_slope_roughness.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/coast_inland_albedo.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/coast_inland_normal.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/coast_inland_roughness.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/forest_grass_albedo.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/forest_grass_normal.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/forest_grass_roughness.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_rock_albedo.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_rock_normal.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_rock_roughness.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/mountain_pass_albedo.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/mountain_pass_normal.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/mountain_pass_roughness.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/plateau_albedo.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/plateau_normal.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/plateau_roughness.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/riverbed_albedo.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/riverbed_normal.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/riverbed_roughness.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/road_gravel_albedo.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/road_gravel_normal.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/road_gravel_roughness.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/snow_rock_albedo.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/snow_rock_normal.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/snow_rock_roughness.webp",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/grass_albedo.png",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/grass_normal.png",
+        "assets/migration/dev2-erindor/map-tiles/terrain-pbr/grass_roughness.png",
+        "data/migration/dev2-erindor/source/materials.json",
+        "data/migration/dev2-erindor/source/physics-events.json",
+        "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_01_V1.json",
+        "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_02_V1.json",
+        "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_03_V1.json",
+        "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_04_V1.json",
+        "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_05_V1.json",
+        "data/migration/dev2-erindor/source/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/candidate.json",
+        "assets/migration/dev2-erindor/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/far.glb"
+      ],
+      "blobSha": "9bbdb0a06ffabc045b8ceb55f7364f44836cbab7",
+      "contentLength": 15270,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "data/migration/dev2-erindor/source/environment-master.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "b42ad7dc0aa2f95282397c24cce9de0fe676bdbc",
+      "contentLength": 2211,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "data/migration/dev2-erindor/source/materials.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "7f70f2c587d08b8ba568dc2f53b6e65511ee6199",
+      "contentLength": 22630,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "data/migration/dev2-erindor/source/physics-events.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "9ab6337f03b03be78d39ea8d412e26f45e40df82",
+      "contentLength": 1802,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_01_V1.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "12c001d0846dd75bba16cf641c936403493a5edb",
+      "contentLength": 572,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_02_V1.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "10954606e76ca884b8d8152bfc95b8a404594ceb",
+      "contentLength": 572,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_03_V1.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "1673376e14327667716058ebac2d9127473c660b",
+      "contentLength": 571,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_04_V1.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "e0e9929b7145152786f1c9441f2da4eeff60e25f",
+      "contentLength": 571,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_05_V1.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "d9f1755aa7e562a93d1bf94c7f86ca575a2d10fc",
+      "contentLength": 571,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "data/migration/dev2-erindor/source/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/candidate.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "8a44d6d6c4a5fc15df637981e0484f3bf9f19eb5",
+      "contentLength": 3576,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "design/dev2-registered-test-profile.json",
+      "exists": true,
+      "kind": "json",
+      "references": [
+        "data/migration/dev2-erindor/runtime-asset-manifest.json",
+        "data/migration/dev2-erindor/source/materials.json",
+        "data/migration/dev2-erindor/source/environment-master.json",
+        "data/migration/dev2-character-audio/source/action-master.json",
+        "data/migration/dev2-character-audio/source/motion-master.json",
+        "data/migration/dev2-character-audio/source/character-master.json",
+        "design/character-management-registry.json",
+        "design/p245-dev-viewer-character.json"
+      ],
+      "blobSha": "6649f70734637e6acee3c5fdf0cd56b2c309bae0",
+      "contentLength": 2069,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "src/core/dev2-registered-catalog.mjs",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/core/erindor-candidate-catalog.mjs"
+      ],
+      "blobSha": "b998e097c0ea14ebba7e5dc9387d8183626e0728",
+      "contentLength": 9184,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "src/core/load-dev2-registered-catalog.mjs",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/core/dev2-registered-catalog.mjs",
+        "design/dev2-registered-test-profile.json"
+      ],
+      "blobSha": "943e71021ff6eac2639427f329678ef7a17612fa",
+      "contentLength": 1045,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "src/core/registered-dev2-scene-plan.mjs",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/core/terrain-layer1.mjs"
+      ],
+      "blobSha": "76616347106b6c0bf9405d37acabdab455839010",
+      "contentLength": 8539,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "src/viewer/registered-dev2-three.mjs",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/core/terrain-layer1.mjs"
+      ],
+      "blobSha": "5ffe435e74f25451e48d574fce77a430201baf28",
+      "contentLength": 13578,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "tests/registered-dev2-scene.test.mjs",
+      "exists": true,
+      "kind": "test",
+      "references": [
+        "src/core/load-dev2-registered-catalog.mjs",
+        "src/core/registered-dev2-scene-plan.mjs",
+        "data/migration/dev2-erindor/runtime-asset-manifest.json"
+      ],
+      "blobSha": "6eb331ae0a21bc6894010e58b084e506fb126350",
+      "contentLength": 2923,
+      "verifiedBy": "local exact Git blob hash"
     }
   ],
   "notVerified": [
@@ -2786,8 +3276,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registry-store.mjs",
       "exists": true,
-      "blobSha": "33eb0833577882b87889e133c949ae40f31f7486",
-      "version": 3,
+      "blobSha": "4385938cf2b25c1c2ea5439975f902e85bfce467",
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-009",
@@ -2813,7 +3303,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2905
+        "contentLength": 3261
       },
       "changeHistory": [
         {
@@ -2825,6 +3315,12 @@
           "date": "2027-01-01",
           "reason": "CI regression fix: preserve unknown lock owner and keep child process alive",
           "blobSha": "95eef819291303c486d4a691c02e9acf6f36afa0"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "blobSha": "4385938cf2b25c1c2ea5439975f902e85bfce467",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
         }
       ],
       "ciEvidence": {
@@ -3025,8 +3521,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registry-store.test.mjs",
       "exists": true,
-      "blobSha": "c7d44754022e53887c5ac888398290755955d1e3",
-      "version": 3,
+      "blobSha": "3ba78f418fb39f401853cf8785d9d8fa12a073d6",
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-010",
@@ -3047,7 +3543,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4470
+        "contentLength": 4561
       },
       "changeHistory": [
         {
@@ -3059,6 +3555,12 @@
           "date": "2027-01-01",
           "reason": "CI regression fix: preserve unknown lock owner and keep child process alive",
           "blobSha": "c7d44754022e53887c5ac888398290755955d1e3"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "blobSha": "3ba78f418fb39f401853cf8785d9d8fa12a073d6",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
         }
       ],
       "ciEvidence": {
@@ -6039,6 +6541,11 @@
           "targetId": "FILE-089",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-259",
+          "relation": "runtime-reference",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -6136,6 +6643,11 @@
         {
           "targetId": "FILE-089",
           "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-259",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -6283,6 +6795,11 @@
         {
           "targetId": "FILE-089",
           "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-259",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -7719,6 +8236,16 @@
         {
           "targetId": "FILE-129",
           "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-262",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-263",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -10677,7 +11204,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/MOCK30-INTEGRATION.md",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -10696,11 +11223,17 @@
           "previousBlobSha": "04c03eb17ffe89570d895881f27ba24d18eb6f72",
           "blobSha": "35be9e35e8e77c01688c09085dcefc0007b98e96",
           "note": "Immutable 2D snapshot contract clarified; local 6/6; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "blobSha": "dab413a5a4436170ad873e87f14f0fe3b5c024e1",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
         }
       ],
-      "blobSha": "35be9e35e8e77c01688c09085dcefc0007b98e96",
+      "blobSha": "dab413a5a4436170ad873e87f14f0fe3b5c024e1",
       "contentMetadata": {
-        "contentLength": 1502
+        "contentLength": 3641
       },
       "ciRunId": null,
       "testResult": "local-design-6-pass-CI-pending"
@@ -10786,7 +11319,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/mock30-component-master.json",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-174",
@@ -10835,11 +11368,17 @@
           "previousBlobSha": "42ed229f5aa15b9e171dc2a82ad5fe2fb3f6659e",
           "blobSha": "290245503c072d8daea78829387dccd08213b68c",
           "note": "Immutable 2D snapshot contract clarified; local 6/6; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "blobSha": "db0eb6f3b7f9c97a9fb0f8b6dfec6426544faada",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
         }
       ],
-      "blobSha": "290245503c072d8daea78829387dccd08213b68c",
+      "blobSha": "db0eb6f3b7f9c97a9fb0f8b6dfec6426544faada",
       "contentMetadata": {
-        "contentLength": 752987
+        "contentLength": 755023
       },
       "ciRunId": null,
       "testResult": "local-design-6-pass-CI-pending"
@@ -10850,7 +11389,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "schemas/mock30-registry.schema.json",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [
         {
@@ -10888,11 +11427,17 @@
           "previousBlobSha": "bd6ef4b90980074726f18b3b204dd098dc07783c",
           "blobSha": "d2b5e88d8a33660d92e5fddde9ca77a09c513fdc",
           "note": "Immutable 2D snapshot contract clarified; local 6/6; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "blobSha": "6a85bbd78199154103a57c742dd99204ce3e5729",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
         }
       ],
-      "blobSha": "d2b5e88d8a33660d92e5fddde9ca77a09c513fdc",
+      "blobSha": "6a85bbd78199154103a57c742dd99204ce3e5729",
       "contentMetadata": {
-        "contentLength": 40291
+        "contentLength": 41468
       },
       "ciRunId": null,
       "testResult": "local-design-6-pass-CI-pending"
@@ -10982,7 +11527,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/index.html",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-188",
@@ -11004,10 +11549,17 @@
       ],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
-      "changeHistory": [],
-      "blobSha": "961de28f83923f591150fc5ca1e0a4d242f13b35",
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "blobSha": "80ec218e0a644f60ab3a44904bcdd0a1da7a6b4c",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "80ec218e0a644f60ab3a44904bcdd0a1da7a6b4c",
       "contentMetadata": {
-        "contentLength": 525
+        "contentLength": 620
       },
       "ciRunId": null,
       "testResult": "local-unit-pass-browser-pending"
@@ -11018,7 +11570,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/style.css",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [
         {
@@ -11045,11 +11597,17 @@
           "previousBlobSha": "eea05a70ac9f78349c7a38c726b994453344b2a5",
           "blobSha": "3db1e2afd86a9db6ac6852c8a590a4e62c84effb",
           "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "blobSha": "1661d03c994c0305d9525a13cfde6457054016fc",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
         }
       ],
-      "blobSha": "3db1e2afd86a9db6ac6852c8a590a4e62c84effb",
+      "blobSha": "1661d03c994c0305d9525a13cfde6457054016fc",
       "contentMetadata": {
-        "contentLength": 14552
+        "contentLength": 15563
       },
       "ciRunId": null,
       "testResult": "local-source-tests-pass; remote CI pending"
@@ -11060,7 +11618,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/app.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-185",
@@ -11156,6 +11714,11 @@
           "targetId": "FILE-204",
           "relation": "references-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-261",
+          "relation": "runtime-reference",
+          "required": true
         }
       ],
       "dependents": [
@@ -11202,11 +11765,17 @@
           "previousBlobSha": "273561ff2f5b521fddf8e3290aae277907fc40a5",
           "blobSha": "c26fb444bbda591d46e367194370606cd067ae63",
           "note": "Register generated P245 artifact evidence as candidate only; no runtime admission"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "blobSha": "968a6e79efce2c6d4b0f540cb64deab91643fd7a",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
         }
       ],
-      "blobSha": "14a562c8bc51518a7665fdf11a4c64b20bc601d1",
+      "blobSha": "968a6e79efce2c6d4b0f540cb64deab91643fd7a",
       "contentMetadata": {
-        "contentLength": 27148
+        "contentLength": 27135
       },
       "ciRunId": null,
       "testResult": "local candidate projection test passed; CI pending"
@@ -11242,7 +11811,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/mock30-browser.e2e.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-186",
@@ -11287,11 +11856,17 @@
           "previousBlobSha": "b9ed9ac56571b5ed3d685e7ccea0ba490b228013",
           "blobSha": "cb5f6ca3362d204009c47eb4cfeee3c789c42aae",
           "note": "Verify the P245 candidate record and artifact link in the approved character screen"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "blobSha": "8e6d84b8256f7316aa9e18cdbb0f79ea52fcd7c2",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
         }
       ],
-      "blobSha": "cb5f6ca3362d204009c47eb4cfeee3c789c42aae",
+      "blobSha": "8e6d84b8256f7316aa9e18cdbb0f79ea52fcd7c2",
       "contentMetadata": {
-        "contentLength": 4811
+        "contentLength": 5769
       },
       "ciRunId": 53099194544,
       "testResult": "CI success; candidate-only"
@@ -11302,15 +11877,22 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/mock30-browser.yml",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
-      "changeHistory": [],
-      "blobSha": "ae324e07addf38702c3d3ed631202d7fa5bb80b9",
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "blobSha": "9eaeb4fc8ef9f67d3c0f9a8b8d79c3c407bed273",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "9eaeb4fc8ef9f67d3c0f9a8b8d79c3c407bed273",
       "contentMetadata": {
-        "contentLength": 1004
+        "contentLength": 1788
       },
       "ciRunId": null,
       "testResult": "local-unit-pass-browser-pending"
@@ -11391,11 +11973,21 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/views.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-204",
           "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-262",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-263",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -11424,11 +12016,17 @@
           "previousBlobSha": "1b64754b476275ad0934e84461a529d4bcc64e8f",
           "blobSha": "7112c3d77386f3ae909b606f5b36569ef4dccea4",
           "note": "Register generated P245 artifact evidence as candidate only; no runtime admission"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "blobSha": "61a3bb9ced4b661c8163a372a73d4d1849cfc808",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
         }
       ],
-      "blobSha": "5c49cd55b9d3fab73a8a8017acbc1030dcad1e3b",
+      "blobSha": "61a3bb9ced4b661c8163a372a73d4d1849cfc808",
       "contentMetadata": {
-        "contentLength": 9894
+        "contentLength": 12126
       },
       "ciRunId": null,
       "testResult": "local candidate projection test passed; CI pending"
@@ -11597,6 +12195,11 @@
         {
           "targetId": "FILE-188",
           "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-260",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -12272,6 +12875,11 @@
           "targetId": "FILE-210",
           "relation": "references-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-259",
+          "relation": "runtime-reference",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -12446,7 +13054,13 @@
       "exists": true,
       "version": 1,
       "dependencies": [],
-      "dependents": [],
+      "dependents": [
+        {
+          "targetId": "FILE-259",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "changeHistory": [
@@ -12532,6 +13146,1732 @@
       "blobSha": "6a9de7355b4079156507372d2516c9f1503db8b4",
       "contentMetadata": {
         "contentLength": 1730
+      }
+    },
+    {
+      "assetId": "FILE-218",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/cliff_slope_albedo.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "482a356c904f103238c17fc9caf318aec476789d",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "482a356c904f103238c17fc9caf318aec476789d",
+      "contentMetadata": {
+        "contentLength": 4644
+      }
+    },
+    {
+      "assetId": "FILE-219",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/cliff_slope_normal.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "697edf61dafa2da63d42c982f37ed10aaccce1ae",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "697edf61dafa2da63d42c982f37ed10aaccce1ae",
+      "contentMetadata": {
+        "contentLength": 5764
+      }
+    },
+    {
+      "assetId": "FILE-220",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/cliff_slope_roughness.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "a2251b953ce4b51cd987f905b99ad0a29d33fb9e",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "a2251b953ce4b51cd987f905b99ad0a29d33fb9e",
+      "contentMetadata": {
+        "contentLength": 3696
+      }
+    },
+    {
+      "assetId": "FILE-221",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/coast_inland_albedo.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "95a6d51e90efbaf026909011ec5688176b354ccd",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "95a6d51e90efbaf026909011ec5688176b354ccd",
+      "contentMetadata": {
+        "contentLength": 3850
+      }
+    },
+    {
+      "assetId": "FILE-222",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/coast_inland_normal.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "fb9a72d3b58b5504555c303059b3fea5ad664fd4",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "fb9a72d3b58b5504555c303059b3fea5ad664fd4",
+      "contentMetadata": {
+        "contentLength": 4726
+      }
+    },
+    {
+      "assetId": "FILE-223",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/coast_inland_roughness.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "59151a512843183651ddd895af2626672f7f58a4",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "59151a512843183651ddd895af2626672f7f58a4",
+      "contentMetadata": {
+        "contentLength": 3202
+      }
+    },
+    {
+      "assetId": "FILE-224",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/forest_grass_albedo.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "4312b04b412eb21ec17a920f055cb88eebd6bc15",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "4312b04b412eb21ec17a920f055cb88eebd6bc15",
+      "contentMetadata": {
+        "contentLength": 3862
+      }
+    },
+    {
+      "assetId": "FILE-225",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/forest_grass_normal.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "e510f27091c242fe8eec230e789498a6fd0d606f",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "e510f27091c242fe8eec230e789498a6fd0d606f",
+      "contentMetadata": {
+        "contentLength": 4794
+      }
+    },
+    {
+      "assetId": "FILE-226",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/forest_grass_roughness.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "720628c88feb4e4e6ca6f0f9affef2dca1520327",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "720628c88feb4e4e6ca6f0f9affef2dca1520327",
+      "contentMetadata": {
+        "contentLength": 3048
+      }
+    },
+    {
+      "assetId": "FILE-227",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_rock_albedo.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "7f552a542aa1177fa78435f9bb0cd307a0a5ff6f",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "7f552a542aa1177fa78435f9bb0cd307a0a5ff6f",
+      "contentMetadata": {
+        "contentLength": 4052
+      }
+    },
+    {
+      "assetId": "FILE-228",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_rock_normal.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "3b9e4d9e242735b61d4033a1f93223bcf52cd9de",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "3b9e4d9e242735b61d4033a1f93223bcf52cd9de",
+      "contentMetadata": {
+        "contentLength": 4592
+      }
+    },
+    {
+      "assetId": "FILE-229",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_rock_roughness.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "0a94c12c325ba0988cbc022d935532900332886a",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "0a94c12c325ba0988cbc022d935532900332886a",
+      "contentMetadata": {
+        "contentLength": 3044
+      }
+    },
+    {
+      "assetId": "FILE-230",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/mountain_pass_albedo.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "094cf6744be00b0ff48399260994515575cab1f5",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "094cf6744be00b0ff48399260994515575cab1f5",
+      "contentMetadata": {
+        "contentLength": 4586
+      }
+    },
+    {
+      "assetId": "FILE-231",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/mountain_pass_normal.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "8074791bc1f72698c0796569a20039d269a8c2cf",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "8074791bc1f72698c0796569a20039d269a8c2cf",
+      "contentMetadata": {
+        "contentLength": 4900
+      }
+    },
+    {
+      "assetId": "FILE-232",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/mountain_pass_roughness.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "c8f29e213b70c2a728107be574517d636d34672e",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "c8f29e213b70c2a728107be574517d636d34672e",
+      "contentMetadata": {
+        "contentLength": 3212
+      }
+    },
+    {
+      "assetId": "FILE-233",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/plateau_albedo.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "689cb233b002f7e5303bd8c372ee6c09e5308c1b",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "689cb233b002f7e5303bd8c372ee6c09e5308c1b",
+      "contentMetadata": {
+        "contentLength": 3798
+      }
+    },
+    {
+      "assetId": "FILE-234",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/plateau_normal.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "b59d5ff1aeead9f3226f1834f420bf53bfb103ba",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "b59d5ff1aeead9f3226f1834f420bf53bfb103ba",
+      "contentMetadata": {
+        "contentLength": 4532
+      }
+    },
+    {
+      "assetId": "FILE-235",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/plateau_roughness.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "74c14fd7c98fda726f9c8d974323266153f9c859",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "74c14fd7c98fda726f9c8d974323266153f9c859",
+      "contentMetadata": {
+        "contentLength": 2972
+      }
+    },
+    {
+      "assetId": "FILE-236",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/riverbed_albedo.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "9ebfca609cf8dd0e89a52bf7a77a1fc57ba213f1",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "9ebfca609cf8dd0e89a52bf7a77a1fc57ba213f1",
+      "contentMetadata": {
+        "contentLength": 4224
+      }
+    },
+    {
+      "assetId": "FILE-237",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/riverbed_normal.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "60d61a35db0d14b32b7e5fd06f9ff99c206c2fbf",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "60d61a35db0d14b32b7e5fd06f9ff99c206c2fbf",
+      "contentMetadata": {
+        "contentLength": 5118
+      }
+    },
+    {
+      "assetId": "FILE-238",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/riverbed_roughness.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "5ed3127bd70192284e85e7092d66283e7c70bd48",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "5ed3127bd70192284e85e7092d66283e7c70bd48",
+      "contentMetadata": {
+        "contentLength": 3458
+      }
+    },
+    {
+      "assetId": "FILE-239",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/road_gravel_albedo.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "0b83de63cd5a9b1d0ddccefef12ca72a8ba3c5d3",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "0b83de63cd5a9b1d0ddccefef12ca72a8ba3c5d3",
+      "contentMetadata": {
+        "contentLength": 4372
+      }
+    },
+    {
+      "assetId": "FILE-240",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/road_gravel_normal.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "313727cbcd293df85e2b15c121de83c9c279c1f4",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "313727cbcd293df85e2b15c121de83c9c279c1f4",
+      "contentMetadata": {
+        "contentLength": 5436
+      }
+    },
+    {
+      "assetId": "FILE-241",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/road_gravel_roughness.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "bd340c43caf6e5f3370a0e5493c53a95de271d22",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "bd340c43caf6e5f3370a0e5493c53a95de271d22",
+      "contentMetadata": {
+        "contentLength": 3592
+      }
+    },
+    {
+      "assetId": "FILE-242",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/snow_rock_albedo.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "868216296abde533930dd26a73d27e137b5d37cd",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "868216296abde533930dd26a73d27e137b5d37cd",
+      "contentMetadata": {
+        "contentLength": 4434
+      }
+    },
+    {
+      "assetId": "FILE-243",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/snow_rock_normal.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "528fafd19043c7697a63d4c6e52ac0b4593d13c5",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "528fafd19043c7697a63d4c6e52ac0b4593d13c5",
+      "contentMetadata": {
+        "contentLength": 5906
+      }
+    },
+    {
+      "assetId": "FILE-244",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/snow_rock_roughness.webp",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "dd010b9c88a663d23d8c11c32ba8e560d0dce32e",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "dd010b9c88a663d23d8c11c32ba8e560d0dce32e",
+      "contentMetadata": {
+        "contentLength": 3580
+      }
+    },
+    {
+      "assetId": "FILE-245",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/grass_albedo.png",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "9cac76e5cf4567de6f0efc6f2c39cb07f371dc99",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "9cac76e5cf4567de6f0efc6f2c39cb07f371dc99",
+      "contentMetadata": {
+        "contentLength": 2340117
+      }
+    },
+    {
+      "assetId": "FILE-246",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/grass_normal.png",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "72f56b66da033e83ef3abe51611d84281a8cce66",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "72f56b66da033e83ef3abe51611d84281a8cce66",
+      "contentMetadata": {
+        "contentLength": 1414805
+      }
+    },
+    {
+      "assetId": "FILE-247",
+      "kind": "image",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/grass_roughness.png",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "1767ced37915fe22602b07d8780c48b62298ae51",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "1767ced37915fe22602b07d8780c48b62298ae51",
+      "contentMetadata": {
+        "contentLength": 260233
+      }
+    },
+    {
+      "assetId": "FILE-248",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/far.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "c2b44d2be1f0596f50aab8a7038ce6f1c00f722f",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "c2b44d2be1f0596f50aab8a7038ce6f1c00f722f",
+      "contentMetadata": {
+        "contentLength": 418900
+      }
+    },
+    {
+      "assetId": "FILE-249",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "data/migration/dev2-erindor/runtime-asset-manifest.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-250",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-218",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-219",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-220",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-221",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-222",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-223",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-224",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-225",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-226",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-227",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-228",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-229",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-230",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-231",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-232",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-233",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-234",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-235",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-236",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-237",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-238",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-239",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-240",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-241",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-242",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-243",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-244",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-245",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-246",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-247",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-251",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-252",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-253",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-254",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-255",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-256",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-257",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-258",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-248",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-259",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-264",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "9bbdb0a06ffabc045b8ceb55f7364f44836cbab7",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "9bbdb0a06ffabc045b8ceb55f7364f44836cbab7",
+      "contentMetadata": {
+        "contentLength": 15270
+      }
+    },
+    {
+      "assetId": "FILE-250",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "data/migration/dev2-erindor/source/environment-master.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-259",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "b42ad7dc0aa2f95282397c24cce9de0fe676bdbc",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "b42ad7dc0aa2f95282397c24cce9de0fe676bdbc",
+      "contentMetadata": {
+        "contentLength": 2211
+      }
+    },
+    {
+      "assetId": "FILE-251",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "data/migration/dev2-erindor/source/materials.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-259",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "7f70f2c587d08b8ba568dc2f53b6e65511ee6199",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "7f70f2c587d08b8ba568dc2f53b6e65511ee6199",
+      "contentMetadata": {
+        "contentLength": 22630
+      }
+    },
+    {
+      "assetId": "FILE-252",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "data/migration/dev2-erindor/source/physics-events.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "9ab6337f03b03be78d39ea8d412e26f45e40df82",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "9ab6337f03b03be78d39ea8d412e26f45e40df82",
+      "contentMetadata": {
+        "contentLength": 1802
+      }
+    },
+    {
+      "assetId": "FILE-253",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_01_V1.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "12c001d0846dd75bba16cf641c936403493a5edb",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "12c001d0846dd75bba16cf641c936403493a5edb",
+      "contentMetadata": {
+        "contentLength": 572
+      }
+    },
+    {
+      "assetId": "FILE-254",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_02_V1.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "10954606e76ca884b8d8152bfc95b8a404594ceb",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "10954606e76ca884b8d8152bfc95b8a404594ceb",
+      "contentMetadata": {
+        "contentLength": 572
+      }
+    },
+    {
+      "assetId": "FILE-255",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_03_V1.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "1673376e14327667716058ebac2d9127473c660b",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "1673376e14327667716058ebac2d9127473c660b",
+      "contentMetadata": {
+        "contentLength": 571
+      }
+    },
+    {
+      "assetId": "FILE-256",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_04_V1.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "e0e9929b7145152786f1c9441f2da4eeff60e25f",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "e0e9929b7145152786f1c9441f2da4eeff60e25f",
+      "contentMetadata": {
+        "contentLength": 571
+      }
+    },
+    {
+      "assetId": "FILE-257",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "data/migration/dev2-erindor/source/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_05_V1.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "d9f1755aa7e562a93d1bf94c7f86ca575a2d10fc",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "d9f1755aa7e562a93d1bf94c7f86ca575a2d10fc",
+      "contentMetadata": {
+        "contentLength": 571
+      }
+    },
+    {
+      "assetId": "FILE-258",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "data/migration/dev2-erindor/source/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/candidate.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "8a44d6d6c4a5fc15df637981e0484f3bf9f19eb5",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "8a44d6d6c4a5fc15df637981e0484f3bf9f19eb5",
+      "contentMetadata": {
+        "contentLength": 3576
+      }
+    },
+    {
+      "assetId": "FILE-259",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/dev2-registered-test-profile.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-251",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-250",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-091",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-096",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-093",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-214",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-208",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-261",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "6649f70734637e6acee3c5fdf0cd56b2c309bae0",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "6649f70734637e6acee3c5fdf0cd56b2c309bae0",
+      "contentMetadata": {
+        "contentLength": 2069
+      }
+    },
+    {
+      "assetId": "FILE-260",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/core/dev2-registered-catalog.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-197",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-261",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "b998e097c0ea14ebba7e5dc9387d8183626e0728",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "b998e097c0ea14ebba7e5dc9387d8183626e0728",
+      "contentMetadata": {
+        "contentLength": 9184
+      }
+    },
+    {
+      "assetId": "FILE-261",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/core/load-dev2-registered-catalog.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-260",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-259",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-188",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-264",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "943e71021ff6eac2639427f329678ef7a17612fa",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "943e71021ff6eac2639427f329678ef7a17612fa",
+      "contentMetadata": {
+        "contentLength": 1045
+      }
+    },
+    {
+      "assetId": "FILE-262",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/core/registered-dev2-scene-plan.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-117",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-263",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-194",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-264",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "76616347106b6c0bf9405d37acabdab455839010",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "76616347106b6c0bf9405d37acabdab455839010",
+      "contentMetadata": {
+        "contentLength": 8539
+      }
+    },
+    {
+      "assetId": "FILE-263",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/viewer/registered-dev2-three.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-262",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-117",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-194",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "5ffe435e74f25451e48d574fce77a430201baf28",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "5ffe435e74f25451e48d574fce77a430201baf28",
+      "contentMetadata": {
+        "contentLength": 13578
+      }
+    },
+    {
+      "assetId": "FILE-264",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/registered-dev2-scene.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-261",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-262",
+          "relation": "runtime-reference",
+          "required": true
+        },
+        {
+          "targetId": "FILE-249",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "6eb331ae0a21bc6894010e58b084e506fb126350",
+          "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        }
+      ],
+      "blobSha": "6eb331ae0a21bc6894010e58b084e506fb126350",
+      "contentMetadata": {
+        "contentLength": 2923
       }
     }
   ]

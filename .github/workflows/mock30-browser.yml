@@ -4,6 +4,11 @@ on:
     branches: [dev-walk3d]
     paths:
       - 'mock30/**'
+      - 'src/core/**'
+      - 'src/viewer/**'
+      - 'data/migration/**'
+      - 'assets/migration/**'
+      - 'design/dev2-registered-test-profile.json'
       - 'design/internal/mock30-component-master.json'
       - 'design/mock30-gate.json'
       - 'tests/mock30*'
@@ -19,8 +24,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 three@0.170.0
       - run: npx playwright install --with-deps chromium
+      - name: Prepare pinned renderer
+        run: |
+          mkdir -p vendor/three/examples/jsm
+          cp -r node_modules/three/build vendor/three/
+          cp -r node_modules/three/examples/jsm/{loaders,utils,controls} vendor/three/examples/jsm/
       - name: Test isolated mock without deployment
         run: |
           python3 -m http.server 8769 --bind 127.0.0.1 > /tmp/mock30-http.log 2>&1 &
@@ -28,3 +38,17 @@ jobs:
           trap 'kill "$server" || true' EXIT
           node --test tests/mock30-runtime.test.mjs tests/mock30-design-integration.test.mjs
           node tests/mock30-browser.e2e.mjs
+      - name: Package isolated development mock
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registered-dev2-development-mock
+          path: |
+            mock30/
+            design/
+            schemas/
+            src/
+            data/
+            assets/
+            vendor/three/
+          retention-days: 7

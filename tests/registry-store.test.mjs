@@ -44,7 +44,7 @@ test("registry lock cannot be stolen while a separate writer owns it",async()=>{
 
 test("orphaned process lock recovers after owner exits",async()=>{
  const {spawn}=await import("node:child_process");
- const {stat}=await import("node:fs/promises");
+ const {stat,readFile}=await import("node:fs/promises");
  const dir=await mkdtemp(join(tmpdir(),"sr-orphan-"));
  try{
   const path=join(dir,"registry.json");
@@ -52,9 +52,9 @@ test("orphaned process lock recovers after owner exits",async()=>{
   const code=`import {withFileLock} from ${JSON.stringify(url)};await withFileLock(${JSON.stringify(path)},()=>new Promise(()=>setInterval(()=>{},1000)));`;
   const child=spawn(process.execPath,["--input-type=module","-e",code],{stdio:"ignore"});
   let locked=false;
-  for(let i=0;i<100;i++){try{await stat(path+".lock/owner.json");locked=true;break}catch{await new Promise(r=>setTimeout(r,20))}}
-  assert.equal(locked,true);child.kill("SIGKILL");
-  await new Promise(resolve=>child.once("exit",resolve));
+  for(let i=0;i<100;i++){try{const owner=JSON.parse(await readFile(path+".lock/owner.json","utf8"));if(owner.pid===child.pid){locked=true;break}}catch{await new Promise(r=>setTimeout(r,20))}}
+  assert.equal(locked,true);const exited=new Promise(resolve=>child.once("exit",resolve));child.kill("SIGKILL");
+  await exited;
   await new Promise(r=>setTimeout(r,2100));
   const {withFileLock}=await import("../src/core/registry-store.mjs");
   assert.equal(await withFileLock(path,async()=>42),42);

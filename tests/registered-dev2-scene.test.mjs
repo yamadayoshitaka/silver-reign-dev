@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {loadRegisteredDev2Catalog} from '../src/core/load-dev2-registered-catalog.mjs';
+import {createMockStore} from '../mock30/runtime.mjs';
+import {planRegisteredDev2Scene,generateDetailInstances} from '../src/core/registered-dev2-scene-plan.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(read(p));
+const catalog=await loadRegisteredDev2Catalog(json),master=json('design/internal/mock30-component-master.json'),schema=json('schemas/mock30-registry.schema.json');
+const store=()=>createMockStore(master,schema,Object.fromEntries(Object.keys(master.records).map(k=>[k,catalog.data[k]||[]])));
+test('DEV2 exact copies, test-only IDs and reference integrity',()=>{
+ const manifest=json('data/migration/dev2-erindor/runtime-asset-manifest.json');
+ assert.equal(manifest.files.length,40);
+ for(const f of manifest.files){const b=read(f.localPath);assert.equal(b.length,f.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),f.sha256);assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),f.blobSha)}
+ const s=store();for(const k of Object.keys(master.records))for(const r of s.list(k))assert.equal(s.validate(k,r),true);
+ assert.equal(s.list('object').length,36);assert.equal(s.list('stage').length,86);assert.equal(s.list('placement').length,4724);
+ assert.ok(s.find('character','CHAR-P245-DOCKED-DEV'));assert.ok(s.list('audio').some(a=>a.targetId===catalog.continentId));
+ for(const id of ['idle','walk','slash_down'])assert.equal(s.find('motion','MOT-DEV2-'+id).clipName,id);
+});
+test('saved revision resolves only registered assets, near detail is deterministic',()=>{
+ const s=store(),revision=s.latestMap('continent',catalog.continentId),p=planRegisteredDev2Scene({store:s,catalog,revision});
+ assert.deepEqual(p.counts,{bases:800,surfaces:800,layer3:3019,roads:105,registered:4724});
+ const d=generateDetailInstances(p);assert.ok(d.count>0&&d.count<=p.policy.maxVegetationInstances);assert.deepEqual(d,generateDetailInstances(p));
+ const modified=structuredClone(revision);modified.snapshot[0].masterId='UNREGISTERED';assert.throws(()=>planRegisteredDev2Scene({store:s,catalog,revision:modified}),/未保存/);
+ const v=s.list('placement').find(r=>r.layer===3&&r.masterId!==p.roads[0].id&&JSON.parse(r.conditions).countCandidates);const old=v.conditions;
+ v.conditions=JSON.stringify({...JSON.parse(v.conditions),countCandidates:2});s.save('placement',v,v.version);
+ assert.equal(s.latestMap('continent',catalog.continentId).snapshot.find(x=>x.instanceId===v.instanceId).conditions,old);
+ const r=s.saveMap('continent',catalog.continentId);assert.notEqual(r.revisionId,revision.revisionId);assert.equal(planRegisteredDev2Scene({store:s,catalog,revision:r}).counts.registered,4724);
+});
