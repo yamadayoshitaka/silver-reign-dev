@@ -375,7 +375,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-001-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-001-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-001-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-001-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-001-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-001-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-001-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-001-STATE-LOADING",
+          "empty": "INT-SCR-001-STATE-EMPTY",
+          "error": "INT-SCR-001-STATE-ERROR",
+          "confirm": "INT-SCR-001-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-002",
@@ -501,7 +530,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-002-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-002-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-002-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-002-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-002-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-002-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-002-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-002-STATE-LOADING",
+          "empty": "INT-SCR-002-STATE-EMPTY",
+          "error": "INT-SCR-002-STATE-ERROR",
+          "confirm": "INT-SCR-002-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-003",
@@ -637,7 +695,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-003-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-003-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-003-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-003-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-003-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-003-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-003-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-003-STATE-LOADING",
+          "empty": "INT-SCR-003-STATE-EMPTY",
+          "error": "INT-SCR-003-STATE-ERROR",
+          "confirm": "INT-SCR-003-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-004",
@@ -751,7 +838,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-004-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-004-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-004-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-004-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-004-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-004-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-004-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-004-STATE-LOADING",
+          "empty": "INT-SCR-004-STATE-EMPTY",
+          "error": "INT-SCR-004-STATE-ERROR",
+          "confirm": "INT-SCR-004-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-005",
@@ -877,7 +993,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-005-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-005-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-005-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-005-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-005-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-005-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-005-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-005-STATE-LOADING",
+          "empty": "INT-SCR-005-STATE-EMPTY",
+          "error": "INT-SCR-005-STATE-ERROR",
+          "confirm": "INT-SCR-005-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-006",
@@ -1013,7 +1158,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-006-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-006-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-006-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-006-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-006-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-006-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-006-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-006-STATE-LOADING",
+          "empty": "INT-SCR-006-STATE-EMPTY",
+          "error": "INT-SCR-006-STATE-ERROR",
+          "confirm": "INT-SCR-006-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-007",
@@ -1127,7 +1301,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-007-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-007-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-007-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-007-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-007-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-007-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-007-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-007-STATE-LOADING",
+          "empty": "INT-SCR-007-STATE-EMPTY",
+          "error": "INT-SCR-007-STATE-ERROR",
+          "confirm": "INT-SCR-007-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-008",
@@ -1253,7 +1456,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-008-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-008-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-008-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-008-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-008-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-008-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-008-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-008-STATE-LOADING",
+          "empty": "INT-SCR-008-STATE-EMPTY",
+          "error": "INT-SCR-008-STATE-ERROR",
+          "confirm": "INT-SCR-008-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-009",
@@ -1389,7 +1621,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-009-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-009-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-009-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-009-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-009-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-009-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-009-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-009-STATE-LOADING",
+          "empty": "INT-SCR-009-STATE-EMPTY",
+          "error": "INT-SCR-009-STATE-ERROR",
+          "confirm": "INT-SCR-009-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-010",
@@ -1503,7 +1764,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-010-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-010-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-010-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-010-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-010-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-010-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-010-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-010-STATE-LOADING",
+          "empty": "INT-SCR-010-STATE-EMPTY",
+          "error": "INT-SCR-010-STATE-ERROR",
+          "confirm": "INT-SCR-010-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-011",
@@ -1665,7 +1955,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-011-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-011-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-011-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-011-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-011-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-011-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-011-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-011-STATE-LOADING",
+          "empty": "INT-SCR-011-STATE-EMPTY",
+          "error": "INT-SCR-011-STATE-ERROR",
+          "confirm": "INT-SCR-011-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-012",
@@ -1791,7 +2110,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-012-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-012-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-012-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-012-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-012-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-012-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-012-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-012-STATE-LOADING",
+          "empty": "INT-SCR-012-STATE-EMPTY",
+          "error": "INT-SCR-012-STATE-ERROR",
+          "confirm": "INT-SCR-012-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-013",
@@ -1917,7 +2265,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-013-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-013-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-013-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-013-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-013-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-013-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-013-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-013-STATE-LOADING",
+          "empty": "INT-SCR-013-STATE-EMPTY",
+          "error": "INT-SCR-013-STATE-ERROR",
+          "confirm": "INT-SCR-013-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-014",
@@ -2065,7 +2442,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-014-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-014-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-014-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-014-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-014-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-014-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-014-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-014-STATE-LOADING",
+          "empty": "INT-SCR-014-STATE-EMPTY",
+          "error": "INT-SCR-014-STATE-ERROR",
+          "confirm": "INT-SCR-014-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-015",
@@ -2191,7 +2597,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-015-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-015-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-015-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-015-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-015-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-015-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-015-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-015-STATE-LOADING",
+          "empty": "INT-SCR-015-STATE-EMPTY",
+          "error": "INT-SCR-015-STATE-ERROR",
+          "confirm": "INT-SCR-015-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-016",
@@ -2305,7 +2740,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-016-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-016-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-016-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-016-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-016-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-016-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-016-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-016-STATE-LOADING",
+          "empty": "INT-SCR-016-STATE-EMPTY",
+          "error": "INT-SCR-016-STATE-ERROR",
+          "confirm": "INT-SCR-016-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-017",
@@ -2431,7 +2895,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-017-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-017-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-017-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-017-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-017-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-017-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-017-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-017-STATE-LOADING",
+          "empty": "INT-SCR-017-STATE-EMPTY",
+          "error": "INT-SCR-017-STATE-ERROR",
+          "confirm": "INT-SCR-017-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-018",
@@ -2557,7 +3050,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-018-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-018-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-018-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-018-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-018-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-018-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-018-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-018-STATE-LOADING",
+          "empty": "INT-SCR-018-STATE-EMPTY",
+          "error": "INT-SCR-018-STATE-ERROR",
+          "confirm": "INT-SCR-018-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-019",
@@ -2671,7 +3193,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-019-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-019-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-019-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-019-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-019-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-019-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-019-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-019-STATE-LOADING",
+          "empty": "INT-SCR-019-STATE-EMPTY",
+          "error": "INT-SCR-019-STATE-ERROR",
+          "confirm": "INT-SCR-019-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-020",
@@ -2797,7 +3348,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-020-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-020-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-020-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-020-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-020-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-020-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-020-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-020-STATE-LOADING",
+          "empty": "INT-SCR-020-STATE-EMPTY",
+          "error": "INT-SCR-020-STATE-ERROR",
+          "confirm": "INT-SCR-020-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-021",
@@ -2935,7 +3515,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-021-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-021-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-021-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-021-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-021-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-021-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-021-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-021-STATE-LOADING",
+          "empty": "INT-SCR-021-STATE-EMPTY",
+          "error": "INT-SCR-021-STATE-ERROR",
+          "confirm": "INT-SCR-021-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-022",
@@ -3049,7 +3658,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-022-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-022-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-022-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-022-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-022-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-022-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-022-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-022-STATE-LOADING",
+          "empty": "INT-SCR-022-STATE-EMPTY",
+          "error": "INT-SCR-022-STATE-ERROR",
+          "confirm": "INT-SCR-022-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-023",
@@ -3187,7 +3825,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-023-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-023-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-023-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-023-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-023-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-023-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-023-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-023-STATE-LOADING",
+          "empty": "INT-SCR-023-STATE-EMPTY",
+          "error": "INT-SCR-023-STATE-ERROR",
+          "confirm": "INT-SCR-023-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-024",
@@ -3313,7 +3980,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-024-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-024-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-024-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-024-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-024-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-024-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-024-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-024-STATE-LOADING",
+          "empty": "INT-SCR-024-STATE-EMPTY",
+          "error": "INT-SCR-024-STATE-ERROR",
+          "confirm": "INT-SCR-024-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-025",
@@ -3427,7 +4123,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-025-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-025-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-025-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-025-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-025-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-025-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-025-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-025-STATE-LOADING",
+          "empty": "INT-SCR-025-STATE-EMPTY",
+          "error": "INT-SCR-025-STATE-ERROR",
+          "confirm": "INT-SCR-025-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-026",
@@ -3565,7 +4290,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-026-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-026-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-026-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-026-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-026-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-026-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-026-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-026-STATE-LOADING",
+          "empty": "INT-SCR-026-STATE-EMPTY",
+          "error": "INT-SCR-026-STATE-ERROR",
+          "confirm": "INT-SCR-026-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-027",
@@ -3691,7 +4445,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-027-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-027-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-027-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-027-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-027-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-027-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-027-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-027-STATE-LOADING",
+          "empty": "INT-SCR-027-STATE-EMPTY",
+          "error": "INT-SCR-027-STATE-ERROR",
+          "confirm": "INT-SCR-027-STATE-CONFIRM"
+        }
+      }
     },
     {
       "internalId": "INT-SCR-028",
@@ -3829,7 +4612,36 @@
       ],
       "unresolved": [
         "実装パス・プログラムID・データマスタの割当は未確定"
-      ]
+      ],
+      "validation": {
+        "id": "INT-SCR-028-VALIDATION",
+        "rules": [
+          {
+            "id": "INT-SCR-028-VAL-REQUIRED",
+            "trigger": "submit",
+            "condition": "required fields present",
+            "failureState": "INT-SCR-028-STATE-ERROR"
+          },
+          {
+            "id": "INT-SCR-028-VAL-REF",
+            "trigger": "save-or-delete",
+            "condition": "all master and instance references resolve; delete protected when referenced",
+            "failureState": "INT-SCR-028-STATE-CONFIRM"
+          },
+          {
+            "id": "INT-SCR-028-VAL-REVISION",
+            "trigger": "update",
+            "condition": "expected revision equals stored revision",
+            "failureState": "INT-SCR-028-STATE-ERROR"
+          }
+        ],
+        "feedback": {
+          "loading": "INT-SCR-028-STATE-LOADING",
+          "empty": "INT-SCR-028-STATE-EMPTY",
+          "error": "INT-SCR-028-STATE-ERROR",
+          "confirm": "INT-SCR-028-STATE-CONFIRM"
+        }
+      }
     }
   ],
   "verification": {
@@ -3843,6 +4655,7 @@
       "画面ごとのCRUD/権限/保存",
       "CI成功"
     ],
-    "layoutSpecification": "28/28 preliminary responsive layout contracts recorded; visual review pending"
+    "layoutSpecification": "28/28 preliminary responsive layout contracts recorded; visual review pending",
+    "validationSpecification": "28/28 generic validation and error-state contracts drafted; field-specific checks pending"
   }
 }
