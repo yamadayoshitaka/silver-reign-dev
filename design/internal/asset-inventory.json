@@ -3272,6 +3272,15 @@
       "references": [],
       "blobSha": "8394d56f1390a4d051a2bb949daf06ab16c78ad5",
       "contentLength": 2692
+    },
+    {
+      "path": "design/internal/new-dev-infra-overlap-audit.json",
+      "kind": "json",
+      "exists": true,
+      "references": [],
+      "blobSha": "7bb05f657ef3c63fb115272e73f7fdb5b69c0d93",
+      "contentLength": 96554,
+      "verifiedBy": "exact GitHub blob SHA"
     }
   ],
   "notVerified": [
@@ -18587,6 +18596,31 @@
       "externalDesignIds": [],
       "lifecycleStatus": "draft",
       "version": 1
+    },
+    {
+      "assetId": "FILE-311",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/new-dev-infra-overlap-audit.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "7bb05f657ef3c63fb115272e73f7fdb5b69c0d93",
+          "note": "Register audit JSON to satisfy DD-01 tracked file coverage"
+        }
+      ],
+      "blobSha": "7bb05f657ef3c63fb115272e73f7fdb5b69c0d93",
+      "contentMetadata": {
+        "contentLength": 96554
+      }
     }
   ]
 }
