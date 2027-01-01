@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-16-OPTIMIZATION-LOD-STUDIO",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "left": "optimization targets",
+    "right": "LOD preview",
+    "bottom": "device profile, polygon and texture budgets, instancing, automatic optimization, comparisons and batch run"
+  },
+  "rules": [
+    "LOD and optimization operations are program-ID and event-ID driven",
+    "optimization follows canonical 2D save and 3D generation",
+    "quality gates are not relaxed",
+    "device-specific profiles and instance reuse",
+    "actual optimization and benchmarking not implemented by mock"
+  ]
+}
