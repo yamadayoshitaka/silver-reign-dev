@@ -126,6 +126,9 @@ test('WebGL comparison rejects unequal camera or scene instead of claiming a fic
  assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,revisionId:'different'}),/identical scene/);
  assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,qualitySignature:'reduced-quality'}),/identical scene/);
  assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,phase:'walk'}),/identical scene/);
+ assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,phase:undefined}),/identical scene/);
+ assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,detailRegionSerial:undefined}),/identical scene/);
+ assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,detailRegionSerial:1.5}),/identical scene/);
  assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,detailRegionSerial:4}),/identical scene/);
  assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,drawCalls:NaN}),/identical scene/);
 });
