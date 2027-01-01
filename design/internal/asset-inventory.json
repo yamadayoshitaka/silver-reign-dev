@@ -2992,8 +2992,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "69ff6073bb2b8b91a9cfd13a068fc9152ef565d9",
-      "contentLength": 2027,
+      "blobSha": "d7b7ada63a2635a60d3c773ee4c4d6edcf91ba94",
+      "contentLength": 2131,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3152,8 +3152,8 @@
         "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
         "tests/registered-gameplay-hud-browser.mjs"
       ],
-      "blobSha": "612966891e1a56d7311f4f737cda8b5178ad02cf",
-      "contentLength": 17939,
+      "blobSha": "05cbdaf5023198ff47006c53e5753a3dec8f01ef",
+      "contentLength": 18176,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18173,7 +18173,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/terrain-dive.mjs",
       "exists": true,
-      "version": 8,
+      "version": 9,
       "dependencies": [],
       "dependents": [
         {
@@ -18245,11 +18245,18 @@
           "previousBlobSha": "2efee776792a7ea0ebf38e43c9187a198c2bc162",
           "blobSha": "69ff6073bb2b8b91a9cfd13a068fc9152ef565d9",
           "note": "Preserve dry actor altitude and exact terrain material classification"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "69ff6073bb2b8b91a9cfd13a068fc9152ef565d9",
+          "blobSha": "d7b7ada63a2635a60d3c773ee4c4d6edcf91ba94",
+          "note": "Increase animated face clearance during surface buoyancy and log real shoreline failures"
         }
       ],
-      "blobSha": "69ff6073bb2b8b91a9cfd13a068fc9152ef565d9",
+      "blobSha": "d7b7ada63a2635a60d3c773ee4c4d6edcf91ba94",
       "contentMetadata": {
-        "contentLength": 2027
+        "contentLength": 2131
       }
     },
     {
@@ -19362,7 +19369,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-gameplay-browser.e2e.mjs",
       "exists": true,
-      "version": 11,
+      "version": 12,
       "dependencies": [
         {
           "targetId": "FILE-299",
@@ -19455,11 +19462,18 @@
           "previousBlobSha": "ffd11fbfd19bf9bf5652c95d4c34a543b89bb6b5",
           "blobSha": "612966891e1a56d7311f4f737cda8b5178ad02cf",
           "note": "Repair automatic workflow fanout and real shoreline browser acceptance"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "612966891e1a56d7311f4f737cda8b5178ad02cf",
+          "blobSha": "05cbdaf5023198ff47006c53e5753a3dec8f01ef",
+          "note": "Increase animated face clearance during surface buoyancy and log real shoreline failures"
         }
       ],
-      "blobSha": "612966891e1a56d7311f4f737cda8b5178ad02cf",
+      "blobSha": "05cbdaf5023198ff47006c53e5753a3dec8f01ef",
       "contentMetadata": {
-        "contentLength": 17939
+        "contentLength": 18176
       }
     },
     {

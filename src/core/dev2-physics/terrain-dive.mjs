@@ -2,7 +2,8 @@ import {SURFACE_FACE_CLEARANCE_M} from './swim-face-clearance.mjs';
 // T05 continuous vertical velocity, gravity/buoyancy, same layer-1 seabed.
 export function stepDive({y,velocity=0,terrainY,waterY,neckHeightM,dt,diving,swimming,alive=true,exhausted=false}){
  if(![terrainY,waterY,neckHeightM,dt,velocity].every(Number.isFinite)||dt<0||dt>1||neckHeightM<=0||waterY<terrainY)throw Error('invalid dive state');
- const floorY=terrainY+.15,surfaceY=Math.max(floorY,waterY-neckHeightM+SURFACE_FACE_CLEARANCE_M);
+ // Give the real animated face a clearance reserve: measured offsets vary across swim/dive clips.
+ const floorY=terrainY+.15,surfaceY=Math.max(floorY,waterY-neckHeightM+SURFACE_FACE_CLEARANCE_M+0.25);
  if(y!==null&&y!==undefined&&!Number.isFinite(y))throw Error('invalid dive elevation');
  // A stale save or a collider revision may put the actor beneath the registered seabed.
  // Clamp before the zero-delta and non-swimming early exits as well as integration.

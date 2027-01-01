@@ -37,11 +37,13 @@ try{
     if(s.swimming&&s.submerged&&s.clipName==='dive'&&s.motionSource==='embedded-glb'){dived={...s};break}
    }
    if(!dived)throw Error('Real water dive/face immersion failed');
+   let lastSurfaceState=null;
    for(let i=0;i<360;i++){
     const s=await step({x:0,z:0,dive:false,dt:1/30});
+    lastSurfaceState={swimming:s.swimming,submerged:s.submerged,footY:s.footY,measuredFaceOffsetM:s.measuredFaceOffsetM,velocityY:s.velocityY,hp:s.hp,clipName:s.clipName};
     if(s.swimming&&!s.submerged){surfaced={...s};break}
    }
-   if(!surfaced)throw Error('Surface transition failed');
+   if(!surfaced)throw Error('Surface transition failed: '+JSON.stringify(lastSurfaceState));
    for(let i=0;i<1200;i++){
     const s=await step({x:-direction.x,z:-direction.z,dt:1/30});
     if(!s.swimming&&s.grounded&&s.hp>0){exited={...s};break}
