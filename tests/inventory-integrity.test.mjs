@@ -88,3 +88,12 @@ test("batch rejects a later invalid operation without mutating its input",()=>{
  assert.equal(original.records.length,1);
  assert.throws(()=>mutateInventoryBatch(original,[]),{code:"INVENTORY_OPERATION"});
 });
+
+test("canonical IDs and relative paths reject malformed records",()=>{
+ for(const id of ["bad space","../escape","bad/slash","-prefix"]){
+  assert.throws(()=>validateInventory({schemaVersion:1,records:[{...record("a"),assetId:id}]}),{code:"INVENTORY_SCHEMA"});
+ }
+ for(const path of ["./a.json","a//b.json","a/./b.json","a/../b.json"]){
+  assert.throws(()=>validateInventory({schemaVersion:1,records:[{...record("a"),path}]}),{code:"INVENTORY_SCHEMA"});
+ }
+});
