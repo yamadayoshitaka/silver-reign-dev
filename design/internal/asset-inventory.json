@@ -1238,7 +1238,7 @@
     },
     {
       "path": "src/ui/atomic-gameplay-overlay.mjs",
-      "blobSha": "f726cb7b9183bd77ceddc18744b8af32e6223318",
+      "blobSha": "bbc7be6db0f8e7a5e007190a5ce1429afef3c9e5",
       "exists": true,
       "kind": "code",
       "references": [
@@ -1247,8 +1247,8 @@
         "src/core/event-dispatcher.mjs",
         "src/ui/gameplay-controls.mjs"
       ],
-      "verifiedBy": "local Git blob hash",
-      "contentLength": 11660
+      "verifiedBy": "exact Git blob hash",
+      "contentLength": 11721
     },
     {
       "path": "src/ui/gameplay-controls.mjs",
@@ -1277,14 +1277,14 @@
     },
     {
       "path": "tests/atomic-gameplay-overlay.test.mjs",
-      "blobSha": "7944c95b8b8be5c3a6dc372f866a457bb04eb0b7",
+      "blobSha": "6254cf64b1d95a2839ea122bfb03f865110dfccd",
       "exists": true,
       "kind": "code",
       "references": [
         "src/ui/atomic-gameplay-overlay.mjs"
       ],
-      "verifiedBy": "local Git blob hash",
-      "contentLength": 6642
+      "verifiedBy": "exact Git blob hash",
+      "contentLength": 7321
     },
     {
       "path": "tests/dev2-audio-migration.test.mjs",
@@ -3055,9 +3055,9 @@
       "references": [
         "src/core/event-dispatcher.mjs"
       ],
-      "blobSha": "326ae27503d11ac99ea49851e231e6303751238e",
-      "contentLength": 4862,
-      "verifiedBy": "exact local Git blob hash"
+      "blobSha": "836abccfe08e474f58a4481a2340eedbcb0cfb01",
+      "contentLength": 5036,
+      "verifiedBy": "exact Git blob hash"
     },
     {
       "path": "src/viewer/dev2-environment-three.mjs",
@@ -8786,8 +8786,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/atomic-gameplay-overlay.mjs",
       "exists": true,
-      "blobSha": "f726cb7b9183bd77ceddc18744b8af32e6223318",
-      "version": 1,
+      "blobSha": "bbc7be6db0f8e7a5e007190a5ce1429afef3c9e5",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-105",
@@ -8832,13 +8832,20 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 11660
+        "contentLength": 11721
       },
       "changeHistory": [
         {
           "event": "registered-existing-or-new-file",
           "date": "2027-01-01",
           "blobSha": "f726cb7b9183bd77ceddc18744b8af32e6223318"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "f726cb7b9183bd77ceddc18744b8af32e6223318",
+          "blobSha": "bbc7be6db0f8e7a5e007190a5ce1429afef3c9e5",
+          "note": "HUD safe-area implementation; CI pending"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -9028,8 +9035,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/atomic-gameplay-overlay.test.mjs",
       "exists": true,
-      "blobSha": "7944c95b8b8be5c3a6dc372f866a457bb04eb0b7",
-      "version": 1,
+      "blobSha": "6254cf64b1d95a2839ea122bfb03f865110dfccd",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-119",
@@ -9049,13 +9056,20 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 6642
+        "contentLength": 7321
       },
       "changeHistory": [
         {
           "event": "registered-existing-or-new-file",
           "date": "2027-01-01",
           "blobSha": "7944c95b8b8be5c3a6dc372f866a457bb04eb0b7"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "7944c95b8b8be5c3a6dc372f866a457bb04eb0b7",
+          "blobSha": "6254cf64b1d95a2839ea122bfb03f865110dfccd",
+          "note": "HUD safe-area implementation; CI pending"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -16366,7 +16380,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/registered-gameplay-controls.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-116",
@@ -16395,11 +16409,18 @@
           "previousBlobSha": null,
           "blobSha": "326ae27503d11ac99ea49851e231e6303751238e",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "326ae27503d11ac99ea49851e231e6303751238e",
+          "blobSha": "836abccfe08e474f58a4481a2340eedbcb0cfb01",
+          "note": "HUD safe-area implementation; CI pending"
         }
       ],
-      "blobSha": "326ae27503d11ac99ea49851e231e6303751238e",
+      "blobSha": "836abccfe08e474f58a4481a2340eedbcb0cfb01",
       "contentMetadata": {
-        "contentLength": 4862
+        "contentLength": 5036
       }
     },
     {
