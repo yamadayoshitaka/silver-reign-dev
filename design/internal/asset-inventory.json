@@ -1158,14 +1158,14 @@
     },
     {
       "path": "design/ui-atomic-masters.json",
-      "blobSha": "d514715fca8f026f55436ab879700e86f9dd2fe2",
+      "blobSha": "c2437895a531b79e76abc7b9698eb8436bca6c12",
       "exists": true,
       "kind": "json",
       "references": [
         "design/event-program-bindings.json"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 2172
+      "contentLength": 2329
     },
     {
       "path": "design/walk3d-runtime-masters.json",
@@ -1238,7 +1238,7 @@
     },
     {
       "path": "src/ui/atomic-gameplay-overlay.mjs",
-      "blobSha": "bbc7be6db0f8e7a5e007190a5ce1429afef3c9e5",
+      "blobSha": "7928f1de748f42176abbeeecc02ebc017e9ecbac",
       "exists": true,
       "kind": "code",
       "references": [
@@ -1248,7 +1248,7 @@
         "src/ui/gameplay-controls.mjs"
       ],
       "verifiedBy": "exact Git blob hash",
-      "contentLength": 11721
+      "contentLength": 11751
     },
     {
       "path": "src/ui/gameplay-controls.mjs",
@@ -1277,14 +1277,14 @@
     },
     {
       "path": "tests/atomic-gameplay-overlay.test.mjs",
-      "blobSha": "6254cf64b1d95a2839ea122bfb03f865110dfccd",
+      "blobSha": "16a7af25e23543f1677d2f3e96c96e48a5820a14",
       "exists": true,
       "kind": "code",
       "references": [
         "src/ui/atomic-gameplay-overlay.mjs"
       ],
       "verifiedBy": "exact Git blob hash",
-      "contentLength": 7321
+      "contentLength": 7541
     },
     {
       "path": "tests/dev2-audio-migration.test.mjs",
@@ -3055,8 +3055,8 @@
       "references": [
         "src/core/event-dispatcher.mjs"
       ],
-      "blobSha": "836abccfe08e474f58a4481a2340eedbcb0cfb01",
-      "contentLength": 5036,
+      "blobSha": "fe4dddc0d2dc22e161956d52c9c16e6cf501919f",
+      "contentLength": 5150,
       "verifiedBy": "exact Git blob hash"
     },
     {
@@ -8207,8 +8207,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/ui-atomic-masters.json",
       "exists": true,
-      "blobSha": "d514715fca8f026f55436ab879700e86f9dd2fe2",
-      "version": 2,
+      "blobSha": "c2437895a531b79e76abc7b9698eb8436bca6c12",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-105",
@@ -8233,7 +8233,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2172
+        "contentLength": 2329
       },
       "changeHistory": [
         {
@@ -8252,6 +8252,13 @@
             "result": "success",
             "scope": "core inventory and suite validation"
           }
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "d514715fca8f026f55436ab879700e86f9dd2fe2",
+          "blobSha": "c2437895a531b79e76abc7b9698eb8436bca6c12",
+          "note": "Landscape safe-area master and runtime; CI pending"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -8786,8 +8793,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/atomic-gameplay-overlay.mjs",
       "exists": true,
-      "blobSha": "bbc7be6db0f8e7a5e007190a5ce1429afef3c9e5",
-      "version": 2,
+      "blobSha": "7928f1de748f42176abbeeecc02ebc017e9ecbac",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-105",
@@ -8832,7 +8839,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 11721
+        "contentLength": 11751
       },
       "changeHistory": [
         {
@@ -8846,6 +8853,13 @@
           "previousBlobSha": "f726cb7b9183bd77ceddc18744b8af32e6223318",
           "blobSha": "bbc7be6db0f8e7a5e007190a5ce1429afef3c9e5",
           "note": "HUD safe-area implementation; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "bbc7be6db0f8e7a5e007190a5ce1429afef3c9e5",
+          "blobSha": "7928f1de748f42176abbeeecc02ebc017e9ecbac",
+          "note": "Landscape safe-area master and runtime; CI pending"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -9035,8 +9049,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/atomic-gameplay-overlay.test.mjs",
       "exists": true,
-      "blobSha": "6254cf64b1d95a2839ea122bfb03f865110dfccd",
-      "version": 2,
+      "blobSha": "16a7af25e23543f1677d2f3e96c96e48a5820a14",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-119",
@@ -9056,7 +9070,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 7321
+        "contentLength": 7541
       },
       "changeHistory": [
         {
@@ -9070,6 +9084,13 @@
           "previousBlobSha": "7944c95b8b8be5c3a6dc372f866a457bb04eb0b7",
           "blobSha": "6254cf64b1d95a2839ea122bfb03f865110dfccd",
           "note": "HUD safe-area implementation; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "6254cf64b1d95a2839ea122bfb03f865110dfccd",
+          "blobSha": "16a7af25e23543f1677d2f3e96c96e48a5820a14",
+          "note": "Landscape safe-area master and runtime; CI pending"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -16387,7 +16408,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/registered-gameplay-controls.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-116",
@@ -16423,11 +16444,18 @@
           "previousBlobSha": "326ae27503d11ac99ea49851e231e6303751238e",
           "blobSha": "836abccfe08e474f58a4481a2340eedbcb0cfb01",
           "note": "HUD safe-area implementation; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "836abccfe08e474f58a4481a2340eedbcb0cfb01",
+          "blobSha": "fe4dddc0d2dc22e161956d52c9c16e6cf501919f",
+          "note": "Landscape safe-area master and runtime; CI pending"
         }
       ],
-      "blobSha": "836abccfe08e474f58a4481a2340eedbcb0cfb01",
+      "blobSha": "fe4dddc0d2dc22e161956d52c9c16e6cf501919f",
       "contentMetadata": {
-        "contentLength": 5036
+        "contentLength": 5150
       }
     },
     {
