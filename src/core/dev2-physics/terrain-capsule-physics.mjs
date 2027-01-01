@@ -30,6 +30,7 @@ export function sweepCapsule({x,z,y,targetX,targetZ,height,radius=.3,maxSlopeDeg
  return {x:sx,z:sz,supportY:ground,moving:Math.hypot(sx-x,sz-z)>EPS};
 }
 export function stepGroundVertical({y,velocity=0,fallStartY=null,fallSeconds=0,supportY,dt,hp,stepM=.35}){
+ if(![supportY,dt,hp,velocity,fallSeconds,stepM].every(Number.isFinite)||dt<0||dt>1||hp<0||fallSeconds<0||stepM<0||(y!==null&&!Number.isFinite(y))||(fallStartY!==null&&!Number.isFinite(fallStartY)))throw Error('invalid ground vertical state');
  const tickDamage=(from,to)=>Math.max(0,Math.floor(to)-Math.max(2,Math.floor(from)))*10;
  // Paused frames must not advance fall timers or apply gravity.
  if(dt===0&&y!==null)return {y,velocity,fallStartY,fallSeconds,hp,landed:false,down:false};
