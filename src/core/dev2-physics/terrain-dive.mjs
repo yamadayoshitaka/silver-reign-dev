@@ -13,6 +13,8 @@ export function stepDive({y,velocity=0,terrainY,waterY,neckHeightM,dt,diving,swi
  // A previously falling actor may retain downward momentum after the seabed
  // clamps its position. Clear that stale momentum before integrating buoyancy.
  if(pos===floorY&&v<0)v=0;
+ // A non-diving swimmer must shed stale downward dive velocity immediately on surfacing.
+ if(swimming&&!diving&&v<0)v=0;
  if(!swimming||!alive)return {y:pos,velocity:0,submerged:pos+neckHeightM<waterY};
  // Integrate at bounded substeps. Positive buoyancy cancels gravity at the
  // equilibrium face height; damping resists motion through water.

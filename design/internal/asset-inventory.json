@@ -2992,8 +2992,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "d7b7ada63a2635a60d3c773ee4c4d6edcf91ba94",
-      "contentLength": 2131,
+      "blobSha": "5f5e247a655595ac66cba05f7328a3a533769f85",
+      "contentLength": 2253,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3140,8 +3140,8 @@
         "src/core/terrain-locomotion.mjs",
         "data/migration/dev2-erindor/source-manifest.json"
       ],
-      "blobSha": "c2d44df58a45cc6a74fe9c1f77cb0bb9d1efb938",
-      "contentLength": 26844,
+      "blobSha": "b9f10f0e616e2e10e4e4cfabf910b1d56754dd15",
+      "contentLength": 27185,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18290,9 +18290,9 @@
           "note": "Increase animated face clearance during surface buoyancy and log real shoreline failures"
         }
       ],
-      "blobSha": "d7b7ada63a2635a60d3c773ee4c4d6edcf91ba94",
+      "blobSha": "5f5e247a655595ac66cba05f7328a3a533769f85",
       "contentMetadata": {
-        "contentLength": 2131
+        "contentLength": 2253
       }
     },
     {
@@ -19415,9 +19415,9 @@
           "note": "Reject invalid underwater air budget; preserve immediate surface recovery contract"
         }
       ],
-      "blobSha": "c2d44df58a45cc6a74fe9c1f77cb0bb9d1efb938",
+      "blobSha": "b9f10f0e616e2e10e4e4cfabf910b1d56754dd15",
       "contentMetadata": {
-        "contentLength": 26844
+        "contentLength": 27185
       }
     },
     {

@@ -487,3 +487,5 @@ test('water breathing rejects corrupt saved air budget rather than silently norm
  const recovered=stepWaterVitals({...state,underwaterSeconds:25,air:5},{dt:0,swimming:false,submerged:false});
  assert.equal(recovered.air,30);assert.equal(recovered.underwaterSeconds,0);
 });
+
+test('releasing dive clears downward momentum and starts buoyant surfacing',()=>{const initial={y:-3,velocity:-4,terrainY:-10,waterY:0,neckHeightM:1.6,dt:.1,diving:false,swimming:true};const next=stepDive(initial);assert.ok(next.y>initial.y,'surfacing must move upward');assert.ok(next.velocity>0,'stale dive velocity must be cleared');});
