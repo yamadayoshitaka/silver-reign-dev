@@ -144,3 +144,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-07 workflow YAML repair
 - GitHub rejected workflow run `53124247399` before jobs started because the prior workflow edit inserted literal backslash-n sequences in the run step. Replaced those sequences with actual YAML line breaks; CI acceptance remains pending.
+
+### INF-07 completed
+- Additive selective CI execution and mandatory full regression passed on `286a12b8f03223e42654a65966dcdb582c4b9424`, core `53124410114`, Android `53124410124`. Fail-closed full-suite fallback preserved. Infrastructure 6/10.

@@ -17,7 +17,7 @@
     "conclusion": "success"
   },
   "total": 10,
-  "completed": 5,
+  "completed": 6,
   "items": [
     {
       "id": "INF-01",
@@ -97,9 +97,21 @@
     {
       "id": "INF-07",
       "title": "Selective CI integration",
-      "status": "in_progress",
-      "details": "Core CI reports impacted test selection after depth-2 checkout; full regression suite still mandatory until selective execution is safely gated.",
-      "evidence": null
+      "status": "complete",
+      "details": "CI executes impact-selected tests with registered dependency closure and fail-closed full test fallback, followed by mandatory complete regression suite; core and Android passed.",
+      "evidence": {
+        "verifiedCommit": "286a12b8f03223e42654a65966dcdb582c4b9424",
+        "coreRunId": 53124410114,
+        "androidRunId": 53124410124,
+        "changedFiles": [
+          "scripts/report-impacted-tests.mjs",
+          ".github/workflows/data-driven-core-tests.yml"
+        ],
+        "designPaths": [
+          "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+          "design/internal/asset-inventory.json"
+        ]
+      }
     },
     {
       "id": "INF-08",

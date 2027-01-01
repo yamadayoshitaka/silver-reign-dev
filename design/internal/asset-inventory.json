@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "3e80db74d379ca07812b91916af573063c900c30",
-      "contentLength": 24902,
+      "blobSha": "d4b64d779de29f197ed189201710a1cc896bc321",
+      "contentLength": 25149,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3226,8 +3226,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "23a1eda68f62bb6f73d23ec4eaf8da996aa478f8",
-      "contentLength": 5671,
+      "blobSha": "02271d92782b78a77bca1d50acb4441184bcd191",
+      "contentLength": 6134,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -15911,7 +15911,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 35,
+      "version": 36,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16161,11 +16161,18 @@
           "previousBlobSha": "57a539ceb76bced4b2a031dffff3e3edf64ff74d",
           "blobSha": "3e80db74d379ca07812b91916af573063c900c30",
           "note": "Repair invalid YAML escaped line breaks"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "3e80db74d379ca07812b91916af573063c900c30",
+          "blobSha": "d4b64d779de29f197ed189201710a1cc896bc321",
+          "note": "INF-07 CI-verified completion"
         }
       ],
-      "blobSha": "3e80db74d379ca07812b91916af573063c900c30",
+      "blobSha": "d4b64d779de29f197ed189201710a1cc896bc321",
       "contentMetadata": {
-        "contentLength": 24902
+        "contentLength": 25149
       }
     },
     {
@@ -17543,7 +17550,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-infrastructure-ledger.json",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17583,11 +17590,18 @@
           "previousBlobSha": "e0f45a57f49f00e859cc78bbfbc0fc2b8435db91",
           "blobSha": "23a1eda68f62bb6f73d23ec4eaf8da996aa478f8",
           "note": "INF-06 verified complete, INF-07 in progress"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "23a1eda68f62bb6f73d23ec4eaf8da996aa478f8",
+          "blobSha": "02271d92782b78a77bca1d50acb4441184bcd191",
+          "note": "INF-07 CI-verified completion"
         }
       ],
-      "blobSha": "23a1eda68f62bb6f73d23ec4eaf8da996aa478f8",
+      "blobSha": "02271d92782b78a77bca1d50acb4441184bcd191",
       "contentMetadata": {
-        "contentLength": 5671
+        "contentLength": 6134
       }
     },
     {
