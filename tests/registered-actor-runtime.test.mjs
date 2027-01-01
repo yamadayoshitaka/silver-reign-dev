@@ -436,3 +436,8 @@ test('dive spawn and zero-delta frames never leave feet below registered seabed'
  const advancing=stepDive({...args,y:-50,dt:.1});
  assert.ok(advancing.y>=-9.85);
 });
+
+test('zero-depth registered water cannot trigger swimming even with a submerged avatar',()=>{
+ assert.equal(shouldEnterSwimming({waterY:0,terrainY:0,avatarY:-2,neckHeightM:1.6}),false);
+ assert.equal(shouldEnterSwimming({waterY:0,terrainY:0,avatarY:-2,neckHeightM:1.6,wasSwimming:true}),false);
+});
