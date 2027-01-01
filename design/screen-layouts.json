@@ -92,7 +92,7 @@
         }
       ],
       "implementationStatus": "not-implemented",
-      "approval": "pending",
+      "approval": "approved",
       "layoutId": "EX-00-MENU-LAYOUT",
       "functionIds": [
         "EX-00-MENU-FUNC-RENDER"
@@ -190,8 +190,46 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending",
-      "reservedRoutePath": "/screens/ex-00-menu/"
+      "layoutReviewStatus": "user-approved",
+      "reservedRoutePath": "/screens/ex-00-menu/",
+      "approvedVisualSpec": {
+        "date": "2027-01-01",
+        "theme": "dark navy fantasy RPG with silver framing and gold metallic icons",
+        "header": [
+          "THE STRATEGIST'S CHRONICLE",
+          "SILVER REIGN",
+          "開発メニュー"
+        ],
+        "navigationCards": [
+          "世界管理",
+          "オブジェクト一覧",
+          "建造物管理",
+          "音源管理",
+          "共通3D生成",
+          "UI管理",
+          "イベント紐付け",
+          "キャラクター管理"
+        ],
+        "layout": "responsive two-column mobile card grid; responsive per master layout rules",
+        "footer": [
+          "開発環境",
+          "EX-00-MENU"
+        ],
+        "masterDriven": [
+          "button ID",
+          "event ID",
+          "program ID binding",
+          "colors",
+          "coordinates",
+          "sizes",
+          "display order"
+        ],
+        "implementation": "not implemented; design approved only",
+        "protectedAssets": [
+          "old development lines",
+          "parallel mannequin assets"
+        ]
+      }
     },
     {
       "screenId": "EX-01-WORLD-LIST",
@@ -3973,12 +4011,13 @@
     "entries": [
       {
         "screenId": "EX-00-MENU",
-        "reviewStatus": "direction-accepted",
+        "reviewStatus": "formally-approved",
         "visual": "dark navy fantasy menu, silver borders, metallic gold accents, SILVER REIGN heading; eight existing function cards",
         "constraints": [
           "preserve eight canonical navigation targets",
           "do not replace actual event/UI IDs"
-        ]
+        ],
+        "approvalDate": "2027-01-01"
       },
       {
         "screenId": "EX-01-WORLD-LIST",
