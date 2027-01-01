@@ -90,3 +90,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-06 impact selection and preflight preview
 - Added `impactedByPaths` for mapping changed registered repository paths to their transitive dependent asset IDs, excluding unregistered paths, and `previewInventoryMutation` for a non-mutating preflight of affected IDs and the prospective CRUD snapshot. Added regressions for transitive closure, deduplication, path validation, and preview immutability. CI baseline 27ac7b761b18c2919cd3981440519f1503bfdc44 passed core 53121199899 and Android 53121199862. Actual CI test selection integration and transaction persistence remain pending.
+
+### INF-08 in-memory transaction batching
+- Added `mutateInventoryBatch` to apply ordered CRUD mutations to an isolated snapshot with a per-step impact journal. Any failed step throws before returning a snapshot, preserving caller input. Added tests for successful chained registration and a late duplicate-ID failure. This is not disk/remote transaction atomicity: persistence, concurrency locks and rollback of external side effects remain pending. Baseline 2b05b94a7178f4eb1d22305b9e92caa52c26914b CI was running at time of this change.
