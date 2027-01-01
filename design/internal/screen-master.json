@@ -673,7 +673,25 @@
           ]
         }
       ],
-      "uiElementContracts": []
+      "uiElementContracts": [],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-00-MENU-FN-01",
+          "catalogFunctionId": "EX-00-MENU-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-00-MENU-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-00-MENU-FN-02",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-002",
@@ -1142,6 +1160,32 @@
             "EX-01-WORLD-LIST-UI-BTN-OPEN-EVT-CLICK"
           ],
           "status": "design-registered-placement-unassigned"
+        }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-01-WORLD-LIST-FN-01",
+          "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-WORLD-LIST-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-WORLD-LIST-FN-02",
+          "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-OP-001",
+          "operation": "list",
+          "specId": "EX-01-WORLD-LIST-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-WORLD-LIST-FN-03",
+          "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-OP-002",
+          "operation": "select",
+          "specId": "EX-01-WORLD-LIST-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
         }
       ]
     },
@@ -1656,6 +1700,32 @@
           ],
           "status": "design-registered-placement-unassigned"
         }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-01-WORLD-DETAIL-FN-01",
+          "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-WORLD-DETAIL-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-WORLD-DETAIL-FN-02",
+          "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-OP-001",
+          "operation": "read",
+          "specId": "EX-01-WORLD-DETAIL-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-WORLD-DETAIL-FN-03",
+          "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-OP-002",
+          "operation": "navigate",
+          "specId": "EX-01-WORLD-DETAIL-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        }
       ]
     },
     {
@@ -2161,6 +2231,32 @@
           "eventIds": [],
           "status": "design-registered-placement-unassigned"
         }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-01-WORLD-EDIT-FN-01",
+          "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-WORLD-EDIT-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-WORLD-EDIT-FN-02",
+          "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-OP-001",
+          "operation": "update",
+          "specId": "EX-01-WORLD-EDIT-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-WORLD-EDIT-FN-03",
+          "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-OP-002",
+          "operation": "validate",
+          "specId": "EX-01-WORLD-EDIT-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        }
       ]
     },
     {
@@ -2630,6 +2726,32 @@
             "EX-01-CONTINENT-LIST-UI-BTN-OPEN-EVT-CLICK"
           ],
           "status": "design-registered-placement-unassigned"
+        }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-01-CONTINENT-LIST-FN-01",
+          "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-CONTINENT-LIST-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-CONTINENT-LIST-FN-02",
+          "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-OP-001",
+          "operation": "list",
+          "specId": "EX-01-CONTINENT-LIST-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-CONTINENT-LIST-FN-03",
+          "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-OP-002",
+          "operation": "select",
+          "specId": "EX-01-CONTINENT-LIST-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
         }
       ]
     },
@@ -3144,6 +3266,32 @@
           ],
           "status": "design-registered-placement-unassigned"
         }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-01-CONTINENT-DETAIL-FN-01",
+          "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-CONTINENT-DETAIL-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-CONTINENT-DETAIL-FN-02",
+          "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-001",
+          "operation": "read",
+          "specId": "EX-01-CONTINENT-DETAIL-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-CONTINENT-DETAIL-FN-03",
+          "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-002",
+          "operation": "navigate",
+          "specId": "EX-01-CONTINENT-DETAIL-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        }
       ]
     },
     {
@@ -3649,6 +3797,32 @@
           "eventIds": [],
           "status": "design-registered-placement-unassigned"
         }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-01-CONTINENT-EDIT-FN-01",
+          "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-CONTINENT-EDIT-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-CONTINENT-EDIT-FN-02",
+          "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-OP-001",
+          "operation": "update",
+          "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-CONTINENT-EDIT-FN-03",
+          "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-OP-002",
+          "operation": "validate",
+          "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        }
       ]
     },
     {
@@ -4118,6 +4292,32 @@
             "EX-01-STAGE-LIST-UI-BTN-OPEN-EVT-CLICK"
           ],
           "status": "design-registered-placement-unassigned"
+        }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-01-STAGE-LIST-FN-01",
+          "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-STAGE-LIST-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-STAGE-LIST-FN-02",
+          "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-OP-001",
+          "operation": "list",
+          "specId": "EX-01-STAGE-LIST-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-STAGE-LIST-FN-03",
+          "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-OP-002",
+          "operation": "select",
+          "specId": "EX-01-STAGE-LIST-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
         }
       ]
     },
@@ -4631,6 +4831,32 @@
             "EX-01-STAGE-DETAIL-UI-BTN-MAP2D-EVT-CLICK"
           ],
           "status": "design-registered-placement-unassigned"
+        }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-01-STAGE-DETAIL-FN-01",
+          "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-STAGE-DETAIL-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-STAGE-DETAIL-FN-02",
+          "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-OP-001",
+          "operation": "read",
+          "specId": "EX-01-STAGE-DETAIL-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-STAGE-DETAIL-FN-03",
+          "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-OP-002",
+          "operation": "navigate",
+          "specId": "EX-01-STAGE-DETAIL-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
         }
       ]
     },
@@ -5264,6 +5490,32 @@
           "dataBindingId": null,
           "eventIds": [],
           "status": "design-registered-placement-unassigned"
+        }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-01-STAGE-EDIT-FN-01",
+          "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-STAGE-EDIT-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-STAGE-EDIT-FN-02",
+          "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-001",
+          "operation": "update",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-STAGE-EDIT-FN-03",
+          "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-002",
+          "operation": "validate",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
         }
       ]
     },
@@ -6099,6 +6351,56 @@
           "eventIds": [],
           "status": "design-registered-placement-unassigned"
         }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-01-MAP2D-EDIT-FN-01",
+          "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-MAP2D-EDIT-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-MAP2D-EDIT-FN-02",
+          "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-001",
+          "operation": "EX-01-MAP2D-EDIT-ACT-PLACE",
+          "specId": "EX-01-MAP2D-EDIT-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-MAP2D-EDIT-FN-03",
+          "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-002",
+          "operation": "EX-01-MAP2D-EDIT-ACT-REMOVE",
+          "specId": "EX-01-MAP2D-EDIT-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-MAP2D-EDIT-FN-04",
+          "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-003",
+          "operation": "EX-01-MAP2D-EDIT-ACT-SAVE",
+          "specId": "EX-01-MAP2D-EDIT-SPEC-OP-003",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-MAP2D-EDIT-FN-05",
+          "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-004",
+          "operation": "EX-01-MAP2D-EDIT-ACT-PREVIEW",
+          "specId": "EX-01-MAP2D-EDIT-SPEC-OP-004",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-MAP2D-EDIT-FN-06",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        }
       ]
     },
     {
@@ -6728,6 +7030,40 @@
           "eventIds": [],
           "status": "design-registered-placement-unassigned"
         }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-01-MAP3D-PREVIEW-FN-01",
+          "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-MAP3D-PREVIEW-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-MAP3D-PREVIEW-FN-02",
+          "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-001",
+          "operation": "EX-01-MAP3D-PREVIEW-ACT-RELOAD",
+          "specId": "EX-01-MAP3D-PREVIEW-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-MAP3D-PREVIEW-FN-03",
+          "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-002",
+          "operation": "EX-01-MAP3D-PREVIEW-ACT-BACK2D",
+          "specId": "EX-01-MAP3D-PREVIEW-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-01-MAP3D-PREVIEW-FN-04",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        }
       ]
     },
     {
@@ -7245,6 +7581,32 @@
             "EX-02-OBJECT-LIST-UI-BTN-OPEN-EVT-CLICK"
           ],
           "status": "design-registered-placement-unassigned"
+        }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-02-OBJECT-LIST-FN-01",
+          "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-02-OBJECT-LIST-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-02-OBJECT-LIST-FN-02",
+          "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-OP-001",
+          "operation": "filter",
+          "specId": "EX-02-OBJECT-LIST-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-02-OBJECT-LIST-FN-03",
+          "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-OP-002",
+          "operation": "select",
+          "specId": "EX-02-OBJECT-LIST-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
         }
       ]
     },
@@ -7896,6 +8258,40 @@
           "eventIds": [],
           "status": "design-registered-placement-unassigned"
         }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-02-OBJECT-DETAIL-FN-01",
+          "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-02-OBJECT-DETAIL-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-02-OBJECT-DETAIL-FN-02",
+          "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-OP-001",
+          "operation": "read",
+          "specId": "EX-02-OBJECT-DETAIL-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-02-OBJECT-DETAIL-FN-03",
+          "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-OP-002",
+          "operation": "inspect-master-links",
+          "specId": "EX-02-OBJECT-DETAIL-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-02-OBJECT-DETAIL-FN-04",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        }
       ]
     },
     {
@@ -8509,6 +8905,40 @@
           "eventIds": [],
           "status": "design-registered-placement-unassigned"
         }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-02-OBJECT-EDIT-FN-01",
+          "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-02-OBJECT-EDIT-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-02-OBJECT-EDIT-FN-02",
+          "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-001",
+          "operation": "validate",
+          "specId": "EX-02-OBJECT-EDIT-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-02-OBJECT-EDIT-FN-03",
+          "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-002",
+          "operation": "update-draft",
+          "specId": "EX-02-OBJECT-EDIT-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-02-OBJECT-EDIT-FN-04",
+          "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-003",
+          "operation": "submit-for-review",
+          "specId": "EX-02-OBJECT-EDIT-SPEC-OP-003",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        }
       ]
     },
     {
@@ -8998,6 +9428,32 @@
           "eventIds": [],
           "status": "design-registered-placement-unassigned"
         }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-02-PARTS-FN-01",
+          "catalogFunctionId": "EX-02-PARTS-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-02-PARTS-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-02-PARTS-FN-02",
+          "catalogFunctionId": "EX-02-PARTS-FUNC-OP-001",
+          "operation": "inspect-assembly",
+          "specId": "EX-02-PARTS-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-02-PARTS-FN-03",
+          "catalogFunctionId": "EX-02-PARTS-FUNC-OP-002",
+          "operation": "link-components",
+          "specId": "EX-02-PARTS-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        }
       ]
     },
     {
@@ -9474,6 +9930,32 @@
             "EX-03-BUILDING-LIST-UI-BTN-EDIT-EVT-CLICK"
           ],
           "status": "design-registered-placement-unassigned"
+        }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-03-BUILDING-LIST-FN-01",
+          "catalogFunctionId": "EX-03-BUILDING-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-03-BUILDING-LIST-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-03-BUILDING-LIST-FN-02",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        },
+        {
+          "internalFunctionId": "EX-03-BUILDING-LIST-FN-03",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -10024,6 +10506,32 @@
           "dataBindingId": null,
           "eventIds": [],
           "status": "design-registered-placement-unassigned"
+        }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-03-BUILDING-EDIT-FN-01",
+          "catalogFunctionId": "EX-03-BUILDING-EDIT-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-03-BUILDING-EDIT-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-03-BUILDING-EDIT-FN-02",
+          "catalogFunctionId": "EX-03-BUILDING-EDIT-FUNC-OP-001",
+          "operation": "EX-03-BUILDING-EDIT-ACT-SAVE",
+          "specId": "EX-03-BUILDING-EDIT-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-03-BUILDING-EDIT-FN-03",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -10602,6 +11110,32 @@
           "eventIds": [],
           "status": "design-registered-placement-unassigned"
         }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-03-ASSY-EDIT-FN-01",
+          "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-03-ASSY-EDIT-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-03-ASSY-EDIT-FN-02",
+          "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-OP-001",
+          "operation": "EX-03-ASSY-EDIT-ACT-ADD",
+          "specId": "EX-03-ASSY-EDIT-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-03-ASSY-EDIT-FN-03",
+          "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-OP-002",
+          "operation": "EX-03-ASSY-EDIT-ACT-SAVE",
+          "specId": "EX-03-ASSY-EDIT-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        }
       ]
     },
     {
@@ -11107,6 +11641,32 @@
             "EX-04-AUDIO-LIST-UI-BTN-OPEN-EVT-CLICK"
           ],
           "status": "design-registered-placement-unassigned"
+        }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-04-AUDIO-LIST-FN-01",
+          "catalogFunctionId": "EX-04-AUDIO-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-04-AUDIO-LIST-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-04-AUDIO-LIST-FN-02",
+          "catalogFunctionId": "EX-04-AUDIO-LIST-FUNC-OP-001",
+          "operation": "EX-04-AUDIO-LIST-ACT-SEARCH",
+          "specId": "EX-04-AUDIO-LIST-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-04-AUDIO-LIST-FN-03",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -11666,6 +12226,40 @@
           "eventIds": [],
           "status": "design-registered-placement-unassigned"
         }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-04-AUDIO-DETAIL-FN-01",
+          "catalogFunctionId": "EX-04-AUDIO-DETAIL-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-04-AUDIO-DETAIL-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-04-AUDIO-DETAIL-FN-02",
+          "catalogFunctionId": "EX-04-AUDIO-DETAIL-FUNC-OP-001",
+          "operation": "EX-04-AUDIO-DETAIL-ACT-PREVIEW",
+          "specId": "EX-04-AUDIO-DETAIL-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-04-AUDIO-DETAIL-FN-03",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        },
+        {
+          "internalFunctionId": "EX-04-AUDIO-DETAIL-FN-04",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        }
       ]
     },
     {
@@ -12192,6 +12786,32 @@
           "dataBindingId": null,
           "eventIds": [],
           "status": "design-registered-placement-unassigned"
+        }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-04-AUDIO-BIND-FN-01",
+          "catalogFunctionId": "EX-04-AUDIO-BIND-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-04-AUDIO-BIND-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-04-AUDIO-BIND-FN-02",
+          "catalogFunctionId": "EX-04-AUDIO-BIND-FUNC-OP-001",
+          "operation": "EX-04-AUDIO-BIND-ACT-SAVE",
+          "specId": "EX-04-AUDIO-BIND-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-04-AUDIO-BIND-FN-03",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -12795,6 +13415,40 @@
           ],
           "status": "design-registered-placement-unassigned"
         }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-05-GENERATOR-FN-01",
+          "catalogFunctionId": "EX-05-GENERATOR-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-05-GENERATOR-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-05-GENERATOR-FN-02",
+          "catalogFunctionId": "EX-05-GENERATOR-FUNC-OP-001",
+          "operation": "EX-05-GENERATOR-ACT-QUEUE",
+          "specId": "EX-05-GENERATOR-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-05-GENERATOR-FN-03",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        },
+        {
+          "internalFunctionId": "EX-05-GENERATOR-FN-04",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        }
       ]
     },
     {
@@ -13323,6 +13977,32 @@
           "eventIds": [],
           "status": "design-registered-placement-unassigned"
         }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-05-JOBS-FN-01",
+          "catalogFunctionId": "EX-05-JOBS-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-05-JOBS-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-05-JOBS-FN-02",
+          "catalogFunctionId": "EX-05-JOBS-FUNC-OP-001",
+          "operation": "EX-05-JOBS-ACT-RETRY",
+          "specId": "EX-05-JOBS-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-05-JOBS-FN-03",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        }
       ]
     },
     {
@@ -13834,6 +14514,32 @@
           "eventIds": [],
           "status": "design-registered-placement-unassigned"
         }
+      ],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-05-QUALITY-FN-01",
+          "catalogFunctionId": "EX-05-QUALITY-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-05-QUALITY-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-05-QUALITY-FN-02",
+          "catalogFunctionId": "EX-05-QUALITY-FUNC-OP-001",
+          "operation": "EX-05-QUALITY-ACT-APPROVE",
+          "specId": "EX-05-QUALITY-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-05-QUALITY-FN-03",
+          "catalogFunctionId": "EX-05-QUALITY-FUNC-OP-002",
+          "operation": "EX-05-QUALITY-ACT-REJECT",
+          "specId": "EX-05-QUALITY-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        }
       ]
     },
     {
@@ -14338,7 +15044,49 @@
           ]
         }
       ],
-      "uiElementContracts": []
+      "uiElementContracts": [],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-06-UI-LIST-FN-01",
+          "catalogFunctionId": "EX-06-UI-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-06-UI-LIST-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-06-UI-LIST-FN-02",
+          "catalogFunctionId": "EX-06-UI-LIST-FUNC-OP-001",
+          "operation": "list",
+          "specId": "EX-06-UI-LIST-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-06-UI-LIST-FN-03",
+          "catalogFunctionId": "EX-06-UI-LIST-FUNC-OP-002",
+          "operation": "inspect",
+          "specId": "EX-06-UI-LIST-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-06-UI-LIST-FN-04",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        },
+        {
+          "internalFunctionId": "EX-06-UI-LIST-FN-05",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-027",
@@ -14790,7 +15538,41 @@
           ]
         }
       ],
-      "uiElementContracts": []
+      "uiElementContracts": [],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-07-BINDINGS-LIST-FN-01",
+          "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-07-BINDINGS-LIST-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-07-BINDINGS-LIST-FN-02",
+          "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-OP-001",
+          "operation": "list",
+          "specId": "EX-07-BINDINGS-LIST-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-07-BINDINGS-LIST-FN-03",
+          "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-OP-002",
+          "operation": "inspect",
+          "specId": "EX-07-BINDINGS-LIST-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-07-BINDINGS-LIST-FN-04",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        }
+      ]
     },
     {
       "internalId": "INT-SCR-028",
@@ -15294,7 +16076,49 @@
           ]
         }
       ],
-      "uiElementContracts": []
+      "uiElementContracts": [],
+      "functionContractAudit": [
+        {
+          "internalFunctionId": "EX-08-CHARACTER-LIST-FN-01",
+          "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-08-CHARACTER-LIST-SPEC-UI-RENDER",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-08-CHARACTER-LIST-FN-02",
+          "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-OP-001",
+          "operation": "list",
+          "specId": "EX-08-CHARACTER-LIST-SPEC-OP-001",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-08-CHARACTER-LIST-FN-03",
+          "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-OP-002",
+          "operation": "inspect",
+          "specId": "EX-08-CHARACTER-LIST-SPEC-OP-002",
+          "programId": null,
+          "verification": "provisional-ordinal-only-not-runtime"
+        },
+        {
+          "internalFunctionId": "EX-08-CHARACTER-LIST-FN-04",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        },
+        {
+          "internalFunctionId": "EX-08-CHARACTER-LIST-FN-05",
+          "catalogFunctionId": null,
+          "operation": null,
+          "specId": null,
+          "programId": null,
+          "verification": "missing-external-spec-blocked"
+        }
+      ]
     }
   ],
   "verification": {
@@ -15513,6 +16337,14 @@
       "programBindingStatus": "not-implemented",
       "designSource": "design/screens.json uiElements",
       "status": "external-UI-IDs-linked-to-internal-contracts"
+    },
+    "functionContractAudit": {
+      "matchedProvisional": 77,
+      "missingExternalMappings": 19,
+      "totalInternalFunctions": 96,
+      "executableBindings": 0,
+      "acceptance": "all mappings semantically reviewed and executable program bindings separately verified",
+      "status": "blocked"
     }
   },
   "uiComponentDesignContract": {
