@@ -201,9 +201,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-001",
-        "path": null,
+        "path": "/screens/ex-00-menu/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-00-MENU-LAYOUT",
@@ -212,13 +213,29 @@
             "sectionId": "INT-SCR-001-SEC-01",
             "title": "8機能の大きなメニューカード",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-001-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-001-SEC-02",
             "title": "公開・テスト環境の区別",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-001-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -363,7 +380,17 @@
         "EX-00-MENU-NAV-BINDINGS",
         "EX-00-MENU-NAV-CHARACTERS"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-001-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-001-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-001"
       ],
@@ -470,9 +497,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-002",
-        "path": null,
+        "path": "/screens/ex-01-world-list/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-01-WORLD-LIST-LAYOUT",
@@ -481,19 +509,43 @@
             "sectionId": "INT-SCR-002-SEC-01",
             "title": "検索・絞り込み",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-002-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-002-SEC-02",
             "title": "一覧カード",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-002-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-002-SEC-03",
             "title": "選択して詳細へ",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-002-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -574,7 +626,17 @@
       "navigationEdges": [
         "EX-01-WORLD-LIST-NAV-OPEN"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-002-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-002-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-002"
       ],
@@ -646,9 +708,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-003",
-        "path": null,
+        "path": "/screens/ex-01-world-detail/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-01-WORLD-DETAIL-LAYOUT",
@@ -657,19 +720,43 @@
             "sectionId": "INT-SCR-003-SEC-01",
             "title": "選択項目の概要",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-003-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-003-SEC-02",
             "title": "関連項目",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-003-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-003-SEC-03",
             "title": "編集/次画面へ",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-003-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -760,7 +847,17 @@
         "EX-01-WORLD-DETAIL-NAV-EDIT",
         "EX-01-WORLD-DETAIL-NAV-CONTINENTS"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-003-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-003-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-003"
       ],
@@ -837,9 +934,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-004",
-        "path": null,
+        "path": "/screens/ex-01-world-edit/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-01-WORLD-EDIT-LAYOUT",
@@ -848,19 +946,43 @@
             "sectionId": "INT-SCR-004-SEC-01",
             "title": "編集対象の概要",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-004-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-004-SEC-02",
             "title": "編集フォーム",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-004-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-004-SEC-03",
             "title": "変更差分と保存確認",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-004-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -929,7 +1051,17 @@
       ],
       "events": [],
       "navigationEdges": [],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-004-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-004-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-004"
       ],
@@ -995,9 +1127,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-005",
-        "path": null,
+        "path": "/screens/ex-01-continent-list/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-01-CONTINENT-LIST-LAYOUT",
@@ -1006,19 +1139,43 @@
             "sectionId": "INT-SCR-005-SEC-01",
             "title": "検索・絞り込み",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-005-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-005-SEC-02",
             "title": "一覧カード",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-005-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-005-SEC-03",
             "title": "選択して詳細へ",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-005-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -1099,7 +1256,17 @@
       "navigationEdges": [
         "EX-01-CONTINENT-LIST-NAV-OPEN"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-005-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-005-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-005"
       ],
@@ -1171,9 +1338,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-006",
-        "path": null,
+        "path": "/screens/ex-01-continent-detail/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-01-CONTINENT-DETAIL-LAYOUT",
@@ -1182,19 +1350,43 @@
             "sectionId": "INT-SCR-006-SEC-01",
             "title": "選択項目の概要",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-006-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-006-SEC-02",
             "title": "関連項目",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-006-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-006-SEC-03",
             "title": "編集/次画面へ",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-006-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -1285,7 +1477,17 @@
         "EX-01-CONTINENT-DETAIL-NAV-EDIT",
         "EX-01-CONTINENT-DETAIL-NAV-STAGES"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-006-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-006-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-006"
       ],
@@ -1362,9 +1564,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-007",
-        "path": null,
+        "path": "/screens/ex-01-continent-edit/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-01-CONTINENT-EDIT-LAYOUT",
@@ -1373,19 +1576,43 @@
             "sectionId": "INT-SCR-007-SEC-01",
             "title": "編集対象の概要",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-007-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-007-SEC-02",
             "title": "編集フォーム",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-007-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-007-SEC-03",
             "title": "変更差分と保存確認",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-007-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -1454,7 +1681,17 @@
       ],
       "events": [],
       "navigationEdges": [],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-007-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-007-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-007"
       ],
@@ -1520,9 +1757,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-008",
-        "path": null,
+        "path": "/screens/ex-01-stage-list/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-01-STAGE-LIST-LAYOUT",
@@ -1531,19 +1769,43 @@
             "sectionId": "INT-SCR-008-SEC-01",
             "title": "検索・絞り込み",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-008-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-008-SEC-02",
             "title": "一覧カード",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-008-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-008-SEC-03",
             "title": "選択して詳細へ",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-008-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -1624,7 +1886,17 @@
       "navigationEdges": [
         "EX-01-STAGE-LIST-NAV-OPEN"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-008-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-008-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-008"
       ],
@@ -1696,9 +1968,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-009",
-        "path": null,
+        "path": "/screens/ex-01-stage-detail/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-01-STAGE-DETAIL-LAYOUT",
@@ -1707,19 +1980,43 @@
             "sectionId": "INT-SCR-009-SEC-01",
             "title": "選択項目の概要",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-009-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-009-SEC-02",
             "title": "関連項目",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-009-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-009-SEC-03",
             "title": "編集/次画面へ",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-009-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -1810,7 +2107,17 @@
         "EX-01-STAGE-DETAIL-NAV-EDIT",
         "EX-01-STAGE-DETAIL-NAV-MAP2D"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-009-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-009-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-009"
       ],
@@ -1887,9 +2194,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-010",
-        "path": null,
+        "path": "/screens/ex-01-stage-edit/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-01-STAGE-EDIT-LAYOUT",
@@ -1898,19 +2206,43 @@
             "sectionId": "INT-SCR-010-SEC-01",
             "title": "編集対象の概要",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-010-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-010-SEC-02",
             "title": "編集フォーム",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-010-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-010-SEC-03",
             "title": "変更差分と保存確認",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-010-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -1979,7 +2311,17 @@
       ],
       "events": [],
       "navigationEdges": [],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-010-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-010-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-010"
       ],
@@ -2045,9 +2387,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-011",
-        "path": null,
+        "path": "/screens/ex-01-map2d-edit/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-01-MAP2D-EDIT-LAYOUT",
@@ -2056,37 +2399,85 @@
             "sectionId": "INT-SCR-011-SEC-01",
             "title": "800区画マップ",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-011-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-011-SEC-02",
             "title": "区画選択",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-011-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-011-SEC-03",
             "title": "登録済みベース・オブジェクト配置",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-011-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-011-SEC-04",
             "title": "配置座標・回転・標高",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 4,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-011-SEC-04-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-011-SEC-05",
             "title": "保存と変更履歴",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 5,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-011-SEC-05-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-011-SEC-06",
             "title": "保存済みデータから3Dへ",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 6,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-011-SEC-06-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -2185,7 +2576,17 @@
       "navigationEdges": [
         "EX-01-MAP2D-EDIT-NAV-PREVIEW"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-011-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-011-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-011"
       ],
@@ -2257,9 +2658,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-012",
-        "path": null,
+        "path": "/screens/ex-01-map3d-preview/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-01-MAP3D-PREVIEW-LAYOUT",
@@ -2268,25 +2670,57 @@
             "sectionId": "INT-SCR-012-SEC-01",
             "title": "3D描画キャンバス",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-012-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-012-SEC-02",
             "title": "HP・レーダー・左スティック・攻撃",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-012-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-012-SEC-03",
             "title": "読み込んだ2D保存版表示",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-012-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-012-SEC-04",
             "title": "描画・音源・物理状態",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 4,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-012-SEC-04-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -2361,7 +2795,17 @@
       ],
       "events": [],
       "navigationEdges": [],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-012-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-012-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-012"
       ],
@@ -2427,9 +2871,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-013",
-        "path": null,
+        "path": "/screens/ex-02-object-list/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-02-OBJECT-LIST-LAYOUT",
@@ -2438,19 +2883,43 @@
             "sectionId": "INT-SCR-013-SEC-01",
             "title": "ベース/オブジェクト/ASSY/人物のカテゴリ",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-013-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-013-SEC-02",
             "title": "画像付き素材カード",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-013-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-013-SEC-03",
             "title": "検索・品質状態・配置可否",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-013-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -2531,7 +3000,17 @@
       "navigationEdges": [
         "EX-02-OBJECT-LIST-NAV-OPEN"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-013-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-013-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-013"
       ],
@@ -2603,9 +3082,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-014",
-        "path": null,
+        "path": "/screens/ex-02-object-detail/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-02-OBJECT-DETAIL-LAYOUT",
@@ -2614,25 +3094,57 @@
             "sectionId": "INT-SCR-014-SEC-01",
             "title": "3Dプレビュー",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-014-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-014-SEC-02",
             "title": "第1層形状・第2層PBR・第3層構成",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-014-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-014-SEC-03",
             "title": "動作・音源・物理の参照",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-014-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-014-SEC-04",
             "title": "品質・承認状態",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 4,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-014-SEC-04-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -2729,7 +3241,17 @@
         "EX-02-OBJECT-DETAIL-NAV-EDIT",
         "EX-02-OBJECT-DETAIL-NAV-PARTS"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-014-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-014-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-014"
       ],
@@ -2806,9 +3328,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-015",
-        "path": null,
+        "path": "/screens/ex-02-object-edit/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-02-OBJECT-EDIT-LAYOUT",
@@ -2817,25 +3340,57 @@
             "sectionId": "INT-SCR-015-SEC-01",
             "title": "登録済みマスタ選択",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-015-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-015-SEC-02",
             "title": "名称・分類・参照ID",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-015-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-015-SEC-03",
             "title": "依存確認",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-015-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-015-SEC-04",
             "title": "保存・削除前の参照保護",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 4,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-015-SEC-04-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -2910,7 +3465,17 @@
       ],
       "events": [],
       "navigationEdges": [],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-015-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-015-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-015"
       ],
@@ -2976,9 +3541,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-016",
-        "path": null,
+        "path": "/screens/ex-02-parts/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-02-PARTS-LAYOUT",
@@ -2987,19 +3553,43 @@
             "sectionId": "INT-SCR-016-SEC-01",
             "title": "部品ツリー",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-016-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-016-SEC-02",
             "title": "各部品の材質・質量・コライダー",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-016-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-016-SEC-03",
             "title": "アクション・音源割り当て",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-016-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -3068,7 +3658,17 @@
       ],
       "events": [],
       "navigationEdges": [],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-016-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-016-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-016"
       ],
@@ -3134,9 +3734,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-017",
-        "path": null,
+        "path": "/screens/ex-03-building-list/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-03-BUILDING-LIST-LAYOUT",
@@ -3145,19 +3746,43 @@
             "sectionId": "INT-SCR-017-SEC-01",
             "title": "建造物カード",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-017-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-017-SEC-02",
             "title": "検索・品質状態",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-017-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-017-SEC-03",
             "title": "編集へ",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-017-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -3238,7 +3863,17 @@
       "navigationEdges": [
         "EX-03-BUILDING-LIST-NAV-EDIT"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-017-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-017-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-017"
       ],
@@ -3310,9 +3945,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-018",
-        "path": null,
+        "path": "/screens/ex-03-building-edit/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-03-BUILDING-EDIT-LAYOUT",
@@ -3321,19 +3957,43 @@
             "sectionId": "INT-SCR-018-SEC-01",
             "title": "3Dプレビュー",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-018-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-018-SEC-02",
             "title": "部品構成",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-018-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-018-SEC-03",
             "title": "材質・物理・配置条件",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-018-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -3414,7 +4074,17 @@
       "navigationEdges": [
         "EX-03-BUILDING-EDIT-NAV-ASSY"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-018-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-018-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-018"
       ],
@@ -3486,9 +4156,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-019",
-        "path": null,
+        "path": "/screens/ex-03-assy-edit/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-03-ASSY-EDIT-LAYOUT",
@@ -3497,19 +4168,43 @@
             "sectionId": "INT-SCR-019-SEC-01",
             "title": "ASSY階層ツリー",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-019-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-019-SEC-02",
             "title": "部品追加・削除",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-019-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-019-SEC-03",
             "title": "質量・接続・干渉検証",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-019-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -3578,7 +4273,17 @@
       ],
       "events": [],
       "navigationEdges": [],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-019-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-019-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-019"
       ],
@@ -3644,9 +4349,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-020",
-        "path": null,
+        "path": "/screens/ex-04-audio-list/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-04-AUDIO-LIST-LAYOUT",
@@ -3655,19 +4361,43 @@
             "sectionId": "INT-SCR-020-SEC-01",
             "title": "BGM/効果音/環境音タブ",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-020-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-020-SEC-02",
             "title": "音源カード",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-020-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-020-SEC-03",
             "title": "試聴・検索・ライセンス",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-020-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -3748,7 +4478,17 @@
       "navigationEdges": [
         "EX-04-AUDIO-LIST-NAV-OPEN"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-020-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-020-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-020"
       ],
@@ -3820,9 +4560,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-021",
-        "path": null,
+        "path": "/screens/ex-04-audio-detail/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-04-AUDIO-DETAIL-LAYOUT",
@@ -3831,25 +4572,57 @@
             "sectionId": "INT-SCR-021-SEC-01",
             "title": "試聴",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-021-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-021-SEC-02",
             "title": "音源メタデータ",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-021-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-021-SEC-03",
             "title": "ライセンス",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-021-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-021-SEC-04",
             "title": "使用箇所",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 4,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-021-SEC-04-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -3936,7 +4709,17 @@
       "navigationEdges": [
         "EX-04-AUDIO-DETAIL-NAV-BIND"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-021-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-021-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-021"
       ],
@@ -4008,9 +4791,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-022",
-        "path": null,
+        "path": "/screens/ex-04-audio-bind/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-04-AUDIO-BIND-LAYOUT",
@@ -4019,19 +4803,43 @@
             "sectionId": "INT-SCR-022-SEC-01",
             "title": "対象エリア/建造物/イベント選択",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-022-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-022-SEC-02",
             "title": "音源選択",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-022-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-022-SEC-03",
             "title": "紐付け検証",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-022-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -4100,7 +4908,17 @@
       ],
       "events": [],
       "navigationEdges": [],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-022-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-022-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-022"
       ],
@@ -4166,9 +4984,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-023",
-        "path": null,
+        "path": "/screens/ex-05-generator/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-05-GENERATOR-LAYOUT",
@@ -4177,25 +4996,57 @@
             "sectionId": "INT-SCR-023-SEC-01",
             "title": "生成対象選択",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-023-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-023-SEC-02",
             "title": "第1層/第2層/第3層設定",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-023-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-023-SEC-03",
             "title": "品質・最適化条件",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-023-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-023-SEC-04",
             "title": "実行前確認",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 4,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-023-SEC-04-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -4282,7 +5133,17 @@
       "navigationEdges": [
         "EX-05-GENERATOR-NAV-JOBS"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-023-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-023-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-023"
       ],
@@ -4354,9 +5215,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-024",
-        "path": null,
+        "path": "/screens/ex-05-jobs/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-05-JOBS-LAYOUT",
@@ -4365,19 +5227,43 @@
             "sectionId": "INT-SCR-024-SEC-01",
             "title": "生成ジョブ一覧",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-024-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-024-SEC-02",
             "title": "実行状態・ログ",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-024-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-024-SEC-03",
             "title": "再実行",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-024-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -4458,7 +5344,17 @@
       "navigationEdges": [
         "EX-05-JOBS-NAV-QUALITY"
       ],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-024-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-024-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-024"
       ],
@@ -4530,9 +5426,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-025",
-        "path": null,
+        "path": "/screens/ex-05-quality/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-05-QUALITY-LAYOUT",
@@ -4541,19 +5438,43 @@
             "sectionId": "INT-SCR-025-SEC-01",
             "title": "モデルプレビュー",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-025-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-025-SEC-02",
             "title": "品質ゲート",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-025-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-025-SEC-03",
             "title": "ポリゴン・LOD・テクスチャ・ライセンス",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-025-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -4622,7 +5543,17 @@
       ],
       "events": [],
       "navigationEdges": [],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-025-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-025-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-025"
       ],
@@ -4688,9 +5619,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-026",
-        "path": null,
+        "path": "/screens/ex-06-ui-list/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-06-UI-LIST-LAYOUT",
@@ -4699,31 +5631,71 @@
             "sectionId": "INT-SCR-026-SEC-01",
             "title": "画面一覧",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-026-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-026-SEC-02",
             "title": "UI部品配置プレビュー",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-026-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-026-SEC-03",
             "title": "位置・大きさ・表示条件",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-026-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-026-SEC-04",
             "title": "UI ID・イベント紐付け",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 4,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-026-SEC-04-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-026-SEC-05",
             "title": "端末サイズ別プレビュー",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 5,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-026-SEC-05-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -4804,7 +5776,17 @@
       ],
       "events": [],
       "navigationEdges": [],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-026-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-026-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-026"
       ],
@@ -4870,9 +5852,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-027",
-        "path": null,
+        "path": "/screens/ex-07-bindings-list/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-07-BINDINGS-LIST-LAYOUT",
@@ -4881,25 +5864,57 @@
             "sectionId": "INT-SCR-027-SEC-01",
             "title": "対象選択：UI/キャラ/ステージ/オブジェクト",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-027-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-027-SEC-02",
             "title": "イベント→プログラム→アクションの対応表",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-027-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-027-SEC-03",
             "title": "モーション・BGM・効果音紐付け",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-027-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-027-SEC-04",
             "title": "参照整合性・未割当・循環依存チェック",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 4,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-027-SEC-04-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -4974,7 +5989,17 @@
       ],
       "events": [],
       "navigationEdges": [],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-027-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-027-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-027"
       ],
@@ -5040,9 +6065,10 @@
       "approval": "pending",
       "route": {
         "routeId": "INT-ROUTE-028",
-        "path": null,
+        "path": "/screens/ex-08-character-list/",
         "source": "screen-registry",
-        "hardcoded": false
+        "hardcoded": false,
+        "status": "reserved-not-deployed"
       },
       "layout": {
         "layoutId": "EX-08-CHARACTER-LIST-LAYOUT",
@@ -5051,31 +6077,71 @@
             "sectionId": "INT-SCR-028-SEC-01",
             "title": "人物カードと3Dプレビュー",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 1,
+            "componentType": "section-header",
+            "visibilityRuleId": "INT-SCR-028-SEC-01-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-028-SEC-02",
             "title": "骨格・スキニング互換性",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 2,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-028-SEC-02-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-028-SEC-03",
             "title": "待機/歩行/攻撃/泳ぎモーション一覧",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 3,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-028-SEC-03-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-028-SEC-04",
             "title": "アクション・音源割り当て",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 4,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-028-SEC-04-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           },
           {
             "sectionId": "INT-SCR-028-SEC-05",
             "title": "検証用と正式承認の区別",
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
-            "state": "planned"
+            "state": "planned",
+            "order": 5,
+            "componentType": "section-panel",
+            "visibilityRuleId": "INT-SCR-028-SEC-05-VISIBLE",
+            "responsiveSpan": {
+              "mobile": 1,
+              "tablet": 1,
+              "desktop": 1
+            }
           }
         ],
         "presentation": {
@@ -5156,7 +6222,17 @@
       ],
       "events": [],
       "navigationEdges": [],
-      "dataBindings": [],
+      "dataBindings": [
+        {
+          "bindingId": "INT-SCR-028-DATA-001",
+          "sourceType": "registry",
+          "masterId": null,
+          "instanceId": null,
+          "readWrite": "read",
+          "status": "requires-master-assignment",
+          "emptyStateId": "INT-SCR-028-STATE-EMPTY"
+        }
+      ],
       "testIds": [
         "TEST-INT-SCR-028"
       ],
@@ -5228,6 +6304,8 @@
     ],
     "layoutSpecification": "28/28 preliminary responsive layout contracts recorded; visual review pending",
     "validationSpecification": "28/28 generic validation and error-state contracts drafted; field-specific checks pending",
-    "navigationSpecification": "28/28 back and error fallback contracts drafted; browser test pending"
+    "navigationSpecification": "28/28 back and error fallback contracts drafted; browser test pending",
+    "routeRegistry": "28 reserved unique routes; actual page entrypoints not implemented",
+    "layoutDetail": "96 ordered sections with responsive spans and visibility rule IDs; visual approval pending"
   }
 }
