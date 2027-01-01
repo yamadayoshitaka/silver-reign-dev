@@ -6,7 +6,9 @@ export function stepDive({y,velocity=0,terrainY,waterY,neckHeightM,dt,diving,swi
  if(y!==null&&y!==undefined&&!Number.isFinite(y))throw Error('invalid dive elevation');
  // A stale save or a collider revision may put the actor beneath the registered seabed.
  // Clamp before the zero-delta and non-swimming early exits as well as integration.
- let pos=Math.min(waterY,Math.max(floorY,y===null||y===undefined?surfaceY:y)),v=velocity;
+ let pos=Math.max(floorY,y===null||y===undefined?surfaceY:y),v=velocity;
+ // The sea surface bounds swimmers only; dry actors can stand on higher land.
+ if(swimming)pos=Math.min(waterY,pos);
  // A previously falling actor may retain downward momentum after the seabed
  // clamps its position. Clear that stale momentum before integrating buoyancy.
  if(pos===floorY&&v<0)v=0;

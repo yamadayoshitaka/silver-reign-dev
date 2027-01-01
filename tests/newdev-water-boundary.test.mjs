@@ -66,3 +66,16 @@ test('existing swimmer tolerates five-centimeter surface jitter',()=>{
  assert.equal(shouldEnterSwimming(a),true);
  assert.equal(shouldEnterSwimming({...a,avatarY:.07}),false);
 });
+
+test('dry actor above waterline must not be teleported to sea level',()=>{
+ const r=stepDive({y:12,velocity:0,terrainY:-10,waterY:0,neckHeightM:1.6,dt:0,diving:false,swimming:false});
+ assert.equal(r.y,12);
+});
+test('environment material names require complete category tokens',()=>{
+ const policy={snowWeatherCoverage:.7,winterCoverage:.4,roadSnowFactor:.5,roadWetnessFactor:.2,otherWetnessFactor:.8};
+ const frame={weather:'rain',season:'summer'};
+ assert.equal(terrainWeatherFrame('SEASONAL_GRASS',frame,policy).water,false);
+ assert.equal(terrainWeatherFrame('SEASONAL_GRASS',frame,policy).wetness,.8);
+ assert.equal(terrainWeatherFrame('OCEAN_SHORE',frame,policy).water,true);
+ assert.equal(terrainWeatherFrame('ROAD_STONE',frame,policy).wetness,.2);
+});
