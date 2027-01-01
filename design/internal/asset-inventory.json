@@ -2997,8 +2997,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "3645fe485426fd05958c5050433a2945b423b47c",
-      "contentLength": 1145,
+      "blobSha": "a6453765102c63355aae5998faf12f5bfa32cea5",
+      "contentLength": 1823,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3129,8 +3129,8 @@
         "src/core/terrain-layer1.mjs",
         "design/registered-actor-runtime.json"
       ],
-      "blobSha": "229fcc16f374609399c0f7421b4d0ffad8553715",
-      "contentLength": 6069,
+      "blobSha": "175ca8db8849074e885d130d63732a9c9cbf2c51",
+      "contentLength": 6810,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "348a714ef6613ada29fc9a2163a5463772272a71",
-      "contentLength": 217006,
+      "blobSha": "866c846d43f4dcf3dcae66236662578fa281e6ac",
+      "contentLength": 217839,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -17409,7 +17409,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/terrain-swim-transition.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [
         {
@@ -17441,11 +17441,18 @@
           "previousBlobSha": "87b3d2f349e5d632307e66e39ad8170b5fc49490",
           "blobSha": "3645fe485426fd05958c5050433a2945b423b47c",
           "note": "Shoreline above sea-level dry terrain compatibility regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "3645fe485426fd05958c5050433a2945b423b47c",
+          "blobSha": "a6453765102c63355aae5998faf12f5bfa32cea5",
+          "note": "S06 accepted; L1 water depth source and tests"
         }
       ],
-      "blobSha": "3645fe485426fd05958c5050433a2945b423b47c",
+      "blobSha": "a6453765102c63355aae5998faf12f5bfa32cea5",
       "contentMetadata": {
-        "contentLength": 1145
+        "contentLength": 1823
       }
     },
     {
@@ -18063,7 +18070,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -18112,11 +18119,18 @@
           "previousBlobSha": "a1a24cece616c9468c40a7504fff8a53bd019156",
           "blobSha": "229fcc16f374609399c0f7421b4d0ffad8553715",
           "note": "Slope support source provenance regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "229fcc16f374609399c0f7421b4d0ffad8553715",
+          "blobSha": "175ca8db8849074e885d130d63732a9c9cbf2c51",
+          "note": "S06 accepted; L1 water depth source and tests"
         }
       ],
-      "blobSha": "229fcc16f374609399c0f7421b4d0ffad8553715",
+      "blobSha": "175ca8db8849074e885d130d63732a9c9cbf2c51",
       "contentMetadata": {
-        "contentLength": 6069
+        "contentLength": 6810
       }
     },
     {
@@ -18280,7 +18294,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 22,
+      "version": 23,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18439,11 +18453,18 @@
           "previousBlobSha": "348a714ef6613ada29fc9a2163a5463772272a71",
           "blobSha": "348a714ef6613ada29fc9a2163a5463772272a71",
           "note": "Accepted S05 and verified pinned-source rerun idempotence test"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "348a714ef6613ada29fc9a2163a5463772272a71",
+          "blobSha": "866c846d43f4dcf3dcae66236662578fa281e6ac",
+          "note": "S06 accepted; L1 water depth source and tests"
         }
       ],
-      "blobSha": "348a714ef6613ada29fc9a2163a5463772272a71",
+      "blobSha": "866c846d43f4dcf3dcae66236662578fa281e6ac",
       "contentMetadata": {
-        "contentLength": 217006
+        "contentLength": 217839
       }
     },
     {
