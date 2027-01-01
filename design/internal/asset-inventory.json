@@ -502,7 +502,7 @@
     },
     {
       "path": "src/ui/registry-management-page.mjs",
-      "blobSha": "fc896ffc0560ad3b21f7d73a6011b6d7db2da254",
+      "blobSha": "75acc230b18badfa4732e1ae3e2d365b1179f6f1",
       "exists": true,
       "kind": "code",
       "references": [
@@ -510,7 +510,7 @@
         "src/ui/registry-delete-panel.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 5434
+      "contentLength": 6850
     },
     {
       "path": "tests/registry-management-page.test.mjs",
@@ -525,7 +525,7 @@
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
-      "blobSha": "9690e437295f4f8e7f35d33680f8f7a9474314ac",
+      "blobSha": "b80bea1939f1c53132890e74b9857748b8321ffb",
       "exists": true,
       "kind": "code",
       "references": [
@@ -533,7 +533,7 @@
         "src/ui/registry-transfer.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4367
+      "contentLength": 4431
     },
     {
       "path": "prototype/data-driven/registry.html",
@@ -5582,8 +5582,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/registry-management-page.mjs",
       "exists": true,
-      "blobSha": "fc896ffc0560ad3b21f7d73a6011b6d7db2da254",
-      "version": 3,
+      "blobSha": "75acc230b18badfa4732e1ae3e2d365b1179f6f1",
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-041",
@@ -5614,7 +5614,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 5434
+        "contentLength": 6850
       },
       "changeHistory": [
         {
@@ -5630,6 +5630,13 @@
           "previousBlobSha": "1f59ace25707612315b4171a5c70a92df5b8e450",
           "blobSha": "fc896ffc0560ad3b21f7d73a6011b6d7db2da254",
           "note": "Wire explicit asset metadata into shared draft export UI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "fc896ffc0560ad3b21f7d73a6011b6d7db2da254",
+          "blobSha": "75acc230b18badfa4732e1ae3e2d365b1179f6f1",
+          "note": "Shared approval and pending journal receipt UI"
         }
       ],
       "ciEvidence": {
@@ -5707,8 +5714,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/browser-registry-store.mjs",
       "exists": true,
-      "blobSha": "9690e437295f4f8e7f35d33680f8f7a9474314ac",
-      "version": 12,
+      "blobSha": "b80bea1939f1c53132890e74b9857748b8321ffb",
+      "version": 13,
       "dependencies": [
         {
           "targetId": "FILE-009",
@@ -5744,7 +5751,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4367
+        "contentLength": 4431
       },
       "changeHistory": [
         {
@@ -5823,6 +5830,13 @@
           "previousBlobSha": "440f609007925afb490ba2c5155d6d0de5f49e81",
           "blobSha": "9690e437295f4f8e7f35d33680f8f7a9474314ac",
           "note": "Reject unsafe browser shared asset metadata"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "9690e437295f4f8e7f35d33680f8f7a9474314ac",
+          "blobSha": "b80bea1939f1c53132890e74b9857748b8321ffb",
+          "note": "Shared approval and pending journal receipt UI"
         }
       ],
       "ciEvidence": {

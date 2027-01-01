@@ -44,5 +44,5 @@ export function createBrowserRegistryStore({storage,key="silver-reign-registry-v
   return {acknowledged:current.length};
  }
  async function importSnapshot(json){const state=importRegistrySnapshot(json);write(state);return state}
- return {read:async()=>read(),apply,exportSnapshot,importSnapshot,exportSharedOperations,acknowledgeSharedOperations};
+ return {read:async()=>read(),apply,exportSnapshot,importSnapshot,exportSharedOperations,acknowledgeSharedOperations,readPendingSharedOperations:async()=>structuredClone(pending())};
 }

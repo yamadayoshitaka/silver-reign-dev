@@ -14,12 +14,14 @@ export async function mountRegistryManagementPage({document,container,schema,sto
   transfer.appendChild(data);transfer.appendChild(exportButton);transfer.appendChild(approvalLabel);transfer.appendChild(importButton);transfer.appendChild(backup);root.appendChild(transfer);
  }
  if(store.exportSharedOperations){
-  const shared=document.createElement("section"),preview=document.createElement("textarea"),button=document.createElement("button"),metadata=document.createElement("textarea");
+  const shared=document.createElement("section"),preview=document.createElement("textarea"),button=document.createElement("button"),metadata=document.createElement("textarea"),approval=document.createElement("input"),approvalLabel=document.createElement("label"),receipt=document.createElement("textarea"),ack=document.createElement("button");
+  approval.type="checkbox";approvalLabel.textContent="共有台帳へのGitHub保存要求を明示的に承認する";approvalLabel.appendChild(approval);receipt.rows=4;receipt.placeholder="GitHubで検証した保存受領JSON（repository, branch, commitSha, applied）";ack.type="button";ack.textContent="保存済みの変更を受領確認する";
   metadata.rows=5;metadata.setAttribute("aria-label","共有台帳の資産メタデータJSON");metadata.placeholder='資産ID別メタデータJSON（repository, path, dependencies, dependents, externalDesignIds）';
   preview.readOnly=true;preview.rows=8;preview.setAttribute("aria-label","共有台帳の変更要求JSON");
   button.type="button";button.textContent="共有台帳向け変更要求を書き出す（未適用）";
-  button.addEventListener("click",async()=>{try{const assetMetadata=metadata.value.trim()?JSON.parse(metadata.value):{};if(!assetMetadata||typeof assetMetadata!=="object"||Array.isArray(assetMetadata))throw Error("資産メタデータはID別JSONオブジェクトが必要です");preview.value=await store.exportSharedOperations({assetMetadata});status.textContent="変更要求を生成しました。共有台帳への適用は未実施です"}catch(error){preview.value="";status.textContent=error.message}});
-  shared.appendChild(button);shared.appendChild(preview);shared.appendChild(metadata);root.appendChild(shared);
+  button.addEventListener("click",async()=>{try{const assetMetadata=metadata.value.trim()?JSON.parse(metadata.value):{};if(!assetMetadata||typeof assetMetadata!=="object"||Array.isArray(assetMetadata))throw Error("資産メタデータはID別JSONオブジェクトが必要です");preview.value=await store.exportSharedOperations({assetMetadata,confirmRemoteCommit:approval.checked});status.textContent=approval.checked?"GitHub Actions用の承認済み変更要求を生成しました。GitHubへの適用は未実施です":"変更要求を生成しました。共有台帳への適用は未実施です"}catch(error){preview.value="";status.textContent=error.message}});
+  ack.addEventListener("click",async()=>{try{if(!store.acknowledgeSharedOperations||!store.readPendingSharedOperations)throw Error("受領確認には対応していません");const request=JSON.parse(preview.value);if(request.format!=="silver-reign-shared-operations"||request.confirmRemoteCommit!==true)throw Error("承認済みの変更要求が必要です");const remoteReceipt=JSON.parse(receipt.value);await store.acknowledgeSharedOperations({expectedOperations:await store.readPendingSharedOperations(),remoteReceipt});status.textContent="共有変更の受領確認が完了しました"}catch(error){status.textContent=error.message}});
+  shared.appendChild(metadata);shared.appendChild(approvalLabel);shared.appendChild(button);shared.appendChild(preview);shared.appendChild(receipt);shared.appendChild(ack);root.appendChild(shared);
  }
  root.appendChild(list);root.appendChild(editor);root.appendChild(review);container.appendChild(root);
  const clear=node=>{while(node.firstChild)node.removeChild(node.firstChild)};
