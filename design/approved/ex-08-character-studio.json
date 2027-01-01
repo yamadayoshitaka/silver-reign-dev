@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-08-CHARACTER-STUDIO",
+  "approval": "approved-with-amendment",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "left": "character list",
+    "right": "GLB preview",
+    "tabs": [
+      "basic",
+      "skeleton",
+      "equipment",
+      "actions"
+    ],
+    "actionTab": {
+      "columns": 2,
+      "left": "major action category",
+      "right": "actions within selected category"
+    }
+  },
+  "actionCategories": {
+    "movement": [
+      "idle",
+      "walk",
+      "run",
+      "swim"
+    ],
+    "combat": [
+      "light attack",
+      "medium attack",
+      "heavy attack",
+      "guard"
+    ],
+    "physics": [
+      "fall",
+      "land",
+      "knockdown"
+    ],
+    "environment": [
+      "underwater",
+      "cold",
+      "special state"
+    ],
+    "interaction": [
+      "open door",
+      "pick up",
+      "use"
+    ]
+  },
+  "actionBindings": [
+    "actionId",
+    "motionId",
+    "audioId",
+    "eventId",
+    "programId",
+    "startConditions",
+    "endConditions"
+  ],
+  "rules": [
+    "shared action masters reusable across characters, monsters, and objects",
+    "only registered assets and programs may bind",
+    "all relationships are ID-based",
+    "mock character image and motions illustrative; no actual GLB or motion execution"
+  ]
+}
