@@ -273,14 +273,14 @@
     },
     {
       "path": "src/core/stage-store.mjs",
-      "blobSha": "651d3349a073586f24bacb227ee68d9134880c3c",
+      "blobSha": "0a837229b0ad9fca0f85c9929ff7de97f28248b1",
       "exists": true,
       "kind": "code",
       "references": [
         "prototype/data-driven/stage-core.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2916
+      "contentLength": 2952
     },
     {
       "path": "tests/stage-store.test.mjs",
@@ -4834,8 +4834,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/stage-store.mjs",
       "exists": true,
-      "blobSha": "651d3349a073586f24bacb227ee68d9134880c3c",
-      "version": 3,
+      "blobSha": "0a837229b0ad9fca0f85c9929ff7de97f28248b1",
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-003",
@@ -4866,7 +4866,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2916
+        "contentLength": 2952
       },
       "changeHistory": [
         {
@@ -4882,6 +4882,13 @@
           "previousBlobSha": "d572f1141627b7175945215c41ad931a6ec24388",
           "blobSha": "651d3349a073586f24bacb227ee68d9134880c3c",
           "note": "Accept dual CI audio and physics; add saved-revision adjacent region prefetch"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "651d3349a073586f24bacb227ee68d9134880c3c",
+          "blobSha": "0a837229b0ad9fca0f85c9929ff7de97f28248b1",
+          "note": "Accept parallel audio physics and normalize saved-stage region terrain"
         }
       ],
       "ciEvidence": {
@@ -18512,7 +18519,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 36,
+      "version": 37,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18769,6 +18776,13 @@
           "previousBlobSha": "80632f6730b95a334b0340e940919ed04a0157a2",
           "blobSha": "b0f66bfe4ae4a5008c7a2a85db72bc21b919d1ed",
           "note": "Accept dual CI audio and physics; add saved-revision adjacent region prefetch"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "b0f66bfe4ae4a5008c7a2a85db72bc21b919d1ed",
+          "blobSha": "b0f66bfe4ae4a5008c7a2a85db72bc21b919d1ed",
+          "note": "Accept parallel audio physics and normalize saved-stage region terrain"
         }
       ],
       "blobSha": "b0f66bfe4ae4a5008c7a2a85db72bc21b919d1ed",
