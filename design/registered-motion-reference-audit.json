@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate-audit-not-glb-verified",
+  "sourceCommit": "8b5e61d4a1d666e6760ead6352ba95ca0b3680f3",
+  "modelAssetId": "ASSET-P245-DOCKED-DEV",
+  "modelPath": "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
+  "actorMasterPath": "design/registered-actor-runtime.json",
+  "characterMasterPath": "design/p245-dev-viewer-character.json",
+  "actionCount": 19,
+  "missingMasterCount": 6,
+  "clipMismatchCount": 0,
+  "unverifiedCandidateCount": 8,
+  "eventOnlyCount": 5,
+  "verifiedGlbClipCount": 0,
+  "formalPlacementAllowed": false,
+  "rows": [
+    {
+      "role": "idle",
+      "actionId": "ACT-DEV2-idle",
+      "motionId": "MOT-P245-DEV-IDLE",
+      "clipName": "idle",
+      "status": "candidate-unverified-glb"
+    },
+    {
+      "role": "walk",
+      "actionId": "ACT-DEV2-walk",
+      "motionId": "MOT-P245-DEV-WALK",
+      "clipName": "walk",
+      "status": "candidate-unverified-glb"
+    },
+    {
+      "role": "fast",
+      "actionId": "ACT-DEV2-run",
+      "motionId": "MOT-P245-DEV-RUN",
+      "clipName": "run",
+      "status": "candidate-unverified-glb"
+    },
+    {
+      "role": "weak",
+      "actionId": "ACT-DEV2-slash_down",
+      "motionId": "MOT-P245-DEV-SLASH-DOWN",
+      "clipName": "slash_down",
+      "status": "candidate-unverified-glb"
+    },
+    {
+      "role": "medium",
+      "actionId": "ACT-DEV2-slash_diag",
+      "motionId": "MOT-P245-DEV-SLASH-DIAG",
+      "clipName": "slash_diag",
+      "status": "candidate-unverified-glb"
+    },
+    {
+      "role": "strong",
+      "actionId": "ACT-DEV2-thrust",
+      "motionId": "MOT-P245-DEV-THRUST",
+      "clipName": "thrust",
+      "status": "candidate-unverified-glb"
+    },
+    {
+      "role": "fall",
+      "actionId": "ACT-DEV2-fall",
+      "motionId": "MOT-P245-DEV-FALL",
+      "clipName": "fall",
+      "status": "missing-master"
+    },
+    {
+      "role": "land",
+      "actionId": "ACT-DEV2-land",
+      "motionId": "MOT-P245-DEV-LAND",
+      "clipName": "land",
+      "status": "missing-master"
+    },
+    {
+      "role": "down",
+      "actionId": "ACT-DEV2-down",
+      "motionId": "MOT-P245-DEV-DOWN",
+      "clipName": "down",
+      "status": "candidate-unverified-glb"
+    },
+    {
+      "role": "recover",
+      "actionId": "ACT-DEV2-recover",
+      "motionId": "MOT-P245-DEV-RECOVER",
+      "clipName": "recover",
+      "status": "candidate-unverified-glb"
+    },
+    {
+      "role": "swim",
+      "actionId": "ACT-DEV2-swim",
+      "motionId": "MOT-P245-DEV-SWIM",
+      "clipName": "swim",
+      "status": "missing-master"
+    },
+    {
+      "role": "tread",
+      "actionId": "ACT-DEV2-swim_tread",
+      "motionId": "MOT-P245-DEV-SWIM-TREAD",
+      "clipName": "swim_tread",
+      "status": "missing-master"
+    },
+    {
+      "role": "dive",
+      "actionId": "ACT-DEV2-dive",
+      "motionId": "MOT-P245-DEV-DIVE",
+      "clipName": "dive",
+      "status": "missing-master"
+    },
+    {
+      "role": "drown",
+      "actionId": "ACT-DEV2-drown",
+      "motionId": "MOT-P245-DEV-DROWN",
+      "clipName": "drown",
+      "status": "missing-master"
+    },
+    {
+      "role": "enterWater",
+      "actionId": "ACT-NEWDEV-ENTERWATER",
+      "motionId": null,
+      "clipName": null,
+      "status": "event-only"
+    },
+    {
+      "role": "surface",
+      "actionId": "ACT-NEWDEV-SURFACE",
+      "motionId": null,
+      "clipName": null,
+      "status": "event-only"
+    },
+    {
+      "role": "exitWater",
+      "actionId": "ACT-NEWDEV-EXITWATER",
+      "motionId": null,
+      "clipName": null,
+      "status": "event-only"
+    },
+    {
+      "role": "fallDamage",
+      "actionId": "ACT-NEWDEV-FALLDAMAGE",
+      "motionId": null,
+      "clipName": null,
+      "status": "event-only"
+    },
+    {
+      "role": "waterDamage",
+      "actionId": "ACT-NEWDEV-WATERDAMAGE",
+      "motionId": null,
+      "clipName": null,
+      "status": "event-only"
+    }
+  ]
+}
