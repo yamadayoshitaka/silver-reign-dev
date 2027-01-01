@@ -384,22 +384,33 @@
           "catalogPath": "design/function-spec-catalog.json",
           "internalPath": "design/internal/screen-master.json",
           "catalogFunctionCount": 87,
-          "internalFunctionCount": 96,
-          "unresolvedMappings": 19,
+          "internalFunctionCount": 77,
+          "unresolvedMappings": 0,
           "scope": "external function operation/input/output/error contracts; unresolved internal mappings are tracked under SCR-D05 and SCR-D08",
           "verifiedCommit": "153ffc2fa30445511d87fc8b98f6fb75f7dc1ec8",
           "coreCiRunId": 53084067793,
           "androidCiRunId": 53084067882,
           "ciConclusion": "success",
-          "runtime": "not-implemented"
+          "runtime": "not-implemented",
+          "historicalInternalFunctionCount": 96,
+          "retiredPlaceholderCount": 19,
+          "semanticVerification": "77-ordinal-candidates-unverified",
+          "note": "prior CI evidence applies to previous snapshot, not retirement changes"
         }
       },
       {
         "id": "SCR-D05",
         "phase": "design",
         "title": "UIイベントと機能・プログラムIDの対応",
-        "status": "not-started",
-        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+        "status": "in-progress",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする",
+        "evidence": {
+          "status": "design-contract-and-fail-closed-tests-added",
+          "activeProvisionalFunctions": 77,
+          "semanticallyVerifiedFunctions": 0,
+          "programBindingsVerified": 0,
+          "completionGate": "semantic UI event/function/handler/program linkage and CI success"
+        }
       },
       {
         "id": "SCR-D06",
@@ -443,8 +454,15 @@
         "id": "SCR-D08",
         "phase": "design",
         "title": "外部/内部設計のID・参照整合性監査",
-        "status": "not-started",
-        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+        "status": "in-progress",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする",
+        "evidence": {
+          "status": "retired-ID active-reference tests added",
+          "retiredIds": 19,
+          "fullRepositoryAudit": "pending",
+          "newCiResult": "pending",
+          "completionGate": "all references and CI success"
+        }
       },
       {
         "id": "SCR-I01",
