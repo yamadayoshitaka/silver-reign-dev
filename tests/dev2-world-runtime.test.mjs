@@ -86,3 +86,18 @@ test('canonical 800 cells, 105 roads, 3010 forest definitions remain intact; rea
  assert.equal(rows.filter(r=>r.masterId==='FIELD_GUARDRAIL_HEWN_MODULAR_V2').length,railRows.length*2);
  assert.equal(rows.filter(r=>r.masterId==='ERD_GRASS_TUFT_INSTANCED_V1'||r.masterId==='ERD_WILDFLOWER_INSTANCED_V1'||r.masterId==='ERD_LOW_SHRUB_INSTANCED_V1').length,0);
 });
+
+test('pinned environment source audit distinguishes source weather from generated sky meshes',()=>{
+ const a=profile.environment.sourceAudit;
+ assert.equal(a.sourceEnvironmentId,environment.id);
+ const raw=read(a.environmentMasterPath);
+ assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),a.environmentMasterBlobSha);
+ assert.deepEqual(Object.keys(environment.backgrounds).sort(),[...a.sourceBackgrounds].sort());
+ assert.ok(environment.animationBindings.some(x=>x.id==='ENV_CLOUD'&&x.trigger==='weather:cloudy'&&x.effect==='cloud_shadow'));
+ assert.equal(profile.environment.sky.starCount,115);
+ assert.equal(profile.environment.sky.cloudCount,20);
+ const runtime=createDev2Environment(environment,profile.environment,{hour:23,weather:'clear'});
+ assert.equal(runtime.getState().starVisible,true);
+ assert.equal(runtime.set({weather:'storm'}).starVisible,false);
+ assert.equal(a.formalPlacementAllowed,false);
+});
