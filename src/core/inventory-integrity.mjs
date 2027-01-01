@@ -109,3 +109,18 @@ export function previewInventoryMutation(inventory,operation,record){
  const next=mutateInventory(inventory,operation,record);
  return {operation,assetId:id,affected,inventory:next};
 }
+
+/** Apply an ordered batch atomically in memory: any error leaves the original snapshot intact. */
+export function mutateInventoryBatch(inventory,operations){
+ validateInventory(inventory);
+ if(!Array.isArray(operations)||!operations.length)error("INVENTORY_OPERATION","empty operation batch");
+ let next=inventory;
+ const changes=[];
+ for(const step of operations){
+  if(!step||typeof step!=="object")error("INVENTORY_OPERATION","invalid operation step");
+  const preview=previewInventoryMutation(next,step.operation,step.record);
+  next=preview.inventory;
+  changes.push({operation:preview.operation,assetId:preview.assetId,affected:preview.affected});
+ }
+ return {inventory:next,changes};
+}
