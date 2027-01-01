@@ -36,7 +36,7 @@
     {
       "screenId": "EX-00-MENU",
       "title": "開発メニュー",
-      "route": null,
+      "route": "/screens/ex-00-menu/",
       "sections": [
         "8機能の大きなメニューカード",
         "公開・テスト環境の区別"
@@ -97,12 +97,106 @@
       "functionIds": [
         "EX-00-MENU-FN-01",
         "EX-00-MENU-FN-02"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-001-SEC-01",
+          "title": "8機能の大きなメニューカード",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-001-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-001-SEC-02",
+          "title": "公開・テスト環境の区別",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-001-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-00-MENU-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-01-WORLD-LIST",
       "title": "世界一覧",
-      "route": null,
+      "route": "/screens/ex-01-world-list/",
       "sections": [
         "検索・絞り込み",
         "一覧カード",
@@ -123,12 +217,118 @@
         "EX-01-WORLD-LIST-FN-01",
         "EX-01-WORLD-LIST-FN-02",
         "EX-01-WORLD-LIST-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-002-SEC-01",
+          "title": "検索・絞り込み",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-002-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-002-SEC-02",
+          "title": "一覧カード",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-002-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-002-SEC-03",
+          "title": "選択して詳細へ",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-002-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-01-WORLD-LIST-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-01-WORLD-DETAIL",
       "title": "世界詳細",
-      "route": null,
+      "route": "/screens/ex-01-world-detail/",
       "sections": [
         "選択項目の概要",
         "関連項目",
@@ -155,12 +355,118 @@
         "EX-01-WORLD-DETAIL-FN-01",
         "EX-01-WORLD-DETAIL-FN-02",
         "EX-01-WORLD-DETAIL-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-003-SEC-01",
+          "title": "選択項目の概要",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-003-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-003-SEC-02",
+          "title": "関連項目",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-003-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-003-SEC-03",
+          "title": "編集/次画面へ",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-003-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-01-WORLD-DETAIL-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-01-WORLD-EDIT",
       "title": "世界編集",
-      "route": null,
+      "route": "/screens/ex-01-world-edit/",
       "sections": [
         "編集対象の概要",
         "編集フォーム",
@@ -174,12 +480,118 @@
         "EX-01-WORLD-EDIT-FN-01",
         "EX-01-WORLD-EDIT-FN-02",
         "EX-01-WORLD-EDIT-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-004-SEC-01",
+          "title": "編集対象の概要",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-004-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-004-SEC-02",
+          "title": "編集フォーム",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-004-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-004-SEC-03",
+          "title": "変更差分と保存確認",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-004-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-01-WORLD-EDIT-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-01-CONTINENT-LIST",
       "title": "大陸一覧",
-      "route": null,
+      "route": "/screens/ex-01-continent-list/",
       "sections": [
         "検索・絞り込み",
         "一覧カード",
@@ -200,12 +612,118 @@
         "EX-01-CONTINENT-LIST-FN-01",
         "EX-01-CONTINENT-LIST-FN-02",
         "EX-01-CONTINENT-LIST-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-005-SEC-01",
+          "title": "検索・絞り込み",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-005-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-005-SEC-02",
+          "title": "一覧カード",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-005-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-005-SEC-03",
+          "title": "選択して詳細へ",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-005-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-01-CONTINENT-LIST-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-01-CONTINENT-DETAIL",
       "title": "大陸詳細",
-      "route": null,
+      "route": "/screens/ex-01-continent-detail/",
       "sections": [
         "選択項目の概要",
         "関連項目",
@@ -232,12 +750,118 @@
         "EX-01-CONTINENT-DETAIL-FN-01",
         "EX-01-CONTINENT-DETAIL-FN-02",
         "EX-01-CONTINENT-DETAIL-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-006-SEC-01",
+          "title": "選択項目の概要",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-006-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-006-SEC-02",
+          "title": "関連項目",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-006-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-006-SEC-03",
+          "title": "編集/次画面へ",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-006-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-01-CONTINENT-DETAIL-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-01-CONTINENT-EDIT",
       "title": "大陸編集",
-      "route": null,
+      "route": "/screens/ex-01-continent-edit/",
       "sections": [
         "編集対象の概要",
         "編集フォーム",
@@ -251,12 +875,118 @@
         "EX-01-CONTINENT-EDIT-FN-01",
         "EX-01-CONTINENT-EDIT-FN-02",
         "EX-01-CONTINENT-EDIT-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-007-SEC-01",
+          "title": "編集対象の概要",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-007-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-007-SEC-02",
+          "title": "編集フォーム",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-007-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-007-SEC-03",
+          "title": "変更差分と保存確認",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-007-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-01-CONTINENT-EDIT-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-01-STAGE-LIST",
       "title": "ステージ一覧",
-      "route": null,
+      "route": "/screens/ex-01-stage-list/",
       "sections": [
         "検索・絞り込み",
         "一覧カード",
@@ -277,12 +1007,118 @@
         "EX-01-STAGE-LIST-FN-01",
         "EX-01-STAGE-LIST-FN-02",
         "EX-01-STAGE-LIST-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-008-SEC-01",
+          "title": "検索・絞り込み",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-008-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-008-SEC-02",
+          "title": "一覧カード",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-008-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-008-SEC-03",
+          "title": "選択して詳細へ",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-008-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-01-STAGE-LIST-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-01-STAGE-DETAIL",
       "title": "ステージ詳細",
-      "route": null,
+      "route": "/screens/ex-01-stage-detail/",
       "sections": [
         "選択項目の概要",
         "関連項目",
@@ -309,12 +1145,118 @@
         "EX-01-STAGE-DETAIL-FN-01",
         "EX-01-STAGE-DETAIL-FN-02",
         "EX-01-STAGE-DETAIL-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-009-SEC-01",
+          "title": "選択項目の概要",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-009-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-009-SEC-02",
+          "title": "関連項目",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-009-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-009-SEC-03",
+          "title": "編集/次画面へ",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-009-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-01-STAGE-DETAIL-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-01-STAGE-EDIT",
       "title": "ステージ編集",
-      "route": null,
+      "route": "/screens/ex-01-stage-edit/",
       "sections": [
         "編集対象の概要",
         "編集フォーム",
@@ -328,12 +1270,118 @@
         "EX-01-STAGE-EDIT-FN-01",
         "EX-01-STAGE-EDIT-FN-02",
         "EX-01-STAGE-EDIT-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-010-SEC-01",
+          "title": "編集対象の概要",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-010-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-010-SEC-02",
+          "title": "編集フォーム",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-010-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-010-SEC-03",
+          "title": "変更差分と保存確認",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-010-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-01-STAGE-EDIT-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-01-MAP2D-EDIT",
       "title": "2D区画編集",
-      "route": null,
+      "route": "/screens/ex-01-map2d-edit/",
       "sections": [
         "800区画マップ",
         "区画選択",
@@ -360,12 +1408,154 @@
         "EX-01-MAP2D-EDIT-FN-04",
         "EX-01-MAP2D-EDIT-FN-05",
         "EX-01-MAP2D-EDIT-FN-06"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-011-SEC-01",
+          "title": "800区画マップ",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-011-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-011-SEC-02",
+          "title": "区画選択",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-011-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-011-SEC-03",
+          "title": "登録済みベース・オブジェクト配置",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-011-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-011-SEC-04",
+          "title": "配置座標・回転・標高",
+          "order": 4,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-011-SEC-04-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-011-SEC-05",
+          "title": "保存と変更履歴",
+          "order": 5,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-011-SEC-05-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-011-SEC-06",
+          "title": "保存済みデータから3Dへ",
+          "order": 6,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-011-SEC-06-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-01-MAP2D-EDIT-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-01-MAP3D-PREVIEW",
       "title": "3Dプレビュー",
-      "route": null,
+      "route": "/screens/ex-01-map3d-preview/",
       "sections": [
         "3D描画キャンバス",
         "HP・レーダー・左スティック・攻撃",
@@ -381,12 +1571,130 @@
         "EX-01-MAP3D-PREVIEW-FN-02",
         "EX-01-MAP3D-PREVIEW-FN-03",
         "EX-01-MAP3D-PREVIEW-FN-04"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-012-SEC-01",
+          "title": "3D描画キャンバス",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-012-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-012-SEC-02",
+          "title": "HP・レーダー・左スティック・攻撃",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-012-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-012-SEC-03",
+          "title": "読み込んだ2D保存版表示",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-012-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-012-SEC-04",
+          "title": "描画・音源・物理状態",
+          "order": 4,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-012-SEC-04-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-01-MAP3D-PREVIEW-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-02-OBJECT-LIST",
       "title": "オブジェクト一覧",
-      "route": null,
+      "route": "/screens/ex-02-object-list/",
       "sections": [
         "ベース/オブジェクト/ASSY/人物のカテゴリ",
         "画像付き素材カード",
@@ -407,12 +1715,118 @@
         "EX-02-OBJECT-LIST-FN-01",
         "EX-02-OBJECT-LIST-FN-02",
         "EX-02-OBJECT-LIST-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-013-SEC-01",
+          "title": "ベース/オブジェクト/ASSY/人物のカテゴリ",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-013-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-013-SEC-02",
+          "title": "画像付き素材カード",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-013-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-013-SEC-03",
+          "title": "検索・品質状態・配置可否",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-013-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-02-OBJECT-LIST-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-02-OBJECT-DETAIL",
       "title": "オブジェクト詳細",
-      "route": null,
+      "route": "/screens/ex-02-object-detail/",
       "sections": [
         "3Dプレビュー",
         "第1層形状・第2層PBR・第3層構成",
@@ -441,12 +1855,130 @@
         "EX-02-OBJECT-DETAIL-FN-02",
         "EX-02-OBJECT-DETAIL-FN-03",
         "EX-02-OBJECT-DETAIL-FN-04"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-014-SEC-01",
+          "title": "3Dプレビュー",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-014-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-014-SEC-02",
+          "title": "第1層形状・第2層PBR・第3層構成",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-014-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-014-SEC-03",
+          "title": "動作・音源・物理の参照",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-014-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-014-SEC-04",
+          "title": "品質・承認状態",
+          "order": 4,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-014-SEC-04-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-02-OBJECT-DETAIL-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-02-OBJECT-EDIT",
       "title": "オブジェクト編集",
-      "route": null,
+      "route": "/screens/ex-02-object-edit/",
       "sections": [
         "登録済みマスタ選択",
         "名称・分類・参照ID",
@@ -462,12 +1994,130 @@
         "EX-02-OBJECT-EDIT-FN-02",
         "EX-02-OBJECT-EDIT-FN-03",
         "EX-02-OBJECT-EDIT-FN-04"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-015-SEC-01",
+          "title": "登録済みマスタ選択",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-015-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-015-SEC-02",
+          "title": "名称・分類・参照ID",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-015-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-015-SEC-03",
+          "title": "依存確認",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-015-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-015-SEC-04",
+          "title": "保存・削除前の参照保護",
+          "order": 4,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-015-SEC-04-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-02-OBJECT-EDIT-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-02-PARTS",
       "title": "部品構成",
-      "route": null,
+      "route": "/screens/ex-02-parts/",
       "sections": [
         "部品ツリー",
         "各部品の材質・質量・コライダー",
@@ -481,12 +2131,118 @@
         "EX-02-PARTS-FN-01",
         "EX-02-PARTS-FN-02",
         "EX-02-PARTS-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-016-SEC-01",
+          "title": "部品ツリー",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-016-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-016-SEC-02",
+          "title": "各部品の材質・質量・コライダー",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-016-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-016-SEC-03",
+          "title": "アクション・音源割り当て",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-016-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-02-PARTS-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-03-BUILDING-LIST",
       "title": "建造物一覧",
-      "route": null,
+      "route": "/screens/ex-03-building-list/",
       "sections": [
         "建造物カード",
         "検索・品質状態",
@@ -507,12 +2263,118 @@
         "EX-03-BUILDING-LIST-FN-01",
         "EX-03-BUILDING-LIST-FN-02",
         "EX-03-BUILDING-LIST-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-017-SEC-01",
+          "title": "建造物カード",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-017-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-017-SEC-02",
+          "title": "検索・品質状態",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-017-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-017-SEC-03",
+          "title": "編集へ",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-017-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-03-BUILDING-LIST-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-03-BUILDING-EDIT",
       "title": "建造物編集",
-      "route": null,
+      "route": "/screens/ex-03-building-edit/",
       "sections": [
         "3Dプレビュー",
         "部品構成",
@@ -533,12 +2395,118 @@
         "EX-03-BUILDING-EDIT-FN-01",
         "EX-03-BUILDING-EDIT-FN-02",
         "EX-03-BUILDING-EDIT-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-018-SEC-01",
+          "title": "3Dプレビュー",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-018-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-018-SEC-02",
+          "title": "部品構成",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-018-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-018-SEC-03",
+          "title": "材質・物理・配置条件",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-018-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-03-BUILDING-EDIT-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-03-ASSY-EDIT",
       "title": "ASSY構成編集",
-      "route": null,
+      "route": "/screens/ex-03-assy-edit/",
       "sections": [
         "ASSY階層ツリー",
         "部品追加・削除",
@@ -552,12 +2520,118 @@
         "EX-03-ASSY-EDIT-FN-01",
         "EX-03-ASSY-EDIT-FN-02",
         "EX-03-ASSY-EDIT-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-019-SEC-01",
+          "title": "ASSY階層ツリー",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-019-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-019-SEC-02",
+          "title": "部品追加・削除",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-019-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-019-SEC-03",
+          "title": "質量・接続・干渉検証",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-019-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-03-ASSY-EDIT-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-04-AUDIO-LIST",
       "title": "音源一覧",
-      "route": null,
+      "route": "/screens/ex-04-audio-list/",
       "sections": [
         "BGM/効果音/環境音タブ",
         "音源カード",
@@ -578,12 +2652,118 @@
         "EX-04-AUDIO-LIST-FN-01",
         "EX-04-AUDIO-LIST-FN-02",
         "EX-04-AUDIO-LIST-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-020-SEC-01",
+          "title": "BGM/効果音/環境音タブ",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-020-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-020-SEC-02",
+          "title": "音源カード",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-020-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-020-SEC-03",
+          "title": "試聴・検索・ライセンス",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-020-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-04-AUDIO-LIST-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-04-AUDIO-DETAIL",
       "title": "音源詳細",
-      "route": null,
+      "route": "/screens/ex-04-audio-detail/",
       "sections": [
         "試聴",
         "音源メタデータ",
@@ -606,12 +2786,130 @@
         "EX-04-AUDIO-DETAIL-FN-02",
         "EX-04-AUDIO-DETAIL-FN-03",
         "EX-04-AUDIO-DETAIL-FN-04"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-021-SEC-01",
+          "title": "試聴",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-021-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-021-SEC-02",
+          "title": "音源メタデータ",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-021-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-021-SEC-03",
+          "title": "ライセンス",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-021-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-021-SEC-04",
+          "title": "使用箇所",
+          "order": 4,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-021-SEC-04-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-04-AUDIO-DETAIL-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-04-AUDIO-BIND",
       "title": "音源紐付け",
-      "route": null,
+      "route": "/screens/ex-04-audio-bind/",
       "sections": [
         "対象エリア/建造物/イベント選択",
         "音源選択",
@@ -625,12 +2923,118 @@
         "EX-04-AUDIO-BIND-FN-01",
         "EX-04-AUDIO-BIND-FN-02",
         "EX-04-AUDIO-BIND-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-022-SEC-01",
+          "title": "対象エリア/建造物/イベント選択",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-022-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-022-SEC-02",
+          "title": "音源選択",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-022-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-022-SEC-03",
+          "title": "紐付け検証",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-022-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-04-AUDIO-BIND-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-05-GENERATOR",
       "title": "生成設定",
-      "route": null,
+      "route": "/screens/ex-05-generator/",
       "sections": [
         "生成対象選択",
         "第1層/第2層/第3層設定",
@@ -653,12 +3057,130 @@
         "EX-05-GENERATOR-FN-02",
         "EX-05-GENERATOR-FN-03",
         "EX-05-GENERATOR-FN-04"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-023-SEC-01",
+          "title": "生成対象選択",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-023-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-023-SEC-02",
+          "title": "第1層/第2層/第3層設定",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-023-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-023-SEC-03",
+          "title": "品質・最適化条件",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-023-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-023-SEC-04",
+          "title": "実行前確認",
+          "order": 4,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-023-SEC-04-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-05-GENERATOR-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-05-JOBS",
       "title": "生成ジョブ一覧",
-      "route": null,
+      "route": "/screens/ex-05-jobs/",
       "sections": [
         "生成ジョブ一覧",
         "実行状態・ログ",
@@ -679,12 +3201,118 @@
         "EX-05-JOBS-FN-01",
         "EX-05-JOBS-FN-02",
         "EX-05-JOBS-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-024-SEC-01",
+          "title": "生成ジョブ一覧",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-024-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-024-SEC-02",
+          "title": "実行状態・ログ",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-024-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-024-SEC-03",
+          "title": "再実行",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-024-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-05-JOBS-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-05-QUALITY",
       "title": "品質検証",
-      "route": null,
+      "route": "/screens/ex-05-quality/",
       "sections": [
         "モデルプレビュー",
         "品質ゲート",
@@ -698,12 +3326,118 @@
         "EX-05-QUALITY-FN-01",
         "EX-05-QUALITY-FN-02",
         "EX-05-QUALITY-FN-03"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-025-SEC-01",
+          "title": "モデルプレビュー",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-025-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-025-SEC-02",
+          "title": "品質ゲート",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-025-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-025-SEC-03",
+          "title": "ポリゴン・LOD・テクスチャ・ライセンス",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-025-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-05-QUALITY-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-06-UI-LIST",
       "title": "UI管理",
-      "route": null,
+      "route": "/screens/ex-06-ui-list/",
       "sections": [
         "画面一覧",
         "UI部品配置プレビュー",
@@ -721,12 +3455,142 @@
         "EX-06-UI-LIST-FN-03",
         "EX-06-UI-LIST-FN-04",
         "EX-06-UI-LIST-FN-05"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-026-SEC-01",
+          "title": "画面一覧",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-026-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-026-SEC-02",
+          "title": "UI部品配置プレビュー",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-026-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-026-SEC-03",
+          "title": "位置・大きさ・表示条件",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-026-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-026-SEC-04",
+          "title": "UI ID・イベント紐付け",
+          "order": 4,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-026-SEC-04-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-026-SEC-05",
+          "title": "端末サイズ別プレビュー",
+          "order": 5,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-026-SEC-05-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-06-UI-LIST-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-07-BINDINGS-LIST",
       "title": "割り当て管理",
-      "route": null,
+      "route": "/screens/ex-07-bindings-list/",
       "sections": [
         "対象選択：UI/キャラ/ステージ/オブジェクト",
         "イベント→プログラム→アクションの対応表",
@@ -742,12 +3606,130 @@
         "EX-07-BINDINGS-LIST-FN-02",
         "EX-07-BINDINGS-LIST-FN-03",
         "EX-07-BINDINGS-LIST-FN-04"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-027-SEC-01",
+          "title": "対象選択：UI/キャラ/ステージ/オブジェクト",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-027-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-027-SEC-02",
+          "title": "イベント→プログラム→アクションの対応表",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-027-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-027-SEC-03",
+          "title": "モーション・BGM・効果音紐付け",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-027-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-027-SEC-04",
+          "title": "参照整合性・未割当・循環依存チェック",
+          "order": 4,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-027-SEC-04-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-07-BINDINGS-LIST-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     },
     {
       "screenId": "EX-08-CHARACTER-LIST",
       "title": "キャラクター管理",
-      "route": null,
+      "route": "/screens/ex-08-character-list/",
       "sections": [
         "人物カードと3Dプレビュー",
         "骨格・スキニング互換性",
@@ -765,7 +3747,137 @@
         "EX-08-CHARACTER-LIST-FN-03",
         "EX-08-CHARACTER-LIST-FN-04",
         "EX-08-CHARACTER-LIST-FN-05"
-      ]
+      ],
+      "sectionContracts": [
+        {
+          "sectionId": "INT-SCR-028-SEC-01",
+          "title": "人物カードと3Dプレビュー",
+          "order": 1,
+          "componentType": "section-header",
+          "visibilityRuleId": "INT-SCR-028-SEC-01-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-028-SEC-02",
+          "title": "骨格・スキニング互換性",
+          "order": 2,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-028-SEC-02-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-028-SEC-03",
+          "title": "待機/歩行/攻撃/泳ぎモーション一覧",
+          "order": 3,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-028-SEC-03-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-028-SEC-04",
+          "title": "アクション・音源割り当て",
+          "order": 4,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-028-SEC-04-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        },
+        {
+          "sectionId": "INT-SCR-028-SEC-05",
+          "title": "検証用と正式承認の区別",
+          "order": 5,
+          "componentType": "section-panel",
+          "visibilityRuleId": "INT-SCR-028-SEC-05-VISIBLE",
+          "responsiveSpan": {
+            "mobile": 1,
+            "tablet": 1,
+            "desktop": 1
+          }
+        }
+      ],
+      "responsiveContract": {
+        "breakpoints": [
+          {
+            "id": "BP-MOBILE",
+            "maxWidthPx": 767,
+            "columns": 1
+          },
+          {
+            "id": "BP-TABLET",
+            "minWidthPx": 768,
+            "maxWidthPx": 1199,
+            "columns": 2
+          },
+          {
+            "id": "BP-DESKTOP",
+            "minWidthPx": 1200,
+            "columns": 3
+          }
+        ],
+        "shell": {
+          "header": {
+            "heightPx": 56,
+            "backAction": "history-or-menu",
+            "titleSource": "screen-master"
+          },
+          "content": {
+            "paddingPx": 16,
+            "scroll": "vertical"
+          },
+          "footer": {
+            "mode": "contextual",
+            "safeArea": true
+          }
+        },
+        "mobileInteraction": {
+          "specId": "EX-08-CHARACTER-LIST-MOBILE-UX",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "minimumTapTargetPx": 44,
+          "minimumControlSpacingPx": 8,
+          "baseFontPx": 16,
+          "minimumReadableFontPx": 14,
+          "minimumInputFontPx": 16,
+          "contentMaxWidth": "100%",
+          "horizontalOverflow": "prohibited",
+          "safeArea": {
+            "top": "env(safe-area-inset-top)",
+            "bottom": "env(safe-area-inset-bottom)",
+            "left": "env(safe-area-inset-left)",
+            "right": "env(safe-area-inset-right)"
+          },
+          "scrolling": {
+            "direction": "vertical",
+            "touchAction": "pan-y",
+            "preserveScrollOnBack": true
+          },
+          "focus": {
+            "visibleIndicator": true,
+            "keyboardReachable": true
+          },
+          "form": {
+            "stickyActions": "only-if-not-obscuring-content",
+            "unsavedChangesGuard": true
+          },
+          "orientation": "portrait-primary-landscape-supported",
+          "verification": "design-contract-only-physical-device-test-pending"
+        }
+      },
+      "layoutReviewStatus": "contract-complete-visual-approval-pending"
     }
   ],
   "acceptance": [
@@ -798,5 +3910,11 @@
     ]
   },
   "approval": "pending",
-  "managementUiImplementation": "removed-awaiting-redesign"
+  "managementUiImplementation": "removed-awaiting-redesign",
+  "designCoverage": {
+    "screens": 28,
+    "sections": 96,
+    "uniqueRoutes": 28,
+    "acceptanceStatus": "design-contract-complete-visual-review-pending"
+  }
 }
