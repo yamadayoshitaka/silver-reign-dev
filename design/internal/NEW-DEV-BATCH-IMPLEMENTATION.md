@@ -135,3 +135,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-07 shallow checkout fix
 - CI run `53123662375` failed because checkout defaulted to depth 1, making `HEAD^` unavailable to the impact report. The core-tests checkout now uses `fetch-depth: 2`; the collider-cache checkout remains unchanged. Verify on a new push before completing the gate.
+
+### INF-06 completed (verified)
+- Dependency-closure test selector, unmapped-path full-suite fallback, and core CI reporting passed on commit `35b76f0586b8f92d131e06da440a407322ebb3fa` (core `53123848246`, Android `53123848228`). INF-06 is complete; INF-07 still requires selective execution gating and independent acceptance. Infrastructure 5/10.

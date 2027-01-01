@@ -17,7 +17,7 @@
     "conclusion": "success"
   },
   "total": 10,
-  "completed": 4,
+  "completed": 5,
   "items": [
     {
       "id": "INF-01",
@@ -77,15 +77,28 @@
     {
       "id": "INF-06",
       "title": "Impact-driven test selection",
-      "status": "in_progress",
-      "details": "Impact closure and previews implemented; CI selection pending.",
-      "evidence": null
+      "status": "complete",
+      "details": "Registered dependency-closure impact selector, fail-closed full-suite fallback for unknown paths or unmapped tests, regression tests, CI impact reporting all verified. Selective CI execution remains INF-07.",
+      "evidence": {
+        "verifiedCommit": "35b76f0586b8f92d131e06da440a407322ebb3fa",
+        "coreRunId": 53123848246,
+        "androidRunId": 53123848228,
+        "changedFiles": [
+          "src/core/inventory-integrity.mjs",
+          "tests/inventory-integrity.test.mjs",
+          "scripts/report-impacted-tests.mjs"
+        ],
+        "designPaths": [
+          "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+          "design/internal/asset-inventory.json"
+        ]
+      }
     },
     {
       "id": "INF-07",
       "title": "Selective CI integration",
-      "status": "pending",
-      "details": "",
+      "status": "in_progress",
+      "details": "Core CI reports impacted test selection after depth-2 checkout; full regression suite still mandatory until selective execution is safely gated.",
       "evidence": null
     },
     {
