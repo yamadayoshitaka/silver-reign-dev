@@ -151,3 +151,16 @@ test('released effect voice cannot report success or overwrite lastEffectId afte
  assert.equal(audio.getState().lastEffectId,null);
  assert.equal(audio.getState().voices,0);
 });
+
+test('synchronous BGM play failure releases the failed player and reports error',async()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ const errors=[];let paused=0;
+ const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/dev/',onError:e=>errors.push(e.message),audioFactory:()=>({
+  pause(){paused++},removeAttribute(){},load(){},play(){throw Error('autoplay blocked')}
+ })});
+ await assert.rejects(audio.start(),/autoplay blocked/);
+ assert.deepEqual(errors,['autoplay blocked']);
+ assert.equal(audio.getState().current,null);
+ assert.equal(paused,1);
+ audio.dispose();
+});
