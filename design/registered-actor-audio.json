@@ -177,6 +177,13 @@
       "unassignedStagePolicy": "No inferred mapping; continent fallback only for null stage ID",
       "formalPlacementAllowed": false,
       "sourceStatus": "provisional; physical playback and independent license review pending"
+    },
+    "referencePolicy": {
+      "rootInstanceId": "ERINDOR_CONTINENT",
+      "stageOverride": "Only explicitly registered stage IDs may override continent BGM",
+      "inheritance": "Null stage resolves to registered continent BGM; unknown stage ID throws",
+      "integrity": "Reject duplicate stage IDs, mismatched parent instance, unknown BGM ID and stage shadowing continent ID",
+      "formalPlacementAllowed": false
     }
   }
 }
