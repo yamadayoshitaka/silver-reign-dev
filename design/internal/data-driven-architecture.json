@@ -122,7 +122,18 @@
         "visible",
         "enabled",
         "eventIds",
-        "revision"
+        "revision",
+        "zIndex",
+        "rotationDeg",
+        "styleId",
+        "bindingIds",
+        "responsiveOverrides",
+        "layoutMode"
+      ],
+      "refs": [
+        "INT-MASTER-UI-STYLE",
+        "INT-MASTER-UI-BINDING",
+        "INT-MASTER-UI-INSTANCE"
       ]
     },
     {
@@ -212,6 +223,74 @@
         "clipAssetId",
         "actionId",
         "soundEventId"
+      ]
+    },
+    {
+      "id": "INT-MASTER-UI-STYLE",
+      "key": "styleId",
+      "fields": [
+        "styleId",
+        "name",
+        "backgroundColor",
+        "foregroundColor",
+        "fontFamily",
+        "fontSizePx",
+        "fontWeight",
+        "borderColor",
+        "borderWidthPx",
+        "borderRadiusPx",
+        "paddingPx",
+        "opacity",
+        "iconAssetId",
+        "revision"
+      ],
+      "refs": [
+        "INT-MASTER-ASSET"
+      ]
+    },
+    {
+      "id": "INT-MASTER-UI-BINDING",
+      "key": "bindingId",
+      "fields": [
+        "bindingId",
+        "uiId",
+        "masterId",
+        "fieldId",
+        "readWrite",
+        "transformProgramId",
+        "emptyStateId",
+        "revision"
+      ],
+      "refs": [
+        "INT-MASTER-UI",
+        "INT-MASTER-PROGRAM"
+      ]
+    },
+    {
+      "id": "INT-MASTER-UI-INSTANCE",
+      "key": "uiInstanceId",
+      "fields": [
+        "uiInstanceId",
+        "screenId",
+        "uiId",
+        "x",
+        "y",
+        "zIndex",
+        "width",
+        "height",
+        "rotationDeg",
+        "anchor",
+        "styleOverrides",
+        "eventIds",
+        "bindingIds",
+        "environment",
+        "revision"
+      ],
+      "refs": [
+        "INT-MASTER-SCREEN",
+        "INT-MASTER-UI",
+        "INT-MASTER-EVENT",
+        "INT-MASTER-UI-BINDING"
       ]
     }
   ],
@@ -593,5 +672,50 @@
       "missingCandidates": [],
       "status": "candidate-path-audit-complete-coverage-pending"
     }
+  },
+  "uiDesignerContract": {
+    "status": "specification-only-not-implemented",
+    "editorScreenId": "EX-06-UI-LIST",
+    "coordinateSystem": {
+      "unit": "css-px",
+      "origin": "top-left",
+      "responsive": "per-breakpoint overrides",
+      "layoutModes": [
+        "absolute",
+        "grid",
+        "flex"
+      ],
+      "minTapTargetPx": 44
+    },
+    "capabilities": [
+      "palette",
+      "drag-to-position",
+      "resize",
+      "property-inspector",
+      "style-editor",
+      "event-program-binding",
+      "data-binding",
+      "test-preview",
+      "publish-after-approval"
+    ],
+    "saveFlow": [
+      "validate-schema",
+      "validate-all-reference-IDs",
+      "validate-program-input-output-contracts",
+      "detect-delete-impact",
+      "increment-revision",
+      "save-test-environment",
+      "run-CI",
+      "explicit-approval",
+      "promote-to-production"
+    ],
+    "deletion": "deny if referenced by screen, instance, event or binding unless explicit dependency migration",
+    "programPolicy": "eventId resolves registered programId; never embed executable code or module path in UI instance",
+    "environments": [
+      "test",
+      "production"
+    ],
+    "security": "authorization and permitted-program allowlist required before dispatch",
+    "scope": "UI screen design only; world-object 3D positions remain stage instance data"
   }
 }
