@@ -2992,8 +2992,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "7a1de5626bfe36788cf0dcda02f416ce3a5f1728",
-      "contentLength": 1638,
+      "blobSha": "a8dc3b171d962d275ef3bafb0297929f770d4ab6",
+      "contentLength": 1783,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3140,8 +3140,8 @@
         "src/core/terrain-locomotion.mjs",
         "data/migration/dev2-erindor/source-manifest.json"
       ],
-      "blobSha": "60f1158d92d8176f1b9b4cdf8ef84c4470a487cc",
-      "contentLength": 24696,
+      "blobSha": "c6b01fcc238366484ff13af67ef888d1075f7bec",
+      "contentLength": 25097,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18083,7 +18083,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/terrain-dive.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [],
       "dependents": [
         {
@@ -18127,11 +18127,18 @@
           "previousBlobSha": "9bf513e17004268d7fa40d8225c09eec5f6c8111",
           "blobSha": "7a1de5626bfe36788cf0dcda02f416ce3a5f1728",
           "note": "Clear stale underwater downward velocity on seabed collision and regression test"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "7a1de5626bfe36788cf0dcda02f416ce3a5f1728",
+          "blobSha": "a8dc3b171d962d275ef3bafb0297929f770d4ab6",
+          "note": "Paused underwater state and seabed contact regression"
         }
       ],
-      "blobSha": "7a1de5626bfe36788cf0dcda02f416ce3a5f1728",
+      "blobSha": "a8dc3b171d962d275ef3bafb0297929f770d4ab6",
       "contentMetadata": {
-        "contentLength": 1638
+        "contentLength": 1783
       }
     },
     {
@@ -18912,7 +18919,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 18,
+      "version": 19,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -19084,11 +19091,18 @@
           "previousBlobSha": "c30f4841dc1558e84b4eab45208bf7efcc43f1c2",
           "blobSha": "60f1158d92d8176f1b9b4cdf8ef84c4470a487cc",
           "note": "Clear stale underwater downward velocity on seabed collision and regression test"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "60f1158d92d8176f1b9b4cdf8ef84c4470a487cc",
+          "blobSha": "c6b01fcc238366484ff13af67ef888d1075f7bec",
+          "note": "Paused underwater state and seabed contact regression"
         }
       ],
-      "blobSha": "60f1158d92d8176f1b9b4cdf8ef84c4470a487cc",
+      "blobSha": "c6b01fcc238366484ff13af67ef888d1075f7bec",
       "contentMetadata": {
-        "contentLength": 24696
+        "contentLength": 25097
       }
     },
     {
