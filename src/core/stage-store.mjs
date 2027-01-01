@@ -9,6 +9,15 @@ export async function loadSavedStage(path){
  try{return JSON.parse(await readFile(path,"utf8"))}
  catch(e){if(e.code==="ENOENT")return null;throw e}
 }
+export function stageDerivationJobs(saved){
+ if(!saved?.stageId||!Number.isSafeInteger(saved.revision)||saved.revision<1)throw Error('Saved stage revision required for derivation');
+ const revisionKey=saved.stageId+':'+saved.revision;
+ return [
+  {id:revisionKey+':optimize',dependsOn:[],kind:'optimize'},
+  {id:revisionKey+':collider',dependsOn:[revisionKey+':optimize'],kind:'collider'},
+  {id:revisionKey+':scene',dependsOn:[revisionKey+':collider'],kind:'scene'}
+ ];
+}
 export async function commitStage(path,draft,masters){
  const key=resolve(path);
  const prior=queues.get(key)??Promise.resolve();
@@ -19,7 +28,7 @@ export async function commitStage(path,draft,masters){
   const tmp=join(dirname(path),`.${basename(path)}.${randomUUID()}.tmp`);
   try{await writeFile(tmp,JSON.stringify(saved,null,2)+"\n",{flag:"wx"});await rename(tmp,path)}
   catch(e){await unlink(tmp).catch(()=>{});throw e}
-  return {saved,scene:derive3D(saved,masters)};
+  return {saved,scene:derive3D(saved,masters),derivationJobs:stageDerivationJobs(saved)};
  }));
  queues.set(key,job);
  try{return await job}finally{if(queues.get(key)===job)queues.delete(key)}
