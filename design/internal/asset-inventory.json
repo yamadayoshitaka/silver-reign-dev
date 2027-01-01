@@ -21223,6 +21223,18 @@
       "contentMetadata": {
         "contentLength": 4365
       }
+    },
+    {
+      "assetId": "INF03-REMOTE-ACCEPTANCE",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/inf03-remote-acceptance.json",
+      "exists": false,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "draft",
+      "version": 1
     }
   ]
 }
