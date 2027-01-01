@@ -413,3 +413,15 @@ test('shallow registered L1 water clamps surface buoyancy above seabed and rejec
  assert.throws(()=>stepDive({...args,y:Infinity}),/invalid dive elevation/);
  assert.ok(Number.isFinite(stepDive({...args,y:null}).y));
 });
+
+test('registered drowning rules reject zero damage interval and invalid stamina budgets',async()=>{
+ const {stepWaterVitals,SWIM_RULES}=await import('../src/core/dev2-physics/water-vitals.mjs');
+ const state={stamina:100,hp:100,underwaterSeconds:24.9,air:5.1};
+ const args={dt:.1,swimming:true,submerged:true};
+ assert.throws(()=>stepWaterVitals(state,{...args,rules:{...SWIM_RULES,deathSeconds:25,damageStartSeconds:25}}),/invalid registered water vitals rules/);
+ assert.throws(()=>stepWaterVitals(state,{...args,rules:{...SWIM_RULES,maxStamina:0}}),/invalid registered water vitals rules/);
+ assert.throws(()=>stepWaterVitals(state,{...args,rules:{...SWIM_RULES,drainPerSecond:-1}}),/invalid registered water vitals rules/);
+ const valid=stepWaterVitals(state,{...args,rules:SWIM_RULES});
+ assert.ok(valid.hp<=100&&valid.hp>=0);
+ assert.ok(valid.underwaterSeconds>state.underwaterSeconds);
+});
