@@ -3,6 +3,7 @@
 export const SWIM_RULES=Object.freeze({maxStamina:100,drainPerSecond:4,recoverPerSecond:12,swimDepthM:1.05,damageStartSeconds:25,deathSeconds:30});
 export function stepWaterVitals(state,{dt,swimming,submerged,rules=SWIM_RULES}){
  if(!Number.isFinite(dt)||dt<0||dt>1)throw Error('invalid dt');
+ if(!rules||![rules.maxStamina,rules.drainPerSecond,rules.recoverPerSecond,rules.damageStartSeconds,rules.deathSeconds].every(Number.isFinite)||rules.maxStamina<=0||rules.drainPerSecond<0||rules.recoverPerSecond<0||rules.damageStartSeconds<0||rules.deathSeconds<=rules.damageStartSeconds)throw Error('invalid registered water vitals rules');
  if(![state.stamina,state.hp].every(v=>Number.isFinite(v)&&v>=0))throw Error('invalid water vitals');
  const prev=state.underwaterSeconds??Math.max(0,rules.deathSeconds-(state.air??rules.deathSeconds));
  if(!Number.isFinite(prev)||prev<0)throw Error('invalid underwater clock');
