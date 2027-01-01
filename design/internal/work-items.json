@@ -301,5 +301,342 @@
       "object master IDs",
       "referencing instance IDs"
     ]
+  },
+  "screenRedesignWorkstream": {
+    "scope": "新DEV管理画面28画面。既存DD-01〜DD-14とは別枠",
+    "status": "planned",
+    "total": 42,
+    "completed": 0,
+    "remaining": 42,
+    "phases": {
+      "design": 8,
+      "implementation": 28,
+      "verification": 6
+    },
+    "countingRule": "計画・設計・実装・テストを混同せず、各工程の受入条件と証跡が揃った時だけ完了",
+    "items": [
+      {
+        "id": "SCR-D01",
+        "phase": "design",
+        "title": "全28画面の詳細レイアウト確定",
+        "status": "not-started",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+      },
+      {
+        "id": "SCR-D02",
+        "phase": "design",
+        "title": "全画面の遷移条件・戻り先確定",
+        "status": "not-started",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+      },
+      {
+        "id": "SCR-D03",
+        "phase": "design",
+        "title": "UI部品IDと入力・表示項目確定",
+        "status": "not-started",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+      },
+      {
+        "id": "SCR-D04",
+        "phase": "design",
+        "title": "機能IDと操作仕様確定",
+        "status": "not-started",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+      },
+      {
+        "id": "SCR-D05",
+        "phase": "design",
+        "title": "UIイベントと機能・プログラムIDの対応",
+        "status": "not-started",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+      },
+      {
+        "id": "SCR-D06",
+        "phase": "design",
+        "title": "入力検証・エラー・確認操作仕様",
+        "status": "not-started",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+      },
+      {
+        "id": "SCR-D07",
+        "phase": "design",
+        "title": "スマホ画面寸法・操作性設計",
+        "status": "not-started",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+      },
+      {
+        "id": "SCR-D08",
+        "phase": "design",
+        "title": "外部/内部設計のID・参照整合性監査",
+        "status": "not-started",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+      },
+      {
+        "id": "SCR-I01",
+        "phase": "implementation",
+        "screenId": "EX-00-MENU",
+        "title": "開発メニュー 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I02",
+        "phase": "implementation",
+        "screenId": "EX-01-WORLD-LIST",
+        "title": "世界一覧 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I03",
+        "phase": "implementation",
+        "screenId": "EX-01-WORLD-DETAIL",
+        "title": "世界詳細 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I04",
+        "phase": "implementation",
+        "screenId": "EX-01-WORLD-EDIT",
+        "title": "世界編集 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I05",
+        "phase": "implementation",
+        "screenId": "EX-01-CONTINENT-LIST",
+        "title": "大陸一覧 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I06",
+        "phase": "implementation",
+        "screenId": "EX-01-CONTINENT-DETAIL",
+        "title": "大陸詳細 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I07",
+        "phase": "implementation",
+        "screenId": "EX-01-CONTINENT-EDIT",
+        "title": "大陸編集 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I08",
+        "phase": "implementation",
+        "screenId": "EX-01-STAGE-LIST",
+        "title": "ステージ一覧 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I09",
+        "phase": "implementation",
+        "screenId": "EX-01-STAGE-DETAIL",
+        "title": "ステージ詳細 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I10",
+        "phase": "implementation",
+        "screenId": "EX-01-STAGE-EDIT",
+        "title": "ステージ編集 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I11",
+        "phase": "implementation",
+        "screenId": "EX-01-MAP2D-EDIT",
+        "title": "2D区画編集 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I12",
+        "phase": "implementation",
+        "screenId": "EX-01-MAP3D-PREVIEW",
+        "title": "3Dプレビュー 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I13",
+        "phase": "implementation",
+        "screenId": "EX-02-OBJECT-LIST",
+        "title": "オブジェクト一覧 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I14",
+        "phase": "implementation",
+        "screenId": "EX-02-OBJECT-DETAIL",
+        "title": "オブジェクト詳細 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I15",
+        "phase": "implementation",
+        "screenId": "EX-02-OBJECT-EDIT",
+        "title": "オブジェクト編集 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I16",
+        "phase": "implementation",
+        "screenId": "EX-02-PARTS",
+        "title": "部品構成 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I17",
+        "phase": "implementation",
+        "screenId": "EX-03-BUILDING-LIST",
+        "title": "建造物一覧 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I18",
+        "phase": "implementation",
+        "screenId": "EX-03-BUILDING-EDIT",
+        "title": "建造物編集 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I19",
+        "phase": "implementation",
+        "screenId": "EX-03-ASSY-EDIT",
+        "title": "ASSY構成編集 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I20",
+        "phase": "implementation",
+        "screenId": "EX-04-AUDIO-LIST",
+        "title": "音源一覧 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I21",
+        "phase": "implementation",
+        "screenId": "EX-04-AUDIO-DETAIL",
+        "title": "音源詳細 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I22",
+        "phase": "implementation",
+        "screenId": "EX-04-AUDIO-BIND",
+        "title": "音源紐付け 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I23",
+        "phase": "implementation",
+        "screenId": "EX-05-GENERATOR",
+        "title": "生成設定 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I24",
+        "phase": "implementation",
+        "screenId": "EX-05-JOBS",
+        "title": "生成ジョブ一覧 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I25",
+        "phase": "implementation",
+        "screenId": "EX-05-QUALITY",
+        "title": "品質検証 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I26",
+        "phase": "implementation",
+        "screenId": "EX-06-UI-LIST",
+        "title": "UI管理 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I27",
+        "phase": "implementation",
+        "screenId": "EX-07-BINDINGS-LIST",
+        "title": "割り当て管理 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-I28",
+        "phase": "implementation",
+        "screenId": "EX-08-CHARACTER-LIST",
+        "title": "キャラクター管理 専用画面実装",
+        "status": "not-started",
+        "acceptance": "独立画面・実データ接続・UIイベント・基本操作・テストを実装し動作確認"
+      },
+      {
+        "id": "SCR-V01",
+        "phase": "verification",
+        "title": "28画面の独立URL・メニュー遷移結合試験",
+        "status": "not-started",
+        "acceptance": "実行結果・CI実行ID・コミットSHAを記録し合格判定"
+      },
+      {
+        "id": "SCR-V02",
+        "phase": "verification",
+        "title": "実マスタ/CRUD/参照保護・保存復元試験",
+        "status": "not-started",
+        "acceptance": "実行結果・CI実行ID・コミットSHAを記録し合格判定"
+      },
+      {
+        "id": "SCR-V03",
+        "phase": "verification",
+        "title": "2D保存→3D反映と人物・音源連携試験",
+        "status": "not-started",
+        "acceptance": "実行結果・CI実行ID・コミットSHAを記録し合格判定"
+      },
+      {
+        "id": "SCR-V04",
+        "phase": "verification",
+        "title": "Android実機相当・操作性・性能検証",
+        "status": "not-started",
+        "acceptance": "実行結果・CI実行ID・コミットSHAを記録し合格判定"
+      },
+      {
+        "id": "SCR-V05",
+        "phase": "verification",
+        "title": "全画面の自動回帰・CI成功確認",
+        "status": "not-started",
+        "acceptance": "実行結果・CI実行ID・コミットSHAを記録し合格判定"
+      },
+      {
+        "id": "SCR-V06",
+        "phase": "verification",
+        "title": "外部/内部設計台帳・SHA・受入証跡更新",
+        "status": "not-started",
+        "acceptance": "実行結果・CI実行ID・コミットSHAを記録し合格判定"
+      }
+    ]
   }
 }
