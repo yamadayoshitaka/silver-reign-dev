@@ -70,3 +70,23 @@ test('guardrail LOD switches at exact near/mid boundaries without dropping or du
  assert.throws(()=>validateRegisteredRailLodBounds({near:{...far,spanX:3},mid:far,far},policy),/登録LOD外形差不正/);
  assert.throws(()=>partitionRegisteredRailLods([{x:NaN,z:0}],{x:0,z:0},policy),/LOD配置座標不正/);
 });
+
+test('registered vegetation instances reuse one recipe per master and preserve exact saved placement identity',()=>{
+ const s=store(),revision=s.latestMap('continent',catalog.continentId);
+ const p=planRegisteredDev2Scene({store:s,catalog,revision});
+ const a=generateDetailInstances(p),b=generateDetailInstances(p);
+ assert.deepEqual(a,b);
+ assert.equal([...a.entries.values()].reduce((sum,v)=>sum+v.instances.length,0),a.count);
+ const identities=new Set();
+ for(const [masterId,{recipe,instances}] of a.entries){
+  assert.ok(recipe&&instances.length>0);
+  for(const instance of instances){
+   assert.equal(instance.masterId,masterId);
+   assert.ok(instance.baseInstanceId&&instance.placementId);
+   const key=JSON.stringify([instance.placementId,instance.childIndex]);
+   assert.equal(identities.has(key),false,'duplicate saved vegetation child');
+   identities.add(key);
+  }
+ }
+ assert.equal(identities.size,a.count);
+});
