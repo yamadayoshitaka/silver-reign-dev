@@ -216,3 +216,22 @@ test('BGM matrix: inheritance, explicit stage, same track and night condition do
  audio.dispose();
  assert.ok(players.every(x=>x.paused));
 });
+
+test('user gesture playback success and pinned source effect references survive stage transitions',async()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ const made=[];
+ const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/dev/',audioFactory:()=>{
+  const a={playCount:0,play(){this.playCount++;return Promise.resolve()},pause(){},load(){},addEventListener(){}};made.push(a);return a;
+ }});
+ assert.equal(audio.getState().unlocked,false);
+ assert.equal(await audio.emit('ACT-DEV2-walk','footstep'),null);
+ assert.equal(await audio.start(),true);
+ assert.equal(audio.getState().unlocked,true);
+ assert.equal(audio.getState().current,sourceBindings.continent.bgmId);
+ assert.equal(await audio.emit('ACT-DEV2-slash_down','start'),'kenney_rpg_knifeSlice');
+ assert.equal(made[1].loop,false);
+ assert.equal(await audio.start('ERINDOR_COAST',{timeOfDay:'night'}),true);
+ assert.equal(audio.getState().current,'BGM_COAST');
+ assert.ok(made.every(a=>a.playCount===1));
+ audio.dispose();
+});
