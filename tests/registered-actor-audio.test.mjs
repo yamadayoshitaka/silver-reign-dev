@@ -113,3 +113,23 @@ test('pinned walk, run and landing events resolve to distinct verified OGG binar
  assert.equal(catalog.effect('ACT-DEV2-land','footstep'),null);
  assert.equal(catalog.effect('ACT-DEV2-swim','start'),null);
 });
+
+test('stale rejected BGM play after stage switch cannot interrupt the new track',async()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ const made=[];let rejectOld;
+ const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/dev/',audioFactory:()=>{
+  const a={src:'',pause(){},removeAttribute(){},load(){},play(){
+   if(made.length===1)return new Promise((_,reject)=>{rejectOld=reject});
+   return Promise.resolve();
+  }};
+  made.push(a);return a;
+ }});
+ const old=audio.start();
+ assert.equal(await audio.start('ERINDOR_SNOW'),true);
+ assert.equal(audio.getState().current,'BGM_SNOW');
+ rejectOld(Error('obsolete playback aborted'));
+ assert.equal(await old,false);
+ assert.equal(audio.getState().current,'BGM_SNOW');
+ assert.equal(audio.getState().unlocked,true);
+ audio.dispose();
+});
