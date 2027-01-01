@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "8762cd4cf6134a84dc0cb33b81b4c6e1db94073c",
-      "contentLength": 9413,
+      "blobSha": "85a3c9f92662032964525350fe047fe58fb1f67a",
+      "contentLength": 10311,
       "verifiedBy": "exact Git blob hash"
     },
     {
@@ -15719,7 +15719,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 7,
+      "version": 8,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15773,11 +15773,18 @@
           "previousBlobSha": "c51d27bf69bdd6fa01a345988f2b784367080d55",
           "blobSha": "8762cd4cf6134a84dc0cb33b81b4c6e1db94073c",
           "note": "S03 cancellation design; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "8762cd4cf6134a84dc0cb33b81b4c6e1db94073c",
+          "blobSha": "85a3c9f92662032964525350fe047fe58fb1f67a",
+          "note": "Parallel S04 and audio S01 audit; CI pending"
         }
       ],
-      "blobSha": "8762cd4cf6134a84dc0cb33b81b4c6e1db94073c",
+      "blobSha": "85a3c9f92662032964525350fe047fe58fb1f67a",
       "contentMetadata": {
-        "contentLength": 9413
+        "contentLength": 10311
       }
     },
     {
