@@ -46,6 +46,7 @@ try{
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.motionId==='MOT-P245-DEV-IDLE',{},{timeout:30000});
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.rendererMetricsIdle,{},{timeout:30000});
  const idleMetrics=JSON.parse((await get()).rendererMetricsIdle);
+ assert.ok(idleMetrics.frameTimeMs>0&&idleMetrics.frameSampleCount>0,'initial WebGL sample must represent elapsed rendering frames');
  assert.ok(idleMetrics.triangles>0&&idleMetrics.drawCalls>0);
  // Compare only real WebGL snapshots at the same stationary actor/camera and detail epoch.
  const stationary=await box.evaluate(async container=>{

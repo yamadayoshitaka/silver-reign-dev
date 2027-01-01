@@ -22,7 +22,9 @@ function viewport(THREE,OrbitControls,container,{pixelRatio=1.5,background='#b8c
    const phase=action.includes('slash')||motion.toLowerCase().includes('attack')?'attack':container.dataset.actorMoving==='true'?'walk':'idle';
    const key='rendererMetrics'+phase[0].toUpperCase()+phase.slice(1);
    const now=performance.now();
-   if(now-lastSample>=500||phase!==lastPhase){
+   // Do not publish a zero-duration initial sample when the Three.Clock first starts.
+   // Require a real positive frame window; preserve the last valid snapshot otherwise.
+   if((now-lastSample>=500||phase!==lastPhase)&&frameCount>0&&frameElapsedMs>0){
     const snapshot={revisionId:container.dataset.revisionId,phase,cameraKey:[camera.position.toArray().map(v=>v.toFixed(4)).join(','),camera.quaternion.toArray().map(v=>v.toFixed(5)).join(',')].join('|'),qualitySignature:[renderer.getPixelRatio(),renderer.getSize(new THREE.Vector2()).toArray().join('x'),renderer.outputColorSpace,renderer.toneMapping].join('|'),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,frameTimeMs:frameElapsedMs/frameCount,frameSampleCount:frameCount,geometryCount:renderer.info.memory.geometries,textureCount:renderer.info.memory.textures,resources:estimateSceneResources(scene),detailRegionSerial:Number(container.dataset.detailRegionSerial??0),source:'actual-three-renderer-info'};
     container.dataset[key]=JSON.stringify(snapshot);lastPhase=phase;lastSample=now;frameElapsedMs=0;frameCount=0;
    }

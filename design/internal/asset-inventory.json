@@ -2792,8 +2792,8 @@
         "src/viewer/dev2-environment-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs"
       ],
-      "blobSha": "0e01b35ee90756d1d4901607b921c2795bc2c653",
-      "contentLength": 26858,
+      "blobSha": "2fb9adb8efbda2b521f99fec0f888cba258f929d",
+      "contentLength": 27067,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3152,8 +3152,8 @@
         "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
         "tests/registered-gameplay-hud-browser.mjs"
       ],
-      "blobSha": "6f81599acd36d49c5b1f7b26144a0c3eaa78e0cd",
-      "contentLength": 15166,
+      "blobSha": "9adf5d0e3b2445aee5156708f4153dc61f27d18d",
+      "contentLength": 15300,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -16661,7 +16661,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-dev2-three.mjs",
       "exists": true,
-      "version": 8,
+      "version": 9,
       "dependencies": [
         {
           "targetId": "FILE-262",
@@ -16753,11 +16753,18 @@
           "previousBlobSha": "4170968feed5e97e1bbd6a8a17e4ab13ba9db899",
           "blobSha": "0756bb49a09c0134bbdb8e5f32c359f20102ecd6",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "0e01b35ee90756d1d4901607b921c2795bc2c653",
+          "blobSha": "2fb9adb8efbda2b521f99fec0f888cba258f929d",
+          "note": "Prevent initial zero-duration real WebGL snapshot and verify actual positive sample"
         }
       ],
-      "blobSha": "0e01b35ee90756d1d4901607b921c2795bc2c653",
+      "blobSha": "2fb9adb8efbda2b521f99fec0f888cba258f929d",
       "contentMetadata": {
-        "contentLength": 26858
+        "contentLength": 27067
       }
     },
     {
@@ -19195,7 +19202,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-gameplay-browser.e2e.mjs",
       "exists": true,
-      "version": 7,
+      "version": 8,
       "dependencies": [
         {
           "targetId": "FILE-299",
@@ -19260,11 +19267,18 @@
           "previousBlobSha": "fe28ff41f2ee79aa8d23beb21520ee183d5bfccb",
           "blobSha": "15074324ec3c98a992bf7b9420684c3bd80041d6",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "6f81599acd36d49c5b1f7b26144a0c3eaa78e0cd",
+          "blobSha": "9adf5d0e3b2445aee5156708f4153dc61f27d18d",
+          "note": "Prevent initial zero-duration real WebGL snapshot and verify actual positive sample"
         }
       ],
-      "blobSha": "6f81599acd36d49c5b1f7b26144a0c3eaa78e0cd",
+      "blobSha": "9adf5d0e3b2445aee5156708f4153dc61f27d18d",
       "contentMetadata": {
-        "contentLength": 15166
+        "contentLength": 15300
       }
     },
     {
