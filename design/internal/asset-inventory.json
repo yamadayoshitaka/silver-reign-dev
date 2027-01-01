@@ -2792,8 +2792,8 @@
         "src/viewer/dev2-environment-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs"
       ],
-      "blobSha": "97883f45a959ce0645b1a8067ed6f1ae87ec0be5",
-      "contentLength": 25379,
+      "blobSha": "f117c1431e97dd7dc1337590fec9333f560432ee",
+      "contentLength": 25526,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2806,8 +2806,8 @@
         "data/migration/dev2-erindor/runtime-asset-manifest.json",
         "mock30/runtime.mjs"
       ],
-      "blobSha": "7deda2de6ea6971505aee1245e58dc176426e292",
-      "contentLength": 10425,
+      "blobSha": "f59d718b54597a1f798ebac875118469f7dbabc6",
+      "contentLength": 10671,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -16755,9 +16755,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "97883f45a959ce0645b1a8067ed6f1ae87ec0be5",
+      "blobSha": "f117c1431e97dd7dc1337590fec9333f560432ee",
       "contentMetadata": {
-        "contentLength": 25379
+        "contentLength": 25526
       }
     },
     {
@@ -16814,9 +16814,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "7deda2de6ea6971505aee1245e58dc176426e292",
+      "blobSha": "f59d718b54597a1f798ebac875118469f7dbabc6",
       "contentMetadata": {
-        "contentLength": 10425
+        "contentLength": 10671
       }
     },
     {
