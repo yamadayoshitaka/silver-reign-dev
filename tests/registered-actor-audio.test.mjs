@@ -108,7 +108,7 @@ test('pinned walk, run and landing events resolve to distinct verified OGG binar
   assert.equal(effect.sourceRegistry.redistributionAllowed,true);
   const bytes=fs.readFileSync(new URL('../'+effect.path,import.meta.url));
   assert.equal(bytes.length,effect.bytes);
-  assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\\0').update(bytes).digest('hex'),effect.sourceBlobSha);
+  assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),effect.sourceBlobSha);
  }
  assert.equal(catalog.effect('ACT-DEV2-land','footstep'),null);
  assert.equal(catalog.effect('ACT-DEV2-swim','start'),null);
