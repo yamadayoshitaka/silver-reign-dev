@@ -2116,6 +2116,19 @@
       "blobSha": "f66d6ac7d892bdd15ed5bc87df814fb36f53663d",
       "contentLength": 3609,
       "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "tests/p245-docking-source-inspection.test.mjs",
+      "exists": true,
+      "kind": "test",
+      "references": [
+        "data/migration/dev2-character-audio/source-manifest.json",
+        "assets/migration/dev2-character-audio/commander-female_P245_ACTION_REVIEW.glb",
+        "assets/migration/dev2-character-audio/dev2-inspection-body.glb"
+      ],
+      "blobSha": "a4614fc71c26e8cff4a4fdb41323f9bdc5a25cf1",
+      "contentLength": 2488,
+      "verifiedBy": "local exact Git blob hash"
     }
   ],
   "notVerified": [
@@ -5721,6 +5734,11 @@
           "targetId": "FILE-188",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-200",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -8628,6 +8646,11 @@
           "targetId": "FILE-089",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-200",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -8679,6 +8702,11 @@
         },
         {
           "targetId": "FILE-137",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-200",
           "relation": "referenced-by-file",
           "required": true
         }
@@ -11432,6 +11460,50 @@
       },
       "ciRunId": null,
       "testResult": "local-source-tests-pass; remote CI pending"
+    },
+    {
+      "assetId": "FILE-200",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/p245-docking-source-inspection.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-089",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-135",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-136",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [],
+      "externalDesignIds": [
+        "EX-08-CHARACTER-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "a4614fc71c26e8cff4a4fdb41323f9bdc5a25cf1",
+          "note": "Exact head/body GLB node and joint diagnostic, no generation"
+        }
+      ],
+      "blobSha": "a4614fc71c26e8cff4a4fdb41323f9bdc5a25cf1",
+      "contentMetadata": {
+        "contentLength": 2488
+      },
+      "ciRunId": null,
+      "testResult": "remote binary test pending"
     }
   ]
 }
