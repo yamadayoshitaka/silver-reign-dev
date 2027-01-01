@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {loadRegisteredDev2Catalog} from '../src/core/load-dev2-registered-catalog.mjs';
 import {createMockStore} from '../mock30/runtime.mjs';
-import {planRegisteredDev2Scene,generateDetailInstances,partitionRegisteredRailLods,validateRegisteredRailLodBounds} from '../src/core/registered-dev2-scene-plan.mjs';
+import {planRegisteredDev2Scene,generateDetailInstances,partitionRegisteredRailLods,validateRegisteredRailLodBounds,releaseRegisteredDetailRegion} from '../src/core/registered-dev2-scene-plan.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(read(p));
 const catalog=await loadRegisteredDev2Catalog(json),master=json('design/internal/mock30-component-master.json'),schema=json('schemas/mock30-registry.schema.json');
 const store=()=>createMockStore(master,schema,Object.fromEntries(Object.keys(master.records).map(k=>[k,catalog.data[k]||[]])));
@@ -89,4 +89,28 @@ test('registered vegetation instances reuse one recipe per master and preserve e
   }
  }
  assert.equal(identities.size,a.count);
+});
+
+test('detail region swaps dispose each instance buffer exactly once and retain shared GLB assets',()=>{
+ let instanceDisposals=0,geometryDisposals=0,materialDisposals=0;
+ const geometry={dispose(){geometryDisposals++}},material={dispose(){materialDisposals++}};
+ const node=(isInstancedMesh=false)=>({
+  isInstancedMesh,geometry,material,children:[],parent:null,
+  removeFromParent(){if(this.parent){const a=this.parent.children;a.splice(a.indexOf(this),1);this.parent=null}},
+  dispose(){instanceDisposals++}
+ });
+ const root=node(),nested=node(),a=node(true),b=node(true);
+ root.children.push(a,nested);a.parent=root;nested.parent=root;
+ nested.children.push(b);b.parent=nested;
+ const region={group:root,railLodBatches:[{rows:[1]}]};
+ assert.deepEqual(releaseRegisteredDetailRegion(region),{releasedInstances:2});
+ assert.equal(root.children.length,0);
+ assert.equal(nested.children.length,0);
+ assert.equal(region.railLodBatches.length,0);
+ assert.equal(instanceDisposals,2);
+ assert.equal(geometryDisposals,0);
+ assert.equal(materialDisposals,0);
+ assert.deepEqual(releaseRegisteredDetailRegion(region),{releasedInstances:0});
+ assert.equal(instanceDisposals,2);
+ assert.throws(()=>releaseRegisteredDetailRegion({}),/Invalid registered detail region/);
 });
