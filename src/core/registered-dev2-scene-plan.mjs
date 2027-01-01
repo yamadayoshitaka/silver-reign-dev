@@ -34,10 +34,13 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
   if(def.kind==='road-network'){
    need(p.layer===3&&Array.isArray(d.centerline)&&d.centerline.length>=2&&d.centerline.every(point)&&d.widthM>0&&d.guardrailPitchM>0,'街道定義不正');
    const rail=object(d.guardrailAssetId);need(o.parts?.includes(rail.objectId)&&rail.geometryRef,'街道ASSY参照不正');
+   const railDefinition=parse(rail),levels=['near','mid','far'];
+   need(Array.isArray(rail.lodAssetIds)&&rail.lodAssetIds.length===3&&new Set(rail.lodAssetIds).size===3&&rail.lodAssetIds[2]===rail.geometryRef,'街道LOD参照不足: '+rail.objectId);
+   const railLods=levels.map((level,i)=>{const a=asset(rail.lodAssetIds[i]),source=railDefinition.lodModels?.[level];need(typeof source==='string'&&a.path.endsWith('/'+source.replace(/^dev2-modules\/objects\//,''))&&a.path.endsWith('.glb'),'街道LOD実体不正: '+rail.objectId+'/'+level);return {level,assetId:a.assetId,path:a.path}});
    const origin=d.centerline[0],dx=p.position[0]-origin.x,dz=p.position[2]-origin.z;
    const line=d.centerline.map(v=>({x:v.x+dx,z:v.z+dz}));
    need(line.every(v=>cells.has(Math.min(geometry.columns-1,Math.floor(v.x/size))+','+Math.min(geometry.rows-1,Math.floor(v.z/size)))),'街道の接続ベースなし');
-   roads.push({id:p.instanceId,centerline:line,width:d.widthM,pitch:d.guardrailPitchM,material:material(o.materialMasterId),railPath:asset(rail.geometryRef).path,railMasterId:rail.objectId,railDefinition:parse(rail),railPitch:parse(rail).designPitchM});continue;
+   roads.push({id:p.instanceId,centerline:line,width:d.widthM,pitch:d.guardrailPitchM,material:material(o.materialMasterId),railPath:railLods[2].path,railLods,railMasterId:rail.objectId,railDefinition,railPitch:railDefinition.designPitchM});continue;
   }
   const k=key(p);need(cells.has(k),'配置先ベースなし '+p.instanceId);
   if(p.layer===2){
@@ -60,6 +63,7 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
  }
  const center=focus??catalog.imported.spawn;need(point(center),'カメラ位置不正');
  need(Number.isFinite(catalog.renderPolicy?.detailRadiusMeters)&&catalog.renderPolicy.detailRadiusMeters>0&&Number.isInteger(catalog.renderPolicy?.maxVegetationInstances)&&catalog.renderPolicy.maxVegetationInstances>0,'詳細描画の半径・配置上限不正');
+ validateRegisteredRailLodPolicy(catalog.renderPolicy.guardrailLod);
  const sample=(x,z)=>sampleTerrainHeight(collider,x,z);
  return {revisionId:revision.revisionId,cells:[...cells.values()],surfaces,vegetation,roads,materialIds:[...materials.keys()],geometry,collider,seaLevel:catalog.imported.seaLevelMeters,focus:{x:center.x,z:center.z,y:sample(center.x,center.z)},policy:catalog.renderPolicy,
   counts:{bases:cells.size,surfaces:surfaces.size,layer3:layers.filter(p=>p.layer===3).length-roads.length,roads:roads.length,registered:layers.length}};
@@ -177,4 +181,26 @@ export function createRegisteredDetailStream({plan,initial,prepare,swap,release,
   return active.colliderIndex;
  }
  return {authorize,whenPrepared:()=>pending??Promise.resolve(),getState:()=>({activeFocus:{...active.focus},lastMove:{...lastMove},ready:!!ready,pending:!!pending,serial}),dispose(){if(closed)return;closed=true;dropReady();release(active)}};
+}
+
+export function validateRegisteredRailLodPolicy(policy){
+ need(policy?.status==='test-only'&&Number.isFinite(policy.nearDistanceMeters)&&policy.nearDistanceMeters>0&&Number.isFinite(policy.midDistanceMeters)&&policy.midDistanceMeters>policy.nearDistanceMeters&&Number.isFinite(policy.maxBoundsDeltaMeters)&&policy.maxBoundsDeltaMeters>=0,'登録LOD距離・許容外形不正');
+ return policy;
+}
+/** Exactly one visual level per saved rail row; colliders still use its canonical far geometry. */
+export function partitionRegisteredRailLods(rows,camera,policy){
+ validateRegisteredRailLodPolicy(policy);need(point(camera)&&Array.isArray(rows),'LODカメラ・配置不正');
+ const groups={near:[],mid:[],far:[]};
+ const near=policy.nearDistanceMeters**2,mid=policy.midDistanceMeters**2;
+ for(const r of rows){need(point(r),'LOD配置座標不正');const d=(r.x-camera.x)**2+(r.z-camera.z)**2;groups[d<near?'near':d<mid?'mid':'far'].push(r)}
+ return groups;
+}
+/** Measurements are actual transformed GLB bounds, not source metadata alone. */
+export function validateRegisteredRailLodBounds(byLevel,policy){
+ validateRegisteredRailLodPolicy(policy);const axes=['spanX','spanY','spanZ'];
+ const canonical=byLevel?.far;
+ for(const level of ['near','mid','far'])for(const axis of axes){
+  const n=byLevel?.[level]?.[axis];need(Number.isFinite(n)&&n>0&&Number.isFinite(canonical?.[axis])&&Math.abs(n-canonical[axis])<=policy.maxBoundsDeltaMeters,'登録LOD外形差不正: '+level+'/'+axis);
+ }
+ return canonical;
 }

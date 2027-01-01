@@ -284,6 +284,20 @@
       "bytes": 418900,
       "localPath": "assets/migration/dev2-erindor/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/far.glb",
       "sha256": "0d647de1be6740e24b79e38f10a8936c88aedfbb2ab726427c447a44c3806452"
+    },
+    {
+      "sourcePath": "dev2/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/mid.glb",
+      "blobSha": "0f81251afd27e2c1b1fc094370c98aacd65bd3e2",
+      "bytes": 1555708,
+      "localPath": "assets/migration/dev2-erindor/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/mid.glb",
+      "sha256": "3d02dec825cb61f0db3171f4388d2bac26a38287b90a2cb9c2b864107e5944f3"
+    },
+    {
+      "sourcePath": "dev2/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb",
+      "blobSha": "d7b03f6ef7e85b084898fd1384e1f520cfbb6ad6",
+      "bytes": 4574008,
+      "localPath": "assets/migration/dev2-erindor/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb",
+      "sha256": "e123d4c9db6728c1e0ff2efdf33175c9235790553f24a2f9b0f501bc76a5b525"
     }
   ]
 }

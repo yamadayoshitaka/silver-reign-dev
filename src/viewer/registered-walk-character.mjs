@@ -304,6 +304,7 @@ export async function loadRegisteredWalkCharacter({
       playClip,
       stopClip,
       getActiveMotionSource(){return externalActionRuntime?extraClips.get(externalClip)?.source??null:'embedded-glb';},
+      getActiveMotionPoseSignature(){const row=extraClips.get(externalClip);return row?.pose.length?signatureForBones(row.pose):null;},
       getBonePoseSignature(){const row=extraClips.get(externalClip);return row&&row.master.id===characterMaster.fastMotionId?signatureForBones(row.pose):null;},
       getGroundCorrectionM(){return groundCorrectionM;},
       getGroundPoseReport(){return groundReport?{...groundReport}:null;},

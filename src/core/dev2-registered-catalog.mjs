@@ -39,8 +39,10 @@ export function buildRegisteredDev2Catalog(input){
   else if(a.assetType==='composite_assy'&&a.compositeDefinition&&files.has(sourceRel(a.compositeDefinition))){
    obj.definitionAssetId=files.get(sourceRel(a.compositeDefinition)).id;obj.renderStatus='test-ready';
   }else if(a.placementRole==='road_guardrail'){
-   const f=files.get(sourceRel(a.lodModels?.far??a.candidateModel));
-   if(f){obj.geometryRef=f.id;obj.renderStatus='test-ready'}
+   const lods=['near','mid','far'].map(level=>typeof a.lodModels?.[level]==='string'?files.get(sourceRel(a.lodModels[level])):undefined);
+   if(a.placementReady&&(a.temporaryApproval||a.approved)&&lods.every(f=>f?.localPath.endsWith('.glb'))&&new Set(lods.map(f=>f.id)).size===3){
+    obj.lodAssetIds=lods.map(f=>f.id);obj.geometryRef=lods[2].id;obj.renderStatus='test-ready';
+   }
   }
  }
  // Material physics metadata is registered separately, without inventing mass/density conversions.

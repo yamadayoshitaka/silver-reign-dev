@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 46,
+  "completedChildren": 49,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -4054,8 +4054,26 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "db1a096f9e36ec88ee71a7130b01afacbac0a863",
+          "changedFiles": [
+            "src/viewer/registered-dev2-three.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53162265045,
+          "ciCommit": "db1a096f9e36ec88ee71a7130b01afacbac0a863",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Actual registered gameplay WebGL day/night/storm captures with three SHA256 hashes, star/moon and precipitation transitions, lighting/fog measurements, Core 53162264993 and P245 53162265045 success. Review artifact 18411265798."
+        }
+      ],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
       ]
@@ -4100,8 +4118,26 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "db1a096f9e36ec88ee71a7130b01afacbac0a863",
+          "changedFiles": [
+            "src/viewer/registered-dev2-three.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53162265045,
+          "ciCommit": "db1a096f9e36ec88ee71a7130b01afacbac0a863",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Actual registered gameplay WebGL day/night/storm captures with three SHA256 hashes, star/moon and precipitation transitions, lighting/fog measurements, Core 53162264993 and P245 53162265045 success. Review artifact 18411265798."
+        }
+      ],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
       ]
@@ -6353,8 +6389,25 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "db1a096f9e36ec88ee71a7130b01afacbac0a863",
+          "changedFiles": [
+            "tests/p245-dev-viewer.e2e.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53162265045,
+          "ciCommit": "db1a096f9e36ec88ee71a7130b01afacbac0a863",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Actual merged GLB front, side, rear and attack captures four unique SHA256 hashes; neck drift 3.81639e-17m; review collection only, no visual approval. Review artifact 18411265798."
+        }
+      ],
       "externalDesignIds": [
         "EX-13-QUALITY-TEST-STUDIO",
         "EX-23-RELEASE-MANAGEMENT",

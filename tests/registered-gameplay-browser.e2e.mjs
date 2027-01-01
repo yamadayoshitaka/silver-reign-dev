@@ -23,6 +23,11 @@ try{
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.rendererMetricsIdle,{},{timeout:30000});
  const idleMetrics=JSON.parse((await get()).rendererMetricsIdle);
  assert.ok(idleMetrics.triangles>0&&idleMetrics.drawCalls>0);
+ const railLod=JSON.parse((await get()).railLodCounts);
+ assert.equal(railLod.near+railLod.mid+railLod.far,+(await get()).railInstances);
+ assert.ok(railLod.near+railLod.mid+railLod.far>0);
+ console.log('REGISTERED_RAIL_LOD_REAL_PASS',JSON.stringify(railLod));
+
  // Actual gameplay scene, same camera and terrain: exercise registered environment presets.
  const environmentFrames=[];
  for(const preset of [{name:'day',hour:12,weather:'clear'},{name:'night',hour:2,weather:'clear'},{name:'storm',hour:12,weather:'storm'}]){

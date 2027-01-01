@@ -11,8 +11,8 @@
     "successful Actions run ID and commit",
     "design/inventory synchronized"
   ],
-  "completedWorkItems": 27,
-  "completedQualityChecks": 113,
+  "completedWorkItems": 28,
+  "completedQualityChecks": 114,
   "qualityTotal": 150,
   "workTotal": 45,
   "phases": [
@@ -607,8 +607,16 @@
         "NEWDEV-Q108",
         "NEWDEV-Q109"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "db1a096f9e36ec88ee71a7130b01afacbac0a863",
+          "runId": "53162265045",
+          "result": "success",
+          "scope": "All environment child gates complete; real WebGL day/night/storm screenshots, lighting, stars, moon, precipitation and fog; Core 53162264993 passed",
+          "designPath": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+        }
+      ]
     },
     {
       "id": "NEWDEV-030",
@@ -2350,8 +2358,16 @@
       "id": "NEWDEV-Q106",
       "workId": "NEWDEV-029",
       "acceptance": "星雲",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "db1a096f9e36ec88ee71a7130b01afacbac0a863",
+          "runId": "53162265045",
+          "result": "success",
+          "scope": "All environment child gates complete; real WebGL day/night/storm screenshots, lighting, stars, moon, precipitation and fog; Core 53162264993 passed",
+          "designPath": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q107",

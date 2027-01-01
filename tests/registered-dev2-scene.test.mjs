@@ -10,7 +10,7 @@ const catalog=await loadRegisteredDev2Catalog(json),master=json('design/internal
 const store=()=>createMockStore(master,schema,Object.fromEntries(Object.keys(master.records).map(k=>[k,catalog.data[k]||[]])));
 test('DEV2 exact copies, test-only IDs and reference integrity',()=>{
  const manifest=json('data/migration/dev2-erindor/runtime-asset-manifest.json');
- assert.equal(manifest.files.length,40);
+ assert.equal(manifest.files.length,42);
  for(const f of manifest.files){const b=read(f.localPath);assert.equal(b.length,f.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),f.sha256);assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),f.blobSha)}
  const s=store();for(const k of Object.keys(master.records))for(const r of s.list(k))assert.equal(s.validate(k,r),true);
  assert.equal(s.list('object').length,36);assert.equal(s.list('stage').length,86);assert.equal(s.list('placement').length,4724);
@@ -20,6 +20,16 @@ test('DEV2 exact copies, test-only IDs and reference integrity',()=>{
 test('saved revision resolves only registered assets, near detail is deterministic',()=>{
  const s=store(),revision=s.latestMap('continent',catalog.continentId),p=planRegisteredDev2Scene({store:s,catalog,revision});
  assert.deepEqual(p.counts,{bases:800,surfaces:800,layer3:3019,roads:105,registered:4724});
+ const rail=s.find('object','FIELD_GUARDRAIL_HEWN_MODULAR_V2');
+ assert.equal(rail.lodAssetIds.length,3);assert.equal(rail.geometryRef,rail.lodAssetIds[2]);
+ assert.deepEqual(p.roads[0].railLods.map(v=>v.assetId),rail.lodAssetIds);
+ for(const id of rail.lodAssetIds){assert.ok(s.impacts('asset',id).some(dep=>dep.id===rail.objectId));assert.throws(()=>s.remove('asset',id,s.find('asset',id).version,true),/参照中/);}
+ const brokenRail=structuredClone(rail);brokenRail.lodAssetIds=rail.lodAssetIds.slice(1);
+ assert.throws(()=>s.validate('object',brokenRail),/配列不正/);
+ const wrongRail=structuredClone(rail);wrongRail.lodAssetIds=[rail.lodAssetIds[1],rail.lodAssetIds[0],rail.lodAssetIds[2]];
+ s.save('object',wrongRail,rail.version);
+ assert.throws(()=>planRegisteredDev2Scene({store:s,catalog,revision}),/LOD実体不正/);
+ s.save('object',rail,s.find('object',rail.objectId).version);
  const d=generateDetailInstances(p);assert.ok(d.count>0&&d.count<=p.policy.maxVegetationInstances);assert.deepEqual(d,generateDetailInstances(p));
  const modified=structuredClone(revision);modified.snapshot[0].masterId='UNREGISTERED';assert.throws(()=>planRegisteredDev2Scene({store:s,catalog,revision:modified}),/未保存/);
  const v=s.list('placement').find(r=>r.layer===3&&r.masterId!==p.roads[0].id&&JSON.parse(r.conditions).countCandidates);const old=v.conditions;

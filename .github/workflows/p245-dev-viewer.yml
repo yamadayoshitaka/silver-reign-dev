@@ -5,6 +5,10 @@ on:
     paths:
       - '.github/workflows/p245-dev-viewer.yml'
       - 'scripts/optimize-p245-dev.mjs'
+      - 'scripts/bake-p245-physics-clips.mjs'
+      - 'scripts/stage-p245-physics-registration.mjs'
+      - 'tests/p245-fall-browser.mjs'
+      - 'tests/p245-physics-bake.test.mjs'
       - 'scripts/build-p245-docking-candidate.py'
       - 'scripts/sync-dev-inventory.mjs'
       - 'design/character-management-registry.json'
@@ -87,6 +91,26 @@ jobs:
           test "$(wc -c < "$model")" -lt 95000000
           gzip -n -6 -c "$model" > candidate-inspection/P245_SWORDSWOMAN_MERGED.glb.gz
           test "$(wc -c < candidate-inspection/P245_SWORDSWOMAN_MERGED.glb.gz)" -lt 25000000
+      - name: Bake and stage real registered physics animation candidates
+        id: physics
+        run: |
+          set -euo pipefail
+          model=assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb
+          node scripts/bake-p245-physics-clips.mjs "$model" candidate-inspection/physics-bake.json
+          node scripts/stage-p245-physics-registration.mjs
+          python3 - <<'PY_BAKE'
+          import json
+          from pathlib import Path
+          p=Path('candidate-inspection/optimization.json');r=json.loads(p.read_text())
+          bake=json.load(open('candidate-inspection/physics-bake.json'));r['outputBytes']=bake['bytes'];r['clips']+=bake['added']
+          p.write_text(json.dumps(r,indent=2)+'\n')
+          PY_BAKE
+          test "$(wc -c < "$model")" -lt 95000000
+          gzip -n -6 -c "$model" > candidate-inspection/P245_SWORDSWOMAN_MERGED.glb.gz
+          test "$(wc -c < candidate-inspection/P245_SWORDSWOMAN_MERGED.glb.gz)" -lt 25000000
+          changed=false
+          if ! git diff --quiet -- "$model" design/p245-dev-viewer-character.json design/character-management-registry.json design/registered-motion-reference-audit.json; then changed=true; fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
       - run: npx playwright install --with-deps chromium
       - name: Real GLB rendering, skeletal motion and walk, development entrypoint
         run: |
@@ -94,8 +118,8 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           node tests/p245-dev-viewer.e2e.mjs
-      - name: Persist only validated development asset on target branch
-        if: github.ref == 'refs/heads/dev-walk3d' && steps.existing.outputs.reuse != 'true'
+      - name: Prepare exact generated asset inventory for integrated validation
+        if: steps.existing.outputs.reuse != 'true' || steps.physics.outputs.changed == 'true'
         run: |
           set -euo pipefail
           model=assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb
@@ -104,21 +128,11 @@ jobs:
           import hashlib,json,os,sys
           from pathlib import Path
           model,report=map(Path,sys.argv[1:])
-          result={'schemaVersion':1,'characterId':'CHAR-P245-DOCKED-DEV','assetId':'ASSET-P245-DOCKED-DEV','assetPath':str(model),'modelSha256':hashlib.sha256(model.read_bytes()).hexdigest(),'bytes':model.stat().st_size,'sourceCommit':os.environ['GITHUB_SHA'],'runId':os.environ['GITHUB_RUN_ID'],'qualityStatus':'browser-verified-test-only','formalPlacementAllowed':False,'seam':json.load(open('candidate-inspection/blender-neck-report.json')),'optimization':json.load(open('candidate-inspection/optimization.json')),'manualPending':['visual seam','visual animation deformation','rights review','physical Pixel 8a performance']}
+          result={'schemaVersion':1,'characterId':'CHAR-P245-DOCKED-DEV','assetId':'ASSET-P245-DOCKED-DEV','assetPath':str(model),'modelSha256':hashlib.sha256(model.read_bytes()).hexdigest(),'bytes':model.stat().st_size,'sourceCommit':os.environ['GITHUB_SHA'],'runId':os.environ['GITHUB_RUN_ID'],'qualityStatus':'browser-verified-test-only','formalPlacementAllowed':False,'seam':json.load(open('candidate-inspection/blender-neck-report.json')),'optimization':json.load(open('candidate-inspection/optimization.json')),'physicsBake':json.load(open('candidate-inspection/physics-bake.json')),'manualPending':['visual seam','visual animation deformation','rights review','physical Pixel 8a performance']}
           report.write_text(json.dumps(result,indent=2)+'\n')
           PY
-          node scripts/sync-dev-inventory.mjs "$model" "$report"
+          node scripts/sync-dev-inventory.mjs "$model" "$report" design/p245-dev-viewer-character.json design/character-management-registry.json design/registered-motion-reference-audit.json
           node scripts/validate-internal-inventory.mjs
-          git add -- "$model" "$report" design/internal/asset-inventory.json
-          # Never replace concurrent edits. A normal push enforces fast-forward.
-          git fetch origin dev-walk3d
-          test "$(git rev-parse origin/dev-walk3d)" = "$GITHUB_SHA"
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Persist verified development P245 merged model"
-            git push origin HEAD:dev-walk3d
-          fi
       - name: Integrated saved-map and registered gameplay gate on actual persistent bytes
         run: |
           node scripts/validate-internal-inventory.mjs
@@ -130,12 +144,28 @@ jobs:
           trap 'kill "$server" || true' EXIT
           node tests/mock30-browser.e2e.mjs
           node tests/registered-gameplay-browser.e2e.mjs
+      - name: Persist only after all actual development browser gates pass
+        if: github.ref == 'refs/heads/dev-walk3d' && (steps.existing.outputs.reuse != 'true' || steps.physics.outputs.changed == 'true')
+        run: |
+          set -euo pipefail
+          model=assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb
+          report=data/migration/dev2-character-audio/p245-merged-build-report.json
+          git add -- "$model" "$report" design/p245-dev-viewer-character.json design/character-management-registry.json design/registered-motion-reference-audit.json design/internal/asset-inventory.json
+          # Never replace concurrent edits. A normal push enforces fast-forward.
+          git fetch origin dev-walk3d
+          test "$(git rev-parse origin/dev-walk3d)" = "$GITHUB_SHA"
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Persist browser-verified P245 model and candidate motion registration"
+            git push origin HEAD:dev-walk3d
+          fi
       - name: Package only development viewer after gates
         run: |
           mkdir -p "$RUNNER_TEMP/dev-viewer/candidate-inspection"
           cp -a prototype src vendor design data assets mock30 "$RUNNER_TEMP/dev-viewer/"
           cp index.html "$RUNNER_TEMP/dev-viewer/"
-          cp candidate-inspection/optimization.json candidate-inspection/blender-neck-report.json "$RUNNER_TEMP/dev-viewer/candidate-inspection/"
+          cp candidate-inspection/optimization.json candidate-inspection/blender-neck-report.json candidate-inspection/physics-bake.json candidate-inspection/p245-fall-pose-report.json "$RUNNER_TEMP/dev-viewer/candidate-inspection/"
           printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dev-viewer/DEV-COMMIT.txt"
       - uses: actions/upload-artifact@v4
         with:
@@ -151,6 +181,8 @@ jobs:
             registered-*.png
             candidate-inspection/optimization.json
             candidate-inspection/blender-neck-report.json
+            candidate-inspection/physics-bake.json
+            candidate-inspection/p245-fall-pose-report.json
             assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb
             candidate-inspection/P245_SWORDSWOMAN_MERGED.glb.gz
             data/migration/dev2-character-audio/p245-merged-build-report.json

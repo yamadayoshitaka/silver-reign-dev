@@ -1,6 +1,7 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {verifyP245FallBrowser} from './p245-fall-browser.mjs';
 const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try{
  const page=await browser.newPage({viewport:{width:900,height:600}});
@@ -74,6 +75,7 @@ try{
  reviewFrames.push({view:'attack',sha256:createHash('sha256').update(await page.screenshot({path:'candidate-inspection/attack.png'})).digest('hex')});
  assert.equal(new Set(reviewFrames.map(x=>x.sha256)).size,4);
  console.log('P245_NECK_REVIEW_CAPTURE_PASS',JSON.stringify(reviewFrames));
+ await verifyP245FallBrowser(page);
  await page.evaluate(async()=>{
   const {ch,renderer,profile,mountWalk3D,importDev2Erindor,json}=window.__candidate;const THREE=window.__candidate.THREE;
   ch.dispose();renderer.dispose();document.querySelector('#viewport').replaceChildren();

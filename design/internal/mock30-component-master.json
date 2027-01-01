@@ -19925,6 +19925,12 @@
           "targetMasterKind": "asset"
         },
         {
+          "fieldId": "lodAssetIds",
+          "label": "LODアセット（近・中・遠）",
+          "type": "reference-array",
+          "targetMasterKind": "asset"
+        },
+        {
           "fieldId": "materialMasterId",
           "label": "materialMasterId",
           "type": "reference",
