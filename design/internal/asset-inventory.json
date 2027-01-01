@@ -2992,8 +2992,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "a8dc3b171d962d275ef3bafb0297929f770d4ab6",
-      "contentLength": 1783,
+      "blobSha": "5458df3cfa51927542133c64b13b395ef432b923",
+      "contentLength": 1909,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3140,8 +3140,8 @@
         "src/core/terrain-locomotion.mjs",
         "data/migration/dev2-erindor/source-manifest.json"
       ],
-      "blobSha": "c6b01fcc238366484ff13af67ef888d1075f7bec",
-      "contentLength": 25097,
+      "blobSha": "8f49c807c9a78889544d90faa5291426d241692b",
+      "contentLength": 25484,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18083,7 +18083,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/terrain-dive.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [],
       "dependents": [
         {
@@ -18134,11 +18134,18 @@
           "previousBlobSha": "7a1de5626bfe36788cf0dcda02f416ce3a5f1728",
           "blobSha": "a8dc3b171d962d275ef3bafb0297929f770d4ab6",
           "note": "Paused underwater state and seabed contact regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "a8dc3b171d962d275ef3bafb0297929f770d4ab6",
+          "blobSha": "5458df3cfa51927542133c64b13b395ef432b923",
+          "note": "Prevent swimmer from launching above waterline; regression coverage"
         }
       ],
-      "blobSha": "a8dc3b171d962d275ef3bafb0297929f770d4ab6",
+      "blobSha": "5458df3cfa51927542133c64b13b395ef432b923",
       "contentMetadata": {
-        "contentLength": 1783
+        "contentLength": 1909
       }
     },
     {
@@ -18919,7 +18926,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 19,
+      "version": 20,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -19098,11 +19105,18 @@
           "previousBlobSha": "60f1158d92d8176f1b9b4cdf8ef84c4470a487cc",
           "blobSha": "c6b01fcc238366484ff13af67ef888d1075f7bec",
           "note": "Paused underwater state and seabed contact regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "c6b01fcc238366484ff13af67ef888d1075f7bec",
+          "blobSha": "8f49c807c9a78889544d90faa5291426d241692b",
+          "note": "Prevent swimmer from launching above waterline; regression coverage"
         }
       ],
-      "blobSha": "c6b01fcc238366484ff13af67ef888d1075f7bec",
+      "blobSha": "8f49c807c9a78889544d90faa5291426d241692b",
       "contentMetadata": {
-        "contentLength": 25097
+        "contentLength": 25484
       }
     },
     {
