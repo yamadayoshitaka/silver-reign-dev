@@ -2792,8 +2792,8 @@
         "src/viewer/dev2-environment-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs"
       ],
-      "blobSha": "d07ae07f0f42cfa3db3b533407743dac56455599",
-      "contentLength": 26727,
+      "blobSha": "0e01b35ee90756d1d4901607b921c2795bc2c653",
+      "contentLength": 26858,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2806,8 +2806,8 @@
         "data/migration/dev2-erindor/runtime-asset-manifest.json",
         "mock30/runtime.mjs"
       ],
-      "blobSha": "dbe25a5969033621c73f7a46d7097315bb7ab136",
-      "contentLength": 11712,
+      "blobSha": "d1302e3fb121186c2c88f8d4b73ac6c65c9175aa",
+      "contentLength": 12055,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3152,8 +3152,8 @@
         "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
         "tests/registered-gameplay-hud-browser.mjs"
       ],
-      "blobSha": "9618cfdef118a5a48ae4ae987e87a8b38363f244",
-      "contentLength": 14945,
+      "blobSha": "6f81599acd36d49c5b1f7b26144a0c3eaa78e0cd",
+      "contentLength": 15166,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -16755,9 +16755,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "d07ae07f0f42cfa3db3b533407743dac56455599",
+      "blobSha": "0e01b35ee90756d1d4901607b921c2795bc2c653",
       "contentMetadata": {
-        "contentLength": 26727
+        "contentLength": 26858
       }
     },
     {
@@ -16814,9 +16814,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "dbe25a5969033621c73f7a46d7097315bb7ab136",
+      "blobSha": "d1302e3fb121186c2c88f8d4b73ac6c65c9175aa",
       "contentMetadata": {
-        "contentLength": 11712
+        "contentLength": 12055
       }
     },
     {
@@ -19129,9 +19129,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "9618cfdef118a5a48ae4ae987e87a8b38363f244",
+      "blobSha": "6f81599acd36d49c5b1f7b26144a0c3eaa78e0cd",
       "contentMetadata": {
-        "contentLength": 14945
+        "contentLength": 15166
       }
     },
     {
