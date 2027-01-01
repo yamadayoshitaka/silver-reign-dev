@@ -211,7 +211,7 @@ test('BGM matrix: inheritance, explicit stage, same track and night condition do
  assert.equal(players[0].paused,true);
  assert.equal(await audio.start('ERINDOR_COAST',{timeOfDay:'day'}),false);
  assert.equal(players.length,2);
- await assert.rejects(audio.start('ERINDOR_UNKNOWN',{timeOfDay:'night'}),/Unknown explicit stage/);
+ assert.throws(()=>audio.start('ERINDOR_UNKNOWN',{timeOfDay:'night'}),/Unknown explicit stage/);
  assert.equal(audio.getState().current,'BGM_COAST');
  audio.dispose();
  assert.ok(players.every(x=>x.paused));
