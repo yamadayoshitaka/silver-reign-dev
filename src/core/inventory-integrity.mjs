@@ -74,3 +74,17 @@ export function mutateInventory(inventory,operation,record){
  validateInventory(next);
  return next;
 }
+
+/** Produce a canonical reciprocal dependency graph without modifying the source. */
+export function reconcileInventoryReferences(inventory){
+ validateInventory(inventory);
+ const next=structuredClone(inventory);
+ const byId=new Map(next.records.map(r=>[r.assetId,r]));
+ for(const r of next.records)r.dependents=[];
+ for(const r of next.records)for(const d of r.dependencies){
+  const target=byId.get(d.targetId);
+  if(!target.dependents.some(x=>x.targetId===r.assetId&&x.relation===d.relation))
+   target.dependents.push({targetId:r.assetId,relation:d.relation,required:d.required});
+ }
+ return next;
+}
