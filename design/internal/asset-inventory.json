@@ -2278,7 +2278,7 @@
     },
     {
       "path": "design/character-management-registry.json",
-      "blobSha": "90d1e6702ea22c3e02826d0bac3f80978e0cd813",
+      "blobSha": "3f2332842d9345b0916d81585056322dfc01e88f",
       "exists": true,
       "kind": "json",
       "references": [],
@@ -12457,7 +12457,7 @@
           "note": "Register existing tracked file for DD-01 coverage"
         }
       ],
-      "blobSha": "90d1e6702ea22c3e02826d0bac3f80978e0cd813",
+      "blobSha": "3f2332842d9345b0916d81585056322dfc01e88f",
       "contentMetadata": {
         "contentLength": 1455
       }
