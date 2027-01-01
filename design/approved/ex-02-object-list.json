@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-02-OBJECT-LIST",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "orientation": "landscape-capable two-column",
+    "left": {
+      "role": "hierarchical object tree",
+      "widthPercent": 38,
+      "groups": [
+        "base",
+        "part",
+        "ASSY",
+        "patterns"
+      ],
+      "expandCollapse": true,
+      "select": "directly changes right GLB preview"
+    },
+    "right": {
+      "role": "primary GLB viewer",
+      "widthPercent": 62,
+      "selectedNodePreview": true,
+      "missingGLB": "explicit unregistered state",
+      "camera": [
+        "orbit",
+        "zoom",
+        "reset"
+      ],
+      "actions": [
+        "object-edit",
+        "camera-reset",
+        "delete"
+      ]
+    }
+  },
+  "hierarchy": {
+    "parentChildTree": true,
+    "variants": true,
+    "assemblyReferencesSeparateFromHierarchy": true,
+    "immutableIds": true
+  },
+  "edit": {
+    "fields": [
+      "name",
+      "geometryRef",
+      "materialMasterId",
+      "scale",
+      "parts",
+      "actionIds",
+      "motionIds",
+      "audioIds"
+    ],
+    "masterReferenceSelection": true,
+    "saveConfirmation": true
+  },
+  "delete": {
+    "confirmation": true,
+    "blockIfReferenced": true,
+    "showReferrers": true,
+    "deletePatternWithoutParent": true,
+    "neverDeleteSharedGLBAutomatically": true
+  },
+  "dataDriven": {
+    "uiIds": true,
+    "eventToProgramId": true,
+    "masterDefinedPositionsAndSizes": true,
+    "referenceValidation": true
+  },
+  "notes": [
+    "Approved user-facing layout, not working 3D implementation",
+    "Examples in chat were illustrative and not registered GLB assets",
+    "Do not change legacy DEV2 or mannequin assets"
+  ]
+}
