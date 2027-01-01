@@ -126,3 +126,15 @@ test('registered stars require clear night and react to each weather transition'
  assert.equal(runtime.set({hour:12}).starVisible,false);
  assert.equal(runtime.set({hour:23,weather:'clear'}).starVisible,true);
 });
+
+test('cloud density and drift remain registered bounded instancing parameters',()=>{
+ const sky=profile.environment.sky;
+ assert.equal(sky.cloudCount,20);
+ assert.equal(sky.cloudRotationPerSecond,0.00015);
+ assert.ok(Number.isInteger(sky.cloudCount)&&sky.cloudCount>0&&sky.cloudCount<=64);
+ assert.ok(Number.isFinite(sky.cloudRotationPerSecond)&&sky.cloudRotationPerSecond>=0&&sky.cloudRotationPerSecond<0.01);
+ const source=read('src/viewer/dev2-environment-three.mjs').toString();
+ assert.match(source,/new THREE\.InstancedMesh\(cloudGeo,cloudMat,s\.cloudCount\)/);
+ assert.match(source,/cloudsGroup\.rotation\.y=f\.elapsed\*s\.cloudRotationPerSecond/);
+ assert.match(source,/cloudInstances\.frustumCulled=false/);
+});
