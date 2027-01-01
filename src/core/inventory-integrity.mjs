@@ -125,3 +125,15 @@ export function mutateInventoryBatch(inventory,operations){
  }
  return {inventory:next,changes};
 }
+
+/** Fail closed to the full test suite when a changed path is not represented in the inventory. */
+export function selectImpactedTests(inventory,changedPaths,allTests){
+ validateInventory(inventory);
+ if(!Array.isArray(changedPaths)||!Array.isArray(allTests)||changedPaths.some(p=>!safePath(p))||allTests.some(p=>!safePath(p)))error("INVENTORY_SCHEMA","invalid test selection paths");
+ const known=new Set(inventory.records.map(r=>r.path));
+ if(changedPaths.some(p=>!known.has(p)))return {mode:"full",tests:[...allTests],reason:"unregistered changed path"};
+ const impacted=new Set(impactedByPaths(inventory,changedPaths));
+ const tests=allTests.filter(p=>inventory.records.some(r=>r.path===p&&impacted.has(r.assetId)));
+ if(!tests.length)return {mode:"full",tests:[...allTests],reason:"no mapped impacted tests"};
+ return {mode:"selective",tests,reason:"registered dependency closure"};
+}

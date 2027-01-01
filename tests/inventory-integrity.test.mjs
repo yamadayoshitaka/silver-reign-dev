@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";
-import {validateInventory,reverseDependencies,impactedAssets,assertAssetDeletable,mutateInventory,reconcileInventoryReferences,impactedByPaths,previewInventoryMutation,mutateInventoryBatch,InventoryError} from "../src/core/inventory-integrity.mjs";
+import {validateInventory,reverseDependencies,impactedAssets,assertAssetDeletable,mutateInventory,reconcileInventoryReferences,impactedByPaths,previewInventoryMutation,mutateInventoryBatch,selectImpactedTests,InventoryError} from "../src/core/inventory-integrity.mjs";
 const record=(assetId,dependencies=[])=>({assetId,kind:"json",repository:"example/repo",path:assetId+".json",exists:false,dependencies,dependents:[],externalDesignIds:[],lifecycleStatus:"draft"});
 test("valid records and reverse dependency",()=>{const data={schemaVersion:1,records:[record("a"),record("b",[{targetId:"a",relation:"uses",required:true}])]};assert.equal(validateInventory(data).recordCount,2);assert.deepEqual(reverseDependencies(data,"a"),["b"])});
 test("reject missing reference",()=>assert.throws(()=>validateInventory({schemaVersion:1,records:[record("b",[{targetId:"a",relation:"uses",required:true}])]}),{code:"INVENTORY_MISSING_REFERENCE"}));
@@ -96,4 +96,11 @@ test("canonical IDs and relative paths reject malformed records",()=>{
  for(const path of ["./a.json","a//b.json","a/./b.json","a/../b.json"]){
   assert.throws(()=>validateInventory({schemaVersion:1,records:[{...record("a"),path}]}),{code:"INVENTORY_SCHEMA"});
  }
+});
+
+test("select impacted tests and fail closed for unmapped paths",()=>{
+ const inventory={schemaVersion:1,records:[record("core"),record("test-a",[{targetId:"core",relation:"tests",required:true}]),record("test-b")]};
+ assert.deepEqual(selectImpactedTests(inventory,["core.json"],["test-a.json","test-b.json"]).tests,["test-a.json"]);
+ assert.equal(selectImpactedTests(inventory,["new-file.json"],["test-a.json","test-b.json"]).mode,"full");
+ assert.equal(selectImpactedTests(inventory,["test-b.json"],["test-a.json"]).mode,"full");
 });
