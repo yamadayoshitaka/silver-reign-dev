@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 11,
+  "completedChildren": 13,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -4389,8 +4389,26 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "0fb9680e0ff4cc2534c148edc57ed2fc53c69736",
+          "changedFiles": [
+            "scripts/build-dev2-collider-cache.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53144389494,
+          "ciCommit": "cd67789751e689e87e144a4b1219863c4371ef10",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Collider cache requires saved revisionId and snapshot, derives revisionHash, and uses revisionId in scene planning."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
@@ -4687,8 +4705,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "0fb9680e0ff4cc2534c148edc57ed2fc53c69736",
+          "changedFiles": [
+            "src/core/registered-dev2-scene-plan.mjs",
+            "tests/registered-dev2-scene.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53144494626,
+          "ciCommit": "0fb9680e0ff4cc2534c148edc57ed2fc53c69736",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Registered detail radius/instance cap validated; focus and revision traced in scene tests."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
