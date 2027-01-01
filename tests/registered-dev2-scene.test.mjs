@@ -127,3 +127,24 @@ test('WebGL comparison rejects unequal camera or scene instead of claiming a fic
  assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,qualitySignature:'reduced-quality'}),/identical scene/);
  assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,drawCalls:NaN}),/identical scene/);
 });
+
+test('registered actor physics actions resolve exact P245 clip masters without promoting candidates',()=>{
+ const actor=json('design/registered-actor-runtime.json');
+ const character=json('design/p245-dev-viewer-character.json');
+ const motionById=new Map(catalog.data.motion.map(m=>[m.motionId,m]));
+ for(const a of actor.actions.filter(a=>!a.transitionOnly)){
+  const action=catalog.data.action.find(v=>v.actionId===a.actionId);
+  assert.ok(action,'missing registered action '+a.role);
+  assert.equal(action.motionId,a.requestedMotionId,'runtime action lacks registered clip '+a.role);
+  const motion=motionById.get(action.motionId);
+  assert.ok(motion,'missing motion '+a.role);
+  assert.equal(motion.clipName,a.clipName);
+  assert.equal(motion.assetId,character.modelAsset.id);
+  const provenance=JSON.parse(action.sourceDefinition);
+  assert.equal(provenance.formalPlacementAllowed,false);
+  assert.equal(provenance.qualityStatus,'test-only');
+ }
+ for(const role of ['fall','land','down','recover','swim','tread','dive','drown']){
+  assert.ok(actor.actions.some(a=>a.role===role),'missing required physics role '+role);
+ }
+});
