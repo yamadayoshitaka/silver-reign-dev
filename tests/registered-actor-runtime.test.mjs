@@ -457,3 +457,12 @@ test('paused underwater simulation preserves positive momentum and clamps seabed
  const floor=stepDive({...args,y:-20,velocity:-3});
  assert.equal(floor.y,-9.85);assert.equal(floor.velocity,0);
 });
+
+test('swimming buoyancy cannot launch avatar above registered waterline',()=>{
+ const args={terrainY:-10,waterY:0,neckHeightM:1.6,diving:false,swimming:true,dt:1};
+ const ascent=stepDive({...args,y:-0.01,velocity:3});
+ assert.ok(ascent.y<=0);
+ assert.ok(ascent.velocity<=0 || ascent.y<0);
+ const diving=stepDive({...args,y:-3,velocity:-2,diving:true});
+ assert.ok(diving.y>=-9.85);
+});
