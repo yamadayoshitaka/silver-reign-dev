@@ -284,14 +284,14 @@
     },
     {
       "path": "tests/stage-store.test.mjs",
-      "blobSha": "5352a09511d8fbb468bb255699f65625e4791ae2",
+      "blobSha": "2910a9575259e48b851793b44caeedc7aca62571",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/stage-store.mjs"
       ],
       "verifiedBy": "exact GitHub blob SHA",
-      "contentLength": 9236
+      "contentLength": 9238
     },
     {
       "path": "src/core/scene-render-plan.mjs",
@@ -5146,7 +5146,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/stage-store.test.mjs",
       "exists": true,
-      "blobSha": "5352a09511d8fbb468bb255699f65625e4791ae2",
+      "blobSha": "2910a9575259e48b851793b44caeedc7aca62571",
       "version": 5,
       "dependencies": [
         {
@@ -5168,7 +5168,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 9236
+        "contentLength": 9238
       },
       "changeHistory": [
         {
