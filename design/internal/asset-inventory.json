@@ -3188,9 +3188,9 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "a03a3f9e99aabd6a82c2acb386acdaf8f0eeea81",
-      "contentLength": 212366,
-      "verifiedBy": "exact local Git blob hash"
+      "blobSha": "734cefe9d58f9850a89a3b1b1477f02f616c4bf6",
+      "contentLength": 213305,
+      "verifiedBy": "exact Git blob SHA"
     },
     {
       "path": "scripts/instant-dev-ledger.mjs",
@@ -3296,8 +3296,17 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "70b5258db1943504f8ec2c1f31fab54013e0671e",
-      "contentLength": 1338,
+      "blobSha": "2fc067db0ed616f99a4f4edb27916b625e56dee0",
+      "contentLength": 2103,
+      "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "scripts/import-dev2-delta.mjs",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "b3f205fdf0e034a8a0bc795c29d5f2beadcf1615",
+      "contentLength": 2119,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -18253,7 +18262,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 15,
+      "version": 16,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18363,11 +18372,18 @@
           "previousBlobSha": "8573d4cf3b44ebe0d965c86d4208d18ed989c753",
           "blobSha": "a03a3f9e99aabd6a82c2acb386acdaf8f0eeea81",
           "note": "Accepted pinned DEV2 source audit after Core and Android CI success"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "a03a3f9e99aabd6a82c2acb386acdaf8f0eeea81",
+          "blobSha": "734cefe9d58f9850a89a3b1b1477f02f616c4bf6",
+          "note": "Accepted migration import contract and added read-only delta planner"
         }
       ],
-      "blobSha": "a03a3f9e99aabd6a82c2acb386acdaf8f0eeea81",
+      "blobSha": "734cefe9d58f9850a89a3b1b1477f02f616c4bf6",
       "contentMetadata": {
-        "contentLength": 212366
+        "contentLength": 213305
       }
     },
     {
@@ -18925,7 +18941,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/migration-import-contract.test.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18937,11 +18953,43 @@
           "previousBlobSha": null,
           "blobSha": "70b5258db1943504f8ec2c1f31fab54013e0671e",
           "note": "Validated migration import contract and negative regression tests"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "70b5258db1943504f8ec2c1f31fab54013e0671e",
+          "blobSha": "2fc067db0ed616f99a4f4edb27916b625e56dee0",
+          "note": "Accepted migration import contract and added read-only delta planner"
         }
       ],
-      "blobSha": "70b5258db1943504f8ec2c1f31fab54013e0671e",
+      "blobSha": "2fc067db0ed616f99a4f4edb27916b625e56dee0",
       "contentMetadata": {
-        "contentLength": 1338
+        "contentLength": 2103
+      }
+    },
+    {
+      "assetId": "FILE-314",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "scripts/import-dev2-delta.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "b3f205fdf0e034a8a0bc795c29d5f2beadcf1615",
+          "note": "Accepted migration import contract and added read-only delta planner"
+        }
+      ],
+      "blobSha": "b3f205fdf0e034a8a0bc795c29d5f2beadcf1615",
+      "contentMetadata": {
+        "contentLength": 2119
       }
     }
   ]
