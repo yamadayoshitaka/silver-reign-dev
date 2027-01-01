@@ -745,12 +745,12 @@
     },
     {
       "path": "design/function-spec-catalog.json",
-      "blobSha": "9d6c7ea1b35706037da6f7cac12f9cf699526cc6",
+      "blobSha": "2075b4094eb16cd51ffc423ad6f199580f850e91",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "GitHub recursive tree",
-      "contentLength": 140053
+      "contentLength": 159005
     },
     {
       "path": "design/generator-quality.json",
@@ -1501,12 +1501,12 @@
     },
     {
       "path": "design/internal/screen-master.json",
-      "blobSha": "c87544c74d4e9f82ea15aa4a107a799caba2b8a0",
+      "blobSha": "30075bcc436b23d847243617f4cabf3d6b82dc98",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "GitHub blob SHA",
-      "contentLength": 520660
+      "contentLength": 541193
     },
     {
       "path": "design/internal/data-driven-architecture.json",
@@ -1519,12 +1519,12 @@
     },
     {
       "path": "tests/screen-internal-design.test.mjs",
-      "blobSha": "c534e1fdb8c82bc75a030853d0d828bdb41c53e4",
+      "blobSha": "8c1cf7942ce1b7ab568ffa855cb82a5445b90a26",
       "exists": true,
       "kind": "javascript",
       "references": [],
       "verifiedBy": "GitHub blob SHA",
-      "contentLength": 6528
+      "contentLength": 7445
     },
     {
       "path": "src/core/screen-registry.mjs",
@@ -4361,14 +4361,14 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/function-spec-catalog.json",
       "exists": true,
-      "blobSha": "9d6c7ea1b35706037da6f7cac12f9cf699526cc6",
-      "version": 2,
+      "blobSha": "2075b4094eb16cd51ffc423ad6f199580f850e91",
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 140053
+        "contentLength": 159005
       },
       "changeHistory": [
         {
@@ -4377,6 +4377,13 @@
           "previousBlobSha": "2ffd547f8badeab4748169df61ff54edb6f2aec1",
           "blobSha": "9d6c7ea1b35706037da6f7cac12f9cf699526cc6",
           "note": "retire orphan placeholder IDs; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "9d6c7ea1b35706037da6f7cac12f9cf699526cc6",
+          "blobSha": "2075b4094eb16cd51ffc423ad6f199580f850e91",
+          "note": "87 semantic IDs, 77 internal aliases, regression test; CI pending"
         }
       ],
       "ciEvidence": {
@@ -8182,8 +8189,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/screen-master.json",
       "exists": true,
-      "blobSha": "c87544c74d4e9f82ea15aa4a107a799caba2b8a0",
-      "version": 5,
+      "blobSha": "30075bcc436b23d847243617f4cabf3d6b82dc98",
+      "version": 6,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -8191,7 +8198,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 520660
+        "contentLength": 541193
       },
       "changeHistory": [
         {
@@ -8221,6 +8228,13 @@
           "previousBlobSha": "f72fb8863819c2e2217a9fa818f714a4503e683b",
           "blobSha": "c87544c74d4e9f82ea15aa4a107a799caba2b8a0",
           "note": "reconcile per-screen function counts; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "c87544c74d4e9f82ea15aa4a107a799caba2b8a0",
+          "blobSha": "30075bcc436b23d847243617f4cabf3d6b82dc98",
+          "note": "87 semantic IDs, 77 internal aliases, regression test; CI pending"
         }
       ],
       "ciRunId": null,
@@ -8272,8 +8286,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/screen-internal-design.test.mjs",
       "exists": true,
-      "blobSha": "c534e1fdb8c82bc75a030853d0d828bdb41c53e4",
-      "version": 7,
+      "blobSha": "8c1cf7942ce1b7ab568ffa855cb82a5445b90a26",
+      "version": 8,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -8281,7 +8295,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 6528
+        "contentLength": 7445
       },
       "changeHistory": [
         {
@@ -8325,6 +8339,13 @@
           "previousBlobSha": "73cf94b3510ca4a67da9ec9e4aeefea6469a9f5f",
           "blobSha": "c534e1fdb8c82bc75a030853d0d828bdb41c53e4",
           "note": "reconcile per-screen function counts; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "c534e1fdb8c82bc75a030853d0d828bdb41c53e4",
+          "blobSha": "8c1cf7942ce1b7ab568ffa855cb82a5445b90a26",
+          "note": "87 semantic IDs, 77 internal aliases, regression test; CI pending"
         }
       ],
       "ciRunId": null,
