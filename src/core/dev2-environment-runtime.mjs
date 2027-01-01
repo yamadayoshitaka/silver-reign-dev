@@ -22,7 +22,7 @@ export function createDev2Environment(master,profile,overrides={}){
    fogNear:sky.fogNear*(1-weather.fog*sky.fogNearCoefficient),fogFar:sky.fogFar*(1-weather.fog*sky.fogFarCoefficient),
    sunIntensity:Math.max((sky.sunBaseIntensity+daylight*sky.sunDayIntensity)*weather.light,(1-daylight)*sky.sunNightIntensity*safeWeatherLight),
    ambientIntensity:Math.max((sky.ambientBaseIntensity+daylight*sky.ambientDayIntensity)*weather.light,(1-daylight)*sky.ambientNightIntensity*safeWeatherLight),
-   sunDirection:[Math.cos(phase),solarHeight,Math.sin(phase)],moonVisible:solarHeight<sky.moonVisibleBelow||state.background==='night',starVisible:daylight<sky.starVisibleBelow&&!stormy};
+   sunDirection:[Math.cos(phase),solarHeight,Math.sin(phase)],moonVisible:solarHeight<sky.moonVisibleBelow||state.background==='night',starVisible:daylight<sky.starVisibleBelow&&!stormy&&state.weather==='clear'};
  }
  function clockKey(s){return s.day+':'+Math.floor((s.hour+1e-9)*60/c.stepMinutes)}
  function trigger(name){const binding=master.animationBindings.find(x=>x.trigger===name);return binding?{id:binding.id,eventId:binding.id,effect:binding.effect,sourceEnvironmentId:master.id}:null}
