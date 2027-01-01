@@ -26,6 +26,8 @@ try{
  const start=await get();
  await p.mouse.move(lever.x+lever.width/2,lever.y+lever.height/2);await p.mouse.down();await p.mouse.move(lever.x+lever.width/2,lever.y+lever.height*.03);
  try{await p.waitForFunction(s=>{const d=document.querySelector('[data-gameplay-ready="true"]')?.dataset;return d&&Math.hypot(+d.actorX-+s.actorX,+d.actorZ-+s.actorZ)>.1},start,{timeout:30000})}finally{await p.mouse.up()}
+ await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.prefetchReady==='true',{},{timeout:30000});
+ const prefetched=await get();assert.equal(prefetched.prefetchRevision,prefetched.revisionId);assert.ok(+prefetched.prefetchCells>0);
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.rendererMetricsWalk,{},{timeout:30000});
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.audioUnlocked==='true',null,{timeout:30000});
  assert.ok((await get()).bgmId);
