@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "SILVER REIGN",
-  "status": "restarting",
+  "status": "redesign-draft",
   "rules": [
     "壁打ち内容を先に外部設計へ反映",
     "画面IDとモックIDは一致",
@@ -19,20 +19,20 @@
       "id": "EX-00-MENU",
       "name": "開発メニュー",
       "status": "menu-proposal",
-      "mock": "mock/index.html",
+      "mock": null,
       "approval": "pending",
       "items": [
         {
           "id": "EX-00-MENU-WORLD",
           "label": "世界管理",
           "target": "EX-01-WORLD",
-          "status": "planned",
+          "status": "design-only",
           "order": 1,
           "requirementIds": [
             "REQ-003",
             "REQ-004"
           ],
-          "navigation": "draft-navigation",
+          "navigation": "planned-standalone-route",
           "approval": "pending",
           "uiId": "EX-00-MENU-UI-BTN-WORLD",
           "actionId": "EX-00-MENU-ACT-SELECT-WORLD",
@@ -42,13 +42,13 @@
           "id": "EX-00-MENU-OBJECTS",
           "label": "オブジェクト一覧",
           "target": "EX-02-OBJECTS",
-          "status": "planned",
+          "status": "design-only",
           "order": 2,
           "requirementIds": [
             "REQ-005",
             "REQ-009"
           ],
-          "navigation": "draft-navigation",
+          "navigation": "planned-standalone-route",
           "approval": "pending",
           "uiId": "EX-00-MENU-UI-BTN-OBJECTS",
           "actionId": "EX-00-MENU-ACT-SELECT-OBJECTS",
@@ -58,12 +58,12 @@
           "id": "EX-00-MENU-BUILDINGS",
           "label": "建造物スタジオ",
           "target": "EX-03-BUILDINGS",
-          "status": "planned",
+          "status": "design-only",
           "order": 3,
           "requirementIds": [
             "REQ-006"
           ],
-          "navigation": "draft-navigation",
+          "navigation": "planned-standalone-route",
           "approval": "pending",
           "uiId": "EX-00-MENU-UI-BTN-BUILDINGS",
           "actionId": "EX-00-MENU-ACT-SELECT-BUILDINGS",
@@ -73,12 +73,12 @@
           "id": "EX-00-MENU-AUDIO",
           "label": "音源管理Studio",
           "target": "EX-04-AUDIO",
-          "status": "planned",
+          "status": "design-only",
           "order": 4,
           "requirementIds": [
             "REQ-007"
           ],
-          "navigation": "draft-navigation",
+          "navigation": "planned-standalone-route",
           "approval": "pending",
           "uiId": "EX-00-MENU-UI-BTN-AUDIO",
           "actionId": "EX-00-MENU-ACT-SELECT-AUDIO",
@@ -88,12 +88,12 @@
           "id": "EX-00-MENU-GENERATOR",
           "label": "共通3D生成スタジオ",
           "target": "EX-05-GENERATOR",
-          "status": "planned",
+          "status": "design-only",
           "order": 5,
           "requirementIds": [
             "REQ-008"
           ],
-          "navigation": "draft-navigation",
+          "navigation": "planned-standalone-route",
           "approval": "pending",
           "uiId": "EX-00-MENU-UI-BTN-GENERATOR",
           "actionId": "EX-00-MENU-ACT-SELECT-GENERATOR",
@@ -103,10 +103,10 @@
           "id": "EX-00-MENU-UI",
           "label": "UI管理",
           "target": "EX-06-UI-LIST",
-          "status": "planned",
+          "status": "design-only",
           "order": 6,
           "requirementIds": [],
-          "navigation": "standalone-screen",
+          "navigation": "planned-standalone-route",
           "approval": "pending",
           "uiId": "EX-00-MENU-UI-BTN-UI",
           "actionId": "EX-00-MENU-ACT-SELECT-UI",
@@ -116,10 +116,10 @@
           "id": "EX-00-MENU-BINDINGS",
           "label": "割り当て管理",
           "target": "EX-07-BINDINGS-LIST",
-          "status": "planned",
+          "status": "design-only",
           "order": 7,
           "requirementIds": [],
-          "navigation": "standalone-screen",
+          "navigation": "planned-standalone-route",
           "approval": "pending",
           "uiId": "EX-00-MENU-UI-BTN-BINDINGS",
           "actionId": "EX-00-MENU-ACT-SELECT-BINDINGS",
@@ -129,10 +129,10 @@
           "id": "EX-00-MENU-CHARACTERS",
           "label": "キャラクター管理",
           "target": "EX-08-CHARACTER-LIST",
-          "status": "planned",
+          "status": "design-only",
           "order": 8,
           "requirementIds": [],
-          "navigation": "standalone-screen",
+          "navigation": "planned-standalone-route",
           "approval": "pending",
           "uiId": "EX-00-MENU-UI-BTN-CHARACTERS",
           "actionId": "EX-00-MENU-ACT-SELECT-CHARACTERS",
@@ -140,9 +140,9 @@
         }
       ],
       "reviewNotes": [
-        "メニュー5項目は現時点の候補。初期壁打ちとの完全照合未了",
-        "項目順序・名称・画面遷移は未承認",
-        "各項目を選択すると外部設計IDと要件IDを表示するモックを先行作成"
+        "管理画面の試作実装は撤去済み",
+        "8メニューから独立画面へ遷移する方針のみ維持",
+        "画面遷移・画面設計・機能設計と各IDを外部設計で確定後に実装"
       ],
       "uiElements": [
         {
@@ -405,5 +405,7 @@
     "画面設計",
     "機能設計"
   ],
-  "internalDesignBoundary": "実体ファイル・具体的なデータインスタンス・プログラム実装・参照依存台帳は内部設計で管理"
+  "internalDesignBoundary": "実体ファイル・具体的なデータインスタンス・プログラム実装・参照依存台帳は内部設計で管理",
+  "approval": "pending",
+  "managementUiImplementation": "removed-awaiting-redesign"
 }
