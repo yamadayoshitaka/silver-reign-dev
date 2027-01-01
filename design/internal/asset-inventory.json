@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "dc37cdf5b912ee34ae6b83d060515ecd7f1d683d",
-      "contentLength": 198085,
+      "blobSha": "1e26e86d6f56194df5904705b73e08f40bba234c",
+      "contentLength": 199090,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -16840,7 +16840,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16852,11 +16852,18 @@
           "previousBlobSha": null,
           "blobSha": "dc37cdf5b912ee34ae6b83d060515ecd7f1d683d",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "dc37cdf5b912ee34ae6b83d060515ecd7f1d683d",
+          "blobSha": "1e26e86d6f56194df5904705b73e08f40bba234c",
+          "note": "S01 acceptance evidence; CI pending"
         }
       ],
-      "blobSha": "dc37cdf5b912ee34ae6b83d060515ecd7f1d683d",
+      "blobSha": "1e26e86d6f56194df5904705b73e08f40bba234c",
       "contentMetadata": {
-        "contentLength": 198085
+        "contentLength": 199090
       }
     },
     {
