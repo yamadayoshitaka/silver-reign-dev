@@ -2856,8 +2856,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "6a6561ee9fdd05335901cf7acf51574104b96500",
-      "contentLength": 4631,
+      "blobSha": "172d0413932eda1e515773173e28964045820a11",
+      "contentLength": 5651,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "85a3c9f92662032964525350fe047fe58fb1f67a",
-      "contentLength": 10311,
+      "blobSha": "0d90e6b4024677af4cb2a989a1eca398ce5060d3",
+      "contentLength": 11288,
       "verifiedBy": "exact Git blob hash"
     },
     {
@@ -3096,8 +3096,8 @@
         "src/core/registered-base-colliders.mjs",
         "src/core/dev2-environment-runtime.mjs"
       ],
-      "blobSha": "d4002ff5652490a2f68b65fe560856a51d4af361",
-      "contentLength": 7420,
+      "blobSha": "b4fcb691ca0a1caa8d0801438b5a8137fd8932b8",
+      "contentLength": 8375,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -15694,7 +15694,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/dev2-world-runtime-profile.json",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15706,11 +15706,18 @@
           "previousBlobSha": null,
           "blobSha": "6a6561ee9fdd05335901cf7acf51574104b96500",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "6a6561ee9fdd05335901cf7acf51574104b96500",
+          "blobSha": "172d0413932eda1e515773173e28964045820a11",
+          "note": "Environment source audit and BGM S02 design; CI pending"
         }
       ],
-      "blobSha": "6a6561ee9fdd05335901cf7acf51574104b96500",
+      "blobSha": "172d0413932eda1e515773173e28964045820a11",
       "contentMetadata": {
-        "contentLength": 4631
+        "contentLength": 5651
       }
     },
     {
@@ -15719,7 +15726,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 8,
+      "version": 9,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15780,11 +15787,18 @@
           "previousBlobSha": "8762cd4cf6134a84dc0cb33b81b4c6e1db94073c",
           "blobSha": "85a3c9f92662032964525350fe047fe58fb1f67a",
           "note": "Parallel S04 and audio S01 audit; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "85a3c9f92662032964525350fe047fe58fb1f67a",
+          "blobSha": "0d90e6b4024677af4cb2a989a1eca398ce5060d3",
+          "note": "Environment source audit and BGM S02 design; CI pending"
         }
       ],
-      "blobSha": "85a3c9f92662032964525350fe047fe58fb1f67a",
+      "blobSha": "0d90e6b4024677af4cb2a989a1eca398ce5060d3",
       "contentMetadata": {
-        "contentLength": 10311
+        "contentLength": 11288
       }
     },
     {
@@ -16633,7 +16647,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/dev2-world-runtime.test.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-261",
@@ -16666,11 +16680,18 @@
           "previousBlobSha": null,
           "blobSha": "d4002ff5652490a2f68b65fe560856a51d4af361",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "d4002ff5652490a2f68b65fe560856a51d4af361",
+          "blobSha": "b4fcb691ca0a1caa8d0801438b5a8137fd8932b8",
+          "note": "Environment source audit and BGM S02 design; CI pending"
         }
       ],
-      "blobSha": "d4002ff5652490a2f68b65fe560856a51d4af361",
+      "blobSha": "b4fcb691ca0a1caa8d0801438b5a8137fd8932b8",
       "contentMetadata": {
-        "contentLength": 7420
+        "contentLength": 8375
       }
     },
     {
