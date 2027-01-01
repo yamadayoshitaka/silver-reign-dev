@@ -27,6 +27,8 @@ jobs:
         run: node scripts/validate-internal-inventory.mjs
       - name: Audit tracked implementation and test coverage (DD-01)
         run: node scripts/audit-inventory-coverage.mjs
+      - name: Report dependency-aware test impact (full suite remains mandatory)
+        run: node scripts/report-impacted-tests.mjs "$(git rev-parse HEAD^)"
       - name: Test data-driven CRUD and inventory
         run: node --test tests/*.test.mjs prototype/data-driven/stage-core.test.mjs
 

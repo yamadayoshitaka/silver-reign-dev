@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "cd7d49fde1627fb412e5305a978e51a3cd299acd",
+      "blobSha": "4a1b7702d99a780b5e517360c28394b9821e0aae",
       "exists": true,
       "kind": "document",
       "references": [
@@ -216,8 +216,8 @@
         "tests/test-continent-bgm.test.mjs",
         "tests/registered-walk-character.test.mjs"
       ],
-      "verifiedBy": "exact local Git blob hash",
-      "contentLength": 1507
+      "verifiedBy": "exact Git blob SHA",
+      "contentLength": 1665
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "6caf20a461dbc51bd2ea0cb956026dc9667f18a7",
-      "contentLength": 23215,
+      "blobSha": "a77b099645954dc0beac8767d1c4e79597aad913",
+      "contentLength": 23603,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3237,6 +3237,15 @@
       "references": [],
       "blobSha": "ac458c20824e802cab52f1dcca4d449e77053a5d",
       "contentLength": 2323,
+      "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "scripts/report-impacted-tests.mjs",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "a371e03a31a080a3620148270941bf2466b586c4",
+      "contentLength": 1049,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -4171,8 +4180,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "cd7d49fde1627fb412e5305a978e51a3cd299acd",
-      "version": 5,
+      "blobSha": "4a1b7702d99a780b5e517360c28394b9821e0aae",
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-013",
@@ -4354,7 +4363,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1507
+        "contentLength": 1665
       },
       "changeHistory": [
         {
@@ -4379,6 +4388,13 @@
           "previousBlobSha": "e0564413cf8e27cce134fba4b6e35b9b8de1ce60",
           "blobSha": "cd7d49fde1627fb412e5305a978e51a3cd299acd",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "cd7d49fde1627fb412e5305a978e51a3cd299acd",
+          "blobSha": "4a1b7702d99a780b5e517360c28394b9821e0aae",
+          "note": "INF-07 CI test impact reporting"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -15874,7 +15890,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 30,
+      "version": 31,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16089,11 +16105,18 @@
           "previousBlobSha": "5b53362e8ef53424feb6bbbe808ac0a202184128",
           "blobSha": "6caf20a461dbc51bd2ea0cb956026dc9667f18a7",
           "note": "INF-06 fail-closed test selection"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "6caf20a461dbc51bd2ea0cb956026dc9667f18a7",
+          "blobSha": "a77b099645954dc0beac8767d1c4e79597aad913",
+          "note": "INF-07 CI test impact reporting"
         }
       ],
-      "blobSha": "6caf20a461dbc51bd2ea0cb956026dc9667f18a7",
+      "blobSha": "a77b099645954dc0beac8767d1c4e79597aad913",
       "contentMetadata": {
-        "contentLength": 23215
+        "contentLength": 23603
       }
     },
     {
@@ -17548,6 +17571,31 @@
       "blobSha": "ac458c20824e802cab52f1dcca4d449e77053a5d",
       "contentMetadata": {
         "contentLength": 2323
+      }
+    },
+    {
+      "assetId": "FILE-308",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "scripts/report-impacted-tests.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "a371e03a31a080a3620148270941bf2466b586c4",
+          "note": "INF-07 CI test impact reporting"
+        }
+      ],
+      "blobSha": "a371e03a31a080a3620148270941bf2466b586c4",
+      "contentMetadata": {
+        "contentLength": 1049
       }
     }
   ]

@@ -129,3 +129,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-06 fail-closed impact test selector
 - `selectImpactedTests` derives candidate test paths from registered reverse dependency closure. If changed paths are not inventoried or no mapped tests exist, it selects the full suite rather than silently skipping tests. This is an API-level building block; CI wiring and coverage remain pending.
+
+### INF-07 CI impact report integration
+- Core CI now emits a dependency-aware test impact report from the previous commit and the registry graph before running the mandatory full test suite. Unmapped paths fail closed to all registered tests. This is a safe observation step; true selective execution remains disabled until dependency coverage and full-suite fallback gates are proven.
