@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "7d2604d2fcf25e3d22041fa7d4024637a35ac9bc",
-      "contentLength": 228185,
+      "blobSha": "e474b7b289e5568b153af369db327cb079f44bf3",
+      "contentLength": 229030,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -18456,7 +18456,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 32,
+      "version": 33,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18685,11 +18685,18 @@
           "previousBlobSha": "ca67d32b01f76a6cc92ddca2b523cad8f70aaf66",
           "blobSha": "7d2604d2fcf25e3d22041fa7d4024637a35ac9bc",
           "note": "Accepted small/high step collision; browser renderer remains pending real E2E"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "7d2604d2fcf25e3d22041fa7d4024637a35ac9bc",
+          "blobSha": "e474b7b289e5568b153af369db327cb079f44bf3",
+          "note": "Accepted registered day/night BGM switching after dual CI"
         }
       ],
-      "blobSha": "7d2604d2fcf25e3d22041fa7d4024637a35ac9bc",
+      "blobSha": "e474b7b289e5568b153af369db327cb079f44bf3",
       "contentMetadata": {
-        "contentLength": 228185
+        "contentLength": 229030
       }
     },
     {
