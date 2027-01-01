@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-15-INSTANCE-MANAGEMENT-STUDIO",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "left": "four-layer instance hierarchy",
+    "right": "instance ID, master ID, world coordinates, rotation, scale, display conditions and version",
+    "bottom": "new placement, save, delete"
+  },
+  "rules": [
+    "2D placement data is sole source of truth",
+    "all edits use the same 2D save pipeline",
+    "3D reads generated output; no direct 3D placement",
+    "master and instances are separate entities",
+    "instance references to registered masters must validate",
+    "screen mock does not save or generate data"
+  ]
+}
