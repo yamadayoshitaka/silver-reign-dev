@@ -4,7 +4,9 @@ export function stepDive({y,velocity=0,terrainY,waterY,neckHeightM,dt,diving,swi
  if(![terrainY,waterY,neckHeightM,dt,velocity].every(Number.isFinite)||dt<0||dt>1||neckHeightM<=0||waterY<terrainY)throw Error('invalid dive state');
  const floorY=terrainY+.15,surfaceY=Math.max(floorY,waterY-neckHeightM+SURFACE_FACE_CLEARANCE_M);
  if(y!==null&&y!==undefined&&!Number.isFinite(y))throw Error('invalid dive elevation');
- let pos=y===null||y===undefined?surfaceY:y,v=velocity;
+ // A stale save or a collider revision may put the actor beneath the registered seabed.
+ // Clamp before the zero-delta and non-swimming early exits as well as integration.
+ let pos=Math.max(floorY,y===null||y===undefined?surfaceY:y),v=velocity;
  if(!swimming||!alive)return {y:pos,velocity:0,submerged:pos+neckHeightM<waterY};
  // Integrate at bounded substeps. Positive buoyancy cancels gravity at the
  // equilibrium face height; damping resists motion through water.
