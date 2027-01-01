@@ -102,12 +102,12 @@
     },
     {
       "path": "src/core/inventory-integrity.mjs",
-      "blobSha": "c10d99d7ca2a66ccb0e944a53686b7342e485401",
+      "blobSha": "1f19ca0eb0766be812270295b207a92e914bee8b",
       "exists": true,
       "kind": "code",
       "references": [],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 6918
+      "contentLength": 7080
     },
     {
       "path": "schemas/internal-asset-inventory.schema.json",
@@ -165,14 +165,14 @@
     },
     {
       "path": "tests/inventory-integrity.test.mjs",
-      "blobSha": "94fa319f91f7391e3efc0d4f561723acc950c7f5",
+      "blobSha": "c06f6090f4bbe36677dd952baf134e6804ddd28e",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/inventory-integrity.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 7571
+      "contentLength": 8033
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "0e35208c5b6e45bec4bcf6d9c71da9635cc5cb73",
-      "contentLength": 20597,
+      "blobSha": "a25f2488236022ecbbe4ece6268b6a617958e7b0",
+      "contentLength": 20975,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3774,8 +3774,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/inventory-integrity.mjs",
       "exists": true,
-      "blobSha": "c10d99d7ca2a66ccb0e944a53686b7342e485401",
-      "version": 7,
+      "blobSha": "1f19ca0eb0766be812270295b207a92e914bee8b",
+      "version": 8,
       "dependencies": [],
       "dependents": [
         {
@@ -3792,7 +3792,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 6918
+        "contentLength": 7080
       },
       "changeHistory": [
         {
@@ -3836,6 +3836,13 @@
           "previousBlobSha": "f6eb30ffee88b987dea01d9ec0ea204225687105",
           "blobSha": "c10d99d7ca2a66ccb0e944a53686b7342e485401",
           "note": "Atomic in-memory mutation batches; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "c10d99d7ca2a66ccb0e944a53686b7342e485401",
+          "blobSha": "1f19ca0eb0766be812270295b207a92e914bee8b",
+          "note": "INF-02 canonical IDs and paths; CI pending"
         }
       ],
       "ciEvidence": {
@@ -4057,8 +4064,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/inventory-integrity.test.mjs",
       "exists": true,
-      "blobSha": "94fa319f91f7391e3efc0d4f561723acc950c7f5",
-      "version": 8,
+      "blobSha": "c06f6090f4bbe36677dd952baf134e6804ddd28e",
+      "version": 9,
       "dependencies": [
         {
           "targetId": "FILE-011",
@@ -4076,7 +4083,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 7571
+        "contentLength": 8033
       },
       "changeHistory": [
         {
@@ -4127,6 +4134,13 @@
           "previousBlobSha": "9b567f11776eca51c21e8d5e1ffa595c1b785911",
           "blobSha": "94fa319f91f7391e3efc0d4f561723acc950c7f5",
           "note": "Atomic in-memory mutation batches; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "94fa319f91f7391e3efc0d4f561723acc950c7f5",
+          "blobSha": "c06f6090f4bbe36677dd952baf134e6804ddd28e",
+          "note": "INF-02 canonical IDs and paths; CI pending"
         }
       ],
       "ciEvidence": {
@@ -15846,7 +15860,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 23,
+      "version": 24,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16012,11 +16026,18 @@
           "previousBlobSha": "22f73d4880f6f40099227b5c0413f7b41e52facb",
           "blobSha": "0e35208c5b6e45bec4bcf6d9c71da9635cc5cb73",
           "note": "INF-08 CI certified complete"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "0e35208c5b6e45bec4bcf6d9c71da9635cc5cb73",
+          "blobSha": "a25f2488236022ecbbe4ece6268b6a617958e7b0",
+          "note": "INF-02 canonical IDs and paths; CI pending"
         }
       ],
-      "blobSha": "0e35208c5b6e45bec4bcf6d9c71da9635cc5cb73",
+      "blobSha": "a25f2488236022ecbbe4ece6268b6a617958e7b0",
       "contentMetadata": {
-        "contentLength": 20597
+        "contentLength": 20975
       }
     },
     {
