@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "0d90e6b4024677af4cb2a989a1eca398ce5060d3",
-      "contentLength": 11288,
+      "blobSha": "7e5ffee7e368ce712c1a250d67786159e18d8227",
+      "contentLength": 12056,
       "verifiedBy": "exact Git blob hash"
     },
     {
@@ -2892,8 +2892,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "ef9018ba91db8bd8b0741d83d038e87e51437ce8",
-      "contentLength": 6811,
+      "blobSha": "ff885f66bacf655af6881663c998ea825fc6f4fa",
+      "contentLength": 7468,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3096,8 +3096,8 @@
         "src/core/registered-base-colliders.mjs",
         "src/core/dev2-environment-runtime.mjs"
       ],
-      "blobSha": "b4fcb691ca0a1caa8d0801438b5a8137fd8932b8",
-      "contentLength": 8375,
+      "blobSha": "1c1748f9311fa30f1489c57fda91a9f31d24cd24",
+      "contentLength": 9126,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3116,8 +3116,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "5ef02a8c1783388d170014413559d271b52bf43f",
-      "contentLength": 4767,
+      "blobSha": "e818312c1439fd6b33936107b1c0ea9b7dc98841",
+      "contentLength": 5625,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -15726,7 +15726,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 9,
+      "version": 10,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15794,11 +15794,18 @@
           "previousBlobSha": "85a3c9f92662032964525350fe047fe58fb1f67a",
           "blobSha": "0d90e6b4024677af4cb2a989a1eca398ce5060d3",
           "note": "Environment source audit and BGM S02 design; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "0d90e6b4024677af4cb2a989a1eca398ce5060d3",
+          "blobSha": "7e5ffee7e368ce712c1a250d67786159e18d8227",
+          "note": "Parallel BGM day-night and star event regressions; CI pending"
         }
       ],
-      "blobSha": "0d90e6b4024677af4cb2a989a1eca398ce5060d3",
+      "blobSha": "7e5ffee7e368ce712c1a250d67786159e18d8227",
       "contentMetadata": {
-        "contentLength": 11288
+        "contentLength": 12056
       }
     },
     {
@@ -15871,7 +15878,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/registered-actor-audio.json",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15897,11 +15904,18 @@
           "previousBlobSha": "b81a8db14bddbebd23a0cfa29ead712cf17ba4bf",
           "blobSha": "ef9018ba91db8bd8b0741d83d038e87e51437ce8",
           "note": "S02 BGM inheritance and integrity; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "ef9018ba91db8bd8b0741d83d038e87e51437ce8",
+          "blobSha": "ff885f66bacf655af6881663c998ea825fc6f4fa",
+          "note": "Parallel BGM day-night and star event regressions; CI pending"
         }
       ],
-      "blobSha": "ef9018ba91db8bd8b0741d83d038e87e51437ce8",
+      "blobSha": "ff885f66bacf655af6881663c998ea825fc6f4fa",
       "contentMetadata": {
-        "contentLength": 6811
+        "contentLength": 7468
       }
     },
     {
@@ -16647,7 +16661,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/dev2-world-runtime.test.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-261",
@@ -16687,11 +16701,18 @@
           "previousBlobSha": "d4002ff5652490a2f68b65fe560856a51d4af361",
           "blobSha": "b4fcb691ca0a1caa8d0801438b5a8137fd8932b8",
           "note": "Environment source audit and BGM S02 design; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "b4fcb691ca0a1caa8d0801438b5a8137fd8932b8",
+          "blobSha": "1c1748f9311fa30f1489c57fda91a9f31d24cd24",
+          "note": "Parallel BGM day-night and star event regressions; CI pending"
         }
       ],
-      "blobSha": "b4fcb691ca0a1caa8d0801438b5a8137fd8932b8",
+      "blobSha": "1c1748f9311fa30f1489c57fda91a9f31d24cd24",
       "contentMetadata": {
-        "contentLength": 8375
+        "contentLength": 9126
       }
     },
     {
@@ -16725,7 +16746,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-audio.test.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-287",
@@ -16757,11 +16778,18 @@
           "previousBlobSha": "25128b8dec99596e2e0b3295ec8eb6da5050ddb8",
           "blobSha": "5ef02a8c1783388d170014413559d271b52bf43f",
           "note": "S02 BGM inheritance and integrity; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "5ef02a8c1783388d170014413559d271b52bf43f",
+          "blobSha": "e818312c1439fd6b33936107b1c0ea9b7dc98841",
+          "note": "Parallel BGM day-night and star event regressions; CI pending"
         }
       ],
-      "blobSha": "5ef02a8c1783388d170014413559d271b52bf43f",
+      "blobSha": "e818312c1439fd6b33936107b1c0ea9b7dc98841",
       "contentMetadata": {
-        "contentLength": 4767
+        "contentLength": 5625
       }
     },
     {
