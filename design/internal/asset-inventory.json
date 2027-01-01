@@ -1277,14 +1277,14 @@
     },
     {
       "path": "tests/atomic-gameplay-overlay.test.mjs",
-      "blobSha": "16a7af25e23543f1677d2f3e96c96e48a5820a14",
+      "blobSha": "c949eb8a100f46246f3a3d00a9ce26b0b13fe5cb",
       "exists": true,
       "kind": "code",
       "references": [
         "src/ui/atomic-gameplay-overlay.mjs"
       ],
       "verifiedBy": "exact Git blob hash",
-      "contentLength": 7541
+      "contentLength": 8479
     },
     {
       "path": "tests/dev2-audio-migration.test.mjs",
@@ -3055,8 +3055,8 @@
       "references": [
         "src/core/event-dispatcher.mjs"
       ],
-      "blobSha": "fe4dddc0d2dc22e161956d52c9c16e6cf501919f",
-      "contentLength": 5150,
+      "blobSha": "72d582aad748ea831a86b7efbb282d354bd2bb57",
+      "contentLength": 5362,
       "verifiedBy": "exact Git blob hash"
     },
     {
@@ -9049,8 +9049,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/atomic-gameplay-overlay.test.mjs",
       "exists": true,
-      "blobSha": "16a7af25e23543f1677d2f3e96c96e48a5820a14",
-      "version": 3,
+      "blobSha": "c949eb8a100f46246f3a3d00a9ce26b0b13fe5cb",
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-119",
@@ -9070,7 +9070,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 7541
+        "contentLength": 8479
       },
       "changeHistory": [
         {
@@ -9091,6 +9091,13 @@
           "previousBlobSha": "6254cf64b1d95a2839ea122bfb03f865110dfccd",
           "blobSha": "16a7af25e23543f1677d2f3e96c96e48a5820a14",
           "note": "Landscape safe-area master and runtime; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "16a7af25e23543f1677d2f3e96c96e48a5820a14",
+          "blobSha": "c949eb8a100f46246f3a3d00a9ce26b0b13fe5cb",
+          "note": "Pointer release regression; CI pending"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -16415,7 +16422,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/registered-gameplay-controls.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-116",
@@ -16458,11 +16465,18 @@
           "previousBlobSha": "836abccfe08e474f58a4481a2340eedbcb0cfb01",
           "blobSha": "fe4dddc0d2dc22e161956d52c9c16e6cf501919f",
           "note": "Landscape safe-area master and runtime; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "fe4dddc0d2dc22e161956d52c9c16e6cf501919f",
+          "blobSha": "72d582aad748ea831a86b7efbb282d354bd2bb57",
+          "note": "Pointer release regression; CI pending"
         }
       ],
-      "blobSha": "fe4dddc0d2dc22e161956d52c9c16e6cf501919f",
+      "blobSha": "72d582aad748ea831a86b7efbb282d354bd2bb57",
       "contentMetadata": {
-        "contentLength": 5150
+        "contentLength": 5362
       }
     },
     {
