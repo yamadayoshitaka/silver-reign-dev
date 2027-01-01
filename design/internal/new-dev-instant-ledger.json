@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 23,
+  "completedChildren": 25,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -1958,8 +1958,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6f50b11d877fc5040e9473f4bc64b1115d8972b0",
+          "changedFiles": [
+            "tests/registered-actor-runtime.test.mjs",
+            "src/core/registered-actor-runtime.mjs",
+            "src/core/dev2-physics/terrain-swim-transition.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53148213508,
+          "ciCommit": "6f50b11d877fc5040e9473f4bc64b1115d8972b0",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/registered-actor-runtime.json"
+          ],
+          "acceptanceDetails": "L1 walkable incline advances; rising steep step collision blocks penetration; registered actor physics tests and dual CI pass."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -2524,8 +2543,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6f50b11d877fc5040e9473f4bc64b1115d8972b0",
+          "changedFiles": [
+            "tests/registered-actor-runtime.test.mjs",
+            "src/core/registered-actor-runtime.mjs",
+            "src/core/dev2-physics/terrain-swim-transition.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53148213508,
+          "ciCommit": "6f50b11d877fc5040e9473f4bc64b1115d8972b0",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/registered-actor-runtime.json"
+          ],
+          "acceptanceDetails": "Cliff fall remains airborne until immersion, enterWater emitted once; saved L1 water depth integrated; dual CI passes."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
