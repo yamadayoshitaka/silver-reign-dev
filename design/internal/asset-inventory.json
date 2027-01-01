@@ -3015,8 +3015,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "6c6a3247a6451c484010f3d7974625b92dcc5fd8",
-      "contentLength": 4926,
+      "blobSha": "ad2ad70cd79db10297b01d5c10569c5ad877f45a",
+      "contentLength": 4962,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3116,8 +3116,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "e95af693d4d829d2af5b0bbbe1794b29873802f9",
-      "contentLength": 7364,
+      "blobSha": "220f2a4184fc8cd77d48ecc4e2a7621a940262ac",
+      "contentLength": 8215,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17347,7 +17347,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-actor-audio.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [],
       "dependents": [
         {
@@ -17391,11 +17391,18 @@
           "previousBlobSha": "17512b3ea5e8e23e756510bd96416782c66673d6",
           "blobSha": "6c6a3247a6451c484010f3d7974625b92dcc5fd8",
           "note": "Audio regression inventory hash sync after CI failure"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "6c6a3247a6451c484010f3d7974625b92dcc5fd8",
+          "blobSha": "ad2ad70cd79db10297b01d5c10569c5ad877f45a",
+          "note": "Reject stale BGM play errors without stopping current stage music"
         }
       ],
-      "blobSha": "6c6a3247a6451c484010f3d7974625b92dcc5fd8",
+      "blobSha": "ad2ad70cd79db10297b01d5c10569c5ad877f45a",
       "contentMetadata": {
-        "contentLength": 4926
+        "contentLength": 4962
       }
     },
     {
@@ -17782,7 +17789,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-audio.test.mjs",
       "exists": true,
-      "version": 7,
+      "version": 8,
       "dependencies": [
         {
           "targetId": "FILE-287",
@@ -17842,11 +17849,18 @@
           "previousBlobSha": "16f598e1845137b6a4a60cd4b97c02812c458717",
           "blobSha": "e95af693d4d829d2af5b0bbbe1794b29873802f9",
           "note": "Fix test Git blob NUL separator identified by Core CI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e95af693d4d829d2af5b0bbbe1794b29873802f9",
+          "blobSha": "220f2a4184fc8cd77d48ecc4e2a7621a940262ac",
+          "note": "Reject stale BGM play errors without stopping current stage music"
         }
       ],
-      "blobSha": "e95af693d4d829d2af5b0bbbe1794b29873802f9",
+      "blobSha": "220f2a4184fc8cd77d48ecc4e2a7621a940262ac",
       "contentMetadata": {
-        "contentLength": 7364
+        "contentLength": 8215
       }
     },
     {
