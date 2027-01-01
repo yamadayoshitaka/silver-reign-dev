@@ -2792,8 +2792,8 @@
         "src/viewer/dev2-environment-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs"
       ],
-      "blobSha": "bbb89b98686a46e2f3b80b66a4c6b838e9e0144c",
-      "contentLength": 26612,
+      "blobSha": "d07ae07f0f42cfa3db3b533407743dac56455599",
+      "contentLength": 26727,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3001,7 +3001,7 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "dad2be1c241ff13317d85b8e2c6d7589d892ff6b",
+      "blobSha": "d3d15bc4993a6e5acf25290dbbd37efdbbb557be",
       "contentLength": 1974,
       "verifiedBy": "exact local Git blob hash"
     },
@@ -3152,8 +3152,8 @@
         "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
         "tests/registered-gameplay-hud-browser.mjs"
       ],
-      "blobSha": "e8b6bdca97f96822bb3ad41a7302108da59f9772",
-      "contentLength": 14787,
+      "blobSha": "9618cfdef118a5a48ae4ae987e87a8b38363f244",
+      "contentLength": 14945,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -16755,9 +16755,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "bbb89b98686a46e2f3b80b66a4c6b838e9e0144c",
+      "blobSha": "d07ae07f0f42cfa3db3b533407743dac56455599",
       "contentMetadata": {
-        "contentLength": 26612
+        "contentLength": 26727
       }
     },
     {
@@ -18172,7 +18172,7 @@
           "note": "S06 accepted; L1 water depth source and tests"
         }
       ],
-      "blobSha": "dad2be1c241ff13317d85b8e2c6d7589d892ff6b",
+      "blobSha": "d3d15bc4993a6e5acf25290dbbd37efdbbb557be",
       "contentMetadata": {
         "contentLength": 1974
       }
@@ -19129,9 +19129,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "e8b6bdca97f96822bb3ad41a7302108da59f9772",
+      "blobSha": "9618cfdef118a5a48ae4ae987e87a8b38363f244",
       "contentMetadata": {
-        "contentLength": 14787
+        "contentLength": 14945
       }
     },
     {
