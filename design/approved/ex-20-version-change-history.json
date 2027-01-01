@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-20-VERSION-CHANGE-HISTORY",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "top": "history filter and versioned change records",
+    "bottom": "before/after diff, impact inspection and restore candidate"
+  },
+  "rules": [
+    "track masters, assets and placement data by stable IDs and versions",
+    "show before/after differences and affected dependencies",
+    "restoration requires reference-integrity validation and quality gates",
+    "mock contains illustrative history; no actual restore performed"
+  ]
+}
