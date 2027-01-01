@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 51,
+  "completedChildren": 52,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -4596,8 +4596,30 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "74a9092c173aa9eb1666f95041b8c80a5f23b3f6",
+          "changedFiles": [
+            "src/core/registered-dev2-scene-plan.mjs",
+            "tests/registered-dev2-scene.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53166588603,
+          "ciCommit": "74a9092c173aa9eb1666f95041b8c80a5f23b3f6",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53166588550
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Road exclusion now uses a conservative spatial index reused by saved terrain cell; vegetation remains grouped by registered master/recipe and unique saved placement/child index, with deterministic regression. Core and Android CI succeeded."
+        }
+      ],
       "externalDesignIds": [
         "EX-16-OPTIMIZATION-LOD-STUDIO",
         "EX-13-QUALITY-TEST-STUDIO"
