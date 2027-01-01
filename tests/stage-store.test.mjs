@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {mkdtemp,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
-import {commitStage,loadSavedStage,loadSceneFromSavedStage,stageDerivationJobs,prefetchSavedStageRegion} from "../src/core/stage-store.mjs";
+import {commitStage,loadSavedStage,loadSceneFromSavedStage,stageDerivationJobs,prefetchSavedStageRegion,validatePrefetchedStageMovement} from "../src/core/stage-store.mjs";
 const masters={terrain:{"BASE-GRASS":{}},object:{"OBJ-TREE":{qualityStatus:"approved"}}};
 test("saved 2D revision is sole source of 3D and stale saves conflict",async()=>{
  const dir=await mkdtemp(join(tmpdir(),"sr-stage-"));
@@ -72,5 +72,21 @@ test('adjacent region prefetch reads only persisted revision and rejects stale m
   await assert.rejects(prefetchSavedStageRegion(path,masters,{x:100,z:100,radius:1,expectedRevision:1}),/No saved terrain in prefetch region/);
   await assert.rejects(prefetchSavedStageRegion(path,masters,{x:0,z:0,radius:2,expectedRevision:2}),/Stale prefetch revision/);
   await assert.rejects(prefetchSavedStageRegion(path,masters,{x:0,z:0,radius:-1}),/Invalid prefetch focus/);
+ }finally{await rm(dir,{recursive:true,force:true})}
+});
+
+test('movement requires committed prefetched terrain and rejects stale or invented cells',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'sr-movement-prefetch-'));
+ try{
+  const path=join(dir,'stage.json');
+  const draft={schemaVersion:1,stageId:'STAGE-M',revision:0,cells:[{x:0,z:0,baseId:'BASE-GRASS'},{x:1,z:0,baseId:'BASE-GRASS'}],placements:[]};
+  const {saved}=await commitStage(path,draft,masters);
+  const ticket=await prefetchSavedStageRegion(path,masters,{x:0,z:0,radius:2,expectedRevision:saved.revision});
+  assert.equal((await validatePrefetchedStageMovement(path,ticket,{targetX:1,targetZ:0})).authorized,true);
+  await assert.rejects(validatePrefetchedStageMovement(path,ticket,{targetX:4,targetZ:0}),/not covered/);
+  await assert.rejects(validatePrefetchedStageMovement(path,{...ticket,cells:[{x:4,z:0}]},{targetX:4,targetZ:0}),/not covered/);
+  const next={...saved,placements:[]};
+  await commitStage(path,next,masters);
+  await assert.rejects(validatePrefetchedStageMovement(path,ticket,{targetX:1,targetZ:0}),/Stale movement prefetch/);
  }finally{await rm(dir,{recursive:true,force:true})}
 });
