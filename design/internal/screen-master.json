@@ -404,6 +404,62 @@
           "error": "INT-SCR-001-STATE-ERROR",
           "confirm": "INT-SCR-001-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-001-NAV",
+        "entryScreenId": "EX-00-MENU",
+        "back": {
+          "eventId": "INT-SCR-001-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-001-EVT-01",
+            "toScreenId": "EX-01-WORLD-LIST",
+            "guard": "route-registry-resolves"
+          },
+          {
+            "eventBindingId": "INT-SCR-001-EVT-02",
+            "toScreenId": "EX-02-OBJECT-LIST",
+            "guard": "route-registry-resolves"
+          },
+          {
+            "eventBindingId": "INT-SCR-001-EVT-03",
+            "toScreenId": "EX-03-BUILDING-LIST",
+            "guard": "route-registry-resolves"
+          },
+          {
+            "eventBindingId": "INT-SCR-001-EVT-04",
+            "toScreenId": "EX-04-AUDIO-LIST",
+            "guard": "route-registry-resolves"
+          },
+          {
+            "eventBindingId": "INT-SCR-001-EVT-05",
+            "toScreenId": "EX-05-GENERATOR",
+            "guard": "route-registry-resolves"
+          },
+          {
+            "eventBindingId": "INT-SCR-001-EVT-06",
+            "toScreenId": "EX-06-UI-LIST",
+            "guard": "route-registry-resolves"
+          },
+          {
+            "eventBindingId": "INT-SCR-001-EVT-07",
+            "toScreenId": "EX-07-BINDINGS-LIST",
+            "guard": "route-registry-resolves"
+          },
+          {
+            "eventBindingId": "INT-SCR-001-EVT-08",
+            "toScreenId": "EX-08-CHARACTER-LIST",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-001-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -559,6 +615,27 @@
           "error": "INT-SCR-002-STATE-ERROR",
           "confirm": "INT-SCR-002-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-002-NAV",
+        "entryScreenId": "EX-01-WORLD-LIST",
+        "back": {
+          "eventId": "INT-SCR-002-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-002-EVT-01",
+            "toScreenId": "EX-01-WORLD-DETAIL",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-002-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -724,6 +801,32 @@
           "error": "INT-SCR-003-STATE-ERROR",
           "confirm": "INT-SCR-003-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-003-NAV",
+        "entryScreenId": "EX-01-WORLD-DETAIL",
+        "back": {
+          "eventId": "INT-SCR-003-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-003-EVT-01",
+            "toScreenId": "EX-01-WORLD-EDIT",
+            "guard": "route-registry-resolves"
+          },
+          {
+            "eventBindingId": "INT-SCR-003-EVT-02",
+            "toScreenId": "EX-01-CONTINENT-LIST",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-003-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -867,6 +970,21 @@
           "error": "INT-SCR-004-STATE-ERROR",
           "confirm": "INT-SCR-004-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-004-NAV",
+        "entryScreenId": "EX-01-WORLD-EDIT",
+        "back": {
+          "eventId": "INT-SCR-004-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [],
+        "notFound": {
+          "stateId": "INT-SCR-004-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -1022,6 +1140,27 @@
           "error": "INT-SCR-005-STATE-ERROR",
           "confirm": "INT-SCR-005-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-005-NAV",
+        "entryScreenId": "EX-01-CONTINENT-LIST",
+        "back": {
+          "eventId": "INT-SCR-005-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-005-EVT-01",
+            "toScreenId": "EX-01-CONTINENT-DETAIL",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-005-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -1187,6 +1326,32 @@
           "error": "INT-SCR-006-STATE-ERROR",
           "confirm": "INT-SCR-006-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-006-NAV",
+        "entryScreenId": "EX-01-CONTINENT-DETAIL",
+        "back": {
+          "eventId": "INT-SCR-006-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-006-EVT-01",
+            "toScreenId": "EX-01-CONTINENT-EDIT",
+            "guard": "route-registry-resolves"
+          },
+          {
+            "eventBindingId": "INT-SCR-006-EVT-02",
+            "toScreenId": "EX-01-STAGE-LIST",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-006-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -1330,6 +1495,21 @@
           "error": "INT-SCR-007-STATE-ERROR",
           "confirm": "INT-SCR-007-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-007-NAV",
+        "entryScreenId": "EX-01-CONTINENT-EDIT",
+        "back": {
+          "eventId": "INT-SCR-007-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [],
+        "notFound": {
+          "stateId": "INT-SCR-007-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -1485,6 +1665,27 @@
           "error": "INT-SCR-008-STATE-ERROR",
           "confirm": "INT-SCR-008-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-008-NAV",
+        "entryScreenId": "EX-01-STAGE-LIST",
+        "back": {
+          "eventId": "INT-SCR-008-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-008-EVT-01",
+            "toScreenId": "EX-01-STAGE-DETAIL",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-008-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -1650,6 +1851,32 @@
           "error": "INT-SCR-009-STATE-ERROR",
           "confirm": "INT-SCR-009-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-009-NAV",
+        "entryScreenId": "EX-01-STAGE-DETAIL",
+        "back": {
+          "eventId": "INT-SCR-009-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-009-EVT-01",
+            "toScreenId": "EX-01-STAGE-EDIT",
+            "guard": "route-registry-resolves"
+          },
+          {
+            "eventBindingId": "INT-SCR-009-EVT-02",
+            "toScreenId": "EX-01-MAP2D-EDIT",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-009-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -1793,6 +2020,21 @@
           "error": "INT-SCR-010-STATE-ERROR",
           "confirm": "INT-SCR-010-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-010-NAV",
+        "entryScreenId": "EX-01-STAGE-EDIT",
+        "back": {
+          "eventId": "INT-SCR-010-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [],
+        "notFound": {
+          "stateId": "INT-SCR-010-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -1984,6 +2226,27 @@
           "error": "INT-SCR-011-STATE-ERROR",
           "confirm": "INT-SCR-011-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-011-NAV",
+        "entryScreenId": "EX-01-MAP2D-EDIT",
+        "back": {
+          "eventId": "INT-SCR-011-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-011-EVT-01",
+            "toScreenId": "EX-01-MAP3D-PREVIEW",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-011-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -2139,6 +2402,21 @@
           "error": "INT-SCR-012-STATE-ERROR",
           "confirm": "INT-SCR-012-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-012-NAV",
+        "entryScreenId": "EX-01-MAP3D-PREVIEW",
+        "back": {
+          "eventId": "INT-SCR-012-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [],
+        "notFound": {
+          "stateId": "INT-SCR-012-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -2294,6 +2572,27 @@
           "error": "INT-SCR-013-STATE-ERROR",
           "confirm": "INT-SCR-013-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-013-NAV",
+        "entryScreenId": "EX-02-OBJECT-LIST",
+        "back": {
+          "eventId": "INT-SCR-013-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-013-EVT-01",
+            "toScreenId": "EX-02-OBJECT-DETAIL",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-013-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -2471,6 +2770,32 @@
           "error": "INT-SCR-014-STATE-ERROR",
           "confirm": "INT-SCR-014-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-014-NAV",
+        "entryScreenId": "EX-02-OBJECT-DETAIL",
+        "back": {
+          "eventId": "INT-SCR-014-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-014-EVT-01",
+            "toScreenId": "EX-02-OBJECT-EDIT",
+            "guard": "route-registry-resolves"
+          },
+          {
+            "eventBindingId": "INT-SCR-014-EVT-02",
+            "toScreenId": "EX-02-PARTS",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-014-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -2626,6 +2951,21 @@
           "error": "INT-SCR-015-STATE-ERROR",
           "confirm": "INT-SCR-015-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-015-NAV",
+        "entryScreenId": "EX-02-OBJECT-EDIT",
+        "back": {
+          "eventId": "INT-SCR-015-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [],
+        "notFound": {
+          "stateId": "INT-SCR-015-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -2769,6 +3109,21 @@
           "error": "INT-SCR-016-STATE-ERROR",
           "confirm": "INT-SCR-016-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-016-NAV",
+        "entryScreenId": "EX-02-PARTS",
+        "back": {
+          "eventId": "INT-SCR-016-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [],
+        "notFound": {
+          "stateId": "INT-SCR-016-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -2924,6 +3279,27 @@
           "error": "INT-SCR-017-STATE-ERROR",
           "confirm": "INT-SCR-017-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-017-NAV",
+        "entryScreenId": "EX-03-BUILDING-LIST",
+        "back": {
+          "eventId": "INT-SCR-017-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-017-EVT-01",
+            "toScreenId": "EX-03-BUILDING-EDIT",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-017-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -3079,6 +3455,27 @@
           "error": "INT-SCR-018-STATE-ERROR",
           "confirm": "INT-SCR-018-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-018-NAV",
+        "entryScreenId": "EX-03-BUILDING-EDIT",
+        "back": {
+          "eventId": "INT-SCR-018-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-018-EVT-01",
+            "toScreenId": "EX-03-ASSY-EDIT",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-018-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -3222,6 +3619,21 @@
           "error": "INT-SCR-019-STATE-ERROR",
           "confirm": "INT-SCR-019-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-019-NAV",
+        "entryScreenId": "EX-03-ASSY-EDIT",
+        "back": {
+          "eventId": "INT-SCR-019-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [],
+        "notFound": {
+          "stateId": "INT-SCR-019-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -3377,6 +3789,27 @@
           "error": "INT-SCR-020-STATE-ERROR",
           "confirm": "INT-SCR-020-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-020-NAV",
+        "entryScreenId": "EX-04-AUDIO-LIST",
+        "back": {
+          "eventId": "INT-SCR-020-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-020-EVT-01",
+            "toScreenId": "EX-04-AUDIO-DETAIL",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-020-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -3544,6 +3977,27 @@
           "error": "INT-SCR-021-STATE-ERROR",
           "confirm": "INT-SCR-021-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-021-NAV",
+        "entryScreenId": "EX-04-AUDIO-DETAIL",
+        "back": {
+          "eventId": "INT-SCR-021-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-021-EVT-01",
+            "toScreenId": "EX-04-AUDIO-BIND",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-021-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -3687,6 +4141,21 @@
           "error": "INT-SCR-022-STATE-ERROR",
           "confirm": "INT-SCR-022-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-022-NAV",
+        "entryScreenId": "EX-04-AUDIO-BIND",
+        "back": {
+          "eventId": "INT-SCR-022-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [],
+        "notFound": {
+          "stateId": "INT-SCR-022-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -3854,6 +4323,27 @@
           "error": "INT-SCR-023-STATE-ERROR",
           "confirm": "INT-SCR-023-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-023-NAV",
+        "entryScreenId": "EX-05-GENERATOR",
+        "back": {
+          "eventId": "INT-SCR-023-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-023-EVT-01",
+            "toScreenId": "EX-05-JOBS",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-023-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -4009,6 +4499,27 @@
           "error": "INT-SCR-024-STATE-ERROR",
           "confirm": "INT-SCR-024-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-024-NAV",
+        "entryScreenId": "EX-05-JOBS",
+        "back": {
+          "eventId": "INT-SCR-024-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [
+          {
+            "eventBindingId": "INT-SCR-024-EVT-01",
+            "toScreenId": "EX-05-QUALITY",
+            "guard": "route-registry-resolves"
+          }
+        ],
+        "notFound": {
+          "stateId": "INT-SCR-024-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -4152,6 +4663,21 @@
           "error": "INT-SCR-025-STATE-ERROR",
           "confirm": "INT-SCR-025-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-025-NAV",
+        "entryScreenId": "EX-05-QUALITY",
+        "back": {
+          "eventId": "INT-SCR-025-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [],
+        "notFound": {
+          "stateId": "INT-SCR-025-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -4319,6 +4845,21 @@
           "error": "INT-SCR-026-STATE-ERROR",
           "confirm": "INT-SCR-026-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-026-NAV",
+        "entryScreenId": "EX-06-UI-LIST",
+        "back": {
+          "eventId": "INT-SCR-026-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [],
+        "notFound": {
+          "stateId": "INT-SCR-026-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -4474,6 +5015,21 @@
           "error": "INT-SCR-027-STATE-ERROR",
           "confirm": "INT-SCR-027-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-027-NAV",
+        "entryScreenId": "EX-07-BINDINGS-LIST",
+        "back": {
+          "eventId": "INT-SCR-027-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [],
+        "notFound": {
+          "stateId": "INT-SCR-027-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     },
     {
@@ -4641,6 +5197,21 @@
           "error": "INT-SCR-028-STATE-ERROR",
           "confirm": "INT-SCR-028-STATE-CONFIRM"
         }
+      },
+      "navigation": {
+        "id": "INT-SCR-028-NAV",
+        "entryScreenId": "EX-08-CHARACTER-LIST",
+        "back": {
+          "eventId": "INT-SCR-028-EVT-BACK",
+          "targetScreenId": "EX-00-MENU",
+          "strategy": "history-first-then-menu"
+        },
+        "outgoing": [],
+        "notFound": {
+          "stateId": "INT-SCR-028-STATE-ERROR",
+          "fallbackScreenId": "EX-00-MENU"
+        },
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
       }
     }
   ],
@@ -4656,6 +5227,7 @@
       "CI成功"
     ],
     "layoutSpecification": "28/28 preliminary responsive layout contracts recorded; visual review pending",
-    "validationSpecification": "28/28 generic validation and error-state contracts drafted; field-specific checks pending"
+    "validationSpecification": "28/28 generic validation and error-state contracts drafted; field-specific checks pending",
+    "navigationSpecification": "28/28 back and error fallback contracts drafted; browser test pending"
   }
 }
