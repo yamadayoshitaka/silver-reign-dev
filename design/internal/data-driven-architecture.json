@@ -723,7 +723,7 @@
     "resolutionOrder": [
       "uiId",
       "eventId",
-      "externalFunctionId",
+      "semanticFunctionId (when declared; route-only navigation exempt)",
       "handlerId",
       "programId"
     ],
@@ -742,14 +742,18 @@
       "onMissingProgramId": "reject-no-execution",
       "onUnimplementedProgram": "reject-no-execution",
       "onRevisionConflict": "reject-no-write",
-      "onProductionWithoutApproval": "reject-no-publish"
+      "onProductionWithoutApproval": "reject-no-publish",
+      "onLegacyOrdinalFunctionId": "reject-no-execution",
+      "onRouteOnlyNavigation": "route-registry-validation-no-fabricated-function"
     },
     "reconciliation": {
       "externalCount": 87,
-      "internalCount": 96,
-      "unresolvedCount": 19,
-      "source": "design/function-spec-catalog.json#internalFunctionReconciliation.missingMappings",
-      "policy": "Do not auto-create or ordinal-map function IDs; review operation, UI trigger, inputs, outputs and side effects per screen."
+      "activeInternalCount": 77,
+      "retiredLegacyCount": 19,
+      "unmappedActiveCount": 0,
+      "semanticallyVerifiedRuntimeFunctions": 0,
+      "source": "design/function-spec-catalog.json + design/internal/screen-master.json",
+      "policy": "87 operation-derived semantic IDs, 77 active canonical internal semantic IDs, 19 retired legacy placeholders. Do not fabricate functions, infer programs, or permit execution without verified program."
     },
     "uiDesignerFields": [
       "position",
@@ -765,7 +769,13 @@
       "test": "isolated configuration and storage",
       "production": "isolated configuration and storage; gated promotion only"
     },
-    "runtimeImplementation": "not-implemented"
+    "runtimeImplementation": "not-implemented-awaiting-mock-review-and-design-approval",
+    "designCoverage": {
+      "navigationEvents": 27,
+      "declaredFunctionLinkedNavigationEvents": 1,
+      "routeOnlyNavigationEvents": 26,
+      "verifiedBusinessProgramBindings": 0
+    }
   },
   "semanticReconciliationReview": {
     "status": "blocked-pending-reviewed-semantics",
