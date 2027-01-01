@@ -525,7 +525,7 @@
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
-      "blobSha": "06419bff306620faa4e393fb6e4772060308db92",
+      "blobSha": "324236ca7fdde47cc6e861f9588350ec64e1a31e",
       "exists": true,
       "kind": "code",
       "references": [
@@ -533,7 +533,7 @@
         "src/ui/registry-transfer.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 933
+      "contentLength": 1015
     },
     {
       "path": "prototype/data-driven/registry.html",
@@ -549,7 +549,7 @@
     },
     {
       "path": "tests/browser-registry-store.test.mjs",
-      "blobSha": "d357469defae486face24e0401601df7befb42af",
+      "blobSha": "bf74b244410ec1335f89924909ae350718e4dc19",
       "exists": true,
       "kind": "code",
       "references": [
@@ -557,7 +557,7 @@
         "prototype/data-driven/registry.html"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1211
+      "contentLength": 1914
     },
     {
       "path": "src/ui/registry-transfer.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "3958a22fc81a67440be195bfd017cef8ff7443b3",
-      "contentLength": 27573,
+      "blobSha": "a18230600158a4fccff072d3b41b1251d3efa72c",
+      "contentLength": 27905,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -5605,8 +5605,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/browser-registry-store.mjs",
       "exists": true,
-      "blobSha": "06419bff306620faa4e393fb6e4772060308db92",
-      "version": 1,
+      "blobSha": "324236ca7fdde47cc6e861f9588350ec64e1a31e",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-009",
@@ -5642,9 +5642,17 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 933
+        "contentLength": 1015
       },
-      "changeHistory": [],
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "06419bff306620faa4e393fb6e4772060308db92",
+          "blobSha": "324236ca7fdde47cc6e861f9588350ec64e1a31e",
+          "note": "INF-03 browser CRUD persistence regression"
+        }
+      ],
       "ciEvidence": {
         "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
         "runId": 53034704524,
@@ -5703,8 +5711,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/browser-registry-store.test.mjs",
       "exists": true,
-      "blobSha": "d357469defae486face24e0401601df7befb42af",
-      "version": 1,
+      "blobSha": "bf74b244410ec1335f89924909ae350718e4dc19",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-047",
@@ -5727,9 +5735,17 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1211
+        "contentLength": 1914
       },
-      "changeHistory": [],
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "d357469defae486face24e0401601df7befb42af",
+          "blobSha": "bf74b244410ec1335f89924909ae350718e4dc19",
+          "note": "INF-03 browser CRUD persistence regression"
+        }
+      ],
       "ciEvidence": {
         "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
         "runId": 53034704524,
@@ -15948,7 +15964,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 44,
+      "version": 45,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16261,11 +16277,18 @@
           "previousBlobSha": "1fcbbebb32af626b000f9413ad18f803071d834e",
           "blobSha": "3958a22fc81a67440be195bfd017cef8ff7443b3",
           "note": "INF-05 CI evidence and acceptance"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "3958a22fc81a67440be195bfd017cef8ff7443b3",
+          "blobSha": "a18230600158a4fccff072d3b41b1251d3efa72c",
+          "note": "INF-03 browser CRUD persistence regression"
         }
       ],
-      "blobSha": "3958a22fc81a67440be195bfd017cef8ff7443b3",
+      "blobSha": "a18230600158a4fccff072d3b41b1251d3efa72c",
       "contentMetadata": {
-        "contentLength": 27573
+        "contentLength": 27905
       }
     },
     {
