@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "2b0419ef8053a4c3c118f15b893df328acbfae89",
-      "contentLength": 210699,
+      "blobSha": "8573d4cf3b44ebe0d965c86d4208d18ed989c753",
+      "contentLength": 211525,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18172,7 +18172,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 13,
+      "version": 14,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18268,11 +18268,18 @@
           "previousBlobSha": "647e22ca040b02962b8beaf4d682054d0d751a7a",
           "blobSha": "2b0419ef8053a4c3c118f15b893df328acbfae89",
           "note": "Core/Android CI accepted two independent registered-scene and cache steps"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "2b0419ef8053a4c3c118f15b893df328acbfae89",
+          "blobSha": "8573d4cf3b44ebe0d965c86d4208d18ed989c753",
+          "note": "CI verified ordered stage derivation DAG completion"
         }
       ],
-      "blobSha": "2b0419ef8053a4c3c118f15b893df328acbfae89",
+      "blobSha": "8573d4cf3b44ebe0d965c86d4208d18ed989c753",
       "contentMetadata": {
-        "contentLength": 210699
+        "contentLength": 211525
       }
     },
     {
