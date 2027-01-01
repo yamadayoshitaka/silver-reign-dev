@@ -10,6 +10,7 @@ export function capsuleSupport(height,x,z,r=.3){
  return y;
 }
 export function sweepCapsule({x,z,y,targetX,targetZ,height,radius=.3,maxSlopeDeg=40,stepM=.35,swimming=false,normalAt=null}){
+ if(![x,z,targetX,targetZ,radius,maxSlopeDeg,stepM].every(Number.isFinite)||radius<=0||maxSlopeDeg<0||maxSlopeDeg>=90||stepM<0||typeof height!=='function')throw Error('invalid capsule sweep parameters');
  const dist=Math.hypot(targetX-x,targetZ-z),samples=Math.max(1,Math.ceil(dist/(radius*.5)));
  const startSupport=capsuleSupport(height,x,z,radius);
  let sx=x,sz=z,ground=startSupport;
