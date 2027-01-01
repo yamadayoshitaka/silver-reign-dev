@@ -62,3 +62,17 @@ test('explicit stage overrides continent; unknown or shadowing stage references 
  shadow.stages[0].instanceId=shadow.continent.instanceId;
  assert.throws(()=>buildRegisteredActorAudio({master,sourceManifest,sourceBindings:shadow}),/Invalid stage BGM binding/);
 });
+
+test('pinned DEV2 BGM masters contain no invented day/night track override',()=>{
+ const bgm=json('data/migration/dev2-character-audio/source/bgm-master.json');
+ const stage=json('data/migration/dev2-character-audio/source/stage-bgm-bindings.json');
+ const policy=master.bgm.dayNightPolicy;
+ assert.equal(bgm.id,'DEV2_BGM_MASTER');
+ assert.equal(stage.id,'DEV2_STAGE_BGM_BINDINGS');
+ assert.deepEqual(bgm.tracks.map(x=>x.id).sort(),[...policy.sourceTrackIds].sort());
+ assert.deepEqual(stage.stages.map(x=>x.id).sort(),sourceBindings.stages.map(x=>x.instanceId).sort());
+ for(const s of stage.stages)assert.equal(sourceBindings.stages.find(x=>x.instanceId===s.id)?.bgmId,s.bgmId);
+ assert.equal(bgm.tracks.some(x=>/night|day/i.test(x.id)),false);
+ assert.deepEqual(policy.sourceDayNightOverrides,[]);
+ assert.equal(policy.formalPlacementAllowed,false);
+});
