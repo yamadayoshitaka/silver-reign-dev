@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 14,
+  "completedChildren": 15,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -213,8 +213,26 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "776d7c52ca61c44aae1f05663dab3d866d98bd05",
+          "changedFiles": [
+            "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53145637955,
+          "ciCommit": "776d7c52ca61c44aae1f05663dab3d866d98bd05",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Seven DEV2 source blobs verified against pinned source commit 8b5e61d4 via read-only fetch, exact Git blob SHA match; Core and Android CI success."
+        }
+      ],
       "externalDesignIds": [
         "EX-21-BATCH-JOB-MANAGEMENT",
         "EX-12-ASSET-MANAGEMENT-STUDIO"
