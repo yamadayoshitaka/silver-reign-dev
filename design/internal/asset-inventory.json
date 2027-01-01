@@ -2992,8 +2992,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "9bf513e17004268d7fa40d8225c09eec5f6c8111",
-      "contentLength": 1454,
+      "blobSha": "7a1de5626bfe36788cf0dcda02f416ce3a5f1728",
+      "contentLength": 1638,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3140,8 +3140,8 @@
         "src/core/terrain-locomotion.mjs",
         "data/migration/dev2-erindor/source-manifest.json"
       ],
-      "blobSha": "c30f4841dc1558e84b4eab45208bf7efcc43f1c2",
-      "contentLength": 24323,
+      "blobSha": "60f1158d92d8176f1b9b4cdf8ef84c4470a487cc",
+      "contentLength": 24696,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18083,7 +18083,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/terrain-dive.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [
         {
@@ -18120,11 +18120,18 @@
           "previousBlobSha": "f05217db7bf975683341a2223d491200f2ffac0e",
           "blobSha": "9bf513e17004268d7fa40d8225c09eec5f6c8111",
           "note": "Seabed spawn and zero-depth transition fixes with regression coverage"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "9bf513e17004268d7fa40d8225c09eec5f6c8111",
+          "blobSha": "7a1de5626bfe36788cf0dcda02f416ce3a5f1728",
+          "note": "Clear stale underwater downward velocity on seabed collision and regression test"
         }
       ],
-      "blobSha": "9bf513e17004268d7fa40d8225c09eec5f6c8111",
+      "blobSha": "7a1de5626bfe36788cf0dcda02f416ce3a5f1728",
       "contentMetadata": {
-        "contentLength": 1454
+        "contentLength": 1638
       }
     },
     {
@@ -18905,7 +18912,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 17,
+      "version": 18,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -19070,11 +19077,18 @@
           "previousBlobSha": "4a3f528ce09dc1df47ca615a7e5b542ef10b229c",
           "blobSha": "c30f4841dc1558e84b4eab45208bf7efcc43f1c2",
           "note": "Seabed spawn and zero-depth transition fixes with regression coverage"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "c30f4841dc1558e84b4eab45208bf7efcc43f1c2",
+          "blobSha": "60f1158d92d8176f1b9b4cdf8ef84c4470a487cc",
+          "note": "Clear stale underwater downward velocity on seabed collision and regression test"
         }
       ],
-      "blobSha": "c30f4841dc1558e84b4eab45208bf7efcc43f1c2",
+      "blobSha": "60f1158d92d8176f1b9b4cdf8ef84c4470a487cc",
       "contentMetadata": {
-        "contentLength": 24323
+        "contentLength": 24696
       }
     },
     {
