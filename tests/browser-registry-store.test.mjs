@@ -28,3 +28,18 @@ test("failed shared operation journal write rolls back local registry",async()=>
  await assert.rejects(store.apply({type:"create",record:{id:"MAT-1",kind:"material",references:[]}}),/quota/);
  assert.deepEqual((await store.read()).records,[]);
 });
+
+test("corrupted shared operation journal fails closed without changing registry",async()=>{
+ const data=new Map([["corrupt-pending-shared-operations",JSON.stringify([{type:"unknown"}])]]);
+ const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const store=createBrowserRegistryStore({storage,key:"corrupt"});
+ await assert.rejects(store.apply({type:"create",record:{id:"A",kind:"material",references:[]}}),/invalid pending shared operations/);
+ assert.equal(data.has("corrupt"),false);
+});
+test("bounded shared operation journal rejects overflow before local write",async()=>{
+ const data=new Map([["bounded-pending-shared-operations",JSON.stringify(Array.from({length:1000},()=>({type:"create"})))]]);
+ const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const store=createBrowserRegistryStore({storage,key:"bounded"});
+ await assert.rejects(store.apply({type:"create",record:{id:"A",kind:"material",references:[]}}),/journal limit reached/);
+ assert.equal(data.has("bounded"),false);
+});

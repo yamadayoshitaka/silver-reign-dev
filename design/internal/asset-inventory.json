@@ -525,7 +525,7 @@
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
-      "blobSha": "54e9e7fd80973dced2503fc58b8e7a06816b4a1c",
+      "blobSha": "7e22164b11b0f5a0f34b365c17f610d26d8f3f6f",
       "exists": true,
       "kind": "code",
       "references": [
@@ -533,7 +533,7 @@
         "src/ui/registry-transfer.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1889
+      "contentLength": 2135
     },
     {
       "path": "prototype/data-driven/registry.html",
@@ -549,7 +549,7 @@
     },
     {
       "path": "tests/browser-registry-store.test.mjs",
-      "blobSha": "3f38fc921587b9e8d37dcf4de6ae08e49c1734ba",
+      "blobSha": "00d3acd47ff2f560097a0725b9ef1ee5a0ab1abc",
       "exists": true,
       "kind": "code",
       "references": [
@@ -557,7 +557,7 @@
         "prototype/data-driven/registry.html"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3145
+      "contentLength": 4182
     },
     {
       "path": "src/ui/registry-transfer.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "d6839b3e8406f8724141b5b2cdd467817215478b",
-      "contentLength": 30447,
+      "blobSha": "982498fd6299236c696c828427ef62b4a29d444c",
+      "contentLength": 30762,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -5651,8 +5651,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/browser-registry-store.mjs",
       "exists": true,
-      "blobSha": "54e9e7fd80973dced2503fc58b8e7a06816b4a1c",
-      "version": 5,
+      "blobSha": "7e22164b11b0f5a0f34b365c17f610d26d8f3f6f",
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-009",
@@ -5688,7 +5688,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1889
+        "contentLength": 2135
       },
       "changeHistory": [
         {
@@ -5718,6 +5718,13 @@
           "previousBlobSha": "84200e921fdc53590237dde788e160345268b0e1",
           "blobSha": "54e9e7fd80973dced2503fc58b8e7a06816b4a1c",
           "note": "Fix shared draft JSON and snapshot import regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "54e9e7fd80973dced2503fc58b8e7a06816b4a1c",
+          "blobSha": "7e22164b11b0f5a0f34b365c17f610d26d8f3f6f",
+          "note": "Bound and validate pending shared CRUD journal"
         }
       ],
       "ciEvidence": {
@@ -5778,8 +5785,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/browser-registry-store.test.mjs",
       "exists": true,
-      "blobSha": "3f38fc921587b9e8d37dcf4de6ae08e49c1734ba",
-      "version": 4,
+      "blobSha": "00d3acd47ff2f560097a0725b9ef1ee5a0ab1abc",
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-047",
@@ -5802,7 +5809,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3145
+        "contentLength": 4182
       },
       "changeHistory": [
         {
@@ -5825,6 +5832,13 @@
           "previousBlobSha": "301f1093e0041592bab94f745f17e5cf4c711c65",
           "blobSha": "3f38fc921587b9e8d37dcf4de6ae08e49c1734ba",
           "note": "Fix shared draft JSON and snapshot import regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "3f38fc921587b9e8d37dcf4de6ae08e49c1734ba",
+          "blobSha": "00d3acd47ff2f560097a0725b9ef1ee5a0ab1abc",
+          "note": "Bound and validate pending shared CRUD journal"
         }
       ],
       "ciEvidence": {
@@ -16045,7 +16059,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 53,
+      "version": 54,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16421,11 +16435,18 @@
           "previousBlobSha": "5aff60200dc0354172c2eb7aa8b76e480ac277c4",
           "blobSha": "d6839b3e8406f8724141b5b2cdd467817215478b",
           "note": "Fix DOM mock for shared export test"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "d6839b3e8406f8724141b5b2cdd467817215478b",
+          "blobSha": "982498fd6299236c696c828427ef62b4a29d444c",
+          "note": "Bound and validate pending shared CRUD journal"
         }
       ],
-      "blobSha": "d6839b3e8406f8724141b5b2cdd467817215478b",
+      "blobSha": "982498fd6299236c696c828427ef62b4a29d444c",
       "contentMetadata": {
-        "contentLength": 30447
+        "contentLength": 30762
       }
     },
     {

@@ -6,12 +6,13 @@ export function createBrowserRegistryStore({storage,key="silver-reign-registry-v
  function read(){const raw=storage.getItem(key);return raw?JSON.parse(raw):{records:[],tombstones:[]}}
  function write(state){const serialized=JSON.stringify(state);storage.setItem(key,serialized)}
  const pendingKey=key+"-pending-shared-operations";
- function pending(){const raw=storage.getItem(pendingKey);const operations=raw?JSON.parse(raw):[];if(!Array.isArray(operations))throw Error("invalid pending shared operations");return operations}
+ function pending(){const raw=storage.getItem(pendingKey);const operations=raw?JSON.parse(raw):[];if(!Array.isArray(operations)||operations.length>1000||operations.some(op=>!op||typeof op!=="object"||!["create","update","delete"].includes(op.type)))throw Error("invalid pending shared operations");return operations}
  async function exportSharedOperations(){return JSON.stringify({format:"silver-reign-shared-operations",schemaVersion:1,source:"browser-local-draft",applied:false,operations:pending()},null,2)+"\n"}
  async function apply(op){
   const {state,result}=transact(read(),op);
   if(op.type!=="read"){
    const operations=pending();
+   if(operations.length>=1000)throw Error("shared operation journal limit reached; export and reconcile before continuing");
    const next=[...operations,structuredClone(op)];
    const previous=storage.getItem(key);
    write(state);

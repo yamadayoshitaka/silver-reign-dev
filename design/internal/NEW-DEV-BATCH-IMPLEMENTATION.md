@@ -200,3 +200,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### UI mock DOM CI correction
 - Test-only DOM fixture now implements setAttribute for shared draft textarea accessibility metadata. Core CI run 53127890840 failed only on this missing fixture method; production page code unchanged.
+
+### INF-03 draft journal safety limits
+- Reject malformed persisted operation journals and stop local writes at 1000 pending operations rather than silently losing unshared changes. Regression tests confirm fail-closed behavior and unchanged local registry. This does not replace authenticated remote persistence.
