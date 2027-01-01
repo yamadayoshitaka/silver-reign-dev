@@ -36,8 +36,11 @@ export async function commitStage(path,draft,masters){
  try{return await job}finally{if(queues.get(key)===job)queues.delete(key)}
 }
 export async function loadSceneFromSavedStage(path,masters){
- const saved=await loadSavedStage(path);
- return derive3D(saved,masters);
+ return withFileLock(resolve(path),async()=>{
+  const saved=await loadSavedStage(path);
+  if(!saved)throw Error('No saved stage for scene derivation');
+  return derive3D(saved,masters);
+ });
 }
 
 /**

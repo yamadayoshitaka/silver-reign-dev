@@ -6,10 +6,13 @@ const smooth=(x,a,b)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 const need=(ok,msg)=>{if(!ok)throw Error('DEV2 environment: '+msg)};
 export function createDev2Environment(master,profile,overrides={}){
  need(master?.id===profile?.sourceEnvironmentId&&master.status==='test-prototype','unregistered environment');
- need(master.animationBindings?.length&&master.seasons&&master.weathers&&master.backgrounds,'incomplete source master');
+ need(Array.isArray(master.animationBindings)&&master.animationBindings.length&&master.seasons&&master.weathers&&master.backgrounds,'incomplete source master');
+ need(new Set(master.animationBindings.map(b=>b.id)).size===master.animationBindings.length,'duplicate animation binding ID');
+ need(new Set(master.animationBindings.map(b=>b.trigger)).size===master.animationBindings.length,'duplicate animation trigger');
  const c=profile.calendar;
  const sky=profile.sky;
  need(sky&&typeof sky==='object'&&c&&typeof c==='object','missing environment configuration');
+ need(['solarDaylightStart','solarDaylightEnd','solarTwilightStart','solarTwilightEnd','safeWeatherLight','fogNear','fogFar'].every(k=>finite(sky[k]))&&sky.solarDaylightStart<sky.solarDaylightEnd&&sky.solarTwilightStart<sky.solarTwilightEnd&&sky.fogNear>0&&sky.fogFar>sky.fogNear,'invalid sky profile');
  need(Number.isSafeInteger(sky.cloudCount)&&sky.cloudCount>0&&sky.cloudCount<=64&&finite(sky.cloudRotationPerSecond)&&sky.cloudRotationPerSecond>=0&&sky.cloudRotationPerSecond<0.01,'cloud instance budget or drift invalid');
  need(c.daysPerYear===360&&c.daysPerWeek===6&&c.hoursPerDay===24&&c.stepMinutes===5&&finite(c.minutesPerSecond)&&c.minutesPerSecond>0,'calendar policy mismatch');
  const known=(kind,value)=>typeof value==='string'&&Object.prototype.hasOwnProperty.call(master[kind],value);

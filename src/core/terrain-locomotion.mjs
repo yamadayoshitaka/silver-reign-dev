@@ -11,6 +11,7 @@ export function terrainSupport(collider,x,z,p) {
   if(!finite(x)||!finite(z)||!p||!finite(p.radius)||p.radius<=0||!finite(p.skinWidth)||p.skinWidth<0)return null;
   if(!collider||!finite(collider.originX)||!finite(collider.originZ)||!finite(collider.cellSizeMeters)||collider.cellSizeMeters<=0||!Number.isSafeInteger(collider.width)||!Number.isSafeInteger(collider.depth)||collider.width<2||collider.depth<2||!collider.heights||collider.heights.length!==collider.width*collider.depth)return null;
   const center=sampleTerrainHeight(collider,x,z);
+  if(center!==null&&!finite(center))return null;
   if(center===null)return null;
   let h=center;
   // Conservative contact: maximum of vertices within footprint bounding square

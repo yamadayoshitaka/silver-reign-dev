@@ -9,3 +9,6 @@ test('reject malformed terrain material ID',()=>assert.throws(()=>terrainWeather
 test('reject invalid surface coefficients',()=>{const policy=clone(profile.environment.surfaceWeather);policy.roadSnowFactor=NaN;assert.throws(()=>terrainWeatherFrame('ROAD',{weather:'snow',season:'winter'},policy),/invalid surface weather coefficients/);});
 
 test('environment advance leaves state unchanged when calendar exceeds safe range',()=>{const env=createDev2Environment(source,profile.environment,{day:Number.MAX_SAFE_INTEGER-1,hour:23.99});const before=env.getState();assert.throws(()=>env.advance(60),/calendar overflow/);assert.deepEqual(env.getState(),before);});
+
+test('environment refuses duplicate animation bindings',()=>{const m=clone(source);m.animationBindings.push({...m.animationBindings[0]});assert.throws(()=>createDev2Environment(m,profile.environment),/duplicate animation binding ID/);});
+test('environment refuses degenerate sky interpolation',()=>{const p=clone(profile.environment);p.sky.solarDaylightEnd=p.sky.solarDaylightStart;assert.throws(()=>createDev2Environment(source,p),/invalid sky profile/);});
