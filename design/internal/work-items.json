@@ -412,7 +412,12 @@
           "activeSemanticFunctionIds": 77,
           "unverifiedProgramBindings": 77,
           "semanticallyVerifiedRuntimeFunctions": 0,
-          "completionGate": "review design mapping, run tests and CI; implementation remains blocked until mock approval"
+          "completionGate": "review design mapping, run tests and CI; implementation remains blocked until mock approval",
+          "ciResult": "success-53086150015",
+          "androidCiResult": "success-53086149998",
+          "ciCommit": "a5fdd8bfae3274b1715052a3b1babe828a4e4455",
+          "designCompletion": "event mapping documented; 77 runtime program bindings intentionally deferred to implementation",
+          "remaining": "design review and screen image approval"
         }
       },
       {
@@ -466,8 +471,11 @@
           "retiredLegacyFunctions": 19,
           "unmappedActiveFunctions": 0,
           "repositoryWideReferenceAudit": "pending",
-          "newCiResult": "pending",
-          "completionGate": "repository-wide reference integrity and CI success"
+          "newCiResult": "success-53086150015",
+          "completionGate": "repository-wide reference integrity and CI success",
+          "androidCiResult": "success-53086149998",
+          "ciCommit": "a5fdd8bfae3274b1715052a3b1babe828a4e4455",
+          "remaining": "repository-wide audit and screen image review"
         }
       },
       {
@@ -738,19 +746,19 @@
       }
     ],
     "preImplementationGate": {
-      "status": "blocked-until-user-mock-review",
+      "status": "blocked-until-user-screen-image-review",
       "order": [
         "complete-SCR-D05-and-SCR-D08",
-        "show-screen-mock-to-user",
-        "apply-user-review-corrections",
+        "present-static-screen-images-for-user-review",
+        "apply-user-design-feedback",
         "obtain-explicit-design-approval",
-        "implement-in-GPT-6.2-Sol-medium"
+        "implement-and-create-interactive-mock-together-in-GPT-6.2-Sol-medium"
       ],
       "scope": "all-28-screens",
       "implementationItems": "SCR-I01-through-SCR-I28",
-      "rule": "no UI or game runtime implementation before mock review and design approval",
+      "rule": "no UI or game runtime implementation before static screen image review and design approval; interactive mock is built alongside implementation, not a preimplementation deliverable",
       "designValidation": "spec-only tests allowed",
-      "mockWorkstream": "independent; do not overwrite parallel MOCK assets"
+      "mockWorkstream": "parallel MOCK assets protected; do not overwrite"
     }
   }
 }
