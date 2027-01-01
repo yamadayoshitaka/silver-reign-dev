@@ -1,13 +1,16 @@
 // Transactional registry mutations: validate all steps, then atomically replace the inventory file.
 import {readFile,writeFile,rename,unlink,mkdir,rmdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {createHash} from 'node:crypto';
 import {mutateInventoryBatch,validateInventory} from '../src/core/inventory-integrity.mjs';
 const root=resolve(import.meta.dirname,'..');
-const registry=resolve(root,'design/internal/asset-inventory.json');
+const registry=process.env.INVENTORY_TEST_FILE&&process.env.NODE_ENV==='test'?resolve(process.env.INVENTORY_TEST_FILE):resolve(root,'design/internal/asset-inventory.json');
 const requestPath=process.argv[2];
 if(!requestPath||process.argv.length!==3)throw Error('Usage: node scripts/apply-inventory-mutations.mjs <operations.json>');
 const request=JSON.parse(await readFile(resolve(process.cwd(),requestPath),'utf8'));
-const before=JSON.parse(await readFile(registry,'utf8'));
+const originalBytes=await readFile(registry);
+const originalSha=createHash('sha256').update(originalBytes).digest('hex');
+const before=JSON.parse(originalBytes.toString('utf8'));
 const {inventory,changes}=mutateInventoryBatch(before,request.operations);
 validateInventory(inventory);
 if(process.env.INVENTORY_MUTATION_DRY_RUN!=='0'){
@@ -18,7 +21,7 @@ if(process.env.INVENTORY_MUTATION_DRY_RUN!=='0'){
  await mkdir(lock);
  try{
   const latest=await readFile(registry,'utf8');
-  if(latest!==JSON.stringify(before,null,2)+'\n' && JSON.stringify(JSON.parse(latest))!==JSON.stringify(before))throw Error('INVENTORY_REVISION_CONFLICT: inventory changed during preparation');
+  if(createHash('sha256').update(latest).digest('hex')!==originalSha)throw Error('INVENTORY_REVISION_CONFLICT: inventory changed during preparation');
   await writeFile(tmp,JSON.stringify(inventory,null,2)+'\n',{flag:'wx'});
   await rename(tmp,registry);
  }catch(e){await unlink(tmp).catch(()=>{});throw e}
