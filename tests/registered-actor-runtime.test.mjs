@@ -156,14 +156,20 @@ test('saved L1 contact, step and fall regression use one registered physics sour
  const collider=field((x)=>x>=8?-3:x*.04);
  const {actor}=create({collider,spawn:{x:3,z:4}});
  const {terrainSupport}=await import('../src/core/terrain-locomotion.mjs');
- let grounded=0,airborne=0;
+ let grounded=0;
  for(let i=0;i<35;i++){
   const s=await frame(actor,{x:1});
   const contact=terrainSupport(collider,s.x,s.z,p);
   assert.ok(contact);
   if(s.grounded){grounded++;assert.ok(s.footY>=contact.footY-.03)}
-  else airborne++;
  }
  assert.ok(grounded>0);
- assert.ok(airborne>0);
+ // Falling is checked from an explicit above-ground spawn, rather than assuming
+ // the walking avatar reaches a distant ledge in a fixed number of frames.
+ const drop=create({collider,spawn:{x:9,z:4,footY:3}});
+ const falling=await frame(drop.actor);
+ const floor=terrainSupport(collider,falling.x,falling.z,p);
+ assert.ok(floor);
+ assert.equal(falling.grounded,false);
+ assert.ok(falling.footY>floor.footY);
 });
