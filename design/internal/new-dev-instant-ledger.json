@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 13,
+  "completedChildren": 14,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -4458,8 +4458,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "4173dff9fdfdc6fc7c677f6d4e5907317b695bf4",
+          "changedFiles": [
+            "src/core/stage-store.mjs",
+            "tests/stage-store.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53144923059,
+          "ciCommit": "4173dff9fdfdc6fc7c677f6d4e5907317b695bf4",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Stable revision-scoped optimize->collider->scene job IDs and explicit dependencies; Core/Android CI passed. Execution orchestration remains later task."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
