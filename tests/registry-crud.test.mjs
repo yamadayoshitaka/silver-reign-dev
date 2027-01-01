@@ -29,3 +29,15 @@ test("active stage instance must match registered master version",()=>{
  state.records[1].runtimeActive=false;
  assert.equal(transact(state,{type:"read",id:"INSTANCE"}).result.masterVersion,1);
 });
+
+test("protected registration requires explicit approval",()=>{
+ assert.throws(()=>transact(base,{type:"create",record:{id:"PROTECTED",protected:true,references:[]}}),{code:"PROTECTED_ASSET"});
+ assert.equal(transact(base,{type:"create",record:{id:"PROTECTED",protected:true,references:[]},protectedApproval:true}).result.protected,true);
+});
+test("cascade cannot silently rebind a protected dependent",()=>{
+ const s={records:[{id:"A",version:1,references:[]},{id:"B",version:1,references:[]},{id:"P",version:1,protected:true,references:["A"]}]};
+ assert.throws(()=>transact(s,{type:"delete",id:"A",expectedVersion:1,confirmImpact:true,replacements:[{dependentId:"P",action:"rebind",toId:"B"}]}),{code:"PROTECTED_ASSET"});
+});
+test("rebind requires an existing registered replacement",()=>{
+ assert.throws(()=>transact(base,{type:"delete",id:"MAT-A",expectedVersion:1,confirmImpact:true,replacements:[{dependentId:"OBJ-A",action:"rebind",toId:"UNKNOWN"}]}),{code:"INVALID_DEPENDENCY_PLAN"});
+});

@@ -55,7 +55,7 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
   require(row.shape==='cylinder'?finite(row.radius)&&row.radius>0:[row.halfX,row.halfZ,row.yaw].every(finite)&&row.halfX>0&&row.halfZ>0,'invalid collider dimensions');
   const id=JSON.stringify([row.baseInstanceId,row.placementId,row.masterId,row.childIndex,row.componentId]);
   require(!rows.has(id),'duplicate collider '+id);
-  const reach=horizontalRadius(row);require(reach<=100,'collider bounds too large');
+  const reach=horizontalRadius(row);require(finite(reach)&&reach>0&&reach<=100,'collider bounds too large');
   const item=Object.freeze({...row,id}),keys=[];
   for(let a=Math.floor((row.x-reach)/size);a<=Math.floor((row.x+reach)/size);a++)
    for(let b=Math.floor((row.z-reach)/size);b<=Math.floor((row.z+reach)/size);b++){
