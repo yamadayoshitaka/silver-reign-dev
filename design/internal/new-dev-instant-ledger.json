@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 5,
+  "completedChildren": 6,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -1206,8 +1206,30 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "8eea000899bbe51301d367007848e1b080f8c9fb",
+          "changedFiles": [
+            "src/core/registered-actor-audio.mjs",
+            "tests/registered-actor-audio.test.mjs",
+            "design/registered-actor-audio.json",
+            "design/internal/asset-inventory.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53119632151,
+          "ciCommit": "60842c1e9eae1c49e3788b1fecd78784f654deab",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/registered-actor-audio.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Null stage inherits continent BGM, explicit stages override, duplicate/invalid/shadowing stage IDs rejected; core and Android CI succeeded."
+        }
+      ],
       "externalDesignIds": [
         "EX-04-AUDIO-LIST",
         "EX-01-MAP3D-PREVIEW"
