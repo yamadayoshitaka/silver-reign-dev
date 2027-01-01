@@ -112,3 +112,13 @@ test('walkable L1 slope advances but steep rising L1 is collision blocked',async
  assert.ok(blocked.actor.getState().x<6);
  assert.ok(blocked.actor.getState().footY<15);
 });
+
+test('saved policy owns step-height threshold and support skin, without runtime hardcode',async()=>{
+ const terrain=field(x=>x>=3?.35:0);
+ const strict=create({collider:terrain,spawn:{x:2,z:4},policy:{...p,maxStepHeight:.2}});
+ const lenient=create({collider:terrain,spawn:{x:2,z:4},policy:{...p,maxStepHeight:.5}});
+ for(let i=0;i<4;i++){await frame(strict.actor,{x:1});await frame(lenient.actor,{x:1});}
+ assert.ok(strict.actor.getState().x<4);
+ assert.ok(lenient.actor.getState().x>strict.actor.getState().x);
+ assert.ok(strict.actor.getState().footY>=p.skinWidth);
+});
