@@ -102,12 +102,12 @@
     },
     {
       "path": "src/core/inventory-integrity.mjs",
-      "blobSha": "acd2ecf2050739a29f2826300cf65dd8ecc02cbe",
+      "blobSha": "99245f8368862c2a1c29ad7afe21a08a5f8d8f21",
       "exists": true,
       "kind": "code",
       "references": [],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 5249
+      "contentLength": 5315
     },
     {
       "path": "schemas/internal-asset-inventory.schema.json",
@@ -165,14 +165,14 @@
     },
     {
       "path": "tests/inventory-integrity.test.mjs",
-      "blobSha": "95fe6e28bca94660733bc9dc4a4ddf7287eef27d",
+      "blobSha": "25f1d299e1b8222e0920c718e3a4b75833343d51",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/inventory-integrity.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4501
+      "contentLength": 5298
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "66c7d43c555b499bbadb32d49a6c62d2fc386dce",
-      "contentLength": 16490,
+      "blobSha": "5a4a0e374f512e557e34ccf9490c71409c197a7a",
+      "contentLength": 17010,
       "verifiedBy": "exact Git blob hash"
     },
     {
@@ -3747,8 +3747,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/inventory-integrity.mjs",
       "exists": true,
-      "blobSha": "acd2ecf2050739a29f2826300cf65dd8ecc02cbe",
-      "version": 4,
+      "blobSha": "99245f8368862c2a1c29ad7afe21a08a5f8d8f21",
+      "version": 5,
       "dependencies": [],
       "dependents": [
         {
@@ -3765,7 +3765,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 5249
+        "contentLength": 5315
       },
       "changeHistory": [
         {
@@ -3788,6 +3788,13 @@
           "previousBlobSha": "bc3e9cd4bb371b945050f4fea44d727c4702aac6",
           "blobSha": "acd2ecf2050739a29f2826300cf65dd8ecc02cbe",
           "note": "Reciprocal reference graph normalization; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "acd2ecf2050739a29f2826300cf65dd8ecc02cbe",
+          "blobSha": "99245f8368862c2a1c29ad7afe21a08a5f8d8f21",
+          "note": "Automatic CRUD reverse reference reconciliation; CI pending"
         }
       ],
       "ciEvidence": {
@@ -4009,8 +4016,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/inventory-integrity.test.mjs",
       "exists": true,
-      "blobSha": "95fe6e28bca94660733bc9dc4a4ddf7287eef27d",
-      "version": 5,
+      "blobSha": "25f1d299e1b8222e0920c718e3a4b75833343d51",
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-011",
@@ -4028,7 +4035,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4501
+        "contentLength": 5298
       },
       "changeHistory": [
         {
@@ -4058,6 +4065,13 @@
           "previousBlobSha": "6042843054460865498130d20e0ce78c9241f211",
           "blobSha": "95fe6e28bca94660733bc9dc4a4ddf7287eef27d",
           "note": "Reciprocal reference graph normalization; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "95fe6e28bca94660733bc9dc4a4ddf7287eef27d",
+          "blobSha": "25f1d299e1b8222e0920c718e3a4b75833343d51",
+          "note": "Automatic CRUD reverse reference reconciliation; CI pending"
         }
       ],
       "ciEvidence": {
@@ -15777,7 +15791,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 15,
+      "version": 16,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15887,11 +15901,18 @@
           "previousBlobSha": "620158180449b68748a756622e89d7bfa179cad6",
           "blobSha": "66c7d43c555b499bbadb32d49a6c62d2fc386dce",
           "note": "Reciprocal reference graph normalization; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "66c7d43c555b499bbadb32d49a6c62d2fc386dce",
+          "blobSha": "5a4a0e374f512e557e34ccf9490c71409c197a7a",
+          "note": "Automatic CRUD reverse reference reconciliation; CI pending"
         }
       ],
-      "blobSha": "66c7d43c555b499bbadb32d49a6c62d2fc386dce",
+      "blobSha": "5a4a0e374f512e557e34ccf9490c71409c197a7a",
       "contentMetadata": {
-        "contentLength": 16490
+        "contentLength": 17010
       }
     },
     {
