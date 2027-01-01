@@ -17,7 +17,7 @@
     "conclusion": "success"
   },
   "total": 10,
-  "completed": 3,
+  "completed": 4,
   "items": [
     {
       "id": "INF-01",
@@ -117,9 +117,21 @@
     {
       "id": "INF-09",
       "title": "Retry and rollback",
-      "status": "pending",
-      "details": "",
-      "evidence": null
+      "status": "complete",
+      "details": "Batch rollback on failed intermediate operation, bounded lock retry (0..5), exhaustion safety, stale-snapshot rejection, atomic save and CI regression verified; no unsafe stale-lock deletion.",
+      "evidence": {
+        "verifiedCommit": "fd2caed34153cd1b9a1cd08d32c9981fb40ead0a",
+        "coreRunId": 53122678950,
+        "androidRunId": 53122678930,
+        "changedFiles": [
+          "scripts/apply-inventory-mutations.mjs",
+          "tests/inventory-persistence.test.mjs"
+        ],
+        "designPaths": [
+          "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+          "design/internal/asset-inventory.json"
+        ]
+      }
     },
     {
       "id": "INF-10",
