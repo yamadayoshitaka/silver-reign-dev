@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "id": "AUDIO-DEV2-ACTOR-TEST",
+  "status": "test-only",
+  "formalPlacementAllowed": false,
+  "sourceCommit": "8b5e61d4a1d666e6760ead6352ba95ca0b3680f3",
+  "sourceRegistryPath": "dev2/audio/assets/audio-assets.json",
+  "effects": [
+    {
+      "id": "kenney_impact_footstep_grass_000",
+      "path": "assets/migration/dev2-character-audio/effects/kenney_impact_footstep_grass_000.ogg",
+      "sourcePath": "dev2/audio/assets/kenney_impact_footstep_grass_000.ogg",
+      "sourceBlobSha": "e9749a980e7b28e8aea767b1231ff45c2bebe493",
+      "bytes": 6538,
+      "sourceRegistry": {
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/impact-sounds",
+        "licenseEvidenceUrl": "https://kenney.nl/assets/impact-sounds",
+        "licenseVerified": true,
+        "commercialUse": true,
+        "redistributionAllowed": true,
+        "url": "assets/kenney_impact_footstep_grass_000.ogg",
+        "category": "effect",
+        "duration": 0.777574,
+        "loop": false,
+        "loopStart": 0,
+        "loopEnd": 0.777574,
+        "volume": 1,
+        "author": "Kenney"
+      },
+      "status": "test-only-byte-and-decode-verified"
+    },
+    {
+      "id": "kenney_impact_impactSoft_medium_000",
+      "path": "assets/migration/dev2-character-audio/effects/kenney_impact_impactSoft_medium_000.ogg",
+      "sourcePath": "dev2/audio/assets/kenney_impact_impactSoft_medium_000.ogg",
+      "sourceBlobSha": "92b26045df2bce253415e7f8099977c7f4da39b9",
+      "bytes": 4236,
+      "sourceRegistry": {
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/impact-sounds",
+        "licenseEvidenceUrl": "https://kenney.nl/assets/impact-sounds",
+        "licenseVerified": true,
+        "commercialUse": true,
+        "redistributionAllowed": true,
+        "url": "assets/kenney_impact_impactSoft_medium_000.ogg",
+        "category": "effect",
+        "duration": 0.118005,
+        "loop": false,
+        "loopStart": 0,
+        "loopEnd": 0.118005,
+        "volume": 1,
+        "author": "Kenney"
+      },
+      "status": "test-only-byte-and-decode-verified"
+    },
+    {
+      "id": "kenney_rpg_knifeSlice",
+      "path": "assets/migration/dev2-character-audio/effects/kenney_rpg_knifeSlice.ogg",
+      "sourcePath": "dev2/audio/assets/kenney_rpg_knifeSlice.ogg",
+      "sourceBlobSha": "33453f2285f03e9361a1eda859adea1936513f80",
+      "bytes": 9252,
+      "sourceRegistry": {
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/rpg-audio",
+        "licenseEvidenceUrl": "https://kenney.nl/assets/rpg-audio",
+        "licenseVerified": true,
+        "commercialUse": true,
+        "redistributionAllowed": true,
+        "url": "assets/kenney_rpg_knifeSlice.ogg",
+        "category": "effect",
+        "duration": 0.599546,
+        "loop": false,
+        "loopStart": 0,
+        "loopEnd": 0.599546,
+        "volume": 1,
+        "author": "Kenney"
+      },
+      "status": "test-only-byte-and-decode-verified"
+    },
+    {
+      "id": "kenney_rpg_knifeSlice2",
+      "path": "assets/migration/dev2-character-audio/effects/kenney_rpg_knifeSlice2.ogg",
+      "sourcePath": "dev2/audio/assets/kenney_rpg_knifeSlice2.ogg",
+      "sourceBlobSha": "0522748d45ffb412ebddfbdd41e72743ca40ddbf",
+      "bytes": 9197,
+      "sourceRegistry": {
+        "license": "CC0-1.0",
+        "sourceUrl": "https://kenney.nl/assets/rpg-audio",
+        "licenseEvidenceUrl": "https://kenney.nl/assets/rpg-audio",
+        "licenseVerified": true,
+        "commercialUse": true,
+        "redistributionAllowed": true,
+        "url": "assets/kenney_rpg_knifeSlice2.ogg",
+        "category": "effect",
+        "duration": 0.568798,
+        "loop": false,
+        "loopStart": 0,
+        "loopEnd": 0.568798,
+        "volume": 1,
+        "author": "Kenney"
+      },
+      "status": "test-only-byte-and-decode-verified"
+    }
+  ],
+  "policy": {
+    "effectVolume": 0.65,
+    "bgmVolume": 0.45,
+    "maxVoices": 8
+  },
+  "bindings": [
+    {
+      "actionId": "ACT-DEV2-walk",
+      "event": "footstep",
+      "audioId": "kenney_impact_footstep_grass_000",
+      "status": "test-only-provisional"
+    },
+    {
+      "actionId": "ACT-DEV2-run",
+      "event": "footstep",
+      "audioId": "kenney_impact_footstep_grass_000",
+      "status": "test-only-provisional"
+    },
+    {
+      "actionId": "ACT-DEV2-slash_down",
+      "event": "start",
+      "audioId": "kenney_rpg_knifeSlice",
+      "status": "test-only-provisional"
+    },
+    {
+      "actionId": "ACT-DEV2-slash_diag",
+      "event": "start",
+      "audioId": "kenney_rpg_knifeSlice2",
+      "status": "test-only-provisional"
+    },
+    {
+      "actionId": "ACT-DEV2-thrust",
+      "event": "start",
+      "audioId": "kenney_rpg_knifeSlice",
+      "status": "test-only-provisional"
+    },
+    {
+      "actionId": "ACT-DEV2-land",
+      "event": "start",
+      "audioId": "kenney_impact_impactSoft_medium_000",
+      "status": "test-only-provisional; audition pending"
+    }
+  ],
+  "unbound": [
+    {
+      "actions": [
+        "ACT-NEWDEV-ENTERWATER",
+        "ACT-DEV2-swim",
+        "ACT-DEV2-swim_tread",
+        "ACT-DEV2-dive",
+        "ACT-NEWDEV-SURFACE",
+        "ACT-NEWDEV-EXITWATER"
+      ],
+      "reason": "No approved source water effect binary in pinned DEV2; environment WATER_LOOP_TEST is fixture-only and may not be substituted."
+    }
+  ],
+  "bgm": {
+    "sourceManifestPath": "data/migration/dev2-character-audio/source-manifest.json",
+    "sourceBindingsPath": "data/migration/dev2-character-audio/source/instance-audio-bindings.json",
+    "stageAssociation": "Explicit registered stage IDs only; unassigned sectors inherit continent.",
+    "dayNight": "No source-specific day/night track override; preserve source BGM across day/night."
+  }
+}

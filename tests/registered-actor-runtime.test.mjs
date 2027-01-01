@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createRegisteredActorRuntime} from '../src/core/registered-actor-runtime.mjs';
+import {buildTerrainLayer1} from '../src/core/terrain-layer1.mjs';
+const master=JSON.parse(fs.readFileSync(new URL('../design/registered-actor-runtime.json',import.meta.url)));
+const p={id:'test',speed:3.2,gravity:9.81,radius:.32,height:1.75,skinWidth:.02,maxSlopeDegrees:35,maxStepHeight:.3,snapDistance:.2,maxSubstep:.12,maxFrameSeconds:.1};
+const field=(height=0)=>buildTerrainLayer1({baseMaster:{id:'TEST'},heightfield:{width:128,depth:16,cellSizeMeters:2,heights:Array.from({length:128*16},(_,i)=>typeof height==='function'?height(i%128,Math.floor(i/128)):height)},revision:1}).collider;
+function create(options={}){const played=[],sounds=[],stops=[];const actor=createRegisteredActorRuntime({collider:field(),policy:p,master,spawn:{x:2,z:4},hasMotion:()=>true,playMotion:(clip,o)=>played.push([clip,o]),stopMotion:()=>stops.push(true),emitAudio:(action,event)=>sounds.push([action,event]),...options});return {actor,played,sounds,stops};}
+const frame=(actor,options={})=>actor.tick({x:0,z:0,dive:false,speedMode:'human',dt:.1,...options});
+test('source speeds, analog and retained movement during ordered 3-hit combo',async()=>{
+ const {actor,played,sounds}=create();
+ await frame(actor,{dt:0});
+ assert.equal(played.at(-1)[0],'idle');
+ assert.equal(await actor.attack(),true);assert.equal(played.at(-1)[0],'slash_down');
+ assert.equal(await actor.attack(),true);assert.equal(await actor.attack(),true);assert.equal(await actor.attack(),true);assert.equal(await actor.attack(),false);
+ const state=await frame(actor,{x:.5});assert.ok(Math.abs(state.x-2-(32/3*.5*.1))<1e-9);
+ assert.equal(state.activeAttack,'weak');
+ assert.equal(await actor.motionFinished('fake'),false);
+ await actor.motionFinished('slash_down');assert.equal(played.at(-1)[0],'slash_diag');
+ await actor.motionFinished('slash_diag');assert.equal(played.at(-1)[0],'thrust');
+ await actor.motionFinished('thrust');assert.equal(played.at(-1)[0],'slash_down');
+ await actor.motionFinished('slash_down');
+ const prior=actor.getState().x;
+ const horse=await frame(actor,{x:.5,speedMode:'horse'});
+ assert.ok(Math.abs(horse.x-prior-32*.5*.1)<1e-9);
+ assert.equal(played.at(-1)[0],'run');assert.ok(sounds.some(([id])=>id==='ACT-DEV2-slash_diag'));
+});
+test('fall >3 seconds damages HP, stays airborne and down/recovery do not embed',async()=>{
+ const {actor,played}=create({spawn:{x:2,z:4,footY:200}});
+ let s;for(let i=0;i<29;i++)s=await frame(actor);
+ assert.equal(s.hp,100);assert.equal(s.grounded,false);assert.equal(s.clipName,'fall');
+ for(let i=0;i<3;i++)s=await frame(actor);
+ assert.ok(s.hp<100);assert.equal(s.grounded,false);
+ for(let i=0;i<70;i++){s=await frame(actor);assert.ok(s.footY>=p.skinWidth-1e-8)}
+ assert.ok(played.some(([clip])=>clip==='down'));assert.ok(played.some(([clip])=>clip==='recover'));assert.equal(s.grounded,true);assert.equal(s.clipName,'idle');
+});
+test('swim surface breath, dive 25s hp drain and 30s terminal drown; no missing motion substitution',async()=>{
+ let {actor}=create({collider:field(-25),spawn:{x:2,z:4,footY:-1.6},waterAt:()=>0});
+ let s;for(let i=0;i<100;i++)s=await frame(actor);
+ assert.equal(s.swimming,true);assert.equal(s.submerged,false);assert.equal(s.hp,100);assert.equal(s.air,30);
+ ({actor}=create({collider:field(-25),waterAt:()=>0,hasMotion:clip=>clip==='idle'}));
+ for(let i=0;i<250;i++)s=await frame(actor,{dive:true});
+ assert.ok(Math.abs(s.underwaterSeconds-25)<1e-7);assert.ok(s.hp>99.999);assert.equal(s.motionMissing,'MOT-P245-DEV-DIVE');assert.equal(s.clipName,null);
+ for(let i=0;i<10;i++)s=await frame(actor,{dive:true});
+ assert.ok(s.hp<81&&s.hp>79);assert.equal(s.drowned,false);
+ for(let i=0;i<40;i++)s=await frame(actor,{dive:true});
+ assert.equal(s.hp,0);assert.equal(s.drowned,true);assert.equal(s.deathCause,'drown');assert.equal(s.motionMissing,'MOT-P245-DEV-DROWN');
+ assert.equal(await actor.attack(),false);
+});
+test('water visible below cliff must not teleport actor to water surface',async()=>{
+ const {actor}=create({collider:field(-25),spawn:{x:2,z:4,footY:120},waterAt:()=>0});
+ const s=await frame(actor);assert.equal(s.swimming,false);assert.ok(s.footY>119&&s.footY<120);
+});
+test('registered horizontal sweep blocks movement without altering authoritative support',async()=>{
+ const {actor}=create({sweepHorizontal:({x,z})=>({x,z})});
+ const state=await frame(actor,{x:1});assert.equal(state.x,2);assert.equal(state.moving,false);assert.ok(state.footY>=p.skinWidth);
+});

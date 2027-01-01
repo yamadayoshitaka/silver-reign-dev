@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "id": "ACTOR-DEV2-ERINDOR-RUNTIME-TEST",
+  "qualityStatus": "test-only",
+  "formalPlacementAllowed": false,
+  "sourceCommit": "8b5e61d4a1d666e6760ead6352ba95ca0b3680f3",
+  "sourceRuntimePath": "dev2/erindor-walk-prototype.html",
+  "movement": {
+    "humanMps": 10.666666666666666,
+    "horseMps": 32,
+    "waterMps": 2.5,
+    "airborneFactor": 0.38,
+    "minMovementThreshold": 0.08,
+    "footstepIntervalSeconds": 0.38
+  },
+  "vitals": {
+    "maxHp": 100,
+    "maxStamina": 100,
+    "drainPerSecond": 4,
+    "recoverPerSecond": 12,
+    "swimDepthM": 1.05,
+    "damageStartSeconds": 25,
+    "deathSeconds": 30
+  },
+  "transitions": {
+    "landSeconds": 0.6,
+    "downSeconds": 1.4,
+    "recoverSeconds": 0.6
+  },
+  "attack": {
+    "roles": [
+      "weak",
+      "medium",
+      "strong"
+    ],
+    "queueLimit": 3,
+    "deferredNextComboLimit": 1,
+    "allowMovement": true,
+    "waitForPreviousClip": true
+  },
+  "eventIds": {
+    "tick": "EVT-ACTOR-FRAME",
+    "attack": "EVT-ACTOR-ATTACK",
+    "motionFinished": "EVT-ACTOR-MOTION-FINISHED"
+  },
+  "programs": [
+    {
+      "id": "PGM-ACTOR-PHYSICS",
+      "handlerKey": "actor.physics"
+    },
+    {
+      "id": "PGM-ACTOR-ATTACK-QUEUE",
+      "handlerKey": "actor.attack"
+    },
+    {
+      "id": "PGM-ACTOR-MOTION-FINISHED",
+      "handlerKey": "actor.finished"
+    },
+    {
+      "id": "PGM-ACTOR-ACTION",
+      "handlerKey": "actor.action"
+    }
+  ],
+  "events": [
+    {
+      "id": "EVT-ACTOR-FRAME",
+      "programId": "PGM-ACTOR-PHYSICS"
+    },
+    {
+      "id": "EVT-ACTOR-ATTACK",
+      "programId": "PGM-ACTOR-ATTACK-QUEUE"
+    },
+    {
+      "id": "EVT-ACTOR-MOTION-FINISHED",
+      "programId": "PGM-ACTOR-MOTION-FINISHED"
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-IDLE",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-DEV2-idle"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-WALK",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-DEV2-walk"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-FAST",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-DEV2-run"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-WEAK",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-DEV2-slash_down"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-MEDIUM",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-DEV2-slash_diag"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-STRONG",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-DEV2-thrust"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-FALL",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-DEV2-fall"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-LAND",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-DEV2-land"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-DOWN",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-DEV2-down"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-RECOVER",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-DEV2-recover"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-SWIM",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-DEV2-swim"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-TREAD",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-DEV2-swim_tread"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-DIVE",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-DEV2-dive"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-DROWN",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-DEV2-drown"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-ENTERWATER",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-NEWDEV-ENTERWATER"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-SURFACE",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-NEWDEV-SURFACE"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-EXITWATER",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-NEWDEV-EXITWATER"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-FALLDAMAGE",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-NEWDEV-FALLDAMAGE"
+      }
+    },
+    {
+      "id": "EVT-ACTOR-ACTION-WATERDAMAGE",
+      "programId": "PGM-ACTOR-ACTION",
+      "parameters": {
+        "actionId": "ACT-NEWDEV-WATERDAMAGE"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "role": "idle",
+      "actionId": "ACT-DEV2-idle",
+      "eventId": "EVT-ACTOR-ACTION-IDLE",
+      "clipName": "idle",
+      "requestedMotionId": "MOT-P245-DEV-IDLE",
+      "loop": true,
+      "transitionOnly": false,
+      "sourceActionId": "idle",
+      "registrationStatus": "requires-exact-character-clip-registration"
+    },
+    {
+      "role": "walk",
+      "actionId": "ACT-DEV2-walk",
+      "eventId": "EVT-ACTOR-ACTION-WALK",
+      "clipName": "walk",
+      "requestedMotionId": "MOT-P245-DEV-WALK",
+      "loop": true,
+      "transitionOnly": false,
+      "sourceActionId": "walk",
+      "registrationStatus": "requires-exact-character-clip-registration"
+    },
+    {
+      "role": "fast",
+      "actionId": "ACT-DEV2-run",
+      "eventId": "EVT-ACTOR-ACTION-FAST",
+      "clipName": "run",
+      "requestedMotionId": "MOT-P245-DEV-RUN",
+      "loop": true,
+      "transitionOnly": false,
+      "sourceActionId": "run",
+      "registrationStatus": "requires-exact-character-clip-registration"
+    },
+    {
+      "role": "weak",
+      "actionId": "ACT-DEV2-slash_down",
+      "eventId": "EVT-ACTOR-ACTION-WEAK",
+      "clipName": "slash_down",
+      "requestedMotionId": "MOT-P245-DEV-SLASH-DOWN",
+      "loop": false,
+      "transitionOnly": false,
+      "sourceActionId": "slash_down",
+      "registrationStatus": "requires-exact-character-clip-registration"
+    },
+    {
+      "role": "medium",
+      "actionId": "ACT-DEV2-slash_diag",
+      "eventId": "EVT-ACTOR-ACTION-MEDIUM",
+      "clipName": "slash_diag",
+      "requestedMotionId": "MOT-P245-DEV-SLASH-DIAG",
+      "loop": false,
+      "transitionOnly": false,
+      "sourceActionId": "slash_diag",
+      "registrationStatus": "requires-exact-character-clip-registration"
+    },
+    {
+      "role": "strong",
+      "actionId": "ACT-DEV2-thrust",
+      "eventId": "EVT-ACTOR-ACTION-STRONG",
+      "clipName": "thrust",
+      "requestedMotionId": "MOT-P245-DEV-THRUST",
+      "loop": false,
+      "transitionOnly": false,
+      "sourceActionId": "thrust",
+      "registrationStatus": "requires-exact-character-clip-registration"
+    },
+    {
+      "role": "fall",
+      "actionId": "ACT-DEV2-fall",
+      "eventId": "EVT-ACTOR-ACTION-FALL",
+      "clipName": "fall",
+      "requestedMotionId": "MOT-P245-DEV-FALL",
+      "loop": false,
+      "transitionOnly": false,
+      "sourceActionId": "fall",
+      "registrationStatus": "requires-exact-character-clip-registration"
+    },
+    {
+      "role": "land",
+      "actionId": "ACT-DEV2-land",
+      "eventId": "EVT-ACTOR-ACTION-LAND",
+      "clipName": "land",
+      "requestedMotionId": "MOT-P245-DEV-LAND",
+      "loop": false,
+      "transitionOnly": false,
+      "sourceActionId": "land",
+      "registrationStatus": "requires-exact-character-clip-registration"
+    },
+    {
+      "role": "down",
+      "actionId": "ACT-DEV2-down",
+      "eventId": "EVT-ACTOR-ACTION-DOWN",
+      "clipName": "down",
+      "requestedMotionId": "MOT-P245-DEV-DOWN",
+      "loop": false,
+      "transitionOnly": false,
+      "sourceActionId": "down",
+      "registrationStatus": "requires-exact-character-clip-registration"
+    },
+    {
+      "role": "recover",
+      "actionId": "ACT-DEV2-recover",
+      "eventId": "EVT-ACTOR-ACTION-RECOVER",
+      "clipName": "recover",
+      "requestedMotionId": "MOT-P245-DEV-RECOVER",
+      "loop": false,
+      "transitionOnly": false,
+      "sourceActionId": "recover",
+      "registrationStatus": "requires-exact-character-clip-registration"
+    },
+    {
+      "role": "swim",
+      "actionId": "ACT-DEV2-swim",
+      "eventId": "EVT-ACTOR-ACTION-SWIM",
+      "clipName": "swim",
+      "requestedMotionId": "MOT-P245-DEV-SWIM",
+      "loop": true,
+      "transitionOnly": false,
+      "sourceActionId": "swim",
+      "registrationStatus": "requires-exact-character-clip-registration"
+    },
+    {
+      "role": "tread",
+      "actionId": "ACT-DEV2-swim_tread",
+      "eventId": "EVT-ACTOR-ACTION-TREAD",
+      "clipName": "swim_tread",
+      "requestedMotionId": "MOT-P245-DEV-SWIM-TREAD",
+      "loop": true,
+      "transitionOnly": false,
+      "sourceActionId": "swim_tread",
+      "registrationStatus": "requires-exact-character-clip-registration"
+    },
+    {
+      "role": "dive",
+      "actionId": "ACT-DEV2-dive",
+      "eventId": "EVT-ACTOR-ACTION-DIVE",
+      "clipName": "dive",
+      "requestedMotionId": "MOT-P245-DEV-DIVE",
+      "loop": true,
+      "transitionOnly": false,
+      "sourceActionId": "dive",
+      "registrationStatus": "requires-exact-character-clip-registration"
+    },
+    {
+      "role": "drown",
+      "actionId": "ACT-DEV2-drown",
+      "eventId": "EVT-ACTOR-ACTION-DROWN",
+      "clipName": "drown",
+      "requestedMotionId": "MOT-P245-DEV-DROWN",
+      "loop": false,
+      "transitionOnly": false,
+      "sourceActionId": "drown",
+      "registrationStatus": "requires-exact-character-clip-registration"
+    },
+    {
+      "role": "enterWater",
+      "actionId": "ACT-NEWDEV-ENTERWATER",
+      "eventId": "EVT-ACTOR-ACTION-ENTERWATER",
+      "clipName": null,
+      "requestedMotionId": null,
+      "loop": null,
+      "transitionOnly": true,
+      "sourceActionId": null,
+      "registrationStatus": "new-dev-physics-event"
+    },
+    {
+      "role": "surface",
+      "actionId": "ACT-NEWDEV-SURFACE",
+      "eventId": "EVT-ACTOR-ACTION-SURFACE",
+      "clipName": null,
+      "requestedMotionId": null,
+      "loop": null,
+      "transitionOnly": true,
+      "sourceActionId": null,
+      "registrationStatus": "new-dev-physics-event"
+    },
+    {
+      "role": "exitWater",
+      "actionId": "ACT-NEWDEV-EXITWATER",
+      "eventId": "EVT-ACTOR-ACTION-EXITWATER",
+      "clipName": null,
+      "requestedMotionId": null,
+      "loop": null,
+      "transitionOnly": true,
+      "sourceActionId": null,
+      "registrationStatus": "new-dev-physics-event"
+    },
+    {
+      "role": "fallDamage",
+      "actionId": "ACT-NEWDEV-FALLDAMAGE",
+      "eventId": "EVT-ACTOR-ACTION-FALLDAMAGE",
+      "clipName": null,
+      "requestedMotionId": null,
+      "loop": null,
+      "transitionOnly": true,
+      "sourceActionId": null,
+      "registrationStatus": "new-dev-physics-event"
+    },
+    {
+      "role": "waterDamage",
+      "actionId": "ACT-NEWDEV-WATERDAMAGE",
+      "eventId": "EVT-ACTOR-ACTION-WATERDAMAGE",
+      "clipName": null,
+      "requestedMotionId": null,
+      "loop": null,
+      "transitionOnly": true,
+      "sourceActionId": null,
+      "registrationStatus": "new-dev-physics-event"
+    }
+  ],
+  "rules": [
+    "Requested motion ID is not an admission: use an exact registered skeletal clip on the selected model or report missing and stop motion.",
+    "Land/down/recover duration uses DEV2 fallback physical state durations; motion completion can complete those transitions only when that exact clip is playing.",
+    "Fall damage and water integration use copied DEV2 source functions.",
+    "New DEV event-only entry/surface/exit/damage roles have no invented motion."
+  ]
+}

@@ -1,0 +1,1662 @@
+{
+  "schemaVersion": 1,
+  "id": "NEWDEV-BATCH-20270101",
+  "targetBranch": "dev-walk3d",
+  "baselineCommit": "4bde721a0895ca9c59432bbfe21e07cd0d4f4f9a",
+  "sourceCommit": "8b5e61d4a1d666e6760ead6352ba95ca0b3680f3",
+  "completionRule": [
+    "functional implementation",
+    "acceptance criteria",
+    "automated tests",
+    "successful Actions run ID and commit",
+    "design/inventory synchronized"
+  ],
+  "completedWorkItems": 0,
+  "completedQualityChecks": 0,
+  "qualityTotal": 150,
+  "workTotal": 45,
+  "phases": [
+    {
+      "id": 1,
+      "name": "現状確認"
+    },
+    {
+      "id": 2,
+      "name": "共通バッチ"
+    },
+    {
+      "id": 3,
+      "name": "並列実装"
+    },
+    {
+      "id": 4,
+      "name": "資産生成登録"
+    },
+    {
+      "id": 5,
+      "name": "ランタイム統合"
+    },
+    {
+      "id": 6,
+      "name": "検証"
+    },
+    {
+      "id": 7,
+      "name": "品質ゲート"
+    },
+    {
+      "id": 8,
+      "name": "開発環境"
+    }
+  ],
+  "workItems": [
+    {
+      "id": "NEWDEV-001",
+      "phase": 1,
+      "name": "新DEV",
+      "acceptanceIds": [
+        "NEWDEV-Q001",
+        "NEWDEV-Q002",
+        "NEWDEV-Q003",
+        "NEWDEV-Q004"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-002",
+      "phase": 1,
+      "name": "DEV2",
+      "acceptanceIds": [
+        "NEWDEV-Q005",
+        "NEWDEV-Q006",
+        "NEWDEV-Q007",
+        "NEWDEV-Q008"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-003",
+      "phase": 1,
+      "name": "設計",
+      "acceptanceIds": [
+        "NEWDEV-Q009",
+        "NEWDEV-Q010",
+        "NEWDEV-Q011",
+        "NEWDEV-Q012"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-004",
+      "phase": 1,
+      "name": "資産",
+      "acceptanceIds": [
+        "NEWDEV-Q013",
+        "NEWDEV-Q014",
+        "NEWDEV-Q015",
+        "NEWDEV-Q016"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-005",
+      "phase": 2,
+      "name": "差分",
+      "acceptanceIds": [
+        "NEWDEV-Q017",
+        "NEWDEV-Q018",
+        "NEWDEV-Q019"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-006",
+      "phase": 2,
+      "name": "インポート",
+      "acceptanceIds": [
+        "NEWDEV-Q020",
+        "NEWDEV-Q021",
+        "NEWDEV-Q022"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-007",
+      "phase": 2,
+      "name": "登録",
+      "acceptanceIds": [
+        "NEWDEV-Q023",
+        "NEWDEV-Q024",
+        "NEWDEV-Q025"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-008",
+      "phase": 2,
+      "name": "台帳",
+      "acceptanceIds": [
+        "NEWDEV-Q026",
+        "NEWDEV-Q027",
+        "NEWDEV-Q028"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-009",
+      "phase": 2,
+      "name": "CI",
+      "acceptanceIds": [
+        "NEWDEV-Q029",
+        "NEWDEV-Q030",
+        "NEWDEV-Q031"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-010",
+      "phase": 3,
+      "name": "モデル",
+      "acceptanceIds": [
+        "NEWDEV-Q032",
+        "NEWDEV-Q033",
+        "NEWDEV-Q034",
+        "NEWDEV-Q035"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-011",
+      "phase": 3,
+      "name": "モデル",
+      "acceptanceIds": [
+        "NEWDEV-Q036",
+        "NEWDEV-Q037",
+        "NEWDEV-Q038",
+        "NEWDEV-Q039"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-012",
+      "phase": 3,
+      "name": "人物",
+      "acceptanceIds": [
+        "NEWDEV-Q040",
+        "NEWDEV-Q041",
+        "NEWDEV-Q042",
+        "NEWDEV-Q043"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-013",
+      "phase": 3,
+      "name": "UI",
+      "acceptanceIds": [
+        "NEWDEV-Q044",
+        "NEWDEV-Q045",
+        "NEWDEV-Q046",
+        "NEWDEV-Q047"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-014",
+      "phase": 3,
+      "name": "制御",
+      "acceptanceIds": [
+        "NEWDEV-Q048",
+        "NEWDEV-Q049",
+        "NEWDEV-Q050",
+        "NEWDEV-Q051"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-015",
+      "phase": 3,
+      "name": "カメラ",
+      "acceptanceIds": [
+        "NEWDEV-Q052",
+        "NEWDEV-Q053",
+        "NEWDEV-Q054",
+        "NEWDEV-Q055"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-016",
+      "phase": 3,
+      "name": "イベント",
+      "acceptanceIds": [
+        "NEWDEV-Q056",
+        "NEWDEV-Q057",
+        "NEWDEV-Q058",
+        "NEWDEV-Q059"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-017",
+      "phase": 3,
+      "name": "動作",
+      "acceptanceIds": [
+        "NEWDEV-Q060",
+        "NEWDEV-Q061",
+        "NEWDEV-Q062",
+        "NEWDEV-Q063"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-018",
+      "phase": 3,
+      "name": "戦闘",
+      "acceptanceIds": [
+        "NEWDEV-Q064",
+        "NEWDEV-Q065",
+        "NEWDEV-Q066",
+        "NEWDEV-Q067"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-019",
+      "phase": 3,
+      "name": "戦闘",
+      "acceptanceIds": [
+        "NEWDEV-Q068",
+        "NEWDEV-Q069",
+        "NEWDEV-Q070"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-020",
+      "phase": 3,
+      "name": "音源",
+      "acceptanceIds": [
+        "NEWDEV-Q071",
+        "NEWDEV-Q072",
+        "NEWDEV-Q073"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-021",
+      "phase": 3,
+      "name": "音源",
+      "acceptanceIds": [
+        "NEWDEV-Q074",
+        "NEWDEV-Q075",
+        "NEWDEV-Q076",
+        "NEWDEV-Q077"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-022",
+      "phase": 3,
+      "name": "陸物理",
+      "acceptanceIds": [
+        "NEWDEV-Q078",
+        "NEWDEV-Q079",
+        "NEWDEV-Q080",
+        "NEWDEV-Q081"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-023",
+      "phase": 3,
+      "name": "落下",
+      "acceptanceIds": [
+        "NEWDEV-Q082",
+        "NEWDEV-Q083",
+        "NEWDEV-Q084",
+        "NEWDEV-Q085"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-024",
+      "phase": 3,
+      "name": "水物理",
+      "acceptanceIds": [
+        "NEWDEV-Q086",
+        "NEWDEV-Q087",
+        "NEWDEV-Q088",
+        "NEWDEV-Q089"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-025",
+      "phase": 3,
+      "name": "水物理",
+      "acceptanceIds": [
+        "NEWDEV-Q090",
+        "NEWDEV-Q091",
+        "NEWDEV-Q092",
+        "NEWDEV-Q093"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-026",
+      "phase": 3,
+      "name": "衝突",
+      "acceptanceIds": [
+        "NEWDEV-Q094",
+        "NEWDEV-Q095",
+        "NEWDEV-Q096",
+        "NEWDEV-Q097"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-027",
+      "phase": 3,
+      "name": "衝突",
+      "acceptanceIds": [
+        "NEWDEV-Q098",
+        "NEWDEV-Q099",
+        "NEWDEV-Q100",
+        "NEWDEV-Q101"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-028",
+      "phase": 3,
+      "name": "環境",
+      "acceptanceIds": [
+        "NEWDEV-Q102",
+        "NEWDEV-Q103",
+        "NEWDEV-Q104",
+        "NEWDEV-Q105"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-029",
+      "phase": 3,
+      "name": "環境",
+      "acceptanceIds": [
+        "NEWDEV-Q106",
+        "NEWDEV-Q107",
+        "NEWDEV-Q108",
+        "NEWDEV-Q109"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-030",
+      "phase": 3,
+      "name": "環境",
+      "acceptanceIds": [
+        "NEWDEV-Q110",
+        "NEWDEV-Q111",
+        "NEWDEV-Q112"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-031",
+      "phase": 3,
+      "name": "最適化",
+      "acceptanceIds": [
+        "NEWDEV-Q113",
+        "NEWDEV-Q114",
+        "NEWDEV-Q115",
+        "NEWDEV-Q116"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-032",
+      "phase": 4,
+      "name": "生成",
+      "acceptanceIds": [
+        "NEWDEV-Q117",
+        "NEWDEV-Q118",
+        "NEWDEV-Q119"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-033",
+      "phase": 4,
+      "name": "登録",
+      "acceptanceIds": [
+        "NEWDEV-Q120",
+        "NEWDEV-Q121",
+        "NEWDEV-Q122"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-034",
+      "phase": 4,
+      "name": "登録",
+      "acceptanceIds": [
+        "NEWDEV-Q123",
+        "NEWDEV-Q124",
+        "NEWDEV-Q125"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-035",
+      "phase": 4,
+      "name": "保存",
+      "acceptanceIds": [
+        "NEWDEV-Q126",
+        "NEWDEV-Q127",
+        "NEWDEV-Q128"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-036",
+      "phase": 5,
+      "name": "描画",
+      "acceptanceIds": [
+        "NEWDEV-Q129",
+        "NEWDEV-Q130",
+        "NEWDEV-Q131"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-037",
+      "phase": 5,
+      "name": "操作",
+      "acceptanceIds": [
+        "NEWDEV-Q132",
+        "NEWDEV-Q133",
+        "NEWDEV-Q134"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-038",
+      "phase": 5,
+      "name": "状態",
+      "acceptanceIds": [
+        "NEWDEV-Q135",
+        "NEWDEV-Q136",
+        "NEWDEV-Q137"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-039",
+      "phase": 5,
+      "name": "互換",
+      "acceptanceIds": [
+        "NEWDEV-Q138",
+        "NEWDEV-Q139",
+        "NEWDEV-Q140"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-040",
+      "phase": 6,
+      "name": "自動",
+      "acceptanceIds": [
+        "NEWDEV-Q141",
+        "NEWDEV-Q142",
+        "NEWDEV-Q143"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-041",
+      "phase": 6,
+      "name": "ブラウザ",
+      "acceptanceIds": [
+        "NEWDEV-Q144",
+        "NEWDEV-Q145",
+        "NEWDEV-Q146"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-042",
+      "phase": 6,
+      "name": "回帰",
+      "acceptanceIds": [
+        "NEWDEV-Q147"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-043",
+      "phase": 7,
+      "name": "負荷",
+      "acceptanceIds": [
+        "NEWDEV-Q148"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-044",
+      "phase": 7,
+      "name": "証拠",
+      "acceptanceIds": [
+        "NEWDEV-Q149"
+      ],
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-045",
+      "phase": 8,
+      "name": "反映",
+      "acceptanceIds": [
+        "NEWDEV-Q150"
+      ],
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "qualityChecks": [
+    {
+      "id": "NEWDEV-Q001",
+      "workId": "NEWDEV-001",
+      "acceptance": "ブランチ固定",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q002",
+      "workId": "NEWDEV-001",
+      "acceptance": "最新コミット確定",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q003",
+      "workId": "NEWDEV-001",
+      "acceptance": "直近CI結果確定",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q004",
+      "workId": "NEWDEV-001",
+      "acceptance": "書込先境界確認",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q005",
+      "workId": "NEWDEV-002",
+      "acceptance": "移植元コミット固定",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q006",
+      "workId": "NEWDEV-002",
+      "acceptance": "800区画正本照合",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q007",
+      "workId": "NEWDEV-002",
+      "acceptance": "105街道原本照合",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q008",
+      "workId": "NEWDEV-002",
+      "acceptance": "森林3010配置照合",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q009",
+      "workId": "NEWDEV-003",
+      "acceptance": "外部設計ID照合",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q010",
+      "workId": "NEWDEV-003",
+      "acceptance": "内部台帳照合",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q011",
+      "workId": "NEWDEV-003",
+      "acceptance": "既存ランタイム確認",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q012",
+      "workId": "NEWDEV-003",
+      "acceptance": "並行開発保護",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q013",
+      "workId": "NEWDEV-004",
+      "acceptance": "P245頭部実体",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q014",
+      "workId": "NEWDEV-004",
+      "acceptance": "R53身体実体",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q015",
+      "workId": "NEWDEV-004",
+      "acceptance": "元クリップ一覧",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q016",
+      "workId": "NEWDEV-004",
+      "acceptance": "音源ライセンス確認",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q017",
+      "workId": "NEWDEV-005",
+      "acceptance": "SHA固定取得",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q018",
+      "workId": "NEWDEV-005",
+      "acceptance": "同一SHAスキップ",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q019",
+      "workId": "NEWDEV-005",
+      "acceptance": "変更検出",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q020",
+      "workId": "NEWDEV-006",
+      "acceptance": "JSON検証",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q021",
+      "workId": "NEWDEV-006",
+      "acceptance": "GLB検証",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q022",
+      "workId": "NEWDEV-006",
+      "acceptance": "音源検証",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q023",
+      "workId": "NEWDEV-007",
+      "acceptance": "ID一意性",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q024",
+      "workId": "NEWDEV-007",
+      "acceptance": "参照整合性",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q025",
+      "workId": "NEWDEV-007",
+      "acceptance": "依存逆引き",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q026",
+      "workId": "NEWDEV-008",
+      "acceptance": "ハッシュ更新",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q027",
+      "workId": "NEWDEV-008",
+      "acceptance": "実体パス更新",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q028",
+      "workId": "NEWDEV-008",
+      "acceptance": "履歴保持",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q029",
+      "workId": "NEWDEV-009",
+      "acceptance": "独立ジョブ分離",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q030",
+      "workId": "NEWDEV-009",
+      "acceptance": "失敗ログ抽出",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q031",
+      "workId": "NEWDEV-009",
+      "acceptance": "公開禁止",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q032",
+      "workId": "NEWDEV-010",
+      "acceptance": "不要な旧頭部除去",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q033",
+      "workId": "NEWDEV-010",
+      "acceptance": "胴体首の除去",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q034",
+      "workId": "NEWDEV-010",
+      "acceptance": "頭部位置整合",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q035",
+      "workId": "NEWDEV-010",
+      "acceptance": "接合リム形状",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q036",
+      "workId": "NEWDEV-011",
+      "acceptance": "首ウェイト",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q037",
+      "workId": "NEWDEV-011",
+      "acceptance": "首法線",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q038",
+      "workId": "NEWDEV-011",
+      "acceptance": "材質保持",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q039",
+      "workId": "NEWDEV-011",
+      "acceptance": "既存骨格保持",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q040",
+      "workId": "NEWDEV-012",
+      "acceptance": "結合GLB実体",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q041",
+      "workId": "NEWDEV-012",
+      "acceptance": "永続パス",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q042",
+      "workId": "NEWDEV-012",
+      "acceptance": "キャラID参照",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q043",
+      "workId": "NEWDEV-012",
+      "acceptance": "一覧詳細プレビュー",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q044",
+      "workId": "NEWDEV-013",
+      "acceptance": "左下スティック",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q045",
+      "workId": "NEWDEV-013",
+      "acceptance": "右下攻撃",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q046",
+      "workId": "NEWDEV-013",
+      "acceptance": "画面安全領域",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q047",
+      "workId": "NEWDEV-013",
+      "acceptance": "タッチ解放",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q048",
+      "workId": "NEWDEV-014",
+      "acceptance": "強度移動",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q049",
+      "workId": "NEWDEV-014",
+      "acceptance": "人間速度",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q050",
+      "workId": "NEWDEV-014",
+      "acceptance": "馬相当速度",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q051",
+      "workId": "NEWDEV-014",
+      "acceptance": "速度切替",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q052",
+      "workId": "NEWDEV-015",
+      "acceptance": "追従",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q053",
+      "workId": "NEWDEV-015",
+      "acceptance": "右スワイプ",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q054",
+      "workId": "NEWDEV-015",
+      "acceptance": "移動軸連動",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q055",
+      "workId": "NEWDEV-015",
+      "acceptance": "カメラ設定マスタ",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q056",
+      "workId": "NEWDEV-016",
+      "acceptance": "UIイベントID",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q057",
+      "workId": "NEWDEV-016",
+      "acceptance": "プログラムID",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q058",
+      "workId": "NEWDEV-016",
+      "acceptance": "ハンドラ登録",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q059",
+      "workId": "NEWDEV-016",
+      "acceptance": "不正ID拒否",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q060",
+      "workId": "NEWDEV-017",
+      "acceptance": "待機",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q061",
+      "workId": "NEWDEV-017",
+      "acceptance": "歩行",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q062",
+      "workId": "NEWDEV-017",
+      "acceptance": "高速",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q063",
+      "workId": "NEWDEV-017",
+      "acceptance": "実クリップ参照",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q064",
+      "workId": "NEWDEV-018",
+      "acceptance": "弱攻撃",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q065",
+      "workId": "NEWDEV-018",
+      "acceptance": "中攻撃",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q066",
+      "workId": "NEWDEV-018",
+      "acceptance": "強攻撃",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q067",
+      "workId": "NEWDEV-018",
+      "acceptance": "入力予約",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q068",
+      "workId": "NEWDEV-019",
+      "acceptance": "移動攻撃",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q069",
+      "workId": "NEWDEV-019",
+      "acceptance": "順序保持",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q070",
+      "workId": "NEWDEV-019",
+      "acceptance": "予約上限",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q071",
+      "workId": "NEWDEV-020",
+      "acceptance": "大陸BGM",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q072",
+      "workId": "NEWDEV-020",
+      "acceptance": "ステージ継承",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q073",
+      "workId": "NEWDEV-020",
+      "acceptance": "昼夜条件",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q074",
+      "workId": "NEWDEV-021",
+      "acceptance": "足音",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q075",
+      "workId": "NEWDEV-021",
+      "acceptance": "攻撃音",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q076",
+      "workId": "NEWDEV-021",
+      "acceptance": "着地音",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q077",
+      "workId": "NEWDEV-021",
+      "acceptance": "水音",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q078",
+      "workId": "NEWDEV-022",
+      "acceptance": "接地",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q079",
+      "workId": "NEWDEV-022",
+      "acceptance": "斜面",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q080",
+      "workId": "NEWDEV-022",
+      "acceptance": "段差",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q081",
+      "workId": "NEWDEV-022",
+      "acceptance": "重力",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q082",
+      "workId": "NEWDEV-023",
+      "acceptance": "継続落下",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q083",
+      "workId": "NEWDEV-023",
+      "acceptance": "3秒ダメージ",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q084",
+      "workId": "NEWDEV-023",
+      "acceptance": "着地",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q085",
+      "workId": "NEWDEV-023",
+      "acceptance": "ダウン埋没防止",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q086",
+      "workId": "NEWDEV-024",
+      "acceptance": "水面判定",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q087",
+      "workId": "NEWDEV-024",
+      "acceptance": "入水",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q088",
+      "workId": "NEWDEV-024",
+      "acceptance": "泳ぎ",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q089",
+      "workId": "NEWDEV-024",
+      "acceptance": "潜水",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q090",
+      "workId": "NEWDEV-025",
+      "acceptance": "浮上",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q091",
+      "workId": "NEWDEV-025",
+      "acceptance": "25秒HP減少",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q092",
+      "workId": "NEWDEV-025",
+      "acceptance": "30秒溺死",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q093",
+      "workId": "NEWDEV-025",
+      "acceptance": "陸上復帰",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q094",
+      "workId": "NEWDEV-026",
+      "acceptance": "地形支持面",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q095",
+      "workId": "NEWDEV-026",
+      "acceptance": "樹木幹",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q096",
+      "workId": "NEWDEV-026",
+      "acceptance": "岩",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q097",
+      "workId": "NEWDEV-026",
+      "acceptance": "建物",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q098",
+      "workId": "NEWDEV-027",
+      "acceptance": "ガードレール",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q099",
+      "workId": "NEWDEV-027",
+      "acceptance": "ASSY部品別ID",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q100",
+      "workId": "NEWDEV-027",
+      "acceptance": "材質参照",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q101",
+      "workId": "NEWDEV-027",
+      "acceptance": "個体除去",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q102",
+      "workId": "NEWDEV-028",
+      "acceptance": "星環暦",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q103",
+      "workId": "NEWDEV-028",
+      "acceptance": "時刻",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q104",
+      "workId": "NEWDEV-028",
+      "acceptance": "昼夜",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q105",
+      "workId": "NEWDEV-028",
+      "acceptance": "太陽月",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q106",
+      "workId": "NEWDEV-029",
+      "acceptance": "星雲",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q107",
+      "workId": "NEWDEV-029",
+      "acceptance": "照明",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q108",
+      "workId": "NEWDEV-029",
+      "acceptance": "季節",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q109",
+      "workId": "NEWDEV-029",
+      "acceptance": "天候積雪",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q110",
+      "workId": "NEWDEV-030",
+      "acceptance": "川",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q111",
+      "workId": "NEWDEV-030",
+      "acceptance": "滝",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q112",
+      "workId": "NEWDEV-030",
+      "acceptance": "環境音",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q113",
+      "workId": "NEWDEV-031",
+      "acceptance": "GLB負荷",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q114",
+      "workId": "NEWDEV-031",
+      "acceptance": "LOD",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q115",
+      "workId": "NEWDEV-031",
+      "acceptance": "インスタンス",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q116",
+      "workId": "NEWDEV-031",
+      "acceptance": "描画負荷",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q117",
+      "workId": "NEWDEV-032",
+      "acceptance": "Blenderバッチ",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q118",
+      "workId": "NEWDEV-032",
+      "acceptance": "GLB構文",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q119",
+      "workId": "NEWDEV-032",
+      "acceptance": "スキン骨格",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q120",
+      "workId": "NEWDEV-033",
+      "acceptance": "キャラクターID",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q121",
+      "workId": "NEWDEV-033",
+      "acceptance": "モーションID",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q122",
+      "workId": "NEWDEV-033",
+      "acceptance": "アクション音源ID",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q123",
+      "workId": "NEWDEV-034",
+      "acceptance": "配置／ベースID",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q124",
+      "workId": "NEWDEV-034",
+      "acceptance": "物理ID",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q125",
+      "workId": "NEWDEV-034",
+      "acceptance": "環境ID",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q126",
+      "workId": "NEWDEV-035",
+      "acceptance": "保存2Dリビジョン",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q127",
+      "workId": "NEWDEV-035",
+      "acceptance": "自動コライダー",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q128",
+      "workId": "NEWDEV-035",
+      "acceptance": "描画派生",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q129",
+      "workId": "NEWDEV-036",
+      "acceptance": "実L1",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q130",
+      "workId": "NEWDEV-036",
+      "acceptance": "PBR第2層",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q131",
+      "workId": "NEWDEV-036",
+      "acceptance": "第3層",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q132",
+      "workId": "NEWDEV-037",
+      "acceptance": "登録人物",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q133",
+      "workId": "NEWDEV-037",
+      "acceptance": "実操作",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q134",
+      "workId": "NEWDEV-037",
+      "acceptance": "実衝突",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q135",
+      "workId": "NEWDEV-038",
+      "acceptance": "物理イベント",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q136",
+      "workId": "NEWDEV-038",
+      "acceptance": "モーション連携",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q137",
+      "workId": "NEWDEV-038",
+      "acceptance": "音連携",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q138",
+      "workId": "NEWDEV-039",
+      "acceptance": "30画面導線",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q139",
+      "workId": "NEWDEV-039",
+      "acceptance": "テスト設定分離",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q140",
+      "workId": "NEWDEV-039",
+      "acceptance": "本番設定無変更",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q141",
+      "workId": "NEWDEV-040",
+      "acceptance": "単体テスト",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q142",
+      "workId": "NEWDEV-040",
+      "acceptance": "参照破損テスト",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q143",
+      "workId": "NEWDEV-040",
+      "acceptance": "不正データ拒否",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q144",
+      "workId": "NEWDEV-041",
+      "acceptance": "実WebGL",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q145",
+      "workId": "NEWDEV-041",
+      "acceptance": "実入力",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q146",
+      "workId": "NEWDEV-041",
+      "acceptance": "音実再生",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q147",
+      "workId": "NEWDEV-042",
+      "acceptance": "800区画／105街道／森林3010配置",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q148",
+      "workId": "NEWDEV-043",
+      "acceptance": "三角形計測／描画回数測定／メモリ／端末確認",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q149",
+      "workId": "NEWDEV-044",
+      "acceptance": "首接合目視／実モーション確認／全CI成功",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "NEWDEV-Q150",
+      "workId": "NEWDEV-045",
+      "acceptance": "開発URL反映／キャラクター画面確認／エリンドル3D確認／本番非公開",
+      "status": "unverified",
+      "evidence": []
+    }
+  ],
+  "note": "Initial acceptance ledger; previously successful CI is baseline evidence only. Compound criteria require every component. No item counted complete before new CI and design sync."
+}

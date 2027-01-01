@@ -1,0 +1,129 @@
+// Derived collision data for the NEW DEV saved registered 2D revision.
+// DEV2 source: layer3-contact-runtime.mjs and guardrail-terrain-support.mjs (pinned in runtime profile).
+// Colliders share exactly the same placement rows as the renderer; no independent decorative map.
+import {sampleTerrainHeight} from './terrain-layer1.mjs';
+import {segmentDistance} from './registered-dev2-scene-plan.mjs';
+const finite=Number.isFinite;
+const require=(ok,msg)=>{if(!ok)throw Error('Base collider: '+msg)};
+const nonempty=x=>typeof x==='string'&&x.length>0;
+export function generateRegisteredRailInstances(plan,policy){
+ require(plan?.revisionId&&policy?.id,'saved revision and policy required');
+ const {focus,geometry,collider,seaLevel}=plan,size=geometry.sectorSizeMeters,h=(x,z)=>sampleTerrainHeight(collider,x,z);
+ const cells=new Map(plan.cells.map(c=>[c.key,c])),byPath=new Map();
+ const radius=plan.policy.detailRadiusMeters;
+ for(const r of plan.roads){
+  require(r.railDefinition?.id===r.railMasterId&&r.railDefinition.placementReady,'rail master missing '+r.id);
+  const rows=byPath.get(r.railPath)??[];byPath.set(r.railPath,rows);
+  for(let i=1;i<r.centerline.length;i++){
+   const a=r.centerline[i-1],b=r.centerline[i],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
+   if(!len||segmentDistance(focus.x,focus.z,a,b)>radius)continue;
+   const nx=-dz/len*r.width/2,nz=dx/len*r.width/2,endpoint=Math.max(policy.guardrailEndpointClearanceMeters,r.width);
+   for(let d=r.pitch/2,k=0;d<len;d+=r.pitch,k++)for(const side of [-1,1]){
+    if(d<endpoint||len-d<endpoint)continue;
+    const x=a.x+dx*d/len+nx*side*policy.guardrailSideOffsetFactor,z=a.z+dz*d/len+nz*side*policy.guardrailSideOffsetFactor;
+    const y=h(x,z),pitch=r.railPitch??r.pitch;
+    if(y===null||y<=seaLevel||Math.hypot(x-focus.x,z-focus.z)>radius||rows.length>=plan.policy.maxRailInstances)continue;
+    if(plan.roads.some(other=>other.id!==r.id&&other.centerline.slice(1).some((end,j)=>segmentDistance(x,z,other.centerline[j],end)<other.width*policy.guardrailOtherRoadClearanceFactor)))continue;
+    const c=cells.get(Math.floor((x-geometry.originX)/size)+','+Math.floor((z-geometry.originZ)/size));
+    require(c,'rail has no base '+r.id);
+    const front=h(x+dx/len*pitch/2,z+dz/len*pitch/2),back=h(x-dx/len*pitch/2,z-dz/len*pitch/2);
+    if(front===null||back===null)continue;
+    const support=y+Math.min(policy.guardrailMaxLiftMeters,Math.max(0,front-y,back-y));
+    rows.push({x,y:support,z,yaw:Math.atan2(-dz,dx),pitch,baseId:c.baseId,baseInstanceId:c.instanceId,placementId:r.id,masterId:r.railMasterId,childIndex:JSON.stringify([i,k,side]),definition:r.railDefinition});
+   }
+  }
+ }
+ return byPath;
+}
+function enterGrid(x,z,size){return Math.floor(x/size)+','+Math.floor(z/size)}
+function horizontalRadius(c){return c.shape==='cylinder'?c.radius:Math.hypot(c.halfX,c.halfZ)}
+function penetration(c,x,z,footY,radius,height){
+ if(footY>=c.maxY||footY+height<=c.minY)return 0;
+ const dx=x-c.x,dz=z-c.z;
+ if(c.shape==='cylinder')return Math.max(0,c.radius+radius-Math.hypot(dx,dz));
+ const cos=Math.cos(c.yaw),sin=Math.sin(c.yaw),lx=cos*dx-sin*dz,lz=sin*dx+cos*dz;
+ const ox=Math.abs(lx)-c.halfX,oz=Math.abs(lz)-c.halfZ;
+ return Math.max(0,radius-(Math.hypot(Math.max(0,ox),Math.max(0,oz))+Math.min(0,Math.max(ox,oz))));
+}
+/** Base-indexed solids plus independent component IDs; supports selective component removal. */
+export function createRegisteredColliderIndex({revisionId,cells,policy,terrain}){
+ require(nonempty(revisionId)&&Array.isArray(cells)&&finite(policy?.cellSizeMeters)&&policy.cellSizeMeters>0&&finite(policy.maxSubstepMeters)&&policy.maxSubstepMeters>0&&finite(policy.maxSweepMeters)&&policy.maxSweepMeters>0,'invalid scene policy');
+ const byBase=new Map(cells.map(c=>[c.instanceId,new Set()])),baseMasters=new Map(cells.map(c=>[c.instanceId,c.baseId])),rows=new Map(),grid=new Map(),coverage=new Map();
+ const size=policy.cellSizeMeters;
+ function register(row){
+  require(row&&['baseId','baseInstanceId','placementId','masterId','componentId','materialId'].every(k=>nonempty(row[k]))&&baseMasters.get(row.baseInstanceId)===row.baseId&&(Number.isSafeInteger(row.childIndex)||nonempty(row.childIndex))&&[row.x,row.z,row.minY,row.maxY].every(finite)&&row.maxY>row.minY&&['cylinder','box'].includes(row.shape),'invalid component/owner');
+  require(row.shape==='cylinder'?finite(row.radius)&&row.radius>0:[row.halfX,row.halfZ,row.yaw].every(finite)&&row.halfX>0&&row.halfZ>0,'invalid collider dimensions');
+  const id=JSON.stringify([row.baseInstanceId,row.placementId,row.masterId,row.childIndex,row.componentId]);
+  require(!rows.has(id),'duplicate collider '+id);
+  const reach=horizontalRadius(row);require(reach<=100,'collider bounds too large');
+  const item=Object.freeze({...row,id}),keys=[];
+  for(let a=Math.floor((row.x-reach)/size);a<=Math.floor((row.x+reach)/size);a++)
+   for(let b=Math.floor((row.z-reach)/size);b<=Math.floor((row.z+reach)/size);b++){
+    const key=a+','+b;if(!grid.has(key))grid.set(key,new Set());grid.get(key).add(id);keys.push(key);
+   }
+  rows.set(id,item);coverage.set(id,keys);byBase.get(row.baseInstanceId).add(id);return id;
+ }
+ function removeComponent(id){
+  const row=rows.get(id);if(!row)return false;
+  for(const key of coverage.get(id)){const bucket=grid.get(key);bucket.delete(id);if(!bucket.size)grid.delete(key)}
+  byBase.get(row.baseInstanceId).delete(id);coverage.delete(id);rows.delete(id);return true;
+ }
+ function nearby(x,z,radius){
+  const ids=new Set();
+  for(let a=Math.floor((x-radius)/size);a<=Math.floor((x+radius)/size);a++)
+   for(let b=Math.floor((z-radius)/size);b<=Math.floor((z+radius)/size);b++)
+    for(const id of grid.get(a+','+b)??[])ids.add(id);
+  return [...ids].map(id=>rows.get(id));
+ }
+ function sweep(from,to,actor){
+  const {radius,height}=actor,endY=to.footY??from.footY;require([from.x,from.z,from.footY,to.x,to.z,endY,radius,height].every(finite)&&radius>0&&height>=2*radius,'invalid sweep');
+  const dx=to.x-from.x,dz=to.z-from.z,length=Math.hypot(dx,dz);
+  require(length<=policy.maxSweepMeters,'movement too long');
+  const n=Math.max(1,Math.ceil(length/Math.min(policy.maxSubstepMeters,radius/2))),sx=dx/n,sz=dz/n;
+  let x=from.x,z=from.z,y=from.footY;const hits=new Set();
+  const canMove=(xx,zz,yy)=>{
+   for(const c of nearby(xx,zz,radius)){
+    const next=penetration(c,xx,zz,yy,radius,height);
+    const old=penetration(c,x,z,y,radius,height);
+    if(next>1e-8&&next>=old-1e-8){hits.add(c.id);return false}
+   }
+   x=xx;z=zz;y=yy;return true;
+  };
+  for(let j=0;j<n;j++){const yy=from.footY+(endY-from.footY)*(j+1)/n;if(!canMove(x+sx,z+sz,yy)){if(sx)canMove(x+sx,z,yy);if(sz)canMove(x,z+sz,yy)}}
+  return {x,z,contacts:[...hits].map(id=>rows.get(id)),blocked:hits.size>0};
+ }
+ return {revisionId,terrain,register,removeComponent,sweep,list:()=>[...rows.values()],forBase:id=>[...(byBase.get(id)??[])].map(k=>rows.get(k))};
+}
+/** Build from shared rendered instances. Material IDs are checked against registered master IDs. */
+export function buildRegisteredBaseColliders({plan,detail,rails,policy,materialIds,railBoundsByPath}){
+ const index=createRegisteredColliderIndex({revisionId:plan.revisionId,cells:plan.cells,policy,terrain:plan.collider});
+ const resolveMaterial=id=>{const mapped=policy.materialAliases[id]??id;require(materialIds.has(mapped),'unregistered material '+id);return mapped};
+ const add=(row,component,shape)=>index.register({baseId:row.baseId,baseInstanceId:row.baseInstanceId,placementId:row.placementId,masterId:row.masterId,childIndex:row.childIndex,componentId:component.componentId,sourceMaterialId:component.materialId,materialId:resolveMaterial(component.materialId),...shape});
+ for(const {recipe,instances} of detail.entries.values())for(const r of instances){
+  const components=recipe.collisionComponents;
+  require(Array.isArray(components),'missing solid/non-solid declaration '+r.masterId);
+  for(const c of components){
+   require(c.shape==='registered_trunk_radius','unsupported registered vegetation collider '+c.shape);
+   add(r,c,{shape:'cylinder',x:r.x,z:r.z,minY:r.y,maxY:r.y+recipe.dimensions.height_m*policy.treeTrunkHeightFactor*r.scale,radius:recipe.dimensions.trunk_diameter_m*r.scale/2});
+  }
+  const extra=policy.supplementalColliders[r.masterId];
+  if(extra){const d=recipe.dimensions.height_m*r.scale,[hx,hy,hz]=extra.halfExtentsFactors;
+   add(r,extra,{shape:'box',x:r.x,z:r.z,yaw:r.rotation,halfX:hx*d,halfZ:hz*d,minY:r.y+Math.max(0,(extra.centerHeightFactor-hy)*d),maxY:r.y+(extra.centerHeightFactor+hy)*d});
+  }
+ }
+ for(const [path,rows] of rails){
+  if(!rows.length)continue;
+  // Use measured bounds from the actual loaded GLB, matching its rendered normalization.
+  const bounds=railBoundsByPath.get(path);
+  require(bounds&&[bounds.spanX,bounds.spanY,bounds.spanZ].every(v=>finite(v)&&v>0),'missing measured rail bounds');
+  for(const r of rows){
+   const s=r.pitch/bounds.spanX;
+   const components=r.definition.collisionComponents,post=components?.find(c=>c.shape==='registered_guardrail_post_radius'),bar=components?.find(c=>c.shape==='registered_guardrail_crossbar_radius');
+   require(post&&bar,'registered rail components missing');
+   add(r,post,{shape:'cylinder',x:r.x,z:r.z,minY:r.y,maxY:r.y+bounds.spanY*s,radius:post.radiusM});
+   // Conservative full-height registered crossbar contact over rendered segment; no gap from sampled circles.
+   add(r,bar,{shape:'box',x:r.x,z:r.z,yaw:r.yaw,halfX:r.pitch/2,halfZ:Math.max(bar.radiusM,bounds.spanZ*s/2),minY:r.y,maxY:r.y+bounds.spanY*s});
+  }
+ }
+ return index;
+}

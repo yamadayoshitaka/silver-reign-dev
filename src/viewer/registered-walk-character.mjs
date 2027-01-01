@@ -1,3 +1,4 @@
+import {buildCandidateClips} from '../core/dev2-physics/animation-master-clip-builder.mjs';
 // Test-only adapter for independently verified, registered skinned character GLBs.
 // No built-in character/animation fallback, procedural motion, or runtime source-repository references.
 const finite = Number.isFinite;
@@ -103,7 +104,7 @@ function disposeModel(scene) {
  * reference motionMasters; clips remain the exact embedded animation, never fabricated.
  */
 export async function loadRegisteredWalkCharacter({
-  THREE, GLTFLoader, scene, characterMaster, modelAsset, motionMasters, assetBaseUrl = ""
+  THREE, GLTFLoader, scene, characterMaster, modelAsset, motionMasters, assetBaseUrl = "", externalActionRuntime = false, candidateMotionRequests = [], onMotionFinished = () => {}
 }) {
   if (!THREE?.Group || !THREE?.AnimationMixer || !THREE?.LoadingManager || !GLTFLoader ||
       typeof scene?.add !== "function" || typeof scene?.remove !== "function") {
@@ -129,6 +130,27 @@ export async function loadRegisteredWalkCharacter({
   let root, mixer;
   try {
     const clips = extractClips(gltf, registered);
+    // Only registered and actually embedded skeletal clips are available to the external action master.
+    const extraClips = new Map(); const candidateClipNames=new Set();
+    if (externalActionRuntime) {
+      const bones = collectSkinnedBones(gltf.scene);
+      for (const m of motionMasters) {
+        if (m.modelId !== modelAsset.id || m.qualityStatus !== "test-only" || m.rootMotionPolicy !== "in-place") continue;
+        const matches = gltf.animations.filter(c => c.name === m.clipName);
+        if (matches.length === 1 && matches[0].duration > 0 && matches[0].tracks?.some(t => realBoneTrack(t,bones))) extraClips.set(m.clipName,{master:m,clip:matches[0]});
+      }
+      // DEV2 candidate bone-keyframes are an explicit source-defined test motion, not an embedded clip.
+      const unsupported=candidateMotionRequests.filter(m=>m.clipName&&!extraClips.has(m.clipName)&&m.requestedMotionId);
+      if(unsupported.length){
+        const derived=buildCandidateClips(THREE,gltf.scene);
+        for(const req of unsupported){
+          const clip=derived.clips[req.clipName];
+          if(!derived.missing[req.clipName]&&clip?.tracks?.length&&clip.tracks.every(t=>realBoneTrack(t,bones))){
+            extraClips.set(req.clipName,{master:{id:req.requestedMotionId},clip});candidateClipNames.add(req.clipName);
+          }
+        }
+      }
+    }
     root = new THREE.Group();
     root.name = characterMaster.id;
     const modelPivot = new THREE.Group();
@@ -147,6 +169,19 @@ export async function loadRegisteredWalkCharacter({
       actions.set(role, action);
     }
     let disposed = false, activeRole = null, baseRole = "idle", attacking = false;
+    let externalAction = null, externalClip = null;
+    const stopClip = () => {externalAction?.stop();externalAction=null;externalClip=null};
+    const playClip = (clipName,{loop=false,restart=false}={}) => {
+      if (!externalActionRuntime || disposed) return false;
+      const row=extraClips.get(clipName);
+      if(!row) return false;
+      if(externalClip===clipName&&!restart)return true;
+      const previous=externalAction,next=mixer.clipAction(row.clip);
+      if(previous&&previous!==next)previous.stop();
+      next.reset().setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:1);
+      next.clampWhenFinished=!loop;next.setEffectiveTimeScale(1).setEffectiveWeight(1).play();
+      externalAction=next;externalClip=clipName;return true;
+    };
     function select(role) {
       if (activeRole === role) return;
       const previous = actions.get(activeRole);
@@ -159,12 +194,14 @@ export async function loadRegisteredWalkCharacter({
       activeRole = role;
     }
     const finished = event => {
-      if (disposed || !attacking || event.action !== actions.get("attack")) return;
+      if (disposed) return;
+      if(externalActionRuntime){if(event.action===externalAction)onMotionFinished(externalClip);return;}
+      if (!attacking || event.action !== actions.get("attack")) return;
       attacking = false;
       select(baseRole);
     };
     mixer.addEventListener("finished", finished);
-    select(baseRole);
+    if(!externalActionRuntime)select(baseRole);
     scene.add(root);
     return {
       root,
@@ -176,8 +213,10 @@ export async function loadRegisteredWalkCharacter({
         }
         root.position.set(state.x, state.footY, state.z);
         root.rotation.y = state.yaw;
-        baseRole = state.moving && state.grounded ? "walk" : "idle";
-        if (!attacking) select(baseRole);
+        if(!externalActionRuntime){
+          baseRole = state.moving && state.grounded ? "walk" : "idle";
+          if (!attacking) select(baseRole);
+        }
         mixer.update(dt);
       },
       attack() {
@@ -186,7 +225,11 @@ export async function loadRegisteredWalkCharacter({
         select("attack");
         return true;
       },
-      getActiveMotionId() { return registered.get(activeRole)?.id ?? null; },
+      hasClip(name) {return extraClips.has(name);},
+      candidateClipNames:[...candidateClipNames],
+      playClip,
+      stopClip,
+      getActiveMotionId() { return externalActionRuntime ? extraClips.get(externalClip)?.master.id??null : registered.get(activeRole)?.id ?? null; },
       dispose() {
         if (disposed) return;
         disposed = true;
@@ -205,3 +248,4 @@ export async function loadRegisteredWalkCharacter({
     throw error;
   }
 }
+

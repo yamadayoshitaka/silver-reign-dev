@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "status": "test-only",
+  "source": {
+    "repository": "yamadayoshitaka/hai-gin-rpg",
+    "commitSha": "8b5e61d4a1d666e6760ead6352ba95ca0b3680f3",
+    "paths": [
+      "dev2/erindor-walk-prototype.html",
+      "dev2/objects/registry.json",
+      "dev2/objects/map-tiles/common-terrain-base/layer3-contact-runtime.mjs",
+      "dev2/ui/guardrail-terrain-support.mjs",
+      "dev2/objects/environment-master.json",
+      "dev2/objects/environment-action-audio-master.json"
+    ]
+  },
+  "collision": {
+    "id": "PHYS-DEV2-BASE-COLLIDER-TEST",
+    "cellSizeMeters": 12,
+    "maxSweepMeters": 100,
+    "maxSubstepMeters": 0.12,
+    "treeTrunkHeightFactor": 0.42,
+    "guardrailSideOffsetFactor": 1.22,
+    "guardrailEndpointClearanceMeters": 5,
+    "guardrailOtherRoadClearanceFactor": 0.65,
+    "guardrailMaxLiftMeters": 0.65,
+    "materialAliases": {
+      "timber-oak": "MAT-DEV2-WOOD_DARK_OAK"
+    },
+    "supplementalColliders": {
+      "ERD_FIELD_ROCK_INSTANCED_V1": {
+        "componentId": "rock-body-test",
+        "materialId": "MAT-DEV2-STONE_GREY_DRAFT",
+        "halfExtentsFactors": [
+          0.65,
+          0.377,
+          0.5525
+        ],
+        "centerHeightFactor": 0.31,
+        "status": "test-only",
+        "note": "Conservative rotated bounds from registered renderer's IcosahedronGeometry(size * .65), scale(1,.58,.85), translateY(size*.31). The DEV2 collisionComponents source was empty; this is a new test-only collider pending contact/visual approval."
+      }
+    },
+    "materialAliasNote": "Existing DEV2 timber-oak contact identity is retained; the new DEV test alias points to registered WOOD_DARK_OAK; not formal physical equivalence approval."
+  },
+  "environment": {
+    "id": "ENV-DEV2-SKY-RUNTIME-TEST",
+    "sourceEnvironmentId": "ERD_ENVIRONMENT_MASTER",
+    "calendar": {
+      "name": "星環暦",
+      "daysPerYear": 360,
+      "daysPerWeek": 6,
+      "hoursPerDay": 24,
+      "stepMinutes": 5,
+      "minutesPerSecond": 2
+    },
+    "sky": {
+      "nightColor": "#071225",
+      "dayColor": "#91c8ed",
+      "duskColor": "#bd7869",
+      "stormColor": "#526273",
+      "stormBlend": 0.65,
+      "solarDaylightStart": -0.12,
+      "solarDaylightEnd": 0.2,
+      "solarTwilightStart": -0.5,
+      "solarTwilightEnd": -0.05,
+      "safeWeatherLight": 0.8,
+      "sunBaseIntensity": 0.02,
+      "sunDayIntensity": 1.98,
+      "sunNightIntensity": 1.05,
+      "ambientBaseIntensity": 0.12,
+      "ambientDayIntensity": 1.88,
+      "ambientNightIntensity": 1.9,
+      "starCount": 115,
+      "starRadius": 1550,
+      "starVisibleBelow": 0.15,
+      "starColor": "#e4efff",
+      "starSize": 3,
+      "cloudCount": 20,
+      "cloudRadius": 850,
+      "cloudRotationPerSecond": 0.00015,
+      "moonRadius": 21,
+      "moonDistance": 1050,
+      "moonVisibleBelow": 0.1,
+      "moonColor": "#e4e9ee",
+      "sunDirectionDistance": 1100,
+      "fogNear": 1100,
+      "fogFar": 3200,
+      "fogNearCoefficient": 0.6,
+      "fogFarCoefficient": 0.65,
+      "sunDisc": {
+        "status": "test-only",
+        "radius": 18,
+        "distance": 1050,
+        "color": "#fff0c5",
+        "visibleAboveSolarHeight": 0.05,
+        "note": "Visible sun disc is a new presentation adapter for the existing DEV2 solar direction; visual approval pending."
+      }
+    },
+    "precipitation": {
+      "snowCount": 56,
+      "rainCount": 110,
+      "snowFallSpeed": 0.07,
+      "rainFallSpeed": 0.75,
+      "snowDriftSpeed": 0.025,
+      "rainDriftSpeed": 0.12
+    },
+    "limitations": "Same DEV2 sky equations, source weather/season profiles, source precipitation count. No invented river/waterfall placements or unapproved audio fixtures. Calendar rollover extends original day 1 display using existing design 360/6/24/5. Visible sun disc is a new test-only rendering addition.",
+    "surfaceWeather": {
+      "snowWeatherCoverage": 0.72,
+      "winterCoverage": 0.38,
+      "roadSnowFactor": 0.45,
+      "roadWetnessFactor": 0.72,
+      "otherWetnessFactor": 0.38,
+      "snowNightTint": "#b1c6dc",
+      "snowDayTint": "#f1f5f8",
+      "wetColorFactor": 0.22,
+      "wetRoughnessReduction": 0.24,
+      "minRoughness": 0.32,
+      "snowRoughness": 0.92,
+      "daylightUpdateThreshold": 0.025
+    },
+    "sourceActionAudioMaster": {
+      "path": "data/migration/dev2-erindor/source/environment-action-audio-master.json",
+      "gitBlobSha": "09db46f45455c613dc5395c51e39647ade4ee1c1",
+      "runtimeEnabled": false,
+      "reason": "Byte-preserved DEV2 source fixtureOnly; all source object bindings runtimeEnabled=false and no verified placed runtime GLB/audio."
+    }
+  }
+}

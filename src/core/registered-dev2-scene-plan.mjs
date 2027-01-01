@@ -37,7 +37,7 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
    const origin=d.centerline[0],dx=p.position[0]-origin.x,dz=p.position[2]-origin.z;
    const line=d.centerline.map(v=>({x:v.x+dx,z:v.z+dz}));
    need(line.every(v=>cells.has(Math.min(geometry.columns-1,Math.floor(v.x/size))+','+Math.min(geometry.rows-1,Math.floor(v.z/size)))),'街道の接続ベースなし');
-   roads.push({id:p.instanceId,centerline:line,width:d.widthM,pitch:d.guardrailPitchM,material:material(o.materialMasterId),railPath:asset(rail.geometryRef).path,railMasterId:rail.objectId,railPitch:parse(rail).designPitchM});continue;
+   roads.push({id:p.instanceId,centerline:line,width:d.widthM,pitch:d.guardrailPitchM,material:material(o.materialMasterId),railPath:asset(rail.geometryRef).path,railMasterId:rail.objectId,railDefinition:parse(rail),railPitch:parse(rail).designPitchM});continue;
   }
   const k=key(p);need(cells.has(k),'配置先ベースなし '+p.instanceId);
   if(p.layer===2){
@@ -52,7 +52,7 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
    const total=source.reduce((a,b)=>a+b.weight,0);let done=0,cumulative=0;
    source.forEach((c,i)=>{cumulative+=c.weight;const next=i===source.length-1?count:Math.round(count*cumulative/total);
     const master=object(c.assetId),recipe=parse(master);need(recipe.renderProfile?.startsWith('crossed_alpha_')||recipe.renderProfile==='lowpoly_rock_instanced_v1','第3層未対応レシピ '+c.assetId);
-    if(next>done)vegetation.push({id:p.instanceId,masterId:master.objectId,recipe,cell:cells.get(k),count:next-done,region,seed:(seed+i)>>>0,slopeLimit:d.slopeLimitDeg??40,scale:p.scale[0],rotation:p.rotation[1]});done=next;
+    if(next>done)vegetation.push({id:p.instanceId,masterId:master.objectId,componentIndex:i,recipe,cell:cells.get(k),count:next-done,region,seed:(seed+i)>>>0,slopeLimit:d.slopeLimitDeg??40,scale:p.scale[0],rotation:p.rotation[1]});done=next;
    });
    continue;
   }
@@ -60,7 +60,7 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
  }
  const center=focus??catalog.imported.spawn;need(point(center),'カメラ位置不正');
  const sample=(x,z)=>sampleTerrainHeight(collider,x,z);
- return {revisionId:revision.revisionId,cells:[...cells.values()],surfaces,vegetation,roads,geometry,collider,seaLevel:catalog.imported.seaLevelMeters,focus:{x:center.x,z:center.z,y:sample(center.x,center.z)},policy:catalog.renderPolicy,
+ return {revisionId:revision.revisionId,cells:[...cells.values()],surfaces,vegetation,roads,materialIds:[...materials.keys()],geometry,collider,seaLevel:catalog.imported.seaLevelMeters,focus:{x:center.x,z:center.z,y:sample(center.x,center.z)},policy:catalog.renderPolicy,
   counts:{bases:cells.size,surfaces:surfaces.size,layer3:layers.filter(p=>p.layer===3).length-roads.length,roads:roads.length,registered:layers.length}};
 }
 export function segmentDistance(x,z,a,b){
@@ -87,7 +87,7 @@ export function generateDetailInstances(plan){
    const probes=[h(x+1,z),h(x-1,z),h(x,z+1),h(x,z-1)];if(probes.some(p=>p===null)||Math.atan(Math.hypot((probes[0]-probes[1])/2,(probes[2]-probes[3])/2))*180/Math.PI>v.slopeLimit)continue;
    if(count>=policy.maxVegetationInstances){skipped++;continue}
    if(!entries.has(v.masterId))entries.set(v.masterId,{recipe:v.recipe,instances:[]});
-   const variant=v.recipe.visualVariants?.[i%v.recipe.visualVariants.length];entries.get(v.masterId).instances.push({x,y,z,scale:scale*(variant?.scale??1),rotation:rotation+(variant?.rotationY??0),color:variant?.color??'#ffffff'});count++;
+   const variant=v.recipe.visualVariants?.[i%v.recipe.visualVariants.length];entries.get(v.masterId).instances.push({x,y,z,scale:scale*(variant?.scale??1),rotation:rotation+(variant?.rotationY??0),color:variant?.color??'#ffffff',baseId:v.cell.baseId,baseInstanceId:v.cell.instanceId,placementId:v.id,childIndex:JSON.stringify([v.componentIndex,i]),masterId:v.masterId});count++;
   }
  }
  return {entries,count,skipped};

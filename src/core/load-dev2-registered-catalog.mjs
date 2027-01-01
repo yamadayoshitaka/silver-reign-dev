@@ -8,7 +8,13 @@ export async function loadRegisteredDev2Catalog(json){
  manifest:root+'source-manifest.json',registry:root+'source/object-registry.json',
  audioManifest:'data/migration/dev2-character-audio/source-manifest.json',runtime:'design/walk3d-runtime-masters.json',...profile.sourcePaths};
  const input=Object.fromEntries(await Promise.all(Object.entries(paths).map(async ([k,p])=>[k,await json(p)])));
- const catalog=buildRegisteredDev2Catalog({...input,...profile});
+ 
+ // Runtime masters are explicit and never copied into a component or a separate world map.
+ const configs={uiMaster:'design/ui-atomic-masters.json',eventBindings:'design/event-program-bindings.json',viewMaster:'design/registered-gameplay-view-masters.json',actorMaster:'design/registered-actor-runtime.json',worldProfile:'design/dev2-world-runtime-profile.json',audioMaster:'design/registered-actor-audio.json',sourceBindings:'data/migration/dev2-character-audio/source/instance-audio-bindings.json'};
+ const config=Object.fromEntries(await Promise.all(Object.entries(configs).map(async ([key,path])=>[key,await json(path)])));
+ const catalog=buildRegisteredDev2Catalog({...input,...profile,...config});
  catalog.renderPolicy=profile.renderPolicy;
+ catalog.gameplay={characterProfile:input.characterProfile,characterRegistry:input.characterRegistry,physicsPolicy:input.runtime.physicsPolicy,environmentMaster:input.environmentMaster,audioManifest:input.audioManifest,...config};
+
  return catalog;
 }

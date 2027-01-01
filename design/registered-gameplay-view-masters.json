@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "status": "development-test-only",
+  "designId": "EX-01-MAP3D-PREVIEW",
+  "profiles": {
+    "test": {
+      "id": "UI-GAME-ADDITIONAL-TEST",
+      "defaultSpeed": "human",
+      "storageKey": "silver-reign:gameplay:test:settings:v1"
+    },
+    "production": {
+      "id": "UI-GAME-ADDITIONAL-PRODUCTION",
+      "defaultSpeed": "human",
+      "storageKey": "silver-reign:gameplay:production:settings:v1"
+    }
+  },
+  "camera": {
+    "id": "CAM-ERINDOR-FOLLOW-TEST",
+    "distanceMeters": 6,
+    "heightMeters": 3.5,
+    "targetHeightMeters": 1.225,
+    "initialYawRadians": 3.141592653589793,
+    "radiansPerPixel": 0.008,
+    "rightHalfStart": 0.5,
+    "smoothing": 12
+  },
+  "controls": [
+    {
+      "id": "UI-GAME-SPEED-MODE",
+      "type": "select",
+      "label": "移動速度",
+      "eventId": "EVT-GAME-SPEED-MODE",
+      "anchor": "top-right",
+      "rightPercent": 3,
+      "topPercent": 3,
+      "widthPx": 112,
+      "heightPx": 44,
+      "options": [
+        {
+          "value": "human",
+          "label": "人間"
+        },
+        {
+          "value": "horse",
+          "label": "馬相当"
+        }
+      ]
+    },
+    {
+      "id": "UI-GAME-DIVE",
+      "type": "hold-button",
+      "label": "潜水",
+      "eventId": "EVT-GAME-DIVE",
+      "anchor": "bottom-right",
+      "rightPercent": 10,
+      "bottomPercent": 30,
+      "widthPx": 76,
+      "heightPx": 48
+    },
+    {
+      "id": "UI-GAME-CAMERA-SWIPE",
+      "type": "right-swipe",
+      "label": "カメラ回転",
+      "eventId": "EVT-GAME-CAMERA-SWIPE"
+    }
+  ],
+  "programs": [
+    {
+      "id": "PGM-GAME-SPEED-MODE",
+      "handlerKey": "gameplay.speed"
+    },
+    {
+      "id": "PGM-GAME-DIVE",
+      "handlerKey": "gameplay.dive"
+    },
+    {
+      "id": "PGM-GAME-CAMERA-SWIPE",
+      "handlerKey": "gameplay.camera"
+    }
+  ],
+  "events": [
+    {
+      "id": "EVT-GAME-SPEED-MODE",
+      "sourceUiMasterId": "UI-GAME-SPEED-MODE",
+      "programId": "PGM-GAME-SPEED-MODE"
+    },
+    {
+      "id": "EVT-GAME-DIVE",
+      "sourceUiMasterId": "UI-GAME-DIVE",
+      "programId": "PGM-GAME-DIVE"
+    },
+    {
+      "id": "EVT-GAME-CAMERA-SWIPE",
+      "sourceUiMasterId": "UI-GAME-CAMERA-SWIPE",
+      "programId": "PGM-GAME-CAMERA-SWIPE"
+    }
+  ],
+  "restrictions": [
+    "development-only",
+    "test and production settings use independent keys",
+    "UI emits ID and payload; no runtime business logic in control"
+  ],
+  "runtimeProgramBindings": {
+    "ids": {
+      "tick": "EVT-ERD-GAMEPLAY-TICK",
+      "pose": "EVT-ERD-GAMEPLAY-POSE"
+    },
+    "programs": [
+      {
+        "id": "PGM-ERD-GAMEPLAY-PHYSICS",
+        "handlerKey": "gameplay.physics"
+      },
+      {
+        "id": "PGM-ERD-GAMEPLAY-MOTION",
+        "handlerKey": "gameplay.motion"
+      }
+    ],
+    "events": [
+      {
+        "id": "EVT-ERD-GAMEPLAY-TICK",
+        "programId": "PGM-ERD-GAMEPLAY-PHYSICS"
+      },
+      {
+        "id": "EVT-ERD-GAMEPLAY-POSE",
+        "programId": "PGM-ERD-GAMEPLAY-MOTION"
+      }
+    ]
+  }
+}

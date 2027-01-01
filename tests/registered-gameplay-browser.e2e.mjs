@@ -1,0 +1,41 @@
+// End-to-end only when merged real GLB is present. No fixture/dummy bypass.
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+assert.ok(existsSync(new URL('../assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb',import.meta.url)),'Persistent merged GLB missing');
+const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try{
+ const p=await browser.newPage({viewport:{width:393,height:873},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+ const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ const root=process.env.REGISTERED_BROWSER_ORIGIN??'http://127.0.0.1:8769';
+ await p.goto(root+'/mock30/#/ex-01-map2d-edit');
+ await p.waitForSelector('.erindor-grid .tile');
+ await p.locator('.erindor-grid .tile').nth(379).click();
+ await p.getByRole('button',{name:'3Dプレビュー',exact:true}).click();
+ const box=p.locator('[data-gameplay-ready="true"]');
+ await box.waitFor({timeout:180000});
+ const get=()=>box.evaluate(e=>({...e.dataset}));
+ let state=await get();
+ assert.equal(state.characterId,'CHAR-P245-DOCKED-DEV');assert.equal(state.bases,'800');assert.equal(state.roads,'105');assert.equal(state.layer3,'3019');assert.ok(+state.colliderCount>0);
+ await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.motionId==='MOT-P245-DEV-IDLE',{},{timeout:30000});
+ const lever=await p.locator('[data-ui-master-id="UI-GAME-LEVER"]').boundingBox();assert.ok(lever);
+ const attack=p.locator('[data-ui-master-id="UI-GAME-ATTACK"]');
+ const start=await get();
+ await p.mouse.move(lever.x+lever.width/2,lever.y+lever.height/2);await p.mouse.down();await p.mouse.move(lever.x+lever.width/2,lever.y+lever.height*.03);
+ try{await p.waitForFunction(s=>{const d=document.querySelector('[data-gameplay-ready="true"]')?.dataset;return d&&Math.hypot(+d.actorX-+s.actorX,+d.actorZ-+s.actorZ)>.1},start,{timeout:30000})}finally{await p.mouse.up()}
+ await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.audioUnlocked==='true',null,{timeout:30000});
+ assert.ok((await get()).bgmId);
+ const select=p.locator('[data-ui-master-id="UI-GAME-SPEED-MODE"]');await select.selectOption('horse');await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.speedMode==='horse');
+ await attack.click();await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.actionId==='ACT-DEV2-slash_down',null,{timeout:30000});
+ await p.screenshot({path:'registered-gameplay.png'});
+ const before=await get(),canvas=await box.locator('canvas').first().boundingBox();
+ await p.mouse.move(canvas.x+canvas.width*.72,canvas.y+canvas.height*.25);await p.mouse.down();await p.mouse.move(canvas.x+canvas.width*.9,canvas.y+canvas.height*.25,{steps:4});await p.mouse.up();
+ await p.waitForFunction(y=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.cameraYaw!==y,before.cameraYaw,{timeout:15000});
+ await p.goto(root+'/mock30/#/ex-08-character-studio');await p.locator('.record').filter({hasText:'CHAR-P245-DOCKED-DEV'}).click();
+ await p.waitForSelector('[data-asset-ready="true"]',{timeout:120000});
+ const asset=p.locator('[data-asset-ready="true"]');assert.ok(+await asset.getAttribute('data-skin-count')>0);
+ assert.equal(await asset.getAttribute('data-asset-id'),'ASSET-P245-DOCKED-DEV');
+ await p.screenshot({path:'registered-p245-management.png'});
+ assert.deepEqual(errors,[]);
+ console.log('REGISTERED_GAMEPLAY_REAL_PASS',JSON.stringify({before,after:await asset.evaluate(e=>({...e.dataset}))}));
+}finally{await browser.close()}

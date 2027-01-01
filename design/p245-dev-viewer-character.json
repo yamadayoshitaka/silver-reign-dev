@@ -17,11 +17,12 @@
   },
   "modelAsset": {
     "id": "ASSET-P245-DOCKED-DEV",
-    "assetPath": "candidate-inspection/P245_DOCKED_DEV.glb.gz",
+    "assetPath": "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
     "qualityStatus": "test-only",
     "formalPlacementAllowed": false,
     "isP245": true,
-    "transportEncoding": "gzip"
+    "generationReportPath": "data/migration/dev2-character-audio/p245-merged-build-report.json",
+    "sourceCandidateId": "P245-R53-DOCKED-CANDIDATE-001"
   },
   "motionMasters": [
     {
@@ -41,13 +42,397 @@
       "rootMotionPolicy": "in-place"
     },
     {
+      "id": "MOT-P245-DEV-RUN",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "run",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-JUMP",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "jump",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-TALK",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "talk",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-WAVE",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "wave",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-HIT-LIGHT",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "hit_light",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-HIT-HEAVY",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "hit_heavy",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-FALL-BACK",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "fall_back",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-RECOVER",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "recover",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-READY-SWORD",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "ready_sword",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place"
+    },
+    {
       "id": "MOT-P245-DEV-SLASH-DOWN",
       "modelId": "ASSET-P245-DOCKED-DEV",
       "clipName": "slash_down",
       "qualityStatus": "test-only",
       "loop": false,
       "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-SLASH-DIAG",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "slash_diag",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-SLASH-HORIZONTAL",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "slash_horizontal",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-THRUST",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "thrust",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-DOUBLE-SLASH",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "double_slash",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-RISING-CUT",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "rising_cut",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-STEP-SLASH",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "step_slash",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-LOW-CUT",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "low_cut",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-LOW-CUT-TRUE",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "low_cut_true",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-LOW-SWEEP",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "low_sweep",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-HIGH-QUICK",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "high_quick",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-HIGH-HEAVY",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "high_heavy",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-JUMP-SLASH",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "jump_slash",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-DASH-SLASH",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "dash_slash",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-CIRCLE-SLASH",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "circle_slash",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-TRIPLE-SLASH",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "triple_slash",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-GUARD-COUNTER",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "guard_counter",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-RIPOSTE",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "riposte",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-SWORD-GUARD",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "sword_guard",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-PARRY",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "parry",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-HIGH-GUARD",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "high_guard",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-LOW-GUARD",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "low_guard",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-RETREAT-GUARD",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "retreat_guard",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-ARENA-EVADE",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "arena_evade",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-HIT-REACT",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "hit_react",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-VICTORY",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "victory",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-SWORD-SALUTE",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "sword_salute",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-DRAW-SWORD",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "draw_sword",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-SHEATHE-SWORD",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "sheathe_sword",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-COMBAT-IDLE",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "combat_idle",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-COMBAT-WALK",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "combat_walk",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-DEFEATED",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "defeated",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-DOWN",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "down",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-COVER-IDLE",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "cover_idle",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-COVER-LEFT",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "cover_left",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-COVER-RIGHT",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "cover_right",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-CROUCH-IDLE",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "crouch_idle",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-CROUCH-WALK",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "crouch_walk",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-COVER-PEEK-LEFT",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "cover_peek_left",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-COVER-PEEK-RIGHT",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "cover_peek_right",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
     }
   ],
-  "sourceNote": "Optimized copy of existing P245 docking candidate; test only; all original animation names and skins must survive. No formal asset approval."
+  "sourceNote": "Actual Blender-fitted skinned neck bridge generated from unchanged source candidate; output persists only after merged GLB browser/structural gates. Test-only; visual seam, rights and real Pixel 8a acceptance pending. 51 exact embedded body clip names registered; no fabricated swimming clips."
 }

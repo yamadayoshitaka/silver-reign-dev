@@ -18,6 +18,9 @@ try{
   const ch=await loadRegisteredWalkCharacter({THREE,GLTFLoader,scene,...profile,assetBaseUrl:'../'});
   const attach=ch.root.getObjectByName('P245_DockingCandidate_HeadAttachment');
   if(!attach?.parent?.isBone||!attach.children.length)throw Error('P245 head is not attached to actual body bone');
+  const seam=ch.root.getObjectByName('P245_NeckTransition_Skinned');
+  if(!seam?.isSkinnedMesh||seam.geometry.attributes.position.count!==960||!seam.geometry.attributes.skinWeight||!seam.geometry.attributes.skinIndex) throw Error('Actual merged neck bridge is missing or unskinned');
+  const seamTopLocal=()=>{const p=seam.getVertexPosition(0,new THREE.Vector3());return attach.worldToLocal(seam.localToWorld(p)).toArray()};
   const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(900,600);renderer.setPixelRatio(1);
   const viewport=document.querySelector('#viewport');viewport.append(renderer.domElement);
   scene.add(new THREE.HemisphereLight(0xffffff,0x303030,2.5));
@@ -26,10 +29,10 @@ try{
   camera.position.set(0,1.15,3.5);camera.lookAt(0,.84,0);
   const state={x:0,z:0,footY:0,yaw:0,moving:false,grounded:true};
   ch.update(state,.1);ch.root.updateMatrixWorld(true);renderer.render(scene,camera);
-  window.__candidate={THREE,ch,renderer,scene,camera,state,attach,profile,mountWalk3D,importDev2Erindor,json};
-  return {bone:attach.parent.name,headChildren:attach.children.length,motionId:ch.getActiveMotionId(),triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls};
+  window.__candidate={THREE,ch,renderer,scene,camera,state,attach,seam,seamTopLocal,profile,mountWalk3D,importDev2Erindor,json};
+  return {bone:attach.parent.name,headChildren:attach.children.length,motionId:ch.getActiveMotionId(),neckVertices:seam.geometry.attributes.position.count,neckSkinBones:seam.skeleton.bones.length,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls};
  });
- assert.equal(result.motionId,'MOT-P245-DEV-IDLE');assert.ok(result.triangles<=430000);assert.ok(result.drawCalls<=450);
+ assert.equal(result.motionId,'MOT-P245-DEV-IDLE');assert.ok(result.triangles<=430000);assert.ok(result.drawCalls<=450);assert.equal(result.neckVertices,960);assert.equal(result.neckSkinBones,2);
  console.log('P245_CANDIDATE_RENDER',JSON.stringify(result));
  await page.screenshot({path:'candidate-inspection/front-full.png'});
  const inspection=await page.evaluate(()=>{
@@ -42,14 +45,16 @@ try{
  console.log('P245_CANDIDATE_HEAD',JSON.stringify(inspection));
  await page.screenshot({path:'candidate-inspection/front-head.png'});
  const motion=await page.evaluate(()=>{
-  const {ch,state,attach,renderer,scene,camera}=window.__candidate;
-  ch.root.updateMatrixWorld(true);const before=attach.matrixWorld.toArray();
+  const {ch,state,attach,seamTopLocal,renderer,scene,camera}=window.__candidate;
+  ch.root.updateMatrixWorld(true);const before=attach.matrixWorld.toArray(),topBefore=seamTopLocal();
   for(let i=0;i<20;i++){ch.update({...state,moving:true},.05);ch.root.updateMatrixWorld(true);}
   const changed=attach.matrixWorld.toArray().some((n,i)=>Math.abs(n-before[i])>1e-6),walk=ch.getActiveMotionId();
-  const attack=ch.attack();ch.update({...state,moving:false},.1);
-  renderer.render(scene,camera);return {changed,walk,attack,attackMotion:ch.getActiveMotionId()};
+  const topWalk=seamTopLocal();
+  const attack=ch.attack();ch.update({...state,moving:false},.1);ch.root.updateMatrixWorld(true);const topAttack=seamTopLocal();
+  const neckTopDrift=Math.max(...topWalk.map((n,i)=>Math.abs(n-topBefore[i])),...topAttack.map((n,i)=>Math.abs(n-topBefore[i])));
+  renderer.render(scene,camera);return {changed,neckTopDrift,walk,attack,attackMotion:ch.getActiveMotionId()};
  });
- assert.ok(motion.changed);assert.equal(motion.walk,'MOT-P245-DEV-WALK');assert.equal(motion.attack,true);assert.equal(motion.attackMotion,'MOT-P245-DEV-SLASH-DOWN');
+ assert.ok(motion.changed);assert.ok(motion.neckTopDrift<.0005,'neck rim drifted from animated head bone');assert.equal(motion.walk,'MOT-P245-DEV-WALK');assert.equal(motion.attack,true);assert.equal(motion.attackMotion,'MOT-P245-DEV-SLASH-DOWN');
  console.log('P245_CANDIDATE_MOTION',JSON.stringify(motion));await page.screenshot({path:'candidate-inspection/attack.png'});
  await page.evaluate(async()=>{
   const {ch,renderer,profile,mountWalk3D,importDev2Erindor,json}=window.__candidate;const THREE=window.__candidate.THREE;
@@ -86,3 +91,4 @@ try{
  assert.deepEqual(mobileErrors,[]);await mobile.screenshot({path:'candidate-inspection/dev-mobile.png'});console.log('P245_DEV_MOBILE_TOUCH_PASS');
  
 }finally{await browser.close()}
+

@@ -1,18 +1,21 @@
 import {sampleTerrainHeight} from '../core/terrain-layer1.mjs';
-import {generateDetailInstances,segmentDistance} from '../core/registered-dev2-scene-plan.mjs';
+import {generateDetailInstances} from '../core/registered-dev2-scene-plan.mjs';
+import {generateRegisteredRailInstances,buildRegisteredBaseColliders} from '../core/registered-base-colliders.mjs';
+import {mountDev2Environment} from './dev2-environment-three.mjs';
+import {mountRegisteredGameplay} from './registered-gameplay-runtime.mjs';
 const url=path=>new URL('../../'+path,import.meta.url).href;
 const modules=async()=>Promise.all([import('../../vendor/three/build/three.module.js'),import('../../vendor/three/examples/jsm/loaders/GLTFLoader.js'),import('../../vendor/three/examples/jsm/controls/OrbitControls.js')]);
 function viewport(THREE,OrbitControls,container,{pixelRatio=1.5,background='#b8cbd2',far=30000}={}){
  const scene=new THREE.Scene();scene.background=new THREE.Color(background);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,pixelRatio));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(background);container.append(renderer.domElement);
  const camera=new THREE.PerspectiveCamera(55,1,.05,far),controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.495;
- scene.add(new THREE.HemisphereLight(0xf5f7ff,0x768075,2.0));const sun=new THREE.DirectionalLight(0xfff0d3,2.2);sun.position.set(150,300,100);scene.add(sun);
+ const ambient=new THREE.HemisphereLight(0xf5f7ff,0x768075,2.0);scene.add(ambient);const sun=new THREE.DirectionalLight(0xfff0d3,2.2);sun.position.set(150,300,100);scene.add(sun);
  const fit=()=>{const w=container.clientWidth,h=container.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}};
  const observer=new ResizeObserver(fit);observer.observe(container);fit();
- const clock=new THREE.Clock();let frame=0,disposed=false;
- function start(update=()=>{}){function loop(){if(disposed||!container.isConnected){dispose();return}frame=requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.1);controls.update();update(dt);renderer.render(scene,camera);container.dataset.drawCalls=String(renderer.info.render.calls);container.dataset.triangles=String(renderer.info.render.triangles)}loop()}
- function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);observer.disconnect();controls.dispose();const seen=new Set(),release=x=>{if(x&&typeof x.dispose==='function'&&!seen.has(x)){seen.add(x);x.dispose()}};scene.traverse(o=>{release(o.geometry);for(const m of [].concat(o.material??[])){for(const v of Object.values(m))if(v?.isTexture)release(v);release(m)}});renderer.dispose();renderer.domElement.remove()}
- return {scene,renderer,camera,controls,start,dispose};
+ const clock=new THREE.Clock();let frame=0,disposed=false;const cleanup=[];
+ function start(update=()=>{}){function loop(){if(disposed||!container.isConnected){dispose();return}frame=requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.1);if(controls.enabled)controls.update();update(dt);renderer.render(scene,camera);container.dataset.drawCalls=String(renderer.info.render.calls);container.dataset.triangles=String(renderer.info.render.triangles)}loop()}
+ function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);observer.disconnect();for(const fn of cleanup)fn();controls.dispose();const seen=new Set(),release=x=>{if(x&&typeof x.dispose==='function'&&!seen.has(x)){seen.add(x);x.dispose()}};scene.traverse(o=>{release(o.geometry);for(const m of [].concat(o.material??[])){for(const v of Object.values(m))if(v?.isTexture)release(v);release(m)}});renderer.dispose();renderer.domElement.remove()}
+ return {scene,renderer,camera,controls,ambient,sun,start,dispose,cleanup};
 }
 function meshFrom(THREE,positions,uvs,indices,mat){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeVertexNormals();return new THREE.Mesh(g,mat)}
 function foliage(THREE,recipe){
@@ -41,7 +44,7 @@ function instanced(THREE,scene,geometry,material,rows,transform){
  const mesh=new THREE.InstancedMesh(geometry,material,rows.length),o=new THREE.Object3D();
  rows.forEach((row,i)=>{transform(o,row);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);if(row.color)mesh.setColorAt(i,new THREE.Color(row.color))});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();scene.add(mesh);return mesh;
 }
-export async function mountRegisteredDev2Scene(container,plan){
+export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}){
  const [THREE,{GLTFLoader},{OrbitControls}]=await modules();
  if(!container.isConnected)return;
  const {policy,geometry,collider,focus,seaLevel}=plan,size=geometry.sectorSizeMeters,sub=geometry.runtimeSubdivisionsPerSector;
@@ -62,23 +65,16 @@ export async function mountRegisteredDev2Scene(container,plan){
    for(let j=0;j<=sub;j++)for(let i=0;i<=sub;i++){const x=(cell.sx+i/sub)*size,z=(cell.sz+j/sub)*size;p.push(x,h(x,z),z);u.push(x/repeat,z/repeat)}
    for(let j=0;j<sub;j++)for(let i=0;i<sub;i++){const a=offset+j*(sub+1)+i,b=a+1,c=a+sub+1,d=c+1;ind.push(a,c,b,b,c,d)}
   }
-  const roadBatches=new Map(),rails=new Map();
+  const roadBatches=new Map(),worldProfile=gameplay?.worldProfile??await fetch(url("design/dev2-world-runtime-profile.json")).then(r=>{if(!r.ok)throw Error("world runtime profile missing");return r.json()}),rails=generateRegisteredRailInstances(plan,worldProfile.collision),railBoundsByPath=new Map();
   for(const r of plan.roads){
    if(!roadBatches.has(r.material.id))roadBatches.set(r.material.id,{mat:r.material,positions:[],uvs:[],indices:[]});
-   const b=roadBatches.get(r.material.id),rail=rails.get(r.railPath)??[];rails.set(r.railPath,rail);
+   const b=roadBatches.get(r.material.id);
    for(let i=1;i<r.centerline.length;i++){
     const a=r.centerline[i-1],q=r.centerline[i],dx=q.x-a.x,dz=q.z-a.z,len=Math.hypot(dx,dz);if(!len)continue;
     const nx=-dz/len*r.width/2,nz=dx/len*r.width/2,steps=Math.ceil(len/8),off=b.positions.length/3;
     for(let j=0;j<=steps;j++)for(const side of [-1,1]){const t=j/steps,x=a.x+dx*t+nx*side,z=a.z+dz*t+nz*side,y=h(x,z);b.positions.push(x,(y??seaLevel)+policy.roadVerticalOffsetMeters,z);b.uvs.push(len*t/4,(side+1)/2)}
     for(let j=0;j<steps;j++){const n=off+j*2;b.indices.push(n,n+1,n+2,n+1,n+3,n+2)}
-    if(segmentDistance(focus.x,focus.z,a,q)>policy.detailRadiusMeters)continue;
-    for(let d=r.pitch/2;d<len;d+=r.pitch)for(const side of [-1,1]){
-     if(d<Math.max(5,r.width)||len-d<Math.max(5,r.width))continue;
-     const x=a.x+dx*d/len+nx*side*1.22,z=a.z+dz*d/len+nz*side*1.22,y=h(x,z);
-     if(y===null||y<=seaLevel||Math.hypot(x-focus.x,z-focus.z)>policy.detailRadiusMeters||rail.length>=policy.maxRailInstances)continue;
-     if(plan.roads.some(other=>other.id!==r.id&&other.centerline.slice(1).some((end,k)=>segmentDistance(x,z,other.centerline[k],end)<other.width*.65)))continue;
-     rail.push({x,y,z,yaw:Math.atan2(-dz,dx),pitch:r.railPitch??r.pitch});
-    }
+
    }
   }
   for(const batch of [...batches.values(),...roadBatches.values()]){
@@ -89,17 +85,23 @@ export async function mountRegisteredDev2Scene(container,plan){
   const detail=generateDetailInstances(plan);
   for(const {recipe,instances} of detail.entries.values())for(const p of foliage(THREE,recipe))instanced(THREE,scene,p.geometry,p.material,instances,(o,r)=>{o.position.set(r.x,r.y,r.z);o.rotation.set(0,r.rotation+p.yaw,0);o.scale.setScalar(r.scale)});
   let railCount=0;
-  for(const [path,rows] of rails){if(!rows.length)continue;const gltf=await new GLTFLoader().loadAsync(url(path));gltf.scene.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(gltf.scene),span=bounds.max.x-bounds.min.x; if(!(span>0))throw Error('ガードレール寸法不正');
+  for(const [path,rows] of rails){if(!rows.length)continue;const gltf=await new GLTFLoader().loadAsync(url(path));gltf.scene.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(gltf.scene),span=bounds.max.x-bounds.min.x; if(!(span>0))throw Error('ガードレール寸法不正');railBoundsByPath.set(path,{spanX:span,spanY:bounds.max.y-bounds.min.y,spanZ:bounds.max.z-bounds.min.z});
    gltf.scene.traverse(m=>{if(!m.isMesh)return;const g=m.geometry.clone();g.applyMatrix4(m.matrixWorld);g.translate(-(bounds.min.x+bounds.max.x)/2,-bounds.min.y,-(bounds.min.z+bounds.max.z)/2);
     instanced(THREE,scene,g,m.material,rows,(o,r)=>{o.position.set(r.x,r.y,r.z);o.rotation.set(0,r.yaw,0);o.scale.setScalar(r.pitch/span)})});railCount+=rows.length;
   }
+  const colliderIndex=buildRegisteredBaseColliders({plan,detail,rails,policy:worldProfile.collision,materialIds:new Set(plan.materialIds),railBoundsByPath});
+  v.colliderIndex=colliderIndex;container.dataset.colliderCount=String(colliderIndex.list().length);
   const y=focus.y??seaLevel,distance=policy.defaultCameraDistanceMeters;
   controls.target.set(focus.x,y+4,focus.z);camera.position.set(focus.x+distance*.55,y+distance*.55,focus.z+distance*.8);controls.maxDistance=geometry.columns*size*1.8;controls.update();
   // Render first frame before declaring success; canvas must be actually mounted.
   if(!container.isConnected){v.dispose();return}
   v.renderer.render(scene,camera);
   Object.assign(container.dataset,{sceneReady:'true',revisionId:plan.revisionId,bases:String(plan.counts.bases),surfaces:String(plan.counts.surfaces),roads:String(plan.counts.roads),layer3:String(plan.counts.layer3),vegetationInstances:String(detail.count),railInstances:String(railCount),budgetSkipped:String(detail.skipped),triangles:String(v.renderer.info.render.triangles)});
-  v.start();return v;
+  const env=gameplay?mountDev2Environment({THREE,scene,camera,container,master:gameplay.environmentMaster,profile:worldProfile.environment,terrainMaterials:matCache,ambient:v.ambient,sun:v.sun}):null;
+  if(env){v.environment=env;v.cleanup.push(()=>env.dispose())}
+  let player=null;
+  if(gameplay){try{player=await mountRegisteredGameplay({THREE,GLTFLoader,container,viewport:v,plan,gameplay,colliderIndex});v.cleanup.push(()=>player.dispose())}catch(e){container.dataset.gameplayError=e.message}}
+  v.start(dt=>{if(env){env.update(dt);container.dataset.environmentHour=String(env.getState().displayHour)}player?.update(dt)});return v;
  }catch(e){v.dispose();throw e}
 }
 export async function mountRegisteredAsset(container,{asset,motions=[]}){
@@ -119,3 +121,4 @@ export async function mountRegisteredAsset(container,{asset,motions=[]}){
   return {play,playable,dispose:v.dispose};
  }catch(e){v.dispose();throw e}
 }
+

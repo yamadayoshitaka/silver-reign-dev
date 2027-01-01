@@ -5,39 +5,51 @@ on:
     paths:
       - '.github/workflows/p245-dev-viewer.yml'
       - 'scripts/optimize-p245-dev.mjs'
+      - 'scripts/build-p245-docking-candidate.py'
+      - 'scripts/sync-dev-inventory.mjs'
+      - 'design/character-management-registry.json'
+      - 'tests/p245-merged-structure.test.py'
       - 'scripts/blender-p245-neck-merge.py'
       - 'design/p245-dev-viewer-character.json'
       - 'prototype/data-driven/erindor-p245-dev.html'
       - 'tests/p245-dev-viewer.e2e.mjs'
 permissions:
-  contents: read
+  contents: write
 jobs:
   dev-viewer:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
+    concurrency:
+      group: p245-dev-asset-persist-${{ github.ref }}
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build verified P245 candidate and optimize hair geometry only
+      - name: Build exact P245 candidate and install only required tools
         run: |
           python3 scripts/build-p245-docking-candidate.py --output candidate-inspection
           npm install --no-save --no-package-lock --ignore-scripts @gltf-transform/core@4.1.1 @gltf-transform/extensions@4.1.1 @gltf-transform/functions@4.1.1 meshoptimizer@0.22.0 playwright@1.51.1 three@0.170.0
-          node scripts/optimize-p245-dev.mjs candidate-inspection/P245_DOCKED_CANDIDATE.glb candidate-inspection/P245_DOCKED_DEV.glb candidate-inspection/optimization.json
-          gzip -n -6 -c candidate-inspection/P245_DOCKED_DEV.glb > candidate-inspection/P245_DOCKED_DEV.glb.gz
-          test "$(wc -c < candidate-inspection/P245_DOCKED_DEV.glb.gz)" -lt 25000000
           mkdir -p vendor/three
-          mkdir -p vendor/three/examples/jsm/{loaders,utils}
+          mkdir -p vendor/three/examples/jsm/{loaders,utils,controls}
           cp -a node_modules/three/build vendor/three/
           cp node_modules/three/examples/jsm/loaders/GLTFLoader.js vendor/three/examples/jsm/loaders/
           cp node_modules/three/examples/jsm/utils/BufferGeometryUtils.js vendor/three/examples/jsm/utils/
-      - name: Build Blender neck-merged candidate (fail closed on geometry mismatch)
+          cp node_modules/three/examples/jsm/controls/OrbitControls.js vendor/three/examples/jsm/controls/
+      - name: Fit actual Blender neck seam and validate source clip/skin preservation
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y blender
-          blender --background --factory-startup --python scripts/blender-p245-neck-merge.py -- candidate-inspection/P245_DOCKED_DEV.glb candidate-inspection/P245_SWORDSWOMAN_MERGED.glb candidate-inspection/blender-neck-report.json
-          test -s candidate-inspection/P245_SWORDSWOMAN_MERGED.glb
+          blender --background --factory-startup --python-exit-code 1 --python scripts/blender-p245-neck-merge.py -- candidate-inspection/P245_DOCKED_CANDIDATE.glb candidate-inspection/P245_SWORDSWOMAN_MERGED.glb candidate-inspection/blender-neck-report.json
+          python3 tests/p245-merged-structure.test.py candidate-inspection/P245_DOCKED_CANDIDATE.glb candidate-inspection/P245_SWORDSWOMAN_MERGED.glb candidate-inspection/blender-neck-report.json
+          # The actual seam is part of the optimized model that the browser gate loads.
+          model=assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb
+          node scripts/optimize-p245-dev.mjs candidate-inspection/P245_SWORDSWOMAN_MERGED.glb "$model" candidate-inspection/optimization.json
+          test -s "$model"
+          test "$(wc -c < "$model")" -lt 95000000
+          gzip -n -6 -c "$model" > candidate-inspection/P245_SWORDSWOMAN_MERGED.glb.gz
+          test "$(wc -c < candidate-inspection/P245_SWORDSWOMAN_MERGED.glb.gz)" -lt 25000000
       - run: npx playwright install --with-deps chromium
       - name: Real GLB rendering, skeletal motion and walk, development entrypoint
         run: |
@@ -45,18 +57,49 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           node tests/p245-dev-viewer.e2e.mjs
+      - name: Persist only validated development asset on target branch
+        if: github.ref == 'refs/heads/dev-walk3d'
+        run: |
+          set -euo pipefail
+          model=assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb
+          report=data/migration/dev2-character-audio/p245-merged-build-report.json
+          python3 - "$model" "$report" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          model,report=map(Path,sys.argv[1:])
+          result={'schemaVersion':1,'characterId':'CHAR-P245-DOCKED-DEV','assetId':'ASSET-P245-DOCKED-DEV','assetPath':str(model),'modelSha256':hashlib.sha256(model.read_bytes()).hexdigest(),'bytes':model.stat().st_size,'sourceCommit':os.environ['GITHUB_SHA'],'runId':os.environ['GITHUB_RUN_ID'],'qualityStatus':'browser-verified-test-only','formalPlacementAllowed':False,'seam':json.load(open('candidate-inspection/blender-neck-report.json')),'optimization':json.load(open('candidate-inspection/optimization.json')),'manualPending':['visual seam','visual animation deformation','rights review','physical Pixel 8a performance']}
+          report.write_text(json.dumps(result,indent=2)+'\n')
+          PY
+          node scripts/sync-dev-inventory.mjs "$model" "$report"
+          node scripts/validate-internal-inventory.mjs
+          git add -- "$model" "$report" design/internal/asset-inventory.json
+          # Never replace concurrent edits. A normal push enforces fast-forward.
+          git fetch origin dev-walk3d
+          test "$(git rev-parse origin/dev-walk3d)" = "$GITHUB_SHA"
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Persist verified development P245 merged model"
+            git push origin HEAD:dev-walk3d
+          fi
+      - name: Integrated saved-map and registered gameplay gate on actual persistent bytes
+        run: |
+          node scripts/validate-internal-inventory.mjs
+          node scripts/audit-inventory-coverage.mjs
+          node --test tests/*.test.mjs prototype/data-driven/stage-core.test.mjs
+          node scripts/build-dev2-collider-cache.mjs
+          python3 -m http.server 8769 --bind 127.0.0.1 > /tmp/registered-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          node tests/mock30-browser.e2e.mjs
+          node tests/registered-gameplay-browser.e2e.mjs
       - name: Package only development viewer after gates
         run: |
           mkdir -p "$RUNNER_TEMP/dev-viewer/candidate-inspection"
-          mkdir -p "$RUNNER_TEMP/dev-viewer/prototype/data-driven" "$RUNNER_TEMP/dev-viewer/design" "$RUNNER_TEMP/dev-viewer/data/migration"
-          cp prototype/data-driven/erindor-p245-dev.html "$RUNNER_TEMP/dev-viewer/prototype/data-driven/"
-          cp -a src vendor "$RUNNER_TEMP/dev-viewer/"
-          cp design/{p245-dev-viewer-character,walk3d-runtime-masters,ui-atomic-masters,event-program-bindings}.json "$RUNNER_TEMP/dev-viewer/design/"
-          cp data/migration/erindor-test-stage.json "$RUNNER_TEMP/dev-viewer/data/migration/"
-          cp -a data/migration/dev2-erindor "$RUNNER_TEMP/dev-viewer/data/migration/"
-          cp candidate-inspection/P245_DOCKED_DEV.glb.gz candidate-inspection/optimization.json "$RUNNER_TEMP/dev-viewer/candidate-inspection/"
-          printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=prototype/data-driven/erindor-p245-dev.html"><a href="prototype/data-driven/erindor-p245-dev.html">エリンドル開発専用3D</a>' > "$RUNNER_TEMP/dev-viewer/index.html"
-          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/dev-viewer/DEV-COMMIT.txt"
+          cp -a prototype src vendor design data assets mock30 "$RUNNER_TEMP/dev-viewer/"
+          cp index.html "$RUNNER_TEMP/dev-viewer/"
+          cp candidate-inspection/optimization.json candidate-inspection/blender-neck-report.json "$RUNNER_TEMP/dev-viewer/candidate-inspection/"
+          printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dev-viewer/DEV-COMMIT.txt"
       - uses: actions/upload-artifact@v4
         with:
           name: p245-erindor-dev-viewer
@@ -68,7 +111,11 @@ jobs:
           name: p245-dev-viewer-review
           path: |
             candidate-inspection/*.png
+            registered-*.png
             candidate-inspection/optimization.json
             candidate-inspection/blender-neck-report.json
-            candidate-inspection/P245_SWORDSWOMAN_MERGED.glb
+            assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb
+            candidate-inspection/P245_SWORDSWOMAN_MERGED.glb.gz
+            data/migration/dev2-character-audio/p245-merged-build-report.json
           retention-days: 7
+

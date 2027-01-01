@@ -29,3 +29,21 @@ jobs:
         run: node scripts/audit-inventory-coverage.mjs
       - name: Test data-driven CRUD and inventory
         run: node --test tests/*.test.mjs prototype/data-driven/stage-core.test.mjs
+
+
+  collider-cache:
+    if: github.ref == 'refs/heads/dev-walk3d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build full registered collider cache and protect 800/105/3010
+        run: node scripts/build-dev2-collider-cache.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: registered-dev2-collider-cache
+          path: build/dev2-world/collider-cache.json
+          retention-days: 7
