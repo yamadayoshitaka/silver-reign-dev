@@ -206,3 +206,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-03 browser concurrency guard
 - Browser transactions now compare the initial registry snapshot against storage immediately before writing and fail on intervening edits. This reduces accidental stale overwrites; localStorage cannot provide cross-tab atomic compare-and-swap, so authenticated shared remote commits with branch leases are still required.
+
+### INF-10 acceptance gate hardening
+- CI preflight now requires the exact ten INF IDs, fixed development repository and branch, successful baseline CI evidence, and previously enforced protected-scope/evidence checks. Regression tests cover wrong target and invalid CI evidence. INF-10 remains pending until integrated acceptance is actually demonstrated.

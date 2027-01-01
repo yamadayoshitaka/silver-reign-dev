@@ -16,6 +16,9 @@ export function validateAcceptance(ledger){
   }
  }
  if(complete!==ledger.completed)throw Error('INF10_COMPLETION_MISMATCH');
+ if(ids.size!==10||Array.from({length:10},(_,i)=>'INF-'+String(i+1).padStart(2,'0')).some(id=>!ids.has(id)))throw Error('INF10_MISSING_ITEM');
+ if(ledger.scope?.repository!=='yamadayoshitaka/silver-reign-dev'||ledger.scope?.branch!=='dev-walk3d')throw Error('INF10_WRONG_TARGET');
+ if(ledger.ciEvidence?.conclusion!=='success'||!Number.isSafeInteger(ledger.ciEvidence.coreRunId)||!Number.isSafeInteger(ledger.ciEvidence.androidRunId))throw Error('INF10_INVALID_CI_EVIDENCE');
  if(ledger.scope?.productionDeployment!==false||!['legacy DEV','DEV2','mannequin'].every(x=>ledger.scope?.protected?.includes(x)))throw Error('INF10_PROTECTED_SCOPE');
  return {complete,total:ledger.total};
 }

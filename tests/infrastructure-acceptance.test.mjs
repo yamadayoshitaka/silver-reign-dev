@@ -22,3 +22,13 @@ test('ledger rejects duplicate IDs and protected-scope drift',()=>{
  const scope=copy(source);scope.scope.protected=['legacy DEV','DEV2'];
  assert.throws(()=>validateAcceptance(scope),/INF10_PROTECTED_SCOPE/);
 });
+
+test('ledger rejects omitted expected INF ID even with ten unique entries',()=>{
+ const l=copy(source);l.items.find(x=>x.id==='INF-03').id='INF-99';
+ assert.throws(()=>validateAcceptance(l),/INF10_INVALID_ITEM|INF10_MISSING_ITEM/);
+});
+test('ledger rejects branch or repository substitution and unsupported CI evidence',()=>{
+ const wrongBranch=copy(source);wrongBranch.scope.branch='main';assert.throws(()=>validateAcceptance(wrongBranch),/INF10_WRONG_TARGET/);
+ const wrongRepo=copy(source);wrongRepo.scope.repository='another/repo';assert.throws(()=>validateAcceptance(wrongRepo),/INF10_WRONG_TARGET/);
+ const badCI=copy(source);badCI.ciEvidence.conclusion='failure';assert.throws(()=>validateAcceptance(badCI),/INF10_INVALID_CI_EVIDENCE/);
+});
