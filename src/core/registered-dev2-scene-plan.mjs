@@ -93,3 +93,13 @@ export function generateDetailInstances(plan){
  }
  return {entries,count,skipped};
 }
+
+/** Prefetch the next registered terrain tile from the exact saved scene plan. */
+export function prefetchRegisteredSceneRegion(plan,{x,z,radiusMeters}={}){
+ if(!plan?.revisionId||!Array.isArray(plan.cells)||!plan.collider||!Number.isFinite(x)||!Number.isFinite(z)||!Number.isFinite(radiusMeters)||radiusMeters<=0)throw Error('Invalid registered scene prefetch');
+ const size=plan.geometry?.sectorSizeMeters;
+ if(!Number.isFinite(size)||size<=0)throw Error('Invalid registered sector size');
+ const cells=plan.cells.filter(c=>Math.hypot(Math.max(c.sx*size-x,0,x-(c.sx+1)*size),Math.max(c.sz*size-z,0,z-(c.sz+1)*size))<=radiusMeters);
+ if(!cells.length||sampleTerrainHeight(plan.collider,x,z)===null)throw Error('No saved collider in requested scene region');
+ return {revisionId:plan.revisionId,focus:{x,z,radiusMeters},cells,collider:plan.collider,source:'registered-saved-scene-plan'};
+}
