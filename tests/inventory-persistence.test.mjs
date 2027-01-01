@@ -87,3 +87,19 @@ test('persistent mutation entrypoint rejects unknown envelope and oversized batc
   assert.equal(await readFile(registry,'utf8'),initial);
  }finally{await rm(dir,{recursive:true,force:true})}
 });
+
+test('shared draft delete requires explicit approval and matching version',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'delete-guard-'));
+ const registry=join(dir,'inventory.json'),request=join(dir,'request.json');
+ const initial=JSON.stringify({schemaVersion:1,records:[rec('A')]});
+ const env={...process.env,NODE_ENV:'test',INVENTORY_TEST_FILE:registry,INVENTORY_MUTATION_DRY_RUN:'0'};
+ const run=()=>execFileSync(process.execPath,[script,request],{env,encoding:'utf8',stdio:'pipe'});
+ try{
+  await writeFile(registry,initial);
+  const draft={format:'silver-reign-shared-operations',schemaVersion:1,source:'browser-local-draft',applied:false,operations:[{type:'delete',id:'A',expectedVersion:1}]};
+  await writeFile(request,JSON.stringify(draft));assert.throws(run);assert.equal(await readFile(registry,'utf8'),initial);
+  draft.confirmDestructive=true;draft.operations[0].expectedVersion=2;await writeFile(request,JSON.stringify(draft));assert.throws(run);
+  draft.operations[0].expectedVersion=1;await writeFile(request,JSON.stringify(draft));assert.match(run(),/"saved": true/);
+  assert.equal(JSON.parse(await readFile(registry,'utf8')).records[0].lifecycleStatus,'deleted');
+ }finally{await rm(dir,{recursive:true,force:true})}
+});

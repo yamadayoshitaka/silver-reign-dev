@@ -224,3 +224,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### Shared persistence request boundary
 - Both raw CLI operation batches and browser-exported shared drafts reject more than 1000 operations. Unknown request formats and unexpected shared operation fields are rejected before any persistent write. Regression tests verify unchanged inventory after rejection. Authenticated remote commits remain pending.
+
+### Shared deletion approval and revision check
+- A browser shared draft containing deletion now requires `confirmDestructive:true` at the request envelope and an `expectedVersion` matching the current asset revision. Without either condition the persistent CLI rejects the batch without writes. Existing reverse-reference protection still applies.
