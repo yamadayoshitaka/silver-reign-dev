@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "draft-awaiting-visual-approval",
+  "status": "design-only-awaiting-approval",
   "source": "design/screens.json",
   "designPrinciples": [
     "各メニュー項目は独立URLの画面へ遷移",
@@ -9,7 +9,8 @@
     "2D保存が3Dの唯一の正本",
     "全UIはスキーマ駆動でイベント/プログラムIDへ紐付け",
     "未承認・未接続の操作を動作済みと表示しない",
-    "変更・削除時は参照整合性・影響範囲を検証"
+    "変更・削除時は参照整合性・影響範囲を検証",
+    "旧試作管理画面は撤去済み。設計確定まで新画面を実装しない"
   ],
   "common": {
     "layout": "mobile-first",
@@ -35,7 +36,7 @@
     {
       "screenId": "EX-00-MENU",
       "title": "開発メニュー",
-      "route": "index.html",
+      "route": null,
       "sections": [
         "8機能の大きなメニューカード",
         "公開・テスト環境の区別"
@@ -90,7 +91,7 @@
           "eventId": "EX-00-MENU-UI-BTN-CHARACTERS-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-00-MENU-LAYOUT",
       "functionIds": [
@@ -101,7 +102,7 @@
     {
       "screenId": "EX-01-WORLD-LIST",
       "title": "世界一覧",
-      "route": "ui/screen.html?screen=EX-01-WORLD-LIST",
+      "route": null,
       "sections": [
         "検索・絞り込み",
         "一覧カード",
@@ -115,7 +116,7 @@
           "eventId": "EX-01-WORLD-LIST-UI-BTN-OPEN-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-01-WORLD-LIST-LAYOUT",
       "functionIds": [
@@ -127,7 +128,7 @@
     {
       "screenId": "EX-01-WORLD-DETAIL",
       "title": "世界詳細",
-      "route": "ui/screen.html?screen=EX-01-WORLD-DETAIL",
+      "route": null,
       "sections": [
         "選択項目の概要",
         "関連項目",
@@ -147,7 +148,7 @@
           "eventId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-01-WORLD-DETAIL-LAYOUT",
       "functionIds": [
@@ -159,14 +160,14 @@
     {
       "screenId": "EX-01-WORLD-EDIT",
       "title": "世界編集",
-      "route": "ui/screen.html?screen=EX-01-WORLD-EDIT",
+      "route": null,
       "sections": [
         "編集対象の概要",
         "編集フォーム",
         "変更差分と保存確認"
       ],
       "actions": [],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-01-WORLD-EDIT-LAYOUT",
       "functionIds": [
@@ -178,7 +179,7 @@
     {
       "screenId": "EX-01-CONTINENT-LIST",
       "title": "大陸一覧",
-      "route": "ui/screen.html?screen=EX-01-CONTINENT-LIST",
+      "route": null,
       "sections": [
         "検索・絞り込み",
         "一覧カード",
@@ -192,7 +193,7 @@
           "eventId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-01-CONTINENT-LIST-LAYOUT",
       "functionIds": [
@@ -204,7 +205,7 @@
     {
       "screenId": "EX-01-CONTINENT-DETAIL",
       "title": "大陸詳細",
-      "route": "ui/screen.html?screen=EX-01-CONTINENT-DETAIL",
+      "route": null,
       "sections": [
         "選択項目の概要",
         "関連項目",
@@ -224,7 +225,7 @@
           "eventId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-01-CONTINENT-DETAIL-LAYOUT",
       "functionIds": [
@@ -236,14 +237,14 @@
     {
       "screenId": "EX-01-CONTINENT-EDIT",
       "title": "大陸編集",
-      "route": "ui/screen.html?screen=EX-01-CONTINENT-EDIT",
+      "route": null,
       "sections": [
         "編集対象の概要",
         "編集フォーム",
         "変更差分と保存確認"
       ],
       "actions": [],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-01-CONTINENT-EDIT-LAYOUT",
       "functionIds": [
@@ -255,7 +256,7 @@
     {
       "screenId": "EX-01-STAGE-LIST",
       "title": "ステージ一覧",
-      "route": "ui/screen.html?screen=EX-01-STAGE-LIST",
+      "route": null,
       "sections": [
         "検索・絞り込み",
         "一覧カード",
@@ -269,7 +270,7 @@
           "eventId": "EX-01-STAGE-LIST-UI-BTN-OPEN-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-01-STAGE-LIST-LAYOUT",
       "functionIds": [
@@ -281,7 +282,7 @@
     {
       "screenId": "EX-01-STAGE-DETAIL",
       "title": "ステージ詳細",
-      "route": "ui/screen.html?screen=EX-01-STAGE-DETAIL",
+      "route": null,
       "sections": [
         "選択項目の概要",
         "関連項目",
@@ -301,7 +302,7 @@
           "eventId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-01-STAGE-DETAIL-LAYOUT",
       "functionIds": [
@@ -313,14 +314,14 @@
     {
       "screenId": "EX-01-STAGE-EDIT",
       "title": "ステージ編集",
-      "route": "ui/screen.html?screen=EX-01-STAGE-EDIT",
+      "route": null,
       "sections": [
         "編集対象の概要",
         "編集フォーム",
         "変更差分と保存確認"
       ],
       "actions": [],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-01-STAGE-EDIT-LAYOUT",
       "functionIds": [
@@ -332,7 +333,7 @@
     {
       "screenId": "EX-01-MAP2D-EDIT",
       "title": "2D区画編集",
-      "route": "ui/screen.html?screen=EX-01-MAP2D-EDIT",
+      "route": null,
       "sections": [
         "800区画マップ",
         "区画選択",
@@ -349,7 +350,7 @@
           "eventId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-01-MAP2D-EDIT-LAYOUT",
       "functionIds": [
@@ -364,7 +365,7 @@
     {
       "screenId": "EX-01-MAP3D-PREVIEW",
       "title": "3Dプレビュー",
-      "route": "ui/screen.html?screen=EX-01-MAP3D-PREVIEW",
+      "route": null,
       "sections": [
         "3D描画キャンバス",
         "HP・レーダー・左スティック・攻撃",
@@ -372,7 +373,7 @@
         "描画・音源・物理状態"
       ],
       "actions": [],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-01-MAP3D-PREVIEW-LAYOUT",
       "functionIds": [
@@ -385,7 +386,7 @@
     {
       "screenId": "EX-02-OBJECT-LIST",
       "title": "オブジェクト一覧",
-      "route": "ui/screen.html?screen=EX-02-OBJECT-LIST",
+      "route": null,
       "sections": [
         "ベース/オブジェクト/ASSY/人物のカテゴリ",
         "画像付き素材カード",
@@ -399,7 +400,7 @@
           "eventId": "EX-02-OBJECT-LIST-UI-BTN-OPEN-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-02-OBJECT-LIST-LAYOUT",
       "functionIds": [
@@ -411,7 +412,7 @@
     {
       "screenId": "EX-02-OBJECT-DETAIL",
       "title": "オブジェクト詳細",
-      "route": "ui/screen.html?screen=EX-02-OBJECT-DETAIL",
+      "route": null,
       "sections": [
         "3Dプレビュー",
         "第1層形状・第2層PBR・第3層構成",
@@ -432,7 +433,7 @@
           "eventId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-02-OBJECT-DETAIL-LAYOUT",
       "functionIds": [
@@ -445,7 +446,7 @@
     {
       "screenId": "EX-02-OBJECT-EDIT",
       "title": "オブジェクト編集",
-      "route": "ui/screen.html?screen=EX-02-OBJECT-EDIT",
+      "route": null,
       "sections": [
         "登録済みマスタ選択",
         "名称・分類・参照ID",
@@ -453,7 +454,7 @@
         "保存・削除前の参照保護"
       ],
       "actions": [],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-02-OBJECT-EDIT-LAYOUT",
       "functionIds": [
@@ -466,14 +467,14 @@
     {
       "screenId": "EX-02-PARTS",
       "title": "部品構成",
-      "route": "ui/screen.html?screen=EX-02-PARTS",
+      "route": null,
       "sections": [
         "部品ツリー",
         "各部品の材質・質量・コライダー",
         "アクション・音源割り当て"
       ],
       "actions": [],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-02-PARTS-LAYOUT",
       "functionIds": [
@@ -485,7 +486,7 @@
     {
       "screenId": "EX-03-BUILDING-LIST",
       "title": "建造物一覧",
-      "route": "ui/screen.html?screen=EX-03-BUILDING-LIST",
+      "route": null,
       "sections": [
         "建造物カード",
         "検索・品質状態",
@@ -499,7 +500,7 @@
           "eventId": "EX-03-BUILDING-LIST-UI-BTN-EDIT-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-03-BUILDING-LIST-LAYOUT",
       "functionIds": [
@@ -511,7 +512,7 @@
     {
       "screenId": "EX-03-BUILDING-EDIT",
       "title": "建造物編集",
-      "route": "ui/screen.html?screen=EX-03-BUILDING-EDIT",
+      "route": null,
       "sections": [
         "3Dプレビュー",
         "部品構成",
@@ -525,7 +526,7 @@
           "eventId": "EX-03-BUILDING-EDIT-UI-BTN-ASSY-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-03-BUILDING-EDIT-LAYOUT",
       "functionIds": [
@@ -537,14 +538,14 @@
     {
       "screenId": "EX-03-ASSY-EDIT",
       "title": "ASSY構成編集",
-      "route": "ui/screen.html?screen=EX-03-ASSY-EDIT",
+      "route": null,
       "sections": [
         "ASSY階層ツリー",
         "部品追加・削除",
         "質量・接続・干渉検証"
       ],
       "actions": [],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-03-ASSY-EDIT-LAYOUT",
       "functionIds": [
@@ -556,7 +557,7 @@
     {
       "screenId": "EX-04-AUDIO-LIST",
       "title": "音源一覧",
-      "route": "ui/screen.html?screen=EX-04-AUDIO-LIST",
+      "route": null,
       "sections": [
         "BGM/効果音/環境音タブ",
         "音源カード",
@@ -570,7 +571,7 @@
           "eventId": "EX-04-AUDIO-LIST-UI-BTN-OPEN-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-04-AUDIO-LIST-LAYOUT",
       "functionIds": [
@@ -582,7 +583,7 @@
     {
       "screenId": "EX-04-AUDIO-DETAIL",
       "title": "音源詳細",
-      "route": "ui/screen.html?screen=EX-04-AUDIO-DETAIL",
+      "route": null,
       "sections": [
         "試聴",
         "音源メタデータ",
@@ -597,7 +598,7 @@
           "eventId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-04-AUDIO-DETAIL-LAYOUT",
       "functionIds": [
@@ -610,14 +611,14 @@
     {
       "screenId": "EX-04-AUDIO-BIND",
       "title": "音源紐付け",
-      "route": "ui/screen.html?screen=EX-04-AUDIO-BIND",
+      "route": null,
       "sections": [
         "対象エリア/建造物/イベント選択",
         "音源選択",
         "紐付け検証"
       ],
       "actions": [],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-04-AUDIO-BIND-LAYOUT",
       "functionIds": [
@@ -629,7 +630,7 @@
     {
       "screenId": "EX-05-GENERATOR",
       "title": "生成設定",
-      "route": "ui/screen.html?screen=EX-05-GENERATOR",
+      "route": null,
       "sections": [
         "生成対象選択",
         "第1層/第2層/第3層設定",
@@ -644,7 +645,7 @@
           "eventId": "EX-05-GENERATOR-UI-BTN-JOBS-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-05-GENERATOR-LAYOUT",
       "functionIds": [
@@ -657,7 +658,7 @@
     {
       "screenId": "EX-05-JOBS",
       "title": "生成ジョブ一覧",
-      "route": "ui/screen.html?screen=EX-05-JOBS",
+      "route": null,
       "sections": [
         "生成ジョブ一覧",
         "実行状態・ログ",
@@ -671,7 +672,7 @@
           "eventId": "EX-05-JOBS-UI-BTN-QUALITY-EVT-CLICK"
         }
       ],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-05-JOBS-LAYOUT",
       "functionIds": [
@@ -683,14 +684,14 @@
     {
       "screenId": "EX-05-QUALITY",
       "title": "品質検証",
-      "route": "ui/screen.html?screen=EX-05-QUALITY",
+      "route": null,
       "sections": [
         "モデルプレビュー",
         "品質ゲート",
         "ポリゴン・LOD・テクスチャ・ライセンス"
       ],
       "actions": [],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-05-QUALITY-LAYOUT",
       "functionIds": [
@@ -702,7 +703,7 @@
     {
       "screenId": "EX-06-UI-LIST",
       "title": "UI管理",
-      "route": "ui/screen.html?screen=EX-06-UI-LIST",
+      "route": null,
       "sections": [
         "画面一覧",
         "UI部品配置プレビュー",
@@ -711,7 +712,7 @@
         "端末サイズ別プレビュー"
       ],
       "actions": [],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-06-UI-LIST-LAYOUT",
       "functionIds": [
@@ -725,7 +726,7 @@
     {
       "screenId": "EX-07-BINDINGS-LIST",
       "title": "割り当て管理",
-      "route": "ui/screen.html?screen=EX-07-BINDINGS-LIST",
+      "route": null,
       "sections": [
         "対象選択：UI/キャラ/ステージ/オブジェクト",
         "イベント→プログラム→アクションの対応表",
@@ -733,7 +734,7 @@
         "参照整合性・未割当・循環依存チェック"
       ],
       "actions": [],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-07-BINDINGS-LIST-LAYOUT",
       "functionIds": [
@@ -746,7 +747,7 @@
     {
       "screenId": "EX-08-CHARACTER-LIST",
       "title": "キャラクター管理",
-      "route": "ui/screen.html?screen=EX-08-CHARACTER-LIST",
+      "route": null,
       "sections": [
         "人物カードと3Dプレビュー",
         "骨格・スキニング互換性",
@@ -755,7 +756,7 @@
         "検証用と正式承認の区別"
       ],
       "actions": [],
-      "implementationStatus": "layout-design-only",
+      "implementationStatus": "not-implemented",
       "approval": "pending",
       "layoutId": "EX-08-CHARACTER-LIST-LAYOUT",
       "functionIds": [
@@ -795,5 +796,7 @@
       "ハイフンを階層区切りに使用し文字としてのハイフンは二重ハイフンでエスケープ",
       "ID変更時は参照整合性と影響範囲を検証"
     ]
-  }
+  },
+  "approval": "pending",
+  "managementUiImplementation": "removed-awaiting-redesign"
 }
