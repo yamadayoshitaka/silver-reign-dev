@@ -3116,8 +3116,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "4c5f587fd884608ff4b3e9356925084448b97c4c",
-      "contentLength": 12536,
+      "blobSha": "6f0a75dd81d0c74c3625d898007cbd811e24c633",
+      "contentLength": 13587,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3129,8 +3129,8 @@
         "src/core/terrain-layer1.mjs",
         "design/registered-actor-runtime.json"
       ],
-      "blobSha": "e958bab7c28aa05da69423c71638f5405d4e7691",
-      "contentLength": 9717,
+      "blobSha": "068b36f2cea43b68e5c4b5c4b24388add75163ff",
+      "contentLength": 10286,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18075,7 +18075,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-audio.test.mjs",
       "exists": true,
-      "version": 13,
+      "version": 14,
       "dependencies": [
         {
           "targetId": "FILE-287",
@@ -18177,11 +18177,18 @@
           "previousBlobSha": "4d585e4260a55dd91b99bf8b8f44ce786052392f",
           "blobSha": "4c5f587fd884608ff4b3e9356925084448b97c4c",
           "note": "Parallel saved 2D slope contact and BGM matrix acceptance regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "4c5f587fd884608ff4b3e9356925084448b97c4c",
+          "blobSha": "6f0a75dd81d0c74c3625d898007cbd811e24c633",
+          "note": "Accepted terrain/BGM and batched integrated fall and audio gesture regression"
         }
       ],
-      "blobSha": "4c5f587fd884608ff4b3e9356925084448b97c4c",
+      "blobSha": "6f0a75dd81d0c74c3625d898007cbd811e24c633",
       "contentMetadata": {
-        "contentLength": 12536
+        "contentLength": 13587
       }
     },
     {
@@ -18190,7 +18197,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 13,
+      "version": 14,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -18302,11 +18309,18 @@
           "previousBlobSha": "e958bab7c28aa05da69423c71638f5405d4e7691",
           "blobSha": "e958bab7c28aa05da69423c71638f5405d4e7691",
           "note": "Parallel saved 2D slope contact and BGM matrix acceptance regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e958bab7c28aa05da69423c71638f5405d4e7691",
+          "blobSha": "068b36f2cea43b68e5c4b5c4b24388add75163ff",
+          "note": "Accepted terrain/BGM and batched integrated fall and audio gesture regression"
         }
       ],
-      "blobSha": "e958bab7c28aa05da69423c71638f5405d4e7691",
+      "blobSha": "068b36f2cea43b68e5c4b5c4b24388add75163ff",
       "contentMetadata": {
-        "contentLength": 9717
+        "contentLength": 10286
       }
     },
     {
@@ -18477,7 +18491,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 34,
+      "version": 35,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18720,6 +18734,13 @@
           "previousBlobSha": "e474b7b289e5568b153af369db327cb079f44bf3",
           "blobSha": "80632f6730b95a334b0340e940919ed04a0157a2",
           "note": "Accepted parallel saved terrain and BGM milestones after dual CI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "80632f6730b95a334b0340e940919ed04a0157a2",
+          "blobSha": "80632f6730b95a334b0340e940919ed04a0157a2",
+          "note": "Accepted terrain/BGM and batched integrated fall and audio gesture regression"
         }
       ],
       "blobSha": "80632f6730b95a334b0340e940919ed04a0157a2",
