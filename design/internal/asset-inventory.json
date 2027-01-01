@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "b0646b85c2ea7908bbed40249fd4ea3500a01e68",
-      "contentLength": 19634,
+      "blobSha": "22f73d4880f6f40099227b5c0413f7b41e52facb",
+      "contentLength": 20092,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3217,8 +3217,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "96b01019e76a9a63e18d7bb470c6416fbda742bd",
-      "contentLength": 1531,
+      "blobSha": "06974754849d3b38fae14e1fb650bd29cd9790e1",
+      "contentLength": 1753,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3228,6 +3228,15 @@
       "references": [],
       "blobSha": "c0181d40177796e4eba4284dc958ca27da6096a3",
       "contentLength": 2778,
+      "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "tests/inventory-persistence.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [],
+      "blobSha": "85c49dade8c110a948bd113f532fbc228fa47f36",
+      "contentLength": 1837,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -15837,7 +15846,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 21,
+      "version": 22,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15989,11 +15998,18 @@
           "previousBlobSha": "90ce1451af5472e1561333ea1b9b446d4a3b99e2",
           "blobSha": "b0646b85c2ea7908bbed40249fd4ea3500a01e68",
           "note": "Exclusive registry lock and revision check; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "b0646b85c2ea7908bbed40249fd4ea3500a01e68",
+          "blobSha": "22f73d4880f6f40099227b5c0413f7b41e52facb",
+          "note": "Registry persistence regression and exact SHA; CI pending"
         }
       ],
-      "blobSha": "b0646b85c2ea7908bbed40249fd4ea3500a01e68",
+      "blobSha": "22f73d4880f6f40099227b5c0413f7b41e52facb",
       "contentMetadata": {
-        "contentLength": 19634
+        "contentLength": 20092
       }
     },
     {
@@ -17325,7 +17341,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/apply-inventory-mutations.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17344,11 +17360,18 @@
           "previousBlobSha": "37cf7ab056646f0acabcef033aa90379cf8a9097",
           "blobSha": "96b01019e76a9a63e18d7bb470c6416fbda742bd",
           "note": "Exclusive registry lock and revision check; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "96b01019e76a9a63e18d7bb470c6416fbda742bd",
+          "blobSha": "06974754849d3b38fae14e1fb650bd29cd9790e1",
+          "note": "Registry persistence regression and exact SHA; CI pending"
         }
       ],
-      "blobSha": "96b01019e76a9a63e18d7bb470c6416fbda742bd",
+      "blobSha": "06974754849d3b38fae14e1fb650bd29cd9790e1",
       "contentMetadata": {
-        "contentLength": 1531
+        "contentLength": 1753
       }
     },
     {
@@ -17374,6 +17397,31 @@
       "blobSha": "c0181d40177796e4eba4284dc958ca27da6096a3",
       "contentMetadata": {
         "contentLength": 2778
+      }
+    },
+    {
+      "assetId": "FILE-307",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/inventory-persistence.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "85c49dade8c110a948bd113f532fbc228fa47f36",
+          "note": "Registry persistence regression and exact SHA; CI pending"
+        }
+      ],
+      "blobSha": "85c49dade8c110a948bd113f532fbc228fa47f36",
+      "contentMetadata": {
+        "contentLength": 1837
       }
     }
   ]
