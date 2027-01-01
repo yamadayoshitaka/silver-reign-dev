@@ -106,6 +106,55 @@ jobs:
           }finally{await rm(dir,{recursive:true,force:true})}
           NODE
 
+  shared-registry-remote-acceptance:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev-walk3d'
+    needs: [core-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: silver-reign-shared-registry-remote-acceptance
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev-walk3d
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Persist isolated shared CRUD through authenticated Git push and verify remote round trip
+        env:
+          NODE_ENV: test
+        run: |
+          set -euo pipefail
+          branch=dev-walk3d-crud-acceptance
+          git checkout -B "$branch"
+          node --input-type=module <<'NODE'
+          import {writeFile,readFile} from 'node:fs/promises';
+          import {execFileSync} from 'node:child_process';
+          const path='design/internal/asset-inventory.json';
+          const record={id:'INF03-REMOTE-ACCEPTANCE',assetId:'INF03-REMOTE-ACCEPTANCE',kind:'json',repository:'yamadayoshitaka/silver-reign-dev',path:'design/internal/inf03-remote-acceptance.json',exists:false,dependencies:[],dependents:[],externalDesignIds:[],lifecycleStatus:'draft',version:1};
+          await writeFile(process.env.RUNNER_TEMP+'/remote-request.json',JSON.stringify({format:'silver-reign-shared-operations',schemaVersion:1,source:'browser-local-draft',applied:false,confirmRemoteCommit:true,operations:[{type:'create',record}]}));
+          const before=JSON.parse(await readFile(path,'utf8'));
+          if(before.records.some(r=>r.assetId===record.assetId))throw Error('Acceptance ID already exists in development inventory');
+          execFileSync(process.execPath,['scripts/apply-inventory-mutations.mjs',process.env.RUNNER_TEMP+'/remote-request.json'],{env:{...process.env,INVENTORY_MUTATION_DRY_RUN:'0'},stdio:'inherit'});
+          const after=JSON.parse(await readFile(path,'utf8'));
+          if(after.records.length!==before.records.length+1||!after.records.some(r=>r.assetId===record.assetId))throw Error('Isolated persistence failed');
+          NODE
+          node scripts/validate-internal-inventory.mjs
+          git add design/internal/asset-inventory.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'test(registry): isolated authenticated remote CRUD acceptance'
+          git push --force-with-lease origin "HEAD:refs/heads/$branch"
+          expected="$(git rev-parse HEAD)"
+          git fetch origin "refs/heads/$branch:refs/remotes/origin/$branch"
+          actual="$(git rev-parse "refs/remotes/origin/$branch")"
+          test "$expected" = "$actual"
+          git show "origin/$branch:design/internal/asset-inventory.json" | node --input-type=module -e 'let s="";for await(const c of process.stdin)s+=c;const r=JSON.parse(s).records.find(x=>x.assetId==="INF03-REMOTE-ACCEPTANCE");if(!r||r.path!=="design/internal/inf03-remote-acceptance.json")throw Error("Remote round trip missing registered asset");console.log("Authenticated GitHub remote persistence verified:",r.assetId)'
+
   shared-registry-commit:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev-walk3d' && inputs.shared_operations_base64 != ''
     runs-on: ubuntu-latest

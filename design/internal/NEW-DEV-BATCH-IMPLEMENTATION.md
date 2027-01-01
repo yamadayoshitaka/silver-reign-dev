@@ -245,3 +245,5 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 - Shared browser draft metadata is now allowlisted to repository/path/dependency fields, rejects absolute/traversal paths and non-string dependency IDs, and cannot override the source master identity or kind. Regression tests cover rejected metadata. This is a guard, not proof of authenticated remote persistence.
 
 - Integration regression now feeds an actual browser-store shared draft (explicit asset metadata and remote approval) into the real inventory persistence CLI against an isolated inventory. It verifies persisted ID/path, duplicate replay rollback and the unchanged pending browser journal. Authenticated GitHub remote commit remains a separate acceptance gate.
+
+- GitHub Actions now has a push-triggered authenticated remote persistence acceptance job. After Core passes, it commits a draft-only fixture to isolated `dev-walk3d-crud-acceptance`, verifies remote Git SHA and re-reads the persisted asset; it never writes the protected `dev-walk3d` branch during this test. INF-03 remains pending successful remote evidence and production-path integration.

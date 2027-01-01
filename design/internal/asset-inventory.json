@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "f3583d3dea5720c56fb41f217a76d431c902cef3",
+      "blobSha": "8c92ae102e8480f2c98c785520aa839ca1bcfd86",
       "exists": true,
       "kind": "document",
       "references": [
@@ -217,7 +217,7 @@
         "tests/registered-walk-character.test.mjs"
       ],
       "verifiedBy": "exact Git blob SHA",
-      "contentLength": 7725
+      "contentLength": 10998
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "752d8d0493226a6b12bb7c567fe9db18a593d56a",
-      "contentLength": 37220,
+      "blobSha": "728875172ac8c5ec2ae5d2bb7d5eba16fd9ad7b4",
+      "contentLength": 37614,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -4226,8 +4226,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "f3583d3dea5720c56fb41f217a76d431c902cef3",
-      "version": 14,
+      "blobSha": "8c92ae102e8480f2c98c785520aa839ca1bcfd86",
+      "version": 15,
       "dependencies": [
         {
           "targetId": "FILE-013",
@@ -4409,7 +4409,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 7725
+        "contentLength": 10998
       },
       "changeHistory": [
         {
@@ -4497,6 +4497,13 @@
           "previousBlobSha": "b7725ed59e5da5f9c5467bebe45c0a3ea1aedc02",
           "blobSha": "f3583d3dea5720c56fb41f217a76d431c902cef3",
           "note": "Automatic isolated shared CRUD persistence CI acceptance"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "f3583d3dea5720c56fb41f217a76d431c902cef3",
+          "blobSha": "8c92ae102e8480f2c98c785520aa839ca1bcfd86",
+          "note": "Add authenticated isolated remote CRUD acceptance CI"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -16171,7 +16178,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 69,
+      "version": 70,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16659,11 +16666,18 @@
           "previousBlobSha": "94692710c05110d64a303e9d09639a5915233894",
           "blobSha": "752d8d0493226a6b12bb7c567fe9db18a593d56a",
           "note": "Browser-to-CLI persisted shared CRUD integration regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "752d8d0493226a6b12bb7c567fe9db18a593d56a",
+          "blobSha": "728875172ac8c5ec2ae5d2bb7d5eba16fd9ad7b4",
+          "note": "Add authenticated isolated remote CRUD acceptance CI"
         }
       ],
-      "blobSha": "752d8d0493226a6b12bb7c567fe9db18a593d56a",
+      "blobSha": "728875172ac8c5ec2ae5d2bb7d5eba16fd9ad7b4",
       "contentMetadata": {
-        "contentLength": 37220
+        "contentLength": 37614
       }
     },
     {
