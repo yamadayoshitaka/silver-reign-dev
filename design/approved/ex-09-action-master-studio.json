@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-09-ACTION-MASTER-STUDIO",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "columns": [
+      "major action category",
+      "action list"
+    ],
+    "details": [
+      "motionId",
+      "audioId",
+      "eventId",
+      "programId",
+      "startConditions",
+      "endConditions"
+    ]
+  },
+  "categories": [
+    "movement",
+    "combat",
+    "physics",
+    "environment",
+    "interaction"
+  ],
+  "rules": [
+    "category and action IDs stable",
+    "registered references only",
+    "shared actions reusable by characters monsters and objects",
+    "data-driven CRUD and reference guards",
+    "mock is not functional runtime"
+  ]
+}
