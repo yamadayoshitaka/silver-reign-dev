@@ -2160,7 +2160,7 @@
         "assets/migration/dev2-character-audio/commander-female_P245_ACTION_REVIEW.glb",
         "assets/migration/dev2-character-audio/dev2-inspection-body.glb"
       ],
-      "blobSha": "d420ece4de7d9b4e399d59424dc3babec7057cdf",
+      "blobSha": "811cb35ff77f3efa4b28dd281d0be0ff0996e17e",
       "contentLength": 11801,
       "verifiedBy": "local exact Git blob hash"
     },
@@ -2265,7 +2265,7 @@
     },
     {
       "path": ".github/workflows/p245-dev-viewer.yml",
-      "blobSha": "c15c0ae2803dacf1c7105b1b2a1e750e4360e9ed",
+      "blobSha": "c84969cddfdab0af28774094ca102b9c415f97ba",
       "exists": true,
       "kind": "workflow",
       "references": [
