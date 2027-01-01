@@ -397,3 +397,19 @@ test('registered swim transition validates elevation and deep-water spawn indepe
  assert.equal(shouldEnterSwimming({...wet,avatarY:1}),false);
  assert.equal(shouldEnterSwimming({...wet,avatarY:-.7}),true);
 });
+
+test('shallow registered L1 water clamps surface buoyancy above seabed and rejects corrupt actor elevation',async()=>{
+ const {stepDive}=await import('../src/core/dev2-physics/terrain-dive.mjs');
+ const args={terrainY:-.3,waterY:0,neckHeightM:1.6,dt:.1,diving:false,swimming:true};
+ let y=.5,velocity=0;
+ for(let i=0;i<200;i++){
+  const next=stepDive({...args,y,velocity});
+  assert.ok(next.y>=args.terrainY+.15-1e-9,'shallow water must never push actor below saved L1 seabed');
+  assert.ok(Number.isFinite(next.velocity));
+  y=next.y;velocity=next.velocity;
+ }
+ assert.ok(y>=args.terrainY+.15);
+ assert.throws(()=>stepDive({...args,y:NaN}),/invalid dive elevation/);
+ assert.throws(()=>stepDive({...args,y:Infinity}),/invalid dive elevation/);
+ assert.ok(Number.isFinite(stepDive({...args,y:null}).y));
+});
