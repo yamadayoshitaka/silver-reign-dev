@@ -56,7 +56,7 @@ export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new
   // Audio.play() invoked synchronously on the caller's physical gesture.
   try{return Promise.resolve(a.play()).then(()=>{
    if(disposed||player!==a){release(a);return false;}unlocked=true;return true;
-  },e=>{if(player===a)stopBgm();onError(e);throw e;});}
+  },e=>{if(player!==a||disposed){release(a);return false;}stopBgm();onError(e);throw e;});}
   catch(e){stopBgm();onError(e);return Promise.reject(e);}
  }
  async function emit(actionId,event){
