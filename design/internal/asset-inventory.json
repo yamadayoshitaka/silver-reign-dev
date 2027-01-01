@@ -1493,12 +1493,12 @@
     },
     {
       "path": "design/screen-layouts.json",
-      "blobSha": "4d34d275931a26737d51065469a7a5931e4b1046",
+      "blobSha": "9ce86c09a6fd7cbb29034496a1cb05d464cd8d59",
       "exists": true,
       "kind": "design",
       "references": [],
       "verifiedBy": "GitHub tree",
-      "contentLength": 127870
+      "contentLength": 128889
     },
     {
       "path": "design/internal/screen-master.json",
@@ -8190,8 +8190,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/screen-layouts.json",
       "exists": true,
-      "blobSha": "4d34d275931a26737d51065469a7a5931e4b1046",
-      "version": 9,
+      "blobSha": "9ce86c09a6fd7cbb29034496a1cb05d464cd8d59",
+      "version": 10,
       "dependencies": [
         {
           "targetId": "FILE-082",
@@ -8270,12 +8270,19 @@
           "previousBlobSha": "86d1677cb4a92867439e3088e9f9d4314d2300a5",
           "blobSha": "4d34d275931a26737d51065469a7a5931e4b1046",
           "note": "Approved continent 2D editor and fixed confirmation/status pane"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "4d34d275931a26737d51065469a7a5931e4b1046",
+          "blobSha": "9ce86c09a6fd7cbb29034496a1cb05d464cd8d59",
+          "note": "Approved fullscreen game-like 3D preview and debug layout editor navigation"
         }
       ],
       "license": "project-code",
       "qualityStatus": "design-draft",
       "contentMetadata": {
-        "contentLength": 127870
+        "contentLength": 128889
       }
     },
     {
