@@ -15,7 +15,10 @@ async function verifyLayout(page,box){
    const matches=[...host.querySelectorAll('[data-ui-master-id]')].filter(node=>node.dataset.uiMasterId===id);
    if(matches.length!==1)return {id,count:matches.length};
    const node=matches[0],b=node.getBoundingClientRect(),hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);
-   return {id,count:1,x:b.x,y:b.y,width:b.width,height:b.height,hostX:r.x,hostY:r.y,hostW:r.width,hostH:r.height,hit:node===hit||node.contains(hit)};
+   const hitStack=document.elementsFromPoint(b.x+b.width/2,b.y+b.height/2).slice(0,5).map(e=>({tag:e.tagName,id:e.id,classes:e.getAttribute('class')??'',uiId:e.dataset?.uiMasterId??'',text:e.tagName==='BUTTON'?e.textContent?.slice(0,50):'',zIndex:getComputedStyle(e).zIndex,pointerEvents:getComputedStyle(e).pointerEvents}));
+   const footer=host.closest('.layout')?.querySelector('.region:last-child>.actions'),f=footer?.getBoundingClientRect();
+   const footerRect=f?{x:f.x,y:f.y,width:f.width,height:f.height}:null;
+   return {id,count:1,x:b.x,y:b.y,width:b.width,height:b.height,hostX:r.x,hostY:r.y,hostW:r.width,hostH:r.height,hit:node===hit||node.contains(hit),hitStack,footerRect};
   });
  },visibleIds);
  for(const r of records){
@@ -23,6 +26,7 @@ async function verifyLayout(page,box){
   assert.ok(r.width>0&&r.height>0,'visible control '+r.id);
   assert.ok(r.x>=r.hostX-1&&r.x+r.width<=r.hostX+r.hostW+1&&r.y>=r.hostY-1&&r.y+r.height<=r.hostY+r.hostH+1,'HUD outside real viewport: '+JSON.stringify(r));
   assert.ok(r.hit,'HUD obscured at control center: '+JSON.stringify(r));
+  if(r.footerRect){const f=r.footerRect;assert.ok(r.x+r.width<=f.x||r.x>=f.x+f.width||r.y+r.height<=f.y+1||r.y>=f.y+f.height,'HUD overlaps development navigation bar: '+JSON.stringify(r));}
  }
  const lever=records.find(r=>r.id==='UI-GAME-LEVER'),attack=records.find(r=>r.id==='UI-GAME-ATTACK'),dive=records.find(r=>r.id==='UI-GAME-DIVE');
  assert.ok(lever.x+lever.width<=lever.hostX+lever.hostW/2+1,'lever must stay left');

@@ -24,3 +24,19 @@ main{max-width:1440px}.toolbar{border-bottom:1px solid #4d6076;margin-bottom:10p
 .game-mode .scene-viewport{height:100dvh;border-radius:0}.game-mode .region:first-child .metrics{position:absolute;top:48px;left:8px;max-width:90%;pointer-events:none;background:#102030aa}.game-mode .region:first-child .caption{max-width:75%;overflow-wrap:anywhere;background:#102030b0;pointer-events:none}.pbr-preview{max-width:100%;width:160px;height:100px;object-fit:cover;border-radius:6px}.region pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}.region audio{max-width:100%}
 
 .game-mode .status{pointer-events:none}.game-mode .status:empty{display:none}
+
+/* The registered gameplay HUD and the five development navigation actions
+   have independent interaction bands. At 320px the old wrapping action row
+   covered the attack control; keep the dev-only bar single-line and scrollable. */
+.game-mode:has(.scene-viewport) #app{
+ --gameplay-footer-height:52px;
+ --gameplay-footer-bottom:8px;
+ --gameplay-footer-gap:4px;
+ --gameplay-footer-clearance:calc(var(--gameplay-footer-height) + var(--gameplay-footer-bottom) + var(--gameplay-footer-gap) + env(safe-area-inset-bottom, 0px));
+}
+.game-mode:has(.scene-viewport) .region:last-child>.actions{
+ flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;
+ pointer-events:auto;overscroll-behavior-x:contain;scrollbar-width:thin;
+ height:var(--gameplay-footer-height);bottom:calc(var(--gameplay-footer-bottom) + env(safe-area-inset-bottom, 0px));
+}
+.game-mode:has(.scene-viewport) .region:last-child>.actions button{flex:0 0 auto;white-space:nowrap}
