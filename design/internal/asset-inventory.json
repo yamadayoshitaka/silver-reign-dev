@@ -3201,7 +3201,8 @@
       "exists": true,
       "references": [],
       "contentLength": 260955,
-      "verifiedBy": "exact local Git blob hash"
+      "verifiedBy": "exact local Git blob hash",
+      "blobSha": "a76bc6d4e6cbeb976be109c73089672cb569a653"
     },
     {
       "path": "scripts/instant-dev-ledger.mjs",
@@ -19573,7 +19574,8 @@
       ],
       "contentMetadata": {
         "contentLength": 260955
-      }
+      },
+      "blobSha": "a76bc6d4e6cbeb976be109c73089672cb569a653"
     },
     {
       "assetId": "FILE-303",
