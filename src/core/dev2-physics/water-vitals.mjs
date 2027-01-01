@@ -9,6 +9,8 @@ export function stepWaterVitals(state,{dt,swimming,submerged,rules=SWIM_RULES}){
  if(!Number.isFinite(prev)||prev<0)throw Error('invalid underwater clock');
  const clamp=(v,max)=>Math.max(0,Math.min(max,v));
  let stamina=clamp(state.stamina,rules.maxStamina),hp=clamp(state.hp,100),underwaterSeconds=prev;
+ // Breathing resumes immediately at the surface, including after a fatal dive.
+ if(!submerged)underwaterSeconds=0;
  if(hp>0){
   stamina=clamp(stamina+(swimming?-rules.drainPerSecond:rules.recoverPerSecond)*dt,rules.maxStamina);
   underwaterSeconds=submerged?Math.min(rules.deathSeconds,prev+dt):0;
