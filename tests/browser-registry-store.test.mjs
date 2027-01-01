@@ -114,3 +114,12 @@ test("shared receipt refuses remote verification failure without clearing pendin
  await assert.rejects(store.acknowledgeSharedOperations({expectedOperations:operations,remoteReceipt:{repository:"yamadayoshitaka/silver-reign-dev",branch:"dev-walk3d",commitSha:"b".repeat(40),applied:true}}),/REGISTRY_REMOTE_UNVERIFIED/);
  assert.equal(JSON.parse(await store.exportSharedOperations()).operations.length,1);
 });
+
+test("remote receipt rejects unreachable commit without clearing local changes",async()=>{
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const store=createBrowserRegistryStore({storage,key:"remote-unreachable",verifyRemoteReceipt:async()=>false});
+ await store.apply({type:"create",record:{id:"A",kind:"material",references:[]}});
+ const expectedOperations=await store.readPendingSharedOperations();
+ await assert.rejects(store.acknowledgeSharedOperations({expectedOperations,remoteReceipt:{repository:"yamadayoshitaka/silver-reign-dev",branch:"dev-walk3d",commitSha:"a".repeat(40),applied:true}}),/REGISTRY_REMOTE_UNVERIFIED/);
+ assert.equal((await store.readPendingSharedOperations()).length,1);
+});

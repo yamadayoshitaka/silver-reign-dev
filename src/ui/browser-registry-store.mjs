@@ -56,7 +56,13 @@ export async function verifySharedRegistryReceipt({remoteReceipt,expectedOperati
  const base="https://api.github.com/repos/yamadayoshitaka/silver-reign-dev",headers={Accept:"application/vnd.github+json"};
  try{
   const branch=await fetchImpl(base+"/branches/dev-walk3d",{headers,cache:"no-store"});
-  if(!branch.ok||(await branch.json()).commit?.sha!==commitSha)return false;
+  if(!branch.ok)return false;
+  const currentHead=(await branch.json()).commit?.sha;
+  if(!/^[a-f0-9]{40}$/.test(currentHead??""))return false;
+  if(currentHead!==commitSha){
+   const comparison=await fetchImpl(base+"/compare/"+commitSha+"..."+currentHead,{headers,cache:"no-store"});
+   if(!comparison.ok||!["ahead","identical"].includes((await comparison.json()).status))return false;
+  }
   const file=await fetchImpl(base+"/contents/design/internal/asset-inventory.json?ref="+commitSha,{headers,cache:"no-store"});
   if(!file.ok)return false;
   const response=await file.json();
