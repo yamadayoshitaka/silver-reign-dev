@@ -82,6 +82,11 @@
       }
     ],
     "presentation": "mock30/presentation.json",
-    "browserAcceptance": "30 routes plus CRUD, 2D-save → mock 3D, DEBUG, settings, distinct studio panels, release protection and mobile width"
+    "browserAcceptance": "30 routes plus CRUD, 2D-save → mock 3D, DEBUG, settings, distinct studio panels, release protection and mobile width",
+    "latestFailure": {
+      "commit": "83f9b28315c88b786ef20b3f2bfe54953173ed27",
+      "runId": 53096073711,
+      "reason": "Settings tabs rendered twice; fix presentation condition; no acceptance before rerun"
+    }
   }
 }

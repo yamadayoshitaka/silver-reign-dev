@@ -1864,8 +1864,8 @@
       "exists": true,
       "kind": "json",
       "references": [],
-      "blobSha": "f8a065a281a3bb27208b39a50b8890809cbb9573",
-      "contentLength": 2725,
+      "blobSha": "f0a33107b78a07a1a7b53fb839e361ec23e22cc4",
+      "contentLength": 2946,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1974,8 +1974,8 @@
         "mock30/views.mjs",
         "mock30/presentation.json"
       ],
-      "blobSha": "e0ca9e5edcfbcc7bc4846a990003941d63f6a057",
-      "contentLength": 23243,
+      "blobSha": "f3ab8f1547d0cbdad48ee61d153c05dfcc1cc28b",
+      "contentLength": 23264,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -10166,7 +10166,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/mock30-gate.json",
       "exists": true,
-      "version": 6,
+      "version": 7,
       "dependencies": [],
       "dependents": [
         {
@@ -10217,14 +10217,21 @@
           "previousBlobSha": "91c7ebbf78daa64f7756b57007682a3a91db233f",
           "blobSha": "f8a065a281a3bb27208b39a50b8890809cbb9573",
           "note": "Screen-specific mock presentation; expanded acceptance CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "f8a065a281a3bb27208b39a50b8890809cbb9573",
+          "blobSha": "f0a33107b78a07a1a7b53fb839e361ec23e22cc4",
+          "note": "Fix duplicate settings tabs identified by mock browser CI 53096073711"
         }
       ],
-      "blobSha": "f8a065a281a3bb27208b39a50b8890809cbb9573",
+      "blobSha": "f0a33107b78a07a1a7b53fb839e361ec23e22cc4",
       "contentMetadata": {
-        "contentLength": 2725
+        "contentLength": 2946
       },
       "ciRunId": null,
-      "testResult": "local-runtime-pass-expanded-browser-pending"
+      "testResult": "browser-rerun-pending"
     },
     {
       "assetId": "FILE-180",
@@ -10591,7 +10598,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/app.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-185",
@@ -10655,14 +10662,21 @@
           "previousBlobSha": "92aab46078efd60df306acbb28f12ca6c61b3fd5",
           "blobSha": "e0ca9e5edcfbcc7bc4846a990003941d63f6a057",
           "note": "Screen-specific mock presentation; expanded acceptance CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e0ca9e5edcfbcc7bc4846a990003941d63f6a057",
+          "blobSha": "f3ab8f1547d0cbdad48ee61d153c05dfcc1cc28b",
+          "note": "Fix duplicate settings tabs identified by mock browser CI 53096073711"
         }
       ],
-      "blobSha": "e0ca9e5edcfbcc7bc4846a990003941d63f6a057",
+      "blobSha": "f3ab8f1547d0cbdad48ee61d153c05dfcc1cc28b",
       "contentMetadata": {
-        "contentLength": 23243
+        "contentLength": 23264
       },
       "ciRunId": null,
-      "testResult": "local-runtime-pass-expanded-browser-pending"
+      "testResult": "browser-rerun-pending"
     },
     {
       "assetId": "FILE-189",
