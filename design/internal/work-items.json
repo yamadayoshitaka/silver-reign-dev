@@ -306,8 +306,8 @@
     "scope": "新DEV管理画面28画面。既存DD-01〜DD-14とは別枠",
     "status": "in-progress",
     "total": 42,
-    "completed": 2,
-    "remaining": 40,
+    "completed": 3,
+    "remaining": 39,
     "phases": {
       "design": 8,
       "implementation": 28,
@@ -319,8 +319,21 @@
         "id": "SCR-D01",
         "phase": "design",
         "title": "全28画面の詳細レイアウト確定",
-        "status": "not-started",
-        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+        "status": "completed",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする",
+        "evidence": {
+          "layoutPath": "design/screen-layouts.json",
+          "internalPath": "design/internal/screen-master.json",
+          "screens": 28,
+          "sections": 96,
+          "reviewable": true,
+          "visualApproval": "pending-separate-mock-review",
+          "runtimeImplementation": "not-implemented",
+          "verifiedCommit": "516c3e60949aa5ba33c77bf375acf35a83e4d118",
+          "coreCiRunId": 53083224347,
+          "androidCiRunId": 53083224431,
+          "ciConclusion": "success"
+        }
       },
       {
         "id": "SCR-D02",
