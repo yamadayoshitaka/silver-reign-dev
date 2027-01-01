@@ -57,8 +57,17 @@
       "id": "INF-03",
       "title": "Persisted shared CRUD integration",
       "status": "in_progress",
-      "details": "Immutable CRUD and atomic local JSON CLI implemented; UI wiring pending.",
-      "evidence": null
+      "details": "Browser CRUD journal and metadata export, authenticated isolated Git remote acceptance, and real dev-walk3d draft-asset persistence verified by successful Core/Android CI. Remaining: direct browser-to-authenticated shared commit workflow and receipt/acknowledgement integration; not yet complete.",
+      "evidence": {
+        "verifiedCommit": "fae111f9df24addaaf470374ae7fd442a93bcbd1",
+        "coreRunId": 53134778674,
+        "androidRunId": 53134778685,
+        "designPaths": [
+          "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+          "design/internal/asset-inventory.json"
+        ],
+        "scope": "partial; real dev inventory persistence and remote validation, browser submission pending"
+      }
     },
     {
       "id": "INF-04",
