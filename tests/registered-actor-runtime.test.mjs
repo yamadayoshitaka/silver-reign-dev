@@ -56,3 +56,15 @@ test('registered horizontal sweep blocks movement without altering authoritative
  const {actor}=create({sweepHorizontal:({x,z})=>({x,z})});
  const state=await frame(actor,{x:1});assert.equal(state.x,2);assert.equal(state.moving,false);assert.ok(state.footY>=p.skinWidth);
 });
+
+test('physics rejects inverted water surfaces and invalid capsule movement bounds',async()=>{
+ const {sweepCapsule}=await import('../src/core/dev2-physics/terrain-capsule-physics.mjs');
+ const {shouldEnterSwimming}=await import('../src/core/dev2-physics/terrain-swim-transition.mjs');
+ const {stepDive}=await import('../src/core/dev2-physics/terrain-dive.mjs');
+ const base={x:0,z:0,targetX:1,targetZ:0,height:()=>0};
+ for(const patch of [{radius:0},{maxSlopeDeg:90},{stepM:-1},{targetX:Infinity}]){
+  assert.throws(()=>sweepCapsule({...base,...patch}),/invalid capsule sweep parameters/);
+ }
+ assert.throws(()=>shouldEnterSwimming({waterY:-1,terrainY:0,avatarY:0,neckHeightM:1}),/invalid swim transition/);
+ assert.throws(()=>stepDive({y:0,terrainY:0,waterY:-1,neckHeightM:1,dt:.016,diving:true,swimming:true}),/invalid dive state/);
+});
