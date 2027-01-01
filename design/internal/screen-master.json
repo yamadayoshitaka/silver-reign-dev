@@ -16345,6 +16345,132 @@
       "executableBindings": 0,
       "acceptance": "all mappings semantically reviewed and executable program bindings separately verified",
       "status": "blocked"
+    },
+    "referenceIntegrityAudit": {
+      "status": "blocking-issues-detected",
+      "scope": "design-only-no-runtime-authorization",
+      "screenCount": 28,
+      "uiElementCount": 120,
+      "navigationEdgeCount": 27,
+      "unmappedFunctionCount": 19,
+      "issueCount": 19,
+      "issues": [
+        {
+          "screenId": "EX-00-MENU",
+          "kind": "missing-function-contract",
+          "id": "EX-00-MENU-FN-02",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-01-MAP2D-EDIT",
+          "kind": "missing-function-contract",
+          "id": "EX-01-MAP2D-EDIT-FN-06",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-01-MAP3D-PREVIEW",
+          "kind": "missing-function-contract",
+          "id": "EX-01-MAP3D-PREVIEW-FN-04",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-02-OBJECT-DETAIL",
+          "kind": "missing-function-contract",
+          "id": "EX-02-OBJECT-DETAIL-FN-04",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-03-BUILDING-LIST",
+          "kind": "missing-function-contract",
+          "id": "EX-03-BUILDING-LIST-FN-02",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-03-BUILDING-LIST",
+          "kind": "missing-function-contract",
+          "id": "EX-03-BUILDING-LIST-FN-03",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-03-BUILDING-EDIT",
+          "kind": "missing-function-contract",
+          "id": "EX-03-BUILDING-EDIT-FN-03",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-04-AUDIO-LIST",
+          "kind": "missing-function-contract",
+          "id": "EX-04-AUDIO-LIST-FN-03",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-04-AUDIO-DETAIL",
+          "kind": "missing-function-contract",
+          "id": "EX-04-AUDIO-DETAIL-FN-03",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-04-AUDIO-DETAIL",
+          "kind": "missing-function-contract",
+          "id": "EX-04-AUDIO-DETAIL-FN-04",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-04-AUDIO-BIND",
+          "kind": "missing-function-contract",
+          "id": "EX-04-AUDIO-BIND-FN-03",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-05-GENERATOR",
+          "kind": "missing-function-contract",
+          "id": "EX-05-GENERATOR-FN-03",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-05-GENERATOR",
+          "kind": "missing-function-contract",
+          "id": "EX-05-GENERATOR-FN-04",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-05-JOBS",
+          "kind": "missing-function-contract",
+          "id": "EX-05-JOBS-FN-03",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-06-UI-LIST",
+          "kind": "missing-function-contract",
+          "id": "EX-06-UI-LIST-FN-04",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-06-UI-LIST",
+          "kind": "missing-function-contract",
+          "id": "EX-06-UI-LIST-FN-05",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-07-BINDINGS-LIST",
+          "kind": "missing-function-contract",
+          "id": "EX-07-BINDINGS-LIST-FN-04",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-08-CHARACTER-LIST",
+          "kind": "missing-function-contract",
+          "id": "EX-08-CHARACTER-LIST-FN-04",
+          "severity": "blocking"
+        },
+        {
+          "screenId": "EX-08-CHARACTER-LIST",
+          "kind": "missing-function-contract",
+          "id": "EX-08-CHARACTER-LIST-FN-05",
+          "severity": "blocking"
+        }
+      ],
+      "gate": "resolve all blocking issues; independently validate event-to-program and runtime asset references before publish"
     }
   },
   "uiComponentDesignContract": {
