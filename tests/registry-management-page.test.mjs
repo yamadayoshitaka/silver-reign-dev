@@ -28,9 +28,9 @@ test("shared operation export UI explicitly marks the draft as unapplied",async(
  const store={async read(){return {records:[]}},async apply(){},async exportSharedOperations(){return JSON.stringify({applied:false,operations:[{type:"create"}]})}};
  const page=await mountRegistryManagementPage({document:doc,container:{appendChild(){}},schema:{properties:{id:{type:"string"}}},store});
  const shared=page.element.children[1];
- assert.match(shared.children[0].textContent,/未適用/);
- await shared.children[0].handler();
- assert.match(shared.children[1].value,/"applied":false/);
+ assert.match(shared.children[2].textContent,/未適用/);
+ await shared.children[2].handler();
+ assert.match(shared.children[3].value,/"applied":false/);
  assert.match(page.status.textContent,/未実施/);
 });
 test("local-only registry does not show shared-write affordance",async()=>{
@@ -41,7 +41,7 @@ test("local-only registry does not show shared-write affordance",async()=>{
 test("shared export UI forwards explicit asset metadata and rejects malformed JSON",async()=>{
  let passed;const store={async read(){return {records:[]}},async apply(){},async exportSharedOperations(opts){passed=opts;return JSON.stringify({applied:false,operations:[]})}};
  const page=await mountRegistryManagementPage({document:doc,container:{appendChild(){}},schema:{properties:{id:{type:"string"}}},store});
- const shared=page.element.children[1],button=shared.children[0],preview=shared.children[1],metadata=shared.children[2];
+ const shared=page.element.children[1],button=shared.children[2],preview=shared.children[3],metadata=shared.children[0];
  metadata.value='{"MAT-2":{"path":"assets/MAT-2.json"}}';await button.handler();assert.equal(passed.assetMetadata["MAT-2"].path,"assets/MAT-2.json");
  metadata.value='{invalid';await button.handler();assert.equal(preview.value,"");assert.notEqual(page.status.textContent,"変更要求を生成しました。共有台帳への適用は未実施です");
 });

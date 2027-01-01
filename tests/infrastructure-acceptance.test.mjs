@@ -6,7 +6,7 @@ const source=JSON.parse(await readFile(new URL('../design/internal/new-dev-infra
 const copy=x=>structuredClone(x);
 test('infrastructure ledger count and evidence are valid',()=>assert.deepEqual(validateAcceptance(source),{complete:8,total:10}));
 test('reject unsupported completion count',()=>{const l=copy(source);l.completed++;assert.throws(()=>validateAcceptance(l),/INF10_COMPLETION_MISMATCH/)});
-test('reject completion without evidence',()=>{const l=copy(source);l.items.find(x=>x.id==='INF-03').status='complete';l.completed++;assert.throws(()=>validateAcceptance(l),/INF10_MISSING_EVIDENCE/)});
+test('reject completion without evidence',()=>{const l=copy(source);l.items.find(x=>x.id==='INF-03').status='complete';l.items.find(x=>x.id==='INF-03').evidence=null;l.completed++;assert.throws(()=>validateAcceptance(l),/INF10_MISSING_EVIDENCE/)});
 test('reject production deployment and protected scope removal',()=>{const l=copy(source);l.scope.productionDeployment=true;assert.throws(()=>validateAcceptance(l),/INF10_PROTECTED_SCOPE/)});
 
 test('infrastructure gate is wired before all core checks and cannot be skipped',async()=>{

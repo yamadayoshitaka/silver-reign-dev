@@ -514,7 +514,7 @@
     },
     {
       "path": "tests/registry-management-page.test.mjs",
-      "blobSha": "566e14cb428edcae18796e7cfb63d4969748d245",
+      "blobSha": "13276696e00d19901673b580b589f8c3aad5f28f",
       "exists": true,
       "kind": "code",
       "references": [
@@ -3270,8 +3270,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "5668c677f102823e6b97b7b83551605578b1460e",
-      "contentLength": 2695
+      "blobSha": "7787879eaebf48cc8b1187e56720fda2f871eff1",
+      "contentLength": 2742
     }
   ],
   "notVerified": [
@@ -5653,8 +5653,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registry-management-page.test.mjs",
       "exists": true,
-      "blobSha": "566e14cb428edcae18796e7cfb63d4969748d245",
-      "version": 4,
+      "blobSha": "13276696e00d19901673b580b589f8c3aad5f28f",
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-045",
@@ -5698,6 +5698,13 @@
           "previousBlobSha": "0c4889b6bda65a25eec09040e7eda9658b7291b2",
           "blobSha": "566e14cb428edcae18796e7cfb63d4969748d245",
           "note": "Wire explicit asset metadata into shared draft export UI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "566e14cb428edcae18796e7cfb63d4969748d245",
+          "blobSha": "13276696e00d19901673b580b589f8c3aad5f28f",
+          "note": "Fix regression fixtures after shared UI and partial INF-03 evidence"
         }
       ],
       "ciEvidence": {
@@ -18411,7 +18418,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/infrastructure-acceptance.test.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18437,11 +18444,18 @@
           "previousBlobSha": "bd2f5699079e6659d316a0dfee86eab92661a586",
           "blobSha": "5668c677f102823e6b97b7b83551605578b1460e",
           "note": "INF-10 target and CI evidence acceptance validation"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "5668c677f102823e6b97b7b83551605578b1460e",
+          "blobSha": "7787879eaebf48cc8b1187e56720fda2f871eff1",
+          "note": "Fix regression fixtures after shared UI and partial INF-03 evidence"
         }
       ],
-      "blobSha": "5668c677f102823e6b97b7b83551605578b1460e",
+      "blobSha": "7787879eaebf48cc8b1187e56720fda2f871eff1",
       "contentMetadata": {
-        "contentLength": 2695
+        "contentLength": 2742
       }
     },
     {
