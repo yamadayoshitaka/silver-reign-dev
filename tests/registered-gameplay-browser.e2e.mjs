@@ -49,10 +49,22 @@ try{
    if(clip==='run'){
     assert.equal(b.motionId,'MOT-P245-DEV-RUN');
     assert.ok(a.bonePoseSignature&&b.bonePoseSignature&&a.bonePoseSignature!==b.bonePoseSignature);
+    console.log('REGISTERED_EMBEDDED_RUN_MEASURED',JSON.stringify({motionId:b.motionId,source:b.motionSource,speed,simulationSeconds:+b.physicsElapsedSeconds-+a.physicsElapsedSeconds,poseChanged:true}));
     // Real UI click via keyboard keeps the analog pointer held throughout attack.
     await attack.press('Enter');
     await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.actionId==='ACT-DEV2-slash_down',null,{timeout:30000});
-    await p.waitForFunction(()=>{const d=document.querySelector('[data-gameplay-ready="true"]')?.dataset;return d?.actorMoving==='true'&&d.motionId==='MOT-P245-DEV-RUN'},null,{timeout:30000});
+    const attacking=await get();
+    // Re-arm the actual registered analog control after the keyboard focus change.
+    // Move back across the already traversed ground rather than into unknown rocks.
+    // SwiftShader advances the real animation at clamped simulation dt; give it enough wall time.
+    await p.mouse.up();
+    const fresh=await p.locator('[data-ui-master-id="UI-GAME-LEVER"]').boundingBox();assert.ok(fresh);
+    await p.mouse.move(fresh.x+fresh.width/2,fresh.y+fresh.height/2);await p.mouse.down();
+    await p.mouse.move(fresh.x+fresh.width/2,fresh.y+fresh.height*.97);
+    try{
+     await p.waitForFunction(()=>{const d=document.querySelector('[data-gameplay-ready="true"]')?.dataset;return d?.actorMoving==='true'&&d.motionId==='MOT-P245-DEV-RUN'&&!d.activeAttack},null,{timeout:120000});
+    }catch(e){console.error('REGISTERED_ATTACK_RETURN_DIAGNOSTIC',JSON.stringify({attacking,current:await get()}));throw e;}
+    const returned=await get();assert.ok(+returned.physicsElapsedSeconds>+attacking.physicsElapsedSeconds);assert.equal(returned.clipName,'run');
    }
    return {speed,dt:+b.physicsElapsedSeconds-+a.physicsElapsedSeconds,source:b.motionSource,motionId:b.motionId,poseChanged:a.bonePoseSignature!==b.bonePoseSignature};
   }finally{await p.mouse.up();await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.motionId==='MOT-P245-DEV-IDLE',{},{timeout:30000});}
