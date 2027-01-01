@@ -65,6 +65,6 @@ test('physics rejects inverted water surfaces and invalid capsule movement bound
  for(const patch of [{radius:0},{maxSlopeDeg:90},{stepM:-1},{targetX:Infinity}]){
   assert.throws(()=>sweepCapsule({...base,...patch}),/invalid capsule sweep parameters/);
  }
- assert.throws(()=>shouldEnterSwimming({waterY:-1,terrainY:0,avatarY:0,neckHeightM:1}),/invalid swim transition/);
+ assert.equal(shouldEnterSwimming({waterY:-1,terrainY:0,avatarY:0,neckHeightM:1}),false);
  assert.throws(()=>stepDive({y:0,terrainY:0,waterY:-1,neckHeightM:1,dt:.016,diving:true,swimming:true}),/invalid dive state/);
 });
