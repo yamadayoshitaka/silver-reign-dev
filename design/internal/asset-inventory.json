@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "e474b7b289e5568b153af369db327cb079f44bf3",
-      "contentLength": 229030,
+      "blobSha": "80632f6730b95a334b0340e940919ed04a0157a2",
+      "contentLength": 230698,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -18477,7 +18477,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 33,
+      "version": 34,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18713,11 +18713,18 @@
           "previousBlobSha": "7d2604d2fcf25e3d22041fa7d4024637a35ac9bc",
           "blobSha": "e474b7b289e5568b153af369db327cb079f44bf3",
           "note": "Accepted registered day/night BGM switching after dual CI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e474b7b289e5568b153af369db327cb079f44bf3",
+          "blobSha": "80632f6730b95a334b0340e940919ed04a0157a2",
+          "note": "Accepted parallel saved terrain and BGM milestones after dual CI"
         }
       ],
-      "blobSha": "e474b7b289e5568b153af369db327cb079f44bf3",
+      "blobSha": "80632f6730b95a334b0340e940919ed04a0157a2",
       "contentMetadata": {
-        "contentLength": 229030
+        "contentLength": 230698
       }
     },
     {
