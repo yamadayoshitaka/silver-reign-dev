@@ -1,0 +1,22 @@
+// Transactional registry mutations: validate all steps, then atomically replace the inventory file.
+import {readFile,writeFile,rename,unlink} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {mutateInventoryBatch,validateInventory} from '../src/core/inventory-integrity.mjs';
+const root=resolve(import.meta.dirname,'..');
+const registry=resolve(root,'design/internal/asset-inventory.json');
+const requestPath=process.argv[2];
+if(!requestPath||process.argv.length!==3)throw Error('Usage: node scripts/apply-inventory-mutations.mjs <operations.json>');
+const request=JSON.parse(await readFile(resolve(process.cwd(),requestPath),'utf8'));
+const before=JSON.parse(await readFile(registry,'utf8'));
+const {inventory,changes}=mutateInventoryBatch(before,request.operations);
+validateInventory(inventory);
+if(process.env.INVENTORY_MUTATION_DRY_RUN!=='0'){
+ console.log(JSON.stringify({dryRun:true,changes},null,2));
+}else{
+ const tmp=registry+'.tmp-'+process.pid;
+ try{
+  await writeFile(tmp,JSON.stringify(inventory,null,2)+'\n',{flag:'wx'});
+  await rename(tmp,registry);
+ }catch(e){await unlink(tmp).catch(()=>{});throw e}
+ console.log(JSON.stringify({saved:true,changes},null,2));
+}
