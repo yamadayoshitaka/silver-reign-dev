@@ -745,12 +745,12 @@
     },
     {
       "path": "design/function-spec-catalog.json",
-      "blobSha": "19e0de6b0622534bffcfc55e7e39a1f019fdb98e",
+      "blobSha": "19553b16fa4aa4fcbc4478648b6add20c5f98ea7",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "GitHub recursive tree",
-      "contentLength": 32529
+      "contentLength": 35494
     },
     {
       "path": "design/generator-quality.json",
@@ -4354,14 +4354,14 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/function-spec-catalog.json",
       "exists": true,
-      "blobSha": "19e0de6b0622534bffcfc55e7e39a1f019fdb98e",
+      "blobSha": "19553b16fa4aa4fcbc4478648b6add20c5f98ea7",
       "version": 1,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 32529
+        "contentLength": 35494
       },
       "changeHistory": [],
       "ciEvidence": {
