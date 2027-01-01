@@ -2305,7 +2305,7 @@
     },
     {
       "path": "tests/erindor-master-adoption-gate.test.mjs",
-      "blobSha": "8923e4a14f2a9bc55951e19f6fd20bd66ccf57b6",
+      "blobSha": "6a9de7355b4079156507372d2516c9f1503db8b4",
       "exists": true,
       "kind": "test",
       "references": [],
@@ -12529,7 +12529,7 @@
           "note": "Register existing tracked file for DD-01 coverage"
         }
       ],
-      "blobSha": "8923e4a14f2a9bc55951e19f6fd20bd66ccf57b6",
+      "blobSha": "6a9de7355b4079156507372d2516c9f1503db8b4",
       "contentMetadata": {
         "contentLength": 1730
       }
