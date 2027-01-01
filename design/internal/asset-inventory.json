@@ -1461,7 +1461,7 @@
     },
     {
       "path": "src/viewer/registered-walk-character.mjs",
-      "blobSha": "a3579373a791b998a52993e98fc1cc8d5611f85a",
+      "blobSha": "43ceea0d881bc21b9c6cb9d39069cc40c5913d77",
       "exists": true,
       "kind": "code",
       "references": [
@@ -1469,7 +1469,7 @@
         "src/core/dev2-physics/animation-master-clip-builder.mjs"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 19127
+      "contentLength": 19165
     },
     {
       "path": "tests/registered-walk-character.test.mjs",
@@ -3036,8 +3036,8 @@
         "src/core/dev2-physics/swim-face-clearance.mjs",
         "src/core/dev2-physics/water-vitals.mjs"
       ],
-      "blobSha": "ca7f6a5b433987b1008fe4fe9032837b77119a2d",
-      "contentLength": 13442,
+      "blobSha": "e54d87713a826dec6c5380239192f19014b52f12",
+      "contentLength": 13628,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3140,8 +3140,8 @@
         "src/core/terrain-locomotion.mjs",
         "data/migration/dev2-erindor/source-manifest.json"
       ],
-      "blobSha": "6cd91d88c3672d1d6a0e7399d31f723aab875665",
-      "contentLength": 16641,
+      "blobSha": "e2c30460d47f0c69e7f8bfbef12bd15dc16dd436",
+      "contentLength": 18242,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -11098,7 +11098,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-walk-character.mjs",
       "exists": true,
-      "blobSha": "a3579373a791b998a52993e98fc1cc8d5611f85a",
+      "blobSha": "43ceea0d881bc21b9c6cb9d39069cc40c5913d77",
       "version": 5,
       "dependencies": [
         {
@@ -11140,7 +11140,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 19127
+        "contentLength": 19165
       },
       "changeHistory": [
         {
@@ -18374,9 +18374,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "ca7f6a5b433987b1008fe4fe9032837b77119a2d",
+      "blobSha": "e54d87713a826dec6c5380239192f19014b52f12",
       "contentMetadata": {
-        "contentLength": 13442
+        "contentLength": 13628
       }
     },
     {
@@ -19051,9 +19051,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "6cd91d88c3672d1d6a0e7399d31f723aab875665",
+      "blobSha": "e2c30460d47f0c69e7f8bfbef12bd15dc16dd436",
       "contentMetadata": {
-        "contentLength": 16641
+        "contentLength": 18242
       }
     },
     {
