@@ -481,7 +481,21 @@
           "completionGate": "repository-wide reference integrity and CI success",
           "androidCiResult": "success-53086149998",
           "ciCommit": "a5fdd8bfae3274b1715052a3b1babe828a4e4455",
-          "remaining": "repository-wide audit and screen image review"
+          "remaining": "repository-wide reference audit",
+          "verifiedActiveCrosswalk": "77/77",
+          "semanticFunctionCatalogCount": 87,
+          "retiredTombstones": 19,
+          "uiNavigationEventAudit": "27/27",
+          "ciCore": {
+            "runId": 53086150015,
+            "result": "success",
+            "commit": "a5fdd8bfae3274b1715052a3b1babe828a4e4455"
+          },
+          "ciAndroid": {
+            "runId": 53086149998,
+            "result": "success",
+            "commit": "a5fdd8bfae3274b1715052a3b1babe828a4e4455"
+          }
         }
       },
       {
