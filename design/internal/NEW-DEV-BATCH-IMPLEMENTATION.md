@@ -301,3 +301,10 @@ Actual Chromium/WebGL GLB verification in GitHub Actions run **53167662184**, jo
 - Recover clip: **92 sampled frames** at 30 Hz; raw foot minimum world Y **0.0755538376 m**, raw torso minimum world Y **0.0657332347 m**, corrected all-vertex minimum clearance **0.0362890680 m**; maximum visual correction **0 m**.
 - The measurement checks each frame's deformed skinned vertices against the saved L1 QA surface. It is **not** a physical-device performance result or a manual visual acceptance.
 - Source: `tests/p245-fall-browser.mjs`, browser log marker `P245_FALL_RECOVER_REAL_PASS`; regression coverage: `tests/registered-walk-character.test.mjs` and `tests/registered-actor-runtime.test.mjs`.
+
+
+## 2027-01-02 — verified fall regression and measured WebGL comparison
+
+- **NEWDEV-023-S05/S06:** GitHub Actions P245 development viewer run `53171140279` completed successfully. Its real GLB/Chromium log `P245_FALL_RECOVER_REAL_PASS` measured 15,570 skinned vertices (2,432 foot; 1,236 torso) over the saved QA L1 slope. Down/recover remained above support; four distinct fall/down/recover/idle PNG SHA-256 records were emitted. First fall damage at 3.1s with 0.1s simulation ticks, final HP 80. This is not a claim of real Erindor shoreline or phone hardware validation.
+- **NEWDEV-031-S05 (in progress):** The same successful run logged `REGISTERED_WEBGL_SAME_SCENE_REAL_MEASURED` for revision `ERD-REGISTERED-REVISION-001`, idle, detail-region serial 0: before/after 465 actual draw calls, 807,806 triangles, 0 delta; captured frameTimeMs 0 in that sample, so no nonzero GPU/CPU frame-time improvement is claimed. `qualityVerifiedExternally=false` and no visual-quality pass is asserted. Later commits enforce identical actor phase, LOD epoch, quality signature and camera before comparing, and require a stable before/after render count. Full follow-up browser CI and image-quality acceptance remain open.
+- **NEWDEV-024-S05:** Actual Erindor land-to-water-to-dive browser traversal remains open. The deterministic L1 coastline unit regression does not substitute for this requirement.
