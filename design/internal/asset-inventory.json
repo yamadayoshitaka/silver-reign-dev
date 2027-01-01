@@ -2997,8 +2997,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "87b3d2f349e5d632307e66e39ad8170b5fc49490",
-      "contentLength": 1065,
+      "blobSha": "3645fe485426fd05958c5050433a2945b423b47c",
+      "contentLength": 1145,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3129,8 +3129,8 @@
         "src/core/terrain-layer1.mjs",
         "design/registered-actor-runtime.json"
       ],
-      "blobSha": "f2540544461ad4abf14d6dfc7e7552b5486c8db5",
-      "contentLength": 5456,
+      "blobSha": "a1a24cece616c9468c40a7504fff8a53bd019156",
+      "contentLength": 5431,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17350,7 +17350,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/terrain-swim-transition.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [
         {
@@ -17375,11 +17375,18 @@
           "previousBlobSha": "e67b26f8b5d44fd42b9c67ffc5f4332bcf18b744",
           "blobSha": "87b3d2f349e5d632307e66e39ad8170b5fc49490",
           "note": "Independent terrain sweep and swimming/dive geometry parameter hardening"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "87b3d2f349e5d632307e66e39ad8170b5fc49490",
+          "blobSha": "3645fe485426fd05958c5050433a2945b423b47c",
+          "note": "Shoreline above sea-level dry terrain compatibility regression"
         }
       ],
-      "blobSha": "87b3d2f349e5d632307e66e39ad8170b5fc49490",
+      "blobSha": "3645fe485426fd05958c5050433a2945b423b47c",
       "contentMetadata": {
-        "contentLength": 1065
+        "contentLength": 1145
       }
     },
     {
@@ -17997,7 +18004,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -18032,11 +18039,18 @@
           "previousBlobSha": "e69f63ce058afc9f49bb12a5590d230cef52b381",
           "blobSha": "f2540544461ad4abf14d6dfc7e7552b5486c8db5",
           "note": "Independent terrain sweep and swimming/dive geometry parameter hardening"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "f2540544461ad4abf14d6dfc7e7552b5486c8db5",
+          "blobSha": "a1a24cece616c9468c40a7504fff8a53bd019156",
+          "note": "Shoreline above sea-level dry terrain compatibility regression"
         }
       ],
-      "blobSha": "f2540544461ad4abf14d6dfc7e7552b5486c8db5",
+      "blobSha": "a1a24cece616c9468c40a7504fff8a53bd019156",
       "contentMetadata": {
-        "contentLength": 5456
+        "contentLength": 5431
       }
     },
     {
