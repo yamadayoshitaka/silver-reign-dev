@@ -184,6 +184,20 @@
       "inheritance": "Null stage resolves to registered continent BGM; unknown stage ID throws",
       "integrity": "Reject duplicate stage IDs, mismatched parent instance, unknown BGM ID and stage shadowing continent ID",
       "formalPlacementAllowed": false
+    },
+    "dayNightPolicy": {
+      "sourceMasterPath": "data/migration/dev2-character-audio/source/bgm-master.json",
+      "sourceMasterBlobSha": "7aee418bedfc402241e18b8e68e0178aaa9021c3",
+      "sourceStageBindingsPath": "data/migration/dev2-character-audio/source/stage-bgm-bindings.json",
+      "sourceStageBindingsBlobSha": "0db6fef7784ca3c1fd126937eb082232129181c4",
+      "sourceTrackIds": [
+        "BGM_FIELD",
+        "BGM_COAST",
+        "BGM_SNOW"
+      ],
+      "sourceDayNightOverrides": [],
+      "behavior": "Keep registered continent/stage BGM on day-night changes; do not synthesize a night track",
+      "formalPlacementAllowed": false
     }
   }
 }
