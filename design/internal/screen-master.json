@@ -587,8 +587,7 @@
         "rule": "never assign program ID by name similarity",
         "functionCount": 2,
         "unboundFunctionIds": [
-          "EX-00-MENU-FN-01",
-          "EX-00-MENU-FN-02"
+          "EX-00-MENU-FN-01"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -674,14 +673,6 @@
           "specId": "EX-00-MENU-SPEC-UI-RENDER",
           "programId": null,
           "verification": "provisional-ordinal-only-not-runtime"
-        },
-        {
-          "internalFunctionId": "EX-00-MENU-FN-02",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -5871,8 +5862,7 @@
           "EX-01-MAP2D-EDIT-FN-02",
           "EX-01-MAP2D-EDIT-FN-03",
           "EX-01-MAP2D-EDIT-FN-04",
-          "EX-01-MAP2D-EDIT-FN-05",
-          "EX-01-MAP2D-EDIT-FN-06"
+          "EX-01-MAP2D-EDIT-FN-05"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -6376,14 +6366,6 @@
           "specId": "EX-01-MAP2D-EDIT-SPEC-OP-004",
           "programId": null,
           "verification": "provisional-ordinal-only-not-runtime"
-        },
-        {
-          "internalFunctionId": "EX-01-MAP2D-EDIT-FN-06",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -6680,8 +6662,7 @@
         "unboundFunctionIds": [
           "EX-01-MAP3D-PREVIEW-FN-01",
           "EX-01-MAP3D-PREVIEW-FN-02",
-          "EX-01-MAP3D-PREVIEW-FN-03",
-          "EX-01-MAP3D-PREVIEW-FN-04"
+          "EX-01-MAP3D-PREVIEW-FN-03"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -7031,14 +7012,6 @@
           "specId": "EX-01-MAP3D-PREVIEW-SPEC-OP-002",
           "programId": null,
           "verification": "provisional-ordinal-only-not-runtime"
-        },
-        {
-          "internalFunctionId": "EX-01-MAP3D-PREVIEW-FN-04",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -7918,8 +7891,7 @@
         "unboundFunctionIds": [
           "EX-02-OBJECT-DETAIL-FN-01",
           "EX-02-OBJECT-DETAIL-FN-02",
-          "EX-02-OBJECT-DETAIL-FN-03",
-          "EX-02-OBJECT-DETAIL-FN-04"
+          "EX-02-OBJECT-DETAIL-FN-03"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -8251,14 +8223,6 @@
           "specId": "EX-02-OBJECT-DETAIL-SPEC-OP-002",
           "programId": null,
           "verification": "provisional-ordinal-only-not-runtime"
-        },
-        {
-          "internalFunctionId": "EX-02-OBJECT-DETAIL-FN-04",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -9706,9 +9670,7 @@
         "rule": "never assign program ID by name similarity",
         "functionCount": 3,
         "unboundFunctionIds": [
-          "EX-03-BUILDING-LIST-FN-01",
-          "EX-03-BUILDING-LIST-FN-02",
-          "EX-03-BUILDING-LIST-FN-03"
+          "EX-03-BUILDING-LIST-FN-01"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -9892,22 +9854,6 @@
           "specId": "EX-03-BUILDING-LIST-SPEC-UI-RENDER",
           "programId": null,
           "verification": "provisional-ordinal-only-not-runtime"
-        },
-        {
-          "internalFunctionId": "EX-03-BUILDING-LIST-FN-02",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
-        },
-        {
-          "internalFunctionId": "EX-03-BUILDING-LIST-FN-03",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -10202,8 +10148,7 @@
         "functionCount": 3,
         "unboundFunctionIds": [
           "EX-03-BUILDING-EDIT-FN-01",
-          "EX-03-BUILDING-EDIT-FN-02",
-          "EX-03-BUILDING-EDIT-FN-03"
+          "EX-03-BUILDING-EDIT-FN-02"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -10468,14 +10413,6 @@
           "specId": "EX-03-BUILDING-EDIT-SPEC-OP-001",
           "programId": null,
           "verification": "provisional-ordinal-only-not-runtime"
-        },
-        {
-          "internalFunctionId": "EX-03-BUILDING-EDIT-FN-03",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -11373,8 +11310,7 @@
         "functionCount": 3,
         "unboundFunctionIds": [
           "EX-04-AUDIO-LIST-FN-01",
-          "EX-04-AUDIO-LIST-FN-02",
-          "EX-04-AUDIO-LIST-FN-03"
+          "EX-04-AUDIO-LIST-FN-02"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -11595,14 +11531,6 @@
           "specId": "EX-04-AUDIO-LIST-SPEC-OP-001",
           "programId": null,
           "verification": "provisional-ordinal-only-not-runtime"
-        },
-        {
-          "internalFunctionId": "EX-04-AUDIO-LIST-FN-03",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -11911,9 +11839,7 @@
         "functionCount": 4,
         "unboundFunctionIds": [
           "EX-04-AUDIO-DETAIL-FN-01",
-          "EX-04-AUDIO-DETAIL-FN-02",
-          "EX-04-AUDIO-DETAIL-FN-03",
-          "EX-04-AUDIO-DETAIL-FN-04"
+          "EX-04-AUDIO-DETAIL-FN-02"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -12163,22 +12089,6 @@
           "specId": "EX-04-AUDIO-DETAIL-SPEC-OP-001",
           "programId": null,
           "verification": "provisional-ordinal-only-not-runtime"
-        },
-        {
-          "internalFunctionId": "EX-04-AUDIO-DETAIL-FN-03",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
-        },
-        {
-          "internalFunctionId": "EX-04-AUDIO-DETAIL-FN-04",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -12452,8 +12362,7 @@
         "functionCount": 3,
         "unboundFunctionIds": [
           "EX-04-AUDIO-BIND-FN-01",
-          "EX-04-AUDIO-BIND-FN-02",
-          "EX-04-AUDIO-BIND-FN-03"
+          "EX-04-AUDIO-BIND-FN-02"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -12716,14 +12625,6 @@
           "specId": "EX-04-AUDIO-BIND-SPEC-OP-001",
           "programId": null,
           "verification": "provisional-ordinal-only-not-runtime"
-        },
-        {
-          "internalFunctionId": "EX-04-AUDIO-BIND-FN-03",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -13032,9 +12933,7 @@
         "functionCount": 4,
         "unboundFunctionIds": [
           "EX-05-GENERATOR-FN-01",
-          "EX-05-GENERATOR-FN-02",
-          "EX-05-GENERATOR-FN-03",
-          "EX-05-GENERATOR-FN-04"
+          "EX-05-GENERATOR-FN-02"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -13328,22 +13227,6 @@
           "specId": "EX-05-GENERATOR-SPEC-OP-001",
           "programId": null,
           "verification": "provisional-ordinal-only-not-runtime"
-        },
-        {
-          "internalFunctionId": "EX-05-GENERATOR-FN-03",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
-        },
-        {
-          "internalFunctionId": "EX-05-GENERATOR-FN-04",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -13638,8 +13521,7 @@
         "functionCount": 3,
         "unboundFunctionIds": [
           "EX-05-JOBS-FN-01",
-          "EX-05-JOBS-FN-02",
-          "EX-05-JOBS-FN-03"
+          "EX-05-JOBS-FN-02"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -13882,14 +13764,6 @@
           "specId": "EX-05-JOBS-SPEC-OP-001",
           "programId": null,
           "verification": "provisional-ordinal-only-not-runtime"
-        },
-        {
-          "internalFunctionId": "EX-05-JOBS-FN-03",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -14737,9 +14611,7 @@
         "unboundFunctionIds": [
           "EX-06-UI-LIST-FN-01",
           "EX-06-UI-LIST-FN-02",
-          "EX-06-UI-LIST-FN-03",
-          "EX-06-UI-LIST-FN-04",
-          "EX-06-UI-LIST-FN-05"
+          "EX-06-UI-LIST-FN-03"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -14941,22 +14813,6 @@
           "specId": "EX-06-UI-LIST-SPEC-OP-002",
           "programId": null,
           "verification": "provisional-ordinal-only-not-runtime"
-        },
-        {
-          "internalFunctionId": "EX-06-UI-LIST-FN-04",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
-        },
-        {
-          "internalFunctionId": "EX-06-UI-LIST-FN-05",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -15253,8 +15109,7 @@
         "unboundFunctionIds": [
           "EX-07-BINDINGS-LIST-FN-01",
           "EX-07-BINDINGS-LIST-FN-02",
-          "EX-07-BINDINGS-LIST-FN-03",
-          "EX-07-BINDINGS-LIST-FN-04"
+          "EX-07-BINDINGS-LIST-FN-03"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -15427,14 +15282,6 @@
           "specId": "EX-07-BINDINGS-LIST-SPEC-OP-002",
           "programId": null,
           "verification": "provisional-ordinal-only-not-runtime"
-        },
-        {
-          "internalFunctionId": "EX-07-BINDINGS-LIST-FN-04",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
         }
       ]
     },
@@ -15745,9 +15592,7 @@
         "unboundFunctionIds": [
           "EX-08-CHARACTER-LIST-FN-01",
           "EX-08-CHARACTER-LIST-FN-02",
-          "EX-08-CHARACTER-LIST-FN-03",
-          "EX-08-CHARACTER-LIST-FN-04",
-          "EX-08-CHARACTER-LIST-FN-05"
+          "EX-08-CHARACTER-LIST-FN-03"
         ],
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
@@ -15949,22 +15794,6 @@
           "specId": "EX-08-CHARACTER-LIST-SPEC-OP-002",
           "programId": null,
           "verification": "provisional-ordinal-only-not-runtime"
-        },
-        {
-          "internalFunctionId": "EX-08-CHARACTER-LIST-FN-04",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
-        },
-        {
-          "internalFunctionId": "EX-08-CHARACTER-LIST-FN-05",
-          "catalogFunctionId": null,
-          "operation": null,
-          "specId": null,
-          "programId": null,
-          "verification": "missing-external-spec-blocked"
         }
       ]
     }
@@ -16472,7 +16301,12 @@
         "reason": "no-external-function-definition-no-program",
         "status": "retired-pending-reference-audit"
       }
-    ]
+    ],
+    "activeReferenceCleanup": {
+      "removedStalePolicyAndAuditEntries": 38,
+      "historyPreserved": true,
+      "verification": "pending-full-repository-audit"
+    }
   },
   "functionReconciliation": {
     "activeProvisional": 77,
