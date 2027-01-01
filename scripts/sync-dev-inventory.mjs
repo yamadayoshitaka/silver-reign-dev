@@ -1,6 +1,7 @@
 // Synchronize only supplied changed development files. Existing IDs and historical records are retained.
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {resolve,relative,dirname,posix} from 'node:path';
 const root=resolve(import.meta.dirname,'..');
 const inventoryPath='design/internal/asset-inventory.json';
@@ -8,7 +9,18 @@ const inventory=JSON.parse(await readFile(resolve(root,inventoryPath),'utf8'));
 const byPath=new Map(inventory.records.map(x=>[x.path,x])),verified=new Map(inventory.verifiedFiles.map(x=>[x.path,x]));
 const ids=new Set(inventory.records.map(x=>x.assetId));
 const date=new Date().toISOString().slice(0,10);
-const paths=[...new Set(process.argv.slice(2))].filter(p=>p!==inventoryPath).sort();
+// --git-changed derives the file list from the current Git worktree and a chosen base.
+// Explicit paths remain supported for controlled single-file updates.
+const args=process.argv.slice(2);
+const gitChanged=args.includes('--git-changed');
+const baseAt=args.indexOf('--base');
+if(baseAt>=0&&!gitChanged)throw Error('--base requires --git-changed');
+const base=baseAt>=0?args[baseAt+1]:undefined;
+if(baseAt>=0&&(!base||base.startsWith('-')||!/^[a-zA-Z0-9_./^-]+$/.test(base)))throw Error('Invalid --base ref');
+const excluded=new Set(['--git-changed','--base',base]);
+const explicit=args.filter(x=>!excluded.has(x));
+const gitPaths=gitChanged?execFileSync('git',['diff','--name-only','--diff-filter=ACMRT',base??'HEAD~1','HEAD'],{cwd:root,encoding:'utf8'}).split('\\n').filter(Boolean):[];
+const paths=[...new Set([...explicit,...gitPaths])].filter(p=>p!==inventoryPath).sort();
 if(!paths.length)throw Error('Supply repository-relative changed file paths');
 const kind=p=>p.startsWith('tests/')?'test':p.endsWith('.glb')||p.endsWith('.glb.gz')?'glb':/\.(ogg|wav|mp3)$/.test(p)?'audio':p.endsWith('.json')?'json':p.endsWith('.md')?'document':p.endsWith('.yml')?'workflow':/\.(png|jpg|webp)$/.test(p)?'texture':'code';
 let seq=Math.max(0,...[...ids].map(x=>+(x.match(/^FILE-(\d+)$/)?.[1]??0)));
