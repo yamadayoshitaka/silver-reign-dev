@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import {createRegisteredActorRuntime} from '../src/core/registered-actor-runtime.mjs';
 import {buildTerrainLayer1} from '../src/core/terrain-layer1.mjs';
 import {stepDive} from '../src/core/dev2-physics/terrain-dive.mjs';
+import {stepGroundVertical} from '../src/core/dev2-physics/terrain-capsule-physics.mjs';
 import {shouldEnterSwimming} from '../src/core/dev2-physics/terrain-swim-transition.mjs';
 const master=JSON.parse(fs.readFileSync(new URL('../design/registered-actor-runtime.json',import.meta.url)));
 const p={id:'test',speed:3.2,gravity:9.81,radius:.32,height:1.75,skinWidth:.02,maxSlopeDegrees:35,maxStepHeight:.3,snapDistance:.2,maxSubstep:.12,maxFrameSeconds:.1};
@@ -465,4 +466,9 @@ test('swimming buoyancy cannot launch avatar above registered waterline',()=>{
  assert.ok(ascent.velocity<=0 || ascent.y<0);
  const diving=stepDive({...args,y:-3,velocity:-2,diving:true});
  assert.ok(diving.y>=-9.85);
+});
+
+test('paused grounded physics preserves falling velocity and elapsed time',()=>{
+ const s=stepGroundVertical({y:5,velocity:-2,fallStartY:8,fallSeconds:2.5,supportY:0,dt:0,hp:75});
+ assert.deepEqual(s,{y:5,velocity:-2,fallStartY:8,fallSeconds:2.5,hp:75,landed:false,down:false});
 });
