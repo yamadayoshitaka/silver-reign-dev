@@ -296,6 +296,25 @@
             "design/internal/new-dev-instant-ledger.json"
           ],
           "acceptanceDetails": "JSON/GLB/audio SHA-256 and source Git blob SHA contract, safe allowed paths, unknown format rejection and candidate-only classification; Core and Android CI passed."
+        },
+        {
+          "implementationCommit": "b7b71e19933d826fac4fe2ea41155fb2d7206284",
+          "changedFiles": [
+            "design/internal/dev2-migration-candidates.json",
+            "src/core/migration-import-contract.mjs",
+            "tests/migration-import-contract.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53145965618,
+          "ciCommit": "b7b71e19933d826fac4fe2ea41155fb2d7206284",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/dev2-migration-candidates.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "JSON, GLB, audio candidate manifest contract requires pinned source blob SHA and local SHA256, validates allowed paths/extensions and rejects unknown formats; Core/Android CI succeeded."
         }
       ],
       "externalDesignIds": [
