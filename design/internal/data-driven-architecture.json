@@ -717,5 +717,54 @@
     ],
     "security": "authorization and permitted-program allowlist required before dispatch",
     "scope": "UI screen design only; world-object 3D positions remain stage instance data"
+  },
+  "eventExecutionContract": {
+    "status": "design-only-blocked-until-verified",
+    "resolutionOrder": [
+      "uiId",
+      "eventId",
+      "externalFunctionId",
+      "handlerId",
+      "programId"
+    ],
+    "requiredReferences": [
+      "registered UI ID",
+      "registered event ID",
+      "semantically verified external function contract",
+      "registered handler ID",
+      "registered program ID",
+      "allowed environment",
+      "permission and payload schema"
+    ],
+    "executionGate": {
+      "onMissingReference": "reject-no-execution",
+      "onOrdinalProvisionalMapping": "reject-no-execution",
+      "onMissingProgramId": "reject-no-execution",
+      "onUnimplementedProgram": "reject-no-execution",
+      "onRevisionConflict": "reject-no-write",
+      "onProductionWithoutApproval": "reject-no-publish"
+    },
+    "reconciliation": {
+      "externalCount": 87,
+      "internalCount": 96,
+      "unresolvedCount": 19,
+      "source": "design/function-spec-catalog.json#internalFunctionReconciliation.missingMappings",
+      "policy": "Do not auto-create or ordinal-map function IDs; review operation, UI trigger, inputs, outputs and side effects per screen."
+    },
+    "uiDesignerFields": [
+      "position",
+      "size",
+      "zIndex",
+      "color",
+      "font",
+      "eventBindingIds",
+      "programId",
+      "dataBindingIds"
+    ],
+    "environments": {
+      "test": "isolated configuration and storage",
+      "production": "isolated configuration and storage; gated promotion only"
+    },
+    "runtimeImplementation": "not-implemented"
   }
 }
