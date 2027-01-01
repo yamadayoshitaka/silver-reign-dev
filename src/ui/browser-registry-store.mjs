@@ -3,7 +3,8 @@ import {transact} from "../core/registry-crud.mjs";
 import {exportRegistrySnapshot,importRegistrySnapshot} from "./registry-transfer.mjs";
 export function createBrowserRegistryStore({storage,key="silver-reign-registry-v1"}){
  if(!storage?.getItem||!storage?.setItem||typeof key!=="string"||!key)throw Error("browser storage and nonempty key required");
- function read(){const raw=storage.getItem(key);return raw?JSON.parse(raw):{records:[],tombstones:[]}}\n function write(state){const serialized=JSON.stringify(state);storage.setItem(key,serialized)}
+ function read(){const raw=storage.getItem(key);return raw?JSON.parse(raw):{records:[],tombstones:[]}}
+ function write(state){const serialized=JSON.stringify(state);storage.setItem(key,serialized)}
  async function apply(op){
   const {state,result}=transact(read(),op);
   if(op.type!=="read")write(state);

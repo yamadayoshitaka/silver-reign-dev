@@ -179,3 +179,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-10 infrastructure acceptance preflight
 - CI now checks unique infrastructure IDs, completion-count consistency, per-complete-item evidence (verified commit, core and Android run IDs, asset inventory design path), protected scopes and production-deployment prohibition. Regression tests cover missing evidence, fabricated counts and deployment protection. INF-10 itself remains pending until end-to-end acceptance.
+
+### Core CI syntax regression correction
+- Fixed a literal backslash-n accidentally inserted between browser registry adapter functions; the previous core run 53126444862 failed with a module parse SyntaxError. Verification required before completion credit.
