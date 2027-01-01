@@ -1,7 +1,7 @@
 // Comparable scene benchmark contract. No synthetic FPS or device claims.
 export function validateSceneMeasurement(sample,protocol){
  const fields=protocol?.requiredFields;
- if(!Array.isArray(fields)||!fields.length)throw Error('Benchmark protocol required');
+ if(!Array.isArray(fields)||!fields.length||fields.some(key=>typeof key!=='string'||!key))throw Error('Benchmark protocol required');
  for(const key of fields)if(sample?.[key]===null||sample?.[key]===undefined||sample[key]==='')throw Error('Missing benchmark field: '+key);
  for(const key of ['viewportWidthCssPx','viewportHeightCssPx','devicePixelRatio','stageRevision','sampleDurationSeconds','fpsP50','fpsP95FrameTimeMs','gpuMemoryEstimateMb']){
   if(!Number.isFinite(sample[key])||sample[key]<=0)throw Error('Invalid benchmark metric: '+key);
