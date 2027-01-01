@@ -43,3 +43,18 @@ test('local component offsets and yaw preserve an entrance instead of creating a
  // A malformed local transform cannot be registered.
  assert.throws(()=>build({collisionComponents:[{...part('invalid',1),centerOffsetXZ:[NaN,0]}]},instance),/invalid component offset/);
 });
+
+test('placement deletion removes all of its components without deleting neighboring placed objects',()=>{
+ const instance={...row,masterId:'registered-components-test',x:0,y:0,z:0,rotation:0,scale:1};
+ const component=(componentId)=>({componentId,materialId:'registered-wall',shape:'registered_box',halfExtentsM:[.5,1,.5],centerHeightM:1});
+ const i=build({collisionComponents:[component('frame'),component('door')]},instance);
+ const original=i.list();assert.equal(original.length,2);
+ const other=i.register({...original[0],placementId:'neighbor',childIndex:1,componentId:'frame'});
+ assert.equal(i.removePlacement(instance.baseInstanceId,instance.placementId),2);
+ assert.equal(i.list().length,1);assert.equal(i.list()[0].id,other);
+ assert.equal(i.removePlacement(instance.baseInstanceId,instance.placementId),0);
+ assert.equal(i.removePlacement('unknown','neighbor'),0);
+ assert.throws(()=>i.removePlacement('', 'neighbor'),/invalid placement removal/);
+ assert.equal(i.removePlacement(instance.baseInstanceId,'neighbor'),1);
+ assert.equal(i.list().length,0);
+});

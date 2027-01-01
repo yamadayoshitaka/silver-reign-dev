@@ -68,6 +68,15 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
   for(const key of coverage.get(id)){const bucket=grid.get(key);bucket.delete(id);if(!bucket.size)grid.delete(key)}
   byBase.get(row.baseInstanceId).delete(id);coverage.delete(id);rows.delete(id);return true;
  }
+ // Remove every collider belonging to one placed object, while retaining other placements on the same base.
+ function removePlacement(baseInstanceId,placementId){
+  require(nonempty(baseInstanceId)&&nonempty(placementId),'invalid placement removal');
+  let removed=0;
+  for(const id of [...(byBase.get(baseInstanceId)??[])]){
+   if(rows.get(id)?.placementId===placementId&&removeComponent(id))removed++;
+  }
+  return removed;
+ }
  function nearby(x,z,radius){
   const ids=new Set();
   for(let a=Math.floor((x-radius)/size);a<=Math.floor((x+radius)/size);a++)
@@ -92,7 +101,7 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
   for(let j=0;j<n;j++){const yy=from.footY+(endY-from.footY)*(j+1)/n;if(!canMove(x+sx,z+sz,yy)){if(sx)canMove(x+sx,z,yy);if(sz)canMove(x,z+sz,yy)}}
   return {x,z,contacts:[...hits].map(id=>rows.get(id)),blocked:hits.size>0};
  }
- return {revisionId,terrain,register,removeComponent,sweep,list:()=>[...rows.values()],forBase:id=>[...(byBase.get(id)??[])].map(k=>rows.get(k))};
+ return {revisionId,terrain,register,removeComponent,removePlacement,sweep,list:()=>[...rows.values()],forBase:id=>[...(byBase.get(id)??[])].map(k=>rows.get(k))};
 }
 // Three.js Y rotation maps local (x,z) to (cos*x+sin*z, -sin*x+cos*z).
 function componentTransform(r,c,unit){

@@ -3048,8 +3048,8 @@
         "src/core/terrain-layer1.mjs",
         "src/core/registered-dev2-scene-plan.mjs"
       ],
-      "blobSha": "8ec28c81eeda00bdb49a62b75ed99a2d4b309d8e",
-      "contentLength": 11845,
+      "blobSha": "48cdc4acd5f82aadbab0ca1ed4548ba037779e2f",
+      "contentLength": 12291,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3428,8 +3428,8 @@
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json"
       ],
-      "blobSha": "2f82c404e655997888666d29220bab83774fa8d1",
-      "contentLength": 3457,
+      "blobSha": "04534c8da4392bbd3c94fdcbc3ca6bc024d94548",
+      "contentLength": 4527,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18490,7 +18490,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-base-colliders.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -18541,11 +18541,18 @@
           "previousBlobSha": "cc89997ea202a66d5a956af6160930c6c9b15129",
           "blobSha": "8ec28c81eeda00bdb49a62b75ed99a2d4b309d8e",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "8ec28c81eeda00bdb49a62b75ed99a2d4b309d8e",
+          "blobSha": "48cdc4acd5f82aadbab0ca1ed4548ba037779e2f",
+          "note": "Remove all colliders for one registered placement without affecting adjacent instances"
         }
       ],
-      "blobSha": "8ec28c81eeda00bdb49a62b75ed99a2d4b309d8e",
+      "blobSha": "48cdc4acd5f82aadbab0ca1ed4548ba037779e2f",
       "contentMetadata": {
-        "contentLength": 11845
+        "contentLength": 12291
       }
     },
     {
@@ -20680,7 +20687,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-component-colliders.test.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-289",
@@ -20703,11 +20710,18 @@
           "previousBlobSha": null,
           "blobSha": "2f82c404e655997888666d29220bab83774fa8d1",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "2f82c404e655997888666d29220bab83774fa8d1",
+          "blobSha": "04534c8da4392bbd3c94fdcbc3ca6bc024d94548",
+          "note": "Remove all colliders for one registered placement without affecting adjacent instances"
         }
       ],
-      "blobSha": "2f82c404e655997888666d29220bab83774fa8d1",
+      "blobSha": "04534c8da4392bbd3c94fdcbc3ca6bc024d94548",
       "contentMetadata": {
-        "contentLength": 3457
+        "contentLength": 4527
       }
     },
     {
