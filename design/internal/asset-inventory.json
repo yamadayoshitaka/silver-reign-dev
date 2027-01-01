@@ -3141,7 +3141,7 @@
         "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb"
       ],
       "blobSha": "4f410747defac69416879baba45ec2595ff06cb1",
-      "contentLength": 4701,
+      "contentLength": 4972,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18437,7 +18437,7 @@
       ],
       "blobSha": "4f410747defac69416879baba45ec2595ff06cb1",
       "contentMetadata": {
-        "contentLength": 4701
+        "contentLength": 4972
       }
     },
     {
