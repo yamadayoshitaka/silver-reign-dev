@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 0,
+  "completedChildren": 1,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -485,8 +485,29 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "776f8d170f7fdbed0ee96536f5a0e0a09b73e4cb",
+          "changedFiles": [
+            "src/ui/atomic-gameplay-overlay.mjs",
+            "src/ui/registered-gameplay-controls.mjs",
+            "tests/atomic-gameplay-overlay.test.mjs",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53118958676,
+          "ciCommit": "a43706acfe79ffd3b69ccfe8f02fdabbc6e88ed8",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "390x844 and 393x873 default master geometry fits both viewports; CSS safe-area clamps preserve top/bottom; unit test checks safe-area declarations. Physical device test remains separate."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-06-UI-MANAGEMENT-STUDIO",
