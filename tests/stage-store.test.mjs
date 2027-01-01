@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {mkdtemp,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
-import {commitStage,loadSavedStage,loadSceneFromSavedStage} from "../src/core/stage-store.mjs";
+import {commitStage,loadSavedStage,loadSceneFromSavedStage,stageDerivationJobs} from "../src/core/stage-store.mjs";
 const masters={terrain:{"BASE-GRASS":{}},object:{"OBJ-TREE":{qualityStatus:"approved"}}};
 test("saved 2D revision is sole source of 3D and stale saves conflict",async()=>{
  const dir=await mkdtemp(join(tmpdir(),"sr-stage-"));
@@ -44,4 +44,14 @@ test("concurrent stage commits across Node processes accept one revision only",a
   assert.equal(results.filter(x=>x.status==="fulfilled").length,1);
   assert.equal((await loadSavedStage(path)).revision,1);
  }finally{await rm(dir,{recursive:true,force:true})}
+});
+
+test('saved revision produces deterministic ordered derivation job dependencies',()=>{
+ const first=stageDerivationJobs({stageId:'STAGE-1',revision:3});
+ assert.deepEqual(first.map(j=>j.kind),['optimize','collider','scene']);
+ assert.deepEqual(first[0].dependsOn,[]);
+ assert.deepEqual(first[1].dependsOn,[first[0].id]);
+ assert.deepEqual(first[2].dependsOn,[first[1].id]);
+ assert.notEqual(first[0].id,stageDerivationJobs({stageId:'STAGE-1',revision:4})[0].id);
+ assert.throws(()=>stageDerivationJobs({stageId:'STAGE-1',revision:0}),/Saved stage revision/);
 });
