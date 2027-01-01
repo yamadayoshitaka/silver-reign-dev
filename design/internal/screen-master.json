@@ -220,7 +220,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-001-STATE-LOADING",
+            "INT-SCR-001-STATE-EMPTY",
+            "INT-SCR-001-STATE-ERROR",
+            "INT-SCR-001-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -367,7 +410,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-002-STATE-LOADING",
+            "INT-SCR-002-STATE-EMPTY",
+            "INT-SCR-002-STATE-ERROR",
+            "INT-SCR-002-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -450,7 +536,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-003-STATE-LOADING",
+            "INT-SCR-003-STATE-EMPTY",
+            "INT-SCR-003-STATE-ERROR",
+            "INT-SCR-003-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -543,7 +672,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-004-STATE-LOADING",
+            "INT-SCR-004-STATE-EMPTY",
+            "INT-SCR-004-STATE-ERROR",
+            "INT-SCR-004-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -614,7 +786,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-005-STATE-LOADING",
+            "INT-SCR-005-STATE-EMPTY",
+            "INT-SCR-005-STATE-ERROR",
+            "INT-SCR-005-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -697,7 +912,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-006-STATE-LOADING",
+            "INT-SCR-006-STATE-EMPTY",
+            "INT-SCR-006-STATE-ERROR",
+            "INT-SCR-006-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -790,7 +1048,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-007-STATE-LOADING",
+            "INT-SCR-007-STATE-EMPTY",
+            "INT-SCR-007-STATE-ERROR",
+            "INT-SCR-007-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -861,7 +1162,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-008-STATE-LOADING",
+            "INT-SCR-008-STATE-EMPTY",
+            "INT-SCR-008-STATE-ERROR",
+            "INT-SCR-008-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -944,7 +1288,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-009-STATE-LOADING",
+            "INT-SCR-009-STATE-EMPTY",
+            "INT-SCR-009-STATE-ERROR",
+            "INT-SCR-009-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -1037,7 +1424,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-010-STATE-LOADING",
+            "INT-SCR-010-STATE-EMPTY",
+            "INT-SCR-010-STATE-ERROR",
+            "INT-SCR-010-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -1126,7 +1556,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-011-STATE-LOADING",
+            "INT-SCR-011-STATE-EMPTY",
+            "INT-SCR-011-STATE-ERROR",
+            "INT-SCR-011-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -1233,7 +1706,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-012-STATE-LOADING",
+            "INT-SCR-012-STATE-EMPTY",
+            "INT-SCR-012-STATE-ERROR",
+            "INT-SCR-012-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -1310,7 +1826,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-013-STATE-LOADING",
+            "INT-SCR-013-STATE-EMPTY",
+            "INT-SCR-013-STATE-ERROR",
+            "INT-SCR-013-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -1399,7 +1958,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-014-STATE-LOADING",
+            "INT-SCR-014-STATE-EMPTY",
+            "INT-SCR-014-STATE-ERROR",
+            "INT-SCR-014-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -1504,7 +2106,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-015-STATE-LOADING",
+            "INT-SCR-015-STATE-EMPTY",
+            "INT-SCR-015-STATE-ERROR",
+            "INT-SCR-015-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -1581,7 +2226,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-016-STATE-LOADING",
+            "INT-SCR-016-STATE-EMPTY",
+            "INT-SCR-016-STATE-ERROR",
+            "INT-SCR-016-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -1652,7 +2340,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-017-STATE-LOADING",
+            "INT-SCR-017-STATE-EMPTY",
+            "INT-SCR-017-STATE-ERROR",
+            "INT-SCR-017-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -1735,7 +2466,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-018-STATE-LOADING",
+            "INT-SCR-018-STATE-EMPTY",
+            "INT-SCR-018-STATE-ERROR",
+            "INT-SCR-018-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -1818,7 +2592,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-019-STATE-LOADING",
+            "INT-SCR-019-STATE-EMPTY",
+            "INT-SCR-019-STATE-ERROR",
+            "INT-SCR-019-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -1889,7 +2706,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-020-STATE-LOADING",
+            "INT-SCR-020-STATE-EMPTY",
+            "INT-SCR-020-STATE-ERROR",
+            "INT-SCR-020-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -1978,7 +2838,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-021-STATE-LOADING",
+            "INT-SCR-021-STATE-EMPTY",
+            "INT-SCR-021-STATE-ERROR",
+            "INT-SCR-021-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -2067,7 +2970,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-022-STATE-LOADING",
+            "INT-SCR-022-STATE-EMPTY",
+            "INT-SCR-022-STATE-ERROR",
+            "INT-SCR-022-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -2144,7 +3090,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-023-STATE-LOADING",
+            "INT-SCR-023-STATE-EMPTY",
+            "INT-SCR-023-STATE-ERROR",
+            "INT-SCR-023-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -2233,7 +3222,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-024-STATE-LOADING",
+            "INT-SCR-024-STATE-EMPTY",
+            "INT-SCR-024-STATE-ERROR",
+            "INT-SCR-024-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -2316,7 +3348,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-025-STATE-LOADING",
+            "INT-SCR-025-STATE-EMPTY",
+            "INT-SCR-025-STATE-ERROR",
+            "INT-SCR-025-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -2399,7 +3474,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-026-STATE-LOADING",
+            "INT-SCR-026-STATE-EMPTY",
+            "INT-SCR-026-STATE-ERROR",
+            "INT-SCR-026-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -2488,7 +3606,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-027-STATE-LOADING",
+            "INT-SCR-027-STATE-EMPTY",
+            "INT-SCR-027-STATE-ERROR",
+            "INT-SCR-027-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -2577,7 +3738,50 @@
             "componentSchemaRef": "INT-SCHEMA-UI-COMPONENT",
             "state": "planned"
           }
-        ]
+        ],
+        "presentation": {
+          "viewport": "mobile-first",
+          "breakpoints": [
+            {
+              "id": "BP-MOBILE",
+              "maxWidthPx": 767,
+              "columns": 1
+            },
+            {
+              "id": "BP-TABLET",
+              "minWidthPx": 768,
+              "maxWidthPx": 1199,
+              "columns": 2
+            },
+            {
+              "id": "BP-DESKTOP",
+              "minWidthPx": 1200,
+              "columns": 3
+            }
+          ],
+          "shell": {
+            "header": {
+              "heightPx": 56,
+              "backAction": "history-or-menu",
+              "titleSource": "screen-master"
+            },
+            "content": {
+              "paddingPx": 16,
+              "scroll": "vertical"
+            },
+            "footer": {
+              "mode": "contextual",
+              "safeArea": true
+            }
+          },
+          "uiStateIds": [
+            "INT-SCR-028-STATE-LOADING",
+            "INT-SCR-028-STATE-EMPTY",
+            "INT-SCR-028-STATE-ERROR",
+            "INT-SCR-028-STATE-CONFIRM"
+          ],
+          "layoutMode": "registry-driven"
+        }
       },
       "functions": [
         {
@@ -2638,6 +3842,7 @@
       "イベント・プログラム紐付け",
       "画面ごとのCRUD/権限/保存",
       "CI成功"
-    ]
+    ],
+    "layoutSpecification": "28/28 preliminary responsive layout contracts recorded; visual review pending"
   }
 }
