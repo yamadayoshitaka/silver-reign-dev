@@ -365,13 +365,13 @@
       "reservedRoutePath": "/screens/ex-01-world-list/",
       "approvedVisualSpec": {
         "date": "2027-01-01",
-        "theme": "dark navy silver-and-gold fantasy UI",
+        "theme": "dark navy silver and gold fantasy",
         "exampleData": "three illustrative worlds, not persisted production records",
         "list": "search by world name or ID; cards display world ID, name, description, continent placement count",
         "flows": {
-          "create": "new registration -> ID auto-assigned -> required name and optional description -> save -> list",
-          "edit": "world card edit -> existing immutable world ID -> change name/description -> save -> list",
-          "delete": "world card delete -> confirmation -> block deletion when continent placements/references exist; otherwise delete -> list",
+          "create": "create world with auto ID, name, description and usage type",
+          "edit": "edit world name, description and usage type",
+          "delete": "confirm and prevent deletion if continent placements or other references remain",
           "select": "world card -> world detail -> world 2D map and continent placement"
         },
         "controls": [
@@ -384,7 +384,21 @@
           "cancel"
         ],
         "dataDriven": "UI controls, layouts, event IDs, program IDs and references are master-managed",
-        "implementation": "interactive preview only; runtime not yet implemented"
+        "implementation": "interactive preview only; runtime not yet implemented",
+        "finalApproval": "user approved world and continent management screens",
+        "masterDriven": true,
+        "worldNaming": "world master is distinct from continent master; エリンドル is a continent name, not implicitly a world name",
+        "environmentType": {
+          "field": "usageType",
+          "values": [
+            "production",
+            "test"
+          ],
+          "display": "badge and list filter",
+          "createEdit": "select usage type; default test",
+          "isolation": "test-world changes must not affect production-world placements"
+        },
+        "sampleNames": "星環世界 / 開発テスト世界 / 地形検証世界 are illustrative names, not persisted master data"
       }
     },
     {
@@ -694,7 +708,7 @@
         }
       ],
       "implementationStatus": "not-implemented",
-      "approval": "pending",
+      "approval": "approved",
       "layoutId": "EX-01-CONTINENT-LIST-LAYOUT",
       "functionIds": [
         "EX-01-CONTINENT-LIST-FUNC-RENDER",
@@ -806,8 +820,27 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending",
-      "reservedRoutePath": "/screens/ex-01-continent-list/"
+      "layoutReviewStatus": "user-approved",
+      "reservedRoutePath": "/screens/ex-01-continent-list/",
+      "approvedVisualSpec": {
+        "date": "2027-01-01",
+        "finalApproval": "user approved world and continent management screens",
+        "theme": "dark navy silver and gold fantasy",
+        "masterDriven": true,
+        "exampleContinents": [
+          "エリンドル大陸",
+          "ノルディア大陸",
+          "アストリア大陸"
+        ],
+        "flows": {
+          "create": "register continent master with immutable auto-assigned ID, name and description",
+          "edit": "edit continent master metadata",
+          "delete": "block while referenced by world placement or other assets; confirm otherwise",
+          "select": "open continent detail then continent 2D editor"
+        },
+        "separation": "continent master data is separate from world placement instances (position/rotation/scale)",
+        "implementation": "design approval only; no runtime implementation"
+      }
     },
     {
       "screenId": "EX-01-CONTINENT-DETAIL",
@@ -4112,12 +4145,13 @@
       },
       {
         "screenId": "EX-01-CONTINENT-LIST",
-        "reviewStatus": "requirements-discussed-preview-not-yet-reviewed",
+        "reviewStatus": "formally-approved",
         "visual": "registered continent masters listed independently of world map placement",
         "constraints": [
           "continent registration/edit/delete and reference protection",
           "screen-specific preview still pending"
-        ]
+        ],
+        "approvalDate": "2027-01-01"
       }
     ],
     "implementationApproval": "not-granted; register only the screen images and behavior reviewed so far",
