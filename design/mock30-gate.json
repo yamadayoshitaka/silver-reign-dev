@@ -53,7 +53,7 @@
     "result": "success"
   },
   "mockImplementation": {
-    "status": "screen-specific-mock-enhanced-acceptance-CI-pending",
+    "status": "owner-preview-verified-primary-workflows",
     "declaredScreens": 30,
     "localTests": "runtime 3/3 passed; prior foundation CI 4/4",
     "browserLocal": "Chromium launcher exists but /usr/lib/chromium/chromium missing; CI required",
@@ -87,6 +87,37 @@
       "commit": "83f9b28315c88b786ef20b3f2bfe54953173ed27",
       "runId": 53096073711,
       "reason": "Settings tabs rendered twice; fix presentation condition; no acceptance before rerun"
+    },
+    "acceptance": {
+      "commit": "babc112306d11d7b3662acab82cc3bd1f0f82d27",
+      "runs": [
+        {
+          "id": 53096226557,
+          "name": "Isolated 30-screen mock browser validation",
+          "result": "success"
+        },
+        {
+          "id": 53096226552,
+          "name": "Data-driven core validation",
+          "result": "success"
+        },
+        {
+          "id": 53096226594,
+          "name": "Isolated Android walk3d test package",
+          "result": "success"
+        }
+      ],
+      "scope": "30 screen reachability, 8 main cards+14 tools, world CRUD create/delete, 2D/save/revision→mock 3D, settings/debug, representative studios, disabled public release, mobile viewport; per-screen visual and all-operation human acceptance remains pending"
     }
+  },
+  "mockPreview": {
+    "status": "published-owner-only",
+    "url": "https://silver-reign-dev-mock30.nativecarp4.chatgpt.site",
+    "projectId": "appgprj_6b373cf80d9081918939d413939e2e5f",
+    "deploymentId": "appgdep_6b373d9958488191ade1e2d971965f74",
+    "siteCommit": "203652ff34b1ca0b3e9ab59b8e3397cefc3a5a43",
+    "sourceGitHubCommit": "babc112306d11d7b3662acab82cc3bd1f0f82d27",
+    "audience": "owner-only",
+    "realGamePublished": false
   }
 }

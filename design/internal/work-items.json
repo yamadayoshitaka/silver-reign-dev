@@ -791,7 +791,7 @@
     "recordSchema": "schemas/mock30-registry.schema.json"
   },
   "mock30Workstream": {
-    "status": "screen-specific-mock-implemented-acceptance-pending",
+    "status": "owner-preview-published-user-review-pending",
     "items": [
       {
         "id": "M30-01",
@@ -836,17 +836,17 @@
       {
         "id": "M30-09",
         "task": "interactive-mock",
-        "status": "enhanced-acceptance-pending"
+        "status": "primary-workflows-browser-verified-user-review-pending"
       },
       {
         "id": "M30-10",
         "task": "mock-ci",
-        "status": "prior-foundation-pass-expanded-CI-pending"
+        "status": "completed-primary-workflow-CI-success"
       },
       {
         "id": "M30-11",
         "task": "mock-publication",
-        "status": "not-started"
+        "status": "completed-owner-only-preview"
       }
     ],
     "completionPolicy": "Only source inventory and crosswalk coverage are verified; no mock or publication.",
@@ -879,6 +879,37 @@
         }
       ],
       "local": "6/6 passed including immutable saved 2D snapshot contract"
+    },
+    "mockPreview": {
+      "status": "published-owner-only",
+      "url": "https://silver-reign-dev-mock30.nativecarp4.chatgpt.site",
+      "projectId": "appgprj_6b373cf80d9081918939d413939e2e5f",
+      "deploymentId": "appgdep_6b373d9958488191ade1e2d971965f74",
+      "siteCommit": "203652ff34b1ca0b3e9ab59b8e3397cefc3a5a43",
+      "sourceGitHubCommit": "babc112306d11d7b3662acab82cc3bd1f0f82d27",
+      "audience": "owner-only",
+      "realGamePublished": false
+    },
+    "mockCIEvidence": {
+      "commit": "babc112306d11d7b3662acab82cc3bd1f0f82d27",
+      "runs": [
+        {
+          "id": 53096226557,
+          "name": "Isolated 30-screen mock browser validation",
+          "result": "success"
+        },
+        {
+          "id": 53096226552,
+          "name": "Data-driven core validation",
+          "result": "success"
+        },
+        {
+          "id": 53096226594,
+          "name": "Isolated Android walk3d test package",
+          "result": "success"
+        }
+      ],
+      "scope": "30 screen reachability, 8 main cards+14 tools, world CRUD create/delete, 2D/save/revision→mock 3D, settings/debug, representative studios, disabled public release, mobile viewport; per-screen visual and all-operation human acceptance remains pending"
     }
   }
 }
