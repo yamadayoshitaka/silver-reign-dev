@@ -102,3 +102,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-08 exclusive registry writer
 - The batch persistence CLI now acquires an exclusive `.lock` directory before writing, rereads the inventory to detect stale snapshots, and releases the lock in a `finally` block. Competing writers using this CLI fail closed; uncoordinated direct writers and stale-lock recovery are not covered. INF-08 remains in progress until concurrency and failure-path CI tests pass.
+
+### INF-08 persistence integration regression
+- Added `tests/inventory-persistence.test.mjs` using a temporary isolated registry selected only with `NODE_ENV=test` and `INVENTORY_TEST_FILE`. It exercises dry-run without changes, atomic save, duplicate-ID rejection preserving previous bytes, and exclusive lock refusal. The writer now compares the exact SHA256 of the original snapshot before saving. Full CI validation is required before promoting INF-08.
