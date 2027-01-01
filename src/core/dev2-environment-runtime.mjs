@@ -8,6 +8,8 @@ export function createDev2Environment(master,profile,overrides={}){
  need(master?.id===profile?.sourceEnvironmentId&&master.status==='test-prototype','unregistered environment');
  need(master.animationBindings?.length&&master.seasons&&master.weathers&&master.backgrounds,'incomplete source master');
  const c=profile.calendar;
+ const sky=profile.sky;
+ need(Number.isSafeInteger(sky.cloudCount)&&sky.cloudCount>0&&sky.cloudCount<=64&&finite(sky.cloudRotationPerSecond)&&sky.cloudRotationPerSecond>=0&&sky.cloudRotationPerSecond<0.01,'cloud instance budget or drift invalid');
  need(c.daysPerYear===360&&c.daysPerWeek===6&&c.hoursPerDay===24&&c.stepMinutes===5&&c.minutesPerSecond>0,'calendar policy mismatch');
  const known=(kind,value)=>Object.prototype.hasOwnProperty.call(master[kind],value);
  function validate(s){need(Number.isSafeInteger(s.day)&&s.day>=1&&finite(s.hour)&&s.hour>=0&&s.hour<c.hoursPerDay&&known('weathers',s.weather)&&known('seasons',s.season)&&known('backgrounds',s.background),'invalid environment state');return s}
