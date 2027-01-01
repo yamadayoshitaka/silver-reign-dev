@@ -11,3 +11,19 @@ test("failed persistent write does not report success or mutate prior snapshot",
  assert.deepEqual((await store.read()).records.map(r=>r.id),["A"]);
 });
 test("invalid storage key fails closed",()=>assert.throws(()=>createBrowserRegistryStore({storage:{getItem(){},setItem(){}},key:""}),/nonempty key/));
+
+test("shared mutation export is an explicit unapplied local draft",async()=>{
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
+ const store=createBrowserRegistryStore({storage,key:"shared-draft"});
+ await store.apply({type:"create",record:{id:"MAT-1",kind:"material",references:[]}});
+ const exported=JSON.parse(await store.exportSharedOperations());
+ assert.equal(exported.applied,false);assert.equal(exported.source,"browser-local-draft");
+ assert.deepEqual(exported.operations.map(x=>x.type),["create"]);
+ await assert.rejects(store.importSnapshot(await store.exportSnapshot()),/pending shared operations/);
+});
+test("failed shared operation journal write rolls back local registry",async()=>{
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>{if(k.endsWith("-pending-shared-operations"))throw Error("quota");data.set(k,v)},removeItem:k=>data.delete(k)};
+ const store=createBrowserRegistryStore({storage,key:"rollback"});
+ await assert.rejects(store.apply({type:"create",record:{id:"MAT-1",kind:"material",references:[]}}),/quota/);
+ assert.deepEqual((await store.read()).records,[]);
+});

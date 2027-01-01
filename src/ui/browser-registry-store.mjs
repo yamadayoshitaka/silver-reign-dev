@@ -5,12 +5,22 @@ export function createBrowserRegistryStore({storage,key="silver-reign-registry-v
  if(!storage?.getItem||!storage?.setItem||typeof key!=="string"||!key)throw Error("browser storage and nonempty key required");
  function read(){const raw=storage.getItem(key);return raw?JSON.parse(raw):{records:[],tombstones:[]}}
  function write(state){const serialized=JSON.stringify(state);storage.setItem(key,serialized)}
+ const pendingKey=key+"-pending-shared-operations";
+ function pending(){const raw=storage.getItem(pendingKey);const operations=raw?JSON.parse(raw):[];if(!Array.isArray(operations))throw Error("invalid pending shared operations");return operations}
+ async function exportSharedOperations(){return JSON.stringify({format:"silver-reign-shared-operations",schemaVersion:1,source:"browser-local-draft",applied:false,operations:pending()},null,2)+"\\n"}
  async function apply(op){
   const {state,result}=transact(read(),op);
-  if(op.type!=="read")write(state);
+  if(op.type!=="read"){
+   const operations=pending();
+   const next=[...operations,structuredClone(op)];
+   const previous=storage.getItem(key);
+   write(state);
+   try{storage.setItem(pendingKey,JSON.stringify(next))}
+   catch(error){try{if(previous===null&&storage.removeItem)storage.removeItem(key);else if(previous!==null)storage.setItem(key,previous)}catch{throw Error("REGISTRY_PARTIAL_WRITE: local rollback failed")}throw error}
+  }
   return result;
  }
  async function exportSnapshot(){return exportRegistrySnapshot(read())}
- async function importSnapshot(json){const state=importRegistrySnapshot(json);write(state);return state}
- return {read:async()=>read(),apply,exportSnapshot,importSnapshot};
+ async function importSnapshot(json){const state=importRegistrySnapshot(json);if(pending().length)throw Error("pending shared operations must be exported and cleared before import");write(state);return state}
+ return {read:async()=>read(),apply,exportSnapshot,importSnapshot,exportSharedOperations};
 }

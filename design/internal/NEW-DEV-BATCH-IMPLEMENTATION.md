@@ -188,3 +188,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-03 shared-operation UI staging
 - Generic registry page supports an optional `exportSharedOperations()` adapter to expose an explicit, read-only shared-inventory mutation request. The existing local-only adapter does not implement this capability, so no false shared-write affordance is shown. Shared persistent write backend and verification remain outstanding; no INF-03 completion credit.
+
+### INF-03 local-to-shared request staging
+- Browser CRUD now journals successful local operations separately and exports an explicitly **unapplied** shared-operation draft JSON. Failed journal persistence attempts to restore the previous local snapshot; import is blocked when pending operations exist. This is a staging/export contract, NOT a GitHub shared inventory write; conversion from registry IDs to inventory asset IDs and authenticated remote application remain pending.
