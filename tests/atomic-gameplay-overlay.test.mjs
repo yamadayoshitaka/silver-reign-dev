@@ -133,7 +133,10 @@ test("HUD uses CSS safe-area clamps without changing atomic master geometry", ()
     assert.match(control.style.bottom, /safe-area-inset-bottom/);
     assert.match(control.style.bottom, /safe-area-inset-top/);
   }
-  assert.match(lever.style.left, /clamp/);
-  assert.match(attack.style.right, /clamp/);
+  assert.match(lever.style.left, /safe-area-inset-left/);
+  assert.match(attack.style.right, /safe-area-inset-right/);
+  assert.equal(lever.style.width, "min(112px, 45cqw, 45cqh)");
+  assert.equal(attack.style.width, "min(76px, 45cqw, 45cqh)");
+  assert.match(config.rules.at(-1), /Portrait and landscape/);
   runtime.dispose();
 });
