@@ -133,3 +133,21 @@ test('stale rejected BGM play after stage switch cannot interrupt the new track'
  assert.equal(audio.getState().unlocked,true);
  audio.dispose();
 });
+
+test('released effect voice cannot report success or overwrite lastEffectId after disposal',async()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ let resolveEffect;const made=[];
+ const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/dev/',audioFactory:()=>{
+  const a={pause(){},removeAttribute(){},load(){},addEventListener(){},play(){
+   if(made.length===1)return Promise.resolve();
+   return new Promise(resolve=>{resolveEffect=resolve});
+  }};made.push(a);return a;
+ }});
+ assert.equal(await audio.start(),true);
+ const pending=audio.emit('ACT-DEV2-walk','footstep');
+ assert.equal(audio.getState().voices,1);
+ audio.dispose();resolveEffect();
+ assert.equal(await pending,null);
+ assert.equal(audio.getState().lastEffectId,null);
+ assert.equal(audio.getState().voices,0);
+});
