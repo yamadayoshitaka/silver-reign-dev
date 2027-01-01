@@ -12,12 +12,12 @@
   },
   "baselineCommit": "b5797851f5df91132f9fc3f9e0e58d5b6482f4c5",
   "ciEvidence": {
-    "coreRunId": 53121704039,
-    "androidRunId": 53121703997,
+    "coreRunId": 53140250053,
+    "androidRunId": 53140250048,
     "conclusion": "success"
   },
   "total": 10,
-  "completed": 8,
+  "completed": 9,
   "items": [
     {
       "id": "INF-01",
@@ -56,17 +56,25 @@
     {
       "id": "INF-03",
       "title": "Persisted shared CRUD integration",
-      "status": "in_progress",
-      "details": "Browser CRUD journal and metadata export, authenticated isolated Git remote acceptance, and real dev-walk3d draft-asset persistence verified by successful Core/Android CI. Remaining: direct browser-to-authenticated shared commit workflow and receipt/acknowledgement integration; not yet complete.",
+      "status": "complete",
+      "details": "Approved authenticated dev-walk3d workflow_dispatch shared inventory write (run 53139103824), successful remote receipt artifact, browser read-only GitHub SHA-256 receipt verification and exported-batch mismatch protection; Core, Android and browser CI passed at e54435f. Browser submission remains a manual Actions handoff, not direct API submission.",
       "evidence": {
-        "verifiedCommit": "fae111f9df24addaaf470374ae7fd442a93bcbd1",
-        "coreRunId": 53134778674,
-        "androidRunId": 53134778685,
+        "verifiedCommit": "e54435fe5e3b70418d0ccd979e4d4e0c3df2d178",
+        "coreRunId": 53140250053,
+        "androidRunId": 53140250048,
+        "browserRunId": 53140250141,
+        "manualSharedWriteRunId": 53139103824,
+        "receiptArtifactId": 18401173015,
+        "changedFiles": [
+          "src/ui/browser-registry-store.mjs",
+          "src/ui/registry-management-page.mjs",
+          "prototype/data-driven/registry.html"
+        ],
         "designPaths": [
-          "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+          "design/internal/new-dev-infrastructure-ledger.json",
           "design/internal/asset-inventory.json"
         ],
-        "scope": "partial; real dev inventory persistence and remote validation, browser submission pending"
+        "limitation": "Browser exports approved payload for manual workflow_dispatch; no direct authenticated browser API write."
       }
     },
     {
