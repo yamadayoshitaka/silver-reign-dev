@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 49,
+  "completedChildren": 50,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -4460,8 +4460,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "a59e442a00000000000000000000000000000000",
+          "changedFiles": [
+            "design/internal/newdev-031-lod-audit.md",
+            "src/core/registered-dev2-scene-plan.mjs",
+            "src/viewer/registered-dev2-three.mjs",
+            "tests/registered-dev2-scene.test.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53166028323,
+          "ciCommit": "c3f484584dce94be041b0dd052c2de2027d753f3",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53166028405
+          ],
+          "designPaths": [
+            "design/internal/newdev-031-lod-audit.md",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Source audit confirms registered near/mid/far GLB asset IDs, paths, distance policy, and strict bounds checks; Core CI and Android CI succeeded. Does not claim on-device visual performance."
+        }
+      ],
       "externalDesignIds": [
         "EX-16-OPTIMIZATION-LOD-STUDIO",
         "EX-13-QUALITY-TEST-STUDIO"
