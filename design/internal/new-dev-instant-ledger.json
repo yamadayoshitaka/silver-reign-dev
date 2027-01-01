@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 25,
+  "completedChildren": 26,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -2023,8 +2023,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "b46e1d4958c13e816dae5dd9f946aeb03f064b06",
+          "changedFiles": [
+            "tests/registered-actor-runtime.test.mjs",
+            "src/core/dev2-physics/terrain-capsule-physics.mjs",
+            "src/core/registered-actor-runtime.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53149112748,
+          "ciCommit": "b46e1d4958c13e816dae5dd9f946aeb03f064b06",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/registered-actor-runtime.json"
+          ],
+          "acceptanceDetails": "Registered policy maxStepHeight forwarded to ground step function; regression contrasts snap above support at two policy values; dual CI success."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
