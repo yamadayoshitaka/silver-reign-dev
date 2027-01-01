@@ -304,14 +304,15 @@
           "lastRunId": null,
           "lastConclusion": "not-attributed-to-program",
           "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program",
-          "evidenceStatus": "candidate-test-paths-not-yet-audited"
+          "evidenceStatus": "test-path-present-coverage-unverified"
         },
         "relations": {
           "externalFunctionIds": [],
           "uiEventIds": [],
           "testFilePaths": [
             "tests/registry-crud.test.mjs"
-          ]
+          ],
+          "unverifiedTestCandidates": []
         },
         "changePolicy": {
           "onSourceChange": "invalidate-program-verification",
@@ -334,14 +335,15 @@
           "lastRunId": null,
           "lastConclusion": "not-attributed-to-program",
           "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program",
-          "evidenceStatus": "candidate-test-paths-not-yet-audited"
+          "evidenceStatus": "test-path-present-coverage-unverified"
         },
         "relations": {
           "externalFunctionIds": [],
           "uiEventIds": [],
           "testFilePaths": [
             "tests/registry-store.test.mjs"
-          ]
+          ],
+          "unverifiedTestCandidates": []
         },
         "changePolicy": {
           "onSourceChange": "invalidate-program-verification",
@@ -364,14 +366,15 @@
           "lastRunId": null,
           "lastConclusion": "not-attributed-to-program",
           "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program",
-          "evidenceStatus": "candidate-test-paths-not-yet-audited"
+          "evidenceStatus": "test-path-present-coverage-unverified"
         },
         "relations": {
           "externalFunctionIds": [],
           "uiEventIds": [],
           "testFilePaths": [
             "tests/event-dispatcher.test.mjs"
-          ]
+          ],
+          "unverifiedTestCandidates": []
         },
         "changePolicy": {
           "onSourceChange": "invalidate-program-verification",
@@ -394,14 +397,15 @@
           "lastRunId": null,
           "lastConclusion": "not-attributed-to-program",
           "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program",
-          "evidenceStatus": "candidate-test-paths-not-yet-audited"
+          "evidenceStatus": "test-path-present-coverage-unverified"
         },
         "relations": {
           "externalFunctionIds": [],
           "uiEventIds": [],
           "testFilePaths": [
             "prototype/data-driven/stage-core.test.mjs"
-          ]
+          ],
+          "unverifiedTestCandidates": []
         },
         "changePolicy": {
           "onSourceChange": "invalidate-program-verification",
@@ -424,14 +428,15 @@
           "lastRunId": null,
           "lastConclusion": "not-attributed-to-program",
           "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program",
-          "evidenceStatus": "candidate-test-paths-not-yet-audited"
+          "evidenceStatus": "test-path-present-coverage-unverified"
         },
         "relations": {
           "externalFunctionIds": [],
           "uiEventIds": [],
           "testFilePaths": [
             "tests/scene-render-plan.test.mjs"
-          ]
+          ],
+          "unverifiedTestCandidates": []
         },
         "changePolicy": {
           "onSourceChange": "invalidate-program-verification",
@@ -454,14 +459,15 @@
           "lastRunId": null,
           "lastConclusion": "not-attributed-to-program",
           "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program",
-          "evidenceStatus": "candidate-test-paths-not-yet-audited"
+          "evidenceStatus": "test-path-present-coverage-unverified"
         },
         "relations": {
           "externalFunctionIds": [],
           "uiEventIds": [],
           "testFilePaths": [
             "tests/registry-controller.test.mjs"
-          ]
+          ],
+          "unverifiedTestCandidates": []
         },
         "changePolicy": {
           "onSourceChange": "invalidate-program-verification",
@@ -484,14 +490,15 @@
           "lastRunId": null,
           "lastConclusion": "not-attributed-to-program",
           "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program",
-          "evidenceStatus": "candidate-test-paths-not-yet-audited"
+          "evidenceStatus": "test-path-present-coverage-unverified"
         },
         "relations": {
           "externalFunctionIds": [],
           "uiEventIds": [],
           "testFilePaths": [
             "tests/walk3d-browser.e2e.mjs"
-          ]
+          ],
+          "unverifiedTestCandidates": []
         },
         "changePolicy": {
           "onSourceChange": "invalidate-program-verification",
@@ -514,14 +521,15 @@
           "lastRunId": null,
           "lastConclusion": "not-attributed-to-program",
           "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program",
-          "evidenceStatus": "candidate-test-paths-not-yet-audited"
+          "evidenceStatus": "test-path-present-coverage-unverified"
         },
         "relations": {
           "externalFunctionIds": [],
           "uiEventIds": [],
           "testFilePaths": [
             "tests/screen-registry.test.mjs"
-          ]
+          ],
+          "unverifiedTestCandidates": []
         },
         "changePolicy": {
           "onSourceChange": "invalidate-program-verification",
@@ -544,14 +552,15 @@
           "lastRunId": null,
           "lastConclusion": "not-attributed-to-program",
           "recordingRule": "only attach CI success when workflow SHA matches source SHA and tests cover this program",
-          "evidenceStatus": "candidate-test-paths-not-yet-audited"
+          "evidenceStatus": "test-path-present-coverage-unverified"
         },
         "relations": {
           "externalFunctionIds": [],
           "uiEventIds": [],
           "testFilePaths": [
             "tests/screen-data-binding.test.mjs"
-          ]
+          ],
+          "unverifiedTestCandidates": []
         },
         "changePolicy": {
           "onSourceChange": "invalidate-program-verification",
@@ -575,6 +584,14 @@
       "testCoverageStatus": "confirmed|unconfirmed|missing",
       "recordedAt": "UTC ISO8601",
       "rule": "CI success alone is insufficient; source path and test coverage must both be confirmed"
+    },
+    "audit": {
+      "source": "design/internal/asset-inventory.json",
+      "scope": "file existence only, not coverage",
+      "checkedPrograms": 9,
+      "verifiedTestPathCount": 9,
+      "missingCandidates": [],
+      "status": "candidate-path-audit-complete-coverage-pending"
     }
   }
 }
