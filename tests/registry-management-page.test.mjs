@@ -45,3 +45,12 @@ test("shared export UI forwards explicit asset metadata and rejects malformed JS
  metadata.value='{"MAT-2":{"path":"assets/MAT-2.json"}}';await button.handler();assert.equal(passed.assetMetadata["MAT-2"].path,"assets/MAT-2.json");
  metadata.value='{invalid';await button.handler();assert.equal(preview.value,"");assert.notEqual(page.status.textContent,"変更要求を生成しました。共有台帳への適用は未実施です");
 });
+
+test("shared acknowledgement rejects exported request that differs from pending operations",async()=>{
+ const pending=[{type:"create",record:{id:"CURRENT"}}];let called=0;
+ const store={async read(){return {records:[]}},async apply(){},async exportSharedOperations(){return JSON.stringify({format:"silver-reign-shared-operations",confirmRemoteCommit:true,operations:[{type:"create",record:{id:"OTHER"}}]})},async readPendingSharedOperations(){return pending},async acknowledgeSharedOperations(){called++}};
+ const page=await mountRegistryManagementPage({document:doc,container:{appendChild(){}},schema:{properties:{id:{type:"string"}}},store});
+ const shared=page.element.children[1];shared.children[1].children[0].checked=true;
+ await shared.children[2].handler();shared.children[4].value=JSON.stringify({applied:true});await shared.children[5].handler();
+ assert.equal(called,0);assert.match(page.status.textContent,/REGISTRY_CONFLICT/);
+});

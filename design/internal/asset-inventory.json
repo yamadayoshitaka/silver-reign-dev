@@ -502,7 +502,7 @@
     },
     {
       "path": "src/ui/registry-management-page.mjs",
-      "blobSha": "75acc230b18badfa4732e1ae3e2d365b1179f6f1",
+      "blobSha": "dbc5931c259c1593c7277c891060a38482767775",
       "exists": true,
       "kind": "code",
       "references": [
@@ -510,18 +510,18 @@
         "src/ui/registry-delete-panel.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 6850
+      "contentLength": 7203
     },
     {
       "path": "tests/registry-management-page.test.mjs",
-      "blobSha": "13276696e00d19901673b580b589f8c3aad5f28f",
+      "blobSha": "39d75aa123da86e0bfb21e43705964b28e4d7ec7",
       "exists": true,
       "kind": "code",
       "references": [
         "src/ui/registry-management-page.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4294
+      "contentLength": 5239
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
@@ -5589,8 +5589,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/registry-management-page.mjs",
       "exists": true,
-      "blobSha": "75acc230b18badfa4732e1ae3e2d365b1179f6f1",
-      "version": 4,
+      "blobSha": "dbc5931c259c1593c7277c891060a38482767775",
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-041",
@@ -5621,7 +5621,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 6850
+        "contentLength": 7203
       },
       "changeHistory": [
         {
@@ -5644,6 +5644,13 @@
           "previousBlobSha": "fc896ffc0560ad3b21f7d73a6011b6d7db2da254",
           "blobSha": "75acc230b18badfa4732e1ae3e2d365b1179f6f1",
           "note": "Shared approval and pending journal receipt UI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "75acc230b18badfa4732e1ae3e2d365b1179f6f1",
+          "blobSha": "dbc5931c259c1593c7277c891060a38482767775",
+          "note": "Reject acknowledgement when exported approved batch does not match pending journal"
         }
       ],
       "ciEvidence": {
@@ -5660,8 +5667,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registry-management-page.test.mjs",
       "exists": true,
-      "blobSha": "13276696e00d19901673b580b589f8c3aad5f28f",
-      "version": 5,
+      "blobSha": "39d75aa123da86e0bfb21e43705964b28e4d7ec7",
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-045",
@@ -5682,7 +5689,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4294
+        "contentLength": 5239
       },
       "changeHistory": [
         {
@@ -5712,6 +5719,13 @@
           "previousBlobSha": "566e14cb428edcae18796e7cfb63d4969748d245",
           "blobSha": "13276696e00d19901673b580b589f8c3aad5f28f",
           "note": "Fix regression fixtures after shared UI and partial INF-03 evidence"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "13276696e00d19901673b580b589f8c3aad5f28f",
+          "blobSha": "39d75aa123da86e0bfb21e43705964b28e4d7ec7",
+          "note": "Reject acknowledgement when exported approved batch does not match pending journal"
         }
       ],
       "ciEvidence": {
