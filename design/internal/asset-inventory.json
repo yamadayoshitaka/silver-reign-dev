@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "33f22ff335fbf9a7055f3b66df4243d630366feb",
-      "contentLength": 5942,
+      "blobSha": "eb4b60e8835aded7cc0503619f231eea93ed0f1d",
+      "contentLength": 6614,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3172,6 +3172,44 @@
       "references": [],
       "blobSha": "d3769eb47c59076d4c758dfb5051be662408de1c",
       "contentLength": 1745,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "design/internal/INSTANT-DEV-HANDOFF.md",
+      "kind": "document",
+      "exists": true,
+      "references": [],
+      "blobSha": "31005ac6e9d4aa3ce47e182f982c4fe26f867526",
+      "contentLength": 4830,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "design/internal/new-dev-instant-ledger.json",
+      "kind": "json",
+      "exists": true,
+      "references": [],
+      "blobSha": "dc37cdf5b912ee34ae6b83d060515ecd7f1d683d",
+      "contentLength": 198085,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "scripts/instant-dev-ledger.mjs",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "bacdf56ca2fb835f97b92d3fcfd7c9fbceb94e82",
+      "contentLength": 6262,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "tests/instant-dev-ledger.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [
+        "scripts/instant-dev-ledger.mjs"
+      ],
+      "blobSha": "0fb4262532eb8330e6697a419295a231304049b4",
+      "contentLength": 1577,
       "verifiedBy": "exact local Git blob hash"
     }
   ],
@@ -15632,7 +15670,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15658,11 +15696,18 @@
           "previousBlobSha": "9600246177d74ece77201a81918959db37a0658c",
           "blobSha": "33f22ff335fbf9a7055f3b66df4243d630366feb",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "33f22ff335fbf9a7055f3b66df4243d630366feb",
+          "blobSha": "eb4b60e8835aded7cc0503619f231eea93ed0f1d",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "33f22ff335fbf9a7055f3b66df4243d630366feb",
+      "blobSha": "eb4b60e8835aded7cc0503619f231eea93ed0f1d",
       "contentMetadata": {
-        "contentLength": 5942
+        "contentLength": 6614
       }
     },
     {
@@ -16734,6 +16779,118 @@
       "blobSha": "d3769eb47c59076d4c758dfb5051be662408de1c",
       "contentMetadata": {
         "contentLength": 1745
+      }
+    },
+    {
+      "assetId": "FILE-301",
+      "kind": "document",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/INSTANT-DEV-HANDOFF.md",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "31005ac6e9d4aa3ce47e182f982c4fe26f867526",
+          "note": "New DEV change; CI verification pending"
+        }
+      ],
+      "blobSha": "31005ac6e9d4aa3ce47e182f982c4fe26f867526",
+      "contentMetadata": {
+        "contentLength": 4830
+      }
+    },
+    {
+      "assetId": "FILE-302",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/new-dev-instant-ledger.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "dc37cdf5b912ee34ae6b83d060515ecd7f1d683d",
+          "note": "New DEV change; CI verification pending"
+        }
+      ],
+      "blobSha": "dc37cdf5b912ee34ae6b83d060515ecd7f1d683d",
+      "contentMetadata": {
+        "contentLength": 198085
+      }
+    },
+    {
+      "assetId": "FILE-303",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "scripts/instant-dev-ledger.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-304",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "bacdf56ca2fb835f97b92d3fcfd7c9fbceb94e82",
+          "note": "New DEV change; CI verification pending"
+        }
+      ],
+      "blobSha": "bacdf56ca2fb835f97b92d3fcfd7c9fbceb94e82",
+      "contentMetadata": {
+        "contentLength": 6262
+      }
+    },
+    {
+      "assetId": "FILE-304",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/instant-dev-ledger.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-303",
+          "relation": "runtime-reference",
+          "required": true
+        }
+      ],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "0fb4262532eb8330e6697a419295a231304049b4",
+          "note": "New DEV change; CI verification pending"
+        }
+      ],
+      "blobSha": "0fb4262532eb8330e6697a419295a231304049b4",
+      "contentMetadata": {
+        "contentLength": 1577
       }
     }
   ]

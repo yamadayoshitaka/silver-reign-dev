@@ -1,0 +1,6153 @@
+{
+  "schemaVersion": 1,
+  "id": "NEWDEV-INSTANT-20270101",
+  "targetRepository": "yamadayoshitaka/silver-reign-dev",
+  "targetBranch": "dev-walk3d",
+  "baselineCommit": "e10b613631f8231059f39c2d0fafd2cca7e17d3d",
+  "sourceCommit": "8b5e61d4a1d666e6760ead6352ba95ca0b3680f3",
+  "parentLedger": "design/internal/new-dev-batch-ledger.json",
+  "baseline": {
+    "parentTotal": 45,
+    "parentComplete": 25,
+    "qualityTotal": 150,
+    "qualityPassed": 110,
+    "completedParentIds": [
+      "NEWDEV-001",
+      "NEWDEV-002",
+      "NEWDEV-003",
+      "NEWDEV-004",
+      "NEWDEV-006",
+      "NEWDEV-007",
+      "NEWDEV-008",
+      "NEWDEV-009",
+      "NEWDEV-010",
+      "NEWDEV-011",
+      "NEWDEV-012",
+      "NEWDEV-014",
+      "NEWDEV-015",
+      "NEWDEV-016",
+      "NEWDEV-018",
+      "NEWDEV-019",
+      "NEWDEV-027",
+      "NEWDEV-028",
+      "NEWDEV-032",
+      "NEWDEV-034",
+      "NEWDEV-036",
+      "NEWDEV-039",
+      "NEWDEV-040",
+      "NEWDEV-041",
+      "NEWDEV-042"
+    ],
+    "passedQualityIds": [
+      "NEWDEV-Q001",
+      "NEWDEV-Q002",
+      "NEWDEV-Q003",
+      "NEWDEV-Q004",
+      "NEWDEV-Q005",
+      "NEWDEV-Q006",
+      "NEWDEV-Q007",
+      "NEWDEV-Q008",
+      "NEWDEV-Q009",
+      "NEWDEV-Q010",
+      "NEWDEV-Q011",
+      "NEWDEV-Q012",
+      "NEWDEV-Q013",
+      "NEWDEV-Q014",
+      "NEWDEV-Q015",
+      "NEWDEV-Q016",
+      "NEWDEV-Q020",
+      "NEWDEV-Q021",
+      "NEWDEV-Q022",
+      "NEWDEV-Q023",
+      "NEWDEV-Q024",
+      "NEWDEV-Q025",
+      "NEWDEV-Q026",
+      "NEWDEV-Q027",
+      "NEWDEV-Q028",
+      "NEWDEV-Q029",
+      "NEWDEV-Q030",
+      "NEWDEV-Q031",
+      "NEWDEV-Q032",
+      "NEWDEV-Q033",
+      "NEWDEV-Q034",
+      "NEWDEV-Q035",
+      "NEWDEV-Q036",
+      "NEWDEV-Q037",
+      "NEWDEV-Q038",
+      "NEWDEV-Q039",
+      "NEWDEV-Q040",
+      "NEWDEV-Q041",
+      "NEWDEV-Q042",
+      "NEWDEV-Q043",
+      "NEWDEV-Q044",
+      "NEWDEV-Q045",
+      "NEWDEV-Q048",
+      "NEWDEV-Q049",
+      "NEWDEV-Q050",
+      "NEWDEV-Q051",
+      "NEWDEV-Q052",
+      "NEWDEV-Q053",
+      "NEWDEV-Q054",
+      "NEWDEV-Q055",
+      "NEWDEV-Q056",
+      "NEWDEV-Q057",
+      "NEWDEV-Q058",
+      "NEWDEV-Q059",
+      "NEWDEV-Q060",
+      "NEWDEV-Q061",
+      "NEWDEV-Q063",
+      "NEWDEV-Q064",
+      "NEWDEV-Q065",
+      "NEWDEV-Q066",
+      "NEWDEV-Q067",
+      "NEWDEV-Q068",
+      "NEWDEV-Q069",
+      "NEWDEV-Q070",
+      "NEWDEV-Q071",
+      "NEWDEV-Q075",
+      "NEWDEV-Q078",
+      "NEWDEV-Q081",
+      "NEWDEV-Q082",
+      "NEWDEV-Q083",
+      "NEWDEV-Q084",
+      "NEWDEV-Q094",
+      "NEWDEV-Q095",
+      "NEWDEV-Q098",
+      "NEWDEV-Q099",
+      "NEWDEV-Q100",
+      "NEWDEV-Q101",
+      "NEWDEV-Q102",
+      "NEWDEV-Q103",
+      "NEWDEV-Q104",
+      "NEWDEV-Q105",
+      "NEWDEV-Q107",
+      "NEWDEV-Q108",
+      "NEWDEV-Q109",
+      "NEWDEV-Q113",
+      "NEWDEV-Q117",
+      "NEWDEV-Q118",
+      "NEWDEV-Q119",
+      "NEWDEV-Q120",
+      "NEWDEV-Q123",
+      "NEWDEV-Q124",
+      "NEWDEV-Q125",
+      "NEWDEV-Q126",
+      "NEWDEV-Q128",
+      "NEWDEV-Q129",
+      "NEWDEV-Q130",
+      "NEWDEV-Q131",
+      "NEWDEV-Q132",
+      "NEWDEV-Q133",
+      "NEWDEV-Q135",
+      "NEWDEV-Q138",
+      "NEWDEV-Q139",
+      "NEWDEV-Q140",
+      "NEWDEV-Q141",
+      "NEWDEV-Q142",
+      "NEWDEV-Q143",
+      "NEWDEV-Q144",
+      "NEWDEV-Q145",
+      "NEWDEV-Q146",
+      "NEWDEV-Q147"
+    ]
+  },
+  "childTotal": 120,
+  "completedChildren": 0,
+  "groups": {
+    "A": "資産差分バッチ",
+    "B": "UI・実モーション",
+    "C": "BGM・効果音",
+    "D": "陸水物理",
+    "E": "ベース・保存・全域移動",
+    "F": "環境",
+    "G": "描画最適化・実機",
+    "H": "登録・イベント統合",
+    "I": "最終品質・開発反映"
+  },
+  "protection": [
+    "DEV2/旧ライン/マネキン read only",
+    "本番公開禁止",
+    "未承認実体の代用禁止",
+    "全品質ゲート完了まで開発公開禁止"
+  ],
+  "executionPolicy": {
+    "maxBatch": 7,
+    "sharedLedgerWriter": "integration only",
+    "statusValues": [
+      "pending",
+      "running",
+      "blocked",
+      "complete"
+    ],
+    "notes": "独立ジョブは対象ファイルの排他。子工程のCI成功・受入・設計更新を確認して一括記録。子工程だけ完了しても親品質は自動昇格しない。手動・素材不足はblocked。"
+  },
+  "children": [
+    {
+      "id": "NEWDEV-005-S01",
+      "parentId": "NEWDEV-005",
+      "qualityIds": [
+        "NEWDEV-Q017"
+      ],
+      "group": "A",
+      "title": "移植元ブランチと固定SHAを照合し対象一覧を確定",
+      "implementation": "移植元ブランチと固定SHAを照合し対象一覧を確定",
+      "targetFiles": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "元のSHAと取得対象パス・Git blob SHAが一致し元リポジトリ無変更",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-21-BATCH-JOB-MANAGEMENT",
+        "EX-12-ASSET-MANAGEMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-005-S02",
+      "parentId": "NEWDEV-005",
+      "qualityIds": [
+        "NEWDEV-Q017"
+      ],
+      "group": "A",
+      "title": "移植差分manifestの入力定義を作る",
+      "implementation": "移植差分manifestの入力定義を作る",
+      "targetFiles": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "design/internal/dev2-migration-candidates.json"
+      ],
+      "writeLocks": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "design/internal/dev2-migration-candidates.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-005-S01"
+      ],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "JSON/GLB/audio別の実体SHAと許可パスを記録し未知種別を拒否",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-21-BATCH-JOB-MANAGEMENT",
+        "EX-12-ASSET-MANAGEMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-005-S03",
+      "parentId": "NEWDEV-005",
+      "qualityIds": [
+        "NEWDEV-Q018"
+      ],
+      "group": "A",
+      "title": "差分判定バッチ実装",
+      "implementation": "差分判定バッチ実装",
+      "targetFiles": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "scripts/import-dev2-delta.mjs"
+      ],
+      "writeLocks": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "scripts/import-dev2-delta.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-005-S02"
+      ],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "同じsource SHAと実体hashなら再取得・再生成しない",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-21-BATCH-JOB-MANAGEMENT",
+        "EX-12-ASSET-MANAGEMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-005-S04",
+      "parentId": "NEWDEV-005",
+      "qualityIds": [
+        "NEWDEV-Q019"
+      ],
+      "group": "A",
+      "title": "変更・削除検出を実装",
+      "implementation": "変更・削除検出を実装",
+      "targetFiles": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "scripts/import-dev2-delta.mjs"
+      ],
+      "writeLocks": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "scripts/import-dev2-delta.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-005-S03"
+      ],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "変更と削除を別分類し既存参照ありの削除はブロック",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-21-BATCH-JOB-MANAGEMENT",
+        "EX-12-ASSET-MANAGEMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-005-S05",
+      "parentId": "NEWDEV-005",
+      "qualityIds": [
+        "NEWDEV-Q018",
+        "NEWDEV-Q019"
+      ],
+      "group": "A",
+      "title": "差分処理テストを追加",
+      "implementation": "差分処理テストを追加",
+      "targetFiles": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "scripts/import-dev2-delta.mjs",
+        "tests/dev2-delta-import.test.mjs"
+      ],
+      "writeLocks": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "scripts/import-dev2-delta.mjs",
+        "tests/dev2-delta-import.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-005-S04"
+      ],
+      "command": "node --test tests/dev2-delta-import.test.mjs && node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "同一SHA、変更、欠損、参照保護を自動テスト",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-21-BATCH-JOB-MANAGEMENT",
+        "EX-12-ASSET-MANAGEMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-005-S06",
+      "parentId": "NEWDEV-005",
+      "qualityIds": [
+        "NEWDEV-Q017",
+        "NEWDEV-Q018",
+        "NEWDEV-Q019"
+      ],
+      "group": "A",
+      "title": "差分バッチ統合と実データ検証",
+      "implementation": "差分バッチ統合と実データ検証",
+      "targetFiles": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "scripts/import-dev2-delta.mjs",
+        "tests/dev2-delta-import.test.mjs"
+      ],
+      "writeLocks": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "scripts/import-dev2-delta.mjs",
+        "tests/dev2-delta-import.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-005-S05"
+      ],
+      "command": "node --test tests/dev2-delta-import.test.mjs && node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "固定元に対する再実行で差分なし、CI成功し結果を台帳保存",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-21-BATCH-JOB-MANAGEMENT",
+        "EX-12-ASSET-MANAGEMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-013-S01",
+      "parentId": "NEWDEV-013",
+      "qualityIds": [
+        "NEWDEV-Q046"
+      ],
+      "group": "B",
+      "title": "HUD安全領域の既存指定を監査",
+      "implementation": "HUD安全領域の既存指定を監査",
+      "targetFiles": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/atomic-gameplay-overlay.test.mjs tests/registered-gameplay-controls.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "390×844および393×873で上下面が操作範囲内",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-06-UI-MANAGEMENT-STUDIO",
+        "EX-10-MOTION-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-013-S02",
+      "parentId": "NEWDEV-013",
+      "qualityIds": [
+        "NEWDEV-Q046"
+      ],
+      "group": "B",
+      "title": "safe-areaと画面回転時の配置をマスタ化",
+      "implementation": "safe-areaと画面回転時の配置をマスタ化",
+      "targetFiles": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "writeLocks": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-013-S01"
+      ],
+      "command": "node --test tests/atomic-gameplay-overlay.test.mjs tests/registered-gameplay-controls.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "左右下固定とCSS safe-areaを両立し既存サイズ維持",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-06-UI-MANAGEMENT-STUDIO",
+        "EX-10-MOTION-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-013-S03",
+      "parentId": "NEWDEV-013",
+      "qualityIds": [
+        "NEWDEV-Q047"
+      ],
+      "group": "B",
+      "title": "pointercancel/lostpointercaptureに解放処理を統合",
+      "implementation": "pointercancel/lostpointercaptureに解放処理を統合",
+      "targetFiles": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "writeLocks": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-013-S02"
+      ],
+      "command": "node --test tests/atomic-gameplay-overlay.test.mjs tests/registered-gameplay-controls.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "入力キャンセルで移動と潜水が解除",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-06-UI-MANAGEMENT-STUDIO",
+        "EX-10-MOTION-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-013-S04",
+      "parentId": "NEWDEV-013",
+      "qualityIds": [
+        "NEWDEV-Q047"
+      ],
+      "group": "B",
+      "title": "タッチ終了・複数指の競合をテスト",
+      "implementation": "タッチ終了・複数指の競合をテスト",
+      "targetFiles": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "writeLocks": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-013-S03"
+      ],
+      "command": "node --test tests/atomic-gameplay-overlay.test.mjs tests/registered-gameplay-controls.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "指離し、別指攻撃、画面外移動で意図しない継続なし",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-06-UI-MANAGEMENT-STUDIO",
+        "EX-10-MOTION-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-013-S05",
+      "parentId": "NEWDEV-013",
+      "qualityIds": [
+        "NEWDEV-Q046",
+        "NEWDEV-Q047"
+      ],
+      "group": "B",
+      "title": "実ブラウザで狭幅・回転・解放を回帰",
+      "implementation": "実ブラウザで狭幅・回転・解放を回帰",
+      "targetFiles": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "writeLocks": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-013-S04"
+      ],
+      "command": "node --test tests/atomic-gameplay-overlay.test.mjs tests/registered-gameplay-controls.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "実GLB画面でHUD操作可能、タッチ終了後座標停止",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-06-UI-MANAGEMENT-STUDIO",
+        "EX-10-MOTION-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-013-S06",
+      "parentId": "NEWDEV-013",
+      "qualityIds": [
+        "NEWDEV-Q046",
+        "NEWDEV-Q047"
+      ],
+      "group": "B",
+      "title": "HUD変更のスコープ・ID登録検証",
+      "implementation": "HUD変更のスコープ・ID登録検証",
+      "targetFiles": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "writeLocks": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-013-S05"
+      ],
+      "command": "node --test tests/atomic-gameplay-overlay.test.mjs tests/registered-gameplay-controls.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "テストのみ変更、既存左下/右下および本番保護、CI成功",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-06-UI-MANAGEMENT-STUDIO",
+        "EX-10-MOTION-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-017-S01",
+      "parentId": "NEWDEV-017",
+      "qualityIds": [
+        "NEWDEV-Q062"
+      ],
+      "group": "B",
+      "title": "既存高速クリップと実GLB名を照合",
+      "implementation": "既存高速クリップと実GLB名を照合",
+      "targetFiles": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/registered-walk-character.test.mjs tests/registered-actor-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "runの実トラック・ID・骨格が存在",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-06-UI-MANAGEMENT-STUDIO",
+        "EX-10-MOTION-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-017-S02",
+      "parentId": "NEWDEV-017",
+      "qualityIds": [
+        "NEWDEV-Q062"
+      ],
+      "group": "B",
+      "title": "速度モードから高速アクションへの遷移を精査",
+      "implementation": "速度モードから高速アクションへの遷移を精査",
+      "targetFiles": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-017-S01"
+      ],
+      "command": "node --test tests/registered-walk-character.test.mjs tests/registered-actor-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "馬モードで移動中だけrun、停止でidle",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-06-UI-MANAGEMENT-STUDIO",
+        "EX-10-MOTION-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-017-S03",
+      "parentId": "NEWDEV-017",
+      "qualityIds": [
+        "NEWDEV-Q062"
+      ],
+      "group": "B",
+      "title": "実GLB高速動作の骨格変化を計測",
+      "implementation": "実GLB高速動作の骨格変化を計測",
+      "targetFiles": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-017-S02"
+      ],
+      "command": "node --test tests/registered-walk-character.test.mjs tests/registered-actor-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "run時に骨行列変化、clip参照不明ならエラー",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-06-UI-MANAGEMENT-STUDIO",
+        "EX-10-MOTION-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-017-S04",
+      "parentId": "NEWDEV-017",
+      "qualityIds": [
+        "NEWDEV-Q062"
+      ],
+      "group": "B",
+      "title": "低速と高速の座標差をブラウザ検証",
+      "implementation": "低速と高速の座標差をブラウザ検証",
+      "targetFiles": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-017-S03"
+      ],
+      "command": "node --test tests/registered-walk-character.test.mjs tests/registered-actor-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "同強度・同時間で馬相当約3倍を確認",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-06-UI-MANAGEMENT-STUDIO",
+        "EX-10-MOTION-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-017-S05",
+      "parentId": "NEWDEV-017",
+      "qualityIds": [
+        "NEWDEV-Q062"
+      ],
+      "group": "B",
+      "title": "歩行・攻撃とのモーション遷移を回帰",
+      "implementation": "歩行・攻撃とのモーション遷移を回帰",
+      "targetFiles": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-017-S04"
+      ],
+      "command": "node --test tests/registered-walk-character.test.mjs tests/registered-actor-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "高速→攻撃→高速→待機が破綻しない",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-06-UI-MANAGEMENT-STUDIO",
+        "EX-10-MOTION-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-017-S06",
+      "parentId": "NEWDEV-017",
+      "qualityIds": [
+        "NEWDEV-Q062"
+      ],
+      "group": "B",
+      "title": "高速実動作のCI証跡を登録",
+      "implementation": "高速実動作のCI証跡を登録",
+      "targetFiles": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-017-S05"
+      ],
+      "command": "node --test tests/registered-walk-character.test.mjs tests/registered-actor-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "実モデルでブラウザ成功、clip IDと計測値を保存",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-06-UI-MANAGEMENT-STUDIO",
+        "EX-10-MOTION-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-020-S01",
+      "parentId": "NEWDEV-020",
+      "qualityIds": [
+        "NEWDEV-Q072"
+      ],
+      "group": "C",
+      "title": "DEV2の確定済み大陸・ステージBGM対応を照合",
+      "implementation": "DEV2の確定済み大陸・ステージBGM対応を照合",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/registered-actor-audio.test.mjs tests/dev2-audio-migration.test.mjs tests/test-continent-bgm.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "元のIDと配置インスタンスに証拠あり、推測は保留",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-04-AUDIO-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-020-S02",
+      "parentId": "NEWDEV-020",
+      "qualityIds": [
+        "NEWDEV-Q072"
+      ],
+      "group": "C",
+      "title": "BGM継承・上書きの参照をマスタ化",
+      "implementation": "BGM継承・上書きの参照をマスタ化",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs",
+        "src/core/test-continent-bgm.mjs"
+      ],
+      "writeLocks": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs",
+        "src/core/test-continent-bgm.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-020-S01",
+        "NEWDEV-005-S06"
+      ],
+      "command": "node --test tests/registered-actor-audio.test.mjs tests/dev2-audio-migration.test.mjs tests/test-continent-bgm.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "明示stage→continent継承、参照不正を拒否",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-04-AUDIO-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-020-S03",
+      "parentId": "NEWDEV-020",
+      "qualityIds": [
+        "NEWDEV-Q073"
+      ],
+      "group": "C",
+      "title": "DEV2昼夜条件の有無を確認",
+      "implementation": "DEV2昼夜条件の有無を確認",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "writeLocks": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-020-S02"
+      ],
+      "command": "node --test tests/registered-actor-audio.test.mjs tests/dev2-audio-migration.test.mjs tests/test-continent-bgm.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "実設定の条件を再利用、存在しない夜曲を捏造しない",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-04-AUDIO-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-020-S04",
+      "parentId": "NEWDEV-020",
+      "qualityIds": [
+        "NEWDEV-Q073"
+      ],
+      "group": "C",
+      "title": "時刻イベントによる再生選択を実装",
+      "implementation": "時刻イベントによる再生選択を実装",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/dev2-environment-runtime.mjs"
+      ],
+      "writeLocks": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/dev2-environment-runtime.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-020-S03"
+      ],
+      "command": "node --test tests/registered-actor-audio.test.mjs tests/dev2-audio-migration.test.mjs tests/test-continent-bgm.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "昼夜条件を登録IDで解決し不要な再開始なし",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-04-AUDIO-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-020-S05",
+      "parentId": "NEWDEV-020",
+      "qualityIds": [
+        "NEWDEV-Q072",
+        "NEWDEV-Q073"
+      ],
+      "group": "C",
+      "title": "ステージ移動と時刻境界の再生テスト",
+      "implementation": "ステージ移動と時刻境界の再生テスト",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "writeLocks": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-020-S04"
+      ],
+      "command": "node --test tests/registered-actor-audio.test.mjs tests/dev2-audio-migration.test.mjs tests/test-continent-bgm.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "継承、明示曲、同一曲、夜間条件を確認",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-04-AUDIO-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-020-S06",
+      "parentId": "NEWDEV-020",
+      "qualityIds": [
+        "NEWDEV-Q072",
+        "NEWDEV-Q073"
+      ],
+      "group": "C",
+      "title": "実音源再生の統合ゲート",
+      "implementation": "実音源再生の統合ゲート",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "writeLocks": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-020-S05"
+      ],
+      "command": "node --test tests/registered-actor-audio.test.mjs tests/dev2-audio-migration.test.mjs tests/test-continent-bgm.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "ユーザ操作後の再生成功、音源参照・CI証跡",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-04-AUDIO-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-021-S01",
+      "parentId": "NEWDEV-021",
+      "qualityIds": [
+        "NEWDEV-Q074"
+      ],
+      "group": "C",
+      "title": "足音の実イベント・実音源を照合",
+      "implementation": "足音の実イベント・実音源を照合",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/registered-actor-audio.test.mjs tests/dev2-audio-migration.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "既存OGGのSHA・歩行イベントIDが一致",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-04-AUDIO-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-021-S02",
+      "parentId": "NEWDEV-021",
+      "qualityIds": [
+        "NEWDEV-Q076"
+      ],
+      "group": "C",
+      "title": "着地音の実イベント・実音源を照合",
+      "implementation": "着地音の実イベント・実音源を照合",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [
+        "NEWDEV-021-S01"
+      ],
+      "command": "node --test tests/registered-actor-audio.test.mjs tests/dev2-audio-migration.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "既存OGGのSHA・着地イベントIDが一致",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-04-AUDIO-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-021-S03",
+      "parentId": "NEWDEV-021",
+      "qualityIds": [
+        "NEWDEV-Q077"
+      ],
+      "group": "C",
+      "title": "水音の許諾済みDEV2実体を探索",
+      "implementation": "水音の許諾済みDEV2実体を探索",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [
+        "NEWDEV-021-S02"
+      ],
+      "command": "node --test tests/registered-actor-audio.test.mjs tests/dev2-audio-migration.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "元ID、ライセンス、再配布可、元SHA記録。なければblocked",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-04-AUDIO-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-021-S04",
+      "parentId": "NEWDEV-021",
+      "qualityIds": [
+        "NEWDEV-Q077"
+      ],
+      "group": "C",
+      "title": "水音を一括移植しdecode検証",
+      "implementation": "水音を一括移植しdecode検証",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs",
+        "assets/migration/dev2-character-audio/effects/"
+      ],
+      "writeLocks": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs",
+        "assets/migration/dev2-character-audio/effects/"
+      ],
+      "dependsOn": [
+        "NEWDEV-021-S03",
+        "NEWDEV-005-S06"
+      ],
+      "command": "node --test tests/registered-actor-audio.test.mjs tests/dev2-audio-migration.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "実体のみ、ffmpeg全デコード成功、未取得なら未完",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-04-AUDIO-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-021-S05",
+      "parentId": "NEWDEV-021",
+      "qualityIds": [
+        "NEWDEV-Q074",
+        "NEWDEV-Q076",
+        "NEWDEV-Q077"
+      ],
+      "group": "C",
+      "title": "音発火と重複抑制を登録イベントに接続",
+      "implementation": "音発火と重複抑制を登録イベントに接続",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs",
+        "src/core/registered-actor-runtime.mjs"
+      ],
+      "writeLocks": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs",
+        "src/core/registered-actor-runtime.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-021-S04"
+      ],
+      "command": "node --test tests/registered-actor-audio.test.mjs tests/dev2-audio-migration.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "足音、着地、水音を正しい状態で実再生",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-04-AUDIO-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-021-S06",
+      "parentId": "NEWDEV-021",
+      "qualityIds": [
+        "NEWDEV-Q074",
+        "NEWDEV-Q076",
+        "NEWDEV-Q077"
+      ],
+      "group": "C",
+      "title": "ブラウザ音源統合回帰",
+      "implementation": "ブラウザ音源統合回帰",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "writeLocks": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-021-S05"
+      ],
+      "command": "node --test tests/registered-actor-audio.test.mjs tests/dev2-audio-migration.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "各Audio.play成功と録音不要の再生状態証跡、CI成功",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-04-AUDIO-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-022-S01",
+      "parentId": "NEWDEV-022",
+      "qualityIds": [
+        "NEWDEV-Q079"
+      ],
+      "group": "D",
+      "title": "斜面のDEV2条件を元設定と比較",
+      "implementation": "斜面のDEV2条件を元設定と比較",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/terrain-locomotion.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "傾斜閾値と支持面の由来を記録",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-022-S02",
+      "parentId": "NEWDEV-022",
+      "qualityIds": [
+        "NEWDEV-Q079"
+      ],
+      "group": "D",
+      "title": "登坂・滑落の判定を調整",
+      "implementation": "登坂・滑落の判定を調整",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-022-S01"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/terrain-locomotion.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "限界内斜面は登坂可、限界超は貫通なし",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-022-S03",
+      "parentId": "NEWDEV-022",
+      "qualityIds": [
+        "NEWDEV-Q080"
+      ],
+      "group": "D",
+      "title": "段差高さ・支持面の閾値を照合",
+      "implementation": "段差高さ・支持面の閾値を照合",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-022-S02"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/terrain-locomotion.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "既存policyを使用し固定値追加なし",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-022-S04",
+      "parentId": "NEWDEV-022",
+      "qualityIds": [
+        "NEWDEV-Q080"
+      ],
+      "group": "D",
+      "title": "小段差と高段差の処理を修正",
+      "implementation": "小段差と高段差の処理を修正",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-022-S03"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/terrain-locomotion.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "小段差は上がれる、高段差は阻止",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-022-S05",
+      "parentId": "NEWDEV-022",
+      "qualityIds": [
+        "NEWDEV-Q079",
+        "NEWDEV-Q080"
+      ],
+      "group": "D",
+      "title": "実地形で斜面・段差回帰",
+      "implementation": "実地形で斜面・段差回帰",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-022-S04"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/terrain-locomotion.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "保存2D由来の標高に沿い足が浮かない",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-022-S06",
+      "parentId": "NEWDEV-022",
+      "qualityIds": [
+        "NEWDEV-Q079",
+        "NEWDEV-Q080"
+      ],
+      "group": "D",
+      "title": "陸物理統合CI",
+      "implementation": "陸物理統合CI",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-022-S05"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/terrain-locomotion.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "接地/落下の既存回帰と斜面段差テスト成功",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-023-S01",
+      "parentId": "NEWDEV-023",
+      "qualityIds": [
+        "NEWDEV-Q085"
+      ],
+      "group": "D",
+      "title": "ダウンクリップの実骨格最低点を測る",
+      "implementation": "ダウンクリップの実骨格最低点を測る",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/registered-walk-character.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "各フレームの足・胴体頂点最低値を測定",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-023-S02",
+      "parentId": "NEWDEV-023",
+      "qualityIds": [
+        "NEWDEV-Q085"
+      ],
+      "group": "D",
+      "title": "ダウン・復帰の支持面補正を設計",
+      "implementation": "ダウン・復帰の支持面補正を設計",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-023-S01"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/registered-walk-character.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "コライダーと実モデルの姿勢補正が同一座標系",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-023-S03",
+      "parentId": "NEWDEV-023",
+      "qualityIds": [
+        "NEWDEV-Q085"
+      ],
+      "group": "D",
+      "title": "補正をアクション状態に接続",
+      "implementation": "補正をアクション状態に接続",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-023-S02"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/registered-walk-character.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "ダウン中に地面より下へ埋没しない",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-023-S04",
+      "parentId": "NEWDEV-023",
+      "qualityIds": [
+        "NEWDEV-Q085"
+      ],
+      "group": "D",
+      "title": "斜面落下・ダウン復帰テスト",
+      "implementation": "斜面落下・ダウン復帰テスト",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-023-S03"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/registered-walk-character.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "着地時HPと保持された支持高さを確認",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-023-S05",
+      "parentId": "NEWDEV-023",
+      "qualityIds": [
+        "NEWDEV-Q085"
+      ],
+      "group": "D",
+      "title": "実GLB落下から復帰までブラウザ検証",
+      "implementation": "実GLB落下から復帰までブラウザ検証",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-023-S04"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/registered-walk-character.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "映像証跡と最小地面差を記録",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-023-S06",
+      "parentId": "NEWDEV-023",
+      "qualityIds": [
+        "NEWDEV-Q085"
+      ],
+      "group": "D",
+      "title": "落下回帰CI",
+      "implementation": "落下回帰CI",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-023-S05"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/registered-walk-character.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "3秒閾値維持、ダウン・復帰・地面差合格",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-024-S01",
+      "parentId": "NEWDEV-024",
+      "qualityIds": [
+        "NEWDEV-Q086"
+      ],
+      "group": "D",
+      "title": "実水面と水深の取得経路を確認",
+      "implementation": "実水面と水深の取得経路を確認",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/terrain-locomotion.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "保存2D地形から海面・支持面を解決",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-024-S02",
+      "parentId": "NEWDEV-024",
+      "qualityIds": [
+        "NEWDEV-Q087"
+      ],
+      "group": "D",
+      "title": "入水境界でイベント発行を統合",
+      "implementation": "入水境界でイベント発行を統合",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-024-S01"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/terrain-locomotion.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "崖上から水面へ瞬間移動せず入水発火一回",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-024-S03",
+      "parentId": "NEWDEV-024",
+      "qualityIds": [
+        "NEWDEV-Q088"
+      ],
+      "group": "D",
+      "title": "泳ぎ状態と実モーション接続",
+      "implementation": "泳ぎ状態と実モーション接続",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-024-S02",
+        "NEWDEV-033-S02"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/terrain-locomotion.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "水面時実swimとtread、移動速度は既存値",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-024-S04",
+      "parentId": "NEWDEV-024",
+      "qualityIds": [
+        "NEWDEV-Q089"
+      ],
+      "group": "D",
+      "title": "潜水入力と頭部水面判定を接続",
+      "implementation": "潜水入力と頭部水面判定を接続",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-024-S03"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/terrain-locomotion.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "実骨格顔高さと潜水ボタンでsubmerged遷移",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-024-S05",
+      "parentId": "NEWDEV-024",
+      "qualityIds": [
+        "NEWDEV-Q086",
+        "NEWDEV-Q087",
+        "NEWDEV-Q088",
+        "NEWDEV-Q089"
+      ],
+      "group": "D",
+      "title": "実エリンドル海岸でブラウザ回帰",
+      "implementation": "実エリンドル海岸でブラウザ回帰",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-024-S04"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/terrain-locomotion.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "陸→水面→泳ぎ→潜水を実GLBで確認",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-024-S06",
+      "parentId": "NEWDEV-024",
+      "qualityIds": [
+        "NEWDEV-Q086",
+        "NEWDEV-Q087",
+        "NEWDEV-Q088",
+        "NEWDEV-Q089"
+      ],
+      "group": "D",
+      "title": "水物理CIと証跡",
+      "implementation": "水物理CIと証跡",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-024-S05"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/terrain-locomotion.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "既存落下回帰も成功、実地形状態記録",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-025-S01",
+      "parentId": "NEWDEV-025",
+      "qualityIds": [
+        "NEWDEV-Q090"
+      ],
+      "group": "D",
+      "title": "潜水解除から浮上判定を確認",
+      "implementation": "潜水解除から浮上判定を確認",
+      "targetFiles": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [
+        "NEWDEV-024-S06"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/registered-walk-character.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "顔が水面を越え酸素計測が復帰",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-025-S02",
+      "parentId": "NEWDEV-025",
+      "qualityIds": [
+        "NEWDEV-Q091"
+      ],
+      "group": "D",
+      "title": "25秒HP減少の境界を実プレイヤーで測定",
+      "implementation": "25秒HP減少の境界を実プレイヤーで測定",
+      "targetFiles": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-025-S01"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/registered-walk-character.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "25秒未満で減らず超過後に減少",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-025-S03",
+      "parentId": "NEWDEV-025",
+      "qualityIds": [
+        "NEWDEV-Q092"
+      ],
+      "group": "D",
+      "title": "30秒溺死の終端状態を検証",
+      "implementation": "30秒溺死の終端状態を検証",
+      "targetFiles": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-025-S02"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/registered-walk-character.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "HPゼロ、溺死clip、追加攻撃移動不可",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-025-S04",
+      "parentId": "NEWDEV-025",
+      "qualityIds": [
+        "NEWDEV-Q093"
+      ],
+      "group": "D",
+      "title": "水辺から陸への復帰処理を接続",
+      "implementation": "水辺から陸への復帰処理を接続",
+      "targetFiles": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-025-S03"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/registered-walk-character.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "地形支持面に接地、歩行状態へ復帰",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-025-S05",
+      "parentId": "NEWDEV-025",
+      "qualityIds": [
+        "NEWDEV-Q090",
+        "NEWDEV-Q091",
+        "NEWDEV-Q092",
+        "NEWDEV-Q093"
+      ],
+      "group": "D",
+      "title": "浮上・溺死・陸復帰の実ブラウザ回帰",
+      "implementation": "浮上・溺死・陸復帰の実ブラウザ回帰",
+      "targetFiles": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-025-S04"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/registered-walk-character.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "実GLBで別々のシナリオを記録",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-025-S06",
+      "parentId": "NEWDEV-025",
+      "qualityIds": [
+        "NEWDEV-Q090",
+        "NEWDEV-Q091",
+        "NEWDEV-Q092",
+        "NEWDEV-Q093"
+      ],
+      "group": "D",
+      "title": "水中状態の統合CI",
+      "implementation": "水中状態の統合CI",
+      "targetFiles": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-025-S05"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/registered-walk-character.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "25/30閾値とすべての復帰条件成功",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-026-S01",
+      "parentId": "NEWDEV-026",
+      "qualityIds": [
+        "NEWDEV-Q096"
+      ],
+      "group": "E",
+      "title": "岩のGLB実外形とコライダー比較",
+      "implementation": "岩のGLB実外形とコライダー比較",
+      "targetFiles": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/dev2-world-runtime.test.mjs && node scripts/build-dev2-collider-cache.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "近似体積と外形誤差を記録、未登録拒否",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-026-S02",
+      "parentId": "NEWDEV-026",
+      "qualityIds": [
+        "NEWDEV-Q096"
+      ],
+      "group": "E",
+      "title": "岩形状・回転scale反映を改善",
+      "implementation": "岩形状・回転scale反映を改善",
+      "targetFiles": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-026-S01"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs && node scripts/build-dev2-collider-cache.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "実形状と一致し回転・scaleの根拠あり",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-026-S03",
+      "parentId": "NEWDEV-026",
+      "qualityIds": [
+        "NEWDEV-Q097"
+      ],
+      "group": "E",
+      "title": "登録建物実体と配置データを探索",
+      "implementation": "登録建物実体と配置データを探索",
+      "targetFiles": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-026-S02"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs && node scripts/build-dev2-collider-cache.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "実登録GLB・材質・base IDあり、なければblocked",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-026-S04",
+      "parentId": "NEWDEV-026",
+      "qualityIds": [
+        "NEWDEV-Q097"
+      ],
+      "group": "E",
+      "title": "建物の部材コライダー生成を実装",
+      "implementation": "建物の部材コライダー生成を実装",
+      "targetFiles": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-026-S03",
+        "NEWDEV-005-S06"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs && node scripts/build-dev2-collider-cache.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "登録部材ごとID保有、入口や空間を塞がない",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-026-S05",
+      "parentId": "NEWDEV-026",
+      "qualityIds": [
+        "NEWDEV-Q096",
+        "NEWDEV-Q097"
+      ],
+      "group": "E",
+      "title": "実配置の衝突・通過テスト",
+      "implementation": "実配置の衝突・通過テスト",
+      "targetFiles": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-026-S04"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs && node scripts/build-dev2-collider-cache.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "岩・壁で停止し入口を通れる",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-026-S06",
+      "parentId": "NEWDEV-026",
+      "qualityIds": [
+        "NEWDEV-Q096",
+        "NEWDEV-Q097"
+      ],
+      "group": "E",
+      "title": "全域キャッシュ回帰CI",
+      "implementation": "全域キャッシュ回帰CI",
+      "targetFiles": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-026-S05"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs && node scripts/build-dev2-collider-cache.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "800/105/3010保持、岩・建物の実証跡保存",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-029-S01",
+      "parentId": "NEWDEV-029",
+      "qualityIds": [
+        "NEWDEV-Q106"
+      ],
+      "group": "F",
+      "title": "DEV2星・雲設定と表示素材を照合",
+      "implementation": "DEV2星・雲設定と表示素材を照合",
+      "targetFiles": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "元設定・星表示条件・雲形状の出典を記録",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-17-ENVIRONMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-029-S02",
+      "parentId": "NEWDEV-029",
+      "qualityIds": [
+        "NEWDEV-Q106"
+      ],
+      "group": "F",
+      "title": "星描画を時刻天候イベントと連携",
+      "implementation": "星描画を時刻天候イベントと連携",
+      "targetFiles": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-029-S01"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "夜間/晴天に表示し昼・悪天候には適切に抑制",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-17-ENVIRONMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-029-S03",
+      "parentId": "NEWDEV-029",
+      "qualityIds": [
+        "NEWDEV-Q106"
+      ],
+      "group": "F",
+      "title": "雲表示・移動を設定値に接続",
+      "implementation": "雲表示・移動を設定値に接続",
+      "targetFiles": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-029-S02"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "既存速度・密度のみ利用、負荷制限遵守",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-17-ENVIRONMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-029-S04",
+      "parentId": "NEWDEV-029",
+      "qualityIds": [
+        "NEWDEV-Q106"
+      ],
+      "group": "F",
+      "title": "昼夜・季節・天候をまたぐ表示テスト",
+      "implementation": "昼夜・季節・天候をまたぐ表示テスト",
+      "targetFiles": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-029-S03"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "星、雲、太陽、月と既存照明が回帰しない",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-17-ENVIRONMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-029-S05",
+      "parentId": "NEWDEV-029",
+      "qualityIds": [
+        "NEWDEV-Q106"
+      ],
+      "group": "F",
+      "title": "実ブラウザ画像と計測値を収集",
+      "implementation": "実ブラウザ画像と計測値を収集",
+      "targetFiles": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-029-S04"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "昼・夜・悪天候を異なる画像で確認",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-17-ENVIRONMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-029-S06",
+      "parentId": "NEWDEV-029",
+      "qualityIds": [
+        "NEWDEV-Q106"
+      ],
+      "group": "F",
+      "title": "環境描画統合CI",
+      "implementation": "環境描画統合CI",
+      "targetFiles": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-029-S05"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "昼夜/天候テストと実WebGL成功",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-17-ENVIRONMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-030-S01",
+      "parentId": "NEWDEV-030",
+      "qualityIds": [
+        "NEWDEV-Q110"
+      ],
+      "group": "F",
+      "title": "川の実資産・アクション原本を精査",
+      "implementation": "川の実資産・アクション原本を精査",
+      "targetFiles": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "実体GLBと登録ID、fixtureのみならblocked",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-17-ENVIRONMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-030-S02",
+      "parentId": "NEWDEV-030",
+      "qualityIds": [
+        "NEWDEV-Q111"
+      ],
+      "group": "F",
+      "title": "滝の実資産・モーション原本を精査",
+      "implementation": "滝の実資産・モーション原本を精査",
+      "targetFiles": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [
+        "NEWDEV-030-S01"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "実体GLBと登録ID、fixtureのみならblocked",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-17-ENVIRONMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-030-S03",
+      "parentId": "NEWDEV-030",
+      "qualityIds": [
+        "NEWDEV-Q110"
+      ],
+      "group": "F",
+      "title": "川の描画と流水アクションを移植",
+      "implementation": "川の描画と流水アクションを移植",
+      "targetFiles": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/core/registered-dev2-scene-plan.mjs"
+      ],
+      "writeLocks": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/core/registered-dev2-scene-plan.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-030-S02",
+        "NEWDEV-005-S06"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "実アクションIDから表示・流れを実行",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-17-ENVIRONMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-030-S04",
+      "parentId": "NEWDEV-030",
+      "qualityIds": [
+        "NEWDEV-Q111"
+      ],
+      "group": "F",
+      "title": "滝の描画と流水アクションを移植",
+      "implementation": "滝の描画と流水アクションを移植",
+      "targetFiles": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/core/registered-dev2-scene-plan.mjs"
+      ],
+      "writeLocks": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/core/registered-dev2-scene-plan.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-030-S03"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "登録モーションによる継続描画、ループ破綻なし",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-17-ENVIRONMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-030-S05",
+      "parentId": "NEWDEV-030",
+      "qualityIds": [
+        "NEWDEV-Q112"
+      ],
+      "group": "F",
+      "title": "環境音の登録・距離と再生条件を接続",
+      "implementation": "環境音の登録・距離と再生条件を接続",
+      "targetFiles": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs",
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs"
+      ],
+      "writeLocks": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs",
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-030-S04",
+        "NEWDEV-021-S04"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "許諾済み実音源、位置と条件で再生停止",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-17-ENVIRONMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-030-S06",
+      "parentId": "NEWDEV-030",
+      "qualityIds": [
+        "NEWDEV-Q110",
+        "NEWDEV-Q111",
+        "NEWDEV-Q112"
+      ],
+      "group": "F",
+      "title": "川滝実表示・音統合CI",
+      "implementation": "川滝実表示・音統合CI",
+      "targetFiles": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-030-S05"
+      ],
+      "command": "node --test tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "実体・音源・アクションの再生証跡",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-17-ENVIRONMENT-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-031-S01",
+      "parentId": "NEWDEV-031",
+      "qualityIds": [
+        "NEWDEV-Q114"
+      ],
+      "group": "G",
+      "title": "LOD切替の既存仕様とGLBを照合",
+      "implementation": "LOD切替の既存仕様とGLBを照合",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "距離閾値、各LOD実体をIDで確認",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-16-OPTIMIZATION-LOD-STUDIO",
+        "EX-13-QUALITY-TEST-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-031-S02",
+      "parentId": "NEWDEV-031",
+      "qualityIds": [
+        "NEWDEV-Q114"
+      ],
+      "group": "G",
+      "title": "LOD遷移と不在資産エラー処理を実装",
+      "implementation": "LOD遷移と不在資産エラー処理を実装",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-031-S01"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "距離境界で切替、欠落を黙認しない",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-16-OPTIMIZATION-LOD-STUDIO",
+        "EX-13-QUALITY-TEST-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-031-S03",
+      "parentId": "NEWDEV-031",
+      "qualityIds": [
+        "NEWDEV-Q115"
+      ],
+      "group": "G",
+      "title": "地形・森林・街道のインスタンス計画を改善",
+      "implementation": "地形・森林・街道のインスタンス計画を改善",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-031-S02"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "同一asset/materialの再利用、配置数維持",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-16-OPTIMIZATION-LOD-STUDIO",
+        "EX-13-QUALITY-TEST-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-031-S04",
+      "parentId": "NEWDEV-031",
+      "qualityIds": [
+        "NEWDEV-Q115"
+      ],
+      "group": "G",
+      "title": "表示範囲が変動する際の解放・再利用を実装",
+      "implementation": "表示範囲が変動する際の解放・再利用を実装",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-031-S03",
+        "NEWDEV-037-S02"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "重複メッシュ、未解放geometry/textureなし",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-16-OPTIMIZATION-LOD-STUDIO",
+        "EX-13-QUALITY-TEST-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-031-S05",
+      "parentId": "NEWDEV-031",
+      "qualityIds": [
+        "NEWDEV-Q116"
+      ],
+      "group": "G",
+      "title": "実WebGLのdraw calls等を比較",
+      "implementation": "実WebGLのdraw calls等を比較",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-031-S04"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "同一シーンで前後計測、画質低下なし",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-16-OPTIMIZATION-LOD-STUDIO",
+        "EX-13-QUALITY-TEST-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-031-S06",
+      "parentId": "NEWDEV-031",
+      "qualityIds": [
+        "NEWDEV-Q114",
+        "NEWDEV-Q115",
+        "NEWDEV-Q116"
+      ],
+      "group": "G",
+      "title": "描画最適化統合CI",
+      "implementation": "描画最適化統合CI",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-031-S05"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "LOD/instanceの回帰と描画負荷を計測",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-16-OPTIMIZATION-LOD-STUDIO",
+        "EX-13-QUALITY-TEST-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-033-S01",
+      "parentId": "NEWDEV-033",
+      "qualityIds": [
+        "NEWDEV-Q121"
+      ],
+      "group": "H",
+      "title": "全アクションとモーションIDの参照表照合",
+      "implementation": "全アクションとモーションIDの参照表照合",
+      "targetFiles": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/registered-walk-character.test.mjs tests/registered-actor-audio.test.mjs tests/registry-guardrails.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "実GLB clip/候補定義の由来と不足明示",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-07-EVENT-PROGRAM-STUDIO",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-14-MASTER-DATA-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-033-S02",
+      "parentId": "NEWDEV-033",
+      "qualityIds": [
+        "NEWDEV-Q121"
+      ],
+      "group": "H",
+      "title": "物理候補クリップを骨格一致した実登録にする",
+      "implementation": "物理候補クリップを骨格一致した実登録にする",
+      "targetFiles": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs"
+      ],
+      "writeLocks": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-033-S01"
+      ],
+      "command": "node --test tests/registered-walk-character.test.mjs tests/registered-actor-audio.test.mjs tests/registry-guardrails.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "落下着地泳ぎなど全IDに実参照、候補は承認区別",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-07-EVENT-PROGRAM-STUDIO",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-14-MASTER-DATA-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-033-S03",
+      "parentId": "NEWDEV-033",
+      "qualityIds": [
+        "NEWDEV-Q122"
+      ],
+      "group": "H",
+      "title": "アクションIDと実音源IDの対応を照合",
+      "implementation": "アクションIDと実音源IDの対応を照合",
+      "targetFiles": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs"
+      ],
+      "writeLocks": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-033-S02",
+        "NEWDEV-021-S04"
+      ],
+      "command": "node --test tests/registered-walk-character.test.mjs tests/registered-actor-audio.test.mjs tests/registry-guardrails.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "未登録音源参照なし、不足はblocked",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-07-EVENT-PROGRAM-STUDIO",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-14-MASTER-DATA-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-033-S04",
+      "parentId": "NEWDEV-033",
+      "qualityIds": [
+        "NEWDEV-Q121",
+        "NEWDEV-Q122"
+      ],
+      "group": "H",
+      "title": "共通CRUDから変更の影響検証を接続",
+      "implementation": "共通CRUDから変更の影響検証を接続",
+      "targetFiles": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs",
+        "src/core/registry-crud.mjs",
+        "src/core/registry-store.mjs"
+      ],
+      "writeLocks": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs",
+        "src/core/registry-crud.mjs",
+        "src/core/registry-store.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-033-S03"
+      ],
+      "command": "node --test tests/registered-walk-character.test.mjs tests/registered-actor-audio.test.mjs tests/registry-guardrails.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "参照保護・版管理と稼働中master影響確認",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-07-EVENT-PROGRAM-STUDIO",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-14-MASTER-DATA-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-033-S05",
+      "parentId": "NEWDEV-033",
+      "qualityIds": [
+        "NEWDEV-Q121",
+        "NEWDEV-Q122"
+      ],
+      "group": "H",
+      "title": "登録変更から実ランタイムへの反映を実装",
+      "implementation": "登録変更から実ランタイムへの反映を実装",
+      "targetFiles": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs",
+        "mock30/runtime.mjs",
+        "src/core/load-dev2-registered-catalog.mjs",
+        "src/ui/browser-registry-store.mjs"
+      ],
+      "writeLocks": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs",
+        "mock30/runtime.mjs",
+        "src/core/load-dev2-registered-catalog.mjs",
+        "src/ui/browser-registry-store.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-033-S04",
+        "NEWDEV-020-S04"
+      ],
+      "command": "node --test tests/registered-walk-character.test.mjs tests/registered-actor-audio.test.mjs tests/registry-guardrails.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "保存・再読込後にID参照更新、別scopeに漏れない",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-07-EVENT-PROGRAM-STUDIO",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-14-MASTER-DATA-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-033-S06",
+      "parentId": "NEWDEV-033",
+      "qualityIds": [
+        "NEWDEV-Q121",
+        "NEWDEV-Q122"
+      ],
+      "group": "H",
+      "title": "実マスタ更新統合CI",
+      "implementation": "実マスタ更新統合CI",
+      "targetFiles": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs"
+      ],
+      "writeLocks": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-033-S05",
+        "NEWDEV-021-S06",
+        "NEWDEV-017-S06"
+      ],
+      "command": "node --test tests/registered-walk-character.test.mjs tests/registered-actor-audio.test.mjs tests/registry-guardrails.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "CRUD、削除保護と実アクション音源再生成功",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-07-EVENT-PROGRAM-STUDIO",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-14-MASTER-DATA-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-035-S01",
+      "parentId": "NEWDEV-035",
+      "qualityIds": [
+        "NEWDEV-Q127"
+      ],
+      "group": "E",
+      "title": "2D保存イベントと既存キャッシュ契約を照合",
+      "implementation": "2D保存イベントと既存キャッシュ契約を照合",
+      "targetFiles": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/mock30-runtime.test.mjs tests/stage-store.test.mjs && node scripts/build-dev2-collider-cache.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "保存revision IDを唯一の生成キーにする",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-035-S02",
+      "parentId": "NEWDEV-035",
+      "qualityIds": [
+        "NEWDEV-Q127"
+      ],
+      "group": "E",
+      "title": "保存時派生ジョブのIDと依存を定義",
+      "implementation": "保存時派生ジョブのIDと依存を定義",
+      "targetFiles": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs",
+        "design/event-program-bindings.json"
+      ],
+      "writeLocks": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs",
+        "design/event-program-bindings.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-035-S01"
+      ],
+      "command": "node --test tests/mock30-runtime.test.mjs tests/stage-store.test.mjs && node scripts/build-dev2-collider-cache.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "保存→最適化→collider→3D反映の順序固定",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-035-S03",
+      "parentId": "NEWDEV-035",
+      "qualityIds": [
+        "NEWDEV-Q127"
+      ],
+      "group": "E",
+      "title": "差分コライダー再生成を実装",
+      "implementation": "差分コライダー再生成を実装",
+      "targetFiles": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs",
+        "src/core/registered-base-colliders.mjs"
+      ],
+      "writeLocks": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs",
+        "src/core/registered-base-colliders.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-035-S02",
+        "NEWDEV-026-S04"
+      ],
+      "command": "node --test tests/mock30-runtime.test.mjs tests/stage-store.test.mjs && node scripts/build-dev2-collider-cache.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "更新baseのposition/rotation/scale反映、他は再利用",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-035-S04",
+      "parentId": "NEWDEV-035",
+      "qualityIds": [
+        "NEWDEV-Q127"
+      ],
+      "group": "E",
+      "title": "永続化と旧リビジョン無効化を実装",
+      "implementation": "永続化と旧リビジョン無効化を実装",
+      "targetFiles": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs",
+        "src/ui/browser-registry-store.mjs",
+        "src/core/registered-dev2-scene-plan.mjs"
+      ],
+      "writeLocks": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs",
+        "src/ui/browser-registry-store.mjs",
+        "src/core/registered-dev2-scene-plan.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-035-S03"
+      ],
+      "command": "node --test tests/mock30-runtime.test.mjs tests/stage-store.test.mjs && node scripts/build-dev2-collider-cache.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "再読込しても新revisionの派生を取得",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-035-S05",
+      "parentId": "NEWDEV-035",
+      "qualityIds": [
+        "NEWDEV-Q127"
+      ],
+      "group": "E",
+      "title": "保存前後の実3Dで衝突位置と描画を比較",
+      "implementation": "保存前後の実3Dで衝突位置と描画を比較",
+      "targetFiles": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs",
+        "tests/mock30-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs",
+        "tests/mock30-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-035-S04"
+      ],
+      "command": "node --test tests/mock30-runtime.test.mjs tests/stage-store.test.mjs && node scripts/build-dev2-collider-cache.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "元の当たり判定が残らず新配置に一致",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-035-S06",
+      "parentId": "NEWDEV-035",
+      "qualityIds": [
+        "NEWDEV-Q127"
+      ],
+      "group": "E",
+      "title": "保存連携統合CI",
+      "implementation": "保存連携統合CI",
+      "targetFiles": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs"
+      ],
+      "writeLocks": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-035-S05"
+      ],
+      "command": "node --test tests/mock30-runtime.test.mjs tests/stage-store.test.mjs && node scripts/build-dev2-collider-cache.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "800/105/3010保護とリビジョン回帰成功",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-037-S01",
+      "parentId": "NEWDEV-037",
+      "qualityIds": [
+        "NEWDEV-Q134"
+      ],
+      "group": "E",
+      "title": "現行detailBoundary制限と世界座標を確認",
+      "implementation": "現行detailBoundary制限と世界座標を確認",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "制限半径、focus、地形/配置索引を記録",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-037-S02",
+      "parentId": "NEWDEV-037",
+      "qualityIds": [
+        "NEWDEV-Q134"
+      ],
+      "group": "E",
+      "title": "次タイルの描画・衝突の先読みを実装",
+      "implementation": "次タイルの描画・衝突の先読みを実装",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-037-S01",
+        "NEWDEV-035-S02"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "移動前に実保存revisionの次領域を生成",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-037-S03",
+      "parentId": "NEWDEV-037",
+      "qualityIds": [
+        "NEWDEV-Q134"
+      ],
+      "group": "E",
+      "title": "領域の原子的切替・解放を実装",
+      "implementation": "領域の原子的切替・解放を実装",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-037-S02",
+        "NEWDEV-035-S04",
+        "NEWDEV-026-S04"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "描画とコライダーが同時切替、未準備時安全停止",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-037-S04",
+      "parentId": "NEWDEV-037",
+      "qualityIds": [
+        "NEWDEV-Q134"
+      ],
+      "group": "E",
+      "title": "遠距離連続歩行と境界衝突を実装",
+      "implementation": "遠距離連続歩行と境界衝突を実装",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "src/core/registered-base-colliders.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "src/core/registered-base-colliders.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-037-S03"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "領域横断でactor座標維持、岩・柵で停止",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-037-S05",
+      "parentId": "NEWDEV-037",
+      "qualityIds": [
+        "NEWDEV-Q134"
+      ],
+      "group": "E",
+      "title": "実エリンドル複数領域をブラウザ走行",
+      "implementation": "実エリンドル複数領域をブラウザ走行",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-037-S04",
+        "NEWDEV-026-S06",
+        "NEWDEV-035-S06"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "800区画の索引、複数境界を通り衝突成功",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-037-S06",
+      "parentId": "NEWDEV-037",
+      "qualityIds": [
+        "NEWDEV-Q134"
+      ],
+      "group": "E",
+      "title": "全域移動統合CI",
+      "implementation": "全域移動統合CI",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-037-S05"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/dev2-world-runtime.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "境界・描画・collision・メモリ回帰を記録",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-11-MATERIAL-PHYSICS-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-038-S01",
+      "parentId": "NEWDEV-038",
+      "qualityIds": [
+        "NEWDEV-Q136"
+      ],
+      "group": "H",
+      "title": "状態遷移イベントと実モーションの一覧照合",
+      "implementation": "状態遷移イベントと実モーションの一覧照合",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [
+        "NEWDEV-033-S06"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/event-dispatcher.test.mjs tests/registered-actor-audio.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "全状態にevent/program/action/motionのIDが揃う",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-07-EVENT-PROGRAM-STUDIO",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-14-MASTER-DATA-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-038-S02",
+      "parentId": "NEWDEV-038",
+      "qualityIds": [
+        "NEWDEV-Q136"
+      ],
+      "group": "H",
+      "title": "イベント経由のモーション遷移を統合",
+      "implementation": "イベント経由のモーション遷移を統合",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-038-S01"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/event-dispatcher.test.mjs tests/registered-actor-audio.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "物理側から直接GLB処理を呼ばない",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-07-EVENT-PROGRAM-STUDIO",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-14-MASTER-DATA-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-038-S03",
+      "parentId": "NEWDEV-038",
+      "qualityIds": [
+        "NEWDEV-Q137"
+      ],
+      "group": "H",
+      "title": "効果音発火条件とイベントの一覧照合",
+      "implementation": "効果音発火条件とイベントの一覧照合",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-038-S02"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/event-dispatcher.test.mjs tests/registered-actor-audio.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "音源IDと再生停止条件に欠損なし",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-07-EVENT-PROGRAM-STUDIO",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-14-MASTER-DATA-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-038-S04",
+      "parentId": "NEWDEV-038",
+      "qualityIds": [
+        "NEWDEV-Q137"
+      ],
+      "group": "H",
+      "title": "共通dispatcherから音源再生を統合",
+      "implementation": "共通dispatcherから音源再生を統合",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-038-S03",
+        "NEWDEV-021-S06",
+        "NEWDEV-030-S05"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/event-dispatcher.test.mjs tests/registered-actor-audio.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml"
+      ],
+      "acceptance": "遷移重複・無音・終了処理の回帰防止",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-07-EVENT-PROGRAM-STUDIO",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-14-MASTER-DATA-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-038-S05",
+      "parentId": "NEWDEV-038",
+      "qualityIds": [
+        "NEWDEV-Q136",
+        "NEWDEV-Q137"
+      ],
+      "group": "H",
+      "title": "落下・泳ぎ・攻撃を実GLB音源で回帰",
+      "implementation": "落下・泳ぎ・攻撃を実GLB音源で回帰",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-038-S04",
+        "NEWDEV-023-S06",
+        "NEWDEV-024-S06",
+        "NEWDEV-025-S06"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/event-dispatcher.test.mjs tests/registered-actor-audio.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "状態・clip・実再生イベントが同期",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-07-EVENT-PROGRAM-STUDIO",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-14-MASTER-DATA-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-038-S06",
+      "parentId": "NEWDEV-038",
+      "qualityIds": [
+        "NEWDEV-Q136",
+        "NEWDEV-Q137"
+      ],
+      "group": "H",
+      "title": "状態統合のCI証跡を保存",
+      "implementation": "状態統合のCI証跡を保存",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "writeLocks": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-038-S05"
+      ],
+      "command": "node --test tests/registered-actor-runtime.test.mjs tests/event-dispatcher.test.mjs tests/registered-actor-audio.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "実ブラウザ・全参照整合性成功",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-07-EVENT-PROGRAM-STUDIO",
+        "EX-09-ACTION-MASTER-STUDIO",
+        "EX-14-MASTER-DATA-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-043-S01",
+      "parentId": "NEWDEV-043",
+      "qualityIds": [
+        "NEWDEV-Q148"
+      ],
+      "group": "G",
+      "title": "同一シーンの計測条件を固定",
+      "implementation": "同一シーンの計測条件を固定",
+      "targetFiles": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/registered-gameplay-controls.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "端末、解像度、マップ位置、描画設定を記録",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-16-OPTIMIZATION-LOD-STUDIO",
+        "EX-13-QUALITY-TEST-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-043-S02",
+      "parentId": "NEWDEV-043",
+      "qualityIds": [
+        "NEWDEV-Q148"
+      ],
+      "group": "G",
+      "title": "三角形とdraw calls計測を収集",
+      "implementation": "三角形とdraw calls計測を収集",
+      "targetFiles": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "writeLocks": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-043-S01"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/registered-gameplay-controls.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "静止/歩行/攻撃で実renderer値を記録",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-16-OPTIMIZATION-LOD-STUDIO",
+        "EX-13-QUALITY-TEST-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-043-S03",
+      "parentId": "NEWDEV-043",
+      "qualityIds": [
+        "NEWDEV-Q148"
+      ],
+      "group": "G",
+      "title": "GLB・texture・geometryのメモリ計測",
+      "implementation": "GLB・texture・geometryのメモリ計測",
+      "targetFiles": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "writeLocks": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-043-S02"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/registered-gameplay-controls.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "ブラウザ推定値と計測方法を記録",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-16-OPTIMIZATION-LOD-STUDIO",
+        "EX-13-QUALITY-TEST-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-043-S04",
+      "parentId": "NEWDEV-043",
+      "qualityIds": [
+        "NEWDEV-Q148"
+      ],
+      "group": "G",
+      "title": "連続移動のフレーム時間とメモリ推移計測",
+      "implementation": "連続移動のフレーム時間とメモリ推移計測",
+      "targetFiles": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "writeLocks": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-043-S03",
+        "NEWDEV-031-S06",
+        "NEWDEV-037-S06"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/registered-gameplay-controls.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "一定時間走行でピークとリークを確認",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-16-OPTIMIZATION-LOD-STUDIO",
+        "EX-13-QUALITY-TEST-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-043-S05",
+      "parentId": "NEWDEV-043",
+      "qualityIds": [
+        "NEWDEV-Q148"
+      ],
+      "group": "G",
+      "title": "Pixel 8a実機測定を依頼・記録",
+      "implementation": "Pixel 8a実機測定を依頼・記録",
+      "targetFiles": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "writeLocks": [],
+      "dependsOn": [
+        "NEWDEV-043-S04"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/registered-gameplay-controls.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "実機ログ・画像が必須、エミュレータ代用禁止",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths",
+        "manualReview",
+        "artifactOrScreenshot"
+      ],
+      "manualRequired": true,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-16-OPTIMIZATION-LOD-STUDIO",
+        "EX-13-QUALITY-TEST-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-043-S06",
+      "parentId": "NEWDEV-043",
+      "qualityIds": [
+        "NEWDEV-Q148"
+      ],
+      "group": "G",
+      "title": "負荷品質ゲート判定",
+      "implementation": "負荷品質ゲート判定",
+      "targetFiles": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "writeLocks": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-043-S05"
+      ],
+      "command": "node --test tests/registered-dev2-scene.test.mjs tests/registered-gameplay-controls.test.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "既存許容基準と実機全指標合格、未確認はblocked",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-16-OPTIMIZATION-LOD-STUDIO",
+        "EX-13-QUALITY-TEST-STUDIO"
+      ]
+    },
+    {
+      "id": "NEWDEV-044-S01",
+      "parentId": "NEWDEV-044",
+      "qualityIds": [
+        "NEWDEV-Q149"
+      ],
+      "group": "I",
+      "title": "実GLB首接合の目視レビュー画像収集",
+      "implementation": "実GLB首接合の目視レビュー画像収集",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "design/character-management-registry.json",
+        "tests/p245-merged-structure.test.py",
+        "tests/p245-dev-viewer.e2e.mjs",
+        "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb"
+      ],
+      "writeLocks": [],
+      "dependsOn": [],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "正面側面背面と動作中を同一モデルで撮影",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-13-QUALITY-TEST-STUDIO",
+        "EX-23-RELEASE-MANAGEMENT",
+        "EX-08-CHARACTER-STUDIO",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-044-S02",
+      "parentId": "NEWDEV-044",
+      "qualityIds": [
+        "NEWDEV-Q149"
+      ],
+      "group": "I",
+      "title": "首の変形・材質・縫合部を目視判断",
+      "implementation": "首の変形・材質・縫合部を目視判断",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "design/character-management-registry.json",
+        "tests/p245-merged-structure.test.py",
+        "tests/p245-dev-viewer.e2e.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [
+        "NEWDEV-044-S01"
+      ],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "審査者が具体的に合否記録、数値だけで合格不可",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths",
+        "manualReview",
+        "artifactOrScreenshot"
+      ],
+      "manualRequired": true,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-13-QUALITY-TEST-STUDIO",
+        "EX-23-RELEASE-MANAGEMENT",
+        "EX-08-CHARACTER-STUDIO",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-044-S03",
+      "parentId": "NEWDEV-044",
+      "qualityIds": [
+        "NEWDEV-Q149"
+      ],
+      "group": "I",
+      "title": "既存全実モーションの目視チェック",
+      "implementation": "既存全実モーションの目視チェック",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "design/character-management-registry.json",
+        "tests/p245-merged-structure.test.py",
+        "tests/p245-dev-viewer.e2e.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [
+        "NEWDEV-044-S02"
+      ],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "待機歩行攻撃、落下、泳ぎ等で破綻なし",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths",
+        "manualReview",
+        "artifactOrScreenshot"
+      ],
+      "manualRequired": true,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-13-QUALITY-TEST-STUDIO",
+        "EX-23-RELEASE-MANAGEMENT",
+        "EX-08-CHARACTER-STUDIO",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-044-S04",
+      "parentId": "NEWDEV-044",
+      "qualityIds": [
+        "NEWDEV-Q149"
+      ],
+      "group": "I",
+      "title": "残り子工程と品質証跡の照合",
+      "implementation": "残り子工程と品質証跡の照合",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "design/character-management-registry.json",
+        "tests/p245-merged-structure.test.py",
+        "tests/p245-dev-viewer.e2e.mjs"
+      ],
+      "writeLocks": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "design/character-management-registry.json",
+        "tests/p245-merged-structure.test.py",
+        "tests/p245-dev-viewer.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-044-S03",
+        "NEWDEV-005-S06",
+        "NEWDEV-013-S06",
+        "NEWDEV-017-S06",
+        "NEWDEV-020-S06",
+        "NEWDEV-021-S06",
+        "NEWDEV-022-S06",
+        "NEWDEV-023-S06",
+        "NEWDEV-024-S06",
+        "NEWDEV-025-S06",
+        "NEWDEV-026-S06",
+        "NEWDEV-029-S06",
+        "NEWDEV-030-S06",
+        "NEWDEV-031-S06",
+        "NEWDEV-033-S06",
+        "NEWDEV-035-S06",
+        "NEWDEV-037-S06",
+        "NEWDEV-038-S06",
+        "NEWDEV-043-S06"
+      ],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml"
+      ],
+      "acceptance": "150項目に実装/受入/テスト/設計/実CI証跡",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-13-QUALITY-TEST-STUDIO",
+        "EX-23-RELEASE-MANAGEMENT",
+        "EX-08-CHARACTER-STUDIO",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-044-S05",
+      "parentId": "NEWDEV-044",
+      "qualityIds": [
+        "NEWDEV-Q149"
+      ],
+      "group": "I",
+      "title": "最終統合CIを対象SHAで確認",
+      "implementation": "最終統合CIを対象SHAで確認",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "design/character-management-registry.json",
+        "tests/p245-merged-structure.test.py",
+        "tests/p245-dev-viewer.e2e.mjs"
+      ],
+      "writeLocks": [],
+      "dependsOn": [
+        "NEWDEV-044-S04"
+      ],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml",
+        "walk3d-browser-tests.yml",
+        "walk3d-test-build.yml"
+      ],
+      "acceptance": "関連全Actions成功、保護対象変更なし",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-13-QUALITY-TEST-STUDIO",
+        "EX-23-RELEASE-MANAGEMENT",
+        "EX-08-CHARACTER-STUDIO",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-044-S06",
+      "parentId": "NEWDEV-044",
+      "qualityIds": [
+        "NEWDEV-Q149"
+      ],
+      "group": "I",
+      "title": "品質ゲート承認記録と開発用成果物固定",
+      "implementation": "品質ゲート承認記録と開発用成果物固定",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "design/character-management-registry.json",
+        "tests/p245-merged-structure.test.py",
+        "tests/p245-dev-viewer.e2e.mjs"
+      ],
+      "writeLocks": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "design/character-management-registry.json",
+        "tests/p245-merged-structure.test.py",
+        "tests/p245-dev-viewer.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-044-S05"
+      ],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml",
+        "walk3d-browser-tests.yml",
+        "walk3d-test-build.yml"
+      ],
+      "acceptance": "目視・実機合格の証拠と開発artifact SHA保存",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-13-QUALITY-TEST-STUDIO",
+        "EX-23-RELEASE-MANAGEMENT",
+        "EX-08-CHARACTER-STUDIO",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-045-S01",
+      "parentId": "NEWDEV-045",
+      "qualityIds": [
+        "NEWDEV-Q150"
+      ],
+      "group": "I",
+      "title": "開発専用公開方式と対象SHAを確認",
+      "implementation": "開発専用公開方式と対象SHAを確認",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "mock30/README.md",
+        "design/internal/new-dev-batch-ledger.json"
+      ],
+      "writeLocks": [],
+      "dependsOn": [
+        "NEWDEV-044-S06"
+      ],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "本番/旧DEVへの公開経路を使わない、品質ゲート合格",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-13-QUALITY-TEST-STUDIO",
+        "EX-23-RELEASE-MANAGEMENT",
+        "EX-08-CHARACTER-STUDIO",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-045-S02",
+      "parentId": "NEWDEV-045",
+      "qualityIds": [
+        "NEWDEV-Q150"
+      ],
+      "group": "I",
+      "title": "開発用パッケージと全実データ照合",
+      "implementation": "開発用パッケージと全実データ照合",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "mock30/README.md",
+        "design/internal/new-dev-batch-ledger.json",
+        "data/migration/dev2-character-audio/p245-merged-build-report.json"
+      ],
+      "writeLocks": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "mock30/README.md",
+        "design/internal/new-dev-batch-ledger.json",
+        "data/migration/dev2-character-audio/p245-merged-build-report.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-045-S01"
+      ],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "永続モデル、2D、音源、登録masterのSHA一致",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-13-QUALITY-TEST-STUDIO",
+        "EX-23-RELEASE-MANAGEMENT",
+        "EX-08-CHARACTER-STUDIO",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-045-S03",
+      "parentId": "NEWDEV-045",
+      "qualityIds": [
+        "NEWDEV-Q150"
+      ],
+      "group": "I",
+      "title": "開発環境だけ更新",
+      "implementation": "開発環境だけ更新",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "mock30/README.md",
+        "design/internal/new-dev-batch-ledger.json"
+      ],
+      "writeLocks": [],
+      "dependsOn": [
+        "NEWDEV-045-S02"
+      ],
+      "command": "git rev-parse HEAD && git status --short",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "承認済み開発先のみ、実データ読み込み",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths",
+        "manualReview",
+        "artifactOrScreenshot"
+      ],
+      "manualRequired": true,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-13-QUALITY-TEST-STUDIO",
+        "EX-23-RELEASE-MANAGEMENT",
+        "EX-08-CHARACTER-STUDIO",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-045-S04",
+      "parentId": "NEWDEV-045",
+      "qualityIds": [
+        "NEWDEV-Q150"
+      ],
+      "group": "I",
+      "title": "開発キャラクター管理の実URLで確認",
+      "implementation": "開発キャラクター管理の実URLで確認",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "mock30/README.md",
+        "design/internal/new-dev-batch-ledger.json"
+      ],
+      "writeLocks": [],
+      "dependsOn": [
+        "NEWDEV-045-S03"
+      ],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "CHAR-P245-DOCKED-DEV一覧・詳細・実GLB表示",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths",
+        "manualReview",
+        "artifactOrScreenshot"
+      ],
+      "manualRequired": true,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-13-QUALITY-TEST-STUDIO",
+        "EX-23-RELEASE-MANAGEMENT",
+        "EX-08-CHARACTER-STUDIO",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-045-S05",
+      "parentId": "NEWDEV-045",
+      "qualityIds": [
+        "NEWDEV-Q150"
+      ],
+      "group": "I",
+      "title": "開発エリンドル3Dの実URLで操作確認",
+      "implementation": "開発エリンドル3Dの実URLで操作確認",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "mock30/README.md",
+        "design/internal/new-dev-batch-ledger.json"
+      ],
+      "writeLocks": [],
+      "dependsOn": [
+        "NEWDEV-045-S04"
+      ],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "保存2Dから実3D、操作・音・衝突が実際に動く",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths",
+        "manualReview",
+        "artifactOrScreenshot"
+      ],
+      "manualRequired": true,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-13-QUALITY-TEST-STUDIO",
+        "EX-23-RELEASE-MANAGEMENT",
+        "EX-08-CHARACTER-STUDIO",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "NEWDEV-045-S06",
+      "parentId": "NEWDEV-045",
+      "qualityIds": [
+        "NEWDEV-Q150"
+      ],
+      "group": "I",
+      "title": "最終公開記録と親子台帳確定",
+      "implementation": "最終公開記録と親子台帳確定",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "mock30/README.md",
+        "design/internal/new-dev-batch-ledger.json"
+      ],
+      "writeLocks": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "mock30/README.md",
+        "design/internal/new-dev-batch-ledger.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-045-S05"
+      ],
+      "command": "node scripts/validate-internal-inventory.mjs",
+      "commandPurpose": "変更後の検証コマンド（実装はtitle/acceptanceに従う）",
+      "workflows": [
+        "data-driven-core-tests.yml",
+        "p245-dev-viewer.yml",
+        "mock30-browser.yml"
+      ],
+      "acceptance": "開発URL/対象SHA/CI ID、45/45・150/150、非本番を証明",
+      "evidenceRequired": [
+        "implementationCommit",
+        "changedFiles",
+        "acceptanceResult",
+        "testResult",
+        "ciRunId",
+        "ciCommit",
+        "designPaths"
+      ],
+      "manualRequired": false,
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-13-QUALITY-TEST-STUDIO",
+        "EX-23-RELEASE-MANAGEMENT",
+        "EX-08-CHARACTER-STUDIO",
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    }
+  ],
+  "targetCatalog": {
+    "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "9851fe46d99ddb2490bc3ea7dd4218ee654adc9a",
+      "kind": "blob"
+    },
+    "assets/migration/dev2-character-audio/effects/": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "37c4e0d3d4447a1863d17bfb1b0a1b4ff700ba1c",
+      "kind": "tree"
+    },
+    "data/migration/dev2-character-audio/p245-merged-build-report.json": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "d3769eb47c59076d4c758dfb5051be662408de1c",
+      "kind": "blob"
+    },
+    "design/character-management-registry.json": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "8455ed837c4cfc3d9d29c2caa9b049d9c7ece3f9",
+      "kind": "blob"
+    },
+    "design/dev2-world-runtime-profile.json": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "6a6561ee9fdd05335901cf7acf51574104b96500",
+      "kind": "blob"
+    },
+    "design/event-program-bindings.json": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "56c30195eb996905b6a1390c2cb5dc3b24e3c7f2",
+      "kind": "blob"
+    },
+    "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "33f22ff335fbf9a7055f3b66df4243d630366feb",
+      "kind": "blob"
+    },
+    "design/internal/dev2-migration-candidates.json": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "9a1906fe3fe918697d0a6c0512b1e716b5bae836",
+      "kind": "blob"
+    },
+    "design/internal/eryndor-l1-character-bgm-source-manifest.json": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "d8ec2d59e42055f190af215fc63c7f07a8b3c444",
+      "kind": "blob"
+    },
+    "design/internal/new-dev-batch-ledger.json": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "ec5bd70b317127224f33c2a6710855139b87c4cc",
+      "kind": "blob"
+    },
+    "design/mobile-usability-audit.json": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "22ae240651d3ff4dabe5a16e34fd0b2bc7dd3866",
+      "kind": "blob"
+    },
+    "design/p245-dev-viewer-character.json": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "f7898942ac1889080fe233f62ee07b58a4bc3bf7",
+      "kind": "blob"
+    },
+    "design/registered-actor-audio.json": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "10137a923d459b83c9544f472de2b393f69f2806",
+      "kind": "blob"
+    },
+    "design/registered-actor-runtime.json": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "8e24e5383846b9aeb0b6d4e56f73e0121b5e93c6",
+      "kind": "blob"
+    },
+    "design/ui-atomic-masters.json": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "d514715fca8f026f55436ab879700e86f9dd2fe2",
+      "kind": "blob"
+    },
+    "mock30/README.md": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "f2a616b1c4b9cf54a1404faa8d1794d08b4424b6",
+      "kind": "blob"
+    },
+    "mock30/runtime.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "f728f9329b2f0271c14c14c2b803f1268b329572",
+      "kind": "blob"
+    },
+    "scripts/build-dev2-collider-cache.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "53033e7a8faf35f423a3209991c35cb717f4c511",
+      "kind": "blob"
+    },
+    "scripts/import-dev2-delta.mjs": {
+      "status": "planned-new"
+    },
+    "scripts/sync-dev-inventory.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "f9a3762e5992c3a02740857c4155852bb116be48",
+      "kind": "blob"
+    },
+    "src/core/dev2-environment-runtime.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "482eb78a413fcb465a233f39195dcf80029b2cde",
+      "kind": "blob"
+    },
+    "src/core/dev2-physics/swim-face-clearance.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "b1f41a54c333298f44f69cf09765f42e1f1cecc2",
+      "kind": "blob"
+    },
+    "src/core/dev2-physics/terrain-capsule-physics.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "9c05bc2c25799ad758ac1f24f755eac4c9771078",
+      "kind": "blob"
+    },
+    "src/core/dev2-physics/terrain-dive.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "0bf37191d779e68ecd4c2268feda54fc0ba5975a",
+      "kind": "blob"
+    },
+    "src/core/dev2-physics/terrain-swim-transition.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "e67b26f8b5d44fd42b9c67ffc5f4332bcf18b744",
+      "kind": "blob"
+    },
+    "src/core/dev2-physics/water-vitals.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "ee6c6ebfe7757bfc238c771cd5fdae0698d14232",
+      "kind": "blob"
+    },
+    "src/core/dev2-registered-catalog.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "7136293019e6f971188303646f0dde3b9744103f",
+      "kind": "blob"
+    },
+    "src/core/event-dispatcher.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "a23574307a20f194c32b7ec6f49f59e15ed8b893",
+      "kind": "blob"
+    },
+    "src/core/load-dev2-registered-catalog.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "3a1a6b685a88034a1b7d524d4e0de08af8420fdf",
+      "kind": "blob"
+    },
+    "src/core/registered-actor-audio.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "eff1d8bc125af791f091c20023fb8d2aa74f8b08",
+      "kind": "blob"
+    },
+    "src/core/registered-actor-runtime.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "868b9df59018955a9d087fd5d80b6ef35ee3e41e",
+      "kind": "blob"
+    },
+    "src/core/registered-base-colliders.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "7532b0984528b53dc487d7518edc23f1c2cc3cd5",
+      "kind": "blob"
+    },
+    "src/core/registered-dev2-scene-plan.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "2e893f431beaa78b223b4108cd752815d11169de",
+      "kind": "blob"
+    },
+    "src/core/registry-crud.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "69d28ffbd2699b8b2fad46fa75a362f9b71a7b05",
+      "kind": "blob"
+    },
+    "src/core/registry-store.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "4385938cf2b25c1c2ea5439975f902e85bfce467",
+      "kind": "blob"
+    },
+    "src/core/stage-store.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "23dc386c161b76d9287f565e329fc97fc7916e69",
+      "kind": "blob"
+    },
+    "src/core/test-continent-bgm.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "7e19ff226ac2ceada5bf93715d2d1491c92cf52a",
+      "kind": "blob"
+    },
+    "src/ui/atomic-gameplay-overlay.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "f726cb7b9183bd77ceddc18744b8af32e6223318",
+      "kind": "blob"
+    },
+    "src/ui/browser-registry-store.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "06419bff306620faa4e393fb6e4772060308db92",
+      "kind": "blob"
+    },
+    "src/ui/registered-gameplay-controls.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "326ae27503d11ac99ea49851e231e6303751238e",
+      "kind": "blob"
+    },
+    "src/viewer/dev2-environment-three.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "87567b52d9f85af735f55b832f500a397f5e8e40",
+      "kind": "blob"
+    },
+    "src/viewer/registered-dev2-three.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "d06e60f5a6356d63e9f4ba097340b5ac70fcdc7b",
+      "kind": "blob"
+    },
+    "src/viewer/registered-gameplay-runtime.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "ddceffd38e8d26e53f67744da17591cb1e715539",
+      "kind": "blob"
+    },
+    "src/viewer/registered-walk-character.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "453c8a91e818b1229cba74dafa3d478166b0fded",
+      "kind": "blob"
+    },
+    "tests/atomic-gameplay-overlay.test.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "7944c95b8b8be5c3a6dc372f866a457bb04eb0b7",
+      "kind": "blob"
+    },
+    "tests/dev2-delta-import.test.mjs": {
+      "status": "planned-new"
+    },
+    "tests/dev2-world-runtime.test.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "d4002ff5652490a2f68b65fe560856a51d4af361",
+      "kind": "blob"
+    },
+    "tests/mock30-browser.e2e.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "4d2fad93ff50bac4222ebbbe7035cd4302d5380f",
+      "kind": "blob"
+    },
+    "tests/mock30-runtime.test.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "1b1a853cc7ee695ea0942d05e93f5b5088827b99",
+      "kind": "blob"
+    },
+    "tests/p245-dev-viewer.e2e.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "a35162255b210763fa028cc5e4fea2b23b0a2cbf",
+      "kind": "blob"
+    },
+    "tests/p245-merged-structure.test.py": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "1da86e0c5342a8712dfe6b6ed209f4aeb5559a30",
+      "kind": "blob"
+    },
+    "tests/registered-actor-audio.test.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "521b88be7f6ae8de68d9a210501d6c2ca6de4909",
+      "kind": "blob"
+    },
+    "tests/registered-actor-runtime.test.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "e69f63ce058afc9f49bb12a5590d230cef52b381",
+      "kind": "blob"
+    },
+    "tests/registered-dev2-scene.test.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "6eb331ae0a21bc6894010e58b084e506fb126350",
+      "kind": "blob"
+    },
+    "tests/registered-gameplay-browser.e2e.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "a98c79c272afae3ba19623039283afdbdf0a8a58",
+      "kind": "blob"
+    },
+    "tests/registered-walk-character.test.mjs": {
+      "status": "existing",
+      "baselineBlobOrTreeSha": "6ea6c8638a338e4583104c5cee76ec29efb88687",
+      "kind": "blob"
+    }
+  }
+}
