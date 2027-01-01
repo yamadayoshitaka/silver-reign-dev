@@ -267,3 +267,24 @@ test('shoreline exit clears immersion and prevents drowning after prolonged dry 
  assert.equal(s.air,30);
  assert.equal(sounds.filter(([id])=>id==='ACT-NEWDEV-EXITWATER').length,1);
 });
+
+test('swim/tread/dive select exact registered motion IDs while preserving water speed',async()=>{
+ const {actor,played}=create({collider:field(-5),waterAt:()=>0});
+ let s=await frame(actor);
+ assert.equal(s.swimming,true);
+ assert.equal(s.clipName,'swim_tread');
+ const tread=played.at(-1);assert.equal(tread[1].motionId,master.actions.find(a=>a.role==='tread').requestedMotionId);
+ const x0=s.x;
+ s=await frame(actor,{x:1});
+ assert.equal(s.clipName,'swim');
+ assert.equal(played.at(-1)[1].motionId,master.actions.find(a=>a.role==='swim').requestedMotionId);
+ assert.ok(Math.abs(s.x-x0-master.movement.waterMps*.1)<1e-8);
+ s=await frame(actor,{dive:true});
+ assert.equal(s.clipName,'dive');
+ assert.equal(played.at(-1)[1].motionId,master.actions.find(a=>a.role==='dive').requestedMotionId);
+ const noFallback=create({collider:field(-5),waterAt:()=>0,hasMotion:clip=>clip!=='swim_tread'});
+ const missing=await frame(noFallback.actor);
+ assert.equal(missing.motionMissing,master.actions.find(a=>a.role==='tread').requestedMotionId);
+ assert.equal(missing.clipName,null);
+ assert.equal(noFallback.played.some(([clip])=>clip==='idle'),false);
+});
