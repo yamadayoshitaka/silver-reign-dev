@@ -1,5 +1,5 @@
 import {sampleTerrainHeight} from '../core/terrain-layer1.mjs';
-import {generateDetailInstances,createRegisteredDetailStream,prefetchRegisteredSceneRegion,validateRegisteredDetailOwnership,partitionRegisteredRailLods,validateRegisteredRailLodBounds} from '../core/registered-dev2-scene-plan.mjs';
+import {generateDetailInstances,createRegisteredDetailStream,prefetchRegisteredSceneRegion,validateRegisteredDetailOwnership,partitionRegisteredRailLods,validateRegisteredRailLodBounds,releaseRegisteredDetailRegion} from '../core/registered-dev2-scene-plan.mjs';
 import {generateRegisteredRailInstances,buildRegisteredBaseColliders} from '../core/registered-base-colliders.mjs';
 import {mountDev2Environment} from './dev2-environment-three.mjs';
 import {mountRegisteredGameplay} from './registered-gameplay-runtime.mjs';
@@ -126,7 +126,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
   const release=x=>{if(x&&typeof x.dispose==='function'&&!released.has(x)){released.add(x);x.dispose()}};
   const releaseMaterial=m=>{for(const a of [].concat(m??[])){for(const t of Object.values(a))if(t?.isTexture)release(t);release(a)}};
   const releasePieces=parts=>{for(const p of parts){release(p.geometry);releaseMaterial(p.material)}};
-  const releaseRegion=region=>{region.group.removeFromParent();region.railLodBatches=[];for(const m of [...region.group.children]){m.removeFromParent();m.dispose()}};
+  const releaseRegion=region=>releaseRegisteredDetailRegion(region);
   // Every level owns its instance buffers only. Cached actual GLB geometry/material
   // is shared across region transitions. Repartition only when membership changes.
   function prepareRailLodBatch(group,rows,levels){
