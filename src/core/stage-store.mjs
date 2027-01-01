@@ -50,5 +50,9 @@ export async function prefetchSavedStageRegion(path,masters,{x,z,radius=1,expect
  const scene=derive3D(saved,masters);
  const inRange=p=>Number.isFinite(p?.x)&&Number.isFinite(p?.z)&&Math.abs(p.x-x)<=radius&&Math.abs(p.z-z)<=radius;
  const terrain=scene.terrain??scene.cells??[];
- return {stageId:saved.stageId,sourceRevision:saved.revision,focus:{x,z,radius},cells:terrain.filter(inRange),objects:scene.objects?.filter(o=>inRange(o.transform))??[],derivationJobs:stageDerivationJobs(saved)};
+ const cells=terrain.filter(inRange);
+ const objects=(scene.objects??[]).filter(o=>inRange(o.transform));
+ // Refuse a movement prefetch that cannot provide any registered collision surface.
+ if(!cells.length)throw Error('No saved terrain in prefetch region');
+ return {stageId:saved.stageId,sourceRevision:saved.revision,focus:{x,z,radius},cells,objects,derivationJobs:stageDerivationJobs(saved)};
 }
