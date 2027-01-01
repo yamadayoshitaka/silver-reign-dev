@@ -48,14 +48,17 @@ function penetration(c,x,z,footY,radius,height){
 /** Base-indexed solids plus independent component IDs; supports selective component removal. */
 export function createRegisteredColliderIndex({revisionId,cells,policy,terrain}){
  require(nonempty(revisionId)&&Array.isArray(cells)&&finite(policy?.cellSizeMeters)&&policy.cellSizeMeters>0&&finite(policy.maxSubstepMeters)&&policy.maxSubstepMeters>0&&finite(policy.maxSweepMeters)&&policy.maxSweepMeters>0,'invalid scene policy');
+ require(new Set(cells.map(c=>c.instanceId)).size===cells.length&&cells.every(c=>nonempty(c.instanceId)&&nonempty(c.baseId)),'duplicate or invalid base');
  const byBase=new Map(cells.map(c=>[c.instanceId,new Set()])),baseMasters=new Map(cells.map(c=>[c.instanceId,c.baseId])),rows=new Map(),grid=new Map(),coverage=new Map();
  const size=policy.cellSizeMeters;
  function register(row){
   require(row&&['baseId','baseInstanceId','placementId','masterId','componentId','materialId'].every(k=>nonempty(row[k]))&&baseMasters.get(row.baseInstanceId)===row.baseId&&(Number.isSafeInteger(row.childIndex)||nonempty(row.childIndex))&&[row.x,row.z,row.minY,row.maxY].every(finite)&&row.maxY>row.minY&&['cylinder','box'].includes(row.shape),'invalid component/owner');
   require(row.shape==='cylinder'?finite(row.radius)&&row.radius>0:[row.halfX,row.halfZ,row.yaw].every(finite)&&row.halfX>0&&row.halfZ>0,'invalid collider dimensions');
+  require(nonempty(row.sourceMaterialId??row.materialId),'missing source material');
   const id=JSON.stringify([row.baseInstanceId,row.placementId,row.masterId,row.childIndex,row.componentId]);
   require(!rows.has(id),'duplicate collider '+id);
   const reach=horizontalRadius(row);require(finite(reach)&&reach>0&&reach<=100,'collider bounds too large');
+  require(Math.abs(row.x)<=1e9&&Math.abs(row.z)<=1e9,'collider position out of bounds');
   const item=Object.freeze({...row,id}),keys=[];
   for(let a=Math.floor((row.x-reach)/size);a<=Math.floor((row.x+reach)/size);a++)
    for(let b=Math.floor((row.z-reach)/size);b<=Math.floor((row.z+reach)/size);b++){
@@ -93,6 +96,7 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
  function replacePlacement(baseInstanceId,placementId,replacements){
   require(nonempty(baseInstanceId)&&nonempty(placementId)&&Array.isArray(replacements),'invalid placement replacement');
   const previous=forPlacement(baseInstanceId,placementId);
+  require(replacements.every(r=>r&&r.baseInstanceId===baseInstanceId&&r.placementId===placementId),'replacement owner mismatch');
   const inserted=[];
   try{
    for(const row of replacements){
@@ -104,6 +108,7 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
   return inserted;
  }
  function nearby(x,z,radius){
+  require([x,z,radius].every(finite)&&radius>=0&&radius<=policy.maxSweepMeters,'invalid nearby query');
   const ids=new Set();
   for(let a=Math.floor((x-radius)/size);a<=Math.floor((x+radius)/size);a++)
    for(let b=Math.floor((z-radius)/size);b<=Math.floor((z+radius)/size);b++)
@@ -114,6 +119,7 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
   const {radius,height}=actor,endY=to.footY??from.footY;require([from.x,from.z,from.footY,to.x,to.z,endY,radius,height].every(finite)&&radius>0&&height>=2*radius,'invalid sweep');
   const dx=to.x-from.x,dz=to.z-from.z,length=Math.hypot(dx,dz);
   require(length<=policy.maxSweepMeters,'movement too long');
+  require(Math.abs(from.x)<=1e9&&Math.abs(from.z)<=1e9&&Math.abs(to.x)<=1e9&&Math.abs(to.z)<=1e9,'movement outside supported world');
   const n=Math.max(1,Math.ceil(length/Math.min(policy.maxSubstepMeters,radius/2))),sx=dx/n,sz=dz/n;
   let x=from.x,z=from.z,y=from.footY;const hits=new Set();
   const canMove=(xx,zz,yy)=>{
@@ -127,19 +133,21 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
   for(let j=0;j<n;j++){const yy=from.footY+(endY-from.footY)*(j+1)/n;if(!canMove(x+sx,z+sz,yy)){if(sx)canMove(x+sx,z,yy);if(sz)canMove(x,z+sz,yy)}}
   return {x,z,contacts:[...hits].map(id=>rows.get(id)),blocked:hits.size>0};
  }
- return {revisionId,terrain,register,removeComponent,removePlacement,clearBase,forPlacement,replacePlacement,sweep,list:()=>[...rows.values()],forBase:id=>[...(byBase.get(id)??[])].map(k=>rows.get(k))};
+ return {revisionId,terrain,register,removeComponent,removePlacement,clearBase,forPlacement,replacePlacement,sweep,list:()=>[...rows.values()],forBase:id=>[...(byBase.get(id)??[])].map(k=>rows.get(k)),nearby};
 }
 // Three.js Y rotation maps local (x,z) to (cos*x+sin*z, -sin*x+cos*z).
 function componentTransform(r,c,unit){
  const offset=c.centerOffsetXZ??[0,0],localYaw=c.localYawRad??0;
  require(Array.isArray(offset)&&offset.length===2&&offset.every(finite)&&finite(localYaw),'invalid component offset or yaw');
  const [x,z]=offset.map(v=>v*unit*r.scale),cos=Math.cos(r.rotation),sin=Math.sin(r.rotation);
+ require([x,z].every(finite),'component offset overflow');
  return {x:r.x+cos*x+sin*z,z:r.z-sin*x+cos*z,yaw:r.rotation+localYaw};
 }
 /** Build from shared rendered instances. Material IDs are checked against registered master IDs. */
 export function buildRegisteredBaseColliders({plan,detail,rails,policy,materialIds,railBoundsByPath}){
+ require(plan&&detail?.entries instanceof Map&&rails instanceof Map&&materialIds instanceof Set&&railBoundsByPath instanceof Map,'invalid registered collider inputs');
  const index=createRegisteredColliderIndex({revisionId:plan.revisionId,cells:plan.cells,policy,terrain:plan.collider});
- const resolveMaterial=id=>{const mapped=policy.materialAliases?.[id]??id;require(materialIds.has(mapped),'unregistered material '+id);return mapped};
+ const resolveMaterial=id=>{require(nonempty(id),'missing component material');const mapped=policy.materialAliases?.[id]??id;require(materialIds.has(mapped),'unregistered material '+id);return mapped};
  const add=(row,component,shape)=>index.register({baseId:row.baseId,baseInstanceId:row.baseInstanceId,placementId:row.placementId,masterId:row.masterId,childIndex:row.childIndex,componentId:component.componentId,sourceMaterialId:component.materialId,materialId:resolveMaterial(component.materialId),...shape});
  for(const {recipe,instances} of detail.entries.values())for(const r of instances){
   const components=recipe.collisionComponents;
@@ -180,6 +188,7 @@ export function buildRegisteredBaseColliders({plan,detail,rails,policy,materialI
   const bounds=railBoundsByPath.get(path);
   require(bounds&&[bounds.spanX,bounds.spanY,bounds.spanZ].every(v=>finite(v)&&v>0),'missing measured rail bounds');
   for(const r of rows){
+   require(finite(r.pitch)&&r.pitch>0,'invalid rail pitch');
    const s=r.pitch/bounds.spanX;
    const components=r.definition.collisionComponents,post=components?.find(c=>c.shape==='registered_guardrail_post_radius'),bar=components?.find(c=>c.shape==='registered_guardrail_crossbar_radius');
    require(post&&bar,'registered rail components missing');

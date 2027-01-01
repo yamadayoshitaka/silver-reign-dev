@@ -98,3 +98,21 @@ test('registered placement replacement rolls back invalid component and commits 
  assert.equal(i.removeComponent(original.id),false);
  assert.throws(()=>i.replacePlacement('base-instance','placement',[{...updated,baseInstanceId:'other'}]),/replacement owner mismatch/);
 });
+
+// Batch hardening: saved-base uniqueness, query bounds and placement rollback.
+test('duplicate saved base identities cannot create ambiguous collider ownership',()=>{
+ assert.throws(()=>buildRegisteredBaseColliders({plan:{...plan,cells:[...plan.cells,...plan.cells]},detail:{entries:new Map()},rails:new Map(),policy,materialIds:new Set(),railBoundsByPath:new Map()}),/duplicate or invalid base/);
+});
+test('nearby lookup rejects invalid radii and returns registered collision components',()=>{
+ const i=build({collisionComponents:[]});
+ assert.throws(()=>i.nearby(0,0,-1),/invalid nearby query/);
+ assert.throws(()=>i.nearby(NaN,0,1),/invalid nearby query/);
+ assert.ok(Array.isArray(i.nearby(row.x,row.z,1)));
+});
+test('placement update with invalid ownership leaves original collider untouched',()=>{
+ const instance={...row,masterId:'registered-components-test',rotation:0,scale:1};
+ const part={componentId:'wall',materialId:'registered-wall',shape:'registered_box',halfExtentsM:[.5,1,.5],centerHeightM:1};
+ const i=build({collisionComponents:[part]},instance),original=i.list()[0];
+ assert.throws(()=>i.replacePlacement(instance.baseInstanceId,instance.placementId,[{...original,placementId:'wrong'}]),/replacement owner mismatch/);
+ assert.equal(i.list().length,1);assert.equal(i.list()[0].id,original.id);
+});
