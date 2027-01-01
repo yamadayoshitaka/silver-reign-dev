@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 1,
+  "completedChildren": 2,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -554,8 +554,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "2b2870b117ed5eb8a54be5610de7cf3a85ca9be6",
+          "changedFiles": [
+            "src/ui/atomic-gameplay-overlay.mjs",
+            "src/ui/registered-gameplay-controls.mjs",
+            "design/ui-atomic-masters.json",
+            "tests/atomic-gameplay-overlay.test.mjs",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53119175206,
+          "ciCommit": "1fe9c4a7dfb5f0e53a5dfc867fa1c39a0610bb25",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/ui-atomic-masters.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "CSS safe-area clamps preserve left/right/bottom anchors across orientation; atomic master diameter remains 112/76px; core and Android package CI successful."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-06-UI-MANAGEMENT-STUDIO",
