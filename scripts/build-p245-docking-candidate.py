@@ -155,8 +155,16 @@ def build(out):
     m=eye()
     for k in range(3):m[k][k]=scale;m[k][3]=offset[k]
     hbound=bounds(head,one(head,profile['sourceSkinNode']),hw)
-    cut=point(m,hbound[0])[1]+profile['neckOverlapMeters']
-    triangles=trim_neck(body,bb,oldhead,bw,cut)
+    # The old implementation kept the R53 neck up to the P245 face's lower bound,
+    # leaving two unrelated neck surfaces and a visibly floating P245 bust.
+    # Remove the R53 head/neck mesh entirely. The armor collar is independent.
+    # A genuinely continuous graft requires a separately validated seam mesh,
+    # rather than pretending that rigid parenting welds the vertices.
+    body['nodes'][oldhead].pop('mesh',None)
+    body['nodes'][oldhead].pop('skin',None)
+    body['nodes'][oldhead].pop('weights',None)
+    cut=None
+    triangles=0
     hidden=[];hidden_indices=set()
     for i,n in enumerate(body['nodes']):
         if n.get('mesh') is not None and n.get('name','').startswith(profile['oldFacePrefix']) and i!=oldhead:
@@ -181,7 +189,7 @@ def build(out):
     assert len(body['animations'])==len(bodyClips)+headClips
     out.mkdir(parents=True,exist_ok=True);file=out/'P245_DOCKED_CANDIDATE.glb'
     sha,size=serialize(body,bb,file)
-    report={'status':'unapproved-docking-candidate','formalPlacementAllowed':False,'file':file.name,'sha256':sha,'bytes':size,'bodyClips':bodyClips,'faceClips':headClips,'removedObsoleteR53FaceWeightChannels':removed_face_tracks,'retainedNeckTriangles':triangles,'headJointIndex':joint,'headJointName':body['nodes'][joint]['name'],'scale':scale,'translation':offset,'neckCutoffWorldY':cut,'hiddenOldFaceMeshes':hidden,'headAttachmentMode':'rigid bone parent, original facial morph targets','limitations':['Neck seam requires visual inspection; head retains rigid bone parenting rather than blended neck weights.','Pixel 8a performance, texture memory and locomotion visual acceptance not performed.','This artifact is not registered as a playable character and not for publication.']}
+    report={'status':'unapproved-docking-candidate','formalPlacementAllowed':False,'file':file.name,'sha256':sha,'bytes':size,'bodyClips':bodyClips,'faceClips':headClips,'removedObsoleteR53FaceWeightChannels':removed_face_tracks,'retainedNeckTriangles':triangles,'oldBodyNeckRemoved':True,'seamWelded':False,'headJointIndex':joint,'headJointName':body['nodes'][joint]['name'],'scale':scale,'translation':offset,'neckCutoffWorldY':cut,'hiddenOldFaceMeshes':hidden,'headAttachmentMode':'rigid bone parent, original facial morph targets','limitations':['Body neck is removed, but head/body seam is NOT welded; visual inspection and a skinned transition mesh are required before registration as a finished character.','Pixel 8a performance, texture memory and locomotion visual acceptance not performed.','This artifact is not registered as a playable character and not for publication.']}
     (out/'candidate-report.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report))
 if __name__=='__main__':
