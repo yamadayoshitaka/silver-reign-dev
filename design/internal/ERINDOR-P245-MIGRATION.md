@@ -1,0 +1,24 @@
+# Erindor / P245 migration — 2027-01-01
+
+Development branch only, no production or site publication. The 30 approved screen roster, component masters, transitions, program IDs and schemas are not changed.
+
+- Source commit DEV2: 8b5e61d4a1d666e6760ead6352ba95ca0b3680f3. The four archived files in data/migration/dev2-erindor match the corresponding source Git blobs.
+- Source object registry: data/migration/dev2-erindor/source/object-registry.json (byte-preserved). object-audit.json records source tree metadata for all 35 entries, including unplaced entries. Zero approved; unresolved path references remain candidates. This is a metadata audit, not visual, binary or license acceptance.
+- src/core/erindor-candidate-catalog.mjs projects source IDs into the existing test-only mock registry. New L1 base references the existing new runtime base master. 800 L1, 800 L2, 3019 L3 = 4619 display records; forest 3010; 105 roads and 86 junctions retained separately; 35 story points/13 routes retained in original coordinates. Grid positions are sector indices only and must not be consumed as world-meter transforms. Full UV regions, seeds, source shared vertex grid and exact road geometry remain in the archived source. No provisional source asset is formally placed.
+- Mock default reads the real candidate data in reference-only mode. Synthetic fixtures remain isolated via ?data=fixture (existing test storage). No edits to canonical geography, no automatic admission, no 2D editor → real 3D claim; independent existing L1 walk preview remains separately accessible. Existing approved UI layout maintained; the 40x20 grid scrolls within the existing preview region.
+- BGM_FIELD maps to ERINDOR_CONTINENT, and the three source BGM asset paths/hashes are registered as candidate/test metadata only. Existing test continent BGM adapter unchanged.
+- P245: assets/migration/dev2-character-audio/commander-female_P245_ACTION_REVIEW.glb, 36,392,452 bytes, SHA 13e3cd3b1ee2a1785ff9c888a0266d4a646bfb37, source manifest identifies head-only, 26 meshes, 0 skins, 20 facial morph clips. R53 inspection body assets/migration/dev2-character-audio/dev2-inspection-body.glb, 23,987,968 bytes, SHA a7be1ba9c0f8f9f20e2a1d6bccb0d94206257520, separate rejected test body with 51 clips. Do not admit either as a playable P245. No docked model has been verified. Binary connector returned Transport closed for the large head GLB. Existing binary files are untouched.
+- Local test: tests/erindor-candidate-catalog.test.mjs; existing tests/dev2-erindor-import.test.mjs. Remote CI required for full binary audit and browser acceptance. No development preview redeployment before the user's quality gate.
+
+## Work ledger
+1. GitHub heads and prior CI verified (53096417983).
+2. Pinned geography and 35 registered object metadata audited; geometry source hashes match. Actual material quality, missing file resolution, rights and device checks pending.
+3. Head and body source paths identified; completed docking not verified.
+4. Candidate projection and source ID/reference validation implemented; actual runtime master admission pending.
+5. Existing L1 reconstruction tested; unchanged.
+6. L2/L3/road/forest source definitions projected, runtime rendering not admitted.
+7–8. P245 docking/rig/action/SE and formal registration pending; BGM metadata only.
+9. 30-screen mock source updated with read-only real geography/catalog; remote browser CI pending.
+10. Existing L1 numerical walk regression only; real edited 2D→3D and P245 walk pending.
+11–12. Local tests and internal ledger; remote CI pending.
+13. NOT published.

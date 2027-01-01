@@ -1,0 +1,1081 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "8b5e61d4a1d666e6760ead6352ba95ca0b3680f3",
+  "sourceRegistry": {
+    "path": "dev2/objects/registry.json",
+    "sha": "e7f48960e64d068eee5622e8a792a6cd7045be01"
+  },
+  "records": [
+    {
+      "oldId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "newId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.candidateModel",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/candidate.glb",
+          "blobSha": "df8ccb359031153dd09774210ddfe360d5a17c0d",
+          "bytes": 1429864,
+          "found": true
+        },
+        {
+          "field": "record.candidateMetadata",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/candidate.json",
+          "blobSha": "60bc681920e533416be87e0e04391865cd6fd49c",
+          "bytes": 821,
+          "found": true
+        },
+        {
+          "field": "record.reviewImages.near",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/near.png",
+          "blobSha": "12a2ba8b2c0d6ab54c1bcb9d605f5654e38755ea",
+          "bytes": 457424,
+          "found": true
+        },
+        {
+          "field": "record.reviewImages.mid",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/mid.png",
+          "blobSha": "06ba42bffd21e5f316603f7c5e4e62fa915d913e",
+          "bytes": 457646,
+          "found": true
+        },
+        {
+          "field": "record.reviewImages.far",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/far.png",
+          "blobSha": "b6c39888ff7941c4f80a48e9733819833d2ce813",
+          "bytes": 447661,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "newId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.candidateModel",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/candidate.glb",
+          "blobSha": "804c5b2045cfffd1991c82ffea51a95b12aea065",
+          "bytes": 1706036,
+          "found": true
+        },
+        {
+          "field": "record.candidateMetadata",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/candidate.json",
+          "blobSha": "7347cd1fcc0bccac8670d159dee2ec9d26f762a4",
+          "bytes": 829,
+          "found": true
+        },
+        {
+          "field": "record.reviewImages.near",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/near.png",
+          "blobSha": "36a5033efe48435d77cbc429f96eb37307fc7c87",
+          "bytes": 378682,
+          "found": true
+        },
+        {
+          "field": "record.reviewImages.mid",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/mid.png",
+          "blobSha": "1cc323a2d0dfc13def2be20b557f279de5cb8fa9",
+          "bytes": 384886,
+          "found": true
+        },
+        {
+          "field": "record.reviewImages.far",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/far.png",
+          "blobSha": "ccdc12b348eaef96b805874b22f0452a94ef56ac",
+          "bytes": 381427,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "NATURE_OAK_THICKET_BRANCHING_V2",
+      "newId": "NATURE_OAK_THICKET_BRANCHING_V2",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.candidateModel",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/near.glb",
+          "blobSha": "6468a1181a97ea15f2523e5abf6dbadb6b0f4ffd",
+          "bytes": 3573032,
+          "found": true
+        },
+        {
+          "field": "record.candidateMetadata",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/candidate.json",
+          "blobSha": "5847ff7a8f010e6bfee676958e5d14c87b1d3d1f",
+          "bytes": 5282,
+          "found": true
+        },
+        {
+          "field": "record.qualityReview.evidence",
+          "sourcePath": "docs/design/review-batches/20261227-redesign/vegetation-attempt4-tangent-contact.jpg",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.candidateLodModels.near.repoPath",
+          "sourcePath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/near.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.candidateLodModels.mid.repoPath",
+          "sourcePath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/mid.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.candidateLodModels.far.repoPath",
+          "sourcePath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/far.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.reviewImages.near",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/near-front.jpg",
+          "blobSha": "b50caf7ec380b37abfea8e12d0f8a8cfd2e1054e",
+          "bytes": 111512,
+          "found": true
+        },
+        {
+          "field": "record.reviewImages.mid",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/mid-front.jpg",
+          "blobSha": "61f84936467b20b66b83c59b910f3f8d74f95052",
+          "bytes": 79202,
+          "found": true
+        },
+        {
+          "field": "record.reviewImages.far",
+          "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/far-front.jpg",
+          "blobSha": "13fe713b432fe93d60608bdb0e5cec443e06ef1a",
+          "bytes": 77215,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "P1_DEAD_TREE_V1",
+      "newId": "P1_DEAD_TREE_V1",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.surface.repoPath",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.candidateModel",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.activeModel",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.lodModels.near.repoPath",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.lodModels.mid.repoPath",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_mid.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.lodModels.far.repoPath",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_far.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        }
+      ]
+    },
+    {
+      "oldId": "P1_FALLEN_TREE_V1",
+      "newId": "P1_FALLEN_TREE_V1",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.surface.repoPath",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.candidateModel",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.activeModel",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.lodModels.near.repoPath",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.lodModels.mid.repoPath",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_mid.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.lodModels.far.repoPath",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_far.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        }
+      ]
+    },
+    {
+      "oldId": "P1_STUMP_V1",
+      "newId": "P1_STUMP_V1",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.surface.repoPath",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.candidateModel",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.activeModel",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.lodModels.near.repoPath",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.lodModels.mid.repoPath",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_mid.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        },
+        {
+          "field": "record.lodModels.far.repoPath",
+          "sourcePath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_far.glb",
+          "blobSha": null,
+          "bytes": null,
+          "found": false
+        }
+      ]
+    },
+    {
+      "oldId": "COMMON_TERRAIN_BASE_V2",
+      "newId": "COMMON_TERRAIN_BASE_V2",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.candidateModel",
+          "sourcePath": "dev2/objects/map-tiles/common-terrain-base/COMMON_TERRAIN_BASE_V2.glb",
+          "blobSha": "67205bed16d5ed29504b3da38ac20a1cb1706a50",
+          "bytes": 972,
+          "found": true
+        },
+        {
+          "field": "record.faceLayerSchema",
+          "sourcePath": "dev2/objects/map-tiles/common-terrain-base/face-layer-stack.schema.json",
+          "blobSha": "2d8cc77d313c247a502f032f4b80aa9ac061387c",
+          "bytes": 2054,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "COMMON_TERRAIN_LAYERED_V1",
+      "newId": "COMMON_TERRAIN_LAYERED_V1",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.candidateModel",
+          "sourcePath": "dev2/objects/map-tiles/common-terrain-base/COMMON_TERRAIN_LAYERED_V1.glb",
+          "blobSha": "26246ada1d1126d47a7df919fd8afa5ad28b43bf",
+          "bytes": 5028,
+          "found": true
+        },
+        {
+          "field": "record.faceLayerSchema",
+          "sourcePath": "dev2/objects/map-tiles/common-terrain-base/face-layer-stack.schema.json",
+          "blobSha": "2d8cc77d313c247a502f032f4b80aa9ac061387c",
+          "bytes": 2054,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "DEV2_SURFACE_CLIFF_SLOPE_V1",
+      "newId": "DEV2_SURFACE_CLIFF_SLOPE_V1",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.pbrMaps.baseColor",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/cliff_slope_albedo.webp",
+          "blobSha": "482a356c904f103238c17fc9caf318aec476789d",
+          "bytes": 4644,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.normal",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/cliff_slope_normal.webp",
+          "blobSha": "697edf61dafa2da63d42c982f37ed10aaccce1ae",
+          "bytes": 5764,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.roughness",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/cliff_slope_roughness.webp",
+          "blobSha": "a2251b953ce4b51cd987f905b99ad0a29d33fb9e",
+          "bytes": 3696,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "DEV2_SURFACE_COAST_INLAND_V1",
+      "newId": "DEV2_SURFACE_COAST_INLAND_V1",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.pbrMaps.baseColor",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/coast_inland_albedo.webp",
+          "blobSha": "95a6d51e90efbaf026909011ec5688176b354ccd",
+          "bytes": 3850,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.normal",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/coast_inland_normal.webp",
+          "blobSha": "fb9a72d3b58b5504555c303059b3fea5ad664fd4",
+          "bytes": 4726,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.roughness",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/coast_inland_roughness.webp",
+          "blobSha": "59151a512843183651ddd895af2626672f7f58a4",
+          "bytes": 3202,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "DEV2_SURFACE_FOREST_GRASS_V1",
+      "newId": "DEV2_SURFACE_FOREST_GRASS_V1",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.pbrMaps.baseColor",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/forest_grass_albedo.webp",
+          "blobSha": "4312b04b412eb21ec17a920f055cb88eebd6bc15",
+          "bytes": 3862,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.normal",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/forest_grass_normal.webp",
+          "blobSha": "e510f27091c242fe8eec230e789498a6fd0d606f",
+          "bytes": 4794,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.roughness",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/forest_grass_roughness.webp",
+          "blobSha": "720628c88feb4e4e6ca6f0f9affef2dca1520327",
+          "bytes": 3048,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "DEV2_SURFACE_GRASS_ROCK_V1",
+      "newId": "DEV2_SURFACE_GRASS_ROCK_V1",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.pbrMaps.baseColor",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/grass_rock_albedo.webp",
+          "blobSha": "7f552a542aa1177fa78435f9bb0cd307a0a5ff6f",
+          "bytes": 4052,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.normal",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/grass_rock_normal.webp",
+          "blobSha": "3b9e4d9e242735b61d4033a1f93223bcf52cd9de",
+          "bytes": 4592,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.roughness",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/grass_rock_roughness.webp",
+          "blobSha": "0a94c12c325ba0988cbc022d935532900332886a",
+          "bytes": 3044,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+      "newId": "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.pbrMaps.baseColor",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/mountain_pass_albedo.webp",
+          "blobSha": "094cf6744be00b0ff48399260994515575cab1f5",
+          "bytes": 4586,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.normal",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/mountain_pass_normal.webp",
+          "blobSha": "8074791bc1f72698c0796569a20039d269a8c2cf",
+          "bytes": 4900,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.roughness",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/mountain_pass_roughness.webp",
+          "blobSha": "c8f29e213b70c2a728107be574517d636d34672e",
+          "bytes": 3212,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "DEV2_SURFACE_PLATEAU_V1",
+      "newId": "DEV2_SURFACE_PLATEAU_V1",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.pbrMaps.baseColor",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/plateau_albedo.webp",
+          "blobSha": "689cb233b002f7e5303bd8c372ee6c09e5308c1b",
+          "bytes": 3798,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.normal",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/plateau_normal.webp",
+          "blobSha": "b59d5ff1aeead9f3226f1834f420bf53bfb103ba",
+          "bytes": 4532,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.roughness",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/plateau_roughness.webp",
+          "blobSha": "74c14fd7c98fda726f9c8d974323266153f9c859",
+          "bytes": 2972,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "DEV2_SURFACE_ROAD_GRAVEL_V1",
+      "newId": "DEV2_SURFACE_ROAD_GRAVEL_V1",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.pbrMaps.baseColor",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/road_gravel_albedo.webp",
+          "blobSha": "0b83de63cd5a9b1d0ddccefef12ca72a8ba3c5d3",
+          "bytes": 4372,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.normal",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/road_gravel_normal.webp",
+          "blobSha": "313727cbcd293df85e2b15c121de83c9c279c1f4",
+          "bytes": 5436,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.roughness",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/road_gravel_roughness.webp",
+          "blobSha": "bd340c43caf6e5f3370a0e5493c53a95de271d22",
+          "bytes": 3592,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "DEV2_SURFACE_SNOW_ROCK_V1",
+      "newId": "DEV2_SURFACE_SNOW_ROCK_V1",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.pbrMaps.baseColor",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/snow_rock_albedo.webp",
+          "blobSha": "868216296abde533930dd26a73d27e137b5d37cd",
+          "bytes": 4434,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.normal",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/snow_rock_normal.webp",
+          "blobSha": "528fafd19043c7697a63d4c6e52ac0b4593d13c5",
+          "bytes": 5906,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.roughness",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/snow_rock_roughness.webp",
+          "blobSha": "dd010b9c88a663d23d8c11c32ba8e560d0dce32e",
+          "bytes": 3580,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "DEV2_SURFACE_RIVERBED_V1",
+      "newId": "DEV2_SURFACE_RIVERBED_V1",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.pbrMaps.baseColor",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/riverbed_albedo.webp",
+          "blobSha": "9ebfca609cf8dd0e89a52bf7a77a1fc57ba213f1",
+          "bytes": 4224,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.normal",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/riverbed_normal.webp",
+          "blobSha": "60d61a35db0d14b32b7e5fd06f9ff99c206c2fbf",
+          "bytes": 5118,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.roughness",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/riverbed_roughness.webp",
+          "blobSha": "5ed3127bd70192284e85e7092d66283e7c70bd48",
+          "bytes": 3458,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "DEV2_SURFACE_GRASS_SOIL_V1",
+      "newId": "DEV2_SURFACE_GRASS_SOIL_V1",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.pbrMaps.baseColor",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/grass_albedo.png",
+          "blobSha": "9cac76e5cf4567de6f0efc6f2c39cb07f371dc99",
+          "bytes": 2340117,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.normal",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/grass_normal.png",
+          "blobSha": "72f56b66da033e83ef3abe51611d84281a8cce66",
+          "bytes": 1414805,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.roughness",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/grass_roughness.png",
+          "blobSha": "1767ced37915fe22602b07d8780c48b62298ae51",
+          "bytes": 260233,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "FIELD_GUARDRAIL_001",
+      "newId": "FIELD_GUARDRAIL_001",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.candidateModel",
+          "sourcePath": "dev2/objects/generated/FIELD_GUARDRAIL_001/candidate.glb",
+          "blobSha": "b4499be226373cb054bef0ee65fb3c7ac8911d97",
+          "bytes": 11600,
+          "found": true
+        },
+        {
+          "field": "record.candidateMetadata",
+          "sourcePath": "dev2/objects/generated/FIELD_GUARDRAIL_001/candidate.json",
+          "blobSha": "8c9c5cc1a1f03b90a3366b4dd1d9cbe6c968b4c8",
+          "bytes": 5785,
+          "found": true
+        },
+        {
+          "field": "record.source",
+          "sourcePath": "dev2/objects/generated/FIELD_GUARDRAIL_001/request.json",
+          "blobSha": "20c64fbbc279b7c3b02f39f627d9bd31c4642434",
+          "bytes": 2120,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "ERD_SURFACE_SAND",
+      "newId": "ERD_SURFACE_SAND",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.pbrMaps.baseColor",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/coast_inland_albedo.webp",
+          "blobSha": "95a6d51e90efbaf026909011ec5688176b354ccd",
+          "bytes": 3850,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.normal",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/coast_inland_normal.webp",
+          "blobSha": "fb9a72d3b58b5504555c303059b3fea5ad664fd4",
+          "bytes": 4726,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.roughness",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/coast_inland_roughness.webp",
+          "blobSha": "59151a512843183651ddd895af2626672f7f58a4",
+          "bytes": 3202,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "ERD_SURFACE_ROCK",
+      "newId": "ERD_SURFACE_ROCK",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.pbrMaps.baseColor",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/cliff_slope_albedo.webp",
+          "blobSha": "482a356c904f103238c17fc9caf318aec476789d",
+          "bytes": 4644,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.normal",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/cliff_slope_normal.webp",
+          "blobSha": "697edf61dafa2da63d42c982f37ed10aaccce1ae",
+          "bytes": 5764,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.roughness",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/cliff_slope_roughness.webp",
+          "blobSha": "a2251b953ce4b51cd987f905b99ad0a29d33fb9e",
+          "bytes": 3696,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "ERD_SURFACE_FOREST_FLOOR",
+      "newId": "ERD_SURFACE_FOREST_FLOOR",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.pbrMaps.baseColor",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/forest_grass_albedo.webp",
+          "blobSha": "4312b04b412eb21ec17a920f055cb88eebd6bc15",
+          "bytes": 3862,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.normal",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/forest_grass_normal.webp",
+          "blobSha": "e510f27091c242fe8eec230e789498a6fd0d606f",
+          "bytes": 4794,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.roughness",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/forest_grass_roughness.webp",
+          "blobSha": "720628c88feb4e4e6ca6f0f9affef2dca1520327",
+          "bytes": 3048,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "ERD_SURFACE_GRASSLAND",
+      "newId": "ERD_SURFACE_GRASSLAND",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.pbrMaps.baseColor",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/grass_albedo.png",
+          "blobSha": "9cac76e5cf4567de6f0efc6f2c39cb07f371dc99",
+          "bytes": 2340117,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.normal",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/grass_normal.png",
+          "blobSha": "72f56b66da033e83ef3abe51611d84281a8cce66",
+          "bytes": 1414805,
+          "found": true
+        },
+        {
+          "field": "record.pbrMaps.roughness",
+          "sourcePath": "dev2/objects/map-tiles/terrain-pbr/grass_roughness.png",
+          "blobSha": "1767ced37915fe22602b07d8780c48b62298ae51",
+          "bytes": 260233,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "NATURE_FOREST_TEMPERATE_ASSY_V1",
+      "newId": "NATURE_FOREST_TEMPERATE_ASSY_V1",
+      "sourceStatus": "temporary_approval",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.compositeDefinition",
+          "sourcePath": "dev2/objects/unified/engine/assemblies/NATURE_FOREST_TEMPERATE_ASSY_V1.json",
+          "blobSha": "b5688e9564fd21764cd7ac8fc0d5326f9cfd9dc4",
+          "bytes": 1351,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "newId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "sourceStatus": "candidate",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.source",
+          "sourcePath": "dev2/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/candidate.json",
+          "blobSha": "8a44d6d6c4a5fc15df637981e0484f3bf9f19eb5",
+          "bytes": 3576,
+          "found": true
+        },
+        {
+          "field": "record.candidateModel",
+          "sourcePath": "dev2/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb",
+          "blobSha": "d7b03f6ef7e85b084898fd1384e1f520cfbb6ad6",
+          "bytes": 4574008,
+          "found": true
+        },
+        {
+          "field": "record.candidateMetadata",
+          "sourcePath": "dev2/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/candidate.json",
+          "blobSha": "8a44d6d6c4a5fc15df637981e0484f3bf9f19eb5",
+          "bytes": 3576,
+          "found": true
+        },
+        {
+          "field": "record.lodModels.near",
+          "sourcePath": "dev2/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb",
+          "blobSha": "d7b03f6ef7e85b084898fd1384e1f520cfbb6ad6",
+          "bytes": 4574008,
+          "found": true
+        },
+        {
+          "field": "record.lodModels.mid",
+          "sourcePath": "dev2/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/mid.glb",
+          "blobSha": "0f81251afd27e2c1b1fc094370c98aacd65bd3e2",
+          "bytes": 1555708,
+          "found": true
+        },
+        {
+          "field": "record.lodModels.far",
+          "sourcePath": "dev2/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/far.glb",
+          "blobSha": "c2b44d2be1f0596f50aab8a7038ce6f1c00f722f",
+          "bytes": 418900,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "ERD_FOREST_TEXTURE_CLUSTER_V1",
+      "newId": "ERD_FOREST_TEXTURE_CLUSTER_V1",
+      "sourceStatus": "provisional",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": []
+    },
+    {
+      "oldId": "ERD_GRASS_TUFT_INSTANCED_V1",
+      "newId": "ERD_GRASS_TUFT_INSTANCED_V1",
+      "sourceStatus": "provisional",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": []
+    },
+    {
+      "oldId": "ERD_WILDFLOWER_INSTANCED_V1",
+      "newId": "ERD_WILDFLOWER_INSTANCED_V1",
+      "sourceStatus": "provisional",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": []
+    },
+    {
+      "oldId": "ERD_LOW_SHRUB_INSTANCED_V1",
+      "newId": "ERD_LOW_SHRUB_INSTANCED_V1",
+      "sourceStatus": "provisional",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": []
+    },
+    {
+      "oldId": "ERD_FIELD_ROCK_INSTANCED_V1",
+      "newId": "ERD_FIELD_ROCK_INSTANCED_V1",
+      "sourceStatus": "provisional",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": []
+    },
+    {
+      "oldId": "ERD_LAYER3_NATURE_PATTERN_01_V1",
+      "newId": "ERD_LAYER3_NATURE_PATTERN_01_V1",
+      "sourceStatus": "temporary_approval",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.compositeDefinition",
+          "sourcePath": "dev2/objects/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_01_V1.json",
+          "blobSha": "12c001d0846dd75bba16cf641c936403493a5edb",
+          "bytes": 572,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "ERD_LAYER3_NATURE_PATTERN_02_V1",
+      "newId": "ERD_LAYER3_NATURE_PATTERN_02_V1",
+      "sourceStatus": "temporary_approval",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.compositeDefinition",
+          "sourcePath": "dev2/objects/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_02_V1.json",
+          "blobSha": "10954606e76ca884b8d8152bfc95b8a404594ceb",
+          "bytes": 572,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "ERD_LAYER3_NATURE_PATTERN_03_V1",
+      "newId": "ERD_LAYER3_NATURE_PATTERN_03_V1",
+      "sourceStatus": "temporary_approval",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.compositeDefinition",
+          "sourcePath": "dev2/objects/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_03_V1.json",
+          "blobSha": "1673376e14327667716058ebac2d9127473c660b",
+          "bytes": 571,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "ERD_LAYER3_NATURE_PATTERN_04_V1",
+      "newId": "ERD_LAYER3_NATURE_PATTERN_04_V1",
+      "sourceStatus": "temporary_approval",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.compositeDefinition",
+          "sourcePath": "dev2/objects/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_04_V1.json",
+          "blobSha": "e0e9929b7145152786f1c9441f2da4eeff60e25f",
+          "bytes": 571,
+          "found": true
+        }
+      ]
+    },
+    {
+      "oldId": "ERD_LAYER3_NATURE_PATTERN_05_V1",
+      "newId": "ERD_LAYER3_NATURE_PATTERN_05_V1",
+      "sourceStatus": "temporary_approval",
+      "sourceApproved": false,
+      "formalPlacementAllowed": false,
+      "qualityStatus": "candidate",
+      "licenseStatus": "unverified",
+      "sourceFiles": [
+        {
+          "field": "record.compositeDefinition",
+          "sourcePath": "dev2/objects/unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_05_V1.json",
+          "blobSha": "d9f1755aa7e562a93d1bf94c7f86ca575a2d10fc",
+          "bytes": 571,
+          "found": true
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Tree metadata only: file existence, hashes and source approval flags are not visual, binary, device or license acceptance.",
+    "Aliases are intentionally retained; no deduplication by name.",
+    "Unresolved referenced files do not become runtime references."
+  ]
+}

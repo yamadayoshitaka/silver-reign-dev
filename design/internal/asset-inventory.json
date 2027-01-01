@@ -1955,8 +1955,8 @@
       "exists": true,
       "kind": "document",
       "references": [],
-      "blobSha": "eea05a70ac9f78349c7a38c726b994453344b2a5",
-      "contentLength": 13946,
+      "blobSha": "3db1e2afd86a9db6ac6852c8a590a4e62c84effb",
+      "contentLength": 14552,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1972,10 +1972,19 @@
         "mock30/fixtures.json",
         "design/mock30-gate.json",
         "mock30/views.mjs",
-        "mock30/presentation.json"
+        "mock30/presentation.json",
+        "src/core/erindor-candidate-catalog.mjs",
+        "data/migration/dev2-erindor/erindor-natural-base-placements.json",
+        "data/migration/dev2-erindor/erindor-800-sectors.json",
+        "data/migration/dev2-erindor/erindor-stage-road-network.json",
+        "data/migration/dev2-erindor/erindor-location-route-coordinate-registry.json",
+        "data/migration/dev2-erindor/source-manifest.json",
+        "data/migration/dev2-erindor/source/object-registry.json",
+        "data/migration/dev2-character-audio/source-manifest.json",
+        "design/walk3d-runtime-masters.json"
       ],
-      "blobSha": "f3ab8f1547d0cbdad48ee61d153c05dfcc1cc28b",
-      "contentLength": 23264,
+      "blobSha": "273561ff2f5b521fddf8e3290aae277907fc40a5",
+      "contentLength": 27053,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1995,10 +2004,11 @@
       "kind": "test",
       "references": [
         "mock30/index.html",
-        "mock30/presentation.json"
+        "mock30/presentation.json",
+        "mock30/app.mjs"
       ],
-      "blobSha": "2cd6285eb74609951af8e99ff12e20c885cf8ae7",
-      "contentLength": 3583,
+      "blobSha": "b9ed9ac56571b5ed3d685e7ccea0ba490b228013",
+      "contentLength": 4476,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2035,8 +2045,76 @@
       "exists": true,
       "kind": "program",
       "references": [],
-      "blobSha": "e38e6ce5e94e93fe6b371fca2afc1469849a6137",
-      "contentLength": 9049,
+      "blobSha": "1b64754b476275ad0934e84461a529d4bcc64e8f",
+      "contentLength": 9568,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "data/migration/dev2-erindor/source/object-registry.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "e7f48960e64d068eee5622e8a792a6cd7045be01",
+      "contentLength": 56758,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "data/migration/dev2-erindor/source/object-audit.json",
+      "exists": true,
+      "kind": "json",
+      "references": [
+        "data/migration/dev2-erindor/source/object-registry.json"
+      ],
+      "blobSha": "2f45e5f2ea80a9c98cfdcc56141b9a36845952b2",
+      "contentLength": 38621,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "src/core/erindor-candidate-catalog.mjs",
+      "exists": true,
+      "kind": "program",
+      "references": [
+        "src/core/dev2-erindor-import.mjs",
+        "data/migration/dev2-erindor/erindor-natural-base-placements.json",
+        "data/migration/dev2-erindor/erindor-800-sectors.json",
+        "data/migration/dev2-erindor/erindor-stage-road-network.json",
+        "data/migration/dev2-erindor/erindor-location-route-coordinate-registry.json",
+        "data/migration/dev2-erindor/source-manifest.json",
+        "data/migration/dev2-erindor/source/object-registry.json",
+        "data/migration/dev2-character-audio/source-manifest.json",
+        "design/walk3d-runtime-masters.json"
+      ],
+      "blobSha": "b5da1854ea8f400583ffda6a1b1cf68c2c201e73",
+      "contentLength": 4673,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "tests/erindor-candidate-catalog.test.mjs",
+      "exists": true,
+      "kind": "test",
+      "references": [
+        "src/core/erindor-candidate-catalog.mjs",
+        "data/migration/dev2-erindor/source/object-audit.json",
+        "mock30/runtime.mjs",
+        "schemas/mock30-registry.schema.json",
+        "design/internal/mock30-component-master.json"
+      ],
+      "blobSha": "224c5ba87384ed76593288c5da08c2fc64607db5",
+      "contentLength": 3936,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "design/internal/ERINDOR-P245-MIGRATION.md",
+      "exists": true,
+      "kind": "document",
+      "references": [
+        "tests/erindor-candidate-catalog.test.mjs",
+        "data/migration/dev2-erindor/source/object-audit.json",
+        "src/core/erindor-candidate-catalog.mjs",
+        "design/walk3d-inspection-character.json"
+      ],
+      "blobSha": "f66d6ac7d892bdd15ed5bc87df814fb36f53663d",
+      "contentLength": 3609,
       "verifiedBy": "local exact Git blob hash"
     }
   ],
@@ -5633,6 +5711,16 @@
           "targetId": "FILE-137",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-188",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -6084,6 +6172,16 @@
           "targetId": "FILE-103",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-188",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -6136,6 +6234,16 @@
         },
         {
           "targetId": "FILE-103",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-188",
           "relation": "referenced-by-file",
           "required": true
         }
@@ -6192,6 +6300,16 @@
           "targetId": "FILE-103",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-188",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -6244,6 +6362,16 @@
         },
         {
           "targetId": "FILE-103",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-188",
           "relation": "referenced-by-file",
           "required": true
         }
@@ -6329,6 +6457,16 @@
         },
         {
           "targetId": "FILE-124",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-188",
           "relation": "referenced-by-file",
           "required": true
         }
@@ -7023,6 +7161,16 @@
           "targetId": "FILE-124",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-188",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -7194,6 +7342,11 @@
         },
         {
           "targetId": "FILE-124",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-197",
           "relation": "referenced-by-file",
           "required": true
         }
@@ -8589,7 +8742,13 @@
           "required": true
         }
       ],
-      "dependents": [],
+      "dependents": [
+        {
+          "targetId": "FILE-199",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW"
@@ -10395,6 +10554,11 @@
           "targetId": "FILE-188",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-198",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [],
@@ -10441,6 +10605,11 @@
         },
         {
           "targetId": "FILE-188",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-198",
           "relation": "referenced-by-file",
           "required": true
         }
@@ -10525,6 +10694,11 @@
           "targetId": "FILE-189",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-198",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [],
@@ -10579,7 +10753,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/style.css",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [
         {
@@ -10588,7 +10762,9 @@
           "required": true
         }
       ],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT"
+      ],
       "lifecycleStatus": "active",
       "changeHistory": [
         {
@@ -10597,14 +10773,21 @@
           "previousBlobSha": "2a1f91da4c5330e186b1b4ebcf8c778200c8f49d",
           "blobSha": "eea05a70ac9f78349c7a38c726b994453344b2a5",
           "note": "Screen-specific mock presentation; expanded acceptance CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "eea05a70ac9f78349c7a38c726b994453344b2a5",
+          "blobSha": "3db1e2afd86a9db6ac6852c8a590a4e62c84effb",
+          "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
         }
       ],
-      "blobSha": "eea05a70ac9f78349c7a38c726b994453344b2a5",
+      "blobSha": "3db1e2afd86a9db6ac6852c8a590a4e62c84effb",
       "contentMetadata": {
-        "contentLength": 13946
+        "contentLength": 14552
       },
       "ciRunId": null,
-      "testResult": "local-runtime-pass-expanded-browser-pending"
+      "testResult": "local-source-tests-pass; remote CI pending"
     },
     {
       "assetId": "FILE-188",
@@ -10612,7 +10795,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/app.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-185",
@@ -10658,6 +10841,51 @@
           "targetId": "FILE-193",
           "relation": "references-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-100",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-098",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-101",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-099",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-102",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-195",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-089",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-113",
+          "relation": "references-file",
+          "required": true
         }
       ],
       "dependents": [
@@ -10665,9 +10893,16 @@
           "targetId": "FILE-186",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-190",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT"
+      ],
       "lifecycleStatus": "active",
       "changeHistory": [
         {
@@ -10683,14 +10918,21 @@
           "previousBlobSha": "e0ca9e5edcfbcc7bc4846a990003941d63f6a057",
           "blobSha": "f3ab8f1547d0cbdad48ee61d153c05dfcc1cc28b",
           "note": "Fix duplicate settings tabs identified by mock browser CI 53096073711"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "f3ab8f1547d0cbdad48ee61d153c05dfcc1cc28b",
+          "blobSha": "273561ff2f5b521fddf8e3290aae277907fc40a5",
+          "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
         }
       ],
-      "blobSha": "f3ab8f1547d0cbdad48ee61d153c05dfcc1cc28b",
+      "blobSha": "273561ff2f5b521fddf8e3290aae277907fc40a5",
       "contentMetadata": {
-        "contentLength": 23264
+        "contentLength": 27053
       },
       "ciRunId": null,
-      "testResult": "browser-rerun-pending"
+      "testResult": "local-source-tests-pass; remote CI pending"
     },
     {
       "assetId": "FILE-189",
@@ -10723,7 +10965,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/mock30-browser.e2e.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-186",
@@ -10734,10 +10976,18 @@
           "targetId": "FILE-193",
           "relation": "references-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-188",
+          "relation": "references-file",
+          "required": true
         }
       ],
       "dependents": [],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-02-OBJECT-LIST"
+      ],
       "lifecycleStatus": "active",
       "changeHistory": [
         {
@@ -10746,14 +10996,21 @@
           "previousBlobSha": "3311ba582ccdd083471199cbaf5cca24a98c65ca",
           "blobSha": "2cd6285eb74609951af8e99ff12e20c885cf8ae7",
           "note": "Screen-specific mock presentation; expanded acceptance CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "2cd6285eb74609951af8e99ff12e20c885cf8ae7",
+          "blobSha": "b9ed9ac56571b5ed3d685e7ccea0ba490b228013",
+          "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
         }
       ],
-      "blobSha": "2cd6285eb74609951af8e99ff12e20c885cf8ae7",
+      "blobSha": "b9ed9ac56571b5ed3d685e7ccea0ba490b228013",
       "contentMetadata": {
-        "contentLength": 3583
+        "contentLength": 4476
       },
       "ciRunId": null,
-      "testResult": "local-runtime-pass-expanded-browser-pending"
+      "testResult": "local-source-tests-pass; remote CI pending"
     },
     {
       "assetId": "FILE-191",
@@ -10850,7 +11107,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/views.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -10859,15 +11116,322 @@
           "required": true
         }
       ],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW"
+      ],
       "lifecycleStatus": "active",
-      "changeHistory": [],
-      "blobSha": "e38e6ce5e94e93fe6b371fca2afc1469849a6137",
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e38e6ce5e94e93fe6b371fca2afc1469849a6137",
+          "blobSha": "1b64754b476275ad0934e84461a529d4bcc64e8f",
+          "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
+        }
+      ],
+      "blobSha": "1b64754b476275ad0934e84461a529d4bcc64e8f",
       "contentMetadata": {
-        "contentLength": 9049
+        "contentLength": 9568
       },
       "ciRunId": null,
-      "testResult": "local-runtime-pass-expanded-browser-pending"
+      "testResult": "local-source-tests-pass; remote CI pending"
+    },
+    {
+      "assetId": "FILE-195",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "data/migration/dev2-erindor/source/object-registry.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-196",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-188",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [
+        "EX-02-OBJECT-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "e7f48960e64d068eee5622e8a792a6cd7045be01",
+          "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
+        }
+      ],
+      "blobSha": "e7f48960e64d068eee5622e8a792a6cd7045be01",
+      "contentMetadata": {
+        "contentLength": 56758
+      },
+      "ciRunId": null,
+      "testResult": "local-source-tests-pass; remote CI pending"
+    },
+    {
+      "assetId": "FILE-196",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "data/migration/dev2-erindor/source/object-audit.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-195",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-198",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-199",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [
+        "EX-02-OBJECT-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "2f45e5f2ea80a9c98cfdcc56141b9a36845952b2",
+          "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
+        }
+      ],
+      "blobSha": "2f45e5f2ea80a9c98cfdcc56141b9a36845952b2",
+      "contentMetadata": {
+        "contentLength": 38621
+      },
+      "ciRunId": null,
+      "testResult": "local-source-tests-pass; remote CI pending"
+    },
+    {
+      "assetId": "FILE-197",
+      "kind": "program",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/core/erindor-candidate-catalog.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-115",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-100",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-098",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-101",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-099",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-102",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-195",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-089",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-113",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-198",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-199",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-188",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-02-OBJECT-LIST",
+        "EX-04-AUDIO-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "b5da1854ea8f400583ffda6a1b1cf68c2c201e73",
+          "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
+        }
+      ],
+      "blobSha": "b5da1854ea8f400583ffda6a1b1cf68c2c201e73",
+      "contentMetadata": {
+        "contentLength": 4673
+      },
+      "ciRunId": null,
+      "testResult": "local-source-tests-pass; remote CI pending"
+    },
+    {
+      "assetId": "FILE-198",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/erindor-candidate-catalog.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-197",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-196",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-185",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-183",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-182",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-199",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-02-OBJECT-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "224c5ba87384ed76593288c5da08c2fc64607db5",
+          "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
+        }
+      ],
+      "blobSha": "224c5ba87384ed76593288c5da08c2fc64607db5",
+      "contentMetadata": {
+        "contentLength": 3936
+      },
+      "ciRunId": null,
+      "testResult": "local-source-tests-pass; remote CI pending"
+    },
+    {
+      "assetId": "FILE-199",
+      "kind": "document",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/ERINDOR-P245-MIGRATION.md",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-198",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-196",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-137",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-08-CHARACTER-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "f66d6ac7d892bdd15ed5bc87df814fb36f53663d",
+          "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
+        }
+      ],
+      "blobSha": "f66d6ac7d892bdd15ed5bc87df814fb36f53663d",
+      "contentMetadata": {
+        "contentLength": 3609
+      },
+      "ciRunId": null,
+      "testResult": "local-source-tests-pass; remote CI pending"
     }
   ]
 }
