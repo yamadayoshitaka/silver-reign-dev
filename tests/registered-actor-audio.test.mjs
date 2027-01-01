@@ -76,3 +76,20 @@ test('pinned DEV2 BGM masters contain no invented day/night track override',()=>
  assert.deepEqual(policy.sourceDayNightOverrides,[]);
  assert.equal(policy.formalPlacementAllowed,false);
 });
+
+test('repeated BGM start while play is pending does not allocate a duplicate player',async()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ const made=[];let resolvePlay;
+ const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/dev/',audioFactory:()=>{
+  const a={play(){return new Promise(resolve=>{resolvePlay=resolve})},pause(){},removeAttribute(){},load(){}};
+  made.push(a);return a;
+ }});
+ const first=audio.start();
+ assert.equal(made.length,1);
+ assert.equal(await audio.start(),false);
+ assert.equal(made.length,1);
+ resolvePlay();
+ assert.equal(await first,true);
+ assert.equal(audio.getState().unlocked,true);
+ audio.dispose();
+});
