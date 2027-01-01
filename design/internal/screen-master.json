@@ -321,7 +321,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-00-MENU-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-00-MENU-FN-01",
+          "semanticFunctionId": "EX-00-MENU-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -818,7 +822,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-WORLD-LIST-FN-01",
+          "semanticFunctionId": "EX-01-WORLD-LIST-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-WORLD-LIST-FN-02",
@@ -826,7 +834,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-WORLD-LIST-FN-02",
+          "semanticFunctionId": "EX-01-WORLD-LIST-FUNC-LIST",
+          "semanticOperation": "list",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-WORLD-LIST-FN-03",
@@ -834,7 +846,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-WORLD-LIST-FN-03",
+          "semanticFunctionId": "EX-01-WORLD-LIST-FUNC-SELECT",
+          "semanticOperation": "select",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -1314,7 +1330,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-WORLD-DETAIL-FN-01",
+          "semanticFunctionId": "EX-01-WORLD-DETAIL-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-WORLD-DETAIL-FN-02",
@@ -1322,7 +1342,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-WORLD-DETAIL-FN-02",
+          "semanticFunctionId": "EX-01-WORLD-DETAIL-FUNC-READ",
+          "semanticOperation": "read",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-WORLD-DETAIL-FN-03",
@@ -1330,7 +1354,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-WORLD-DETAIL-FN-03",
+          "semanticFunctionId": "EX-01-WORLD-DETAIL-FUNC-NAVIGATE",
+          "semanticOperation": "navigate",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -1853,7 +1881,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-WORLD-EDIT-FN-01",
+          "semanticFunctionId": "EX-01-WORLD-EDIT-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-WORLD-EDIT-FN-02",
@@ -1861,7 +1893,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-WORLD-EDIT-FN-02",
+          "semanticFunctionId": "EX-01-WORLD-EDIT-FUNC-UPDATE",
+          "semanticOperation": "update",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-WORLD-EDIT-FN-03",
@@ -1869,7 +1905,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-WORLD-EDIT-FN-03",
+          "semanticFunctionId": "EX-01-WORLD-EDIT-FUNC-VALIDATE",
+          "semanticOperation": "validate",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [],
@@ -2384,7 +2424,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-LIST-FN-01",
+          "semanticFunctionId": "EX-01-CONTINENT-LIST-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-CONTINENT-LIST-FN-02",
@@ -2392,7 +2436,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-LIST-FN-02",
+          "semanticFunctionId": "EX-01-CONTINENT-LIST-FUNC-LIST",
+          "semanticOperation": "list",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-CONTINENT-LIST-FN-03",
@@ -2400,7 +2448,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-LIST-FN-03",
+          "semanticFunctionId": "EX-01-CONTINENT-LIST-FUNC-SELECT",
+          "semanticOperation": "select",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -2880,7 +2932,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-DETAIL-FN-01",
+          "semanticFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-CONTINENT-DETAIL-FN-02",
@@ -2888,7 +2944,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-DETAIL-FN-02",
+          "semanticFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-READ",
+          "semanticOperation": "read",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-CONTINENT-DETAIL-FN-03",
@@ -2896,7 +2956,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-DETAIL-FN-03",
+          "semanticFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-NAVIGATE",
+          "semanticOperation": "navigate",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -3419,7 +3483,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-EDIT-FN-01",
+          "semanticFunctionId": "EX-01-CONTINENT-EDIT-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-CONTINENT-EDIT-FN-02",
@@ -3427,7 +3495,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-EDIT-FN-02",
+          "semanticFunctionId": "EX-01-CONTINENT-EDIT-FUNC-UPDATE",
+          "semanticOperation": "update",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-CONTINENT-EDIT-FN-03",
@@ -3435,7 +3507,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-CONTINENT-EDIT-FN-03",
+          "semanticFunctionId": "EX-01-CONTINENT-EDIT-FUNC-VALIDATE",
+          "semanticOperation": "validate",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [],
@@ -3950,7 +4026,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-STAGE-LIST-FN-01",
+          "semanticFunctionId": "EX-01-STAGE-LIST-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-STAGE-LIST-FN-02",
@@ -3958,7 +4038,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-STAGE-LIST-FN-02",
+          "semanticFunctionId": "EX-01-STAGE-LIST-FUNC-LIST",
+          "semanticOperation": "list",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-STAGE-LIST-FN-03",
@@ -3966,7 +4050,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-STAGE-LIST-FN-03",
+          "semanticFunctionId": "EX-01-STAGE-LIST-FUNC-SELECT",
+          "semanticOperation": "select",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -4446,7 +4534,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-STAGE-DETAIL-FN-01",
+          "semanticFunctionId": "EX-01-STAGE-DETAIL-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-STAGE-DETAIL-FN-02",
@@ -4454,7 +4546,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-STAGE-DETAIL-FN-02",
+          "semanticFunctionId": "EX-01-STAGE-DETAIL-FUNC-READ",
+          "semanticOperation": "read",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-STAGE-DETAIL-FN-03",
@@ -4462,7 +4558,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-STAGE-DETAIL-FN-03",
+          "semanticFunctionId": "EX-01-STAGE-DETAIL-FUNC-NAVIGATE",
+          "semanticOperation": "navigate",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -4985,7 +5085,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-STAGE-EDIT-FN-01",
+          "semanticFunctionId": "EX-01-STAGE-EDIT-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-STAGE-EDIT-FN-02",
@@ -4993,7 +5097,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-STAGE-EDIT-FN-02",
+          "semanticFunctionId": "EX-01-STAGE-EDIT-FUNC-UPDATE",
+          "semanticOperation": "update",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-STAGE-EDIT-FN-03",
@@ -5001,7 +5109,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-STAGE-EDIT-FN-03",
+          "semanticFunctionId": "EX-01-STAGE-EDIT-FUNC-VALIDATE",
+          "semanticOperation": "validate",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [],
@@ -5686,7 +5798,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-01",
+          "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-MAP2D-EDIT-FN-02",
@@ -5694,7 +5810,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-02",
+          "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-PLACE",
+          "semanticOperation": "EX-01-MAP2D-EDIT-ACT-PLACE",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-MAP2D-EDIT-FN-03",
@@ -5702,7 +5822,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-03",
+          "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-REMOVE",
+          "semanticOperation": "EX-01-MAP2D-EDIT-ACT-REMOVE",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-MAP2D-EDIT-FN-04",
@@ -5710,7 +5834,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-003",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-04",
+          "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-SAVE",
+          "semanticOperation": "EX-01-MAP2D-EDIT-ACT-SAVE",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-MAP2D-EDIT-FN-05",
@@ -5718,7 +5846,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-004",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-MAP2D-EDIT-FN-05",
+          "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-PREVIEW",
+          "semanticOperation": "EX-01-MAP2D-EDIT-ACT-PREVIEW",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -6525,7 +6657,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-MAP3D-PREVIEW-FN-01",
+          "semanticFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-MAP3D-PREVIEW-FN-02",
@@ -6533,7 +6669,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-MAP3D-PREVIEW-FN-02",
+          "semanticFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RELOAD",
+          "semanticOperation": "EX-01-MAP3D-PREVIEW-ACT-RELOAD",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-01-MAP3D-PREVIEW-FN-03",
@@ -6541,7 +6681,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-01-MAP3D-PREVIEW-FN-03",
+          "semanticFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-BACK2D",
+          "semanticOperation": "EX-01-MAP3D-PREVIEW-ACT-BACK2D",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [],
@@ -7157,7 +7301,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-02-OBJECT-LIST-FN-01",
+          "semanticFunctionId": "EX-02-OBJECT-LIST-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-LIST-FN-02",
@@ -7165,7 +7313,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-02-OBJECT-LIST-FN-02",
+          "semanticFunctionId": "EX-02-OBJECT-LIST-FUNC-FILTER",
+          "semanticOperation": "filter",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-LIST-FN-03",
@@ -7173,7 +7325,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-02-OBJECT-LIST-FN-03",
+          "semanticFunctionId": "EX-02-OBJECT-LIST-FUNC-SELECT",
+          "semanticOperation": "select",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -7715,7 +7871,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-02-OBJECT-DETAIL-FN-01",
+          "semanticFunctionId": "EX-02-OBJECT-DETAIL-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-DETAIL-FN-02",
@@ -7723,7 +7883,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-02-OBJECT-DETAIL-FN-02",
+          "semanticFunctionId": "EX-02-OBJECT-DETAIL-FUNC-READ",
+          "semanticOperation": "read",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-DETAIL-FN-03",
@@ -7731,7 +7895,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-02-OBJECT-DETAIL-FN-03",
+          "semanticFunctionId": "EX-02-OBJECT-DETAIL-FUNC-INSPECT-MASTER-LINKS",
+          "semanticOperation": "inspect-master-links",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -8382,7 +8550,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-02-OBJECT-EDIT-FN-01",
+          "semanticFunctionId": "EX-02-OBJECT-EDIT-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-EDIT-FN-02",
@@ -8390,7 +8562,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-02-OBJECT-EDIT-FN-02",
+          "semanticFunctionId": "EX-02-OBJECT-EDIT-FUNC-VALIDATE",
+          "semanticOperation": "validate",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-EDIT-FN-03",
@@ -8398,7 +8574,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-02-OBJECT-EDIT-FN-03",
+          "semanticFunctionId": "EX-02-OBJECT-EDIT-FUNC-UPDATE-DRAFT",
+          "semanticOperation": "update-draft",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-EDIT-FN-04",
@@ -8406,7 +8586,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-003",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-02-OBJECT-EDIT-FN-04",
+          "semanticFunctionId": "EX-02-OBJECT-EDIT-FUNC-SUBMIT-FOR-REVIEW",
+          "semanticOperation": "submit-for-review",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [],
@@ -9015,7 +9199,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-PARTS-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-02-PARTS-FN-01",
+          "semanticFunctionId": "EX-02-PARTS-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-02-PARTS-FN-02",
@@ -9023,7 +9211,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-PARTS-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-02-PARTS-FN-02",
+          "semanticFunctionId": "EX-02-PARTS-FUNC-INSPECT-ASSEMBLY",
+          "semanticOperation": "inspect-assembly",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-02-PARTS-FN-03",
@@ -9031,7 +9223,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-02-PARTS-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-02-PARTS-FN-03",
+          "semanticFunctionId": "EX-02-PARTS-FUNC-LINK-COMPONENTS",
+          "semanticOperation": "link-components",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [],
@@ -9530,7 +9726,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-03-BUILDING-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-03-BUILDING-LIST-FN-01",
+          "semanticFunctionId": "EX-03-BUILDING-LIST-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -9999,7 +10199,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-03-BUILDING-EDIT-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-03-BUILDING-EDIT-FN-01",
+          "semanticFunctionId": "EX-03-BUILDING-EDIT-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-03-BUILDING-EDIT-FN-02",
@@ -10007,7 +10211,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-03-BUILDING-EDIT-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-03-BUILDING-EDIT-FN-02",
+          "semanticFunctionId": "EX-03-BUILDING-EDIT-FUNC-SAVE",
+          "semanticOperation": "EX-03-BUILDING-EDIT-ACT-SAVE",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -10558,7 +10766,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-03-ASSY-EDIT-FN-01",
+          "semanticFunctionId": "EX-03-ASSY-EDIT-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-03-ASSY-EDIT-FN-02",
@@ -10566,7 +10778,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-03-ASSY-EDIT-FN-02",
+          "semanticFunctionId": "EX-03-ASSY-EDIT-FUNC-ADD",
+          "semanticOperation": "EX-03-ASSY-EDIT-ACT-ADD",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-03-ASSY-EDIT-FN-03",
@@ -10574,7 +10790,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-03-ASSY-EDIT-FN-03",
+          "semanticFunctionId": "EX-03-ASSY-EDIT-FUNC-SAVE",
+          "semanticOperation": "EX-03-ASSY-EDIT-ACT-SAVE",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [],
@@ -11161,7 +11381,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-04-AUDIO-LIST-FN-01",
+          "semanticFunctionId": "EX-04-AUDIO-LIST-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-04-AUDIO-LIST-FN-02",
@@ -11169,7 +11393,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-04-AUDIO-LIST-FN-02",
+          "semanticFunctionId": "EX-04-AUDIO-LIST-FUNC-SEARCH",
+          "semanticOperation": "EX-04-AUDIO-LIST-ACT-SEARCH",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -11690,7 +11918,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-DETAIL-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-04-AUDIO-DETAIL-FN-01",
+          "semanticFunctionId": "EX-04-AUDIO-DETAIL-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-04-AUDIO-DETAIL-FN-02",
@@ -11698,7 +11930,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-DETAIL-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-04-AUDIO-DETAIL-FN-02",
+          "semanticFunctionId": "EX-04-AUDIO-DETAIL-FUNC-PREVIEW",
+          "semanticOperation": "EX-04-AUDIO-DETAIL-ACT-PREVIEW",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -12234,7 +12470,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-BIND-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-04-AUDIO-BIND-FN-01",
+          "semanticFunctionId": "EX-04-AUDIO-BIND-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-04-AUDIO-BIND-FN-02",
@@ -12242,7 +12482,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-04-AUDIO-BIND-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-04-AUDIO-BIND-FN-02",
+          "semanticFunctionId": "EX-04-AUDIO-BIND-FUNC-SAVE",
+          "semanticOperation": "EX-04-AUDIO-BIND-ACT-SAVE",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [],
@@ -12784,7 +13028,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-05-GENERATOR-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-05-GENERATOR-FN-01",
+          "semanticFunctionId": "EX-05-GENERATOR-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-05-GENERATOR-FN-02",
@@ -12792,7 +13040,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-05-GENERATOR-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-05-GENERATOR-FN-02",
+          "semanticFunctionId": "EX-05-GENERATOR-FUNC-QUEUE",
+          "semanticOperation": "EX-05-GENERATOR-ACT-QUEUE",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -13372,7 +13624,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-05-JOBS-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-05-JOBS-FN-01",
+          "semanticFunctionId": "EX-05-JOBS-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-05-JOBS-FN-02",
@@ -13380,7 +13636,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-05-JOBS-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-05-JOBS-FN-02",
+          "semanticFunctionId": "EX-05-JOBS-FUNC-RETRY",
+          "semanticOperation": "EX-05-JOBS-ACT-RETRY",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [
@@ -13909,7 +14169,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-05-QUALITY-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-05-QUALITY-FN-01",
+          "semanticFunctionId": "EX-05-QUALITY-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-05-QUALITY-FN-02",
@@ -13917,7 +14181,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-05-QUALITY-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-05-QUALITY-FN-02",
+          "semanticFunctionId": "EX-05-QUALITY-FUNC-APPROVE",
+          "semanticOperation": "EX-05-QUALITY-ACT-APPROVE",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-05-QUALITY-FN-03",
@@ -13925,7 +14193,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-05-QUALITY-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-05-QUALITY-FN-03",
+          "semanticFunctionId": "EX-05-QUALITY-FUNC-REJECT",
+          "semanticOperation": "EX-05-QUALITY-ACT-REJECT",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [],
@@ -14474,7 +14746,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-06-UI-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-06-UI-LIST-FN-01",
+          "semanticFunctionId": "EX-06-UI-LIST-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-06-UI-LIST-FN-02",
@@ -14482,7 +14758,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-06-UI-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-06-UI-LIST-FN-02",
+          "semanticFunctionId": "EX-06-UI-LIST-FUNC-LIST",
+          "semanticOperation": "list",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-06-UI-LIST-FN-03",
@@ -14490,7 +14770,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-06-UI-LIST-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-06-UI-LIST-FN-03",
+          "semanticFunctionId": "EX-06-UI-LIST-FUNC-INSPECT",
+          "semanticOperation": "inspect",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [],
@@ -14972,7 +15256,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-07-BINDINGS-LIST-FN-01",
+          "semanticFunctionId": "EX-07-BINDINGS-LIST-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-07-BINDINGS-LIST-FN-02",
@@ -14980,7 +15268,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-07-BINDINGS-LIST-FN-02",
+          "semanticFunctionId": "EX-07-BINDINGS-LIST-FUNC-LIST",
+          "semanticOperation": "list",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-07-BINDINGS-LIST-FN-03",
@@ -14988,7 +15280,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-07-BINDINGS-LIST-FN-03",
+          "semanticFunctionId": "EX-07-BINDINGS-LIST-FUNC-INSPECT",
+          "semanticOperation": "inspect",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [],
@@ -15455,7 +15751,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-RENDER",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-08-CHARACTER-LIST-FN-01",
+          "semanticFunctionId": "EX-08-CHARACTER-LIST-FUNC-RENDER",
+          "semanticOperation": "render",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-08-CHARACTER-LIST-FN-02",
@@ -15463,7 +15763,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-OP-001",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-08-CHARACTER-LIST-FN-02",
+          "semanticFunctionId": "EX-08-CHARACTER-LIST-FUNC-LIST",
+          "semanticOperation": "list",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         },
         {
           "externalFunctionId": "EX-08-CHARACTER-LIST-FN-03",
@@ -15471,7 +15775,11 @@
           "programId": null,
           "status": "unbound",
           "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-OP-002",
-          "catalogMappingStatus": "ordinal-provisional-not-executable"
+          "catalogMappingStatus": "ordinal-provisional-not-executable",
+          "legacyInternalFunctionId": "EX-08-CHARACTER-LIST-FN-03",
+          "semanticFunctionId": "EX-08-CHARACTER-LIST-FUNC-INSPECT",
+          "semanticOperation": "inspect",
+          "semanticMappingStatus": "catalog-operation-linked-implementation-unverified"
         }
       ],
       "events": [],
@@ -15993,7 +16301,9 @@
       "historicalInternalFunctions": 96,
       "retiredCount": 19,
       "activeBindingCount": 77,
-      "screenCountsReconciled": 14
+      "screenCountsReconciled": 14,
+      "semanticCatalogLinked": 77,
+      "semanticMappingStatus": "77-provisional-legacy-IDs-linked-to-declared-operations-no-program-verification"
     },
     "mobileInteractionSpecification": "28/28 screens: touch targets, safe areas, font sizes, scrolling, focus, overflow and orientation rules defined; device acceptance pending",
     "navigationReferenceAudit": {
