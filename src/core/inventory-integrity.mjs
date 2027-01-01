@@ -48,3 +48,29 @@ export function assertAssetDeletable(inventory,assetId){
  if(blockers.length)error("INVENTORY_DELETE_PROTECTED","asset "+assetId+" is referenced by "+blockers.join(", "));
  return {assetId,impacted:affected};
 }
+
+/** Immutable, schema-validated registry CRUD. The caller persists only the returned snapshot. */
+export function mutateInventory(inventory,operation,record){
+ validateInventory(inventory);
+ if(!["create","update","delete"].includes(operation))error("INVENTORY_OPERATION","unsupported operation");
+ const id=typeof record==="string"?record:record?.assetId;
+ if(typeof id!=="string"||!id)error("INVENTORY_SCHEMA","missing asset ID");
+ const current=inventory.records.find(r=>r.assetId===id);
+ if(operation==="create"&&current)error("INVENTORY_DUPLICATE","asset already registered: "+id);
+ if(operation!=="create"&&!current)error("INVENTORY_MISSING_REFERENCE","unknown asset: "+id);
+ if(operation==="delete")assertAssetDeletable(inventory,id);
+ if(operation==="update"&&(typeof record!=="object"||record===null||record.assetId!==id))error("INVENTORY_SCHEMA","invalid update");
+ const next=structuredClone(inventory);
+ if(operation==="create")next.records.push(structuredClone(record));
+ if(operation==="update"){
+  const idx=next.records.findIndex(r=>r.assetId===id);
+  if(record.version!==current.version)error("INVENTORY_REVISION_CONFLICT","stale asset revision");
+  next.records[idx]={...structuredClone(record),version:(current.version??0)+1};
+ }
+ if(operation==="delete"){
+  const idx=next.records.findIndex(r=>r.assetId===id);
+  next.records[idx]={...next.records[idx],exists:false,lifecycleStatus:"deleted",version:(current.version??0)+1};
+ }
+ validateInventory(next);
+ return next;
+}
