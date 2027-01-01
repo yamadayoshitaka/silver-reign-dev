@@ -93,3 +93,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-08 in-memory transaction batching
 - Added `mutateInventoryBatch` to apply ordered CRUD mutations to an isolated snapshot with a per-step impact journal. Any failed step throws before returning a snapshot, preserving caller input. Added tests for successful chained registration and a late duplicate-ID failure. This is not disk/remote transaction atomicity: persistence, concurrency locks and rollback of external side effects remain pending. Baseline 2b05b94a7178f4eb1d22305b9e92caa52c26914b CI was running at time of this change.
+
+### INF-03 persistence entry point
+- Added `scripts/apply-inventory-mutations.mjs <operations.json>` using shared batch CRUD, dry-run by default; setting `INVENTORY_MUTATION_DRY_RUN=0` writes an atomically renamed JSON snapshot after complete in-memory validation. Failed validation leaves the original file unchanged. This is a local filesystem atomic replacement, not a cross-file or distributed transaction; concurrency locking and UI wiring remain pending. Never run write mode against a shared checkout without exclusive ownership.
