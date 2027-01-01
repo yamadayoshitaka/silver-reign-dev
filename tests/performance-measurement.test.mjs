@@ -19,3 +19,8 @@ test('rejects invented or implausible benchmark values',()=>{
  assert.throws(()=>validateSceneMeasurement({...a,fpsP50:Infinity},protocol),/Invalid benchmark metric/);
  assert.throws(()=>validateSceneMeasurement({...a,fpsP50:10000},protocol),/Implausible benchmark metric/);
 });
+
+test('benchmark protocol rejects empty and malformed required-field names',()=>{
+ assert.throws(()=>validateSceneMeasurement(a,{requiredFields:['']}),/Benchmark protocol required/);
+ assert.throws(()=>validateSceneMeasurement(a,{requiredFields:[null]}),/Benchmark protocol required/);
+});
