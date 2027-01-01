@@ -1105,12 +1105,12 @@
     },
     {
       "path": "design/internal/dev2-migration-candidates.json",
-      "blobSha": "9a1906fe3fe918697d0a6c0512b1e716b5bae836",
+      "blobSha": "d90d3ee9026f2e1d03bdba6e65820f2c7db8f6bd",
       "exists": true,
       "kind": "json",
       "references": [],
-      "verifiedBy": "local Git blob hash",
-      "contentLength": 1746
+      "verifiedBy": "exact Git blob SHA",
+      "contentLength": 2565
     },
     {
       "path": "design/internal/eryndor-l1-character-bgm-source-manifest.json",
@@ -3281,6 +3281,24 @@
       "blobSha": "7bb05f657ef3c63fb115272e73f7fdb5b69c0d93",
       "contentLength": 96554,
       "verifiedBy": "exact GitHub blob SHA"
+    },
+    {
+      "path": "src/core/migration-import-contract.mjs",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "43842384debe94f0d7b87e5db1fc0aeb7950b69f",
+      "contentLength": 1277,
+      "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "tests/migration-import-contract.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [],
+      "blobSha": "70b5258db1943504f8ec2c1f31fab54013e0671e",
+      "contentLength": 1338,
+      "verifiedBy": "exact Git blob SHA"
     }
   ],
   "notVerified": [
@@ -8487,8 +8505,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/dev2-migration-candidates.json",
       "exists": true,
-      "blobSha": "9a1906fe3fe918697d0a6c0512b1e716b5bae836",
-      "version": 1,
+      "blobSha": "d90d3ee9026f2e1d03bdba6e65820f2c7db8f6bd",
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -8497,13 +8515,20 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1746
+        "contentLength": 2565
       },
       "changeHistory": [
         {
           "event": "registered-existing-or-new-file",
           "date": "2027-01-01",
           "blobSha": "9a1906fe3fe918697d0a6c0512b1e716b5bae836"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "9a1906fe3fe918697d0a6c0512b1e716b5bae836",
+          "blobSha": "d90d3ee9026f2e1d03bdba6e65820f2c7db8f6bd",
+          "note": "Validated migration import contract and negative regression tests"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -18860,6 +18885,56 @@
       "blobSha": "7bb05f657ef3c63fb115272e73f7fdb5b69c0d93",
       "contentMetadata": {
         "contentLength": 96554
+      }
+    },
+    {
+      "assetId": "FILE-312",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/core/migration-import-contract.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "43842384debe94f0d7b87e5db1fc0aeb7950b69f",
+          "note": "Validated migration import contract and negative regression tests"
+        }
+      ],
+      "blobSha": "43842384debe94f0d7b87e5db1fc0aeb7950b69f",
+      "contentMetadata": {
+        "contentLength": 1277
+      }
+    },
+    {
+      "assetId": "FILE-313",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/migration-import-contract.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "70b5258db1943504f8ec2c1f31fab54013e0671e",
+          "note": "Validated migration import contract and negative regression tests"
+        }
+      ],
+      "blobSha": "70b5258db1943504f8ec2c1f31fab54013e0671e",
+      "contentMetadata": {
+        "contentLength": 1338
       }
     }
   ]
