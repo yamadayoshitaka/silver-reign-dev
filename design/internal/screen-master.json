@@ -337,89 +337,97 @@
           "eventBindingId": "INT-SCR-001-EVT-01",
           "uiId": "EX-00-MENU-UI-BTN-WORLD",
           "eventId": "EX-00-MENU-UI-BTN-WORLD-EVT-CLICK",
-          "transitionId": "EX-00-MENU-NAV-EX-01-WORLD-LIST",
+          "transitionId": "EX-00-MENU-NAV-WORLD",
           "nextScreenId": "EX-01-WORLD-LIST",
           "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-02",
           "uiId": "EX-00-MENU-UI-BTN-OBJECTS",
           "eventId": "EX-00-MENU-UI-BTN-OBJECTS-EVT-CLICK",
-          "transitionId": "EX-00-MENU-NAV-EX-02-OBJECT-LIST",
+          "transitionId": "EX-00-MENU-NAV-OBJECTS",
           "nextScreenId": "EX-02-OBJECT-LIST",
           "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-02",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-03",
           "uiId": "EX-00-MENU-UI-BTN-BUILDINGS",
           "eventId": "EX-00-MENU-UI-BTN-BUILDINGS-EVT-CLICK",
-          "transitionId": "EX-00-MENU-NAV-EX-03-BUILDING-LIST",
+          "transitionId": "EX-00-MENU-NAV-BUILDINGS",
           "nextScreenId": "EX-03-BUILDING-LIST",
           "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-03",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-04",
           "uiId": "EX-00-MENU-UI-BTN-AUDIO",
           "eventId": "EX-00-MENU-UI-BTN-AUDIO-EVT-CLICK",
-          "transitionId": "EX-00-MENU-NAV-EX-04-AUDIO-LIST",
+          "transitionId": "EX-00-MENU-NAV-AUDIO",
           "nextScreenId": "EX-04-AUDIO-LIST",
           "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-04",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-05",
           "uiId": "EX-00-MENU-UI-BTN-GENERATOR",
           "eventId": "EX-00-MENU-UI-BTN-GENERATOR-EVT-CLICK",
-          "transitionId": "EX-00-MENU-NAV-EX-05-GENERATOR",
+          "transitionId": "EX-00-MENU-NAV-GENERATOR",
           "nextScreenId": "EX-05-GENERATOR",
           "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-05",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-06",
           "uiId": "EX-00-MENU-UI-BTN-UI",
           "eventId": "EX-00-MENU-UI-BTN-UI-EVT-CLICK",
-          "transitionId": "EX-00-MENU-NAV-EX-06-UI-LIST",
+          "transitionId": "EX-00-MENU-NAV-UI",
           "nextScreenId": "EX-06-UI-LIST",
           "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-06",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-07",
           "uiId": "EX-00-MENU-UI-BTN-BINDINGS",
           "eventId": "EX-00-MENU-UI-BTN-BINDINGS-EVT-CLICK",
-          "transitionId": "EX-00-MENU-NAV-EX-07-BINDINGS-LIST",
+          "transitionId": "EX-00-MENU-NAV-BINDINGS",
           "nextScreenId": "EX-07-BINDINGS-LIST",
           "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-07",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-08",
           "uiId": "EX-00-MENU-UI-BTN-CHARACTERS",
           "eventId": "EX-00-MENU-UI-BTN-CHARACTERS-EVT-CLICK",
-          "transitionId": "EX-00-MENU-NAV-EX-08-CHARACTER-LIST",
+          "transitionId": "EX-00-MENU-NAV-CHARACTERS",
           "nextScreenId": "EX-08-CHARACTER-LIST",
           "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-08",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -772,12 +780,13 @@
           "eventBindingId": "INT-SCR-002-EVT-01",
           "uiId": "EX-01-WORLD-LIST-UI-BTN-OPEN",
           "eventId": "EX-01-WORLD-LIST-UI-BTN-OPEN-EVT-CLICK",
-          "transitionId": "EX-01-WORLD-LIST-NAV-EX-01-WORLD-DETAIL",
+          "transitionId": "EX-01-WORLD-LIST-NAV-OPEN",
           "nextScreenId": "EX-01-WORLD-DETAIL",
           "handlerId": "INT-SCR-002-HANDLER-ROUTE-INT-SCR-002-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -1102,23 +1111,25 @@
           "eventBindingId": "INT-SCR-003-EVT-01",
           "uiId": "EX-01-WORLD-DETAIL-UI-BTN-EDIT",
           "eventId": "EX-01-WORLD-DETAIL-UI-BTN-EDIT-EVT-CLICK",
-          "transitionId": "EX-01-WORLD-DETAIL-NAV-EX-01-WORLD-EDIT",
+          "transitionId": "EX-01-WORLD-DETAIL-NAV-EDIT",
           "nextScreenId": "EX-01-WORLD-EDIT",
           "handlerId": "INT-SCR-003-HANDLER-ROUTE-INT-SCR-003-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         },
         {
           "eventBindingId": "INT-SCR-003-EVT-02",
           "uiId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS",
           "eventId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS-EVT-CLICK",
-          "transitionId": "EX-01-WORLD-DETAIL-NAV-EX-01-CONTINENT-LIST",
+          "transitionId": "EX-01-WORLD-DETAIL-NAV-CONTINENTS",
           "nextScreenId": "EX-01-CONTINENT-LIST",
           "handlerId": "INT-SCR-003-HANDLER-ROUTE-INT-SCR-003-EVT-02",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -1771,12 +1782,13 @@
           "eventBindingId": "INT-SCR-005-EVT-01",
           "uiId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN",
           "eventId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN-EVT-CLICK",
-          "transitionId": "EX-01-CONTINENT-LIST-NAV-EX-01-CONTINENT-DETAIL",
+          "transitionId": "EX-01-CONTINENT-LIST-NAV-OPEN",
           "nextScreenId": "EX-01-CONTINENT-DETAIL",
           "handlerId": "INT-SCR-005-HANDLER-ROUTE-INT-SCR-005-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -2101,23 +2113,25 @@
           "eventBindingId": "INT-SCR-006-EVT-01",
           "uiId": "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT",
           "eventId": "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT-EVT-CLICK",
-          "transitionId": "EX-01-CONTINENT-DETAIL-NAV-EX-01-CONTINENT-EDIT",
+          "transitionId": "EX-01-CONTINENT-DETAIL-NAV-EDIT",
           "nextScreenId": "EX-01-CONTINENT-EDIT",
           "handlerId": "INT-SCR-006-HANDLER-ROUTE-INT-SCR-006-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         },
         {
           "eventBindingId": "INT-SCR-006-EVT-02",
           "uiId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES",
           "eventId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES-EVT-CLICK",
-          "transitionId": "EX-01-CONTINENT-DETAIL-NAV-EX-01-STAGE-LIST",
+          "transitionId": "EX-01-CONTINENT-DETAIL-NAV-STAGES",
           "nextScreenId": "EX-01-STAGE-LIST",
           "handlerId": "INT-SCR-006-HANDLER-ROUTE-INT-SCR-006-EVT-02",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -2770,12 +2784,13 @@
           "eventBindingId": "INT-SCR-008-EVT-01",
           "uiId": "EX-01-STAGE-LIST-UI-BTN-OPEN",
           "eventId": "EX-01-STAGE-LIST-UI-BTN-OPEN-EVT-CLICK",
-          "transitionId": "EX-01-STAGE-LIST-NAV-EX-01-STAGE-DETAIL",
+          "transitionId": "EX-01-STAGE-LIST-NAV-OPEN",
           "nextScreenId": "EX-01-STAGE-DETAIL",
           "handlerId": "INT-SCR-008-HANDLER-ROUTE-INT-SCR-008-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -3100,23 +3115,25 @@
           "eventBindingId": "INT-SCR-009-EVT-01",
           "uiId": "EX-01-STAGE-DETAIL-UI-BTN-EDIT",
           "eventId": "EX-01-STAGE-DETAIL-UI-BTN-EDIT-EVT-CLICK",
-          "transitionId": "EX-01-STAGE-DETAIL-NAV-EX-01-STAGE-EDIT",
+          "transitionId": "EX-01-STAGE-DETAIL-NAV-EDIT",
           "nextScreenId": "EX-01-STAGE-EDIT",
           "handlerId": "INT-SCR-009-HANDLER-ROUTE-INT-SCR-009-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         },
         {
           "eventBindingId": "INT-SCR-009-EVT-02",
           "uiId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D",
           "eventId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D-EVT-CLICK",
-          "transitionId": "EX-01-STAGE-DETAIL-NAV-EX-01-MAP2D-EDIT",
+          "transitionId": "EX-01-STAGE-DETAIL-NAV-MAP2D",
           "nextScreenId": "EX-01-MAP2D-EDIT",
           "handlerId": "INT-SCR-009-HANDLER-ROUTE-INT-SCR-009-EVT-02",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -3853,12 +3870,13 @@
           "eventBindingId": "INT-SCR-011-EVT-01",
           "uiId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW",
           "eventId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW-EVT-CLICK",
-          "transitionId": "EX-01-MAP2D-EDIT-NAV-EX-01-MAP3D-PREVIEW",
+          "transitionId": "EX-01-MAP2D-EDIT-NAV-PREVIEW",
           "nextScreenId": "EX-01-MAP3D-PREVIEW",
           "handlerId": "INT-SCR-011-HANDLER-ROUTE-INT-SCR-011-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -4531,12 +4549,13 @@
           "eventBindingId": "INT-SCR-013-EVT-01",
           "uiId": "EX-02-OBJECT-LIST-UI-BTN-OPEN",
           "eventId": "EX-02-OBJECT-LIST-UI-BTN-OPEN-EVT-CLICK",
-          "transitionId": "EX-02-OBJECT-LIST-NAV-EX-02-OBJECT-DETAIL",
+          "transitionId": "EX-02-OBJECT-LIST-NAV-OPEN",
           "nextScreenId": "EX-02-OBJECT-DETAIL",
           "handlerId": "INT-SCR-013-HANDLER-ROUTE-INT-SCR-013-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -4889,23 +4908,25 @@
           "eventBindingId": "INT-SCR-014-EVT-01",
           "uiId": "EX-02-OBJECT-DETAIL-UI-BTN-EDIT",
           "eventId": "EX-02-OBJECT-DETAIL-UI-BTN-EDIT-EVT-CLICK",
-          "transitionId": "EX-02-OBJECT-DETAIL-NAV-EX-02-OBJECT-EDIT",
+          "transitionId": "EX-02-OBJECT-DETAIL-NAV-EDIT",
           "nextScreenId": "EX-02-OBJECT-EDIT",
           "handlerId": "INT-SCR-014-HANDLER-ROUTE-INT-SCR-014-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         },
         {
           "eventBindingId": "INT-SCR-014-EVT-02",
           "uiId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS",
           "eventId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS-EVT-CLICK",
-          "transitionId": "EX-02-OBJECT-DETAIL-NAV-EX-02-PARTS",
+          "transitionId": "EX-02-OBJECT-DETAIL-NAV-PARTS",
           "nextScreenId": "EX-02-PARTS",
           "handlerId": "INT-SCR-014-HANDLER-ROUTE-INT-SCR-014-EVT-02",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -5886,12 +5907,13 @@
           "eventBindingId": "INT-SCR-017-EVT-01",
           "uiId": "EX-03-BUILDING-LIST-UI-BTN-EDIT",
           "eventId": "EX-03-BUILDING-LIST-UI-BTN-EDIT-EVT-CLICK",
-          "transitionId": "EX-03-BUILDING-LIST-NAV-EX-03-BUILDING-EDIT",
+          "transitionId": "EX-03-BUILDING-LIST-NAV-EDIT",
           "nextScreenId": "EX-03-BUILDING-EDIT",
           "handlerId": "INT-SCR-017-HANDLER-ROUTE-INT-SCR-017-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -6203,12 +6225,13 @@
           "eventBindingId": "INT-SCR-018-EVT-01",
           "uiId": "EX-03-BUILDING-EDIT-UI-BTN-ASSY",
           "eventId": "EX-03-BUILDING-EDIT-UI-BTN-ASSY-EVT-CLICK",
-          "transitionId": "EX-03-BUILDING-EDIT-NAV-EX-03-ASSY-EDIT",
+          "transitionId": "EX-03-BUILDING-EDIT-NAV-ASSY",
           "nextScreenId": "EX-03-ASSY-EDIT",
           "handlerId": "INT-SCR-018-HANDLER-ROUTE-INT-SCR-018-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -6837,12 +6860,13 @@
           "eventBindingId": "INT-SCR-020-EVT-01",
           "uiId": "EX-04-AUDIO-LIST-UI-BTN-OPEN",
           "eventId": "EX-04-AUDIO-LIST-UI-BTN-OPEN-EVT-CLICK",
-          "transitionId": "EX-04-AUDIO-LIST-NAV-EX-04-AUDIO-DETAIL",
+          "transitionId": "EX-04-AUDIO-LIST-NAV-OPEN",
           "nextScreenId": "EX-04-AUDIO-DETAIL",
           "handlerId": "INT-SCR-020-HANDLER-ROUTE-INT-SCR-020-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -7183,12 +7207,13 @@
           "eventBindingId": "INT-SCR-021-EVT-01",
           "uiId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND",
           "eventId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND-EVT-CLICK",
-          "transitionId": "EX-04-AUDIO-DETAIL-NAV-EX-04-AUDIO-BIND",
+          "transitionId": "EX-04-AUDIO-DETAIL-NAV-BIND",
           "nextScreenId": "EX-04-AUDIO-BIND",
           "handlerId": "INT-SCR-021-HANDLER-ROUTE-INT-SCR-021-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -7834,12 +7859,13 @@
           "eventBindingId": "INT-SCR-023-EVT-01",
           "uiId": "EX-05-GENERATOR-UI-BTN-JOBS",
           "eventId": "EX-05-GENERATOR-UI-BTN-JOBS-EVT-CLICK",
-          "transitionId": "EX-05-GENERATOR-NAV-EX-05-JOBS",
+          "transitionId": "EX-05-GENERATOR-NAV-JOBS",
           "nextScreenId": "EX-05-JOBS",
           "handlerId": "INT-SCR-023-HANDLER-ROUTE-INT-SCR-023-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -8159,12 +8185,13 @@
           "eventBindingId": "INT-SCR-024-EVT-01",
           "uiId": "EX-05-JOBS-UI-BTN-QUALITY",
           "eventId": "EX-05-JOBS-UI-BTN-QUALITY-EVT-CLICK",
-          "transitionId": "EX-05-JOBS-NAV-EX-05-QUALITY",
+          "transitionId": "EX-05-JOBS-NAV-QUALITY",
           "nextScreenId": "EX-05-QUALITY",
           "handlerId": "INT-SCR-024-HANDLER-ROUTE-INT-SCR-024-EVT-01",
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
-          "dispatchMethod": "navigate"
+          "dispatchMethod": "navigate",
+          "transitionReferenceStatus": "resolved-exact-from-to-ui"
         }
       ],
       "navigationEdges": [
@@ -9866,6 +9893,14 @@
         "automated consistency tests and CI pass"
       ]
     },
-    "mobileInteractionSpecification": "28/28 screens: touch targets, safe areas, font sizes, scrolling, focus, overflow and orientation rules defined; device acceptance pending"
+    "mobileInteractionSpecification": "28/28 screens: touch targets, safe areas, font sizes, scrolling, focus, overflow and orientation rules defined; device acceptance pending",
+    "navigationReferenceAudit": {
+      "externalEdgeCount": 27,
+      "internalEventCount": 27,
+      "correctedTransitionIds": 27,
+      "unmatchedEventIds": [],
+      "matchRule": "exact source screen, target screen and triggering UI ID",
+      "status": "all-internal-events-referenced"
+    }
   }
 }
