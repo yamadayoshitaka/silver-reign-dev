@@ -1,4 +1,5 @@
 import {sampleTerrainHeight} from '../terrain-layer1.mjs';
+import {SURFACE_FACE_CLEARANCE_M} from './swim-face-clearance.mjs';
 // T04/T05 transition guard: water below a cliff must not teleport a falling
 // avatar to the sea surface. The same layer-1 seabed height drives depth.
 export function shouldEnterSwimming({waterY,terrainY,avatarY,neckHeightM,hasAvatar=true,wasSwimming=false}){
@@ -6,7 +7,7 @@ export function shouldEnterSwimming({waterY,terrainY,avatarY,neckHeightM,hasAvat
  if(waterY<terrainY)return false; // Dry terrain above sea level is normal, not malformed water.
  // The dive controller keeps the feet at least 0.15m above seabed while
  // floating targets the neck 0.12m below the waterline: require 0.27m clearance.
- if(!hasAvatar||waterY-terrainY<neckHeightM+0.27)return false;
+ if(!hasAvatar||waterY-terrainY<neckHeightM+0.15+SURFACE_FACE_CLEARANCE_M)return false;
  if(avatarY===null)return true; // initial spawn in deep water
  if(!Number.isFinite(avatarY))throw Error('invalid avatar elevation');
  // Hysteresis: the swimming target is slightly ABOVE the entry threshold.
