@@ -90,3 +90,25 @@ test('saved 2D L1 collider is authoritative for water depth and dry terrain',asy
  assert.equal(resolveRegisteredWaterDepth({collider,x:-1,z:4,waterY:5}),null);
  assert.throws(()=>resolveRegisteredWaterDepth({collider,x:4,z:4,waterY:NaN}));
 });
+
+test('cliff entry fires once only after actual immersion, never teleports',async()=>{
+ const {actor,sounds}=create({collider:field(-25),spawn:{x:2,z:4,footY:5},waterAt:()=>0});
+ let s=await frame(actor);
+ assert.equal(s.swimming,false);
+ assert.ok(s.footY<5&&s.footY>4);
+ for(let i=0;i<40;i++)s=await frame(actor);
+ assert.equal(s.swimming,true);
+ assert.equal(sounds.filter(([id])=>id==='ACT-NEWDEV-ENTERWATER').length,1);
+ for(let i=0;i<20;i++)await frame(actor);
+ assert.equal(sounds.filter(([id])=>id==='ACT-NEWDEV-ENTERWATER').length,1);
+});
+test('walkable L1 slope advances but steep rising L1 is collision blocked',async()=>{
+ const slope=field((x)=>x*.1),walk=create({collider:slope,spawn:{x:2,z:4}});
+ const before=walk.actor.getState().x;
+ for(let i=0;i<5;i++)await frame(walk.actor,{x:1});
+ assert.ok(walk.actor.getState().x>before);
+ const cliff=field((x)=>x>=3?15:0),blocked=create({collider:cliff,spawn:{x:2,z:4}});
+ for(let i=0;i<10;i++)await frame(blocked.actor,{x:1});
+ assert.ok(blocked.actor.getState().x<6);
+ assert.ok(blocked.actor.getState().footY<15);
+});
