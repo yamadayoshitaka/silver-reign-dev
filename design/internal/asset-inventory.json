@@ -3200,8 +3200,7 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "ce2f5b1ffa1aad33307eadab71cc5d4146578148",
-      "contentLength": 258555,
+      "contentLength": 260955,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -19572,9 +19571,8 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "ce2f5b1ffa1aad33307eadab71cc5d4146578148",
       "contentMetadata": {
-        "contentLength": 258555
+        "contentLength": 260955
       }
     },
     {
