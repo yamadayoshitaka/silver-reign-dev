@@ -176,3 +176,19 @@ test('27 navigation events distinguish exact declared function linkage from rout
  assert.equal(routeOnly,26);
  assert.equal(internal.verification.eventFunctionMapping.runtimeVerified,0);
 });
+
+test('architecture reconciliation matches active, retired and event design records',()=>{
+ const r=arch.eventExecutionContract.reconciliation;
+ const active=internal.screens.flatMap(s=>s.functions);
+ const events=internal.screens.flatMap(s=>s.events);
+ const contracts=catalog.items.flatMap(x=>x.functionContracts);
+ assert.equal(r.externalCount,contracts.length);
+ assert.equal(r.activeInternalCount,active.length);
+ assert.equal(r.retiredLegacyCount,internal.retiredFunctionIds.items.length);
+ assert.equal(r.unmappedActiveCount,0);
+ assert.equal(arch.eventExecutionContract.designCoverage.navigationEvents,events.length);
+ assert.equal(arch.eventExecutionContract.designCoverage.declaredFunctionLinkedNavigationEvents,events.filter(x=>x.functionId).length);
+ assert.equal(arch.eventExecutionContract.designCoverage.routeOnlyNavigationEvents,events.filter(x=>!x.functionId).length);
+ assert.equal(arch.eventExecutionContract.designCoverage.verifiedBusinessProgramBindings,0);
+ assert.equal(arch.eventExecutionContract.runtimeImplementation,'not-implemented-awaiting-mock-review-and-design-approval');
+});
