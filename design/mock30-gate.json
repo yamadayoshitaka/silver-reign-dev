@@ -17,7 +17,7 @@
   },
   "validation": {
     "testPath": "tests/mock30-design-integration.test.mjs",
-    "local": "6/6 passed (design ID, reachability, schema, semantic mapping, gate)",
+    "local": "6/6 passed including immutable saved 2D snapshot contract",
     "ci": "pending"
   },
   "mockImplementationAllowed": false,

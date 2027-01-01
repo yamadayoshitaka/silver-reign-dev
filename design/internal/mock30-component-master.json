@@ -514,7 +514,8 @@
       "canonicalMapStorage": {
         "revisionKey": "mock30:test:map-revision",
         "placementKey": "mock30:test:placement",
-        "scope": "continent"
+        "scope": "continent",
+        "readRule": "saved map-revision.snapshot only for 3D; drafts cannot be rendered as saved"
       }
     },
     {
@@ -2233,7 +2234,8 @@
       "canonicalMapStorage": {
         "revisionKey": "mock30:test:map-revision",
         "placementKey": "mock30:test:placement",
-        "scope": "selected"
+        "scope": "selected",
+        "readRule": "saved map-revision.snapshot only for 3D; drafts cannot be rendered as saved"
       }
     },
     {
@@ -3267,7 +3269,8 @@
       "canonicalMapStorage": {
         "revisionKey": "mock30:test:map-revision",
         "placementKey": "mock30:test:placement",
-        "scope": "stage"
+        "scope": "stage",
+        "readRule": "saved map-revision.snapshot only for 3D; drafts cannot be rendered as saved"
       }
     }
   ],
@@ -21341,6 +21344,19 @@
             "generation-failed",
             "generated"
           ]
+        },
+        {
+          "fieldId": "snapshot",
+          "label": "2D保存スナップショット",
+          "type": "snapshot-array",
+          "itemKind": "placement",
+          "readOnly": true
+        },
+        {
+          "fieldId": "sourceVersion",
+          "label": "保存元版",
+          "type": "number",
+          "readOnly": true
         }
       ],
       "storageKey": "mock30:test:map-revision",
@@ -21350,7 +21366,9 @@
       "requiredFields": [
         "scopeKind",
         "scopeId",
-        "state"
+        "state",
+        "snapshot",
+        "sourceVersion"
       ]
     },
     "stage-placement": {
@@ -22571,7 +22589,8 @@
       }
     ],
     "deletePolicy": "inspect inbound refs including dynamically typed scope/master refs; no cascade; confirm only if no refs; record history before/after; mock release disabled",
-    "approval": "confirmed visual source preserved; layout coordinates responsive design not exact pixels of a screenshot; fields are mock sample data not production"
+    "approval": "confirmed visual source preserved; layout coordinates responsive design not exact pixels of a screenshot; fields are mock sample data not production",
+    "canonicalRevision": "The current editable placement registry is draft state. Save validates one scope and copies its full placement set into a new immutable map-revision.snapshot. A saved snapshot is never updated in-place; 3D reads only the chosen saved revision, not the editable registry. Generated status is tracked separately from immutable content; mock generation output is only simulated."
   },
   "legacyFunctionReconciliation": {
     "source": "design/function-spec-catalog.json and design/internal/screen-master.json",

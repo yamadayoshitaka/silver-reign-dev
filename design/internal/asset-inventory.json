@@ -1846,8 +1846,8 @@
         "design/internal/screen-master-30.json",
         "schemas/mock30-registry.schema.json"
       ],
-      "blobSha": "5a3ed973f1ad34c6483ce7cbe5d0d3886e085c6a",
-      "contentLength": 4325,
+      "blobSha": "fc269454ef0609b48775e0b39fcfca84437bcbbc",
+      "contentLength": 4988,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1855,8 +1855,8 @@
       "exists": true,
       "kind": "json",
       "references": [],
-      "blobSha": "f5936c9de0f54997443d11067a94dbb8e2065583",
-      "contentLength": 10517,
+      "blobSha": "dd78fb015a96ef110fe8f703067cd79fd7ba90fa",
+      "contentLength": 10692,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1864,8 +1864,8 @@
       "exists": true,
       "kind": "json",
       "references": [],
-      "blobSha": "2822684451c564bb2ef21f9908084469c2cda1a6",
-      "contentLength": 1092,
+      "blobSha": "44eded200a889bccf7e6f1bccb1979d4bd587a90",
+      "contentLength": 1081,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1873,8 +1873,8 @@
       "exists": true,
       "kind": "document",
       "references": [],
-      "blobSha": "04c03eb17ffe89570d895881f27ba24d18eb6f72",
-      "contentLength": 1304,
+      "blobSha": "35be9e35e8e77c01688c09085dcefc0007b98e96",
+      "contentLength": 1502,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1891,8 +1891,8 @@
         "design/internal/mock30-component-master.json",
         "schemas/mock30-registry.schema.json"
       ],
-      "blobSha": "f55c327bbd9328f96bf511e3890795d976af94b1",
-      "contentLength": 7159,
+      "blobSha": "ef9ce1e38783dccaa23ae59806e6f9e4815c2cb9",
+      "contentLength": 7463,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1904,8 +1904,8 @@
         "design/navigation-30.json",
         "schemas/mock30-registry.schema.json"
       ],
-      "blobSha": "42ed229f5aa15b9e171dc2a82ad5fe2fb3f6659e",
-      "contentLength": 751885,
+      "blobSha": "290245503c072d8daea78829387dccd08213b68c",
+      "contentLength": 752987,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1913,8 +1913,8 @@
       "exists": true,
       "kind": "json",
       "references": [],
-      "blobSha": "bd6ef4b90980074726f18b3b204dd098dc07783c",
-      "contentLength": 40023,
+      "blobSha": "d2b5e88d8a33660d92e5fddde9ca77a09c513fdc",
+      "contentLength": 40291,
       "verifiedBy": "local exact Git blob hash"
     }
   ],
@@ -9897,7 +9897,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/stage-map-contract-30.json",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-178",
@@ -9931,11 +9931,18 @@
           "previousBlobSha": "c27b06e67fcf3852dc061efc450d8c88e132bac3",
           "blobSha": "5a3ed973f1ad34c6483ce7cbe5d0d3886e085c6a",
           "note": "mock30 detailed design and semantic trace; local design 6/6; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "5a3ed973f1ad34c6483ce7cbe5d0d3886e085c6a",
+          "blobSha": "fc269454ef0609b48775e0b39fcfca84437bcbbc",
+          "note": "Immutable 2D snapshot contract clarified; local 6/6; CI pending"
         }
       ],
-      "blobSha": "5a3ed973f1ad34c6483ce7cbe5d0d3886e085c6a",
+      "blobSha": "fc269454ef0609b48775e0b39fcfca84437bcbbc",
       "contentMetadata": {
-        "contentLength": 4325
+        "contentLength": 4988
       },
       "ciRunId": null,
       "testResult": "local-design-6-pass-CI-pending"
@@ -9946,7 +9953,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "schemas/mock30-map-data.schema.json",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -9962,13 +9969,21 @@
       ],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
-      "changeHistory": [],
-      "blobSha": "f5936c9de0f54997443d11067a94dbb8e2065583",
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "f5936c9de0f54997443d11067a94dbb8e2065583",
+          "blobSha": "dd78fb015a96ef110fe8f703067cd79fd7ba90fa",
+          "note": "Immutable 2D snapshot contract clarified; local 6/6; CI pending"
+        }
+      ],
+      "blobSha": "dd78fb015a96ef110fe8f703067cd79fd7ba90fa",
       "contentMetadata": {
-        "contentLength": 10517
+        "contentLength": 10692
       },
       "ciRunId": null,
-      "testResult": "checkpoint-CI-pending"
+      "testResult": "local-design-6-pass-CI-pending"
     },
     {
       "assetId": "FILE-179",
@@ -9976,7 +9991,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/mock30-gate.json",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [
         {
@@ -9994,11 +10009,18 @@
           "previousBlobSha": "e0603515b09716872e42481c93cba33a9e2e46d6",
           "blobSha": "2822684451c564bb2ef21f9908084469c2cda1a6",
           "note": "mock30 detailed design and semantic trace; local design 6/6; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "2822684451c564bb2ef21f9908084469c2cda1a6",
+          "blobSha": "44eded200a889bccf7e6f1bccb1979d4bd587a90",
+          "note": "Immutable 2D snapshot contract clarified; local 6/6; CI pending"
         }
       ],
-      "blobSha": "2822684451c564bb2ef21f9908084469c2cda1a6",
+      "blobSha": "44eded200a889bccf7e6f1bccb1979d4bd587a90",
       "contentMetadata": {
-        "contentLength": 1092
+        "contentLength": 1081
       },
       "ciRunId": null,
       "testResult": "local-design-6-pass-CI-pending"
@@ -10009,7 +10031,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/MOCK30-INTEGRATION.md",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -10021,11 +10043,18 @@
           "previousBlobSha": "4324e414e67a01de580d04418a0626fcb2e2b22f",
           "blobSha": "04c03eb17ffe89570d895881f27ba24d18eb6f72",
           "note": "mock30 detailed design and semantic trace; local design 6/6; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "04c03eb17ffe89570d895881f27ba24d18eb6f72",
+          "blobSha": "35be9e35e8e77c01688c09085dcefc0007b98e96",
+          "note": "Immutable 2D snapshot contract clarified; local 6/6; CI pending"
         }
       ],
-      "blobSha": "04c03eb17ffe89570d895881f27ba24d18eb6f72",
+      "blobSha": "35be9e35e8e77c01688c09085dcefc0007b98e96",
       "contentMetadata": {
-        "contentLength": 1304
+        "contentLength": 1502
       },
       "ciRunId": null,
       "testResult": "local-design-6-pass-CI-pending"
@@ -10036,7 +10065,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/mock30-design-integration.test.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-174",
@@ -10089,11 +10118,18 @@
           "previousBlobSha": "fcd49044db48fad057aab1c366485a33d0896208",
           "blobSha": "f55c327bbd9328f96bf511e3890795d976af94b1",
           "note": "mock30 detailed design and semantic trace; local design 6/6; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "f55c327bbd9328f96bf511e3890795d976af94b1",
+          "blobSha": "ef9ce1e38783dccaa23ae59806e6f9e4815c2cb9",
+          "note": "Immutable 2D snapshot contract clarified; local 6/6; CI pending"
         }
       ],
-      "blobSha": "f55c327bbd9328f96bf511e3890795d976af94b1",
+      "blobSha": "ef9ce1e38783dccaa23ae59806e6f9e4815c2cb9",
       "contentMetadata": {
-        "contentLength": 7159
+        "contentLength": 7463
       },
       "ciRunId": null,
       "testResult": "local-design-6-pass-CI-pending"
@@ -10104,7 +10140,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/mock30-component-master.json",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-174",
@@ -10136,10 +10172,18 @@
       ],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
-      "changeHistory": [],
-      "blobSha": "42ed229f5aa15b9e171dc2a82ad5fe2fb3f6659e",
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "42ed229f5aa15b9e171dc2a82ad5fe2fb3f6659e",
+          "blobSha": "290245503c072d8daea78829387dccd08213b68c",
+          "note": "Immutable 2D snapshot contract clarified; local 6/6; CI pending"
+        }
+      ],
+      "blobSha": "290245503c072d8daea78829387dccd08213b68c",
       "contentMetadata": {
-        "contentLength": 751885
+        "contentLength": 752987
       },
       "ciRunId": null,
       "testResult": "local-design-6-pass-CI-pending"
@@ -10150,7 +10194,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "schemas/mock30-registry.schema.json",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -10171,10 +10215,18 @@
       ],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
-      "changeHistory": [],
-      "blobSha": "bd6ef4b90980074726f18b3b204dd098dc07783c",
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "bd6ef4b90980074726f18b3b204dd098dc07783c",
+          "blobSha": "d2b5e88d8a33660d92e5fddde9ca77a09c513fdc",
+          "note": "Immutable 2D snapshot contract clarified; local 6/6; CI pending"
+        }
+      ],
+      "blobSha": "d2b5e88d8a33660d92e5fddde9ca77a09c513fdc",
       "contentMetadata": {
-        "contentLength": 40023
+        "contentLength": 40291
       },
       "ciRunId": null,
       "testResult": "local-design-6-pass-CI-pending"

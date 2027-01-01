@@ -525,5 +525,6 @@
       }
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$comment": "Historical draft for checkpoint only. Superseded for the 30-screen mock by schemas/mock30-registry.schema.json. Do not use this as an executable data source."
 }

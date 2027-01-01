@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "design-contract",
-  "schema": "schemas/mock30-map-data.schema.json",
+  "schema": "schemas/mock30-registry.schema.json",
   "idPolicy": "Immutable IDs; master and placement distinct. Scope-qualified lookup and version checked on writes.",
   "sources": [
     "design/screen-layouts.json",
@@ -83,7 +83,8 @@
     "Stage placement deletion never deletes stage master.",
     "All four layers are scoped to saved 2D revision; layer1 shape/physics, layer2 PBR, layer3 objects, layer4 environment.",
     "No direct writes from 3D view.",
-    "No production data or production storage."
+    "No production data or production storage.",
+    "Every saved map revision contains the complete immutable placement snapshot; generation and 3D read that revision, not mutable draft records."
   ],
   "pipeline": [
     {
@@ -135,6 +136,11 @@
   "canonicalStorage": {
     "revision": "mock30:test:map-revision",
     "placement": "mock30:test:placement",
-    "source": "single shared continent/stage/instance editor storage"
-  }
+    "source": "single shared continent/stage/instance editor draft store",
+    "canonical": "immutable saved map-revision.snapshot, versioned by revisionId",
+    "readRule": "3D only reads selected saved revision snapshot; never current draft placements",
+    "ownership": "each snapshot has placements scoped to same scopeKind/scopeId; stageId if supplied must equal stage scopeId",
+    "generationState": "derived status separate from immutable snapshot"
+  },
+  "legacyMapSchema": "schemas/mock30-map-data.schema.json (historical draft only; not an executable schema for the new mock)"
 }
