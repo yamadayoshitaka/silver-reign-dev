@@ -87,3 +87,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-03/INF-04 CRUD integration
 - `mutateInventory` now invokes `reconcileInventoryReferences` before validating and returning every create/update/delete result, so reverse edges cannot remain stale after a registry mutation. Added regression test for creating a reference, moving it to a different target on update, and preserving the input snapshot. File persistence and all-master UI wiring remain pending. Baseline commit 14c15053aea058e3ac3caa93b10403c4e877ac23 passed core 53121036961 and Android 53121036968.
+
+### INF-06 impact selection and preflight preview
+- Added `impactedByPaths` for mapping changed registered repository paths to their transitive dependent asset IDs, excluding unregistered paths, and `previewInventoryMutation` for a non-mutating preflight of affected IDs and the prospective CRUD snapshot. Added regressions for transitive closure, deduplication, path validation, and preview immutability. CI baseline 27ac7b761b18c2919cd3981440519f1503bfdc44 passed core 53121199899 and Android 53121199862. Actual CI test selection integration and transaction persistence remain pending.
