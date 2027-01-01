@@ -57,7 +57,7 @@ export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new
   try{return Promise.resolve(a.play()).then(()=>{
    if(disposed||player!==a){release(a);return false;}unlocked=true;return true;
   },e=>{if(player!==a||disposed){release(a);return false;}stopBgm();onError(e);throw e;});}
-  catch(e){stopBgm();onError(e);return Promise.reject(e);}
+  catch(e){if(player!==a||disposed){release(a);return Promise.resolve(false);}stopBgm();onError(e);return Promise.reject(e);}
  }
  async function emit(actionId,event){
   const effect=catalog.effect(actionId,event);
