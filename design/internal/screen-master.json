@@ -279,7 +279,39 @@
             "INT-SCR-001-STATE-ERROR",
             "INT-SCR-001-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-00-MENU-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -674,7 +706,39 @@
             "INT-SCR-002-STATE-ERROR",
             "INT-SCR-002-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-01-WORLD-LIST-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -972,7 +1036,39 @@
             "INT-SCR-003-STATE-ERROR",
             "INT-SCR-003-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-01-WORLD-DETAIL-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -1287,7 +1383,39 @@
             "INT-SCR-004-STATE-ERROR",
             "INT-SCR-004-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-01-WORLD-EDIT-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -1577,7 +1705,39 @@
             "INT-SCR-005-STATE-ERROR",
             "INT-SCR-005-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-01-CONTINENT-LIST-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -1875,7 +2035,39 @@
             "INT-SCR-006-STATE-ERROR",
             "INT-SCR-006-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-01-CONTINENT-DETAIL-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -2190,7 +2382,39 @@
             "INT-SCR-007-STATE-ERROR",
             "INT-SCR-007-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-01-CONTINENT-EDIT-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -2480,7 +2704,39 @@
             "INT-SCR-008-STATE-ERROR",
             "INT-SCR-008-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-01-STAGE-LIST-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -2778,7 +3034,39 @@
             "INT-SCR-009-STATE-ERROR",
             "INT-SCR-009-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-01-STAGE-DETAIL-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -3093,7 +3381,39 @@
             "INT-SCR-010-STATE-ERROR",
             "INT-SCR-010-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-01-STAGE-EDIT-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -3443,7 +3763,39 @@
             "INT-SCR-011-STATE-ERROR",
             "INT-SCR-011-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-01-MAP2D-EDIT-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -3794,7 +4146,39 @@
             "INT-SCR-012-STATE-ERROR",
             "INT-SCR-012-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-01-MAP3D-PREVIEW-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -4081,7 +4465,39 @@
             "INT-SCR-013-STATE-ERROR",
             "INT-SCR-013-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-02-OBJECT-LIST-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -4399,7 +4815,39 @@
             "INT-SCR-014-STATE-ERROR",
             "INT-SCR-014-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-02-OBJECT-DETAIL-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -4737,7 +5185,39 @@
             "INT-SCR-015-STATE-ERROR",
             "INT-SCR-015-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-02-OBJECT-EDIT-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -5030,7 +5510,39 @@
             "INT-SCR-016-STATE-ERROR",
             "INT-SCR-016-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-02-PARTS-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -5308,7 +5820,39 @@
             "INT-SCR-017-STATE-ERROR",
             "INT-SCR-017-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-03-BUILDING-LIST-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -5593,7 +6137,39 @@
             "INT-SCR-018-STATE-ERROR",
             "INT-SCR-018-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-03-BUILDING-EDIT-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -5885,7 +6461,39 @@
             "INT-SCR-019-STATE-ERROR",
             "INT-SCR-019-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-03-ASSY-EDIT-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -6163,7 +6771,39 @@
             "INT-SCR-020-STATE-ERROR",
             "INT-SCR-020-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-04-AUDIO-LIST-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -6469,7 +7109,39 @@
             "INT-SCR-021-STATE-ERROR",
             "INT-SCR-021-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-04-AUDIO-DETAIL-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -6770,7 +7442,39 @@
             "INT-SCR-022-STATE-ERROR",
             "INT-SCR-022-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-04-AUDIO-BIND-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -7056,7 +7760,39 @@
             "INT-SCR-023-STATE-ERROR",
             "INT-SCR-023-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-05-GENERATOR-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -7357,7 +8093,39 @@
             "INT-SCR-024-STATE-ERROR",
             "INT-SCR-024-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-05-JOBS-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -7649,7 +8417,39 @@
             "INT-SCR-025-STATE-ERROR",
             "INT-SCR-025-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-05-QUALITY-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -7955,7 +8755,39 @@
             "INT-SCR-026-STATE-ERROR",
             "INT-SCR-026-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-06-UI-LIST-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -8265,7 +9097,39 @@
             "INT-SCR-027-STATE-ERROR",
             "INT-SCR-027-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-07-BINDINGS-LIST-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -8580,7 +9444,39 @@
             "INT-SCR-028-STATE-ERROR",
             "INT-SCR-028-STATE-CONFIRM"
           ],
-          "layoutMode": "registry-driven"
+          "layoutMode": "registry-driven",
+          "mobileInteraction": {
+            "specId": "EX-08-CHARACTER-LIST-MOBILE-UX",
+            "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+            "minimumTapTargetPx": 44,
+            "minimumControlSpacingPx": 8,
+            "baseFontPx": 16,
+            "minimumReadableFontPx": 14,
+            "minimumInputFontPx": 16,
+            "contentMaxWidth": "100%",
+            "horizontalOverflow": "prohibited",
+            "safeArea": {
+              "top": "env(safe-area-inset-top)",
+              "bottom": "env(safe-area-inset-bottom)",
+              "left": "env(safe-area-inset-left)",
+              "right": "env(safe-area-inset-right)"
+            },
+            "scrolling": {
+              "direction": "vertical",
+              "touchAction": "pan-y",
+              "preserveScrollOnBack": true
+            },
+            "focus": {
+              "visibleIndicator": true,
+              "keyboardReachable": true
+            },
+            "form": {
+              "stickyActions": "only-if-not-obscuring-content",
+              "unsavedChangesGuard": true
+            },
+            "orientation": "portrait-primary-landscape-supported",
+            "verification": "design-contract-only-physical-device-test-pending"
+          }
         }
       },
       "functions": [
@@ -8969,6 +9865,7 @@
         "UI events have verified dispatch contracts",
         "automated consistency tests and CI pass"
       ]
-    }
+    },
+    "mobileInteractionSpecification": "28/28 screens: touch targets, safe areas, font sizes, scrolling, focus, overflow and orientation rules defined; device acceptance pending"
   }
 }
