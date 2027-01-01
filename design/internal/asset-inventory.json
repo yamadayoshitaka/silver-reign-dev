@@ -3152,8 +3152,8 @@
         "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
         "tests/registered-gameplay-hud-browser.mjs"
       ],
-      "blobSha": "940c2fb5aaafe11fc6a8092900c7e7e28da2991e",
-      "contentLength": 13627,
+      "blobSha": "22f682bd037286626a9c5f53ca919544f4694864",
+      "contentLength": 14589,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -19129,9 +19129,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "940c2fb5aaafe11fc6a8092900c7e7e28da2991e",
+      "blobSha": "22f682bd037286626a9c5f53ca919544f4694864",
       "contentMetadata": {
-        "contentLength": 13627
+        "contentLength": 14589
       }
     },
     {
