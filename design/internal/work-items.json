@@ -791,47 +791,47 @@
     "recordSchema": "schemas/mock30-registry.schema.json"
   },
   "mock30Workstream": {
-    "status": "design-contract-awaiting-CI",
+    "status": "design-verified-mock-authorized",
     "items": [
       {
         "id": "M30-01",
         "task": "approved-source-inventory",
-        "status": "design-local-verified-ci-pending"
+        "status": "completed-design-verified"
       },
       {
         "id": "M30-02",
         "task": "legacy-crosswalk",
-        "status": "design-local-verified-ci-pending"
+        "status": "completed-design-verified"
       },
       {
         "id": "M30-03",
         "task": "navigation-design",
-        "status": "design-local-verified-ci-pending"
+        "status": "completed-design-verified"
       },
       {
         "id": "M30-04",
         "task": "internal-master",
-        "status": "design-local-verified-ci-pending"
+        "status": "completed-design-verified"
       },
       {
         "id": "M30-05",
         "task": "stage-map-contract",
-        "status": "design-local-verified-ci-pending"
+        "status": "completed-design-verified"
       },
       {
         "id": "M30-06",
         "task": "component-schema",
-        "status": "design-local-verified-ci-pending"
+        "status": "completed-design-verified"
       },
       {
         "id": "M30-07",
         "task": "function-reconciliation",
-        "status": "design-local-verified-ci-pending"
+        "status": "completed-design-verified"
       },
       {
         "id": "M30-08",
         "task": "design-gate",
-        "status": "local-pass-ci-pending"
+        "status": "completed-design-verified"
       },
       {
         "id": "M30-09",
@@ -858,6 +858,27 @@
         53093365540
       ],
       "result": "success"
+    },
+    "designGateEvidence": {
+      "commit": "b33f64902039e10352d2d2ab7d3bd5f808336e32",
+      "runs": [
+        {
+          "id": 53094092616,
+          "name": "Data-driven core validation",
+          "conclusion": "success"
+        },
+        {
+          "id": 53094092600,
+          "name": "Isolated Android walk3d test package",
+          "conclusion": "success"
+        },
+        {
+          "id": 53094092564,
+          "name": "Isolated walk3d browser validation",
+          "conclusion": "success"
+        }
+      ],
+      "local": "6/6 passed including immutable saved 2D snapshot contract"
     }
   }
 }

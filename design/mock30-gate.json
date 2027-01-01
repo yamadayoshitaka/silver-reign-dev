@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "status": "design-contract-complete-pending-ci",
+  "status": "design-verified",
   "sourceCount": 30,
   "legacyCount": 28,
   "openDecisions": [],
@@ -18,12 +18,31 @@
   "validation": {
     "testPath": "tests/mock30-design-integration.test.mjs",
     "local": "6/6 passed including immutable saved 2D snapshot contract",
-    "ci": "pending"
+    "ci": {
+      "commit": "b33f64902039e10352d2d2ab7d3bd5f808336e32",
+      "runs": [
+        {
+          "id": 53094092616,
+          "name": "Data-driven core validation",
+          "conclusion": "success"
+        },
+        {
+          "id": 53094092600,
+          "name": "Isolated Android walk3d test package",
+          "conclusion": "success"
+        },
+        {
+          "id": 53094092564,
+          "name": "Isolated walk3d browser validation",
+          "conclusion": "success"
+        }
+      ]
+    }
   },
-  "mockImplementationAllowed": false,
+  "mockImplementationAllowed": true,
   "mockPublicationAllowed": false,
   "productionPublicationAllowed": false,
-  "completionCondition": "Run design validation on exact commit and verify CI success; then separately record gate approval before implementation. Planned mock programs are not claimed executable until phase 2 verification.",
+  "completionCondition": "Design local and same-commit CI passed. Mock implementation allowed; actual mock publication remains blocked until mock acceptance, CI and separate development-only deployment verified.",
   "priorCI": {
     "commit": "63734b452e0cb137ec3b6bd59bbddf9ec3eb7262",
     "runs": [

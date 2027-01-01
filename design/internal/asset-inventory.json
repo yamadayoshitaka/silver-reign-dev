@@ -5,14 +5,14 @@
   "verifiedFiles": [
     {
       "path": "design/internal/work-items.json",
-      "blobSha": "fe479b7a255acfed771205416abf9ee126717bb6",
+      "blobSha": "b8dc826060b51d630892819765e6826c42df0f8a",
       "exists": true,
       "kind": "json",
       "references": [
         "design/internal/DATA-ASSET-INVENTORY-SPEC.md"
       ],
       "verifiedBy": "local exact Git blob hash",
-      "contentLength": 31486
+      "contentLength": 32054
     },
     {
       "path": "design/internal/DATA-ASSET-INVENTORY-SPEC.md",
@@ -835,12 +835,12 @@
     },
     {
       "path": "design/progress.json",
-      "blobSha": "785c083ad8eb09a83172aade464f5ffdfa3c39c2",
+      "blobSha": "cc549bcbe757518ee6c3a6d33335654716e535c2",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "local exact Git blob hash",
-      "contentLength": 9532
+      "contentLength": 10033
     },
     {
       "path": "design/requirements.json",
@@ -1864,8 +1864,8 @@
       "exists": true,
       "kind": "json",
       "references": [],
-      "blobSha": "44eded200a889bccf7e6f1bccb1979d4bd587a90",
-      "contentLength": 1081,
+      "blobSha": "a9934f2cecc4dffb2c2383dce4a1a17de1454bb9",
+      "contentLength": 1544,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1937,8 +1937,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/work-items.json",
       "exists": true,
-      "blobSha": "fe479b7a255acfed771205416abf9ee126717bb6",
-      "version": 12,
+      "blobSha": "b8dc826060b51d630892819765e6826c42df0f8a",
+      "version": 13,
       "dependencies": [
         {
           "targetId": "FILE-002",
@@ -1956,7 +1956,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 31486
+        "contentLength": 32054
       },
       "changeHistory": [
         {
@@ -2050,12 +2050,19 @@
           "previousBlobSha": "d8263e473f9ae87f38b49a948de5ed9402037115",
           "blobSha": "fe479b7a255acfed771205416abf9ee126717bb6",
           "note": "mock30 detailed design and semantic trace; local design 6/6; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "fe479b7a255acfed771205416abf9ee126717bb6",
+          "blobSha": "b8dc826060b51d630892819765e6826c42df0f8a",
+          "note": "Record design gate verified on b33f64902039e10352d2d2ab7d3bd5f808336e32"
         }
       ],
       "ciRunId": null,
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
-      "testResult": "local-design-6-pass-CI-pending"
+      "testResult": "gate-evidence-recorded"
     },
     {
       "assetId": "FILE-002",
@@ -5048,14 +5055,14 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/progress.json",
       "exists": true,
-      "blobSha": "785c083ad8eb09a83172aade464f5ffdfa3c39c2",
-      "version": 3,
+      "blobSha": "cc549bcbe757518ee6c3a6d33335654716e535c2",
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 9532
+        "contentLength": 10033
       },
       "changeHistory": [
         {
@@ -5071,10 +5078,17 @@
           "previousBlobSha": "bc905e57307cd43775c9918ef4a552499c925975",
           "blobSha": "785c083ad8eb09a83172aade464f5ffdfa3c39c2",
           "note": "mock30 detailed design and semantic trace; local design 6/6; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "785c083ad8eb09a83172aade464f5ffdfa3c39c2",
+          "blobSha": "cc549bcbe757518ee6c3a6d33335654716e535c2",
+          "note": "Record design gate verified on b33f64902039e10352d2d2ab7d3bd5f808336e32"
         }
       ],
       "ciRunId": null,
-      "testResult": "local-design-6-pass-CI-pending"
+      "testResult": "gate-evidence-recorded"
     },
     {
       "assetId": "FILE-081",
@@ -9991,7 +10005,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/mock30-gate.json",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [
         {
@@ -10016,14 +10030,21 @@
           "previousBlobSha": "2822684451c564bb2ef21f9908084469c2cda1a6",
           "blobSha": "44eded200a889bccf7e6f1bccb1979d4bd587a90",
           "note": "Immutable 2D snapshot contract clarified; local 6/6; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "44eded200a889bccf7e6f1bccb1979d4bd587a90",
+          "blobSha": "a9934f2cecc4dffb2c2383dce4a1a17de1454bb9",
+          "note": "Record design gate verified on b33f64902039e10352d2d2ab7d3bd5f808336e32"
         }
       ],
-      "blobSha": "44eded200a889bccf7e6f1bccb1979d4bd587a90",
+      "blobSha": "a9934f2cecc4dffb2c2383dce4a1a17de1454bb9",
       "contentMetadata": {
-        "contentLength": 1081
+        "contentLength": 1544
       },
       "ciRunId": null,
-      "testResult": "local-design-6-pass-CI-pending"
+      "testResult": "gate-evidence-recorded"
     },
     {
       "assetId": "FILE-180",

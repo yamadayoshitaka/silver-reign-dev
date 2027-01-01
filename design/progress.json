@@ -161,7 +161,7 @@
   "internalDesignAuthorized": false,
   "openDecisionCount": 7,
   "approved30Integration": {
-    "status": "integrated-design-contract-pending-ci",
+    "status": "design-verified",
     "screenCount": 30,
     "approvedSourceCount": 30,
     "screenRoster": "design/screen-integration-30.json",
@@ -172,6 +172,26 @@
     "gate": "design/mock30-gate.json",
     "legacyPolicy": "Original 28-screen definitions retained for compatibility/history; new mock must consume 30-screen roster, navigation and component master only.",
     "componentMaster": "design/internal/mock30-component-master.json",
-    "recordSchema": "schemas/mock30-registry.schema.json"
+    "recordSchema": "schemas/mock30-registry.schema.json",
+    "evidence": {
+      "commit": "b33f64902039e10352d2d2ab7d3bd5f808336e32",
+      "runs": [
+        {
+          "id": 53094092616,
+          "name": "Data-driven core validation",
+          "conclusion": "success"
+        },
+        {
+          "id": 53094092600,
+          "name": "Isolated Android walk3d test package",
+          "conclusion": "success"
+        },
+        {
+          "id": 53094092564,
+          "name": "Isolated walk3d browser validation",
+          "conclusion": "success"
+        }
+      ]
+    }
   }
 }
