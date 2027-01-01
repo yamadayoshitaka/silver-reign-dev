@@ -90,6 +90,15 @@ function signatureForBones(bones){
 }
 // Exact skinned vertices at the current animation time, in the same world coordinates
 // as saved L1 terrain. Only called for registered grounded down/recover motions.
+/** Apply only visual Y correction in the saved L1 world frame; never move capsule feet. */
+export function resolveRegisteredGroundPoseCorrection({report,maxCorrectionM,capsuleFootY,supportFootY}){
+ if(!report||![report.minClearance,maxCorrectionM,capsuleFootY,supportFootY].every(finite)||
+  maxCorrectionM<=0||Math.abs(capsuleFootY-supportFootY)>1e-4)
+  throw Error('Ground pose support must share saved L1 capsule world coordinates');
+ const correctionM=Math.max(0,-report.minClearance);
+ if(correctionM>maxCorrectionM+1e-9)throw Error('Ground pose correction exceeds registered limit');
+ return {correctionM,correctedMinClearance:report.minClearance+correctionM,capsuleFootY};
+}
 export function measureSkinnedGroundClearance({meshes,vector,sampleGroundY}){
   let minY=Infinity,minClearance=Infinity,count=0;
   for(const mesh of meshes){
@@ -279,8 +288,9 @@ export async function loadRegisteredWalkCharacter({
         if(support&&state.grounded&&support.motionIds.includes(extraClips.get(externalClip)?.master.id)){
           root.updateMatrixWorld(true);
           const report=measureSkinnedGroundClearance({meshes:supportMeshes,vector:new THREE.Vector3(),sampleGroundY});
-          groundCorrectionM=Math.max(0,-report.minClearance);
-          if(groundCorrectionM>support.maxCorrectionM)throw Error('Ground pose correction exceeds registered limit');
+          const supportY=sampleGroundY(state.x,state.z);
+          const corrected=resolveRegisteredGroundPoseCorrection({report,maxCorrectionM:support.maxCorrectionM,capsuleFootY:state.footY,supportFootY:supportY});
+          groundCorrectionM=corrected.correctionM;
           modelPivot.position.y=restingPivotY+groundCorrectionM;
           root.updateMatrixWorld(true);
           groundReport={...report,correctedMinClearance:report.minClearance+groundCorrectionM,source:extraClips.get(externalClip).source};
