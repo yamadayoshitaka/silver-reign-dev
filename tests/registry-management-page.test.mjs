@@ -1,6 +1,6 @@
 import test from "node:test";import assert from "node:assert/strict";
 import {mountRegistryManagementPage} from "../src/ui/registry-management-page.mjs";
-const doc={createElement(tag){return {tagName:tag,children:[],textContent:"",appendChild(x){this.children.push(x)},removeChild(x){this.children.splice(this.children.indexOf(x),1)},get firstChild(){return this.children[0]},addEventListener(k,fn){this.handler=fn},value:"",checked:false}}};
+const doc={createElement(tag){return {tagName:tag,children:[],textContent:"",appendChild(x){this.children.push(x)},removeChild(x){this.children.splice(this.children.indexOf(x),1)},get firstChild(){return this.children[0]},addEventListener(k,fn){this.handler=fn},setAttribute(k,v){this[k]=v},value:"",checked:false}}};
 test("generic management screen lists registered masters and opens create/edit/delete flows",async()=>{
  const state={records:[{id:"A",version:1,references:[]}],tombstones:[]};
  const store={async read(){return state},async apply(op){if(op.type==="create"){state.records.push({...op.record,version:1});return op.record}return {ok:true}}};

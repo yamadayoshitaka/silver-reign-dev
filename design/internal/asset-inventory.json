@@ -514,14 +514,14 @@
     },
     {
       "path": "tests/registry-management-page.test.mjs",
-      "blobSha": "de2786ec34822083e086a1ee8f5bc14ca6d73c57",
+      "blobSha": "0c4889b6bda65a25eec09040e7eda9658b7291b2",
       "exists": true,
       "kind": "code",
       "references": [
         "src/ui/registry-management-page.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3374
+      "contentLength": 3403
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "5aff60200dc0354172c2eb7aa8b76e480ac277c4",
-      "contentLength": 30214,
+      "blobSha": "d6839b3e8406f8724141b5b2cdd467817215478b",
+      "contentLength": 30447,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -5597,8 +5597,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registry-management-page.test.mjs",
       "exists": true,
-      "blobSha": "de2786ec34822083e086a1ee8f5bc14ca6d73c57",
-      "version": 2,
+      "blobSha": "0c4889b6bda65a25eec09040e7eda9658b7291b2",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-045",
@@ -5619,7 +5619,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3374
+        "contentLength": 3403
       },
       "changeHistory": [
         {
@@ -5628,6 +5628,13 @@
           "previousBlobSha": "3843ccf166c983ef1b2b5779d924e1761e8b8eb9",
           "blobSha": "de2786ec34822083e086a1ee8f5bc14ca6d73c57",
           "note": "Shared draft UI integration regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "de2786ec34822083e086a1ee8f5bc14ca6d73c57",
+          "blobSha": "0c4889b6bda65a25eec09040e7eda9658b7291b2",
+          "note": "Fix DOM mock for shared export test"
         }
       ],
       "ciEvidence": {
@@ -16038,7 +16045,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 52,
+      "version": 53,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16407,11 +16414,18 @@
           "previousBlobSha": "c91d2148d9a76386c334967aacd108995fc52445",
           "blobSha": "5aff60200dc0354172c2eb7aa8b76e480ac277c4",
           "note": "Shared draft UI integration regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "5aff60200dc0354172c2eb7aa8b76e480ac277c4",
+          "blobSha": "d6839b3e8406f8724141b5b2cdd467817215478b",
+          "note": "Fix DOM mock for shared export test"
         }
       ],
-      "blobSha": "5aff60200dc0354172c2eb7aa8b76e480ac277c4",
+      "blobSha": "d6839b3e8406f8724141b5b2cdd467817215478b",
       "contentMetadata": {
-        "contentLength": 30214
+        "contentLength": 30447
       }
     },
     {

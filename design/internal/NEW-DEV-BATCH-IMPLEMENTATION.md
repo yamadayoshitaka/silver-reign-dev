@@ -197,3 +197,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-03 shared export UI integration tests
 - Regression checks verify that optional shared operation exports remain explicitly unapplied, and local-only stores expose no shared-write affordance. No remote mutation is claimed.
+
+### UI mock DOM CI correction
+- Test-only DOM fixture now implements setAttribute for shared draft textarea accessibility metadata. Core CI run 53127890840 failed only on this missing fixture method; production page code unchanged.
