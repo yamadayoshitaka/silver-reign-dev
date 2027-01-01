@@ -19,3 +19,13 @@ test('referenced deletion is blocked; other deletion requires approval',()=>{
  assert.equal(planMigrationDelta([],[base],contract)[0].action,'delete-candidate');
  assert.equal(planMigrationDelta([],[base],contract)[0].placementAllowed,false);
 });
+
+test('repeat fixed source manifest produces zero mutations and stable order',()=>{
+ const second={...base,sourcePath:'dev2/objects/second.glb',localPath:'assets/migration/dev2-character-audio/second.glb',localSha256:'e'.repeat(64)};
+ const desired=[second,base],current=[base,second];
+ const first=planMigrationDelta(desired,current,contract);
+ const rerun=planMigrationDelta(desired,current,contract);
+ assert.deepEqual(first,rerun);
+ assert.deepEqual(first.map(x=>x.action),['skip','skip']);
+ assert.deepEqual(first.map(x=>x.localPath),[base.localPath,second.localPath]);
+});
