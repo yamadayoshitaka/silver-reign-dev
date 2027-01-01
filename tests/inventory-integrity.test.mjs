@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";
-import {validateInventory,reverseDependencies,impactedAssets,assertAssetDeletable,mutateInventory,InventoryError} from "../src/core/inventory-integrity.mjs";
+import {validateInventory,reverseDependencies,impactedAssets,assertAssetDeletable,mutateInventory,reconcileInventoryReferences,InventoryError} from "../src/core/inventory-integrity.mjs";
 const record=(assetId,dependencies=[])=>({assetId,kind:"json",repository:"example/repo",path:assetId+".json",exists:false,dependencies,dependents:[],externalDesignIds:[],lifecycleStatus:"draft"});
 test("valid records and reverse dependency",()=>{const data={schemaVersion:1,records:[record("a"),record("b",[{targetId:"a",relation:"uses",required:true}])]};assert.equal(validateInventory(data).recordCount,2);assert.deepEqual(reverseDependencies(data,"a"),["b"])});
 test("reject missing reference",()=>assert.throws(()=>validateInventory({schemaVersion:1,records:[record("b",[{targetId:"a",relation:"uses",required:true}])]}),{code:"INVENTORY_MISSING_REFERENCE"}));
@@ -38,4 +38,12 @@ test("immutable registry CRUD validates references, revisions, and guarded delet
  const deleted=mutateInventory(updated,"delete","b");
  assert.equal(deleted.records[1].lifecycleStatus,"deleted");
  assert.equal(updated.records[1].lifecycleStatus,"draft");
+});
+
+test("reference reconciliation creates exact reciprocal edges without mutating input",()=>{
+ const original={schemaVersion:1,records:[record("a"),record("b",[{targetId:"a",relation:"uses",required:true}]),record("c",[{targetId:"a",relation:"uses",required:true}])]};
+ const result=reconcileInventoryReferences(original);
+ assert.deepEqual(result.records[0].dependents,[{targetId:"b",relation:"uses",required:true},{targetId:"c",relation:"uses",required:true}]);
+ assert.deepEqual(original.records[0].dependents,[]);
+ assert.deepEqual(reconcileInventoryReferences(result),result);
 });
