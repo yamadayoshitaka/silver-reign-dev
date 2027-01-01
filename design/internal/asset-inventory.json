@@ -3305,7 +3305,7 @@
       "dependents": [
         {
           "targetId": "FILE-131",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -3453,7 +3453,7 @@
       "dependents": [
         {
           "targetId": "FILE-001",
-          "relation": "referenced-by",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -3494,12 +3494,12 @@
       "dependents": [
         {
           "targetId": "FILE-024",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-032",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -3532,7 +3532,7 @@
       "dependents": [
         {
           "targetId": "FILE-003",
-          "relation": "referenced-by",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -3564,7 +3564,7 @@
       "dependents": [
         {
           "targetId": "FILE-003",
-          "relation": "referenced-by",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -3670,57 +3670,57 @@
       "dependents": [
         {
           "targetId": "FILE-010",
-          "relation": "referenced-by",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-014",
-          "relation": "referenced-by",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-015",
-          "relation": "referenced-by",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-019",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-022",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-023",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-038",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-041",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-047",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-050",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-185",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -3759,12 +3759,12 @@
       "dependents": [
         {
           "targetId": "FILE-016",
-          "relation": "referenced-by",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-019",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -3814,12 +3814,12 @@
       "dependents": [
         {
           "targetId": "FILE-013",
-          "relation": "referenced-by",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-017",
-          "relation": "referenced-by",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -3943,7 +3943,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -4004,7 +4004,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -4043,7 +4043,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -4082,7 +4082,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -4138,7 +4138,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -4561,7 +4561,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -4651,7 +4651,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -4690,7 +4690,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -4729,17 +4729,17 @@
       "dependents": [
         {
           "targetId": "FILE-025",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-030",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-031",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -4778,7 +4778,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -4811,17 +4811,17 @@
       "dependents": [
         {
           "targetId": "FILE-027",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-030",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-032",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -4860,7 +4860,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -4893,17 +4893,17 @@
       "dependents": [
         {
           "targetId": "FILE-029",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-030",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-032",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -4941,7 +4941,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -4989,7 +4989,7 @@
       "dependents": [
         {
           "targetId": "FILE-031",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -5033,7 +5033,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -5082,12 +5082,12 @@
       "dependents": [
         {
           "targetId": "FILE-033",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-034",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -5125,7 +5125,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -5163,12 +5163,12 @@
       "dependents": [
         {
           "targetId": "FILE-035",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-036",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -5206,7 +5206,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -5244,7 +5244,7 @@
       "dependents": [
         {
           "targetId": "FILE-037",
-          "relation": "tested-by",
+          "relation": "tests",
           "required": true
         }
       ],
@@ -5282,7 +5282,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -5320,7 +5320,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -5353,12 +5353,12 @@
       "dependents": [
         {
           "targetId": "FILE-040",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-041",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -5397,7 +5397,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -5441,12 +5441,12 @@
       "dependents": [
         {
           "targetId": "FILE-042",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-045",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -5485,7 +5485,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -5518,12 +5518,12 @@
       "dependents": [
         {
           "targetId": "FILE-044",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-045",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -5562,7 +5562,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -5606,12 +5606,12 @@
       "dependents": [
         {
           "targetId": "FILE-046",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-048",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -5672,7 +5672,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -5745,17 +5745,17 @@
       "dependents": [
         {
           "targetId": "FILE-048",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-049",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         },
         {
           "targetId": "FILE-051",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -5891,7 +5891,7 @@
       "dependents": [
         {
           "targetId": "FILE-049",
-          "relation": "imported-by",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -5935,7 +5935,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -6041,13 +6041,13 @@
       ],
       "dependents": [
         {
-          "targetId": "FILE-051",
-          "relation": "imported-by",
+          "targetId": "FILE-047",
+          "relation": "imports",
           "required": true
         },
         {
-          "targetId": "FILE-047",
-          "relation": "imported-by",
+          "targetId": "FILE-051",
+          "relation": "imports",
           "required": true
         }
       ],
@@ -6091,7 +6091,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -6166,7 +6166,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -6254,7 +6254,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -6376,7 +6376,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -6845,8 +6845,8 @@
       "dependents": [
         {
           "targetId": "FILE-142",
-          "required": true,
-          "relation": "screen layout design depends on this registry"
+          "relation": "navigation definitions",
+          "required": true
         }
       ],
       "externalDesignIds": [],
@@ -6974,8 +6974,8 @@
       "dependents": [
         {
           "targetId": "FILE-142",
-          "required": true,
-          "relation": "screen layout design depends on this registry"
+          "relation": "screen definitions",
+          "required": true
         }
       ],
       "externalDesignIds": [],
@@ -7088,7 +7088,7 @@
       "dependents": [
         {
           "targetId": "FILE-089",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -7137,7 +7137,7 @@
       "dependents": [
         {
           "targetId": "FILE-089",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -7186,7 +7186,7 @@
       "dependents": [
         {
           "targetId": "FILE-089",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -7300,68 +7300,68 @@
       ],
       "dependents": [
         {
+          "targetId": "FILE-103",
+          "relation": "references-file",
+          "required": true
+        },
+        {
           "targetId": "FILE-108",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-123",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
-          "targetId": "FILE-103",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
-          "targetId": "FILE-133",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-132",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
-          "targetId": "FILE-138",
-          "relation": "referenced-by-file",
+          "targetId": "FILE-133",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-137",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
-          "targetId": "FILE-197",
-          "relation": "referenced-by-file",
+          "targetId": "FILE-138",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-200",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-201",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-202",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-204",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -7415,7 +7415,7 @@
       "dependents": [
         {
           "targetId": "FILE-089",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -7464,7 +7464,7 @@
       "dependents": [
         {
           "targetId": "FILE-089",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
@@ -7518,7 +7518,7 @@
       "dependents": [
         {
           "targetId": "FILE-089",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -7567,7 +7567,7 @@
       "dependents": [
         {
           "targetId": "FILE-089",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
@@ -7621,7 +7621,7 @@
       "dependents": [
         {
           "targetId": "FILE-089",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -7670,7 +7670,7 @@
       "dependents": [
         {
           "targetId": "FILE-089",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -7719,7 +7719,7 @@
       "dependents": [
         {
           "targetId": "FILE-089",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
@@ -7773,7 +7773,7 @@
       "dependents": [
         {
           "targetId": "FILE-089",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -7822,22 +7822,22 @@
       "dependents": [
         {
           "targetId": "FILE-102",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-103",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
-          "targetId": "FILE-197",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -7886,22 +7886,22 @@
       "dependents": [
         {
           "targetId": "FILE-102",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-103",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
-          "targetId": "FILE-197",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -7950,22 +7950,22 @@
       "dependents": [
         {
           "targetId": "FILE-102",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-103",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
-          "targetId": "FILE-197",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -8014,22 +8014,22 @@
       "dependents": [
         {
           "targetId": "FILE-102",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-103",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
-          "targetId": "FILE-197",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -8098,33 +8098,33 @@
       ],
       "dependents": [
         {
-          "targetId": "FILE-108",
-          "relation": "referenced-by-file",
+          "targetId": "FILE-103",
+          "relation": "references-file",
           "required": true
         },
         {
-          "targetId": "FILE-103",
-          "relation": "referenced-by-file",
+          "targetId": "FILE-108",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-115",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-124",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
-          "targetId": "FILE-197",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -8202,12 +8202,12 @@
       "dependents": [
         {
           "targetId": "FILE-109",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-114",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
@@ -8272,7 +8272,7 @@
       "dependents": [
         {
           "targetId": "FILE-113",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -8326,17 +8326,17 @@
       "dependents": [
         {
           "targetId": "FILE-112",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
-          "targetId": "FILE-119",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-114",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-119",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -8472,7 +8472,7 @@
       "dependents": [
         {
           "targetId": "FILE-109",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -8535,7 +8535,7 @@
       "dependents": [
         {
           "targetId": "FILE-131",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -8667,7 +8667,7 @@
       "dependents": [
         {
           "targetId": "FILE-113",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -8726,13 +8726,13 @@
       ],
       "dependents": [
         {
-          "targetId": "FILE-119",
-          "relation": "referenced-by-file",
+          "targetId": "FILE-114",
+          "relation": "references-file",
           "required": true
         },
         {
-          "targetId": "FILE-114",
-          "relation": "referenced-by-file",
+          "targetId": "FILE-119",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -8802,43 +8802,43 @@
       ],
       "dependents": [
         {
-          "targetId": "FILE-109",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
           "targetId": "FILE-103",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
-          "targetId": "FILE-121",
-          "relation": "referenced-by-file",
+          "targetId": "FILE-109",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-114",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
-          "targetId": "FILE-128",
-          "relation": "referenced-by-file",
+          "targetId": "FILE-121",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-124",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
-          "targetId": "FILE-197",
-          "relation": "referenced-by-file",
+          "targetId": "FILE-128",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "references-file",
           "required": true
         },
         {
@@ -8928,7 +8928,7 @@
       "dependents": [
         {
           "targetId": "FILE-134",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -9011,22 +9011,22 @@
       "dependents": [
         {
           "targetId": "FILE-114",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-124",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-197",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-205",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -9068,37 +9068,37 @@
       "dependents": [
         {
           "targetId": "FILE-119",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-121",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-125",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-185",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-288",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         },
         {
           "targetId": "FILE-290",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         },
         {
           "targetId": "FILE-292",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -9151,38 +9151,38 @@
       "dependencies": [],
       "dependents": [
         {
-          "targetId": "FILE-121",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
           "targetId": "FILE-115",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
-          "targetId": "FILE-124",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
-          "targetId": "FILE-128",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-118",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-121",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-124",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-127",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-128",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-129",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
@@ -9197,12 +9197,12 @@
         },
         {
           "targetId": "FILE-289",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         },
         {
           "targetId": "FILE-296",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -9250,22 +9250,22 @@
       "dependents": [
         {
           "targetId": "FILE-121",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
-          "targetId": "FILE-128",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-124",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-128",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-288",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -9328,17 +9328,17 @@
       "dependents": [
         {
           "targetId": "FILE-121",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-122",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-292",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -9399,12 +9399,12 @@
       "dependents": [
         {
           "targetId": "FILE-119",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-126",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -9476,17 +9476,17 @@
       "dependents": [
         {
           "targetId": "FILE-114",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-129",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-205",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
@@ -9569,7 +9569,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -9644,7 +9644,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -9724,7 +9724,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -9784,7 +9784,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -9844,7 +9844,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -9891,7 +9891,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -9949,7 +9949,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -10002,7 +10002,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -10133,7 +10133,7 @@
       "dependents": [
         {
           "targetId": "FILE-109",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -10223,7 +10223,7 @@
       "dependents": [
         {
           "targetId": "FILE-133",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -10282,7 +10282,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -10330,7 +10330,7 @@
       "dependents": [
         {
           "targetId": "FILE-130",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -10402,17 +10402,17 @@
       "dependents": [
         {
           "targetId": "FILE-089",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-200",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-202",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -10460,22 +10460,22 @@
       "dependents": [
         {
           "targetId": "FILE-089",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-137",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-200",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-202",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -10541,7 +10541,7 @@
       "dependents": [
         {
           "targetId": "FILE-199",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -10600,22 +10600,22 @@
       "dependents": [
         {
           "targetId": "FILE-121",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-139",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-205",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-292",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -10683,7 +10683,7 @@
       "dependents": [
         {
           "targetId": "FILE-018",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -10766,7 +10766,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11186,7 +11186,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11211,7 +11211,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11236,7 +11236,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11261,7 +11261,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11286,7 +11286,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11311,7 +11311,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11336,7 +11336,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11361,7 +11361,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11386,7 +11386,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11411,7 +11411,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11436,7 +11436,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11461,7 +11461,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11486,7 +11486,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11511,7 +11511,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11536,7 +11536,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11561,7 +11561,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11586,7 +11586,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11611,7 +11611,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11636,7 +11636,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11661,7 +11661,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11686,7 +11686,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11711,7 +11711,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11736,7 +11736,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11761,7 +11761,7 @@
       "dependents": [
         {
           "targetId": "FILE-174",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11912,27 +11912,27 @@
       "dependents": [
         {
           "targetId": "FILE-175",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-181",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-182",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-193",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11971,22 +11971,22 @@
       "dependents": [
         {
           "targetId": "FILE-176",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-181",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-182",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -12030,12 +12030,12 @@
       "dependents": [
         {
           "targetId": "FILE-177",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-181",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -12084,7 +12084,7 @@
       "dependents": [
         {
           "targetId": "FILE-181",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -12124,12 +12124,12 @@
       "dependents": [
         {
           "targetId": "FILE-177",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-181",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -12162,12 +12162,12 @@
       "dependents": [
         {
           "targetId": "FILE-181",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -12373,22 +12373,22 @@
       "dependents": [
         {
           "targetId": "FILE-176",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-181",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-198",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -12426,28 +12426,28 @@
       "dependencies": [],
       "dependents": [
         {
-          "targetId": "FILE-182",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
           "targetId": "FILE-177",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-181",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-182",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-198",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -12486,7 +12486,7 @@
       "dependents": [
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -12530,17 +12530,17 @@
       "dependents": [
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-189",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-198",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -12576,7 +12576,7 @@
       "dependents": [
         {
           "targetId": "FILE-190",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -12608,7 +12608,7 @@
       "dependents": [
         {
           "targetId": "FILE-186",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -12757,12 +12757,12 @@
       "dependents": [
         {
           "targetId": "FILE-186",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-190",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -13000,12 +13000,12 @@
       "dependents": [
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-190",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -13046,7 +13046,7 @@
       "dependents": [
         {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -13100,18 +13100,18 @@
       "dependencies": [],
       "dependents": [
         {
+          "targetId": "FILE-188",
+          "relation": "references-file",
+          "required": true
+        },
+        {
           "targetId": "FILE-196",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-197",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
-          "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -13152,12 +13152,12 @@
       "dependents": [
         {
           "targetId": "FILE-198",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-199",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -13242,18 +13242,18 @@
       ],
       "dependents": [
         {
+          "targetId": "FILE-188",
+          "relation": "references-file",
+          "required": true
+        },
+        {
           "targetId": "FILE-198",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-199",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
-          "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
@@ -13333,7 +13333,7 @@
       "dependents": [
         {
           "targetId": "FILE-199",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -13479,7 +13479,7 @@
       "dependents": [
         {
           "targetId": "FILE-201",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -13524,12 +13524,12 @@
       "dependents": [
         {
           "targetId": "FILE-202",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-204",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -13584,23 +13584,23 @@
       ],
       "dependents": [
         {
-          "targetId": "FILE-203",
-          "relation": "referenced-by-file",
+          "targetId": "FILE-199",
+          "relation": "references-file",
           "required": true
         },
         {
-          "targetId": "FILE-199",
-          "relation": "referenced-by-file",
+          "targetId": "FILE-203",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-204",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-206",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
@@ -13653,7 +13653,7 @@
       "dependents": [
         {
           "targetId": "FILE-199",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -13703,38 +13703,38 @@
       ],
       "dependents": [
         {
-          "targetId": "FILE-197",
-          "relation": "referenced-by-file",
-          "required": true
-        },
-        {
           "targetId": "FILE-188",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-194",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-197",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-198",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-199",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-205",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
           "targetId": "FILE-206",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         },
         {
@@ -13802,7 +13802,7 @@
       "dependents": [
         {
           "targetId": "FILE-206",
-          "relation": "referenced-by-file",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -15862,12 +15862,12 @@
         },
         {
           "targetId": "FILE-277",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         },
         {
           "targetId": "FILE-293",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -15909,12 +15909,12 @@
       ],
       "dependents": [
         {
-          "targetId": "FILE-263",
+          "targetId": "FILE-194",
           "relation": "runtime-reference",
           "required": true
         },
         {
-          "targetId": "FILE-194",
+          "targetId": "FILE-263",
           "relation": "runtime-reference",
           "required": true
         },
@@ -15925,17 +15925,17 @@
         },
         {
           "targetId": "FILE-277",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         },
         {
           "targetId": "FILE-289",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         },
         {
           "targetId": "FILE-293",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -16871,7 +16871,7 @@
       "dependents": [
         {
           "targetId": "FILE-296",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -16909,7 +16909,7 @@
       "dependents": [
         {
           "targetId": "FILE-298",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17034,12 +17034,12 @@
       "dependents": [
         {
           "targetId": "FILE-291",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         },
         {
           "targetId": "FILE-293",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17076,7 +17076,7 @@
       "dependents": [
         {
           "targetId": "FILE-138",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17107,7 +17107,7 @@
       "dependents": [
         {
           "targetId": "FILE-280",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17138,7 +17138,7 @@
       "dependents": [
         {
           "targetId": "FILE-288",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17169,7 +17169,7 @@
       "dependents": [
         {
           "targetId": "FILE-288",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17200,7 +17200,7 @@
       "dependents": [
         {
           "targetId": "FILE-288",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17231,7 +17231,7 @@
       "dependents": [
         {
           "targetId": "FILE-288",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17262,7 +17262,7 @@
       "dependents": [
         {
           "targetId": "FILE-288",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17293,12 +17293,12 @@
       "dependents": [
         {
           "targetId": "FILE-292",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         },
         {
           "targetId": "FILE-295",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17379,12 +17379,12 @@
       "dependents": [
         {
           "targetId": "FILE-292",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         },
         {
           "targetId": "FILE-296",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17425,18 +17425,18 @@
       ],
       "dependents": [
         {
-          "targetId": "FILE-277",
-          "relation": "referenced-by-file",
+          "targetId": "FILE-263",
+          "relation": "runtime-reference",
           "required": true
         },
         {
-          "targetId": "FILE-263",
-          "relation": "referenced-by-file",
+          "targetId": "FILE-277",
+          "relation": "runtime-reference",
           "required": true
         },
         {
           "targetId": "FILE-293",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17473,12 +17473,12 @@
       "dependents": [
         {
           "targetId": "FILE-292",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         },
         {
           "targetId": "FILE-298",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17536,7 +17536,7 @@
       "dependents": [
         {
           "targetId": "FILE-263",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17598,7 +17598,7 @@
       "dependents": [
         {
           "targetId": "FILE-263",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -17888,7 +17888,7 @@
       "dependents": [
         {
           "targetId": "FILE-297",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -18043,7 +18043,7 @@
       "dependents": [
         {
           "targetId": "FILE-304",
-          "relation": "referenced-by-file",
+          "relation": "runtime-reference",
           "required": true
         }
       ],
@@ -18497,6 +18497,18 @@
           "note": "Authenticated shared registry persistence acceptance on dev-walk3d"
         }
       ]
+    },
+    {
+      "assetId": "INF03-MANUAL-ACCEPTANCE-20270101",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/inf03-manual-acceptance-20270101.json",
+      "exists": false,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "draft",
+      "version": 1
     }
   ]
 }
