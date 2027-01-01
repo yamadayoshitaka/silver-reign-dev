@@ -1498,6 +1498,15 @@
       "kind": "design",
       "references": [],
       "verifiedBy": "GitHub tree"
+    },
+    {
+      "path": "design/internal/screen-master.json",
+      "blobSha": "4a05f3c9f119cf6a0c7aa6bc8d657a6ff5de3fee",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "verifiedBy": "GitHub blob SHA",
+      "contentLength": 77416
     }
   ],
   "notVerified": [
@@ -8097,6 +8106,29 @@
       ],
       "license": "project-code",
       "qualityStatus": "design-draft"
+    },
+    {
+      "assetId": "FILE-143",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/screen-master.json",
+      "exists": true,
+      "blobSha": "4a05f3c9f119cf6a0c7aa6bc8d657a6ff5de3fee",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [
+        "EX-00-MENU"
+      ],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 77416
+      },
+      "changeHistory": [],
+      "ciRunId": null,
+      "license": "project-code-or-design; no new third-party asset",
+      "qualityStatus": "design-draft",
+      "testResult": "pending-CI"
     }
   ]
 }
