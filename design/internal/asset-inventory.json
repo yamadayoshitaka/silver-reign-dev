@@ -1543,6 +1543,24 @@
       "references": [],
       "verifiedBy": "GitHub blob SHA",
       "contentLength": 1287
+    },
+    {
+      "path": "src/core/screen-data-binding.mjs",
+      "blobSha": "b7c6984cd3027f35ff811272d49401720871d7fc",
+      "exists": true,
+      "kind": "javascript",
+      "references": [],
+      "verifiedBy": "GitHub blob SHA",
+      "contentLength": 1088
+    },
+    {
+      "path": "tests/screen-data-binding.test.mjs",
+      "blobSha": "524ed32677d4be24302292765ab91a7a70d3ac3a",
+      "exists": true,
+      "kind": "javascript",
+      "references": [],
+      "verifiedBy": "GitHub blob SHA",
+      "contentLength": 1326
     }
   ],
   "notVerified": [
@@ -8251,6 +8269,52 @@
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 1287
+      },
+      "changeHistory": [],
+      "ciRunId": null,
+      "license": "project-code-or-design; no new third-party asset",
+      "qualityStatus": "test-stage",
+      "testResult": "pending-CI"
+    },
+    {
+      "assetId": "FILE-148",
+      "kind": "javascript",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/core/screen-data-binding.mjs",
+      "exists": true,
+      "blobSha": "b7c6984cd3027f35ff811272d49401720871d7fc",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [
+        "EX-00-MENU"
+      ],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1088
+      },
+      "changeHistory": [],
+      "ciRunId": null,
+      "license": "project-code-or-design; no new third-party asset",
+      "qualityStatus": "test-stage",
+      "testResult": "pending-CI"
+    },
+    {
+      "assetId": "FILE-149",
+      "kind": "javascript",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/screen-data-binding.test.mjs",
+      "exists": true,
+      "blobSha": "524ed32677d4be24302292765ab91a7a70d3ac3a",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [
+        "EX-00-MENU"
+      ],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1326
       },
       "changeHistory": [],
       "ciRunId": null,
