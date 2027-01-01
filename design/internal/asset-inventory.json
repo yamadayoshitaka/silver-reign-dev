@@ -3015,8 +3015,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "ad2ad70cd79db10297b01d5c10569c5ad877f45a",
-      "contentLength": 4962,
+      "blobSha": "5f3be01d2e2f0e453ccbcba232faf6a6741d4e7a",
+      "contentLength": 4959,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3116,8 +3116,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "220f2a4184fc8cd77d48ecc4e2a7621a940262ac",
-      "contentLength": 8215,
+      "blobSha": "3ebc788c5154378b22ffcc111d8a2d79170f10cd",
+      "contentLength": 9064,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17354,7 +17354,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-actor-audio.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [],
       "dependents": [
         {
@@ -17405,11 +17405,18 @@
           "previousBlobSha": "6c6a3247a6451c484010f3d7974625b92dcc5fd8",
           "blobSha": "ad2ad70cd79db10297b01d5c10569c5ad877f45a",
           "note": "Reject stale BGM play errors without stopping current stage music"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "ad2ad70cd79db10297b01d5c10569c5ad877f45a",
+          "blobSha": "5f3be01d2e2f0e453ccbcba232faf6a6741d4e7a",
+          "note": "Prevent stale effect playback promise from updating disposed audio state"
         }
       ],
-      "blobSha": "ad2ad70cd79db10297b01d5c10569c5ad877f45a",
+      "blobSha": "5f3be01d2e2f0e453ccbcba232faf6a6741d4e7a",
       "contentMetadata": {
-        "contentLength": 4962
+        "contentLength": 4959
       }
     },
     {
@@ -17810,7 +17817,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-audio.test.mjs",
       "exists": true,
-      "version": 8,
+      "version": 9,
       "dependencies": [
         {
           "targetId": "FILE-287",
@@ -17877,11 +17884,18 @@
           "previousBlobSha": "e95af693d4d829d2af5b0bbbe1794b29873802f9",
           "blobSha": "220f2a4184fc8cd77d48ecc4e2a7621a940262ac",
           "note": "Reject stale BGM play errors without stopping current stage music"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "220f2a4184fc8cd77d48ecc4e2a7621a940262ac",
+          "blobSha": "3ebc788c5154378b22ffcc111d8a2d79170f10cd",
+          "note": "Prevent stale effect playback promise from updating disposed audio state"
         }
       ],
-      "blobSha": "220f2a4184fc8cd77d48ecc4e2a7621a940262ac",
+      "blobSha": "3ebc788c5154378b22ffcc111d8a2d79170f10cd",
       "contentMetadata": {
-        "contentLength": 8215
+        "contentLength": 9064
       }
     },
     {
