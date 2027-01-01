@@ -4488,7 +4488,13 @@
       "blobSha": "2a7fcd3986011e31f0d03d57f258250a104a6bb6",
       "version": 1,
       "dependencies": [],
-      "dependents": [],
+      "dependents": [
+        {
+          "targetId": "FILE-142",
+          "required": true,
+          "relation": "screen layout design depends on this registry"
+        }
+      ],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
@@ -4584,7 +4590,13 @@
       "blobSha": "e6f44d0071b15744a8dfb5dd2ff0fcd608c60ed7",
       "version": 1,
       "dependencies": [],
-      "dependents": [],
+      "dependents": [
+        {
+          "targetId": "FILE-142",
+          "required": true,
+          "relation": "screen layout design depends on this registry"
+        }
+      ],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
