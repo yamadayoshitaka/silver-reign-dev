@@ -74,3 +74,14 @@ test("shared acknowledgement rejects production branch and unverified receipt",a
  await assert.rejects(store.acknowledgeSharedOperations({expectedOperations:operations,remoteReceipt:{repository:"yamadayoshitaka/silver-reign-dev",branch:"main",commitSha:"a".repeat(40),applied:true}}),/remote receipt required/);
  assert.equal(JSON.parse(await store.exportSharedOperations()).operations.length,1);
 });
+
+test("shared create export can attach explicit inventory metadata without modifying local draft",async()=>{
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const store=createBrowserRegistryStore({storage,key:"metadata"});
+ await store.apply({type:"create",record:{id:"MAT-2",kind:"material",references:[]}});
+ const metadata={path:"assets/materials/MAT-2.json",repository:"yamadayoshitaka/silver-reign-dev",dependencies:[],dependents:[],externalDesignIds:[]};
+ const request=JSON.parse(await store.exportSharedOperations({assetMetadata:{"MAT-2":metadata},confirmRemoteCommit:true}));
+ assert.equal(request.confirmRemoteCommit,true);assert.equal(request.operations[0].record.assetId,"MAT-2");assert.equal(request.operations[0].record.path,metadata.path);assert.equal(request.operations[0].record.exists,false);
+ assert.equal(JSON.parse(await store.exportSharedOperations()).operations[0].record.assetId,undefined);
+ await assert.rejects(store.exportSharedOperations({assetMetadata:{"MAT-2":{...metadata,repository:"other/repo"}}}),/SHARED_DRAFT_ASSET_METADATA_REQUIRED/);
+});

@@ -236,3 +236,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### Automated INF-03 acceptance on development push
 - Added parallel isolated shared CRUD persistence acceptance job after core-tests. It creates a temporary inventory, dry-runs a browser shared create request, persists it through the real CLI, verifies stored data, and rejects a duplicate without altering the saved inventory. This runs automatically on dev-walk3d pushes without requiring manual workflow_dispatch and without modifying production or shared repository inventory. It does **not** demonstrate an authenticated remote GitHub commit; that separate criterion remains open.
+
+### Browser-to-inventory shared draft adapter
+- Browser registry export now accepts explicit per-ID asset metadata (repository, path, dependency arrays and external-design IDs) and emits CLI-compatible create records without mutating the local draft. It also supports explicit remote/destructive approval flags. The default export remains an unapplied local draft and missing metadata is not fabricated. Actual remote commit and existing-record synchronization remain INF-03 acceptance work.
