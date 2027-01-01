@@ -25,3 +25,23 @@ test('gesture starts BGM then action effects use distinct local players, dispose
  await audio.start('ERINDOR_SNOW');assert.equal(made[0].paused,true);assert.ok(made[2].src.endsWith('/snow.mp3'));
  audio.dispose();assert.ok(made.every(x=>x.paused));
 });
+
+test('source-pinned BGM IDs are explicitly bound to continent and stages, never inferred',()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ assert.equal(master.sourceCommit,sourceManifest.source.commitSha);
+ const snapshot=sourceManifest.sourceSnapshots.find(x=>x.sourcePath==='dev2/objects/instance-audio-bindings.json');
+ assert.equal(snapshot.sourceBlobSha,'60692795b01a58fa507aee7b23c04e7bb5c39a43');
+ assert.equal(snapshot.hashVerified,true);
+ assert.equal(sourceBindings.continent.instanceId,sourceManifest.continentBgm.proposedNewContinentId);
+ assert.equal(sourceBindings.continent.bgmId,sourceManifest.continentBgm.proposedNewBgmId);
+ const explicit=new Set(sourceBindings.stages.map(x=>x.instanceId));
+ assert.equal(explicit.size,sourceBindings.stages.length);
+ for(const stage of sourceBindings.stages){
+  const source=sourceManifest.continentBgm.stages.find(x=>x.proposedNewId===stage.instanceId);
+  assert.equal(stage.parentInstanceId,sourceBindings.continent.instanceId);
+  assert.equal(stage.bgmId,source.bgmId);
+  assert.equal(catalog.bgm(stage.instanceId).id,stage.bgmId);
+ }
+ assert.equal(sourceBindings.objectInstances.length,0);
+ assert.throws(()=>catalog.bgm('ERINDOR_UNREGISTERED'));
+});
