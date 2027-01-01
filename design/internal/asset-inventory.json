@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "41cfd014a757e6080b9d4ef01c66a3aabcca6b9e",
-      "contentLength": 226476,
+      "blobSha": "ca67d32b01f76a6cc92ddca2b523cad8f70aaf66",
+      "contentLength": 227330,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -18414,7 +18414,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 30,
+      "version": 31,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18629,11 +18629,18 @@
           "previousBlobSha": "2515b518df3df49442d731883aef6825f37256cd",
           "blobSha": "41cfd014a757e6080b9d4ef01c66a3aabcca6b9e",
           "note": "Accepted BGM inheritance and comparable benchmark contract after dual CI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "41cfd014a757e6080b9d4ef01c66a3aabcca6b9e",
+          "blobSha": "ca67d32b01f76a6cc92ddca2b523cad8f70aaf66",
+          "note": "Accepted DEV2 source-pinned day/night BGM regression after dual CI"
         }
       ],
-      "blobSha": "41cfd014a757e6080b9d4ef01c66a3aabcca6b9e",
+      "blobSha": "ca67d32b01f76a6cc92ddca2b523cad8f70aaf66",
       "contentMetadata": {
-        "contentLength": 226476
+        "contentLength": 227330
       }
     },
     {
