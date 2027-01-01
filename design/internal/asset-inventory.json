@@ -5,14 +5,14 @@
   "verifiedFiles": [
     {
       "path": "design/internal/work-items.json",
-      "blobSha": "cac4d5530a38915412138f85ee1ebc2180d715e6",
+      "blobSha": "0644613531811000117e5320ed127aa980f8638e",
       "exists": true,
       "kind": "json",
       "references": [
         "design/internal/DATA-ASSET-INVENTORY-SPEC.md"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 23545
+      "contentLength": 24126
     },
     {
       "path": "design/internal/DATA-ASSET-INVENTORY-SPEC.md",
@@ -1582,8 +1582,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/work-items.json",
       "exists": true,
-      "blobSha": "cac4d5530a38915412138f85ee1ebc2180d715e6",
-      "version": 8,
+      "blobSha": "0644613531811000117e5320ed127aa980f8638e",
+      "version": 9,
       "dependencies": [
         {
           "targetId": "FILE-002",
@@ -1601,7 +1601,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 23545
+        "contentLength": 24126
       },
       "changeHistory": [
         {
@@ -1667,6 +1667,13 @@
           "previousBlobSha": "d496778a319382a789c4143724bdc7c7f4439cc4",
           "blobSha": "cac4d5530a38915412138f85ee1ebc2180d715e6",
           "note": "CI success evidence and static screen image review before Sol implementation"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "cac4d5530a38915412138f85ee1ebc2180d715e6",
+          "blobSha": "0644613531811000117e5320ed127aa980f8638e",
+          "note": "D05 design completed with CI evidence; D08 repo-wide audit pending"
         }
       ],
       "ciRunId": null,
