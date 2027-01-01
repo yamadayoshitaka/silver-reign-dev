@@ -28,6 +28,7 @@ test('batch persistence dry run, atomic write, duplicate rollback and exclusive 
   await writeFile(request,JSON.stringify({operations:[{operation:'create',record:rec('c')}]}));
   await mkdir(registry+'.lock');
   assert.throws(()=>run(true));
+  assert.throws(()=>execFileSync(process.execPath,[script,request],{env:{...env,INVENTORY_MUTATION_DRY_RUN:'0',INVENTORY_LOCK_RETRIES:'2'},encoding:'utf8'}));
   assert.equal(JSON.parse(await readFile(registry,'utf8')).records.length,2);
  }finally{await rm(dir,{recursive:true,force:true})}
 });
