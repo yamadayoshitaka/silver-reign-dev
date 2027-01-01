@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 28,
+  "completedChildren": 29,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -1441,8 +1441,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "c7ff66135d83a13725091ff8c417b13c2c00cf7a",
+          "changedFiles": [
+            "tests/registered-actor-audio.test.mjs",
+            "design/registered-actor-audio.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53150014824,
+          "ciCommit": "3a04f1847e203357ce50c1f0b9e8dde9982e5455",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/registered-actor-audio.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Pinned DEV2 BGM source and binding hashes, no source day/night overrides; original continent/stage tracks remain for night; no fabricated track; dual CI passed."
+        }
+      ],
       "externalDesignIds": [
         "EX-04-AUDIO-LIST",
         "EX-01-MAP3D-PREVIEW"
