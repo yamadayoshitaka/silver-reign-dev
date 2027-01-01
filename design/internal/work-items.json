@@ -405,11 +405,14 @@
         "status": "in-progress",
         "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする",
         "evidence": {
-          "status": "design-contract-and-fail-closed-tests-added",
-          "activeProvisionalFunctions": 77,
-          "semanticallyVerifiedFunctions": 0,
-          "programBindingsVerified": 0,
-          "completionGate": "semantic UI event/function/handler/program linkage and CI success"
+          "status": "design-mapping-documented-runtime-pending",
+          "navigationEvents": 27,
+          "declaredFunctionLinkedEvents": 1,
+          "routeOnlyEvents": 26,
+          "activeSemanticFunctionIds": 77,
+          "unverifiedProgramBindings": 77,
+          "semanticallyVerifiedRuntimeFunctions": 0,
+          "completionGate": "review design mapping, run tests and CI; implementation remains blocked until mock approval"
         }
       },
       {
@@ -457,11 +460,14 @@
         "status": "in-progress",
         "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする",
         "evidence": {
-          "status": "retired-ID active-reference tests added",
-          "retiredIds": 19,
-          "fullRepositoryAudit": "pending",
+          "status": "architecture-counts-reconciled-repository-audit-and-CI-pending",
+          "externalFunctionContracts": 87,
+          "activeInternalFunctions": 77,
+          "retiredLegacyFunctions": 19,
+          "unmappedActiveFunctions": 0,
+          "repositoryWideReferenceAudit": "pending",
           "newCiResult": "pending",
-          "completionGate": "all references and CI success"
+          "completionGate": "repository-wide reference integrity and CI success"
         }
       },
       {
