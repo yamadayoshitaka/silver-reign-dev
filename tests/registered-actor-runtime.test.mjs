@@ -327,3 +327,33 @@ test('dynamic measured face sensor and dive input control actual submerged trans
  assert.equal(s.measuredFaceOffsetM,.5);
  assert.equal(s.air,30);
 });
+
+test('saved L1 inclined terrain retains capsule support through fall damage, down and recovery',async()=>{
+ const {terrainSupport}=await import('../src/core/terrain-locomotion.mjs');
+ const slope=field((x,z)=>.08*x+.05*z);
+ const {actor,played}=create({collider:slope,spawn:{x:8,z:8,footY:165}});
+ let sawFall=false,sawDown=false,sawRecover=false,sawDamage=false;
+ for(let i=0;i<125;i++){
+  const s=await frame(actor);
+  const support=terrainSupport(slope,s.x,s.z,p);
+  assert.ok(support,'saved L1 support must exist');
+  assert.ok(s.footY>=support.footY-1e-7,'capsule cannot penetrate registered sloped L1 support');
+  if(s.clipName==='fall')sawFall=true;
+  if(s.hp<100)sawDamage=true;
+  if(s.clipName==='down'){
+   sawDown=true;assert.equal(s.grounded,true);assert.equal(s.groundPoseSupportActive,true);
+   assert.ok(Math.abs(s.footY-support.footY)<1e-5);
+  }
+  if(s.clipName==='recover'){
+   sawRecover=true;assert.equal(s.grounded,true);assert.equal(s.groundPoseSupportActive,true);
+   assert.ok(Math.abs(s.footY-support.footY)<1e-5);
+  }
+  if(sawRecover&&s.clipName==='idle'){
+   assert.equal(s.groundPoseSupportActive,false);
+   assert.equal(s.grounded,true);
+   break;
+  }
+ }
+ assert.ok(sawFall&&sawDamage&&sawDown&&sawRecover);
+ assert.ok(played.some(([clip])=>clip==='down')&&played.some(([clip])=>clip==='recover'));
+});
