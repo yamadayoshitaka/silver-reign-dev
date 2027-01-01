@@ -3,13 +3,14 @@ export class InventoryError extends Error {
   constructor(code,message){super(message);this.name="InventoryError";this.code=code}
 }
 const error=(code,msg)=>{throw new InventoryError(code,msg)};
-const safePath=p=>typeof p==="string"&&p.length>0&&!p.startsWith("/")&&!p.split("/").includes("..")&&!p.includes("\\");
+const safePath=p=>typeof p==="string"&&p.length>0&&!p.startsWith("/")&&!p.split("/").some(s=>!s||s==="."||s==="..")&&!p.includes("\\")&&!p.includes("\\0");
 export function validateInventory(inventory){
  if(!inventory||inventory.schemaVersion!==1||!Array.isArray(inventory.records))error("INVENTORY_SCHEMA","invalid inventory");
  const byId=new Map(),byPath=new Map();
  for(const r of inventory.records){
   if(!r||typeof r.assetId!=="string"||!r.assetId||!safePath(r.path)||!r.repository||typeof r.exists!=="boolean"||!Array.isArray(r.dependencies)||!Array.isArray(r.dependents)||!Array.isArray(r.externalDesignIds))
    error("INVENTORY_SCHEMA","invalid record");
+  if(!/^[A-Za-z][A-Za-z0-9]*(?:[-_][A-Za-z0-9]+)*$/.test(r.assetId))error("INVENTORY_SCHEMA","invalid asset ID: "+r.assetId);
   if(byId.has(r.assetId))error("INVENTORY_DUPLICATE","duplicate asset ID: "+r.assetId);
   if(r.exists&&(!r.blobSha||!(/^[a-f0-9]{40}$/.test(r.blobSha))))error("INVENTORY_UNVERIFIED","existing file missing blob SHA: "+r.assetId);
   const key=r.repository+"/"+r.path;
