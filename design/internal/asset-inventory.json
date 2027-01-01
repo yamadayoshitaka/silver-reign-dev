@@ -3116,8 +3116,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "4d585e4260a55dd91b99bf8b8f44ce786052392f",
-      "contentLength": 11313,
+      "blobSha": "4c5f587fd884608ff4b3e9356925084448b97c4c",
+      "contentLength": 12536,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18075,7 +18075,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-audio.test.mjs",
       "exists": true,
-      "version": 12,
+      "version": 13,
       "dependencies": [
         {
           "targetId": "FILE-287",
@@ -18170,11 +18170,18 @@
           "previousBlobSha": "e6b0db21cf650a92b6674aab79ce2d9b8307646b",
           "blobSha": "4d585e4260a55dd91b99bf8b8f44ce786052392f",
           "note": "Day/night source-pinned BGM resolution and no duplicate playback"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "4d585e4260a55dd91b99bf8b8f44ce786052392f",
+          "blobSha": "4c5f587fd884608ff4b3e9356925084448b97c4c",
+          "note": "Parallel saved 2D slope contact and BGM matrix acceptance regression"
         }
       ],
-      "blobSha": "4d585e4260a55dd91b99bf8b8f44ce786052392f",
+      "blobSha": "4c5f587fd884608ff4b3e9356925084448b97c4c",
       "contentMetadata": {
-        "contentLength": 11313
+        "contentLength": 12536
       }
     },
     {
@@ -18183,7 +18190,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 12,
+      "version": 13,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -18288,6 +18295,13 @@
           "previousBlobSha": "1f1a12a2f69a8819fd1a5d54fe2686430897b6d7",
           "blobSha": "e958bab7c28aa05da69423c71638f5405d4e7691",
           "note": "Saved L1 sloped terrain feet and collider regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e958bab7c28aa05da69423c71638f5405d4e7691",
+          "blobSha": "e958bab7c28aa05da69423c71638f5405d4e7691",
+          "note": "Parallel saved 2D slope contact and BGM matrix acceptance regression"
         }
       ],
       "blobSha": "e958bab7c28aa05da69423c71638f5405d4e7691",
