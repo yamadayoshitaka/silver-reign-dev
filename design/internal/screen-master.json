@@ -430,6 +430,24 @@
           "empty": "INT-SCR-001-STATE-EMPTY",
           "error": "INT-SCR-001-STATE-ERROR",
           "confirm": "INT-SCR-001-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-001-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -486,7 +504,31 @@
           "stateId": "INT-SCR-001-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -676,6 +718,24 @@
           "empty": "INT-SCR-002-STATE-EMPTY",
           "error": "INT-SCR-002-STATE-ERROR",
           "confirm": "INT-SCR-002-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-002-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -697,7 +757,31 @@
           "stateId": "INT-SCR-002-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -897,6 +981,24 @@
           "empty": "INT-SCR-003-STATE-EMPTY",
           "error": "INT-SCR-003-STATE-ERROR",
           "confirm": "INT-SCR-003-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-003-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -923,7 +1025,31 @@
           "stateId": "INT-SCR-003-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -1101,6 +1227,24 @@
           "empty": "INT-SCR-004-STATE-EMPTY",
           "error": "INT-SCR-004-STATE-ERROR",
           "confirm": "INT-SCR-004-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-004-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -1116,7 +1260,31 @@
           "stateId": "INT-SCR-004-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -1306,6 +1474,24 @@
           "empty": "INT-SCR-005-STATE-EMPTY",
           "error": "INT-SCR-005-STATE-ERROR",
           "confirm": "INT-SCR-005-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-005-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -1327,7 +1513,31 @@
           "stateId": "INT-SCR-005-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -1527,6 +1737,24 @@
           "empty": "INT-SCR-006-STATE-EMPTY",
           "error": "INT-SCR-006-STATE-ERROR",
           "confirm": "INT-SCR-006-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-006-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -1553,7 +1781,31 @@
           "stateId": "INT-SCR-006-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -1731,6 +1983,24 @@
           "empty": "INT-SCR-007-STATE-EMPTY",
           "error": "INT-SCR-007-STATE-ERROR",
           "confirm": "INT-SCR-007-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-007-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -1746,7 +2016,31 @@
           "stateId": "INT-SCR-007-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -1936,6 +2230,24 @@
           "empty": "INT-SCR-008-STATE-EMPTY",
           "error": "INT-SCR-008-STATE-ERROR",
           "confirm": "INT-SCR-008-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-008-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -1957,7 +2269,31 @@
           "stateId": "INT-SCR-008-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -2157,6 +2493,24 @@
           "empty": "INT-SCR-009-STATE-EMPTY",
           "error": "INT-SCR-009-STATE-ERROR",
           "confirm": "INT-SCR-009-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-009-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -2183,7 +2537,31 @@
           "stateId": "INT-SCR-009-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -2361,6 +2739,24 @@
           "empty": "INT-SCR-010-STATE-EMPTY",
           "error": "INT-SCR-010-STATE-ERROR",
           "confirm": "INT-SCR-010-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-010-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -2376,7 +2772,31 @@
           "stateId": "INT-SCR-010-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -2626,6 +3046,24 @@
           "empty": "INT-SCR-011-STATE-EMPTY",
           "error": "INT-SCR-011-STATE-ERROR",
           "confirm": "INT-SCR-011-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-011-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -2647,7 +3085,31 @@
           "stateId": "INT-SCR-011-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -2845,6 +3307,24 @@
           "empty": "INT-SCR-012-STATE-EMPTY",
           "error": "INT-SCR-012-STATE-ERROR",
           "confirm": "INT-SCR-012-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-012-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -2860,7 +3340,31 @@
           "stateId": "INT-SCR-012-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -3050,6 +3554,24 @@
           "empty": "INT-SCR-013-STATE-EMPTY",
           "error": "INT-SCR-013-STATE-ERROR",
           "confirm": "INT-SCR-013-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-013-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -3071,7 +3593,31 @@
           "stateId": "INT-SCR-013-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -3291,6 +3837,24 @@
           "empty": "INT-SCR-014-STATE-EMPTY",
           "error": "INT-SCR-014-STATE-ERROR",
           "confirm": "INT-SCR-014-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-014-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -3317,7 +3881,31 @@
           "stateId": "INT-SCR-014-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -3515,6 +4103,24 @@
           "empty": "INT-SCR-015-STATE-EMPTY",
           "error": "INT-SCR-015-STATE-ERROR",
           "confirm": "INT-SCR-015-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-015-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -3530,7 +4136,31 @@
           "stateId": "INT-SCR-015-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -3708,6 +4338,24 @@
           "empty": "INT-SCR-016-STATE-EMPTY",
           "error": "INT-SCR-016-STATE-ERROR",
           "confirm": "INT-SCR-016-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-016-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -3723,7 +4371,31 @@
           "stateId": "INT-SCR-016-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -3913,6 +4585,24 @@
           "empty": "INT-SCR-017-STATE-EMPTY",
           "error": "INT-SCR-017-STATE-ERROR",
           "confirm": "INT-SCR-017-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-017-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -3934,7 +4624,31 @@
           "stateId": "INT-SCR-017-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -4124,6 +4838,24 @@
           "empty": "INT-SCR-018-STATE-EMPTY",
           "error": "INT-SCR-018-STATE-ERROR",
           "confirm": "INT-SCR-018-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-018-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -4145,7 +4877,31 @@
           "stateId": "INT-SCR-018-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -4323,6 +5079,24 @@
           "empty": "INT-SCR-019-STATE-EMPTY",
           "error": "INT-SCR-019-STATE-ERROR",
           "confirm": "INT-SCR-019-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-019-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -4338,7 +5112,31 @@
           "stateId": "INT-SCR-019-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -4528,6 +5326,24 @@
           "empty": "INT-SCR-020-STATE-EMPTY",
           "error": "INT-SCR-020-STATE-ERROR",
           "confirm": "INT-SCR-020-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-020-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -4549,7 +5365,31 @@
           "stateId": "INT-SCR-020-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -4759,6 +5599,24 @@
           "empty": "INT-SCR-021-STATE-EMPTY",
           "error": "INT-SCR-021-STATE-ERROR",
           "confirm": "INT-SCR-021-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-021-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -4780,7 +5638,31 @@
           "stateId": "INT-SCR-021-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -4958,6 +5840,24 @@
           "empty": "INT-SCR-022-STATE-EMPTY",
           "error": "INT-SCR-022-STATE-ERROR",
           "confirm": "INT-SCR-022-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-022-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -4973,7 +5873,31 @@
           "stateId": "INT-SCR-022-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -5183,6 +6107,24 @@
           "empty": "INT-SCR-023-STATE-EMPTY",
           "error": "INT-SCR-023-STATE-ERROR",
           "confirm": "INT-SCR-023-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-023-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -5204,7 +6146,31 @@
           "stateId": "INT-SCR-023-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -5394,6 +6360,24 @@
           "empty": "INT-SCR-024-STATE-EMPTY",
           "error": "INT-SCR-024-STATE-ERROR",
           "confirm": "INT-SCR-024-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-024-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -5415,7 +6399,31 @@
           "stateId": "INT-SCR-024-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -5593,6 +6601,24 @@
           "empty": "INT-SCR-025-STATE-EMPTY",
           "error": "INT-SCR-025-STATE-ERROR",
           "confirm": "INT-SCR-025-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-025-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -5608,7 +6634,31 @@
           "stateId": "INT-SCR-025-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -5826,6 +6876,24 @@
           "empty": "INT-SCR-026-STATE-EMPTY",
           "error": "INT-SCR-026-STATE-ERROR",
           "confirm": "INT-SCR-026-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-026-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -5841,7 +6909,31 @@
           "stateId": "INT-SCR-026-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -6039,6 +7131,24 @@
           "empty": "INT-SCR-027-STATE-EMPTY",
           "error": "INT-SCR-027-STATE-ERROR",
           "confirm": "INT-SCR-027-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-027-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -6054,7 +7164,31 @@
           "stateId": "INT-SCR-027-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     },
     {
@@ -6272,6 +7406,24 @@
           "empty": "INT-SCR-028-STATE-EMPTY",
           "error": "INT-SCR-028-STATE-ERROR",
           "confirm": "INT-SCR-028-STATE-CONFIRM"
+        },
+        "confirmation": {
+          "dirtyLeave": {
+            "stateId": "INT-SCR-028-STATE-CONFIRM",
+            "actions": [
+              "cancel",
+              "discard",
+              "save-then-leave"
+            ]
+          },
+          "delete": {
+            "requireReferenceCheck": true,
+            "requireExplicitConfirm": true,
+            "blockedWhenReferenced": true
+          },
+          "revisionConflict": {
+            "response": "reject-and-reload-current-revision"
+          }
         }
       },
       "navigation": {
@@ -6287,7 +7439,31 @@
           "stateId": "INT-SCR-028-STATE-ERROR",
           "fallbackScreenId": "EX-00-MENU"
         },
-        "urlPolicy": "independent-route-from-master; no hardcoded HTML links"
+        "urlPolicy": "independent-route-from-master; no hardcoded HTML links",
+        "guards": {
+          "onEnter": [
+            "screen-id-registered",
+            "route-id-registered"
+          ],
+          "onLeave": [
+            "unsaved-changes-confirm-if-dirty"
+          ],
+          "onTarget": [
+            "target-screen-registered",
+            "permission-by-function-id"
+          ],
+          "onFailure": {
+            "routeNotFound": "EX-00-MENU",
+            "unknownEvent": "reject-and-log",
+            "unsavedChanges": "stay-on-current-screen"
+          }
+        },
+        "history": {
+          "push": "successful-forward-only",
+          "back": "browser-history-if-registered-else-menu",
+          "deepLink": "resolve-path-from-registry",
+          "refresh": "reload-by-screen-id"
+        }
       }
     }
   ],
@@ -6304,7 +7480,7 @@
     ],
     "layoutSpecification": "28/28 preliminary responsive layout contracts recorded; visual review pending",
     "validationSpecification": "28/28 generic validation and error-state contracts drafted; field-specific checks pending",
-    "navigationSpecification": "28/28 back and error fallback contracts drafted; browser test pending",
+    "navigationSpecification": "28/28 guard, history, deep-link, error fallback and dirty form transitions specified; UI acceptance pending",
     "routeRegistry": "28 reserved unique routes; actual page entrypoints not implemented",
     "layoutDetail": "96 ordered sections with responsive spans and visibility rule IDs; visual approval pending"
   }
