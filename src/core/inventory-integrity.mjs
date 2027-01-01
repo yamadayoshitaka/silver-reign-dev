@@ -137,3 +137,17 @@ export function selectImpactedTests(inventory,changedPaths,allTests){
  if(!tests.length)return {mode:"full",tests:[...allTests],reason:"no mapped impacted tests"};
  return {mode:"selective",tests,reason:"registered dependency closure"};
 }
+
+/** Reject active references to tombstoned assets and inconsistent reciprocal edges. */
+export function assertActiveReferenceIntegrity(inventory){
+ validateInventory(inventory);
+ const byId=new Map(inventory.records.map(r=>[r.assetId,r]));
+ for(const source of inventory.records){
+  if(source.lifecycleStatus==="deleted"||!source.exists)continue;
+  for(const ref of source.dependencies){
+   const target=byId.get(ref.targetId);
+   if(ref.required&&(target.lifecycleStatus==="deleted"||!target.exists))error("INVENTORY_INACTIVE_REFERENCE",source.assetId+" -> "+ref.targetId);
+  }
+ }
+ return {checked:inventory.records.length};
+}

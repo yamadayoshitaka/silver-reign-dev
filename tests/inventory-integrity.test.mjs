@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";
-import {validateInventory,reverseDependencies,impactedAssets,assertAssetDeletable,mutateInventory,reconcileInventoryReferences,impactedByPaths,previewInventoryMutation,mutateInventoryBatch,selectImpactedTests,InventoryError} from "../src/core/inventory-integrity.mjs";
+import {validateInventory,reverseDependencies,impactedAssets,assertAssetDeletable,mutateInventory,reconcileInventoryReferences,impactedByPaths,previewInventoryMutation,mutateInventoryBatch,selectImpactedTests,assertActiveReferenceIntegrity,InventoryError} from "../src/core/inventory-integrity.mjs";
 const record=(assetId,dependencies=[])=>({assetId,kind:"json",repository:"example/repo",path:assetId+".json",exists:false,dependencies,dependents:[],externalDesignIds:[],lifecycleStatus:"draft"});
 test("valid records and reverse dependency",()=>{const data={schemaVersion:1,records:[record("a"),record("b",[{targetId:"a",relation:"uses",required:true}])]};assert.equal(validateInventory(data).recordCount,2);assert.deepEqual(reverseDependencies(data,"a"),["b"])});
 test("reject missing reference",()=>assert.throws(()=>validateInventory({schemaVersion:1,records:[record("b",[{targetId:"a",relation:"uses",required:true}])]}),{code:"INVENTORY_MISSING_REFERENCE"}));
@@ -103,4 +103,12 @@ test("select impacted tests and fail closed for unmapped paths",()=>{
  assert.deepEqual(selectImpactedTests(inventory,["core.json"],["test-a.json","test-b.json"]).tests,["test-a.json"]);
  assert.equal(selectImpactedTests(inventory,["new-file.json"],["test-a.json","test-b.json"]).mode,"full");
  assert.equal(selectImpactedTests(inventory,["test-b.json"],["test-a.json"]).mode,"full");
+});
+
+test("active required references cannot point to tombstoned or missing assets",()=>{
+ const a={...record("a"),exists:true,blobSha:"a".repeat(40),lifecycleStatus:"active"};
+ const b={...record("b",[{targetId:"a",relation:"uses",required:true}]),exists:true,blobSha:"b".repeat(40),lifecycleStatus:"active"};
+ assert.equal(assertActiveReferenceIntegrity({schemaVersion:1,records:[a,b]}).checked,2);
+ assert.throws(()=>assertActiveReferenceIntegrity({schemaVersion:1,records:[{...a,exists:false,lifecycleStatus:"deleted"},b]}),{code:"INVENTORY_INACTIVE_REFERENCE"});
+ assert.equal(assertActiveReferenceIntegrity({schemaVersion:1,records:[{...a,exists:false,lifecycleStatus:"deleted"},{...b,dependencies:[{targetId:"a",relation:"optional",required:false}]}]}).checked,2);
 });

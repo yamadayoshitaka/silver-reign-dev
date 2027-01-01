@@ -147,3 +147,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-07 completed
 - Additive selective CI execution and mandatory full regression passed on `286a12b8f03223e42654a65966dcdb582c4b9424`, core `53124410114`, Android `53124410124`. Fail-closed full-suite fallback preserved. Infrastructure 6/10.
+
+### INF-04 active reference guard
+- `assertActiveReferenceIntegrity` rejects required edges from existing active records to missing or tombstoned assets, while permitting optional edges. Existing reverse dependency deletion guard remains enforced by CRUD. Regression tests added; all-master wiring and acceptance pending.
