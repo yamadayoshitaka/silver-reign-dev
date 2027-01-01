@@ -50,7 +50,8 @@ export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new
  function start(stageId=null){
   if(disposed)return Promise.resolve(false);
   const track=catalog.bgm(stageId);
-  if(player&&current===track.id&&unlocked)return Promise.resolve(false);
+  // A second gesture during a pending play() must not create a duplicate player.
+  if(player&&current===track.id)return Promise.resolve(false);
   stopBgm();const a=make(track.path,catalog.policy.bgmVolume,true);player=a;current=track.id;
   // Audio.play() invoked synchronously on the caller's physical gesture.
   try{return Promise.resolve(a.play()).then(()=>{
