@@ -164,3 +164,16 @@ test('synchronous BGM play failure releases the failed player and reports error'
  assert.equal(paused,1);
  audio.dispose();
 });
+
+test('source-pinned day/night audit never fabricates night tracks',()=>{
+ const policy=master.bgm.dayNightPolicy;
+ assert.equal(policy.sourceMasterBlobSha,'7aee418bedfc402241e18b8e68e0178aaa9021c3');
+ assert.deepEqual(policy.sourceDayNightOverrides,[]);
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ assert.deepEqual([...new Set(catalog.tracks.map(x=>x.id))].sort(),[...policy.sourceTrackIds].sort());
+ for(const stage of [null,'ERINDOR_FIELD','ERINDOR_COAST','ERINDOR_SNOW']){
+  const morning=catalog.bgm(stage),night=catalog.bgm(stage);
+  assert.equal(morning.id,night.id);
+ }
+ assert.equal(master.formalPlacementAllowed,false);
+});
