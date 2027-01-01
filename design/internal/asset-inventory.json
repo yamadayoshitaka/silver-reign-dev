@@ -12439,7 +12439,7 @@
       }
     },
     {
-      "assetId": "FILE-210",
+      "assetId": "FILE-214",
       "kind": "json",
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/character-management-registry.json",
@@ -12463,7 +12463,7 @@
       }
     },
     {
-      "assetId": "FILE-211",
+      "assetId": "FILE-215",
       "kind": "program",
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/blender-p245-neck-merge.py",
@@ -12487,7 +12487,7 @@
       }
     },
     {
-      "assetId": "FILE-212",
+      "assetId": "FILE-216",
       "kind": "code",
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/erindor-master-adoption-gate.mjs",
@@ -12511,7 +12511,7 @@
       }
     },
     {
-      "assetId": "FILE-213",
+      "assetId": "FILE-217",
       "kind": "test",
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/erindor-master-adoption-gate.test.mjs",
