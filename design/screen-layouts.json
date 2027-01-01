@@ -411,7 +411,7 @@
         }
       ],
       "implementationStatus": "not-implemented",
-      "approval": "pending",
+      "approval": "approved",
       "layoutId": "EX-01-WORLD-DETAIL-LAYOUT",
       "functionIds": [
         "EX-01-WORLD-DETAIL-FUNC-RENDER",
@@ -523,8 +523,32 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending",
-      "reservedRoutePath": "/screens/ex-01-world-detail/"
+      "layoutReviewStatus": "user-approved",
+      "reservedRoutePath": "/screens/ex-01-world-detail/",
+      "approvedVisualSpec": {
+        "date": "2027-01-01",
+        "theme": "dark navy fantasy UI with gold and silver accents",
+        "world": "selected world name and immutable ID",
+        "layout": {
+          "top": "fixed world 2D map with ocean, continent placements and selected outline",
+          "split": "user-adjustable map height",
+          "bottom": "scrollable continent placement list and settings"
+        },
+        "flows": {
+          "add": "select registered continent master -> create placement instance",
+          "select": "select placement in list, highlight on map",
+          "edit": "edit X/Y, rotation and scale with immediate preview",
+          "save": "persist placement instance through ID-driven data binding",
+          "delete": "confirm removal of placement instance; continent master remains"
+        },
+        "constraints": [
+          "all control positions and dimensions are master-defined",
+          "event ID -> program ID binding",
+          "world/continent masters separate from placement instances",
+          "sample map and continent data are illustrative",
+          "preview is not runtime implementation"
+        ]
+      }
     },
     {
       "screenId": "EX-01-WORLD-EDIT",
@@ -4054,7 +4078,7 @@
       },
       {
         "screenId": "EX-01-WORLD-DETAIL",
-        "reviewStatus": "user-accepted-world-map-placement-concept",
+        "reviewStatus": "formally-approved",
         "visual": "world 2D map at top, selected continent placement and controls in scrollable lower pane",
         "layout": {
           "topPane": "sticky world 2D map canvas",
@@ -4083,7 +4107,8 @@
           "avoid hardcoded coordinates or visual control positions; master-driven IDs and bindings",
           "sample coordinate values shown in preview are not defaults",
           "preview controls do not constitute runtime implementation"
-        ]
+        ],
+        "approvalDate": "2027-01-01"
       },
       {
         "screenId": "EX-01-CONTINENT-LIST",
