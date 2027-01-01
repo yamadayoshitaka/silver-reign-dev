@@ -73,3 +73,7 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 - INF-10: integration gate for CRUD, deletion protection, source fidelity, tests, CI and handoff.
 - INF is a separate infrastructure track: no automatic promotion of the existing 120 children, 45 parents or 150 quality checks. Stage 2 starts only after INF-10 passes. Preserve old DEV, DEV2 and mannequin branches; no production release.
 - CI investigation 53120329936: existing NEWDEV-020-S02 had an unmet dependency NEWDEV-005-S06, despite implementation CI passing. It was demoted from complete to pending, evidence retained as deferredEvidence. Never count a child before all dependsOn IDs are complete.
+
+### INF-04/INF-06 shared graph primitives (implementation pending CI)
+- `src/core/inventory-integrity.mjs` exports `impactedAssets(inventory,id)` for deterministic transitive reverse-dependency closure and `assertAssetDeletable(inventory,id)` to reject deletion when active dependents exist, including indirect dependents. Both fail closed for unregistered IDs. Added unit regressions for chained dependencies, independent assets, unknown IDs and deletion protection. These are reusable service primitives; integration into all CRUD UI mutation paths remains a separate acceptance condition.
+- Baseline CI on cdb7166a954708832b80a36f0607a4d7ed84d48f: core run 53120543668 success, Android 53120543641 success; infrastructure work continues without production deployment.
