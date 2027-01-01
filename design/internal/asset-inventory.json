@@ -2259,7 +2259,7 @@
     },
     {
       "path": "tests/p245-dev-viewer.e2e.mjs",
-      "blobSha": "27a173de749083dba29a7e598170a0568eb1555b",
+      "blobSha": "684f18074e278cfa1d06783f236fd5bb5005161e",
       "exists": true,
       "kind": "test",
       "references": [
@@ -2268,7 +2268,7 @@
         "tests/p245-fall-browser.mjs"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 12175
+      "contentLength": 12195
     },
     {
       "path": ".github/workflows/p245-dev-viewer.yml",
@@ -14614,7 +14614,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/p245-dev-viewer.e2e.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-209",
@@ -14678,11 +14678,18 @@
           "previousBlobSha": "96676491bcbd36d099a77a1ee762a097fc27ba9d",
           "blobSha": "27a173de749083dba29a7e598170a0568eb1555b",
           "note": "Actual merged GLB all registered clips browser playback, including swim/dive/drown, skeletal pose checks"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "27a173de749083dba29a7e598170a0568eb1555b",
+          "blobSha": "684f18074e278cfa1d06783f236fd5bb5005161e",
+          "note": "Supply required saved-ground sampling callback for isolated motion clip browser audit"
         }
       ],
-      "blobSha": "27a173de749083dba29a7e598170a0568eb1555b",
+      "blobSha": "684f18074e278cfa1d06783f236fd5bb5005161e",
       "contentMetadata": {
-        "contentLength": 12175
+        "contentLength": 12195
       }
     },
     {

@@ -80,7 +80,7 @@ try{
   const {THREE,profile,state,renderer,scene,camera}=window.__candidate;
   const {GLTFLoader}=await import('/node_modules/three/examples/jsm/loaders/GLTFLoader.js');
   const {loadRegisteredWalkCharacter}=await import('/src/viewer/registered-walk-character.mjs');
-  const actor=await loadRegisteredWalkCharacter({THREE,GLTFLoader,scene,...profile,assetBaseUrl:'../',externalActionRuntime:true});
+  const actor=await loadRegisteredWalkCharacter({THREE,GLTFLoader,scene,...profile,assetBaseUrl:'../',externalActionRuntime:true,sampleGroundY:()=>0});
   const rows=[];
   try{
    for(const motion of profile.motionMasters){
