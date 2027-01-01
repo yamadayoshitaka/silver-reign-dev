@@ -102,12 +102,12 @@
     },
     {
       "path": "src/core/inventory-integrity.mjs",
-      "blobSha": "d7db52c2598ed1784a19044dfaca0712232df840",
+      "blobSha": "e7f1649483324df8377677c8c2ff14738a18d22e",
       "exists": true,
       "kind": "code",
       "references": [],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1892
+      "contentLength": 3153
     },
     {
       "path": "schemas/internal-asset-inventory.schema.json",
@@ -165,14 +165,14 @@
     },
     {
       "path": "tests/inventory-integrity.test.mjs",
-      "blobSha": "db9286571e577161348cba91105c7990ae2fb6c1",
+      "blobSha": "11b3886f0c4fb5b827353e721c593a2da47c56f7",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/inventory-integrity.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1324
+      "contentLength": 2546
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "e68511b5c12e2df9b26f9efe1e977ee280e2d585",
-      "contentLength": 14424,
+      "blobSha": "fbf5753f6b910d2070744320ad4f9adbb3669cb8",
+      "contentLength": 15196,
       "verifiedBy": "exact Git blob hash"
     },
     {
@@ -3747,8 +3747,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/inventory-integrity.mjs",
       "exists": true,
-      "blobSha": "d7db52c2598ed1784a19044dfaca0712232df840",
-      "version": 1,
+      "blobSha": "e7f1649483324df8377677c8c2ff14738a18d22e",
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -3765,9 +3765,17 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1892
+        "contentLength": 3153
       },
-      "changeHistory": [],
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "d7db52c2598ed1784a19044dfaca0712232df840",
+          "blobSha": "e7f1649483324df8377677c8c2ff14738a18d22e",
+          "note": "Transitive impact and deletion guard; CI pending"
+        }
+      ],
       "ciEvidence": {
         "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
         "runId": 53034704524,
@@ -3987,8 +3995,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/inventory-integrity.test.mjs",
       "exists": true,
-      "blobSha": "db9286571e577161348cba91105c7990ae2fb6c1",
-      "version": 1,
+      "blobSha": "11b3886f0c4fb5b827353e721c593a2da47c56f7",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-011",
@@ -4006,9 +4014,17 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1324
+        "contentLength": 2546
       },
-      "changeHistory": [],
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "db9286571e577161348cba91105c7990ae2fb6c1",
+          "blobSha": "11b3886f0c4fb5b827353e721c593a2da47c56f7",
+          "note": "Transitive impact and deletion guard; CI pending"
+        }
+      ],
       "ciEvidence": {
         "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
         "runId": 53034704524,
@@ -15726,7 +15742,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 12,
+      "version": 13,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15815,11 +15831,18 @@
           "previousBlobSha": "abe86802a003170c5150dd773533598465a24522",
           "blobSha": "e68511b5c12e2df9b26f9efe1e977ee280e2d585",
           "note": "INF phase plan and dependency gate repair; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e68511b5c12e2df9b26f9efe1e977ee280e2d585",
+          "blobSha": "fbf5753f6b910d2070744320ad4f9adbb3669cb8",
+          "note": "Transitive impact and deletion guard; CI pending"
         }
       ],
-      "blobSha": "e68511b5c12e2df9b26f9efe1e977ee280e2d585",
+      "blobSha": "fbf5753f6b910d2070744320ad4f9adbb3669cb8",
       "contentMetadata": {
-        "contentLength": 14424
+        "contentLength": 15196
       }
     },
     {
