@@ -83,8 +83,8 @@ test('movement requires committed prefetched terrain and rejects stale or invent
   const {saved}=await commitStage(path,draft,masters);
   const ticket=await prefetchSavedStageRegion(path,masters,{x:0,z:0,radius:2,expectedRevision:saved.revision});
   assert.equal((await validatePrefetchedStageMovement(path,ticket,{targetX:1,targetZ:0})).authorized,true);
-  await assert.rejects(validatePrefetchedStageMovement(path,ticket,{targetX:4,targetZ:0}),/not covered/);
-  await assert.rejects(validatePrefetchedStageMovement(path,{...ticket,cells:[{x:4,z:0}]},{targetX:4,targetZ:0}),/not covered/);
+  await assert.rejects(validatePrefetchedStageMovement(path,ticket,{targetX:4,targetZ:0}),/outside prefetched region/);
+  await assert.rejects(validatePrefetchedStageMovement(path,{...ticket,cells:[{x:4,z:0}]},{targetX:4,targetZ:0}),/outside prefetched region/);
   const next={...saved,placements:[]};
   await commitStage(path,next,masters);
   await assert.rejects(validatePrefetchedStageMovement(path,ticket,{targetX:1,targetZ:0}),/Stale movement prefetch/);

@@ -284,14 +284,14 @@
     },
     {
       "path": "tests/stage-store.test.mjs",
-      "blobSha": "d1fa9d83968fded6f24a3c5fda3ad2f8fd843eae",
+      "blobSha": "5352a09511d8fbb468bb255699f65625e4791ae2",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/stage-store.mjs"
       ],
       "verifiedBy": "exact GitHub blob SHA",
-      "contentLength": 9208
+      "contentLength": 9236
     },
     {
       "path": "src/core/scene-render-plan.mjs",
@@ -1349,7 +1349,7 @@
     },
     {
       "path": "tests/terrain-locomotion.test.mjs",
-      "blobSha": "8808c6e416c04c60e83ae85f92cb3f847325fa7c",
+      "blobSha": "6c35578dade02e2c9237c5be10684ee72817ffdf",
       "exists": true,
       "kind": "code",
       "references": [
@@ -1358,7 +1358,7 @@
         "src/core/terrain-locomotion.mjs"
       ],
       "verifiedBy": "exact GitHub blob SHA",
-      "contentLength": 4132
+      "contentLength": 4154
     },
     {
       "path": "tests/walk3d-preview.test.mjs",
@@ -3428,8 +3428,8 @@
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json"
       ],
-      "blobSha": "dd660641fd4780f7e726897ee464ce6d2440f297",
-      "contentLength": 8646,
+      "blobSha": "c85c4283b6f2a724e7955251122183a524a033b9",
+      "contentLength": 8757,
       "verifiedBy": "exact GitHub blob SHA"
     },
     {
@@ -5146,7 +5146,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/stage-store.test.mjs",
       "exists": true,
-      "blobSha": "d1fa9d83968fded6f24a3c5fda3ad2f8fd843eae",
+      "blobSha": "5352a09511d8fbb468bb255699f65625e4791ae2",
       "version": 5,
       "dependencies": [
         {
@@ -5168,7 +5168,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 9208
+        "contentLength": 9236
       },
       "changeHistory": [
         {
@@ -10485,7 +10485,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/terrain-locomotion.test.mjs",
       "exists": true,
-      "blobSha": "8808c6e416c04c60e83ae85f92cb3f847325fa7c",
+      "blobSha": "6c35578dade02e2c9237c5be10684ee72817ffdf",
       "version": 1,
       "dependencies": [
         {
@@ -10517,7 +10517,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4132
+        "contentLength": 4154
       },
       "changeHistory": [
         {
@@ -20978,9 +20978,9 @@
           "note": "Atomic registered placement collider replacement and runtime audio volume updates"
         }
       ],
-      "blobSha": "dd660641fd4780f7e726897ee464ce6d2440f297",
+      "blobSha": "c85c4283b6f2a724e7955251122183a524a033b9",
       "contentMetadata": {
-        "contentLength": 8646
+        "contentLength": 8757
       }
     },
     {

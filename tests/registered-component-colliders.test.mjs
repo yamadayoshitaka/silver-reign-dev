@@ -104,7 +104,7 @@ test('duplicate saved base identities cannot create ambiguous collider ownership
  assert.throws(()=>buildRegisteredBaseColliders({plan:{...plan,cells:[...plan.cells,...plan.cells]},detail:{entries:new Map()},rails:new Map(),policy,materialIds:new Set(),railBoundsByPath:new Map()}),/duplicate or invalid base/);
 });
 test('nearby lookup rejects invalid radii and returns registered collision components',()=>{
- const i=build({collisionComponents:[]});
+ const i=build({collisionComponents:[{componentId:'wall',materialId:'registered-wall',shape:'registered_box',halfExtentsM:[.5,1,.5],centerHeightM:1}]});
  assert.throws(()=>i.nearby(0,0,-1),/invalid nearby query/);
  assert.throws(()=>i.nearby(NaN,0,1),/invalid nearby query/);
  assert.ok(Array.isArray(i.nearby(row.x,row.z,1)));
