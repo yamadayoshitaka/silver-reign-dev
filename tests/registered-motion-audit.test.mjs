@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {auditRegisteredMotions} from '../src/core/registered-motion-audit.mjs';
+const character=JSON.parse(readFileSync(new URL('../design/p245-dev-viewer-character.json',import.meta.url)));
+const actor=JSON.parse(readFileSync(new URL('../design/registered-actor-runtime.json',import.meta.url)));
+test('every actor action has explicit motion reference or event-only provenance',()=>{
+ const report=auditRegisteredMotions(character,actor);
+ assert.equal(report.rows.length,actor.actions.length);
+ assert.equal(report.verifiedGlbClipCount,0);
+ assert.equal(report.formalPlacementAllowed,false);
+ assert.ok(report.rows.every(x=>x.status==='event-only'||x.motionId));
+ assert.ok(report.rows.some(x=>x.status==='event-only'));
+});
+test('missing and mismatched master clips are explicitly reported, not fabricated',()=>{
+ const base={...actor,actions:[{role:'test',actionId:'ACT',requestedMotionId:'MISSING',clipName:'missing',transitionOnly:false}]};
+ assert.equal(auditRegisteredMotions(character,base).issues[0].reason,'missing-master');
+ const motion=character.motionMasters[0];
+ base.actions[0].requestedMotionId=motion.id;base.actions[0].clipName='wrong';
+ assert.equal(auditRegisteredMotions(character,base).issues[0].reason,'clip-mismatch');
+});
