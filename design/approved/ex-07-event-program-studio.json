@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-07-EVENT-PROGRAM-STUDIO",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "left": "event master hierarchy",
+    "right": "trigger conditions, program ID binding and execution flow",
+    "actions": [
+      "add-event",
+      "show-references",
+      "save"
+    ]
+  },
+  "rules": [
+    "UI, physics, motion, audio, optimization and 3D generation events bind to registered program IDs",
+    "unregistered program IDs fail closed",
+    "reference/dependency inspection and deletion guards",
+    "data-driven triggers, condition evaluation, result logging",
+    "UI mock does not execute programs or persist runtime settings"
+  ]
+}
