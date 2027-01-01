@@ -32,6 +32,12 @@ try{
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.audioUnlocked==='true',null,{timeout:30000});
  assert.ok((await get()).bgmId);
  const select=p.locator('[data-ui-master-id="UI-GAME-SPEED-MODE"]');await select.selectOption('horse');await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.speedMode==='horse');
+ const horseBefore=await get();
+ await p.mouse.move(lever.x+lever.width/2,lever.y+lever.height/2);await p.mouse.down();
+ await p.mouse.move(lever.x+lever.width/2,lever.y+lever.height*.03);
+ try{await p.waitForFunction(s=>{const d=document.querySelector('[data-gameplay-ready="true"]')?.dataset;return d&&Math.hypot(+d.actorX-+s.actorX,+d.actorZ-+s.actorZ)>.1},horseBefore,{timeout:30000})}finally{await p.mouse.up()}
+ await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.motionId==='MOT-P245-DEV-IDLE',{},{timeout:30000});
+ const horseAfter=await get();assert.equal(horseAfter.speedMode,'horse');assert.ok(Math.hypot(+horseAfter.actorX-+horseBefore.actorX,+horseAfter.actorZ-+horseBefore.actorZ)>.1);
  await attack.click();await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.actionId==='ACT-DEV2-slash_down',null,{timeout:30000});
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.lastEffectId==='kenney_rpg_knifeSlice',null,{timeout:30000});
  await p.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.rendererMetricsAttack,{},{timeout:30000});
