@@ -339,7 +339,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-02",
@@ -351,7 +354,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-03",
@@ -363,7 +369,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-04",
@@ -375,7 +384,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-05",
@@ -387,7 +399,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-06",
@@ -399,7 +414,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-07",
@@ -411,7 +429,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-08",
@@ -423,7 +444,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -865,7 +889,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -1376,7 +1403,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         },
         {
           "eventBindingId": "INT-SCR-003-EVT-02",
@@ -1388,7 +1418,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -2476,7 +2509,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -2987,7 +3023,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         },
         {
           "eventBindingId": "INT-SCR-006-EVT-02",
@@ -2999,7 +3038,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -4087,7 +4129,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -4598,7 +4643,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         },
         {
           "eventBindingId": "INT-SCR-009-EVT-02",
@@ -4610,7 +4658,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -5892,7 +5943,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": "EX-01-MAP2D-EDIT-FUNC-PREVIEW",
+          "functionBindingStatus": "design-operation-match-program-unverified",
+          "executionGate": "blocked-until-handler-program-contract-verified"
         }
       ],
       "navigationEdges": [
@@ -7379,7 +7433,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -7952,7 +8009,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         },
         {
           "eventBindingId": "INT-SCR-014-EVT-02",
@@ -7964,7 +8024,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -9793,7 +9856,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -10279,7 +10345,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -11466,7 +11535,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -12005,7 +12077,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -13119,7 +13194,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -13717,7 +13795,10 @@
           "status": "navigation-program-resolved",
           "programId": "PRG-SCREEN-REGISTRY",
           "dispatchMethod": "navigate",
-          "transitionReferenceStatus": "resolved-exact-from-to-ui"
+          "transitionReferenceStatus": "resolved-exact-from-to-ui",
+          "functionId": null,
+          "functionBindingStatus": "navigation-route-only-no-invented-business-function",
+          "executionGate": "route-registry-guards"
         }
       ],
       "navigationEdges": [
@@ -16543,6 +16624,13 @@
       "gate": "resolve all blocking issues; independently validate event-to-program and runtime asset references before publish",
       "historicalSnapshot": true,
       "currentStatus": "requires-new-full-audit-after-retirement"
+    },
+    "eventFunctionMapping": {
+      "totalEvents": 27,
+      "designLinked": 1,
+      "navigationOnly": 26,
+      "runtimeVerified": 0,
+      "rule": "only exact declared operation-to-transition match is linked; navigation-only events use existing route registry, no fabricated function IDs"
     }
   },
   "uiComponentDesignContract": {
