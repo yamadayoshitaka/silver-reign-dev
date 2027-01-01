@@ -8,6 +8,7 @@ export function validateSceneMeasurement(sample,protocol){
  }
  for(const key of ['cameraX','cameraY','cameraZ','drawDistanceMeters'])if(!Number.isFinite(sample[key]))throw Error('Invalid benchmark camera: '+key);
  if(sample.drawDistanceMeters<=0)throw Error('Invalid benchmark draw distance');
+ if(sample.fpsP50>1000||sample.fpsP95FrameTimeMs>100000)throw Error('Implausible benchmark metric');
  return Object.freeze({...sample});
 }
 export function compareSceneMeasurements(a,b,protocol){
