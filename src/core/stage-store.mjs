@@ -56,3 +56,15 @@ export async function prefetchSavedStageRegion(path,masters,{x,z,radius=1,expect
  if(!cells.length)throw Error('No saved terrain in prefetch region');
  return {stageId:saved.stageId,sourceRevision:saved.revision,focus:{x,z,radius},cells,objects,derivationJobs:stageDerivationJobs(saved)};
 }
+
+// A prefetch ticket is bound to a committed stage revision and must be checked
+// immediately before applying movement. It never authorizes draft-derived data.
+export async function validatePrefetchedStageMovement(path,ticket,{targetX,targetZ}={}){
+ if(!ticket||!Number.isSafeInteger(ticket.sourceRevision)||!ticket.stageId)throw Error('Invalid prefetch ticket');
+ if(!Number.isFinite(targetX)||!Number.isFinite(targetZ))throw Error('Invalid movement destination');
+ const saved=await loadSavedStage(path);
+ if(!saved||saved.stageId!==ticket.stageId||saved.revision!==ticket.sourceRevision)throw Error('Stale movement prefetch');
+ const match=(ticket.cells??[]).some(c=>c.x===targetX&&c.z===targetZ);
+ if(!match)throw Error('Movement target not covered by saved terrain prefetch');
+ return {stageId:saved.stageId,sourceRevision:saved.revision,targetX,targetZ,authorized:true};
+}
