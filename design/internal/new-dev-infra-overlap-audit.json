@@ -2797,5 +2797,25 @@
       "existingEvidence": [],
       "verifiedNewCompletion": false
     }
-  ]
+  ],
+  "followUpImplementation": {
+    "scope": "C audio regression hardening; no child completion credit until CI, acceptance and design integration",
+    "changes": [
+      {
+        "commit": "a134bb78388db0771b966fc2ea43f35e36fb0cf1",
+        "path": "src/core/registered-actor-audio.mjs",
+        "detail": "deduplicate BGM start while play() promise is pending"
+      },
+      {
+        "commit": "49e562690de299fb648951b734c9cc818d9d26b9",
+        "path": "tests/registered-actor-audio.test.mjs",
+        "detail": "regression test for repeated start while pending"
+      }
+    ],
+    "testCommand": "node --test tests/registered-actor-audio.test.mjs",
+    "ciStatus": "not verified",
+    "newCompletedChildren": 0,
+    "relatedGroup": "C",
+    "releaseAllowed": false
+  }
 }
