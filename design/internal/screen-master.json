@@ -303,8 +303,10 @@
           "eventId": "EX-00-MENU-UI-BTN-WORLD-EVT-CLICK",
           "transitionId": "EX-00-MENU-NAV-EX-01-WORLD-LIST",
           "nextScreenId": "EX-01-WORLD-LIST",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-02",
@@ -312,8 +314,10 @@
           "eventId": "EX-00-MENU-UI-BTN-OBJECTS-EVT-CLICK",
           "transitionId": "EX-00-MENU-NAV-EX-02-OBJECT-LIST",
           "nextScreenId": "EX-02-OBJECT-LIST",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-02",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-03",
@@ -321,8 +325,10 @@
           "eventId": "EX-00-MENU-UI-BTN-BUILDINGS-EVT-CLICK",
           "transitionId": "EX-00-MENU-NAV-EX-03-BUILDING-LIST",
           "nextScreenId": "EX-03-BUILDING-LIST",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-03",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-04",
@@ -330,8 +336,10 @@
           "eventId": "EX-00-MENU-UI-BTN-AUDIO-EVT-CLICK",
           "transitionId": "EX-00-MENU-NAV-EX-04-AUDIO-LIST",
           "nextScreenId": "EX-04-AUDIO-LIST",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-04",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-05",
@@ -339,8 +347,10 @@
           "eventId": "EX-00-MENU-UI-BTN-GENERATOR-EVT-CLICK",
           "transitionId": "EX-00-MENU-NAV-EX-05-GENERATOR",
           "nextScreenId": "EX-05-GENERATOR",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-05",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-06",
@@ -348,8 +358,10 @@
           "eventId": "EX-00-MENU-UI-BTN-UI-EVT-CLICK",
           "transitionId": "EX-00-MENU-NAV-EX-06-UI-LIST",
           "nextScreenId": "EX-06-UI-LIST",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-06",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-07",
@@ -357,8 +369,10 @@
           "eventId": "EX-00-MENU-UI-BTN-BINDINGS-EVT-CLICK",
           "transitionId": "EX-00-MENU-NAV-EX-07-BINDINGS-LIST",
           "nextScreenId": "EX-07-BINDINGS-LIST",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-07",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         },
         {
           "eventBindingId": "INT-SCR-001-EVT-08",
@@ -366,8 +380,10 @@
           "eventId": "EX-00-MENU-UI-BTN-CHARACTERS-EVT-CLICK",
           "transitionId": "EX-00-MENU-NAV-EX-08-CHARACTER-LIST",
           "nextScreenId": "EX-08-CHARACTER-LIST",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-001-HANDLER-ROUTE-INT-SCR-001-EVT-08",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -541,18 +557,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-001-EVT-01",
-          "INT-SCR-001-EVT-02",
-          "INT-SCR-001-EVT-03",
-          "INT-SCR-001-EVT-04",
-          "INT-SCR-001-EVT-05",
-          "INT-SCR-001-EVT-06",
-          "INT-SCR-001-EVT-07",
-          "INT-SCR-001-EVT-08"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -685,8 +692,10 @@
           "eventId": "EX-01-WORLD-LIST-UI-BTN-OPEN-EVT-CLICK",
           "transitionId": "EX-01-WORLD-LIST-NAV-EX-01-WORLD-DETAIL",
           "nextScreenId": "EX-01-WORLD-DETAIL",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-002-HANDLER-ROUTE-INT-SCR-002-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -819,11 +828,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-002-EVT-01"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -956,8 +963,10 @@
           "eventId": "EX-01-WORLD-DETAIL-UI-BTN-EDIT-EVT-CLICK",
           "transitionId": "EX-01-WORLD-DETAIL-NAV-EX-01-WORLD-EDIT",
           "nextScreenId": "EX-01-WORLD-EDIT",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-003-HANDLER-ROUTE-INT-SCR-003-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         },
         {
           "eventBindingId": "INT-SCR-003-EVT-02",
@@ -965,8 +974,10 @@
           "eventId": "EX-01-WORLD-DETAIL-UI-BTN-CONTINENTS-EVT-CLICK",
           "transitionId": "EX-01-WORLD-DETAIL-NAV-EX-01-CONTINENT-LIST",
           "nextScreenId": "EX-01-CONTINENT-LIST",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-003-HANDLER-ROUTE-INT-SCR-003-EVT-02",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -1105,12 +1116,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-003-EVT-01",
-          "INT-SCR-003-EVT-02"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -1359,7 +1367,7 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "bound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
       }
@@ -1494,8 +1502,10 @@
           "eventId": "EX-01-CONTINENT-LIST-UI-BTN-OPEN-EVT-CLICK",
           "transitionId": "EX-01-CONTINENT-LIST-NAV-EX-01-CONTINENT-DETAIL",
           "nextScreenId": "EX-01-CONTINENT-DETAIL",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-005-HANDLER-ROUTE-INT-SCR-005-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -1628,11 +1638,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-005-EVT-01"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -1765,8 +1773,10 @@
           "eventId": "EX-01-CONTINENT-DETAIL-UI-BTN-EDIT-EVT-CLICK",
           "transitionId": "EX-01-CONTINENT-DETAIL-NAV-EX-01-CONTINENT-EDIT",
           "nextScreenId": "EX-01-CONTINENT-EDIT",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-006-HANDLER-ROUTE-INT-SCR-006-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         },
         {
           "eventBindingId": "INT-SCR-006-EVT-02",
@@ -1774,8 +1784,10 @@
           "eventId": "EX-01-CONTINENT-DETAIL-UI-BTN-STAGES-EVT-CLICK",
           "transitionId": "EX-01-CONTINENT-DETAIL-NAV-EX-01-STAGE-LIST",
           "nextScreenId": "EX-01-STAGE-LIST",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-006-HANDLER-ROUTE-INT-SCR-006-EVT-02",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -1914,12 +1926,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-006-EVT-01",
-          "INT-SCR-006-EVT-02"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -2168,7 +2177,7 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "bound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
       }
@@ -2303,8 +2312,10 @@
           "eventId": "EX-01-STAGE-LIST-UI-BTN-OPEN-EVT-CLICK",
           "transitionId": "EX-01-STAGE-LIST-NAV-EX-01-STAGE-DETAIL",
           "nextScreenId": "EX-01-STAGE-DETAIL",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-008-HANDLER-ROUTE-INT-SCR-008-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -2437,11 +2448,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-008-EVT-01"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -2574,8 +2583,10 @@
           "eventId": "EX-01-STAGE-DETAIL-UI-BTN-EDIT-EVT-CLICK",
           "transitionId": "EX-01-STAGE-DETAIL-NAV-EX-01-STAGE-EDIT",
           "nextScreenId": "EX-01-STAGE-EDIT",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-009-HANDLER-ROUTE-INT-SCR-009-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         },
         {
           "eventBindingId": "INT-SCR-009-EVT-02",
@@ -2583,8 +2594,10 @@
           "eventId": "EX-01-STAGE-DETAIL-UI-BTN-MAP2D-EVT-CLICK",
           "transitionId": "EX-01-STAGE-DETAIL-NAV-EX-01-MAP2D-EDIT",
           "nextScreenId": "EX-01-MAP2D-EDIT",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-009-HANDLER-ROUTE-INT-SCR-009-EVT-02",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -2723,12 +2736,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-009-EVT-01",
-          "INT-SCR-009-EVT-02"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -2977,7 +2987,7 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "bound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
       }
@@ -3172,8 +3182,10 @@
           "eventId": "EX-01-MAP2D-EDIT-UI-BTN-PREVIEW-EVT-CLICK",
           "transitionId": "EX-01-MAP2D-EDIT-NAV-EX-01-MAP3D-PREVIEW",
           "nextScreenId": "EX-01-MAP3D-PREVIEW",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-011-HANDLER-ROUTE-INT-SCR-011-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -3309,11 +3321,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-011-EVT-01"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -3583,7 +3593,7 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "bound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
       }
@@ -3718,8 +3728,10 @@
           "eventId": "EX-02-OBJECT-LIST-UI-BTN-OPEN-EVT-CLICK",
           "transitionId": "EX-02-OBJECT-LIST-NAV-EX-02-OBJECT-DETAIL",
           "nextScreenId": "EX-02-OBJECT-DETAIL",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-013-HANDLER-ROUTE-INT-SCR-013-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -3852,11 +3864,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-013-EVT-01"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -4009,8 +4019,10 @@
           "eventId": "EX-02-OBJECT-DETAIL-UI-BTN-EDIT-EVT-CLICK",
           "transitionId": "EX-02-OBJECT-DETAIL-NAV-EX-02-OBJECT-EDIT",
           "nextScreenId": "EX-02-OBJECT-EDIT",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-014-HANDLER-ROUTE-INT-SCR-014-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         },
         {
           "eventBindingId": "INT-SCR-014-EVT-02",
@@ -4018,8 +4030,10 @@
           "eventId": "EX-02-OBJECT-DETAIL-UI-BTN-PARTS-EVT-CLICK",
           "transitionId": "EX-02-OBJECT-DETAIL-NAV-EX-02-PARTS",
           "nextScreenId": "EX-02-PARTS",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-014-HANDLER-ROUTE-INT-SCR-014-EVT-02",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -4159,12 +4173,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-014-EVT-01",
-          "INT-SCR-014-EVT-02"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -4434,7 +4445,7 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "bound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
       }
@@ -4685,7 +4696,7 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "bound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
       }
@@ -4820,8 +4831,10 @@
           "eventId": "EX-03-BUILDING-LIST-UI-BTN-EDIT-EVT-CLICK",
           "transitionId": "EX-03-BUILDING-LIST-NAV-EX-03-BUILDING-EDIT",
           "nextScreenId": "EX-03-BUILDING-EDIT",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-017-HANDLER-ROUTE-INT-SCR-017-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -4954,11 +4967,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-017-EVT-01"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -5091,8 +5102,10 @@
           "eventId": "EX-03-BUILDING-EDIT-UI-BTN-ASSY-EVT-CLICK",
           "transitionId": "EX-03-BUILDING-EDIT-NAV-EX-03-ASSY-EDIT",
           "nextScreenId": "EX-03-ASSY-EDIT",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-018-HANDLER-ROUTE-INT-SCR-018-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -5225,11 +5238,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-018-EVT-01"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -5478,7 +5489,7 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "bound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
       }
@@ -5613,8 +5624,10 @@
           "eventId": "EX-04-AUDIO-LIST-UI-BTN-OPEN-EVT-CLICK",
           "transitionId": "EX-04-AUDIO-LIST-NAV-EX-04-AUDIO-DETAIL",
           "nextScreenId": "EX-04-AUDIO-DETAIL",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-020-HANDLER-ROUTE-INT-SCR-020-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -5747,11 +5760,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-020-EVT-01"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -5904,8 +5915,10 @@
           "eventId": "EX-04-AUDIO-DETAIL-UI-BTN-BIND-EVT-CLICK",
           "transitionId": "EX-04-AUDIO-DETAIL-NAV-EX-04-AUDIO-BIND",
           "nextScreenId": "EX-04-AUDIO-BIND",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-021-HANDLER-ROUTE-INT-SCR-021-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -6039,11 +6052,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-021-EVT-01"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -6292,7 +6303,7 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "bound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
       }
@@ -6447,8 +6458,10 @@
           "eventId": "EX-05-GENERATOR-UI-BTN-JOBS-EVT-CLICK",
           "transitionId": "EX-05-GENERATOR-NAV-EX-05-JOBS",
           "nextScreenId": "EX-05-JOBS",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-023-HANDLER-ROUTE-INT-SCR-023-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -6582,11 +6595,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-023-EVT-01"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -6719,8 +6730,10 @@
           "eventId": "EX-05-JOBS-UI-BTN-QUALITY-EVT-CLICK",
           "transitionId": "EX-05-JOBS-NAV-EX-05-QUALITY",
           "nextScreenId": "EX-05-QUALITY",
-          "handlerId": null,
-          "status": "unbound"
+          "handlerId": "INT-SCR-024-HANDLER-ROUTE-INT-SCR-024-EVT-01",
+          "status": "navigation-program-resolved",
+          "programId": "PRG-SCREEN-REGISTRY",
+          "dispatchMethod": "navigate"
         }
       ],
       "navigationEdges": [
@@ -6853,11 +6866,9 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "unbound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
-        "unboundEventIds": [
-          "INT-SCR-024-EVT-01"
-        ]
+        "unboundEventIds": []
       }
     },
     {
@@ -7106,7 +7117,7 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "bound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
       }
@@ -7399,7 +7410,7 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "bound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
       }
@@ -7671,7 +7682,7 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "bound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
       }
@@ -7964,7 +7975,7 @@
         "activationGate": "all invoked function IDs must resolve to a registered program ID and passing test evidence"
       },
       "eventBindingPolicy": {
-        "status": "bound",
+        "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
       }
@@ -7991,8 +8002,9 @@
       "functionCount": 96,
       "unboundFunctionCount": 96,
       "eventCount": 27,
-      "unboundEventCount": 27,
-      "status": "blocked-no-fabricated-bindings"
+      "resolvedNavigationEvents": 27,
+      "unboundEventCount": 0,
+      "status": "navigation-only-bindings-resolved-function-operations-pending"
     }
   }
 }
