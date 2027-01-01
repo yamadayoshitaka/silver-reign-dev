@@ -64,9 +64,12 @@ test('adjacent region prefetch reads only persisted revision and rejects stale m
   const {saved}=await commitStage(path,draft,masters);
   const near=await prefetchSavedStageRegion(path,masters,{x:0,z:0,radius:2,expectedRevision:saved.revision});
   assert.equal(near.sourceRevision,1);
+  assert.equal(near.cells.length,1);
+  assert.equal(near.cells[0].x,0);
   assert.equal(near.objects.length,1);
   assert.equal(near.objects[0].instanceId,'TREE-P');
   assert.ok(near.derivationJobs.every(x=>x.id.startsWith('STAGE-P:1:')));
+  await assert.rejects(prefetchSavedStageRegion(path,masters,{x:100,z:100,radius:1,expectedRevision:1}),/No saved terrain in prefetch region/);
   await assert.rejects(prefetchSavedStageRegion(path,masters,{x:0,z:0,radius:2,expectedRevision:2}),/Stale prefetch revision/);
   await assert.rejects(prefetchSavedStageRegion(path,masters,{x:0,z:0,radius:-1}),/Invalid prefetch focus/);
  }finally{await rm(dir,{recursive:true,force:true})}
