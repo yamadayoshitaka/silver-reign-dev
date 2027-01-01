@@ -158,6 +158,14 @@ export async function verifyP245FallBrowser(page) {
   assert.equal(phases.down.source,'embedded-glb');assert.equal(phases.recover.source,'embedded-glb');
   assert.equal(phases.idle.grounded,true);
   assert.ok(phases.idle.hp<100&&phases.idle.hp>0);
+  assert.equal(screenshots.length,4);
+  assert.equal(new Set(screenshots.map(s=>s.sha256)).size,4,'actual GLB fall/down/recover/idle screenshots must differ');
+  for(const phase of ['down','recover']){
+   const pose=phases[phase].report;
+   assert.ok(pose&&pose.post.all.minClearance>=-2e-4,'actual skinned '+phase+' pose penetrates L1');
+   assert.ok(pose.post.foot.minClearance>=-2e-4,'actual foot '+phase+' pose penetrates L1');
+   assert.ok(pose.post.torso.minClearance>=-2e-4,'actual torso '+phase+' pose penetrates L1');
+  }
   const evidence=await page.evaluate(()=>window.__p245FallReview.snapshot());
   const damage=evidence.physicsFrames.find(f=>f.hp<100);
   assert.ok(damage.seconds>=3-1e-7&&damage.seconds<=3.1+1e-7,'fall damage starts at three seconds');
