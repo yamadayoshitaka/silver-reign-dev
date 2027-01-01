@@ -14,3 +14,10 @@ test('prefetch refuses absent or outside registered collider',()=>{
  assert.throws(()=>prefetchRegisteredSceneRegion({...plan,revisionId:null},{x:9,z:5,radiusMeters:2}),/Invalid registered/);
  assert.throws(()=>prefetchRegisteredSceneRegion(plan,{x:9,z:5,radiusMeters:0}),/Invalid registered/);
 });
+
+test('prefetch rejects stale, unregistered and out-of-bounds movement regions',()=>{
+ const stale={...plan,revisionId:''};
+ assert.throws(()=>prefetchRegisteredSceneRegion(stale,{x:5,z:5,radiusMeters:2}),/Invalid registered/);
+ assert.throws(()=>prefetchRegisteredSceneRegion(plan,{x:-5,z:-5,radiusMeters:1}),/No saved collider/);
+ assert.throws(()=>prefetchRegisteredSceneRegion(plan,{x:5,z:5,radiusMeters:-1}),/Invalid registered/);
+});
