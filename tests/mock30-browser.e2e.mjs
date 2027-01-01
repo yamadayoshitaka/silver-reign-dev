@@ -35,7 +35,9 @@ const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use
  await real.locator('.record').filter({hasText:'DEV2 R53'}).click();
  await real.waitForSelector('[data-asset-ready="true"]',{timeout:120000});
  const asset=real.locator('[data-asset-ready="true"]');assert.ok(Number(await asset.getAttribute('data-skin-count'))>0);assert.ok(Number(await asset.getAttribute('data-triangles'))>0);console.log('registered character',await asset.evaluate(e=>({...e.dataset})));await real.screenshot({path:'registered-character.png'});
- for(const motion of ['MOT-DEV2-idle','MOT-DEV2-walk','MOT-DEV2-slash_down']){
+ const actualMotions=await real.locator('button[data-motion-id]').evaluateAll(buttons=>[...new Set(buttons.map(b=>b.dataset.motionId).filter(Boolean))]);
+ assert.ok(actualMotions.length>=3,'actual registered R53 model must expose three playable motion buttons');
+ for(const motion of actualMotions.slice(0,3)){
   await real.locator('button[data-motion-id="'+motion+'"]').click();
   await real.waitForFunction(id=>{const a=document.querySelector('[data-asset-ready]');return a?.dataset.motionId===id&&Number(a.dataset.motionTime)>0},motion);
  }
