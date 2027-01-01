@@ -22,6 +22,8 @@ export function stepDive({y,velocity=0,terrainY,waterY,neckHeightM,dt,diving,swi
   else buoyancy=g+15*(surfaceY-pos)-8*v;
   v=Math.max(-5,Math.min(3,v+(buoyancy-g)*h));pos+=v*h;
   if(pos<floorY){pos=floorY;v=Math.max(0,v);}
+  // A swimming actor must not be propelled above the registered water surface.
+  if(pos>waterY){pos=waterY;v=Math.min(0,v);}
  }
  return {y:pos,velocity:v,submerged:pos+neckHeightM<waterY};
 }
