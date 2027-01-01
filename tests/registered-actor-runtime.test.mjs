@@ -125,3 +125,13 @@ test('saved policy controls ground snap threshold without hardcoded step value',
  const state=await frame(actor);
  assert.ok(state.footY>=p.skinWidth);
 });
+
+test('capsule sweep passes low ledge and blocks tall ledge with same master step allowance',async()=>{
+ const {sweepCapsule}=await import('../src/core/dev2-physics/terrain-capsule-physics.mjs');
+ const height=(x)=>x>=3?0.3:0;
+ const low=sweepCapsule({x:2,z:4,y:0,targetX:4,targetZ:4,height,stepM:.5,maxSlopeDeg:35,radius:.3});
+ const high=sweepCapsule({x:2,z:4,y:0,targetX:4,targetZ:4,height:(x)=>x>=3?2:0,stepM:.5,maxSlopeDeg:35,radius:.3});
+ assert.equal(low.x,4);
+ assert.ok(high.x<3);
+ assert.ok(high.supportY<2);
+});
