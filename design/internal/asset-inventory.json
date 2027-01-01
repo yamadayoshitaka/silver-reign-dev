@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "4a1b7702d99a780b5e517360c28394b9821e0aae",
+      "blobSha": "2b6aa0782f6690e05f9be780cb693efa1fa38cb7",
       "exists": true,
       "kind": "document",
       "references": [
@@ -217,7 +217,7 @@
         "tests/registered-walk-character.test.mjs"
       ],
       "verifiedBy": "exact Git blob SHA",
-      "contentLength": 1665
+      "contentLength": 1704
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "a77b099645954dc0beac8767d1c4e79597aad913",
-      "contentLength": 23603,
+      "blobSha": "5ba3b6ceea0047def3266c7d2a60608e63c66e9e",
+      "contentLength": 23901,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -4180,8 +4180,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "4a1b7702d99a780b5e517360c28394b9821e0aae",
-      "version": 6,
+      "blobSha": "2b6aa0782f6690e05f9be780cb693efa1fa38cb7",
+      "version": 7,
       "dependencies": [
         {
           "targetId": "FILE-013",
@@ -4363,7 +4363,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1665
+        "contentLength": 1704
       },
       "changeHistory": [
         {
@@ -4395,6 +4395,13 @@
           "previousBlobSha": "cd7d49fde1627fb412e5305a978e51a3cd299acd",
           "blobSha": "4a1b7702d99a780b5e517360c28394b9821e0aae",
           "note": "INF-07 CI test impact reporting"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "4a1b7702d99a780b5e517360c28394b9821e0aae",
+          "blobSha": "2b6aa0782f6690e05f9be780cb693efa1fa38cb7",
+          "note": "Fix CI parent commit lookup for impact report"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -15890,7 +15897,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 31,
+      "version": 32,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16112,11 +16119,18 @@
           "previousBlobSha": "6caf20a461dbc51bd2ea0cb956026dc9667f18a7",
           "blobSha": "a77b099645954dc0beac8767d1c4e79597aad913",
           "note": "INF-07 CI test impact reporting"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "a77b099645954dc0beac8767d1c4e79597aad913",
+          "blobSha": "5ba3b6ceea0047def3266c7d2a60608e63c66e9e",
+          "note": "Fix CI parent commit lookup for impact report"
         }
       ],
-      "blobSha": "a77b099645954dc0beac8767d1c4e79597aad913",
+      "blobSha": "5ba3b6ceea0047def3266c7d2a60608e63c66e9e",
       "contentMetadata": {
-        "contentLength": 23603
+        "contentLength": 23901
       }
     },
     {
