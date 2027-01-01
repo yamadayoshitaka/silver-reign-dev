@@ -78,9 +78,18 @@ export function generateDetailInstances(plan){
  const h=(x,z)=>sampleTerrainHeight(collider,x,z);
  const segments=roads.flatMap(r=>r.centerline.slice(1).map((b,i)=>({a:r.centerline[i],b,width:r.width,id:r.id}))).filter(s=>segmentDistance(focus.x,focus.z,s.a,s.b)<radius+size);
  const entries=new Map();let count=0,skipped=0;
+ // A conservative per-cell road index avoids scanning every road for every foliage instance.
+ // The half-diagonal bound guarantees no candidate inside the cell loses a road exclusion.
+ const roadSegmentsByCell=new Map(),halfDiagonal=size*Math.SQRT2/2;
  for(const v of vegetation){
   const {sx,sz}=v.cell,nearX=Math.max(sx*size,Math.min(focus.x,(sx+1)*size)),nearZ=Math.max(sz*size,Math.min(focus.z,(sz+1)*size));
   if(dist(nearX,nearZ)>radius)continue;
+  const cellKey=sx+','+sz;
+  if(!roadSegmentsByCell.has(cellKey)){
+   const cx=(sx+.5)*size,cz=(sz+.5)*size;
+   roadSegmentsByCell.set(cellKey,segments.filter(s=>segmentDistance(cx,cz,s.a,s.b)<=halfDiagonal+s.width/2+policy.roadClearanceMarginMeters));
+  }
+  const localRoadSegments=roadSegmentsByCell.get(cellKey);
   let seed=v.seed;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   const isTree=v.recipe.renderProfile==='crossed_alpha_foliage_instanced_v1',r=v.region,groves=isTree?Array.from({length:Math.max(3,Math.min(8,Math.ceil(v.count/22)))},()=>[r[0]+(r[2]-r[0])*(.12+.76*random()),r[1]+(r[3]-r[1])*(.12+.76*random())]):[];
   for(let i=0;i<v.count;i++){
@@ -88,7 +97,7 @@ export function generateDetailInstances(plan){
    if(groves.length){const g=groves[i%groves.length],a=random()*Math.PI*2,radius=Math.sqrt(random())*.115;u=Math.max(r[0],Math.min(r[2],g[0]+Math.cos(a)*radius));t=Math.max(r[1],Math.min(r[3],g[1]+Math.sin(a)*radius))}
    else{u=r[0]+(r[2]-r[0])*random();t=r[1]+(r[3]-r[1])*random()}
    const x=(sx+u)*size,z=(sz+t)*size, y=h(x,z),scale=(isTree?.78+.44*random():1)*v.scale,rotation=v.rotation+random()*Math.PI*2;
-   if(y===null||y<=seaLevel||dist(x,z)>radius||segments.some(s=>segmentDistance(x,z,s.a,s.b)<s.width/2+policy.roadClearanceMarginMeters))continue;
+   if(y===null||y<=seaLevel||dist(x,z)>radius||localRoadSegments.some(s=>segmentDistance(x,z,s.a,s.b)<s.width/2+policy.roadClearanceMarginMeters))continue;
    const probes=[h(x+1,z),h(x-1,z),h(x,z+1),h(x,z-1)];if(probes.some(p=>p===null)||Math.atan(Math.hypot((probes[0]-probes[1])/2,(probes[2]-probes[3])/2))*180/Math.PI>v.slopeLimit)continue;
    if(count>=policy.maxVegetationInstances){skipped++;continue}
    if(!entries.has(v.masterId))entries.set(v.masterId,{recipe:v.recipe,instances:[]});
