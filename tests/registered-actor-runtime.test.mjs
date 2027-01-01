@@ -80,3 +80,13 @@ test('DEV2 slope and support provenance stays tied to pinned source and L1 trian
  assert.equal(a.footY,p.skinWidth);
  assert.equal(p.maxSlopeDegrees,35);
 });
+
+test('saved 2D L1 collider is authoritative for water depth and dry terrain',async()=>{
+ const {resolveRegisteredWaterDepth}=await import('../src/core/dev2-physics/terrain-swim-transition.mjs');
+ const collider=field(2);
+ assert.deepEqual(resolveRegisteredWaterDepth({collider,x:4,z:4,waterY:5}),{terrainY:2,waterY:5,depth:3,wet:true});
+ assert.deepEqual(resolveRegisteredWaterDepth({collider,x:4,z:4,waterY:1}),{terrainY:2,waterY:1,depth:0,wet:false});
+ assert.deepEqual(resolveRegisteredWaterDepth({collider,x:4,z:4,waterY:null}),{terrainY:2,waterY:null,depth:0,wet:false});
+ assert.equal(resolveRegisteredWaterDepth({collider,x:-1,z:4,waterY:5}),null);
+ assert.throws(()=>resolveRegisteredWaterDepth({collider,x:4,z:4,waterY:NaN}));
+});
