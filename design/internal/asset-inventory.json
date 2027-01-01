@@ -3083,7 +3083,7 @@
         "src/core/event-dispatcher.mjs"
       ],
       "blobSha": "26645df9403046008a172de820851a794256c589",
-      "contentLength": 6284,
+      "contentLength": 7070,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18018,7 +18018,7 @@
       ],
       "blobSha": "26645df9403046008a172de820851a794256c589",
       "contentMetadata": {
-        "contentLength": 6284
+        "contentLength": 7070
       }
     },
     {
