@@ -29,7 +29,27 @@
         "EX-00-MENU-NAV-GENERATOR"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-00-MENU-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-00-MENU-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-00-MENU-SPEC-ERR-INVALID-INPUT",
+            "EX-00-MENU-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-01-WORLD-LIST",
@@ -69,7 +89,71 @@
         "EX-01-WORLD-LIST-NAV-OPEN"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-01-WORLD-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-WORLD-LIST-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-01-WORLD-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-01-WORLD-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-WORLD-LIST-FUNC-OP-001",
+          "operation": "list",
+          "specId": "EX-01-WORLD-LIST-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-WORLD-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-01-WORLD-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-WORLD-LIST-FUNC-OP-002",
+          "operation": "select",
+          "specId": "EX-01-WORLD-LIST-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-WORLD-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-01-WORLD-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-01-WORLD-DETAIL",
@@ -111,7 +195,71 @@
         "EX-01-WORLD-DETAIL-NAV-CONTINENTS"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-01-WORLD-DETAIL-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-WORLD-DETAIL-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-01-WORLD-DETAIL-SPEC-ERR-INVALID-INPUT",
+            "EX-01-WORLD-DETAIL-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-WORLD-DETAIL-FUNC-OP-001",
+          "operation": "read",
+          "specId": "EX-01-WORLD-DETAIL-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-WORLD-DETAIL-SPEC-ERR-INVALID-INPUT",
+            "EX-01-WORLD-DETAIL-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-WORLD-DETAIL-FUNC-OP-002",
+          "operation": "navigate",
+          "specId": "EX-01-WORLD-DETAIL-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-WORLD-DETAIL-SPEC-ERR-INVALID-INPUT",
+            "EX-01-WORLD-DETAIL-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-01-WORLD-EDIT",
@@ -165,7 +313,115 @@
       ],
       "navigationIds": [],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-01-WORLD-EDIT-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-WORLD-EDIT-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-01-WORLD-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-WORLD-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-WORLD-EDIT-FUNC-OP-001",
+          "operation": "update",
+          "specId": "EX-01-WORLD-EDIT-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-WORLD-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-WORLD-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-WORLD-EDIT-FUNC-OP-002",
+          "operation": "validate",
+          "specId": "EX-01-WORLD-EDIT-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-WORLD-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-WORLD-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-WORLD-EDIT-FUNC-OP-003",
+          "operation": "save",
+          "specId": "EX-01-WORLD-EDIT-SPEC-OP-003",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-WORLD-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-WORLD-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-WORLD-EDIT-FUNC-OP-004",
+          "operation": "cancel",
+          "specId": "EX-01-WORLD-EDIT-SPEC-OP-004",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-WORLD-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-WORLD-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-01-CONTINENT-LIST",
@@ -205,7 +461,71 @@
         "EX-01-CONTINENT-LIST-NAV-OPEN"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-01-CONTINENT-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-CONTINENT-LIST-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-01-CONTINENT-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-01-CONTINENT-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-CONTINENT-LIST-FUNC-OP-001",
+          "operation": "list",
+          "specId": "EX-01-CONTINENT-LIST-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-CONTINENT-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-01-CONTINENT-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-CONTINENT-LIST-FUNC-OP-002",
+          "operation": "select",
+          "specId": "EX-01-CONTINENT-LIST-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-CONTINENT-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-01-CONTINENT-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-01-CONTINENT-DETAIL",
@@ -247,7 +567,71 @@
         "EX-01-CONTINENT-DETAIL-NAV-STAGES"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-CONTINENT-DETAIL-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-01-CONTINENT-DETAIL-SPEC-ERR-INVALID-INPUT",
+            "EX-01-CONTINENT-DETAIL-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-001",
+          "operation": "read",
+          "specId": "EX-01-CONTINENT-DETAIL-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-CONTINENT-DETAIL-SPEC-ERR-INVALID-INPUT",
+            "EX-01-CONTINENT-DETAIL-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-002",
+          "operation": "navigate",
+          "specId": "EX-01-CONTINENT-DETAIL-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-CONTINENT-DETAIL-SPEC-ERR-INVALID-INPUT",
+            "EX-01-CONTINENT-DETAIL-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-01-CONTINENT-EDIT",
@@ -301,7 +685,115 @@
       ],
       "navigationIds": [],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-01-CONTINENT-EDIT-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-CONTINENT-EDIT-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-01-CONTINENT-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-CONTINENT-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-001",
+          "operation": "update",
+          "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-CONTINENT-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-CONTINENT-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-002",
+          "operation": "validate",
+          "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-CONTINENT-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-CONTINENT-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-003",
+          "operation": "save",
+          "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-003",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-CONTINENT-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-CONTINENT-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-004",
+          "operation": "cancel",
+          "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-004",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-CONTINENT-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-CONTINENT-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-01-STAGE-LIST",
@@ -341,7 +833,71 @@
         "EX-01-STAGE-LIST-NAV-OPEN"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-01-STAGE-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-STAGE-LIST-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-01-STAGE-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-01-STAGE-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-STAGE-LIST-FUNC-OP-001",
+          "operation": "list",
+          "specId": "EX-01-STAGE-LIST-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-STAGE-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-01-STAGE-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-STAGE-LIST-FUNC-OP-002",
+          "operation": "select",
+          "specId": "EX-01-STAGE-LIST-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-STAGE-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-01-STAGE-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-01-STAGE-DETAIL",
@@ -383,7 +939,71 @@
         "EX-01-STAGE-DETAIL-NAV-MAP2D"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-01-STAGE-DETAIL-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-STAGE-DETAIL-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-01-STAGE-DETAIL-SPEC-ERR-INVALID-INPUT",
+            "EX-01-STAGE-DETAIL-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-STAGE-DETAIL-FUNC-OP-001",
+          "operation": "read",
+          "specId": "EX-01-STAGE-DETAIL-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-STAGE-DETAIL-SPEC-ERR-INVALID-INPUT",
+            "EX-01-STAGE-DETAIL-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-STAGE-DETAIL-FUNC-OP-002",
+          "operation": "navigate",
+          "specId": "EX-01-STAGE-DETAIL-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-STAGE-DETAIL-SPEC-ERR-INVALID-INPUT",
+            "EX-01-STAGE-DETAIL-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-01-STAGE-EDIT",
@@ -463,7 +1083,181 @@
       ],
       "navigationIds": [],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-01-STAGE-EDIT-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-STAGE-EDIT-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-STAGE-EDIT-FUNC-OP-001",
+          "operation": "update",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-STAGE-EDIT-FUNC-OP-002",
+          "operation": "validate",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-STAGE-EDIT-FUNC-OP-003",
+          "operation": "save",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-003",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-STAGE-EDIT-FUNC-OP-004",
+          "operation": "cancel",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-004",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-STAGE-EDIT-FUNC-OP-005",
+          "operation": "EX-16-ACT-SET-WEATHER",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-005",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-STAGE-EDIT-FUNC-OP-006",
+          "operation": "EX-16-ACT-SET-HOUR",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-006",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-STAGE-EDIT-FUNC-OP-007",
+          "operation": "EX-16-ACT-SET-SEASON",
+          "specId": "EX-01-STAGE-EDIT-SPEC-OP-007",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-01-MAP2D-EDIT",
@@ -526,7 +1320,115 @@
         "EX-01-MAP2D-EDIT-NAV-PREVIEW"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-01-MAP2D-EDIT-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-MAP2D-EDIT-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-01-MAP2D-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-MAP2D-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-001",
+          "operation": "EX-01-MAP2D-EDIT-ACT-PLACE",
+          "specId": "EX-01-MAP2D-EDIT-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-MAP2D-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-MAP2D-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-002",
+          "operation": "EX-01-MAP2D-EDIT-ACT-REMOVE",
+          "specId": "EX-01-MAP2D-EDIT-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-MAP2D-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-MAP2D-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-003",
+          "operation": "EX-01-MAP2D-EDIT-ACT-SAVE",
+          "specId": "EX-01-MAP2D-EDIT-SPEC-OP-003",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-MAP2D-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-MAP2D-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-004",
+          "operation": "EX-01-MAP2D-EDIT-ACT-PREVIEW",
+          "specId": "EX-01-MAP2D-EDIT-SPEC-OP-004",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-MAP2D-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-01-MAP2D-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-01-MAP3D-PREVIEW",
@@ -570,7 +1472,71 @@
       ],
       "navigationIds": [],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-01-MAP3D-PREVIEW-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-01-MAP3D-PREVIEW-SPEC-ERR-INVALID-INPUT",
+            "EX-01-MAP3D-PREVIEW-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-001",
+          "operation": "EX-01-MAP3D-PREVIEW-ACT-RELOAD",
+          "specId": "EX-01-MAP3D-PREVIEW-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-MAP3D-PREVIEW-SPEC-ERR-INVALID-INPUT",
+            "EX-01-MAP3D-PREVIEW-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-002",
+          "operation": "EX-01-MAP3D-PREVIEW-ACT-BACK2D",
+          "specId": "EX-01-MAP3D-PREVIEW-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-01-MAP3D-PREVIEW-SPEC-ERR-INVALID-INPUT",
+            "EX-01-MAP3D-PREVIEW-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-02-OBJECT-LIST",
@@ -619,7 +1585,93 @@
         "EX-02-OBJECT-LIST-NAV-OPEN"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-02-OBJECT-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-02-OBJECT-LIST-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-02-OBJECT-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-02-OBJECT-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-02-OBJECT-LIST-FUNC-OP-001",
+          "operation": "filter",
+          "specId": "EX-02-OBJECT-LIST-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-02-OBJECT-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-02-OBJECT-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-02-OBJECT-LIST-FUNC-OP-002",
+          "operation": "select",
+          "specId": "EX-02-OBJECT-LIST-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-02-OBJECT-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-02-OBJECT-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-02-OBJECT-LIST-FUNC-OP-003",
+          "operation": "inspect-status",
+          "specId": "EX-02-OBJECT-LIST-SPEC-OP-003",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-02-OBJECT-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-02-OBJECT-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-02-OBJECT-DETAIL",
@@ -665,7 +1717,71 @@
         "EX-02-OBJECT-DETAIL-NAV-PARTS"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-02-OBJECT-DETAIL-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-02-OBJECT-DETAIL-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-02-OBJECT-DETAIL-SPEC-ERR-INVALID-INPUT",
+            "EX-02-OBJECT-DETAIL-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-02-OBJECT-DETAIL-FUNC-OP-001",
+          "operation": "read",
+          "specId": "EX-02-OBJECT-DETAIL-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-02-OBJECT-DETAIL-SPEC-ERR-INVALID-INPUT",
+            "EX-02-OBJECT-DETAIL-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-02-OBJECT-DETAIL-FUNC-OP-002",
+          "operation": "inspect-master-links",
+          "specId": "EX-02-OBJECT-DETAIL-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-02-OBJECT-DETAIL-SPEC-ERR-INVALID-INPUT",
+            "EX-02-OBJECT-DETAIL-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-02-OBJECT-EDIT",
@@ -715,7 +1831,93 @@
       ],
       "navigationIds": [],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-02-OBJECT-EDIT-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-02-OBJECT-EDIT-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-02-OBJECT-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-02-OBJECT-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-02-OBJECT-EDIT-FUNC-OP-001",
+          "operation": "validate",
+          "specId": "EX-02-OBJECT-EDIT-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-02-OBJECT-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-02-OBJECT-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-02-OBJECT-EDIT-FUNC-OP-002",
+          "operation": "update-draft",
+          "specId": "EX-02-OBJECT-EDIT-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-02-OBJECT-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-02-OBJECT-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-02-OBJECT-EDIT-FUNC-OP-003",
+          "operation": "submit-for-review",
+          "specId": "EX-02-OBJECT-EDIT-SPEC-OP-003",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-02-OBJECT-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-02-OBJECT-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-02-PARTS",
@@ -755,7 +1957,71 @@
       ],
       "navigationIds": [],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-02-PARTS-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-02-PARTS-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-02-PARTS-SPEC-ERR-INVALID-INPUT",
+            "EX-02-PARTS-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-02-PARTS-FUNC-OP-001",
+          "operation": "inspect-assembly",
+          "specId": "EX-02-PARTS-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-02-PARTS-SPEC-ERR-INVALID-INPUT",
+            "EX-02-PARTS-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-02-PARTS-FUNC-OP-002",
+          "operation": "link-components",
+          "specId": "EX-02-PARTS-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-02-PARTS-SPEC-ERR-INVALID-INPUT",
+            "EX-02-PARTS-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-03-BUILDING-LIST",
@@ -780,7 +2046,27 @@
         "EX-03-BUILDING-LIST-NAV-EDIT"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-03-BUILDING-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-03-BUILDING-LIST-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-03-BUILDING-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-03-BUILDING-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-03-BUILDING-EDIT",
@@ -816,7 +2102,49 @@
         "EX-03-BUILDING-EDIT-NAV-ASSY"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-03-BUILDING-EDIT-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-03-BUILDING-EDIT-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-03-BUILDING-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-03-BUILDING-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-03-BUILDING-EDIT-FUNC-OP-001",
+          "operation": "EX-03-BUILDING-EDIT-ACT-SAVE",
+          "specId": "EX-03-BUILDING-EDIT-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-03-BUILDING-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-03-BUILDING-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-03-ASSY-EDIT",
@@ -859,7 +2187,71 @@
       ],
       "navigationIds": [],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-03-ASSY-EDIT-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-03-ASSY-EDIT-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-03-ASSY-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-03-ASSY-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-03-ASSY-EDIT-FUNC-OP-001",
+          "operation": "EX-03-ASSY-EDIT-ACT-ADD",
+          "specId": "EX-03-ASSY-EDIT-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-03-ASSY-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-03-ASSY-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-03-ASSY-EDIT-FUNC-OP-002",
+          "operation": "EX-03-ASSY-EDIT-ACT-SAVE",
+          "specId": "EX-03-ASSY-EDIT-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-03-ASSY-EDIT-SPEC-ERR-INVALID-INPUT",
+            "EX-03-ASSY-EDIT-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-04-AUDIO-LIST",
@@ -893,7 +2285,49 @@
         "EX-04-AUDIO-LIST-NAV-OPEN"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-04-AUDIO-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-04-AUDIO-LIST-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-04-AUDIO-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-04-AUDIO-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-04-AUDIO-LIST-FUNC-OP-001",
+          "operation": "EX-04-AUDIO-LIST-ACT-SEARCH",
+          "specId": "EX-04-AUDIO-LIST-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-04-AUDIO-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-04-AUDIO-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-04-AUDIO-DETAIL",
@@ -927,7 +2361,49 @@
         "EX-04-AUDIO-DETAIL-NAV-BIND"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-04-AUDIO-DETAIL-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-04-AUDIO-DETAIL-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-04-AUDIO-DETAIL-SPEC-ERR-INVALID-INPUT",
+            "EX-04-AUDIO-DETAIL-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-04-AUDIO-DETAIL-FUNC-OP-001",
+          "operation": "EX-04-AUDIO-DETAIL-ACT-PREVIEW",
+          "specId": "EX-04-AUDIO-DETAIL-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-04-AUDIO-DETAIL-SPEC-ERR-INVALID-INPUT",
+            "EX-04-AUDIO-DETAIL-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-04-AUDIO-BIND",
@@ -961,7 +2437,49 @@
       ],
       "navigationIds": [],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-04-AUDIO-BIND-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-04-AUDIO-BIND-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-04-AUDIO-BIND-SPEC-ERR-INVALID-INPUT",
+            "EX-04-AUDIO-BIND-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-04-AUDIO-BIND-FUNC-OP-001",
+          "operation": "EX-04-AUDIO-BIND-ACT-SAVE",
+          "specId": "EX-04-AUDIO-BIND-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-04-AUDIO-BIND-SPEC-ERR-INVALID-INPUT",
+            "EX-04-AUDIO-BIND-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-05-GENERATOR",
@@ -997,7 +2515,49 @@
         "EX-05-GENERATOR-NAV-JOBS"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-05-GENERATOR-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-05-GENERATOR-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-05-GENERATOR-SPEC-ERR-INVALID-INPUT",
+            "EX-05-GENERATOR-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-05-GENERATOR-FUNC-OP-001",
+          "operation": "EX-05-GENERATOR-ACT-QUEUE",
+          "specId": "EX-05-GENERATOR-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-05-GENERATOR-SPEC-ERR-INVALID-INPUT",
+            "EX-05-GENERATOR-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-05-JOBS",
@@ -1032,7 +2592,49 @@
         "EX-05-JOBS-NAV-QUALITY"
       ],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-05-JOBS-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-05-JOBS-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-05-JOBS-SPEC-ERR-INVALID-INPUT",
+            "EX-05-JOBS-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-05-JOBS-FUNC-OP-001",
+          "operation": "EX-05-JOBS-ACT-RETRY",
+          "specId": "EX-05-JOBS-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-05-JOBS-SPEC-ERR-INVALID-INPUT",
+            "EX-05-JOBS-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-05-QUALITY",
@@ -1072,7 +2674,71 @@
       ],
       "navigationIds": [],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-05-QUALITY-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-05-QUALITY-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-05-QUALITY-SPEC-ERR-INVALID-INPUT",
+            "EX-05-QUALITY-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-05-QUALITY-FUNC-OP-001",
+          "operation": "EX-05-QUALITY-ACT-APPROVE",
+          "specId": "EX-05-QUALITY-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-05-QUALITY-SPEC-ERR-INVALID-INPUT",
+            "EX-05-QUALITY-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-05-QUALITY-FUNC-OP-002",
+          "operation": "EX-05-QUALITY-ACT-REJECT",
+          "specId": "EX-05-QUALITY-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-05-QUALITY-SPEC-ERR-INVALID-INPUT",
+            "EX-05-QUALITY-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-06-UI-LIST",
@@ -1104,7 +2770,71 @@
       "uiIds": [],
       "navigationIds": [],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-06-UI-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-06-UI-LIST-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-06-UI-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-06-UI-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-06-UI-LIST-FUNC-OP-001",
+          "operation": "list",
+          "specId": "EX-06-UI-LIST-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-06-UI-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-06-UI-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-06-UI-LIST-FUNC-OP-002",
+          "operation": "inspect",
+          "specId": "EX-06-UI-LIST-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-06-UI-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-06-UI-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-07-BINDINGS-LIST",
@@ -1136,7 +2866,71 @@
       "uiIds": [],
       "navigationIds": [],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-07-BINDINGS-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-07-BINDINGS-LIST-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-07-BINDINGS-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-07-BINDINGS-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-07-BINDINGS-LIST-FUNC-OP-001",
+          "operation": "list",
+          "specId": "EX-07-BINDINGS-LIST-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-07-BINDINGS-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-07-BINDINGS-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-07-BINDINGS-LIST-FUNC-OP-002",
+          "operation": "inspect",
+          "specId": "EX-07-BINDINGS-LIST-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-07-BINDINGS-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-07-BINDINGS-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     },
     {
       "screenId": "EX-08-CHARACTER-LIST",
@@ -1168,7 +2962,71 @@
       "uiIds": [],
       "navigationIds": [],
       "status": "draft",
-      "approval": "pending"
+      "approval": "pending",
+      "functionContracts": [
+        {
+          "functionId": "EX-08-CHARACTER-LIST-FUNC-RENDER",
+          "operation": "render",
+          "specId": "EX-08-CHARACTER-LIST-SPEC-UI-RENDER",
+          "trigger": "screen-enter",
+          "input": [
+            "screenId",
+            "environment"
+          ],
+          "output": [
+            "render-state"
+          ],
+          "errorSpecIds": [
+            "EX-08-CHARACTER-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-08-CHARACTER-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-08-CHARACTER-LIST-FUNC-OP-001",
+          "operation": "list",
+          "specId": "EX-08-CHARACTER-LIST-SPEC-OP-001",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-08-CHARACTER-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-08-CHARACTER-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        },
+        {
+          "functionId": "EX-08-CHARACTER-LIST-FUNC-OP-002",
+          "operation": "inspect",
+          "specId": "EX-08-CHARACTER-LIST-SPEC-OP-002",
+          "trigger": "registered-UI-event-or-command",
+          "input": [
+            "screenId",
+            "environment",
+            "payload",
+            "revision"
+          ],
+          "output": [
+            "result",
+            "nextState",
+            "errors"
+          ],
+          "errorSpecIds": [
+            "EX-08-CHARACTER-LIST-SPEC-ERR-INVALID-INPUT",
+            "EX-08-CHARACTER-LIST-SPEC-ERR-UNAVAILABLE"
+          ],
+          "implementationStatus": "not-implemented"
+        }
+      ]
     }
   ],
   "rules": [
@@ -1182,5 +3040,12 @@
     "No browser/Android runtime verification implied",
     "Existing IDs are opaque legacy IDs; generated suffixes do not migrate them",
     "3 newly registered screen function specs are drafts; program bindings and field-level requirements are not approved"
-  ]
+  ],
+  "functionContractCoverage": {
+    "screens": 28,
+    "functions": 87,
+    "implementationStatus": "design-only",
+    "errorPolicy": "invalid input and unavailable resources must return structured error; no silent fallback",
+    "programBindingPolicy": "external function ID -> internal handler ID -> registered program ID; null means disabled"
+  }
 }
