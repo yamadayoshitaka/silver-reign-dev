@@ -2774,9 +2774,9 @@
       "references": [
         "src/core/terrain-layer1.mjs"
       ],
-      "blobSha": "e526d7ffdb4827b788746ce687c0369201bc8ebf",
-      "contentLength": 9021,
-      "verifiedBy": "exact local Git blob hash"
+      "blobSha": "76d13871ce11802b09e3bacdc5dd7c5add5560c5",
+      "contentLength": 9912,
+      "verifiedBy": "exact Git blob SHA"
     },
     {
       "path": "src/viewer/registered-dev2-three.mjs",
@@ -3388,6 +3388,15 @@
       "references": [],
       "blobSha": "0df156de894f7a77e41ede9a3cf84270b882b37f",
       "contentLength": 1482,
+      "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "tests/registered-dev2-scene-prefetch.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [],
+      "blobSha": "bedfbe3ccc52745085d98c4000b6b4435dd616d5",
+      "contentLength": 1159,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -16146,7 +16155,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-dev2-scene-plan.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -16208,11 +16217,18 @@
           "previousBlobSha": "2e893f431beaa78b223b4108cd752815d11169de",
           "blobSha": "e526d7ffdb4827b788746ce687c0369201bc8ebf",
           "note": "Independent E-group detail budget and saved revision collider-cache input hardening"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e526d7ffdb4827b788746ce687c0369201bc8ebf",
+          "blobSha": "76d13871ce11802b09e3bacdc5dd7c5add5560c5",
+          "note": "Registered scene collider prefetch and regression"
         }
       ],
-      "blobSha": "e526d7ffdb4827b788746ce687c0369201bc8ebf",
+      "blobSha": "76d13871ce11802b09e3bacdc5dd7c5add5560c5",
       "contentMetadata": {
-        "contentLength": 9021
+        "contentLength": 9912
       }
     },
     {
@@ -19689,6 +19705,31 @@
       "blobSha": "0df156de894f7a77e41ede9a3cf84270b882b37f",
       "contentMetadata": {
         "contentLength": 1482
+      }
+    },
+    {
+      "assetId": "FILE-324",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/registered-dev2-scene-prefetch.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "bedfbe3ccc52745085d98c4000b6b4435dd616d5",
+          "note": "Registered scene collider prefetch and regression"
+        }
+      ],
+      "blobSha": "bedfbe3ccc52745085d98c4000b6b4435dd616d5",
+      "contentMetadata": {
+        "contentLength": 1159
       }
     }
   ]
