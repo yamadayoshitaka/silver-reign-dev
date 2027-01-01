@@ -1493,11 +1493,12 @@
     },
     {
       "path": "design/screen-layouts.json",
-      "blobSha": "1aee153f655c45dbf6a1d2c5dd0f06e133e76ff3",
+      "blobSha": "de037f5df5e02fdb440da8b45f0601523e4d15cb",
       "exists": true,
       "kind": "design",
       "references": [],
-      "verifiedBy": "GitHub tree"
+      "verifiedBy": "GitHub tree",
+      "contentLength": 117193
     },
     {
       "path": "design/internal/screen-master.json",
@@ -1519,12 +1520,12 @@
     },
     {
       "path": "tests/screen-internal-design.test.mjs",
-      "blobSha": "e109ff4feda42b696235ccf242313741daa2b6cb",
+      "blobSha": "0dd1d33947330c1c0cad3b1d3cc7db88a2bcfec3",
       "exists": true,
       "kind": "javascript",
       "references": [],
       "verifiedBy": "GitHub blob SHA",
-      "contentLength": 10246
+      "contentLength": 10856
     },
     {
       "path": "src/core/screen-registry.mjs",
@@ -8182,8 +8183,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/screen-layouts.json",
       "exists": true,
-      "blobSha": "1aee153f655c45dbf6a1d2c5dd0f06e133e76ff3",
-      "version": 1,
+      "blobSha": "de037f5df5e02fdb440da8b45f0601523e4d15cb",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-082",
@@ -8206,10 +8207,20 @@
           "event": "registered-new-file",
           "date": "2027-01-01",
           "blobSha": "af40ff4fcb4cce5c6bad0299551ed0574b17dde1"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "1aee153f655c45dbf6a1d2c5dd0f06e133e76ff3",
+          "blobSha": "de037f5df5e02fdb440da8b45f0601523e4d15cb",
+          "note": "77 canonical layout references, 19 retired references removed, regression test"
         }
       ],
       "license": "project-code",
-      "qualityStatus": "design-draft"
+      "qualityStatus": "design-draft",
+      "contentMetadata": {
+        "contentLength": 117193
+      }
     },
     {
       "assetId": "FILE-143",
@@ -8335,8 +8346,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/screen-internal-design.test.mjs",
       "exists": true,
-      "blobSha": "e109ff4feda42b696235ccf242313741daa2b6cb",
-      "version": 11,
+      "blobSha": "0dd1d33947330c1c0cad3b1d3cc7db88a2bcfec3",
+      "version": 12,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -8344,7 +8355,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 10246
+        "contentLength": 10856
       },
       "changeHistory": [
         {
@@ -8416,6 +8427,13 @@
           "previousBlobSha": "ccd5c47e0b4f0833a42c11f519efda3ce9e14fad",
           "blobSha": "e109ff4feda42b696235ccf242313741daa2b6cb",
           "note": "reconcile design counts and add architecture regression test; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e109ff4feda42b696235ccf242313741daa2b6cb",
+          "blobSha": "0dd1d33947330c1c0cad3b1d3cc7db88a2bcfec3",
+          "note": "77 canonical layout references, 19 retired references removed, regression test"
         }
       ],
       "ciRunId": null,
