@@ -1,3 +1,4 @@
+import {sampleTerrainHeight} from '../terrain-layer1.mjs';
 // T04/T05 transition guard: water below a cliff must not teleport a falling
 // avatar to the sea surface. The same layer-1 seabed height drives depth.
 export function shouldEnterSwimming({waterY,terrainY,avatarY,neckHeightM,hasAvatar=true,wasSwimming=false}){
@@ -13,4 +14,15 @@ export function shouldEnterSwimming({waterY,terrainY,avatarY,neckHeightM,hasAvat
  if(wasSwimming&&avatarY<=waterY)return true;
  // Avatar root is at the feet; immersion begins once the neck reaches water.
  return avatarY+neckHeightM<=waterY+0.05;
+}
+
+/** Derive depth from the exact saved-2D L1 terrain collider; never infer it from visual water. */
+export function resolveRegisteredWaterDepth({collider,x,z,waterY}){
+ if(!collider||![x,z].every(Number.isFinite))throw Error('Registered L1 collider and finite position required');
+ const terrainY=sampleTerrainHeight(collider,x,z);
+ if(terrainY===null)return null;
+ if(waterY===null||waterY===undefined)return {terrainY,waterY:null,depth:0,wet:false};
+ if(!Number.isFinite(waterY))throw Error('Invalid registered water surface');
+ const depth=Math.max(0,waterY-terrainY);
+ return {terrainY,waterY,depth,wet:depth>0};
 }
