@@ -3096,8 +3096,8 @@
         "src/core/registered-base-colliders.mjs",
         "src/core/dev2-environment-runtime.mjs"
       ],
-      "blobSha": "de0ffeab6efeec388a7f9644d63ef4c5a597030b",
-      "contentLength": 9699,
+      "blobSha": "583be887e10076c9080d665241516c606fe43711",
+      "contentLength": 10421,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "171e5a36154c9619691ef89d65cf0d46a7310919",
-      "contentLength": 206629,
+      "blobSha": "1ec92f2bb0264f0121b36d4aca7ac84cde4fe384",
+      "contentLength": 207491,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17711,7 +17711,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/dev2-world-runtime.test.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-261",
@@ -17765,11 +17765,18 @@
           "previousBlobSha": "1c1748f9311fa30f1489c57fda91a9f31d24cd24",
           "blobSha": "de0ffeab6efeec388a7f9644d63ef4c5a597030b",
           "note": "Night stars suppressed under all registered cloudy/rain/snow/storm weather; regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "de0ffeab6efeec388a7f9644d63ef4c5a597030b",
+          "blobSha": "583be887e10076c9080d665241516c606fe43711",
+          "note": "Verified star-weather task completion and cloud instancing/drift regression"
         }
       ],
-      "blobSha": "de0ffeab6efeec388a7f9644d63ef4c5a597030b",
+      "blobSha": "583be887e10076c9080d665241516c606fe43711",
       "contentMetadata": {
-        "contentLength": 9699
+        "contentLength": 10421
       }
     },
     {
@@ -18079,7 +18086,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 9,
+      "version": 10,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18147,11 +18154,18 @@
           "previousBlobSha": "941756cc667a470bb30b6f2b23e4fae5e6ebbb93",
           "blobSha": "171e5a36154c9619691ef89d65cf0d46a7310919",
           "note": "NEWDEV-021-S01/S02 completed after Core and Android CI success"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "171e5a36154c9619691ef89d65cf0d46a7310919",
+          "blobSha": "1ec92f2bb0264f0121b36d4aca7ac84cde4fe384",
+          "note": "Verified star-weather task completion and cloud instancing/drift regression"
         }
       ],
-      "blobSha": "171e5a36154c9619691ef89d65cf0d46a7310919",
+      "blobSha": "1ec92f2bb0264f0121b36d4aca7ac84cde4fe384",
       "contentMetadata": {
-        "contentLength": 206629
+        "contentLength": 207491
       }
     },
     {
