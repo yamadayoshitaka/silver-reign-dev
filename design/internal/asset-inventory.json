@@ -3395,8 +3395,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "bedfbe3ccc52745085d98c4000b6b4435dd616d5",
-      "contentLength": 1159,
+      "blobSha": "f76a130a388beb9306b949ed8498976cca0ecaad",
+      "contentLength": 1599,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -19727,9 +19727,9 @@
           "note": "Registered scene collider prefetch and regression"
         }
       ],
-      "blobSha": "bedfbe3ccc52745085d98c4000b6b4435dd616d5",
+      "blobSha": "f76a130a388beb9306b949ed8498976cca0ecaad",
       "contentMetadata": {
-        "contentLength": 1159
+        "contentLength": 1599
       }
     }
   ]
