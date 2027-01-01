@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 19,
+  "completedChildren": 20,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -561,8 +561,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "e344e00ab327896c93eec414a4875ed18840b685",
+          "changedFiles": [
+            "tests/dev2-delta-import.test.mjs",
+            "scripts/import-dev2-delta.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53147093868,
+          "ciCommit": "e344e00ab327896c93eec414a4875ed18840b685",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/dev2-migration-candidates.json"
+          ],
+          "acceptanceDetails": "Pinned source rerun produces deterministic ordered skip-only plan; no source copies, writes or approvals; Core and Android CI successful."
+        }
+      ],
       "externalDesignIds": [
         "EX-21-BATCH-JOB-MANAGEMENT",
         "EX-12-ASSET-MANAGEMENT-STUDIO"
