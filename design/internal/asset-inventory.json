@@ -2806,8 +2806,8 @@
         "data/migration/dev2-erindor/runtime-asset-manifest.json",
         "mock30/runtime.mjs"
       ],
-      "blobSha": "918fd15a88364c8bcc8d90074edf85782d6b447d",
-      "contentLength": 4600,
+      "blobSha": "3ae410c3ac7c7bcf8196c6b7aab6412a872f696b",
+      "contentLength": 5886,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -16814,9 +16814,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "918fd15a88364c8bcc8d90074edf85782d6b447d",
+      "blobSha": "3ae410c3ac7c7bcf8196c6b7aab6412a872f696b",
       "contentMetadata": {
-        "contentLength": 4600
+        "contentLength": 5886
       }
     },
     {
