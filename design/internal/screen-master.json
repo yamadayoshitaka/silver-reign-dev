@@ -287,13 +287,17 @@
           "externalFunctionId": "EX-00-MENU-FN-01",
           "handlerId": "INT-HANDLER-EX-00-MENU-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-00-MENU-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-00-MENU-FN-02",
           "handlerId": "INT-HANDLER-EX-00-MENU-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -560,6 +564,14 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-00-MENU",
+        "declaredFunctionIds": [
+          "EX-00-MENU-FUNC-RENDER"
+        ],
+        "operationSpecs": [],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -670,19 +682,25 @@
           "externalFunctionId": "EX-01-WORLD-LIST-FN-01",
           "handlerId": "INT-HANDLER-EX-01-WORLD-LIST-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-WORLD-LIST-FN-02",
           "handlerId": "INT-HANDLER-EX-01-WORLD-LIST-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-WORLD-LIST-FN-03",
           "handlerId": "INT-HANDLER-EX-01-WORLD-LIST-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-WORLD-LIST-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         }
       ],
       "events": [
@@ -831,6 +849,27 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-01-WORLD-LIST",
+        "declaredFunctionIds": [
+          "EX-01-WORLD-LIST-FUNC-RENDER",
+          "EX-01-WORLD-LIST-FUNC-OP-001",
+          "EX-01-WORLD-LIST-FUNC-OP-002"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "list",
+            "functionId": "EX-01-WORLD-LIST-FUNC-OP-001",
+            "specId": "EX-01-WORLD-LIST-SPEC-OP-001"
+          },
+          {
+            "operation": "select",
+            "functionId": "EX-01-WORLD-LIST-FUNC-OP-002",
+            "specId": "EX-01-WORLD-LIST-SPEC-OP-002"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -941,19 +980,25 @@
           "externalFunctionId": "EX-01-WORLD-DETAIL-FN-01",
           "handlerId": "INT-HANDLER-EX-01-WORLD-DETAIL-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-WORLD-DETAIL-FN-02",
           "handlerId": "INT-HANDLER-EX-01-WORLD-DETAIL-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-WORLD-DETAIL-FN-03",
           "handlerId": "INT-HANDLER-EX-01-WORLD-DETAIL-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-WORLD-DETAIL-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         }
       ],
       "events": [
@@ -1119,6 +1164,27 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-01-WORLD-DETAIL",
+        "declaredFunctionIds": [
+          "EX-01-WORLD-DETAIL-FUNC-RENDER",
+          "EX-01-WORLD-DETAIL-FUNC-OP-001",
+          "EX-01-WORLD-DETAIL-FUNC-OP-002"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "read",
+            "functionId": "EX-01-WORLD-DETAIL-FUNC-OP-001",
+            "specId": "EX-01-WORLD-DETAIL-SPEC-OP-001"
+          },
+          {
+            "operation": "navigate",
+            "functionId": "EX-01-WORLD-DETAIL-FUNC-OP-002",
+            "specId": "EX-01-WORLD-DETAIL-SPEC-OP-002"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -1229,19 +1295,25 @@
           "externalFunctionId": "EX-01-WORLD-EDIT-FN-01",
           "handlerId": "INT-HANDLER-EX-01-WORLD-EDIT-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-WORLD-EDIT-FN-02",
           "handlerId": "INT-HANDLER-EX-01-WORLD-EDIT-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-WORLD-EDIT-FN-03",
           "handlerId": "INT-HANDLER-EX-01-WORLD-EDIT-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-WORLD-EDIT-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         }
       ],
       "events": [],
@@ -1370,6 +1442,39 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-01-WORLD-EDIT",
+        "declaredFunctionIds": [
+          "EX-01-WORLD-EDIT-FUNC-RENDER",
+          "EX-01-WORLD-EDIT-FUNC-OP-001",
+          "EX-01-WORLD-EDIT-FUNC-OP-002",
+          "EX-01-WORLD-EDIT-FUNC-OP-003",
+          "EX-01-WORLD-EDIT-FUNC-OP-004"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "update",
+            "functionId": "EX-01-WORLD-EDIT-FUNC-OP-001",
+            "specId": "EX-01-WORLD-EDIT-SPEC-OP-001"
+          },
+          {
+            "operation": "validate",
+            "functionId": "EX-01-WORLD-EDIT-FUNC-OP-002",
+            "specId": "EX-01-WORLD-EDIT-SPEC-OP-002"
+          },
+          {
+            "operation": "save",
+            "functionId": "EX-01-WORLD-EDIT-FUNC-OP-003",
+            "specId": "EX-01-WORLD-EDIT-SPEC-OP-003"
+          },
+          {
+            "operation": "cancel",
+            "functionId": "EX-01-WORLD-EDIT-FUNC-OP-004",
+            "specId": "EX-01-WORLD-EDIT-SPEC-OP-004"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -1480,19 +1585,25 @@
           "externalFunctionId": "EX-01-CONTINENT-LIST-FN-01",
           "handlerId": "INT-HANDLER-EX-01-CONTINENT-LIST-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-CONTINENT-LIST-FN-02",
           "handlerId": "INT-HANDLER-EX-01-CONTINENT-LIST-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-CONTINENT-LIST-FN-03",
           "handlerId": "INT-HANDLER-EX-01-CONTINENT-LIST-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-CONTINENT-LIST-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         }
       ],
       "events": [
@@ -1641,6 +1752,27 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-01-CONTINENT-LIST",
+        "declaredFunctionIds": [
+          "EX-01-CONTINENT-LIST-FUNC-RENDER",
+          "EX-01-CONTINENT-LIST-FUNC-OP-001",
+          "EX-01-CONTINENT-LIST-FUNC-OP-002"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "list",
+            "functionId": "EX-01-CONTINENT-LIST-FUNC-OP-001",
+            "specId": "EX-01-CONTINENT-LIST-SPEC-OP-001"
+          },
+          {
+            "operation": "select",
+            "functionId": "EX-01-CONTINENT-LIST-FUNC-OP-002",
+            "specId": "EX-01-CONTINENT-LIST-SPEC-OP-002"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -1751,19 +1883,25 @@
           "externalFunctionId": "EX-01-CONTINENT-DETAIL-FN-01",
           "handlerId": "INT-HANDLER-EX-01-CONTINENT-DETAIL-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-CONTINENT-DETAIL-FN-02",
           "handlerId": "INT-HANDLER-EX-01-CONTINENT-DETAIL-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-CONTINENT-DETAIL-FN-03",
           "handlerId": "INT-HANDLER-EX-01-CONTINENT-DETAIL-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         }
       ],
       "events": [
@@ -1929,6 +2067,27 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-01-CONTINENT-DETAIL",
+        "declaredFunctionIds": [
+          "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
+          "EX-01-CONTINENT-DETAIL-FUNC-OP-001",
+          "EX-01-CONTINENT-DETAIL-FUNC-OP-002"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "read",
+            "functionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-001",
+            "specId": "EX-01-CONTINENT-DETAIL-SPEC-OP-001"
+          },
+          {
+            "operation": "navigate",
+            "functionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-002",
+            "specId": "EX-01-CONTINENT-DETAIL-SPEC-OP-002"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -2039,19 +2198,25 @@
           "externalFunctionId": "EX-01-CONTINENT-EDIT-FN-01",
           "handlerId": "INT-HANDLER-EX-01-CONTINENT-EDIT-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-CONTINENT-EDIT-FN-02",
           "handlerId": "INT-HANDLER-EX-01-CONTINENT-EDIT-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-CONTINENT-EDIT-FN-03",
           "handlerId": "INT-HANDLER-EX-01-CONTINENT-EDIT-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-CONTINENT-EDIT-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         }
       ],
       "events": [],
@@ -2180,6 +2345,39 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-01-CONTINENT-EDIT",
+        "declaredFunctionIds": [
+          "EX-01-CONTINENT-EDIT-FUNC-RENDER",
+          "EX-01-CONTINENT-EDIT-FUNC-OP-001",
+          "EX-01-CONTINENT-EDIT-FUNC-OP-002",
+          "EX-01-CONTINENT-EDIT-FUNC-OP-003",
+          "EX-01-CONTINENT-EDIT-FUNC-OP-004"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "update",
+            "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-001",
+            "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-001"
+          },
+          {
+            "operation": "validate",
+            "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-002",
+            "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-002"
+          },
+          {
+            "operation": "save",
+            "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-003",
+            "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-003"
+          },
+          {
+            "operation": "cancel",
+            "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-004",
+            "specId": "EX-01-CONTINENT-EDIT-SPEC-OP-004"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -2290,19 +2488,25 @@
           "externalFunctionId": "EX-01-STAGE-LIST-FN-01",
           "handlerId": "INT-HANDLER-EX-01-STAGE-LIST-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-STAGE-LIST-FN-02",
           "handlerId": "INT-HANDLER-EX-01-STAGE-LIST-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-STAGE-LIST-FN-03",
           "handlerId": "INT-HANDLER-EX-01-STAGE-LIST-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-STAGE-LIST-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         }
       ],
       "events": [
@@ -2451,6 +2655,27 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-01-STAGE-LIST",
+        "declaredFunctionIds": [
+          "EX-01-STAGE-LIST-FUNC-RENDER",
+          "EX-01-STAGE-LIST-FUNC-OP-001",
+          "EX-01-STAGE-LIST-FUNC-OP-002"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "list",
+            "functionId": "EX-01-STAGE-LIST-FUNC-OP-001",
+            "specId": "EX-01-STAGE-LIST-SPEC-OP-001"
+          },
+          {
+            "operation": "select",
+            "functionId": "EX-01-STAGE-LIST-FUNC-OP-002",
+            "specId": "EX-01-STAGE-LIST-SPEC-OP-002"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -2561,19 +2786,25 @@
           "externalFunctionId": "EX-01-STAGE-DETAIL-FN-01",
           "handlerId": "INT-HANDLER-EX-01-STAGE-DETAIL-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-STAGE-DETAIL-FN-02",
           "handlerId": "INT-HANDLER-EX-01-STAGE-DETAIL-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-STAGE-DETAIL-FN-03",
           "handlerId": "INT-HANDLER-EX-01-STAGE-DETAIL-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-STAGE-DETAIL-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         }
       ],
       "events": [
@@ -2739,6 +2970,27 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-01-STAGE-DETAIL",
+        "declaredFunctionIds": [
+          "EX-01-STAGE-DETAIL-FUNC-RENDER",
+          "EX-01-STAGE-DETAIL-FUNC-OP-001",
+          "EX-01-STAGE-DETAIL-FUNC-OP-002"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "read",
+            "functionId": "EX-01-STAGE-DETAIL-FUNC-OP-001",
+            "specId": "EX-01-STAGE-DETAIL-SPEC-OP-001"
+          },
+          {
+            "operation": "navigate",
+            "functionId": "EX-01-STAGE-DETAIL-FUNC-OP-002",
+            "specId": "EX-01-STAGE-DETAIL-SPEC-OP-002"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -2849,19 +3101,25 @@
           "externalFunctionId": "EX-01-STAGE-EDIT-FN-01",
           "handlerId": "INT-HANDLER-EX-01-STAGE-EDIT-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-STAGE-EDIT-FN-02",
           "handlerId": "INT-HANDLER-EX-01-STAGE-EDIT-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-STAGE-EDIT-FN-03",
           "handlerId": "INT-HANDLER-EX-01-STAGE-EDIT-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         }
       ],
       "events": [],
@@ -2990,6 +3248,57 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-01-STAGE-EDIT",
+        "declaredFunctionIds": [
+          "EX-01-STAGE-EDIT-FUNC-RENDER",
+          "EX-01-STAGE-EDIT-FUNC-OP-001",
+          "EX-01-STAGE-EDIT-FUNC-OP-002",
+          "EX-01-STAGE-EDIT-FUNC-OP-003",
+          "EX-01-STAGE-EDIT-FUNC-OP-004",
+          "EX-01-STAGE-EDIT-FUNC-OP-005",
+          "EX-01-STAGE-EDIT-FUNC-OP-006",
+          "EX-01-STAGE-EDIT-FUNC-OP-007"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "update",
+            "functionId": "EX-01-STAGE-EDIT-FUNC-OP-001",
+            "specId": "EX-01-STAGE-EDIT-SPEC-OP-001"
+          },
+          {
+            "operation": "validate",
+            "functionId": "EX-01-STAGE-EDIT-FUNC-OP-002",
+            "specId": "EX-01-STAGE-EDIT-SPEC-OP-002"
+          },
+          {
+            "operation": "save",
+            "functionId": "EX-01-STAGE-EDIT-FUNC-OP-003",
+            "specId": "EX-01-STAGE-EDIT-SPEC-OP-003"
+          },
+          {
+            "operation": "cancel",
+            "functionId": "EX-01-STAGE-EDIT-FUNC-OP-004",
+            "specId": "EX-01-STAGE-EDIT-SPEC-OP-004"
+          },
+          {
+            "operation": "EX-16-ACT-SET-WEATHER",
+            "functionId": "EX-01-STAGE-EDIT-FUNC-OP-005",
+            "specId": "EX-01-STAGE-EDIT-SPEC-OP-005"
+          },
+          {
+            "operation": "EX-16-ACT-SET-HOUR",
+            "functionId": "EX-01-STAGE-EDIT-FUNC-OP-006",
+            "specId": "EX-01-STAGE-EDIT-SPEC-OP-006"
+          },
+          {
+            "operation": "EX-16-ACT-SET-SEASON",
+            "functionId": "EX-01-STAGE-EDIT-FUNC-OP-007",
+            "specId": "EX-01-STAGE-EDIT-SPEC-OP-007"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -3142,37 +3451,49 @@
           "externalFunctionId": "EX-01-MAP2D-EDIT-FN-01",
           "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-MAP2D-EDIT-FN-02",
           "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-MAP2D-EDIT-FN-03",
           "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-MAP2D-EDIT-FN-04",
           "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-04",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-003",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-MAP2D-EDIT-FN-05",
           "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-05",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-004",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-MAP2D-EDIT-FN-06",
           "handlerId": "INT-HANDLER-EX-01-MAP2D-EDIT-FN-06",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -3324,6 +3645,39 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-01-MAP2D-EDIT",
+        "declaredFunctionIds": [
+          "EX-01-MAP2D-EDIT-FUNC-RENDER",
+          "EX-01-MAP2D-EDIT-FUNC-OP-001",
+          "EX-01-MAP2D-EDIT-FUNC-OP-002",
+          "EX-01-MAP2D-EDIT-FUNC-OP-003",
+          "EX-01-MAP2D-EDIT-FUNC-OP-004"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "EX-01-MAP2D-EDIT-ACT-PLACE",
+            "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-001",
+            "specId": "EX-01-MAP2D-EDIT-SPEC-OP-001"
+          },
+          {
+            "operation": "EX-01-MAP2D-EDIT-ACT-REMOVE",
+            "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-002",
+            "specId": "EX-01-MAP2D-EDIT-SPEC-OP-002"
+          },
+          {
+            "operation": "EX-01-MAP2D-EDIT-ACT-SAVE",
+            "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-003",
+            "specId": "EX-01-MAP2D-EDIT-SPEC-OP-003"
+          },
+          {
+            "operation": "EX-01-MAP2D-EDIT-ACT-PREVIEW",
+            "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-004",
+            "specId": "EX-01-MAP2D-EDIT-SPEC-OP-004"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -3448,25 +3802,33 @@
           "externalFunctionId": "EX-01-MAP3D-PREVIEW-FN-01",
           "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-MAP3D-PREVIEW-FN-02",
           "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-MAP3D-PREVIEW-FN-03",
           "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-01-MAP3D-PREVIEW-FN-04",
           "handlerId": "INT-HANDLER-EX-01-MAP3D-PREVIEW-FN-04",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [],
@@ -3596,6 +3958,27 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-01-MAP3D-PREVIEW",
+        "declaredFunctionIds": [
+          "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
+          "EX-01-MAP3D-PREVIEW-FUNC-OP-001",
+          "EX-01-MAP3D-PREVIEW-FUNC-OP-002"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "EX-01-MAP3D-PREVIEW-ACT-RELOAD",
+            "functionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-001",
+            "specId": "EX-01-MAP3D-PREVIEW-SPEC-OP-001"
+          },
+          {
+            "operation": "EX-01-MAP3D-PREVIEW-ACT-BACK2D",
+            "functionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-002",
+            "specId": "EX-01-MAP3D-PREVIEW-SPEC-OP-002"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -3706,19 +4089,25 @@
           "externalFunctionId": "EX-02-OBJECT-LIST-FN-01",
           "handlerId": "INT-HANDLER-EX-02-OBJECT-LIST-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-LIST-FN-02",
           "handlerId": "INT-HANDLER-EX-02-OBJECT-LIST-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-LIST-FN-03",
           "handlerId": "INT-HANDLER-EX-02-OBJECT-LIST-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-02-OBJECT-LIST-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         }
       ],
       "events": [
@@ -3867,6 +4256,33 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-02-OBJECT-LIST",
+        "declaredFunctionIds": [
+          "EX-02-OBJECT-LIST-FUNC-RENDER",
+          "EX-02-OBJECT-LIST-FUNC-OP-001",
+          "EX-02-OBJECT-LIST-FUNC-OP-002",
+          "EX-02-OBJECT-LIST-FUNC-OP-003"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "filter",
+            "functionId": "EX-02-OBJECT-LIST-FUNC-OP-001",
+            "specId": "EX-02-OBJECT-LIST-SPEC-OP-001"
+          },
+          {
+            "operation": "select",
+            "functionId": "EX-02-OBJECT-LIST-FUNC-OP-002",
+            "specId": "EX-02-OBJECT-LIST-SPEC-OP-002"
+          },
+          {
+            "operation": "inspect-status",
+            "functionId": "EX-02-OBJECT-LIST-FUNC-OP-003",
+            "specId": "EX-02-OBJECT-LIST-SPEC-OP-003"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -3991,25 +4407,33 @@
           "externalFunctionId": "EX-02-OBJECT-DETAIL-FN-01",
           "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-DETAIL-FN-02",
           "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-DETAIL-FN-03",
           "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-02-OBJECT-DETAIL-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-DETAIL-FN-04",
           "handlerId": "INT-HANDLER-EX-02-OBJECT-DETAIL-FN-04",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -4176,6 +4600,27 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-02-OBJECT-DETAIL",
+        "declaredFunctionIds": [
+          "EX-02-OBJECT-DETAIL-FUNC-RENDER",
+          "EX-02-OBJECT-DETAIL-FUNC-OP-001",
+          "EX-02-OBJECT-DETAIL-FUNC-OP-002"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "read",
+            "functionId": "EX-02-OBJECT-DETAIL-FUNC-OP-001",
+            "specId": "EX-02-OBJECT-DETAIL-SPEC-OP-001"
+          },
+          {
+            "operation": "inspect-master-links",
+            "functionId": "EX-02-OBJECT-DETAIL-FUNC-OP-002",
+            "specId": "EX-02-OBJECT-DETAIL-SPEC-OP-002"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -4300,25 +4745,33 @@
           "externalFunctionId": "EX-02-OBJECT-EDIT-FN-01",
           "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-EDIT-FN-02",
           "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-EDIT-FN-03",
           "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-02-OBJECT-EDIT-FN-04",
           "handlerId": "INT-HANDLER-EX-02-OBJECT-EDIT-FN-04",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-003",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         }
       ],
       "events": [],
@@ -4448,6 +4901,33 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-02-OBJECT-EDIT",
+        "declaredFunctionIds": [
+          "EX-02-OBJECT-EDIT-FUNC-RENDER",
+          "EX-02-OBJECT-EDIT-FUNC-OP-001",
+          "EX-02-OBJECT-EDIT-FUNC-OP-002",
+          "EX-02-OBJECT-EDIT-FUNC-OP-003"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "validate",
+            "functionId": "EX-02-OBJECT-EDIT-FUNC-OP-001",
+            "specId": "EX-02-OBJECT-EDIT-SPEC-OP-001"
+          },
+          {
+            "operation": "update-draft",
+            "functionId": "EX-02-OBJECT-EDIT-FUNC-OP-002",
+            "specId": "EX-02-OBJECT-EDIT-SPEC-OP-002"
+          },
+          {
+            "operation": "submit-for-review",
+            "functionId": "EX-02-OBJECT-EDIT-FUNC-OP-003",
+            "specId": "EX-02-OBJECT-EDIT-SPEC-OP-003"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -4558,19 +5038,25 @@
           "externalFunctionId": "EX-02-PARTS-FN-01",
           "handlerId": "INT-HANDLER-EX-02-PARTS-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-02-PARTS-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-02-PARTS-FN-02",
           "handlerId": "INT-HANDLER-EX-02-PARTS-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-02-PARTS-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-02-PARTS-FN-03",
           "handlerId": "INT-HANDLER-EX-02-PARTS-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-02-PARTS-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         }
       ],
       "events": [],
@@ -4699,6 +5185,27 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-02-PARTS",
+        "declaredFunctionIds": [
+          "EX-02-PARTS-FUNC-RENDER",
+          "EX-02-PARTS-FUNC-OP-001",
+          "EX-02-PARTS-FUNC-OP-002"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "inspect-assembly",
+            "functionId": "EX-02-PARTS-FUNC-OP-001",
+            "specId": "EX-02-PARTS-SPEC-OP-001"
+          },
+          {
+            "operation": "link-components",
+            "functionId": "EX-02-PARTS-FUNC-OP-002",
+            "specId": "EX-02-PARTS-SPEC-OP-002"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -4809,19 +5316,25 @@
           "externalFunctionId": "EX-03-BUILDING-LIST-FN-01",
           "handlerId": "INT-HANDLER-EX-03-BUILDING-LIST-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-03-BUILDING-LIST-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-03-BUILDING-LIST-FN-02",
           "handlerId": "INT-HANDLER-EX-03-BUILDING-LIST-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         },
         {
           "externalFunctionId": "EX-03-BUILDING-LIST-FN-03",
           "handlerId": "INT-HANDLER-EX-03-BUILDING-LIST-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -4970,6 +5483,14 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-03-BUILDING-LIST",
+        "declaredFunctionIds": [
+          "EX-03-BUILDING-LIST-FUNC-RENDER"
+        ],
+        "operationSpecs": [],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -5080,19 +5601,25 @@
           "externalFunctionId": "EX-03-BUILDING-EDIT-FN-01",
           "handlerId": "INT-HANDLER-EX-03-BUILDING-EDIT-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-03-BUILDING-EDIT-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-03-BUILDING-EDIT-FN-02",
           "handlerId": "INT-HANDLER-EX-03-BUILDING-EDIT-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-03-BUILDING-EDIT-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-03-BUILDING-EDIT-FN-03",
           "handlerId": "INT-HANDLER-EX-03-BUILDING-EDIT-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -5241,6 +5768,21 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-03-BUILDING-EDIT",
+        "declaredFunctionIds": [
+          "EX-03-BUILDING-EDIT-FUNC-RENDER",
+          "EX-03-BUILDING-EDIT-FUNC-OP-001"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "EX-03-BUILDING-EDIT-ACT-SAVE",
+            "functionId": "EX-03-BUILDING-EDIT-FUNC-OP-001",
+            "specId": "EX-03-BUILDING-EDIT-SPEC-OP-001"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -5351,19 +5893,25 @@
           "externalFunctionId": "EX-03-ASSY-EDIT-FN-01",
           "handlerId": "INT-HANDLER-EX-03-ASSY-EDIT-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-03-ASSY-EDIT-FN-02",
           "handlerId": "INT-HANDLER-EX-03-ASSY-EDIT-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-03-ASSY-EDIT-FN-03",
           "handlerId": "INT-HANDLER-EX-03-ASSY-EDIT-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-03-ASSY-EDIT-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         }
       ],
       "events": [],
@@ -5492,6 +6040,27 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-03-ASSY-EDIT",
+        "declaredFunctionIds": [
+          "EX-03-ASSY-EDIT-FUNC-RENDER",
+          "EX-03-ASSY-EDIT-FUNC-OP-001",
+          "EX-03-ASSY-EDIT-FUNC-OP-002"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "EX-03-ASSY-EDIT-ACT-ADD",
+            "functionId": "EX-03-ASSY-EDIT-FUNC-OP-001",
+            "specId": "EX-03-ASSY-EDIT-SPEC-OP-001"
+          },
+          {
+            "operation": "EX-03-ASSY-EDIT-ACT-SAVE",
+            "functionId": "EX-03-ASSY-EDIT-FUNC-OP-002",
+            "specId": "EX-03-ASSY-EDIT-SPEC-OP-002"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -5602,19 +6171,25 @@
           "externalFunctionId": "EX-04-AUDIO-LIST-FN-01",
           "handlerId": "INT-HANDLER-EX-04-AUDIO-LIST-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-04-AUDIO-LIST-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-04-AUDIO-LIST-FN-02",
           "handlerId": "INT-HANDLER-EX-04-AUDIO-LIST-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-04-AUDIO-LIST-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-04-AUDIO-LIST-FN-03",
           "handlerId": "INT-HANDLER-EX-04-AUDIO-LIST-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -5763,6 +6338,21 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-04-AUDIO-LIST",
+        "declaredFunctionIds": [
+          "EX-04-AUDIO-LIST-FUNC-RENDER",
+          "EX-04-AUDIO-LIST-FUNC-OP-001"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "EX-04-AUDIO-LIST-ACT-SEARCH",
+            "functionId": "EX-04-AUDIO-LIST-FUNC-OP-001",
+            "specId": "EX-04-AUDIO-LIST-SPEC-OP-001"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -5887,25 +6477,33 @@
           "externalFunctionId": "EX-04-AUDIO-DETAIL-FN-01",
           "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-04-AUDIO-DETAIL-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-04-AUDIO-DETAIL-FN-02",
           "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-04-AUDIO-DETAIL-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-04-AUDIO-DETAIL-FN-03",
           "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         },
         {
           "externalFunctionId": "EX-04-AUDIO-DETAIL-FN-04",
           "handlerId": "INT-HANDLER-EX-04-AUDIO-DETAIL-FN-04",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -6055,6 +6653,21 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-04-AUDIO-DETAIL",
+        "declaredFunctionIds": [
+          "EX-04-AUDIO-DETAIL-FUNC-RENDER",
+          "EX-04-AUDIO-DETAIL-FUNC-OP-001"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "EX-04-AUDIO-DETAIL-ACT-PREVIEW",
+            "functionId": "EX-04-AUDIO-DETAIL-FUNC-OP-001",
+            "specId": "EX-04-AUDIO-DETAIL-SPEC-OP-001"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -6165,19 +6778,25 @@
           "externalFunctionId": "EX-04-AUDIO-BIND-FN-01",
           "handlerId": "INT-HANDLER-EX-04-AUDIO-BIND-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-04-AUDIO-BIND-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-04-AUDIO-BIND-FN-02",
           "handlerId": "INT-HANDLER-EX-04-AUDIO-BIND-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-04-AUDIO-BIND-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-04-AUDIO-BIND-FN-03",
           "handlerId": "INT-HANDLER-EX-04-AUDIO-BIND-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [],
@@ -6306,6 +6925,21 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-04-AUDIO-BIND",
+        "declaredFunctionIds": [
+          "EX-04-AUDIO-BIND-FUNC-RENDER",
+          "EX-04-AUDIO-BIND-FUNC-OP-001"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "EX-04-AUDIO-BIND-ACT-SAVE",
+            "functionId": "EX-04-AUDIO-BIND-FUNC-OP-001",
+            "specId": "EX-04-AUDIO-BIND-SPEC-OP-001"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -6430,25 +7064,33 @@
           "externalFunctionId": "EX-05-GENERATOR-FN-01",
           "handlerId": "INT-HANDLER-EX-05-GENERATOR-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-05-GENERATOR-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-05-GENERATOR-FN-02",
           "handlerId": "INT-HANDLER-EX-05-GENERATOR-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-05-GENERATOR-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-05-GENERATOR-FN-03",
           "handlerId": "INT-HANDLER-EX-05-GENERATOR-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         },
         {
           "externalFunctionId": "EX-05-GENERATOR-FN-04",
           "handlerId": "INT-HANDLER-EX-05-GENERATOR-FN-04",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -6598,6 +7240,21 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-05-GENERATOR",
+        "declaredFunctionIds": [
+          "EX-05-GENERATOR-FUNC-RENDER",
+          "EX-05-GENERATOR-FUNC-OP-001"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "EX-05-GENERATOR-ACT-QUEUE",
+            "functionId": "EX-05-GENERATOR-FUNC-OP-001",
+            "specId": "EX-05-GENERATOR-SPEC-OP-001"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -6708,19 +7365,25 @@
           "externalFunctionId": "EX-05-JOBS-FN-01",
           "handlerId": "INT-HANDLER-EX-05-JOBS-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-05-JOBS-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-05-JOBS-FN-02",
           "handlerId": "INT-HANDLER-EX-05-JOBS-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-05-JOBS-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-05-JOBS-FN-03",
           "handlerId": "INT-HANDLER-EX-05-JOBS-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [
@@ -6869,6 +7532,21 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-05-JOBS",
+        "declaredFunctionIds": [
+          "EX-05-JOBS-FUNC-RENDER",
+          "EX-05-JOBS-FUNC-OP-001"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "EX-05-JOBS-ACT-RETRY",
+            "functionId": "EX-05-JOBS-FUNC-OP-001",
+            "specId": "EX-05-JOBS-SPEC-OP-001"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -6979,19 +7657,25 @@
           "externalFunctionId": "EX-05-QUALITY-FN-01",
           "handlerId": "INT-HANDLER-EX-05-QUALITY-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-05-QUALITY-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-05-QUALITY-FN-02",
           "handlerId": "INT-HANDLER-EX-05-QUALITY-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-05-QUALITY-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-05-QUALITY-FN-03",
           "handlerId": "INT-HANDLER-EX-05-QUALITY-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-05-QUALITY-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         }
       ],
       "events": [],
@@ -7120,6 +7804,27 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-05-QUALITY",
+        "declaredFunctionIds": [
+          "EX-05-QUALITY-FUNC-RENDER",
+          "EX-05-QUALITY-FUNC-OP-001",
+          "EX-05-QUALITY-FUNC-OP-002"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "EX-05-QUALITY-ACT-APPROVE",
+            "functionId": "EX-05-QUALITY-FUNC-OP-001",
+            "specId": "EX-05-QUALITY-SPEC-OP-001"
+          },
+          {
+            "operation": "EX-05-QUALITY-ACT-REJECT",
+            "functionId": "EX-05-QUALITY-FUNC-OP-002",
+            "specId": "EX-05-QUALITY-SPEC-OP-002"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -7258,31 +7963,41 @@
           "externalFunctionId": "EX-06-UI-LIST-FN-01",
           "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-06-UI-LIST-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-06-UI-LIST-FN-02",
           "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-06-UI-LIST-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-06-UI-LIST-FN-03",
           "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-06-UI-LIST-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-06-UI-LIST-FN-04",
           "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-04",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         },
         {
           "externalFunctionId": "EX-06-UI-LIST-FN-05",
           "handlerId": "INT-HANDLER-EX-06-UI-LIST-FN-05",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [],
@@ -7413,6 +8128,27 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-06-UI-LIST",
+        "declaredFunctionIds": [
+          "EX-06-UI-LIST-FUNC-RENDER",
+          "EX-06-UI-LIST-FUNC-OP-001",
+          "EX-06-UI-LIST-FUNC-OP-002"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "list",
+            "functionId": "EX-06-UI-LIST-FUNC-OP-001",
+            "specId": "EX-06-UI-LIST-SPEC-OP-001"
+          },
+          {
+            "operation": "inspect",
+            "functionId": "EX-06-UI-LIST-FUNC-OP-002",
+            "specId": "EX-06-UI-LIST-SPEC-OP-002"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -7537,25 +8273,33 @@
           "externalFunctionId": "EX-07-BINDINGS-LIST-FN-01",
           "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-07-BINDINGS-LIST-FN-02",
           "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-07-BINDINGS-LIST-FN-03",
           "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-07-BINDINGS-LIST-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-07-BINDINGS-LIST-FN-04",
           "handlerId": "INT-HANDLER-EX-07-BINDINGS-LIST-FN-04",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [],
@@ -7685,6 +8429,27 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-07-BINDINGS-LIST",
+        "declaredFunctionIds": [
+          "EX-07-BINDINGS-LIST-FUNC-RENDER",
+          "EX-07-BINDINGS-LIST-FUNC-OP-001",
+          "EX-07-BINDINGS-LIST-FUNC-OP-002"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "list",
+            "functionId": "EX-07-BINDINGS-LIST-FUNC-OP-001",
+            "specId": "EX-07-BINDINGS-LIST-SPEC-OP-001"
+          },
+          {
+            "operation": "inspect",
+            "functionId": "EX-07-BINDINGS-LIST-FUNC-OP-002",
+            "specId": "EX-07-BINDINGS-LIST-SPEC-OP-002"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     },
     {
@@ -7823,31 +8588,41 @@
           "externalFunctionId": "EX-08-CHARACTER-LIST-FN-01",
           "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-01",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-RENDER",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-08-CHARACTER-LIST-FN-02",
           "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-02",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-OP-001",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-08-CHARACTER-LIST-FN-03",
           "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-03",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": "EX-08-CHARACTER-LIST-FUNC-OP-002",
+          "catalogMappingStatus": "ordinal-provisional-not-executable"
         },
         {
           "externalFunctionId": "EX-08-CHARACTER-LIST-FN-04",
           "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-04",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         },
         {
           "externalFunctionId": "EX-08-CHARACTER-LIST-FN-05",
           "handlerId": "INT-HANDLER-EX-08-CHARACTER-LIST-FN-05",
           "programId": null,
-          "status": "unbound"
+          "status": "unbound",
+          "catalogFunctionId": null,
+          "catalogMappingStatus": "missing-catalog-slot"
         }
       ],
       "events": [],
@@ -7978,6 +8753,27 @@
         "status": "navigation-resolved",
         "rule": "UI event must map to function ID then handler ID then program ID; navigation-only events use route registry",
         "unboundEventIds": []
+      },
+      "functionCatalogRefs": {
+        "catalogScreenId": "EX-08-CHARACTER-LIST",
+        "declaredFunctionIds": [
+          "EX-08-CHARACTER-LIST-FUNC-RENDER",
+          "EX-08-CHARACTER-LIST-FUNC-OP-001",
+          "EX-08-CHARACTER-LIST-FUNC-OP-002"
+        ],
+        "operationSpecs": [
+          {
+            "operation": "list",
+            "functionId": "EX-08-CHARACTER-LIST-FUNC-OP-001",
+            "specId": "EX-08-CHARACTER-LIST-SPEC-OP-001"
+          },
+          {
+            "operation": "inspect",
+            "functionId": "EX-08-CHARACTER-LIST-FUNC-OP-002",
+            "specId": "EX-08-CHARACTER-LIST-SPEC-OP-002"
+          }
+        ],
+        "mappingStatus": "requires-operation-to-handler-review"
       }
     }
   ],
@@ -8005,6 +8801,12 @@
       "resolvedNavigationEvents": 27,
       "unboundEventCount": 0,
       "status": "navigation-only-bindings-resolved-function-operations-pending"
+    },
+    "functionCatalogCrosswalk": {
+      "linkedOrdinalCandidates": 77,
+      "totalInternalFunctions": 96,
+      "status": "provisional-ordinal-links-only-not-validated",
+      "rule": "do not infer executable program binding from ordinal catalog correspondence"
     }
   }
 }
