@@ -138,3 +138,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-06 completed (verified)
 - Dependency-closure test selector, unmapped-path full-suite fallback, and core CI reporting passed on commit `35b76f0586b8f92d131e06da440a407322ebb3fa` (core `53123848246`, Android `53123848228`). INF-06 is complete; INF-07 still requires selective execution gating and independent acceptance. Infrastructure 5/10.
+
+### INF-07 selective CI execution (additive gate)
+- Core CI writes a dependency-aware test list to a runner temporary file and executes it as an additional gate. Unmapped paths and empty dependency mappings fall back to the registered full test set. The existing mandatory full regression suite remains unchanged; selective execution never replaces it. CI acceptance is pending.

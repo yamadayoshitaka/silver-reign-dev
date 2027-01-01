@@ -1,5 +1,5 @@
 // Conservative test-selection report; never skip mandatory validation gates.
-import {readFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {resolve} from 'node:path';
 import {selectImpactedTests} from '../src/core/inventory-integrity.mjs';
@@ -11,3 +11,7 @@ const changed=execFileSync('git',['diff','--name-only',base,'HEAD'],{cwd:root,en
 const tests=inventory.records.filter(r=>r.path.startsWith('tests/')&&r.path.endsWith('.test.mjs')&&r.exists).map(r=>r.path);
 const selected=selectImpactedTests(inventory,changed,tests);
 console.log(JSON.stringify({changed,mode:selected.mode,reason:selected.reason,selectedTests:selected.tests,totalRegisteredTests:tests.length,mandatoryFullSuite:true},null,2));
+if(process.env.IMPACT_TEST_OUTPUT){
+ if(!selected.tests.length)throw Error('No tests selected; refusing to skip validation');
+ await writeFile(process.env.IMPACT_TEST_OUTPUT,selected.tests.join('\n')+'\n');
+}

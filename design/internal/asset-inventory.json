@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "2b6aa0782f6690e05f9be780cb693efa1fa38cb7",
+      "blobSha": "391dc6f692d78aa71d25f4ad21c30672de91f2ff",
       "exists": true,
       "kind": "document",
       "references": [
@@ -217,7 +217,7 @@
         "tests/registered-walk-character.test.mjs"
       ],
       "verifiedBy": "exact Git blob SHA",
-      "contentLength": 1704
+      "contentLength": 2021
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "10ed066b1dafa34cf8a4bfcb9b03e80d199f9184",
-      "contentLength": 24250,
+      "blobSha": "57a539ceb76bced4b2a031dffff3e3edf64ff74d",
+      "contentLength": 24630,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3244,8 +3244,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "a371e03a31a080a3620148270941bf2466b586c4",
-      "contentLength": 1049,
+      "blobSha": "d405424d8a8a6628f75867d48f7fcb4a70b6b8fc",
+      "contentLength": 1268,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -4180,8 +4180,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "2b6aa0782f6690e05f9be780cb693efa1fa38cb7",
-      "version": 7,
+      "blobSha": "391dc6f692d78aa71d25f4ad21c30672de91f2ff",
+      "version": 8,
       "dependencies": [
         {
           "targetId": "FILE-013",
@@ -4363,7 +4363,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1704
+        "contentLength": 2021
       },
       "changeHistory": [
         {
@@ -4402,6 +4402,13 @@
           "previousBlobSha": "4a1b7702d99a780b5e517360c28394b9821e0aae",
           "blobSha": "2b6aa0782f6690e05f9be780cb693efa1fa38cb7",
           "note": "Fix CI parent commit lookup for impact report"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "2b6aa0782f6690e05f9be780cb693efa1fa38cb7",
+          "blobSha": "391dc6f692d78aa71d25f4ad21c30672de91f2ff",
+          "note": "INF-07 additive selective CI test execution"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -15897,7 +15904,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 33,
+      "version": 34,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16133,11 +16140,18 @@
           "previousBlobSha": "5ba3b6ceea0047def3266c7d2a60608e63c66e9e",
           "blobSha": "10ed066b1dafa34cf8a4bfcb9b03e80d199f9184",
           "note": "INF-06 verified complete, INF-07 in progress"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "10ed066b1dafa34cf8a4bfcb9b03e80d199f9184",
+          "blobSha": "57a539ceb76bced4b2a031dffff3e3edf64ff74d",
+          "note": "INF-07 additive selective CI test execution"
         }
       ],
-      "blobSha": "10ed066b1dafa34cf8a4bfcb9b03e80d199f9184",
+      "blobSha": "57a539ceb76bced4b2a031dffff3e3edf64ff74d",
       "contentMetadata": {
-        "contentLength": 24250
+        "contentLength": 24630
       }
     },
     {
@@ -17607,7 +17621,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/report-impacted-tests.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17619,11 +17633,18 @@
           "previousBlobSha": null,
           "blobSha": "a371e03a31a080a3620148270941bf2466b586c4",
           "note": "INF-07 CI test impact reporting"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "a371e03a31a080a3620148270941bf2466b586c4",
+          "blobSha": "d405424d8a8a6628f75867d48f7fcb4a70b6b8fc",
+          "note": "INF-07 additive selective CI test execution"
         }
       ],
-      "blobSha": "a371e03a31a080a3620148270941bf2466b586c4",
+      "blobSha": "d405424d8a8a6628f75867d48f7fcb4a70b6b8fc",
       "contentMetadata": {
-        "contentLength": 1049
+        "contentLength": 1268
       }
     }
   ]
