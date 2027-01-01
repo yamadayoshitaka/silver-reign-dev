@@ -2945,8 +2945,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "824294eb20aef026d6a56c64b67370a8b29add39",
-      "contentLength": 4994,
+      "blobSha": "0c84c29b242ada45bcd3ed4dc08bca78b9018b6f",
+      "contentLength": 4989,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3010,8 +3010,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "09fd499cac27bcaf4cfa47f07c7427c1c8d40ed1",
-      "contentLength": 1905,
+      "blobSha": "d93d4ce4dbe58b00604a0f559c38d97fdc88ea0e",
+      "contentLength": 2021,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3547,8 +3547,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "5dc5b8c6ae40b7d9bfac9c4cc4e70bf21d1c11d3",
-      "contentLength": 2239,
+      "blobSha": "ef4d4d7ea8b2059724e1ba60354b1a4ec74b9460",
+      "contentLength": 3133,
       "verifiedBy": "exact local Git blob hash"
     }
   ],
@@ -17881,7 +17881,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-environment-runtime.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [
         {
@@ -17918,11 +17918,18 @@
           "previousBlobSha": "c52793194536598f6e196d994477ba48a5003eae",
           "blobSha": "824294eb20aef026d6a56c64b67370a8b29add39",
           "note": "Parallel independent group C/F: audio playback failure handling and cloud mobile-budget validation"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "824294eb20aef026d6a56c64b67370a8b29add39",
+          "blobSha": "0c84c29b242ada45bcd3ed4dc08bca78b9018b6f",
+          "note": "Water breath resurfacing and lava weather classification improvements with regression tests"
         }
       ],
-      "blobSha": "824294eb20aef026d6a56c64b67370a8b29add39",
+      "blobSha": "0c84c29b242ada45bcd3ed4dc08bca78b9018b6f",
       "contentMetadata": {
-        "contentLength": 4994
+        "contentLength": 4989
       }
     },
     {
@@ -18232,7 +18239,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/water-vitals.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -18250,11 +18257,18 @@
           "previousBlobSha": null,
           "blobSha": "ee6c6ebfe7757bfc238c771cd5fdae0698d14232",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "09fd499cac27bcaf4cfa47f07c7427c1c8d40ed1",
+          "blobSha": "d93d4ce4dbe58b00604a0f559c38d97fdc88ea0e",
+          "note": "Water breath resurfacing and lava weather classification improvements with regression tests"
         }
       ],
-      "blobSha": "09fd499cac27bcaf4cfa47f07c7427c1c8d40ed1",
+      "blobSha": "d93d4ce4dbe58b00604a0f559c38d97fdc88ea0e",
       "contentMetadata": {
-        "contentLength": 1905
+        "contentLength": 2021
       }
     },
     {
@@ -20988,7 +21002,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/newdev-water-boundary.test.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -21000,11 +21014,18 @@
           "previousBlobSha": null,
           "blobSha": "5dc5b8c6ae40b7d9bfac9c4cc4e70bf21d1c11d3",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "5dc5b8c6ae40b7d9bfac9c4cc4e70bf21d1c11d3",
+          "blobSha": "ef4d4d7ea8b2059724e1ba60354b1a4ec74b9460",
+          "note": "Water breath resurfacing and lava weather classification improvements with regression tests"
         }
       ],
-      "blobSha": "5dc5b8c6ae40b7d9bfac9c4cc4e70bf21d1c11d3",
+      "blobSha": "ef4d4d7ea8b2059724e1ba60354b1a4ec74b9460",
       "contentMetadata": {
-        "contentLength": 2239
+        "contentLength": 3133
       }
     }
   ]
