@@ -247,3 +247,23 @@ test('sloped support retains landing, down and recovery footprint height after >
  }
  assert.ok(downSeen&&recoverSeen);assert.ok(played.some(([c])=>c==='down'));assert.equal(s.clipName,'idle');
 });
+
+test('shoreline exit clears immersion and prevents drowning after prolonged dry travel',async()=>{
+ const terrain=field(x=>-4+x*.4);
+ const {actor,sounds}=create({collider:terrain,spawn:{x:2,z:4,footY:-1.48},waterAt:()=>0});
+ let s;
+ for(let i=0;i<30;i++)s=await frame(actor);
+ assert.equal(s.swimming,true);
+ for(let i=0;i<120;i++){
+  s=await frame(actor,{x:1});
+  if(s.grounded&&!s.swimming&&s.x>20)break;
+ }
+ assert.equal(s.swimming,false);
+ assert.equal(s.submerged,false);
+ assert.equal(s.underwaterSeconds,0);
+ for(let i=0;i<300;i++)s=await frame(actor);
+ assert.equal(s.hp,100);
+ assert.equal(s.drowned,false);
+ assert.equal(s.air,30);
+ assert.equal(sounds.filter(([id])=>id==='ACT-NEWDEV-EXITWATER').length,1);
+});
