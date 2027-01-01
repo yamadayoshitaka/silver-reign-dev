@@ -1114,7 +1114,7 @@
     },
     {
       "path": "design/internal/eryndor-l1-character-bgm-source-manifest.json",
-      "blobSha": "d8ec2d59e42055f190af215fc63c7f07a8b3c444",
+      "blobSha": "8ca517d301fefbccf4735736fccd232ad6e810f5",
       "exists": true,
       "kind": "json",
       "references": [
@@ -1122,7 +1122,7 @@
         "data/migration/dev2-erindor/source-manifest.json"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 2889
+      "contentLength": 4218
     },
     {
       "path": "design/internal/walk3d-execution-handoff.json",
@@ -8523,8 +8523,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/eryndor-l1-character-bgm-source-manifest.json",
       "exists": true,
-      "blobSha": "d8ec2d59e42055f190af215fc63c7f07a8b3c444",
-      "version": 1,
+      "blobSha": "8ca517d301fefbccf4735736fccd232ad6e810f5",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-089",
@@ -8550,13 +8550,20 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2889
+        "contentLength": 4218
       },
       "changeHistory": [
         {
           "event": "registered-existing-or-new-file",
           "date": "2027-01-01",
           "blobSha": "d8ec2d59e42055f190af215fc63c7f07a8b3c444"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "d8ec2d59e42055f190af215fc63c7f07a8b3c444",
+          "blobSha": "8ca517d301fefbccf4735736fccd232ad6e810f5",
+          "note": "Seven pinned DEV2 migration source blobs independently verified"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
