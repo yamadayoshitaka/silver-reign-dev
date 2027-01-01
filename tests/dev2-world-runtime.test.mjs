@@ -138,3 +138,10 @@ test('cloud density and drift remain registered bounded instancing parameters',(
  assert.match(source,/cloudsGroup\.rotation\.y=f\.elapsed\*s\.cloudRotationPerSecond/);
  assert.match(source,/cloudInstances\.frustumCulled=false/);
 });
+
+test('environment rejects cloud counts and drift outside registered mobile budget',()=>{
+ for(const patch of [{cloudCount:65},{cloudCount:0},{cloudCount:1.5},{cloudRotationPerSecond:-0.1},{cloudRotationPerSecond:0.01}]){
+  assert.throws(()=>createDev2Environment(environment,{...profile.environment,sky:{...profile.environment.sky,...patch}}),/cloud instance budget or drift invalid/);
+ }
+ assert.equal(createDev2Environment(environment,profile.environment).getState().environmentId,environment.id);
+});
