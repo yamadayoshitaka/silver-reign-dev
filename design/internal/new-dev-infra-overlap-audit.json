@@ -1,0 +1,2801 @@
+{
+  "schemaVersion": 1,
+  "sourceBranch": "dev-walk3d",
+  "auditedHead": "e8923ff0091db66f9019d2e4d89c872cb314139b",
+  "scope": "INF機能重複の初回機械的棚卸し。コード/CIと受入条件の全件照合前の暫定分類。未実装はINF重複未検出を意味し、実コード不存在の断定ではない。",
+  "baseline": {
+    "completed": 6,
+    "remaining": 114
+  },
+  "counts": {
+    "一部充足": 74,
+    "完了済み": 6,
+    "未実装": 40
+  },
+  "verifiedAdditionalComplete": 0,
+  "verifiedReduction": 0,
+  "remaining": 114,
+  "infraEvidence": {
+    "coreRunId": 53140698462,
+    "androidRunId": 53140698514,
+    "conclusion": "success"
+  },
+  "items": [
+    {
+      "id": "NEWDEV-005-S01",
+      "group": "A",
+      "parentId": "NEWDEV-005",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-05"
+      ],
+      "remainingAcceptance": "元のSHAと取得対象パス・Git blob SHAが一致し元リポジトリ無変更",
+      "targetFiles": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-005-S02",
+      "group": "A",
+      "parentId": "NEWDEV-005",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-05"
+      ],
+      "remainingAcceptance": "JSON/GLB/audio別の実体SHAと許可パスを記録し未知種別を拒否",
+      "targetFiles": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "design/internal/dev2-migration-candidates.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-005-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-005-S03",
+      "group": "A",
+      "parentId": "NEWDEV-005",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-05"
+      ],
+      "remainingAcceptance": "同じsource SHAと実体hashなら再取得・再生成しない",
+      "targetFiles": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "scripts/import-dev2-delta.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-005-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-005-S04",
+      "group": "A",
+      "parentId": "NEWDEV-005",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03",
+        "INF-04",
+        "INF-08"
+      ],
+      "remainingAcceptance": "変更と削除を別分類し既存参照ありの削除はブロック",
+      "targetFiles": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "scripts/import-dev2-delta.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-005-S03"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-005-S05",
+      "group": "A",
+      "parentId": "NEWDEV-005",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-04",
+        "INF-05",
+        "INF-06",
+        "INF-07"
+      ],
+      "remainingAcceptance": "同一SHA、変更、欠損、参照保護を自動テスト",
+      "targetFiles": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "scripts/import-dev2-delta.mjs",
+        "tests/dev2-delta-import.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-005-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-005-S06",
+      "group": "A",
+      "parentId": "NEWDEV-005",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03",
+        "INF-05",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "固定元に対する再実行で差分なし、CI成功し結果を台帳保存",
+      "targetFiles": [
+        "scripts/sync-dev-inventory.mjs",
+        "design/internal/eryndor-l1-character-bgm-source-manifest.json",
+        "scripts/import-dev2-delta.mjs",
+        "tests/dev2-delta-import.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-005-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-013-S01",
+      "group": "B",
+      "parentId": "NEWDEV-013",
+      "classification": "完了済み",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": null,
+      "targetFiles": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [
+        {
+          "implementationCommit": "776f8d170f7fdbed0ee96536f5a0e0a09b73e4cb",
+          "changedFiles": [
+            "src/ui/atomic-gameplay-overlay.mjs",
+            "src/ui/registered-gameplay-controls.mjs",
+            "tests/atomic-gameplay-overlay.test.mjs",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53118958676,
+          "ciCommit": "a43706acfe79ffd3b69ccfe8f02fdabbc6e88ed8",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "390x844 and 393x873 default master geometry fits both viewports; CSS safe-area clamps preserve top/bottom; unit test checks safe-area declarations. Physical device test remains separate."
+        }
+      ],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-013-S02",
+      "group": "B",
+      "parentId": "NEWDEV-013",
+      "classification": "完了済み",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": null,
+      "targetFiles": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-013-S01"
+      ],
+      "existingEvidence": [
+        {
+          "implementationCommit": "2b2870b117ed5eb8a54be5610de7cf3a85ca9be6",
+          "changedFiles": [
+            "src/ui/atomic-gameplay-overlay.mjs",
+            "src/ui/registered-gameplay-controls.mjs",
+            "design/ui-atomic-masters.json",
+            "tests/atomic-gameplay-overlay.test.mjs",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53119175206,
+          "ciCommit": "1fe9c4a7dfb5f0e53a5dfc867fa1c39a0610bb25",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/ui-atomic-masters.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "CSS safe-area clamps preserve left/right/bottom anchors across orientation; atomic master diameter remains 112/76px; core and Android package CI successful."
+        }
+      ],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-013-S03",
+      "group": "B",
+      "parentId": "NEWDEV-013",
+      "classification": "完了済み",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-10"
+      ],
+      "remainingAcceptance": null,
+      "targetFiles": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-013-S02"
+      ],
+      "existingEvidence": [
+        {
+          "implementationCommit": "d6ca2c0a07ef2f5eb5e8cd8203e6cc9a119452cd",
+          "changedFiles": [
+            "src/ui/registered-gameplay-controls.mjs",
+            "tests/atomic-gameplay-overlay.test.mjs",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53119296822,
+          "ciCommit": "2ab923603b07df522eec152ff21a3f7ca497e05c",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Pointercancel, lostpointercapture, blur and disposal release movement, right-swipe gesture and held dive controls. Core and Android package CI successful; multi-finger browser validation tracked by S04."
+        }
+      ],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-013-S04",
+      "group": "B",
+      "parentId": "NEWDEV-013",
+      "classification": "完了済み",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06",
+        "INF-07",
+        "INF-08"
+      ],
+      "remainingAcceptance": null,
+      "targetFiles": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-013-S03"
+      ],
+      "existingEvidence": [
+        {
+          "implementationCommit": "a5106214560bd1457a327e77c41719070295daf9",
+          "changedFiles": [
+            "tests/atomic-gameplay-overlay.test.mjs",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53119471197,
+          "ciCommit": "364f4e8ecf21805db1a2988509f120eda1310368",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Multi-touch attack, pointerup, offscreen pointerleave and cancel reset verified by regression tests."
+        }
+      ],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-013-S05",
+      "group": "B",
+      "parentId": "NEWDEV-013",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06"
+      ],
+      "remainingAcceptance": "実GLB画面でHUD操作可能、タッチ終了後座標停止",
+      "targetFiles": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-013-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-013-S06",
+      "group": "B",
+      "parentId": "NEWDEV-013",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03",
+        "INF-06",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "テストのみ変更、既存左下/右下および本番保護、CI成功",
+      "targetFiles": [
+        "src/ui/atomic-gameplay-overlay.mjs",
+        "src/ui/registered-gameplay-controls.mjs",
+        "design/ui-atomic-masters.json",
+        "tests/atomic-gameplay-overlay.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-013-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-017-S01",
+      "group": "B",
+      "parentId": "NEWDEV-017",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02"
+      ],
+      "remainingAcceptance": "runの実トラック・ID・骨格が存在",
+      "targetFiles": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-017-S02",
+      "group": "B",
+      "parentId": "NEWDEV-017",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "馬モードで移動中だけrun、停止でidle",
+      "targetFiles": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-017-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-017-S03",
+      "group": "B",
+      "parentId": "NEWDEV-017",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-04"
+      ],
+      "remainingAcceptance": "run時に骨行列変化、clip参照不明ならエラー",
+      "targetFiles": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-017-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-017-S04",
+      "group": "B",
+      "parentId": "NEWDEV-017",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "同強度・同時間で馬相当約3倍を確認",
+      "targetFiles": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-017-S03"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-017-S05",
+      "group": "B",
+      "parentId": "NEWDEV-017",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06"
+      ],
+      "remainingAcceptance": "高速→攻撃→高速→待機が破綻しない",
+      "targetFiles": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-017-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-017-S06",
+      "group": "B",
+      "parentId": "NEWDEV-017",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "実モデルでブラウザ成功、clip IDと計測値を保存",
+      "targetFiles": [
+        "src/viewer/registered-walk-character.mjs",
+        "design/p245-dev-viewer-character.json",
+        "tests/registered-walk-character.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-017-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-020-S01",
+      "group": "C",
+      "parentId": "NEWDEV-020",
+      "classification": "完了済み",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02"
+      ],
+      "remainingAcceptance": null,
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [
+        {
+          "implementationCommit": "d0964e9814e4812cb85e752080ff66c8ab8b7af9",
+          "changedFiles": [
+            "tests/registered-actor-audio.test.mjs",
+            "design/registered-actor-audio.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53119471197,
+          "ciCommit": "364f4e8ecf21805db1a2988509f120eda1310368",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/registered-actor-audio.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Pinned DEV2 source ID mapping for continent and three explicit stages verified; inferred stage rejected; provisional and test-only restrictions retained."
+        }
+      ],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-020-S02",
+      "group": "C",
+      "parentId": "NEWDEV-020",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-04"
+      ],
+      "remainingAcceptance": "明示stage→continent継承、参照不正を拒否",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs",
+        "src/core/test-continent-bgm.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-020-S01",
+        "NEWDEV-005-S06"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-020-S03",
+      "group": "C",
+      "parentId": "NEWDEV-020",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "実設定の条件を再利用、存在しない夜曲を捏造しない",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-020-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-020-S04",
+      "group": "C",
+      "parentId": "NEWDEV-020",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03"
+      ],
+      "remainingAcceptance": "昼夜条件を登録IDで解決し不要な再開始なし",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/dev2-environment-runtime.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-020-S03"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-020-S05",
+      "group": "C",
+      "parentId": "NEWDEV-020",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06",
+        "INF-07"
+      ],
+      "remainingAcceptance": "継承、明示曲、同一曲、夜間条件を確認",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-020-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-020-S06",
+      "group": "C",
+      "parentId": "NEWDEV-020",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-04",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "ユーザ操作後の再生成功、音源参照・CI証跡",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-020-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-021-S01",
+      "group": "C",
+      "parentId": "NEWDEV-021",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-05"
+      ],
+      "remainingAcceptance": "既存OGGのSHA・歩行イベントIDが一致",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-021-S02",
+      "group": "C",
+      "parentId": "NEWDEV-021",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-05"
+      ],
+      "remainingAcceptance": "既存OGGのSHA・着地イベントIDが一致",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-021-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-021-S03",
+      "group": "C",
+      "parentId": "NEWDEV-021",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-05"
+      ],
+      "remainingAcceptance": "元ID、ライセンス、再配布可、元SHA記録。なければblocked",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-021-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-021-S04",
+      "group": "C",
+      "parentId": "NEWDEV-021",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "実体のみ、ffmpeg全デコード成功、未取得なら未完",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs",
+        "assets/migration/dev2-character-audio/effects/"
+      ],
+      "dependsOn": [
+        "NEWDEV-021-S03",
+        "NEWDEV-005-S06"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-021-S05",
+      "group": "C",
+      "parentId": "NEWDEV-021",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03"
+      ],
+      "remainingAcceptance": "足音、着地、水音を正しい状態で実再生",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs",
+        "src/core/registered-actor-runtime.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-021-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-021-S06",
+      "group": "C",
+      "parentId": "NEWDEV-021",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "各Audio.play成功と録音不要の再生状態証跡、CI成功",
+      "targetFiles": [
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs",
+        "tests/registered-actor-audio.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-021-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-022-S01",
+      "group": "D",
+      "parentId": "NEWDEV-022",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "傾斜閾値と支持面の由来を記録",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-022-S02",
+      "group": "D",
+      "parentId": "NEWDEV-022",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "限界内斜面は登坂可、限界超は貫通なし",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-022-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-022-S03",
+      "group": "D",
+      "parentId": "NEWDEV-022",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "既存policyを使用し固定値追加なし",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-022-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-022-S04",
+      "group": "D",
+      "parentId": "NEWDEV-022",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "小段差は上がれる、高段差は阻止",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-022-S03"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-022-S05",
+      "group": "D",
+      "parentId": "NEWDEV-022",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03",
+        "INF-06"
+      ],
+      "remainingAcceptance": "保存2D由来の標高に沿い足が浮かない",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-022-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-022-S06",
+      "group": "D",
+      "parentId": "NEWDEV-022",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "接地/落下の既存回帰と斜面段差テスト成功",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-capsule-physics.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-022-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-023-S01",
+      "group": "D",
+      "parentId": "NEWDEV-023",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "各フレームの足・胴体頂点最低値を測定",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-023-S02",
+      "group": "D",
+      "parentId": "NEWDEV-023",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "コライダーと実モデルの姿勢補正が同一座標系",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-023-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-023-S03",
+      "group": "D",
+      "parentId": "NEWDEV-023",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "ダウン中に地面より下へ埋没しない",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-023-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-023-S04",
+      "group": "D",
+      "parentId": "NEWDEV-023",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06",
+        "INF-07"
+      ],
+      "remainingAcceptance": "着地時HPと保持された支持高さを確認",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-023-S03"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-023-S05",
+      "group": "D",
+      "parentId": "NEWDEV-023",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "映像証跡と最小地面差を記録",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-023-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-023-S06",
+      "group": "D",
+      "parentId": "NEWDEV-023",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "3秒閾値維持、ダウン・復帰・地面差合格",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-walk-character.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-023-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-024-S01",
+      "group": "D",
+      "parentId": "NEWDEV-024",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03"
+      ],
+      "remainingAcceptance": "保存2D地形から海面・支持面を解決",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-024-S02",
+      "group": "D",
+      "parentId": "NEWDEV-024",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-10"
+      ],
+      "remainingAcceptance": "崖上から水面へ瞬間移動せず入水発火一回",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-024-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-024-S03",
+      "group": "D",
+      "parentId": "NEWDEV-024",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "水面時実swimとtread、移動速度は既存値",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-024-S02",
+        "NEWDEV-033-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-024-S04",
+      "group": "D",
+      "parentId": "NEWDEV-024",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "実骨格顔高さと潜水ボタンでsubmerged遷移",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-024-S03"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-024-S05",
+      "group": "D",
+      "parentId": "NEWDEV-024",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06"
+      ],
+      "remainingAcceptance": "陸→水面→泳ぎ→潜水を実GLBで確認",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-024-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-024-S06",
+      "group": "D",
+      "parentId": "NEWDEV-024",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "既存落下回帰も成功、実地形状態記録",
+      "targetFiles": [
+        "src/core/dev2-physics/terrain-swim-transition.mjs",
+        "src/core/dev2-physics/terrain-dive.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-024-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-025-S01",
+      "group": "D",
+      "parentId": "NEWDEV-025",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "顔が水面を越え酸素計測が復帰",
+      "targetFiles": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-024-S06"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-025-S02",
+      "group": "D",
+      "parentId": "NEWDEV-025",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "25秒未満で減らず超過後に減少",
+      "targetFiles": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-025-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-025-S03",
+      "group": "D",
+      "parentId": "NEWDEV-025",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "HPゼロ、溺死clip、追加攻撃移動不可",
+      "targetFiles": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-025-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-025-S04",
+      "group": "D",
+      "parentId": "NEWDEV-025",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "地形支持面に接地、歩行状態へ復帰",
+      "targetFiles": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-025-S03"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-025-S05",
+      "group": "D",
+      "parentId": "NEWDEV-025",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06"
+      ],
+      "remainingAcceptance": "実GLBで別々のシナリオを記録",
+      "targetFiles": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-025-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-025-S06",
+      "group": "D",
+      "parentId": "NEWDEV-025",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "25/30閾値とすべての復帰条件成功",
+      "targetFiles": [
+        "src/core/dev2-physics/water-vitals.mjs",
+        "src/core/dev2-physics/swim-face-clearance.mjs",
+        "src/core/registered-actor-runtime.mjs",
+        "tests/registered-actor-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-025-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-026-S01",
+      "group": "E",
+      "parentId": "NEWDEV-026",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03"
+      ],
+      "remainingAcceptance": "近似体積と外形誤差を記録、未登録拒否",
+      "targetFiles": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-026-S02",
+      "group": "E",
+      "parentId": "NEWDEV-026",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "実形状と一致し回転・scaleの根拠あり",
+      "targetFiles": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-026-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-026-S03",
+      "group": "E",
+      "parentId": "NEWDEV-026",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03"
+      ],
+      "remainingAcceptance": "実登録GLB・材質・base IDあり、なければblocked",
+      "targetFiles": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-026-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-026-S04",
+      "group": "E",
+      "parentId": "NEWDEV-026",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03"
+      ],
+      "remainingAcceptance": "登録部材ごとID保有、入口や空間を塞がない",
+      "targetFiles": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-026-S03",
+        "NEWDEV-005-S06"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-026-S05",
+      "group": "E",
+      "parentId": "NEWDEV-026",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06",
+        "INF-07"
+      ],
+      "remainingAcceptance": "岩・壁で停止し入口を通れる",
+      "targetFiles": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-026-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-026-S06",
+      "group": "E",
+      "parentId": "NEWDEV-026",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03",
+        "INF-06",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "800/105/3010保持、岩・建物の実証跡保存",
+      "targetFiles": [
+        "src/core/registered-base-colliders.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-026-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-029-S01",
+      "group": "F",
+      "parentId": "NEWDEV-029",
+      "classification": "完了済み",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": null,
+      "targetFiles": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [
+        {
+          "implementationCommit": "4d614da427315a3f0fde725eb7c40bfc3f261290",
+          "changedFiles": [
+            "design/dev2-world-runtime-profile.json",
+            "tests/dev2-world-runtime.test.mjs",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53119742433,
+          "ciCommit": "dfef1bd0f30baf681ade40373b4654d3428940e3",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/dev2-world-runtime-profile.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Pinned source environment master hash, backgrounds and cloud event checked; stars and instanced clouds explicitly marked runtime adapters, not claimed as source GLB. CI core and Android successful."
+        }
+      ],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-029-S02",
+      "group": "F",
+      "parentId": "NEWDEV-029",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "夜間/晴天に表示し昼・悪天候には適切に抑制",
+      "targetFiles": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-029-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-029-S03",
+      "group": "F",
+      "parentId": "NEWDEV-029",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "既存速度・密度のみ利用、負荷制限遵守",
+      "targetFiles": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-029-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-029-S04",
+      "group": "F",
+      "parentId": "NEWDEV-029",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06",
+        "INF-07"
+      ],
+      "remainingAcceptance": "星、雲、太陽、月と既存照明が回帰しない",
+      "targetFiles": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-029-S03"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-029-S05",
+      "group": "F",
+      "parentId": "NEWDEV-029",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "昼・夜・悪天候を異なる画像で確認",
+      "targetFiles": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-029-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-029-S06",
+      "group": "F",
+      "parentId": "NEWDEV-029",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "昼夜/天候テストと実WebGL成功",
+      "targetFiles": [
+        "src/core/dev2-environment-runtime.mjs",
+        "src/viewer/dev2-environment-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-029-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-030-S01",
+      "group": "F",
+      "parentId": "NEWDEV-030",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03"
+      ],
+      "remainingAcceptance": "実体GLBと登録ID、fixtureのみならblocked",
+      "targetFiles": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-030-S02",
+      "group": "F",
+      "parentId": "NEWDEV-030",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03"
+      ],
+      "remainingAcceptance": "実体GLBと登録ID、fixtureのみならblocked",
+      "targetFiles": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-030-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-030-S03",
+      "group": "F",
+      "parentId": "NEWDEV-030",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02"
+      ],
+      "remainingAcceptance": "実アクションIDから表示・流れを実行",
+      "targetFiles": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/core/registered-dev2-scene-plan.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-030-S02",
+        "NEWDEV-005-S06"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-030-S04",
+      "group": "F",
+      "parentId": "NEWDEV-030",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03"
+      ],
+      "remainingAcceptance": "登録モーションによる継続描画、ループ破綻なし",
+      "targetFiles": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/core/registered-dev2-scene-plan.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-030-S03"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-030-S05",
+      "group": "F",
+      "parentId": "NEWDEV-030",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03"
+      ],
+      "remainingAcceptance": "許諾済み実音源、位置と条件で再生停止",
+      "targetFiles": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs",
+        "design/registered-actor-audio.json",
+        "src/core/registered-actor-audio.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-030-S04",
+        "NEWDEV-021-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-030-S06",
+      "group": "F",
+      "parentId": "NEWDEV-030",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "実体・音源・アクションの再生証跡",
+      "targetFiles": [
+        "design/dev2-world-runtime-profile.json",
+        "src/viewer/dev2-environment-three.mjs",
+        "src/core/dev2-environment-runtime.mjs",
+        "tests/dev2-world-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-030-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-031-S01",
+      "group": "G",
+      "parentId": "NEWDEV-031",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02"
+      ],
+      "remainingAcceptance": "距離閾値、各LOD実体をIDで確認",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-031-S02",
+      "group": "G",
+      "parentId": "NEWDEV-031",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "距離境界で切替、欠落を黙認しない",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-031-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-031-S03",
+      "group": "G",
+      "parentId": "NEWDEV-031",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "同一asset/materialの再利用、配置数維持",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-031-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-031-S04",
+      "group": "G",
+      "parentId": "NEWDEV-031",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "重複メッシュ、未解放geometry/textureなし",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-031-S03",
+        "NEWDEV-037-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-031-S05",
+      "group": "G",
+      "parentId": "NEWDEV-031",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "同一シーンで前後計測、画質低下なし",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-031-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-031-S06",
+      "group": "G",
+      "parentId": "NEWDEV-031",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "LOD/instanceの回帰と描画負荷を計測",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "design/dev2-world-runtime-profile.json",
+        "tests/registered-dev2-scene.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-031-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-033-S01",
+      "group": "H",
+      "parentId": "NEWDEV-033",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-04"
+      ],
+      "remainingAcceptance": "実GLB clip/候補定義の由来と不足明示",
+      "targetFiles": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-033-S02",
+      "group": "H",
+      "parentId": "NEWDEV-033",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03",
+        "INF-04"
+      ],
+      "remainingAcceptance": "落下着地泳ぎなど全IDに実参照、候補は承認区別",
+      "targetFiles": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-033-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-033-S03",
+      "group": "H",
+      "parentId": "NEWDEV-033",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03",
+        "INF-04"
+      ],
+      "remainingAcceptance": "未登録音源参照なし、不足はblocked",
+      "targetFiles": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-033-S02",
+        "NEWDEV-021-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-033-S04",
+      "group": "H",
+      "parentId": "NEWDEV-033",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03",
+        "INF-04",
+        "INF-06"
+      ],
+      "remainingAcceptance": "参照保護・版管理と稼働中master影響確認",
+      "targetFiles": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs",
+        "src/core/registry-crud.mjs",
+        "src/core/registry-store.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-033-S03"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-033-S05",
+      "group": "H",
+      "parentId": "NEWDEV-033",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03",
+        "INF-04"
+      ],
+      "remainingAcceptance": "保存・再読込後にID参照更新、別scopeに漏れない",
+      "targetFiles": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs",
+        "mock30/runtime.mjs",
+        "src/core/load-dev2-registered-catalog.mjs",
+        "src/ui/browser-registry-store.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-033-S04",
+        "NEWDEV-020-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-033-S06",
+      "group": "H",
+      "parentId": "NEWDEV-033",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03",
+        "INF-04",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "CRUD、削除保護と実アクション音源再生成功",
+      "targetFiles": [
+        "design/p245-dev-viewer-character.json",
+        "design/registered-actor-runtime.json",
+        "design/registered-actor-audio.json",
+        "src/core/dev2-registered-catalog.mjs",
+        "tests/registered-walk-character.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-033-S05",
+        "NEWDEV-021-S06",
+        "NEWDEV-017-S06"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-035-S01",
+      "group": "E",
+      "parentId": "NEWDEV-035",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03"
+      ],
+      "remainingAcceptance": "保存revision IDを唯一の生成キーにする",
+      "targetFiles": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-035-S02",
+      "group": "E",
+      "parentId": "NEWDEV-035",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03",
+        "INF-04"
+      ],
+      "remainingAcceptance": "保存→最適化→collider→3D反映の順序固定",
+      "targetFiles": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs",
+        "design/event-program-bindings.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-035-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-035-S03",
+      "group": "E",
+      "parentId": "NEWDEV-035",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03",
+        "INF-05"
+      ],
+      "remainingAcceptance": "更新baseのposition/rotation/scale反映、他は再利用",
+      "targetFiles": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs",
+        "src/core/registered-base-colliders.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-035-S02",
+        "NEWDEV-026-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-035-S04",
+      "group": "E",
+      "parentId": "NEWDEV-035",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "再読込しても新revisionの派生を取得",
+      "targetFiles": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs",
+        "src/ui/browser-registry-store.mjs",
+        "src/core/registered-dev2-scene-plan.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-035-S03"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-035-S05",
+      "group": "E",
+      "parentId": "NEWDEV-035",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03"
+      ],
+      "remainingAcceptance": "元の当たり判定が残らず新配置に一致",
+      "targetFiles": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs",
+        "tests/mock30-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-035-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-035-S06",
+      "group": "E",
+      "parentId": "NEWDEV-035",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03",
+        "INF-06",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "800/105/3010保護とリビジョン回帰成功",
+      "targetFiles": [
+        "mock30/runtime.mjs",
+        "src/core/stage-store.mjs",
+        "scripts/build-dev2-collider-cache.mjs",
+        "tests/mock30-runtime.test.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-035-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-037-S01",
+      "group": "E",
+      "parentId": "NEWDEV-037",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "制限半径、focus、地形/配置索引を記録",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-037-S02",
+      "group": "E",
+      "parentId": "NEWDEV-037",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03"
+      ],
+      "remainingAcceptance": "移動前に実保存revisionの次領域を生成",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-037-S01",
+        "NEWDEV-035-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-037-S03",
+      "group": "E",
+      "parentId": "NEWDEV-037",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "描画とコライダーが同時切替、未準備時安全停止",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-037-S02",
+        "NEWDEV-035-S04",
+        "NEWDEV-026-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-037-S04",
+      "group": "E",
+      "parentId": "NEWDEV-037",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "領域横断でactor座標維持、岩・柵で停止",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "src/core/registered-base-colliders.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-037-S03"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-037-S05",
+      "group": "E",
+      "parentId": "NEWDEV-037",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "800区画の索引、複数境界を通り衝突成功",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-037-S04",
+        "NEWDEV-026-S06",
+        "NEWDEV-035-S06"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-037-S06",
+      "group": "E",
+      "parentId": "NEWDEV-037",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "境界・描画・collision・メモリ回帰を記録",
+      "targetFiles": [
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-037-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-038-S01",
+      "group": "H",
+      "parentId": "NEWDEV-038",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02"
+      ],
+      "remainingAcceptance": "全状態にevent/program/action/motionのIDが揃う",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-033-S06"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-038-S02",
+      "group": "H",
+      "parentId": "NEWDEV-038",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-10"
+      ],
+      "remainingAcceptance": "物理側から直接GLB処理を呼ばない",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-038-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-038-S03",
+      "group": "H",
+      "parentId": "NEWDEV-038",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02"
+      ],
+      "remainingAcceptance": "音源IDと再生停止条件に欠損なし",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-038-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-038-S04",
+      "group": "H",
+      "parentId": "NEWDEV-038",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06",
+        "INF-10"
+      ],
+      "remainingAcceptance": "遷移重複・無音・終了処理の回帰防止",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-038-S03",
+        "NEWDEV-021-S06",
+        "NEWDEV-030-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-038-S05",
+      "group": "H",
+      "parentId": "NEWDEV-038",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06"
+      ],
+      "remainingAcceptance": "状態・clip・実再生イベントが同期",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-038-S04",
+        "NEWDEV-023-S06",
+        "NEWDEV-024-S06",
+        "NEWDEV-025-S06"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-038-S06",
+      "group": "H",
+      "parentId": "NEWDEV-038",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-03",
+        "INF-04",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "実ブラウザ・全参照整合性成功",
+      "targetFiles": [
+        "src/core/registered-actor-runtime.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "src/core/event-dispatcher.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-038-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-043-S01",
+      "group": "G",
+      "parentId": "NEWDEV-043",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "端末、解像度、マップ位置、描画設定を記録",
+      "targetFiles": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-043-S02",
+      "group": "G",
+      "parentId": "NEWDEV-043",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "静止/歩行/攻撃で実renderer値を記録",
+      "targetFiles": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-043-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-043-S03",
+      "group": "G",
+      "parentId": "NEWDEV-043",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "ブラウザ推定値と計測方法を記録",
+      "targetFiles": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-043-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-043-S04",
+      "group": "G",
+      "parentId": "NEWDEV-043",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "一定時間走行でピークとリークを確認",
+      "targetFiles": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-043-S03",
+        "NEWDEV-031-S06",
+        "NEWDEV-037-S06"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-043-S05",
+      "group": "G",
+      "parentId": "NEWDEV-043",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "実機ログ・画像が必須、エミュレータ代用禁止",
+      "targetFiles": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-043-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-043-S06",
+      "group": "G",
+      "parentId": "NEWDEV-043",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-10"
+      ],
+      "remainingAcceptance": "既存許容基準と実機全指標合格、未確認はblocked",
+      "targetFiles": [
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-gameplay-runtime.mjs",
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "design/mobile-usability-audit.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-043-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-044-S01",
+      "group": "I",
+      "parentId": "NEWDEV-044",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "正面側面背面と動作中を同一モデルで撮影",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "design/character-management-registry.json",
+        "tests/p245-merged-structure.test.py",
+        "tests/p245-dev-viewer.e2e.mjs",
+        "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb"
+      ],
+      "dependsOn": [],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-044-S02",
+      "group": "I",
+      "parentId": "NEWDEV-044",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "審査者が具体的に合否記録、数値だけで合格不可",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "design/character-management-registry.json",
+        "tests/p245-merged-structure.test.py",
+        "tests/p245-dev-viewer.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-044-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-044-S03",
+      "group": "I",
+      "parentId": "NEWDEV-044",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "待機歩行攻撃、落下、泳ぎ等で破綻なし",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "design/character-management-registry.json",
+        "tests/p245-merged-structure.test.py",
+        "tests/p245-dev-viewer.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-044-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-044-S04",
+      "group": "I",
+      "parentId": "NEWDEV-044",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-06",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "150項目に実装/受入/テスト/設計/実CI証跡",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "design/character-management-registry.json",
+        "tests/p245-merged-structure.test.py",
+        "tests/p245-dev-viewer.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-044-S03",
+        "NEWDEV-005-S06",
+        "NEWDEV-013-S06",
+        "NEWDEV-017-S06",
+        "NEWDEV-020-S06",
+        "NEWDEV-021-S06",
+        "NEWDEV-022-S06",
+        "NEWDEV-023-S06",
+        "NEWDEV-024-S06",
+        "NEWDEV-025-S06",
+        "NEWDEV-026-S06",
+        "NEWDEV-029-S06",
+        "NEWDEV-030-S06",
+        "NEWDEV-031-S06",
+        "NEWDEV-033-S06",
+        "NEWDEV-035-S06",
+        "NEWDEV-037-S06",
+        "NEWDEV-038-S06",
+        "NEWDEV-043-S06"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-044-S05",
+      "group": "I",
+      "parentId": "NEWDEV-044",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-05",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "関連全Actions成功、保護対象変更なし",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "design/character-management-registry.json",
+        "tests/p245-merged-structure.test.py",
+        "tests/p245-dev-viewer.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-044-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-044-S06",
+      "group": "I",
+      "parentId": "NEWDEV-044",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03",
+        "INF-05",
+        "INF-10"
+      ],
+      "remainingAcceptance": "目視・実機合格の証拠と開発artifact SHA保存",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "design/character-management-registry.json",
+        "tests/p245-merged-structure.test.py",
+        "tests/p245-dev-viewer.e2e.mjs"
+      ],
+      "dependsOn": [
+        "NEWDEV-044-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-045-S01",
+      "group": "I",
+      "parentId": "NEWDEV-045",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-05",
+        "INF-10"
+      ],
+      "remainingAcceptance": "本番/旧DEVへの公開経路を使わない、品質ゲート合格",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "mock30/README.md",
+        "design/internal/new-dev-batch-ledger.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-044-S06"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-045-S02",
+      "group": "I",
+      "parentId": "NEWDEV-045",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03",
+        "INF-05"
+      ],
+      "remainingAcceptance": "永続モデル、2D、音源、登録masterのSHA一致",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "mock30/README.md",
+        "design/internal/new-dev-batch-ledger.json",
+        "data/migration/dev2-character-audio/p245-merged-build-report.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-045-S01"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-045-S03",
+      "group": "I",
+      "parentId": "NEWDEV-045",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03"
+      ],
+      "remainingAcceptance": "承認済み開発先のみ、実データ読み込み",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "mock30/README.md",
+        "design/internal/new-dev-batch-ledger.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-045-S02"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-045-S04",
+      "group": "I",
+      "parentId": "NEWDEV-045",
+      "classification": "未実装",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [],
+      "remainingAcceptance": "CHAR-P245-DOCKED-DEV一覧・詳細・実GLB表示",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "mock30/README.md",
+        "design/internal/new-dev-batch-ledger.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-045-S03"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-045-S05",
+      "group": "I",
+      "parentId": "NEWDEV-045",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-03"
+      ],
+      "remainingAcceptance": "保存2Dから実3D、操作・音・衝突が実際に動く",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "mock30/README.md",
+        "design/internal/new-dev-batch-ledger.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-045-S04"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    },
+    {
+      "id": "NEWDEV-045-S06",
+      "group": "I",
+      "parentId": "NEWDEV-045",
+      "classification": "一部充足",
+      "classificationScope": "暫定・INF共通基盤との機能重複に限る。個別実装・受入未検証",
+      "infraOverlap": [
+        "INF-02",
+        "INF-05",
+        "INF-07",
+        "INF-10"
+      ],
+      "remainingAcceptance": "開発URL/対象SHA/CI ID、45/45・150/150、非本番を証明",
+      "targetFiles": [
+        "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+        "mock30/README.md",
+        "design/internal/new-dev-batch-ledger.json"
+      ],
+      "dependsOn": [
+        "NEWDEV-045-S05"
+      ],
+      "existingEvidence": [],
+      "verifiedNewCompletion": false
+    }
+  ]
+}
