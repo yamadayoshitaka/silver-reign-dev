@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {auditErindorMasterAdoption,assertReadyFor3D} from "../src/core/erindor-master-adoption-gate.mjs";
+const migration={counts:{bases:1,materials:1,layer3Definitions:1,roads:1},idMap:{basePlacements:["b"],materials:["m"],layer3:["f"],roads:["r"]},provenance:{commitSha:"fixed-source"}};
+const sourceManifest={source:{commitSha:"fixed-source"}};
+const entries=[["bases","b"],["materials","m"],["layer3","f"],["roads","r"]];
+const masters=entries.map(([kind,id])=>({id:"master-"+id,kind,status:"approved",assetPath:"assets/"+id+".glb",licenseStatus:"verified"}));
+const placements=entries.map(([kind,id])=>({id:"placement-"+id,kind,sourceId:id,masterId:"master-"+id,saved2dRevision:1}));
+const audit=(m=masters,p=placements)=>auditErindorMasterAdoption({migration,sourceManifest,masters:m,placements:p});
+test("all source identities require approved masters and saved 2D instances",()=>{const r=audit();assert.equal(r.ready,true);assert.equal(r.accepted,4);assertReadyFor3D(r)});
+test("missing material cannot be counted as rendered",()=>{const r=audit(masters,placements.filter(p=>p.sourceId!=="m"));assert.equal(r.ready,false);assert.match(r.issues[0].reason,/missing-instance/);assert.throws(()=>assertReadyFor3D(r))});
+test("candidate-only and unsaved instances are rejected",()=>{assert.equal(audit(masters.map(m=>m.id==="master-f"?{...m,status:"candidate"}:m)).ready,false);assert.equal(audit(masters,placements.map(p=>p.sourceId==="r"?{...p,saved2dRevision:0}:p)).ready,false)});
+test("source commit mismatch fails closed",()=>assert.throws(()=>auditErindorMasterAdoption({migration,sourceManifest:{source:{commitSha:"wrong"}},masters,placements})));
