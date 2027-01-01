@@ -71,8 +71,9 @@ export function mutateInventory(inventory,operation,record){
   const idx=next.records.findIndex(r=>r.assetId===id);
   next.records[idx]={...next.records[idx],exists:false,lifecycleStatus:"deleted",version:(current.version??0)+1};
  }
- validateInventory(next);
- return next;
+ const normalized=reconcileInventoryReferences(next);
+ validateInventory(normalized);
+ return normalized;
 }
 
 /** Produce a canonical reciprocal dependency graph without modifying the source. */
