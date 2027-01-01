@@ -2111,10 +2111,12 @@
         "tests/erindor-candidate-catalog.test.mjs",
         "data/migration/dev2-erindor/source/object-audit.json",
         "src/core/erindor-candidate-catalog.mjs",
-        "design/walk3d-inspection-character.json"
+        "design/walk3d-inspection-character.json",
+        "scripts/build-p245-docking-candidate.py",
+        ".github/workflows/p245-docking-candidate.yml"
       ],
-      "blobSha": "f66d6ac7d892bdd15ed5bc87df814fb36f53663d",
-      "contentLength": 3609,
+      "blobSha": "edffb87e914bcdaacaab08f57f75a3993cab554e",
+      "contentLength": 4558,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2128,6 +2130,43 @@
       ],
       "blobSha": "a4614fc71c26e8cff4a4fdb41323f9bdc5a25cf1",
       "contentLength": 2488,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "design/p245-docking-candidate.json",
+      "exists": true,
+      "kind": "json",
+      "references": [
+        "data/migration/dev2-character-audio/source-manifest.json",
+        "tests/p245-docking-source-inspection.test.mjs"
+      ],
+      "blobSha": "d64181a4126d31e7ac082dce7ecdb073701d0b32",
+      "contentLength": 598,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "scripts/build-p245-docking-candidate.py",
+      "exists": true,
+      "kind": "program",
+      "references": [
+        "design/p245-docking-candidate.json",
+        "data/migration/dev2-character-audio/source-manifest.json",
+        "assets/migration/dev2-character-audio/commander-female_P245_ACTION_REVIEW.glb",
+        "assets/migration/dev2-character-audio/dev2-inspection-body.glb"
+      ],
+      "blobSha": "babc3acccaf84d9bfc9d43c25b9caaa3f90d8e50",
+      "contentLength": 11380,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": ".github/workflows/p245-docking-candidate.yml",
+      "exists": true,
+      "kind": "workflow",
+      "references": [
+        "scripts/build-p245-docking-candidate.py"
+      ],
+      "blobSha": "2fb9abe9ed8b58bc87d31472fa2d6ea789503dd8",
+      "contentLength": 745,
       "verifiedBy": "local exact Git blob hash"
     }
   ],
@@ -5739,6 +5778,16 @@
           "targetId": "FILE-200",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-201",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-202",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -8651,6 +8700,11 @@
           "targetId": "FILE-200",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-202",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -8707,6 +8761,11 @@
         },
         {
           "targetId": "FILE-200",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-202",
           "relation": "referenced-by-file",
           "required": true
         }
@@ -11416,7 +11475,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/ERINDOR-P245-MIGRATION.md",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-198",
@@ -11437,6 +11496,16 @@
           "targetId": "FILE-137",
           "relation": "references-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-202",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-203",
+          "relation": "references-file",
+          "required": true
         }
       ],
       "dependents": [],
@@ -11452,14 +11521,21 @@
           "previousBlobSha": null,
           "blobSha": "f66d6ac7d892bdd15ed5bc87df814fb36f53663d",
           "note": "DEV2 Erindor candidate catalog and isolated read-only preview; formal admission pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "f66d6ac7d892bdd15ed5bc87df814fb36f53663d",
+          "blobSha": "edffb87e914bcdaacaab08f57f75a3993cab554e",
+          "note": "Isolated candidate generation, no admission or publication"
         }
       ],
-      "blobSha": "f66d6ac7d892bdd15ed5bc87df814fb36f53663d",
+      "blobSha": "edffb87e914bcdaacaab08f57f75a3993cab554e",
       "contentMetadata": {
-        "contentLength": 3609
+        "contentLength": 4558
       },
       "ciRunId": null,
-      "testResult": "local-source-tests-pass; remote CI pending"
+      "testResult": "generation CI pending"
     },
     {
       "assetId": "FILE-200",
@@ -11485,7 +11561,13 @@
           "required": true
         }
       ],
-      "dependents": [],
+      "dependents": [
+        {
+          "targetId": "FILE-201",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
       "externalDesignIds": [
         "EX-08-CHARACTER-LIST"
       ],
@@ -11504,6 +11586,154 @@
       },
       "ciRunId": null,
       "testResult": "remote binary test pending"
+    },
+    {
+      "assetId": "FILE-201",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/p245-docking-candidate.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-089",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-200",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-202",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [
+        "EX-08-CHARACTER-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "d64181a4126d31e7ac082dce7ecdb073701d0b32",
+          "note": "Isolated candidate generation, no admission or publication"
+        }
+      ],
+      "blobSha": "d64181a4126d31e7ac082dce7ecdb073701d0b32",
+      "contentMetadata": {
+        "contentLength": 598
+      },
+      "ciRunId": null,
+      "testResult": "generation CI pending"
+    },
+    {
+      "assetId": "FILE-202",
+      "kind": "program",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "scripts/build-p245-docking-candidate.py",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-201",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-089",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-135",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-136",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-203",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-199",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [
+        "EX-08-CHARACTER-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "babc3acccaf84d9bfc9d43c25b9caaa3f90d8e50",
+          "note": "Isolated candidate generation, no admission or publication"
+        }
+      ],
+      "blobSha": "babc3acccaf84d9bfc9d43c25b9caaa3f90d8e50",
+      "contentMetadata": {
+        "contentLength": 11380
+      },
+      "ciRunId": null,
+      "testResult": "generation CI pending"
+    },
+    {
+      "assetId": "FILE-203",
+      "kind": "workflow",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": ".github/workflows/p245-docking-candidate.yml",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-202",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-199",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [
+        "EX-08-CHARACTER-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "2fb9abe9ed8b58bc87d31472fa2d6ea789503dd8",
+          "note": "Isolated candidate generation, no admission or publication"
+        }
+      ],
+      "blobSha": "2fb9abe9ed8b58bc87d31472fa2d6ea789503dd8",
+      "contentMetadata": {
+        "contentLength": 745
+      },
+      "ciRunId": null,
+      "testResult": "generation CI pending"
     }
   ]
 }

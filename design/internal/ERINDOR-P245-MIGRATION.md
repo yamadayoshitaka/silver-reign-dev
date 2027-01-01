@@ -22,3 +22,8 @@ Development branch only, no production or site publication. The 30 approved scre
 10. Existing L1 numerical walk regression only; real edited 2D→3D and P245 walk pending.
 11–12. Local tests and internal ledger; remote CI pending.
 13. NOT published.
+
+## CI evidence and docking experiment
+- Data catalog commit 1039a8d0f4ea950d9b30cf7602aed54c07a99945: core 53098518324, 30-screen browser 53098518385, walk3d browser 53098518406, Android test package 53098518443 all successful.
+- GLB diagnostic commit fd4008fb957e673007a28fd9713bed1b00f8b153: core CI 53098632998, job 164426285630 succeeded; source head 26 meshes, actual R53 head/neck joints and 51 clips observed. Diagnostic only.
+- Candidate generation: scripts/build-p245-docking-candidate.py and design/p245-docking-candidate.json. Preserves the exact input binaries, existing body clips, and P245 face morphs; attaches to verified head joint with measured eyeball alignment and a retained original neck triangle subset. Candidate artifact only, no runtime or formal registration. Neck seam, rigid hair movement, device performance and rights remain unverified. The isolated workflow has read-only contents permissions and no deployment job.

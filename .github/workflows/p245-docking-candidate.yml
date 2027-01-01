@@ -1,0 +1,24 @@
+name: Isolated P245 docking candidate
+on:
+  push:
+    branches: [dev-walk3d]
+    paths:
+      - 'scripts/build-p245-docking-candidate.py'
+      - 'design/p245-docking-candidate.json'
+      - '.github/workflows/p245-docking-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate unapproved candidate from exact source GLBs
+        run: python3 scripts/build-p245-docking-candidate.py --output /tmp/p245-candidate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P245-docking-inspection-candidate
+          path: /tmp/p245-candidate/
+          retention-days: 7
+          if-no-files-found: error
