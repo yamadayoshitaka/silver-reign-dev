@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 17,
+  "completedChildren": 18,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -424,8 +424,28 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "652555fbd0ae2f4761e9025fd24b6306728d1d4b",
+          "changedFiles": [
+            "scripts/import-dev2-delta.mjs",
+            "tests/import-dev2-delta.test.mjs",
+            "tests/migration-import-contract.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53146721994,
+          "ciCommit": "652555fbd0ae2f4761e9025fd24b6306728d1d4b",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/dev2-migration-candidates.json"
+          ],
+          "acceptanceDetails": "Changed sources classified review, missing source classified delete-candidate; active referencedPaths block deletion; fixed stale test expectation; Core and Android CI passed."
+        }
+      ],
       "externalDesignIds": [
         "EX-21-BATCH-JOB-MANAGEMENT",
         "EX-12-ASSET-MANAGEMENT-STUDIO"
