@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 8,
+  "completedChildren": 9,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -3239,8 +3239,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "b2ebdddf54f8caec2cba260bdea8acaf81682c7d",
+          "changedFiles": [
+            "src/core/dev2-environment-runtime.mjs",
+            "tests/dev2-world-runtime.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53143407675,
+          "ciCommit": "b2ebdddf54f8caec2cba260bdea8acaf81682c7d",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/dev2-world-runtime-profile.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Registered star visibility is clear-night only; daytime, cloudy, rain, snow and storm suppressed. Existing viewer consumes frame.starVisible. Core and Android CI succeeded."
+        }
+      ],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
       ]
