@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 22,
+  "completedChildren": 23,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -4253,8 +4253,28 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "badca57b32cc89fff6e0af1ef825aadfd1e5da24",
+          "changedFiles": [
+            "src/core/registered-motion-audit.mjs",
+            "tests/registered-motion-audit.test.mjs",
+            "design/registered-motion-reference-audit.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53147864919,
+          "ciCommit": "badca57b32cc89fff6e0af1ef825aadfd1e5da24",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/registered-motion-reference-audit.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Audited 19 action refs: 8 candidate unverified GLB, 6 missing masters, 5 event-only; no clip mismatches; provenance recorded without claiming GLB verification; dual CI success."
+        }
+      ],
       "externalDesignIds": [
         "EX-07-EVENT-PROGRAM-STUDIO",
         "EX-09-ACTION-MASTER-STUDIO",
