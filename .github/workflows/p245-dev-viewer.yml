@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/p245-dev-viewer.yml'
       - 'scripts/optimize-p245-dev.mjs'
+      - 'scripts/blender-p245-neck-merge.py'
       - 'design/p245-dev-viewer-character.json'
       - 'prototype/data-driven/erindor-p245-dev.html'
       - 'tests/p245-dev-viewer.e2e.mjs'
@@ -31,6 +32,12 @@ jobs:
           cp -a node_modules/three/build vendor/three/
           cp node_modules/three/examples/jsm/loaders/GLTFLoader.js vendor/three/examples/jsm/loaders/
           cp node_modules/three/examples/jsm/utils/BufferGeometryUtils.js vendor/three/examples/jsm/utils/
+      - name: Build Blender neck-merged candidate (fail closed on geometry mismatch)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender
+          blender --background --factory-startup --python scripts/blender-p245-neck-merge.py -- candidate-inspection/P245_DOCKED_DEV.glb candidate-inspection/P245_SWORDSWOMAN_MERGED.glb candidate-inspection/blender-neck-report.json
+          test -s candidate-inspection/P245_SWORDSWOMAN_MERGED.glb
       - run: npx playwright install --with-deps chromium
       - name: Real GLB rendering, skeletal motion and walk, development entrypoint
         run: |
@@ -62,4 +69,6 @@ jobs:
           path: |
             candidate-inspection/*.png
             candidate-inspection/optimization.json
+            candidate-inspection/blender-neck-report.json
+            candidate-inspection/P245_SWORDSWOMAN_MERGED.glb
           retention-days: 7
