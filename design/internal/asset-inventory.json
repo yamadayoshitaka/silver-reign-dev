@@ -2992,8 +2992,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "43cecafe6967bf0ca5d56380197c08b6b87c073c",
-      "contentLength": 1064,
+      "blobSha": "1f4d8ff88f5fec2b884960f63e9589814bdf70af",
+      "contentLength": 1153,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3001,8 +3001,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "a6453765102c63355aae5998faf12f5bfa32cea5",
-      "contentLength": 1823,
+      "blobSha": "50edb0e358197945cdc71f509230ec0c45cbb5a6",
+      "contentLength": 1916,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3036,8 +3036,8 @@
         "src/core/dev2-physics/swim-face-clearance.mjs",
         "src/core/dev2-physics/water-vitals.mjs"
       ],
-      "blobSha": "af5a77c53c1b31f01337a0e1c5e0b5cdb1344fb5",
-      "contentLength": 13269,
+      "blobSha": "ca7f6a5b433987b1008fe4fe9032837b77119a2d",
+      "contentLength": 13442,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3140,8 +3140,8 @@
         "src/core/terrain-locomotion.mjs",
         "data/migration/dev2-erindor/source-manifest.json"
       ],
-      "blobSha": "5b91f50973a7509491e500ec7ca9d6ff5cf8c902",
-      "contentLength": 14771,
+      "blobSha": "3f948e4956af87d97d0ef3c61b2ea71c36c60c04",
+      "contentLength": 15495,
       "verifiedBy": "exact local Git blob hash"
     },
     {
