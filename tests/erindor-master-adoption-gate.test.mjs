@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {auditErindorMasterAdoption,assertReadyFor3D} from "../src/core/erindor-master-adoption-gate.mjs";
-const migration={counts:{bases:1,materials:1,layer3Definitions:1,roads:1},idMap:{basePlacements:["b"],materials:["m"],layer3:["f"],roads:["r"]},provenance:{commitSha:"fixed-source"}};
+const migration={counts:{basePlacements:1,materials:1,layer3Definitions:1,roads:1},idMap:{basePlacements:["b"],materials:["m"],layer3:["f"],roads:["r"]},provenance:{commitSha:"fixed-source"}};
 const sourceManifest={source:{commitSha:"fixed-source"}};
 const entries=[["bases","b"],["materials","m"],["layer3","f"],["roads","r"]];
 const masters=entries.map(([kind,id])=>({id:"master-"+id,kind,status:"approved",assetPath:"assets/"+id+".glb",licenseStatus:"verified"}));
