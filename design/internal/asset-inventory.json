@@ -3001,8 +3001,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "50edb0e358197945cdc71f509230ec0c45cbb5a6",
-      "contentLength": 1916,
+      "blobSha": "dad2be1c241ff13317d85b8e2c6d7589d892ff6b",
+      "contentLength": 1974,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3140,8 +3140,8 @@
         "src/core/terrain-locomotion.mjs",
         "data/migration/dev2-erindor/source-manifest.json"
       ],
-      "blobSha": "5afc30891abadb9d5e0a2d76b02194f94fd98690",
-      "contentLength": 20916,
+      "blobSha": "32e4e96d42dfb129cf87644005c07c576ca91767",
+      "contentLength": 21734,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18172,9 +18172,9 @@
           "note": "S06 accepted; L1 water depth source and tests"
         }
       ],
-      "blobSha": "50edb0e358197945cdc71f509230ec0c45cbb5a6",
+      "blobSha": "dad2be1c241ff13317d85b8e2c6d7589d892ff6b",
       "contentMetadata": {
-        "contentLength": 1916
+        "contentLength": 1974
       }
     },
     {
@@ -19051,9 +19051,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "5afc30891abadb9d5e0a2d76b02194f94fd98690",
+      "blobSha": "32e4e96d42dfb129cf87644005c07c576ca91767",
       "contentMetadata": {
-        "contentLength": 20916
+        "contentLength": 21734
       }
     },
     {
