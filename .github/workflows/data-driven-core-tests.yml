@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Validate infrastructure acceptance ledger (INF-10)
+        run: node scripts/validate-infrastructure-acceptance.mjs
       - name: Verify actual file paths and hashes in internal design
         run: node scripts/validate-internal-inventory.mjs
       - name: Reject stale changed-file asset inventory (INF-05)

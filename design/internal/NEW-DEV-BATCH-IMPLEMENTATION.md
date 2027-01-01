@@ -176,3 +176,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-03 browser CRUD persistence regression
 - Confirmed `registry.html` mounts the real generic management UI with browser-backed CRUD; added fail-closed storage key validation and write-failure rollback regression. Browser localStorage is per-device, not the shared GitHub inventory, and does not constitute INF-03 completion.
+
+### INF-10 infrastructure acceptance preflight
+- CI now checks unique infrastructure IDs, completion-count consistency, per-complete-item evidence (verified commit, core and Android run IDs, asset inventory design path), protected scopes and production-deployment prohibition. Regression tests cover missing evidence, fabricated counts and deployment protection. INF-10 itself remains pending until end-to-end acceptance.

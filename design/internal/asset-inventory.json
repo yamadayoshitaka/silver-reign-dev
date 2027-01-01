@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "c59dfcf6b89b67032048d4aa3890e46e581eaff7",
+      "blobSha": "a789611ce6dd39ad3be408d39c18ae7cd208dd4b",
       "exists": true,
       "kind": "document",
       "references": [
@@ -217,7 +217,7 @@
         "tests/registered-walk-character.test.mjs"
       ],
       "verifiedBy": "exact Git blob SHA",
-      "contentLength": 2165
+      "contentLength": 2295
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "a18230600158a4fccff072d3b41b1251d3efa72c",
-      "contentLength": 27905,
+      "blobSha": "86b62f51e2fbbdc3e78af6983ab773d0e719c60b",
+      "contentLength": 28328,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3256,6 +3256,22 @@
       "blobSha": "1f3a99b28e5fd227db17c9a8d1493d11cb366762",
       "contentLength": 1099,
       "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "scripts/validate-infrastructure-acceptance.mjs",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "b1a68791216b7e5649c9e1736908c0f1abd25ef3",
+      "contentLength": 1535
+    },
+    {
+      "path": "tests/infrastructure-acceptance.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [],
+      "blobSha": "e20b0e3a6bb859091813408507cdaf17d6e32fed",
+      "contentLength": 1044
     }
   ],
   "notVerified": [
@@ -4210,8 +4226,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "c59dfcf6b89b67032048d4aa3890e46e581eaff7",
-      "version": 10,
+      "blobSha": "a789611ce6dd39ad3be408d39c18ae7cd208dd4b",
+      "version": 11,
       "dependencies": [
         {
           "targetId": "FILE-013",
@@ -4393,7 +4409,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2165
+        "contentLength": 2295
       },
       "changeHistory": [
         {
@@ -4453,6 +4469,13 @@
           "previousBlobSha": "551a6c9d7b1621b2b548d44f08a37f791eb22249",
           "blobSha": "c59dfcf6b89b67032048d4aa3890e46e581eaff7",
           "note": "INF-05 CI changed-file inventory acceptance gate"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "c59dfcf6b89b67032048d4aa3890e46e581eaff7",
+          "blobSha": "a789611ce6dd39ad3be408d39c18ae7cd208dd4b",
+          "note": "INF-10 acceptance preflight"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -15964,7 +15987,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 45,
+      "version": 46,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16284,11 +16307,18 @@
           "previousBlobSha": "3958a22fc81a67440be195bfd017cef8ff7443b3",
           "blobSha": "a18230600158a4fccff072d3b41b1251d3efa72c",
           "note": "INF-03 browser CRUD persistence regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "a18230600158a4fccff072d3b41b1251d3efa72c",
+          "blobSha": "86b62f51e2fbbdc3e78af6983ab773d0e719c60b",
+          "note": "INF-10 acceptance preflight"
         }
       ],
-      "blobSha": "a18230600158a4fccff072d3b41b1251d3efa72c",
+      "blobSha": "86b62f51e2fbbdc3e78af6983ab773d0e719c60b",
       "contentMetadata": {
-        "contentLength": 27905
+        "contentLength": 28328
       }
     },
     {
@@ -17870,6 +17900,56 @@
       "blobSha": "1f3a99b28e5fd227db17c9a8d1493d11cb366762",
       "contentMetadata": {
         "contentLength": 1099
+      }
+    },
+    {
+      "assetId": "FILE-309",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "scripts/validate-infrastructure-acceptance.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "b1a68791216b7e5649c9e1736908c0f1abd25ef3",
+          "note": "INF-10 acceptance preflight"
+        }
+      ],
+      "blobSha": "b1a68791216b7e5649c9e1736908c0f1abd25ef3",
+      "contentMetadata": {
+        "contentLength": 1535
+      }
+    },
+    {
+      "assetId": "FILE-310",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/infrastructure-acceptance.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "e20b0e3a6bb859091813408507cdaf17d6e32fed",
+          "note": "INF-10 acceptance preflight"
+        }
+      ],
+      "blobSha": "e20b0e3a6bb859091813408507cdaf17d6e32fed",
+      "contentMetadata": {
+        "contentLength": 1044
       }
     }
   ]
