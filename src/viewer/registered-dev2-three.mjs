@@ -251,8 +251,9 @@ export function compareRegisteredRenderMetrics(before,after){
   typeof x.qualitySignature==='string'&&x.qualitySignature.length>0&&
   ['drawCalls','triangles','frameTimeMs','geometryCount','textureCount'].every(k=>Number.isFinite(x[k])&&x[k]>=0);
  if(!valid(before)||!valid(after)||before.revisionId!==after.revisionId||
-  before.cameraKey!==after.cameraKey||before.qualitySignature!==after.qualitySignature)
+  before.cameraKey!==after.cameraKey||before.qualitySignature!==after.qualitySignature||
+  before.phase!==after.phase||before.detailRegionSerial!==after.detailRegionSerial)
   throw Error('Registered render comparison requires identical scene, camera and quality');
  const delta=Object.fromEntries(['drawCalls','triangles','frameTimeMs','geometryCount','textureCount'].map(k=>[k,after[k]-before[k]]));
- return {revisionId:after.revisionId,cameraKey:after.cameraKey,qualitySignature:after.qualitySignature,before,after,delta,measured:true,qualityVerifiedExternally:false};
+ return {revisionId:after.revisionId,cameraKey:after.cameraKey,qualitySignature:after.qualitySignature,phase:after.phase,detailRegionSerial:after.detailRegionSerial,before,after,delta,measured:true,qualityVerifiedExternally:false};
 }
