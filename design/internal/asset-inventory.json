@@ -3019,8 +3019,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "50944336eb60cfd733157934f93c8af5f304c51a",
-      "contentLength": 5744,
+      "blobSha": "a9392abad721e3f2fba6915cc5fd3e4a5623b806",
+      "contentLength": 5837,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3048,8 +3048,8 @@
         "src/core/terrain-layer1.mjs",
         "src/core/registered-dev2-scene-plan.mjs"
       ],
-      "blobSha": "9eb7b78c5449a36513266efc37ea68d86aae521c",
-      "contentLength": 12610,
+      "blobSha": "e09e528b79e8ee4c352e6e82678881b2d909a178",
+      "contentLength": 12973,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3122,8 +3122,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "af4e177334161ca5b56647e574e6d37c8f50bd81",
-      "contentLength": 15846,
+      "blobSha": "a90ace6250829af3b70c8640ee6be973f9eb404b",
+      "contentLength": 16725,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3428,8 +3428,8 @@
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json"
       ],
-      "blobSha": "9952194f9cd3beb9726adaf80409103a0a794dcb",
-      "contentLength": 5190,
+      "blobSha": "2125e7144944d8bfdc54549f8056637eb77eb743",
+      "contentLength": 6159,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18312,7 +18312,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-actor-audio.mjs",
       "exists": true,
-      "version": 10,
+      "version": 11,
       "dependencies": [],
       "dependents": [
         {
@@ -18398,11 +18398,18 @@
           "previousBlobSha": "0ac83f52a6aa99d44e323c2a48c39d97f28a78ee",
           "blobSha": "50944336eb60cfd733157934f93c8af5f304c51a",
           "note": "Registered scene transition cleanup for active effects and base-owned collision components"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "50944336eb60cfd733157934f93c8af5f304c51a",
+          "blobSha": "a9392abad721e3f2fba6915cc5fd3e4a5623b806",
+          "note": "Stage BGM changes release prior effect voices; collision placement inspection is scoped to registered ownership"
         }
       ],
-      "blobSha": "50944336eb60cfd733157934f93c8af5f304c51a",
+      "blobSha": "a9392abad721e3f2fba6915cc5fd3e4a5623b806",
       "contentMetadata": {
-        "contentLength": 5744
+        "contentLength": 5837
       }
     },
     {
@@ -18497,7 +18504,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-base-colliders.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -18562,11 +18569,18 @@
           "previousBlobSha": "48cdc4acd5f82aadbab0ca1ed4548ba037779e2f",
           "blobSha": "9eb7b78c5449a36513266efc37ea68d86aae521c",
           "note": "Registered scene transition cleanup for active effects and base-owned collision components"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "9eb7b78c5449a36513266efc37ea68d86aae521c",
+          "blobSha": "e09e528b79e8ee4c352e6e82678881b2d909a178",
+          "note": "Stage BGM changes release prior effect voices; collision placement inspection is scoped to registered ownership"
         }
       ],
-      "blobSha": "9eb7b78c5449a36513266efc37ea68d86aae521c",
+      "blobSha": "e09e528b79e8ee4c352e6e82678881b2d909a178",
       "contentMetadata": {
-        "contentLength": 12610
+        "contentLength": 12973
       }
     },
     {
@@ -18895,7 +18909,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-audio.test.mjs",
       "exists": true,
-      "version": 16,
+      "version": 17,
       "dependencies": [
         {
           "targetId": "FILE-287",
@@ -19018,11 +19032,18 @@
           "previousBlobSha": "94a1f78590e911899041dd0c92d53ebfd5786b57",
           "blobSha": "af4e177334161ca5b56647e574e6d37c8f50bd81",
           "note": "Registered scene transition cleanup for active effects and base-owned collision components"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "af4e177334161ca5b56647e574e6d37c8f50bd81",
+          "blobSha": "a90ace6250829af3b70c8640ee6be973f9eb404b",
+          "note": "Stage BGM changes release prior effect voices; collision placement inspection is scoped to registered ownership"
         }
       ],
-      "blobSha": "af4e177334161ca5b56647e574e6d37c8f50bd81",
+      "blobSha": "a90ace6250829af3b70c8640ee6be973f9eb404b",
       "contentMetadata": {
-        "contentLength": 15846
+        "contentLength": 16725
       }
     },
     {
@@ -20708,7 +20729,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-component-colliders.test.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-289",
@@ -20745,11 +20766,18 @@
           "previousBlobSha": "04534c8da4392bbd3c94fdcbc3ca6bc024d94548",
           "blobSha": "9952194f9cd3beb9726adaf80409103a0a794dcb",
           "note": "Registered scene transition cleanup for active effects and base-owned collision components"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "9952194f9cd3beb9726adaf80409103a0a794dcb",
+          "blobSha": "2125e7144944d8bfdc54549f8056637eb77eb743",
+          "note": "Stage BGM changes release prior effect voices; collision placement inspection is scoped to registered ownership"
         }
       ],
-      "blobSha": "9952194f9cd3beb9726adaf80409103a0a794dcb",
+      "blobSha": "2125e7144944d8bfdc54549f8056637eb77eb743",
       "contentMetadata": {
-        "contentLength": 5190
+        "contentLength": 6159
       }
     },
     {

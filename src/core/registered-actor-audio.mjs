@@ -57,7 +57,8 @@ export function createRegisteredActorAudio({catalog,rootUrl,audioFactory=()=>new
   const track=catalog.bgmForConditions({stageId,...conditions});
   // A second gesture during a pending play() must not create a duplicate player.
   if(player&&current===track.id)return Promise.resolve(false);
-  stopBgm();const a=make(track.path,catalog.policy.bgmVolume,true);player=a;current=track.id;
+  // A stage BGM change invalidates transient effects from the previous scene.
+  stopEffects();stopBgm();const a=make(track.path,catalog.policy.bgmVolume,true);player=a;current=track.id;
   // Audio.play() invoked synchronously on the caller's physical gesture.
   try{return Promise.resolve(a.play()).then(()=>{
    if(disposed||player!==a){release(a);return false;}unlocked=true;return true;

@@ -69,3 +69,17 @@ test('base deletion removes owned collision components without touching another 
  assert.equal(i.clearBase('base-instance'),0);
  assert.throws(()=>i.clearBase(''),/invalid base removal/);
 });
+
+test('registered placement inspection is scoped to its own base and placement ID',()=>{
+ const instance={...row,masterId:'registered-components-test',x:0,y:0,z:0,rotation:0,scale:1};
+ const part=(componentId)=>({componentId,materialId:'registered-wall',shape:'registered_box',halfExtentsM:[.5,1,.5],centerHeightM:1});
+ const i=build({collisionComponents:[part('wall'),part('door')]},instance);
+ i.register({...i.list()[0],placementId:'neighbor',childIndex:2});
+ assert.deepEqual(i.forPlacement('base-instance','placement').map(c=>c.componentId).sort(),['door','wall']);
+ assert.equal(i.forPlacement('base-instance','neighbor').length,1);
+ assert.equal(i.forPlacement('unknown','placement').length,0);
+ i.removePlacement('base-instance','placement');
+ assert.equal(i.forPlacement('base-instance','placement').length,0);
+ assert.equal(i.forPlacement('base-instance','neighbor').length,1);
+ assert.throws(()=>i.forPlacement('','neighbor'),/invalid placement query/);
+});

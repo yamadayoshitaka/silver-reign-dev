@@ -278,3 +278,20 @@ test('scene transition stops all active effect voices and permits replay',async(
  assert.equal(await audio.emit('ACT-DEV2-slash_down','start'),'kenney_rpg_knifeSlice');
  audio.dispose();
 });
+
+test('changing stage BGM releases previous scene effects without interrupting the new track',async()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ const made=[];
+ const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/',audioFactory:()=>{
+  const a={paused:false,play(){return Promise.resolve()},pause(){this.paused=true},load(){},addEventListener(){}};made.push(a);return a;
+ }});
+ await audio.start();
+ assert.equal(await audio.emit('ACT-DEV2-slash_down','start'),'kenney_rpg_knifeSlice');
+ assert.equal(audio.getState().voices,1);
+ await audio.start('ERINDOR_COAST');
+ assert.equal(audio.getState().voices,0);
+ assert.equal(made[1].paused,true);
+ assert.equal(audio.getState().current,'BGM_COAST');
+ assert.equal(await audio.emit('ACT-DEV2-slash_down','start'),'kenney_rpg_knifeSlice');
+ audio.dispose();
+});
