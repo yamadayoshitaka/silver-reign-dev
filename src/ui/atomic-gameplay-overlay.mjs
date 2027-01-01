@@ -169,7 +169,7 @@ export function mountGameplayOverlay({container, masterConfig, eventBindings, ha
     Object.assign(element.style, {
       position:"absolute", width:size, height:size, boxSizing:"border-box",
       [side]:`clamp(0px, ${geometry[side + "Percent"]}%, calc(50% - ${size}))`,
-      bottom:`clamp(0px, ${geometry.bottomPercent}%, calc(100% - ${size}))`,
+      bottom:`clamp(env(safe-area-inset-bottom, 0px), ${geometry.bottomPercent}%, calc(100% - ${size} - env(safe-area-inset-top, 0px)))`,
       pointerEvents:"auto", touchAction:"none", userSelect:"none", borderRadius:"50%",
       border:"1px solid rgba(255,255,255,.6)", background:"rgba(20,29,43,.58)", color:"#fff",
       padding:"0", display:"grid", placeItems:"center"
