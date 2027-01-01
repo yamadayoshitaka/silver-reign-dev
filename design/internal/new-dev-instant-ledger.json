@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 6,
+  "completedChildren": 7,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -3134,8 +3134,29 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "4d614da427315a3f0fde725eb7c40bfc3f261290",
+          "changedFiles": [
+            "design/dev2-world-runtime-profile.json",
+            "tests/dev2-world-runtime.test.mjs",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53119742433,
+          "ciCommit": "dfef1bd0f30baf681ade40373b4654d3428940e3",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/dev2-world-runtime-profile.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Pinned source environment master hash, backgrounds and cloud event checked; stars and instanced clouds explicitly marked runtime adapters, not claimed as source GLB. CI core and Android successful."
+        }
+      ],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
       ]
