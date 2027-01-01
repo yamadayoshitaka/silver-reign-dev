@@ -449,3 +449,11 @@ test('seabed contact clears stale downward momentum without suppressing ascent',
  assert.equal(stepDive({...args,y:-9.85,velocity:-2}).velocity,0);
  assert.equal(stepDive({...args,y:-9.85,velocity:1}).velocity,1);
 });
+
+test('paused underwater simulation preserves positive momentum and clamps seabed',()=>{
+ const args={terrainY:-10,waterY:0,neckHeightM:1.6,diving:true,swimming:true,dt:0};
+ const paused=stepDive({...args,y:-5,velocity:2});
+ assert.equal(paused.y,-5);assert.equal(paused.velocity,2);
+ const floor=stepDive({...args,y:-20,velocity:-3});
+ assert.equal(floor.y,-9.85);assert.equal(floor.velocity,0);
+});
