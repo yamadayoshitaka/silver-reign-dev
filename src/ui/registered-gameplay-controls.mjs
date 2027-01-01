@@ -41,7 +41,7 @@ export function mountRegisteredGameplayControls({container,canvas,master,handler
    continue;
   }
   const el=document.createElement(c.type==='select'?'select':'button');el.dataset.uiMasterId=c.id;el.setAttribute('aria-label',c.label);
-  Object.assign(el.style,{position:'absolute',right:c.rightPercent+'%',[c.anchor==='top-right'?'top':'bottom']:(c.topPercent??c.bottomPercent)+'%',width:`min(${c.widthPx}px,45%)`,height:c.heightPx+'px',pointerEvents:'auto',touchAction:'none',color:'white',background:'#172533cc',border:'1px solid #c7cfdd',borderRadius:'8px'});
+  Object.assign(el.style,{position:'absolute',right:c.rightPercent+'%',[c.anchor==='top-right'?'top':'bottom']:`clamp(env(safe-area-inset-${c.anchor==='top-right'?'top':'bottom'}, 0px), ${c.topPercent??c.bottomPercent}%, calc(100% - ${c.heightPx}px - env(safe-area-inset-${c.anchor==='top-right'?'bottom':'top'}, 0px)))`,width:`min(${c.widthPx}px,45%)`,height:c.heightPx+'px',pointerEvents:'auto',touchAction:'none',color:'white',background:'#172533cc',border:'1px solid #c7cfdd',borderRadius:'8px'});
   if(c.type==='select'){
    for(const option of c.options){const o=document.createElement('option');o.value=option.value;o.textContent=option.label;el.append(o)}
    let value=profile.defaultSpeed;try{const saved=storage?.getItem(profile.storageKey);if(c.options.some(o=>o.value===saved))value=saved}catch{}
