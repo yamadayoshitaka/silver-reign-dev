@@ -194,3 +194,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### CI regression correction for shared draft journal
 - Fixed exported JSON trailing literal backslash-n causing JSON.parse failure; retained existing import semantics for compatibility and preserved the unapplied operation journal across local snapshot imports. Core run 53127521984 diagnosed both failures.
+
+### INF-03 shared export UI integration tests
+- Regression checks verify that optional shared operation exports remain explicitly unapplied, and local-only stores expose no shared-write affordance. No remote mutation is claimed.

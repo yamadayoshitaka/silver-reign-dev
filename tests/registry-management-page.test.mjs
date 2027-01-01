@@ -23,3 +23,17 @@ test("registry import requires explicit approval and retains prior snapshot",asy
  await importButton.handler();assert.equal(imported,0);assert.equal(state.records[0].id,"OLD");
  approval.checked=true;await importButton.handler();assert.equal(imported,1);assert.equal(state.records[0].id,"NEW");assert.match(backup.value,/OLD/);assert.equal(approval.checked,false);
 });
+
+test("shared operation export UI explicitly marks the draft as unapplied",async()=>{
+ const store={async read(){return {records:[]}},async apply(){},async exportSharedOperations(){return JSON.stringify({applied:false,operations:[{type:"create"}]})}};
+ const page=await mountRegistryManagementPage({document:doc,container:{appendChild(){}},schema:{properties:{id:{type:"string"}}},store});
+ const shared=page.element.children[1];
+ assert.match(shared.children[0].textContent,/未適用/);
+ await shared.children[0].handler();
+ assert.match(shared.children[1].value,/"applied":false/);
+ assert.match(page.status.textContent,/未実施/);
+});
+test("local-only registry does not show shared-write affordance",async()=>{
+ const page=await mountRegistryManagementPage({document:doc,container:{appendChild(){}},schema:{properties:{id:{type:"string"}}},store:{async read(){return {records:[]}},async apply(){}}});
+ assert.equal(page.element.children.length,4);
+});

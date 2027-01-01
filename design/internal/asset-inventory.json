@@ -514,14 +514,14 @@
     },
     {
       "path": "tests/registry-management-page.test.mjs",
-      "blobSha": "3843ccf166c983ef1b2b5779d924e1761e8b8eb9",
+      "blobSha": "de2786ec34822083e086a1ee8f5bc14ca6d73c57",
       "exists": true,
       "kind": "code",
       "references": [
         "src/ui/registry-management-page.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2416
+      "contentLength": 3374
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "c91d2148d9a76386c334967aacd108995fc52445",
-      "contentLength": 29984,
+      "blobSha": "5aff60200dc0354172c2eb7aa8b76e480ac277c4",
+      "contentLength": 30214,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -5597,8 +5597,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registry-management-page.test.mjs",
       "exists": true,
-      "blobSha": "3843ccf166c983ef1b2b5779d924e1761e8b8eb9",
-      "version": 1,
+      "blobSha": "de2786ec34822083e086a1ee8f5bc14ca6d73c57",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-045",
@@ -5619,9 +5619,17 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2416
+        "contentLength": 3374
       },
-      "changeHistory": [],
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "3843ccf166c983ef1b2b5779d924e1761e8b8eb9",
+          "blobSha": "de2786ec34822083e086a1ee8f5bc14ca6d73c57",
+          "note": "Shared draft UI integration regression"
+        }
+      ],
       "ciEvidence": {
         "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
         "runId": 53034704524,
@@ -16030,7 +16038,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 51,
+      "version": 52,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16392,11 +16400,18 @@
           "previousBlobSha": "b8530b74b721297bca11fff5906192d24debb1cd",
           "blobSha": "c91d2148d9a76386c334967aacd108995fc52445",
           "note": "Fix shared draft JSON and snapshot import regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "c91d2148d9a76386c334967aacd108995fc52445",
+          "blobSha": "5aff60200dc0354172c2eb7aa8b76e480ac277c4",
+          "note": "Shared draft UI integration regression"
         }
       ],
-      "blobSha": "c91d2148d9a76386c334967aacd108995fc52445",
+      "blobSha": "5aff60200dc0354172c2eb7aa8b76e480ac277c4",
       "contentMetadata": {
-        "contentLength": 29984
+        "contentLength": 30214
       }
     },
     {
