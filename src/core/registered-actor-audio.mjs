@@ -4,7 +4,7 @@ const local=p=>typeof p==='string'&&/^assets\/migration\/dev2-character-audio\/(
 const validVolume=v=>finite(v)&&v>=0&&v<=1;
 export function buildRegisteredActorAudio({master,sourceManifest,sourceBindings}){
  if(master?.status!=='test-only'||master.formalPlacementAllowed!==false||sourceManifest?.formalPlacementAllowed!==false||
- !validVolume(master.policy.effectVolume)||!validVolume(master.policy.bgmVolume)||!Number.isInteger(master.policy.maxVoices)||master.policy.maxVoices<1||master.policy.maxVoices>24)throw Error('Invalid test audio master');
+ !validVolume(master?.policy?.effectVolume)||!validVolume(master?.policy?.bgmVolume)||!Number.isInteger(master?.policy?.maxVoices)||master.policy.maxVoices<1||master.policy.maxVoices>24)throw Error('Invalid test audio master');
  const effects=new Map(),tracks=new Map(),bindings=new Map();
  for(const a of master.effects??[]){
   if(!a.id||effects.has(a.id)||!local(a.path)||!a.status?.startsWith('test-only-byte-and-decode-verified')||
@@ -17,9 +17,9 @@ export function buildRegisteredActorAudio({master,sourceManifest,sourceBindings}
     !t.licenseVerifiedInSourceRegistry||!t.redistributionAllowedInSourceRegistry||!t.verification?.gitBlobMatches||!t.verification?.ffmpegFullDecode)throw Error('Invalid migrated BGM');
   tracks.set(t.proposedNewId,{id:t.proposedNewId,path:t.localPath,sourceBlobSha:t.sourceBlobSha,title:t.title,source:t});
  }
- const root=sourceBindings.continent;
+ const root=sourceBindings?.continent;
  if(root?.kind!=='continent'||!root.instanceId||root.parentInstanceId||!tracks.has(root.bgmId)||
-   sourceManifest.continentBgm.proposedNewContinentId!==root.instanceId||sourceManifest.continentBgm.proposedNewBgmId!==root.bgmId)throw Error('Invalid continent BGM binding');
+   sourceManifest?.continentBgm?.proposedNewContinentId!==root.instanceId||sourceManifest?.continentBgm?.proposedNewBgmId!==root.bgmId)throw Error('Invalid continent BGM binding');
  const stages=new Map();
  for(const s of sourceBindings.stages??[]){
   if(s.kind!=='stage'||!s.instanceId||s.instanceId===root.instanceId||s.parentInstanceId!==root.instanceId||stages.has(s.instanceId)||!tracks.has(s.bgmId)||
