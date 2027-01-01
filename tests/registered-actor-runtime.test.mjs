@@ -288,3 +288,42 @@ test('swim/tread/dive select exact registered motion IDs while preserving water 
  assert.equal(missing.clipName,null);
  assert.equal(noFallback.played.some(([clip])=>clip==='idle'),false);
 });
+
+test('down/recover pose support is active only in grounded registered action states',async()=>{
+ const terrain=field((x,z)=>x*.1+z*.08);
+ const {actor}=create({collider:terrain,spawn:{x:2,z:4,footY:160}});
+ let down=false,recover=false,air=false;
+ for(let i=0;i<100;i++){
+  const s=await frame(actor);
+  if(!s.grounded){air=true;assert.equal(s.groundPoseSupportActive,false)}
+  if(s.clipName==='down'||s.clipName==='recover'){
+   assert.equal(s.groundPoseSupportActive,true);
+   const ground=(await import('../src/core/terrain-locomotion.mjs')).terrainSupport(terrain,s.x,s.z,p);
+   assert.ok(s.footY>=ground.footY-1e-8);
+   down||=s.clipName==='down';recover||=s.clipName==='recover';
+  }
+  if(recover&&s.clipName==='idle'){assert.equal(s.groundPoseSupportActive,false);break}
+ }
+ assert.ok(air&&down&&recover);
+});
+
+test('dynamic measured face sensor and dive input control actual submerged transition',async()=>{
+ let faceHeight=1.6;
+ const {actor}=create({collider:field(-6),spawn:{x:2,z:4,footY:-.5},waterAt:()=>0,faceOffsetM:()=>faceHeight});
+ let s=await frame(actor);
+ assert.equal(s.measuredFaceOffsetM,1.6);
+ assert.equal(s.swimming,true);
+ assert.equal(s.submerged,false);
+ faceHeight=.2;
+ s=await frame(actor,{dive:true});
+ assert.equal(s.measuredFaceOffsetM,.2);
+ assert.equal(s.diving,true);
+ assert.equal(s.clipName,'dive');
+ assert.equal(s.submerged,true);
+ faceHeight=1.6;
+ let surfaced=false;
+ for(let i=0;i<60;i++){s=await frame(actor,{dive:false});if(!s.submerged){surfaced=true;break}}
+ assert.ok(surfaced);
+ assert.equal(s.measuredFaceOffsetM,1.6);
+ assert.equal(s.air,30);
+});
