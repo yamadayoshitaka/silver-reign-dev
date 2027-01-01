@@ -239,3 +239,8 @@ test('user gesture playback success and pinned source effect references survive 
 test('missing source manifest fails closed without an unhandled TypeError',()=>{
  assert.throws(()=>buildRegisteredActorAudio({master,sourceManifest:null,sourceBindings}),/Invalid test audio master/);
 });
+
+test('missing policy and source bindings are rejected by catalog validation',()=>{
+ assert.throws(()=>buildRegisteredActorAudio({master:{...master,policy:null},sourceManifest,sourceBindings}),/Invalid test audio master/);
+ assert.throws(()=>buildRegisteredActorAudio({master,sourceManifest,sourceBindings:null}),/Invalid continent BGM binding/);
+});
