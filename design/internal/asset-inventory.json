@@ -102,12 +102,12 @@
     },
     {
       "path": "src/core/inventory-integrity.mjs",
-      "blobSha": "f6eb30ffee88b987dea01d9ec0ea204225687105",
+      "blobSha": "c10d99d7ca2a66ccb0e944a53686b7342e485401",
       "exists": true,
       "kind": "code",
       "references": [],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 6223
+      "contentLength": 6918
     },
     {
       "path": "schemas/internal-asset-inventory.schema.json",
@@ -165,14 +165,14 @@
     },
     {
       "path": "tests/inventory-integrity.test.mjs",
-      "blobSha": "9b567f11776eca51c21e8d5e1ffa595c1b785911",
+      "blobSha": "94fa319f91f7391e3efc0d4f561723acc950c7f5",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/inventory-integrity.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 6386
+      "contentLength": 7571
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "5dc19e51adf22f46674dc80064be3dc4c3f373a1",
-      "contentLength": 17600,
+      "blobSha": "12226ebae5d2e220b2285fd36e5b730d87bc3b66",
+      "contentLength": 18141,
       "verifiedBy": "exact Git blob hash"
     },
     {
@@ -3747,8 +3747,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/inventory-integrity.mjs",
       "exists": true,
-      "blobSha": "f6eb30ffee88b987dea01d9ec0ea204225687105",
-      "version": 6,
+      "blobSha": "c10d99d7ca2a66ccb0e944a53686b7342e485401",
+      "version": 7,
       "dependencies": [],
       "dependents": [
         {
@@ -3765,7 +3765,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 6223
+        "contentLength": 6918
       },
       "changeHistory": [
         {
@@ -3802,6 +3802,13 @@
           "previousBlobSha": "99245f8368862c2a1c29ad7afe21a08a5f8d8f21",
           "blobSha": "f6eb30ffee88b987dea01d9ec0ea204225687105",
           "note": "Selective impact and mutation preview; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "f6eb30ffee88b987dea01d9ec0ea204225687105",
+          "blobSha": "c10d99d7ca2a66ccb0e944a53686b7342e485401",
+          "note": "Atomic in-memory mutation batches; CI pending"
         }
       ],
       "ciEvidence": {
@@ -4023,8 +4030,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/inventory-integrity.test.mjs",
       "exists": true,
-      "blobSha": "9b567f11776eca51c21e8d5e1ffa595c1b785911",
-      "version": 7,
+      "blobSha": "94fa319f91f7391e3efc0d4f561723acc950c7f5",
+      "version": 8,
       "dependencies": [
         {
           "targetId": "FILE-011",
@@ -4042,7 +4049,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 6386
+        "contentLength": 7571
       },
       "changeHistory": [
         {
@@ -4086,6 +4093,13 @@
           "previousBlobSha": "25f1d299e1b8222e0920c718e3a4b75833343d51",
           "blobSha": "9b567f11776eca51c21e8d5e1ffa595c1b785911",
           "note": "Selective impact and mutation preview; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "9b567f11776eca51c21e8d5e1ffa595c1b785911",
+          "blobSha": "94fa319f91f7391e3efc0d4f561723acc950c7f5",
+          "note": "Atomic in-memory mutation batches; CI pending"
         }
       ],
       "ciEvidence": {
@@ -15805,7 +15819,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 17,
+      "version": 18,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15929,11 +15943,18 @@
           "previousBlobSha": "5a4a0e374f512e557e34ccf9490c71409c197a7a",
           "blobSha": "5dc19e51adf22f46674dc80064be3dc4c3f373a1",
           "note": "Selective impact and mutation preview; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "5dc19e51adf22f46674dc80064be3dc4c3f373a1",
+          "blobSha": "12226ebae5d2e220b2285fd36e5b730d87bc3b66",
+          "note": "Atomic in-memory mutation batches; CI pending"
         }
       ],
-      "blobSha": "5dc19e51adf22f46674dc80064be3dc4c3f373a1",
+      "blobSha": "12226ebae5d2e220b2285fd36e5b730d87bc3b66",
       "contentMetadata": {
-        "contentLength": 17600
+        "contentLength": 18141
       }
     },
     {
