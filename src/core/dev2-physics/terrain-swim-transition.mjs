@@ -12,7 +12,7 @@ export function shouldEnterSwimming({waterY,terrainY,avatarY,neckHeightM,hasAvat
  if(avatarY===null||avatarY===undefined)return true; // initial spawn in deep water
  // Hysteresis: the swimming target is slightly ABOVE the entry threshold.
  // Preserve swimming until the seabed becomes too shallow, without toggling.
- if(wasSwimming&&avatarY<=waterY)return true;
+ if(wasSwimming&&avatarY<=waterY+0.05)return true;
  // Avatar root is at the feet; immersion begins once the neck reaches water.
  return avatarY+neckHeightM<=waterY+0.05;
 }
