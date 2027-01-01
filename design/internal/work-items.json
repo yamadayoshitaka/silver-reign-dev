@@ -405,8 +405,23 @@
         "id": "SCR-D06",
         "phase": "design",
         "title": "入力検証・エラー・確認操作仕様",
-        "status": "not-started",
-        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする"
+        "status": "completed",
+        "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする",
+        "evidence": {
+          "designPath": "design/function-spec-catalog.json",
+          "screens": 28,
+          "validationRules": 112,
+          "confirmationActions": [
+            "delete",
+            "publish",
+            "unsaved-navigation"
+          ],
+          "implementationStatus": "design-only",
+          "verifiedCommit": "6f9a8ac46087494387a9c5ac17e14cade195f373",
+          "coreCiRunId": 53084338473,
+          "androidCiRunId": 53084338530,
+          "ciConclusion": "success"
+        }
       },
       {
         "id": "SCR-D07",
