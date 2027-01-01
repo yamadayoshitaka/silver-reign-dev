@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-06-UI-MANAGEMENT-STUDIO",
+  "approval": "approved-with-amendment",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "left": "UI elements tree",
+    "right": "game screen visual preview",
+    "editor": [
+      "position x/y",
+      "size",
+      "style",
+      "eventId",
+      "programId",
+      "state assets",
+      "gesture",
+      "animation",
+      "audioId",
+      "conditions"
+    ]
+  },
+  "stateAssets": [
+    "normal",
+    "pressed",
+    "disabled",
+    "selected"
+  ],
+  "gestures": [
+    "tap",
+    "long-press",
+    "double-tap",
+    "repeat"
+  ],
+  "rules": [
+    "UI IDs immutable and stable",
+    "UI images referenced via registered asset IDs",
+    "event IDs resolve to program IDs; fail closed when unresolved",
+    "state transitions, animations and sound data driven",
+    "delete reference guards and versioning",
+    "runtime preview and persistence not implemented"
+  ],
+  "example": {
+    "ui": "attack-button",
+    "normal": "silver image",
+    "pressed": "gold image",
+    "event": "attack",
+    "audio": "attack sfx"
+  }
+}
