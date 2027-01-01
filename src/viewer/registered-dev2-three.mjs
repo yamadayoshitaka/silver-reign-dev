@@ -255,6 +255,15 @@ export function compareRegisteredRenderMetrics(before,after){
   before.cameraKey!==after.cameraKey||before.qualitySignature!==after.qualitySignature||
   before.phase!==after.phase||before.detailRegionSerial!==after.detailRegionSerial)
   throw Error('Registered render comparison requires identical scene, camera and quality');
+ const resourceKeys=['geometryBytes','instanceBytes','textureBaseBytes','textureEstimatedMipBytes','estimatedTotalBytes','unknownTextureCount'];
+ const hasResources=before.resources!==undefined||after.resources!==undefined;
+ if(hasResources&&(!before.resources||!after.resources||
+   !resourceKeys.every(k=>Number.isSafeInteger(before.resources[k])&&before.resources[k]>=0&&
+     Number.isSafeInteger(after.resources[k])&&after.resources[k]>=0)||
+   before.resources.estimatedTotalBytes!==before.resources.geometryBytes+before.resources.instanceBytes+before.resources.textureEstimatedMipBytes||
+   after.resources.estimatedTotalBytes!==after.resources.geometryBytes+after.resources.instanceBytes+after.resources.textureEstimatedMipBytes))
+  throw Error('Registered render comparison requires matching valid resource measurements');
  const delta=Object.fromEntries(['drawCalls','triangles','frameTimeMs','geometryCount','textureCount'].map(k=>[k,after[k]-before[k]]));
- return {revisionId:after.revisionId,cameraKey:after.cameraKey,qualitySignature:after.qualitySignature,phase:after.phase,detailRegionSerial:after.detailRegionSerial,before,after,delta,measured:true,qualityVerifiedExternally:false};
+ const resourceDelta=hasResources?Object.fromEntries(resourceKeys.map(k=>[k,after.resources[k]-before.resources[k]])):null;
+ return {revisionId:after.revisionId,cameraKey:after.cameraKey,qualitySignature:after.qualitySignature,phase:after.phase,detailRegionSerial:after.detailRegionSerial,before,after,delta,resourceDelta,measured:true,qualityVerifiedExternally:false};
 }
