@@ -1,5 +1,5 @@
 // Transactional registry mutations: validate all steps, then atomically replace the inventory file.
-import {readFile,writeFile,rename,unlink} from 'node:fs/promises';
+import {readFile,writeFile,rename,unlink,mkdir,rmdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {mutateInventoryBatch,validateInventory} from '../src/core/inventory-integrity.mjs';
 const root=resolve(import.meta.dirname,'..');
@@ -14,9 +14,14 @@ if(process.env.INVENTORY_MUTATION_DRY_RUN!=='0'){
  console.log(JSON.stringify({dryRun:true,changes},null,2));
 }else{
  const tmp=registry+'.tmp-'+process.pid;
+ const lock=registry+'.lock';
+ await mkdir(lock);
  try{
+  const latest=await readFile(registry,'utf8');
+  if(latest!==JSON.stringify(before,null,2)+'\n' && JSON.stringify(JSON.parse(latest))!==JSON.stringify(before))throw Error('INVENTORY_REVISION_CONFLICT: inventory changed during preparation');
   await writeFile(tmp,JSON.stringify(inventory,null,2)+'\n',{flag:'wx'});
   await rename(tmp,registry);
  }catch(e){await unlink(tmp).catch(()=>{});throw e}
+ finally{await rmdir(lock)}
  console.log(JSON.stringify({saved:true,changes},null,2));
 }
