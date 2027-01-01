@@ -108,3 +108,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-08 completed (verified)
 - Commit `df0a24747373eef66a71f1cec985a8f7f65b251b`: core CI `53122110961` success and Android CI `53122110976` success, including persistence regression coverage. Exclusive cooperative local writers, dry-run, SHA256 revision check, atomic rename and failed-operation rollback meet the INF-08 local write-coordination acceptance. Cross-repository distributed transaction is out of scope. Infrastructure completed 2/10; INF-03/04/05/06/07/09/10 remain independently gated.
+
+### INF-02 canonical registry identifiers
+- The shared inventory validator rejects malformed asset IDs (canonical alphanumeric tokens separated by `-` or `_`) and noncanonical relative paths (empty segments, `.`/`..`, absolute paths, backslashes, NUL). Added regression tests. CI and compatibility with the complete existing asset inventory must pass before INF-02 completion.
