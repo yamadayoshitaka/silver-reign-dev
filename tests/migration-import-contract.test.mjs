@@ -21,7 +21,8 @@ test('delta plan skips identical source and content, retains removed references 
  const other={...entry,localPath:'assets/migration/dev2-character-audio/old.glb'};
  assert.deepEqual(planMigrationDelta([entry],[entry],contract).map(x=>x.action),['skip']);
  assert.equal(planMigrationDelta([{...entry,localSha256:'d'.repeat(64)}],[entry],contract)[0].action,'review');
- assert.equal(planMigrationDelta([entry],[entry,other],contract).find(x=>x.localPath===other.localPath).action,'retain');
+ assert.equal(planMigrationDelta([entry],[entry,other],contract).find(x=>x.localPath===other.localPath).action,'delete-candidate');
+ assert.equal(planMigrationDelta([entry],[entry,other],contract,{referencedPaths:[other.localPath]}).find(x=>x.localPath===other.localPath).action,'blocked-delete');
  assert.throws(()=>planMigrationDelta([entry,entry],[],contract),/Duplicate source/);
  assert.throws(()=>planMigrationDelta([],[entry,entry],contract),/Duplicate local/);
 });
