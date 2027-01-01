@@ -163,6 +163,20 @@
     "sourceManifestPath": "data/migration/dev2-character-audio/source-manifest.json",
     "sourceBindingsPath": "data/migration/dev2-character-audio/source/instance-audio-bindings.json",
     "stageAssociation": "Explicit registered stage IDs only; unassigned sectors inherit continent.",
-    "dayNight": "No source-specific day/night track override; preserve source BGM across day/night."
+    "dayNight": "No source-specific day/night track override; preserve source BGM across day/night.",
+    "sourceAudit": {
+      "pinnedSourceCommit": "8b5e61d4a1d666e6760ead6352ba95ca0b3680f3",
+      "bindingSourceBlobSha": "60692795b01a58fa507aee7b23c04e7bb5c39a43",
+      "continentInstanceId": "ERINDOR_CONTINENT",
+      "continentTrackId": "BGM_FIELD",
+      "explicitStageIds": [
+        "ERINDOR_FIELD",
+        "ERINDOR_COAST",
+        "ERINDOR_SNOW"
+      ],
+      "unassignedStagePolicy": "No inferred mapping; continent fallback only for null stage ID",
+      "formalPlacementAllowed": false,
+      "sourceStatus": "provisional; physical playback and independent license review pending"
+    }
   }
 }
