@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "documentId": "EX-SCREEN-INTEGRATION-30",
   "baseline": "d013aace4b2bcf80a694b7d4b4d94803f3098944",
-  "status": "integration-draft-blocked",
+  "status": "integrated-design-contract",
   "screenCount": 30,
   "approvalSourcePolicy": "Original approved specs unchanged; retain old IDs and route records for traceability. Proposed role mappings are not approval of any visual or behavior changes.",
   "screens": [
@@ -584,7 +584,8 @@
       "id": "DEC-MOCK30-NAV",
       "reason": "Approved menu specifies eight canonical cards; no approved visible navigation to every new studio.",
       "proposed": "Preserve all eight cards and use a common management-tools launcher that does not count as a screen.",
-      "status": "awaiting-user"
+      "status": "user-approved-continuation",
+      "evidence": "ユーザーが既存8カード維持＋共通管理ツール導線の確認後に「では続きを」と指示。"
     },
     {
       "id": "DEC-MOCK30-MERGE",

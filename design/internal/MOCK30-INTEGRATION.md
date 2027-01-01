@@ -1,9 +1,8 @@
-# 30-screen integration (design checkpoint)
+# 30-screen integrated mock design
 
-Baseline: d013aace4b2bcf80a694b7d4b4d94803f3098944
-
-- Exact 30 approval sources: six inline approvedVisualSpec entries, 22 approved files, and two approved proposal files. The original source documents were not edited.
-- `design/screen-integration-30.json` is the candidate roster and complete legacy crosswalk; `design/navigation-30.json` and `design/internal/screen-master-30.json` are candidate navigation and internal controls. Old 28-screen files are retained for historical trace and compatibility; their new pointer explicitly identifies the candidate 30 source.
-- `design/internal/stage-map-contract-30.json` and `schemas/mock30-map-data.schema.json` define test-only master/placement ownership, shared canonical 2D pipeline and reference/deletion guards. Stage nesting remains undecided and is not implemented.
-- Gate is blocked: eight approved menu cards must remain; extra navigation requires user decision; consolidation of detail/edit into screen states approved by user. Program candidates, draft controls and proposed routes are not evidence of working software. No runtime, Pages, production or mannequin changes.
-- Run `node --test tests/mock30-design-integration.test.mjs` to check inventory, ID references, dependency acyclicity, and whether the gate correctly blocks unresolved design. A passing checkpoint test is NOT a passing implementation gate.
+- Approved sources: 30; prior 28-screen IDs retained as aliases/states. User approved the old detail/edit screen integration, then instructed continuation after the eight-card plus management-tools launcher proposal.
+- Canonical new design: screen-integration-30.json; navigation-30.json; internal/screen-master-30.json; internal/mock30-component-master.json; schemas/mock30-registry.schema.json; internal/stage-map-contract-30.json.
+- 394 controls including schema fields, 394 events, 451 design functions, 16 planned program contracts. Legacy 87 external and 77 internal contracts semantically mapped, not actual implementations. All storage test-only; existing 28 definitions remain for compatibility, not new mock rendering.
+- Continental and stage 2D editors and instance management share one canonical scope/revision placement store. Stage master vs stage instance and building rooms vs interior object instance remain separate. Nested stages not enabled.
+- 3D, motion, audio, generation, optimization, job and release operations are labeled simulated; release is disabled. No production publication or actual engine changes.
+- Design gate requires passing local and same-commit CI before mock code. Current mock gate remains closed until evidence is confirmed.

@@ -409,7 +409,7 @@
   "approval": "pending",
   "managementUiImplementation": "removed-awaiting-redesign",
   "approved30Integration": {
-    "status": "draft-blocked",
+    "status": "integrated-design-contract-pending-ci",
     "screenCount": 30,
     "approvedSourceCount": 30,
     "screenRoster": "design/screen-integration-30.json",
@@ -418,6 +418,8 @@
     "stageContract": "design/internal/stage-map-contract-30.json",
     "schema": "schemas/mock30-map-data.schema.json",
     "gate": "design/mock30-gate.json",
-    "legacyPolicy": "Original 28-screen definitions retained (do not consume as current 30-screen implementation source). Candidate 30 design becomes executable only after user decisions and validation."
+    "legacyPolicy": "Original 28-screen definitions retained for compatibility/history; new mock must consume 30-screen roster, navigation and component master only.",
+    "componentMaster": "design/internal/mock30-component-master.json",
+    "recordSchema": "schemas/mock30-registry.schema.json"
   }
 }

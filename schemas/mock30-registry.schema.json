@@ -1,0 +1,2006 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:silver-reign:mock30:registry",
+  "type": "object",
+  "properties": {
+    "world": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/world"
+      }
+    },
+    "world-placement": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/world-placement"
+      }
+    },
+    "continent": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/continent"
+      }
+    },
+    "object": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/object"
+      }
+    },
+    "building": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/building"
+      }
+    },
+    "audio": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/audio"
+      }
+    },
+    "generation": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/generation"
+      }
+    },
+    "ui": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ui"
+      }
+    },
+    "event": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "character": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/character"
+      }
+    },
+    "action": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/action"
+      }
+    },
+    "motion": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/motion"
+      }
+    },
+    "material": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/material"
+      }
+    },
+    "asset": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "test": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/test"
+      }
+    },
+    "master": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/master"
+      }
+    },
+    "optimization": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/optimization"
+      }
+    },
+    "environment": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/environment"
+      }
+    },
+    "settings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/settings"
+      }
+    },
+    "dependency": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dependency"
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/history"
+      }
+    },
+    "batch": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/batch"
+      }
+    },
+    "log": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/log"
+      }
+    },
+    "release": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/release"
+      }
+    },
+    "stage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stage"
+      }
+    },
+    "program": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/program"
+      }
+    },
+    "rig": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rig"
+      }
+    },
+    "collider": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/collider"
+      }
+    },
+    "floor": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/floor"
+      }
+    },
+    "room": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/room"
+      }
+    },
+    "entrance": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entrance"
+      }
+    },
+    "style": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/style"
+      }
+    },
+    "base": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/base"
+      }
+    },
+    "placement": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/placement"
+      }
+    },
+    "map-revision": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/map-revision"
+      }
+    },
+    "stage-placement": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stage-placement"
+      }
+    },
+    "interior-placement": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/interior-placement"
+      }
+    }
+  },
+  "$defs": {
+    "world": {
+      "type": "object",
+      "properties": {
+        "worldId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "usageType": {
+          "enum": [
+            "test"
+          ]
+        }
+      },
+      "required": [
+        "worldId",
+        "version",
+        "environment",
+        "name",
+        "usageType"
+      ],
+      "additionalProperties": false
+    },
+    "world-placement": {
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "worldId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "continentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "instanceId",
+        "version",
+        "environment",
+        "worldId",
+        "continentId",
+        "position",
+        "rotation",
+        "scale"
+      ],
+      "additionalProperties": false
+    },
+    "continent": {
+      "type": "object",
+      "properties": {
+        "continentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "continentId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "object": {
+      "type": "object",
+      "properties": {
+        "objectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "base",
+            "part",
+            "ASSY",
+            "patterns"
+          ]
+        },
+        "parentObjectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geometryRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "materialMasterId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "parts": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "actionIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "motionIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "audioIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "objectId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "building": {
+      "type": "object",
+      "properties": {
+        "buildingId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "shellGeometryRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "floorIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "roomIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "buildingId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "audioId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "BGM",
+            "SE",
+            "ambient"
+          ]
+        },
+        "assetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targetKind": {
+          "enum": [
+            "continent",
+            "stage",
+            "action",
+            "material",
+            "environment",
+            "room"
+          ]
+        },
+        "targetId": {
+          "type": "string"
+        },
+        "context": {
+          "type": "string"
+        },
+        "dayNight": {
+          "enum": [
+            "day",
+            "night",
+            "any"
+          ]
+        }
+      },
+      "required": [
+        "audioId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "generation": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "targetMasterId": {
+          "type": "string"
+        },
+        "quality": {
+          "type": "string"
+        },
+        "lod": {
+          "type": "boolean"
+        },
+        "targetMasterKind": {
+          "enum": [
+            "base",
+            "object",
+            "building",
+            "continent",
+            "stage",
+            "character",
+            "asset"
+          ]
+        }
+      },
+      "required": [
+        "jobId",
+        "version",
+        "environment"
+      ],
+      "additionalProperties": false
+    },
+    "ui": {
+      "type": "object",
+      "properties": {
+        "uiId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        },
+        "styleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "programId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalAssetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pressedAssetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disabledAssetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selectedAssetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gesture": {
+          "enum": [
+            "tap",
+            "long-press",
+            "double-tap",
+            "repeat"
+          ]
+        },
+        "animation": {
+          "type": "string"
+        },
+        "audioId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conditions": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "uiId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "trigger": {
+          "type": "string"
+        },
+        "programId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conditions": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "eventId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "character": {
+      "type": "object",
+      "properties": {
+        "characterId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "assetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rigId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "equipmentIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "actionIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "motionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audioId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "programId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "startConditions": {
+          "type": "string"
+        },
+        "endConditions": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "characterId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "movement",
+            "combat",
+            "physics",
+            "environment",
+            "interaction"
+          ]
+        },
+        "motionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audioId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "programId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "startConditions": {
+          "type": "string"
+        },
+        "endConditions": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "actionId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "motionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "character",
+            "animal",
+            "object",
+            "environment"
+          ]
+        },
+        "assetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rigId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0
+        },
+        "loop": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "motionId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "material": {
+      "type": "object",
+      "properties": {
+        "materialId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "wood",
+            "stone",
+            "metal",
+            "glass",
+            "cloth",
+            "rubber"
+          ]
+        },
+        "assetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mass": {
+          "type": "number",
+          "minimum": 0
+        },
+        "restitution": {
+          "type": "number",
+          "maximum": 1
+        },
+        "friction": {
+          "type": "number",
+          "maximum": 1
+        },
+        "breakable": {
+          "type": "boolean"
+        },
+        "colliderId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "destructionActionId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "materialId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "assetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "GLB",
+            "image",
+            "audio",
+            "motion"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "qualityStatus": {
+          "enum": [
+            "未検証",
+            "検証中",
+            "合格",
+            "不合格"
+          ]
+        }
+      },
+      "required": [
+        "assetId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "test": {
+      "type": "object",
+      "properties": {
+        "testId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "3D rendering",
+            "physics",
+            "game controls",
+            "data integrity",
+            "Android"
+          ]
+        },
+        "externalDesignId": {
+          "type": "string"
+        },
+        "functionId": {
+          "type": "string"
+        },
+        "programId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qualityStatus": {
+          "enum": [
+            "未検証",
+            "検証中",
+            "合格",
+            "不合格"
+          ]
+        }
+      },
+      "required": [
+        "testId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "master": {
+      "type": "object",
+      "properties": {
+        "masterId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "masterKind": {
+          "enum": [
+            "base",
+            "object",
+            "world",
+            "continent",
+            "stage",
+            "audio",
+            "action",
+            "ui",
+            "event",
+            "asset",
+            "motion",
+            "material",
+            "environment"
+          ]
+        },
+        "targetId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "masterId",
+        "version",
+        "environment"
+      ],
+      "additionalProperties": false
+    },
+    "optimization": {
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "targetMasterId": {
+          "type": "string"
+        },
+        "deviceProfile": {
+          "type": "string"
+        },
+        "polygonBudget": {
+          "type": "number",
+          "minimum": 0
+        },
+        "textureBudget": {
+          "type": "number",
+          "minimum": 0
+        },
+        "instancing": {
+          "type": "boolean"
+        },
+        "targetMasterKind": {
+          "enum": [
+            "base",
+            "object",
+            "building",
+            "continent",
+            "stage",
+            "character",
+            "asset"
+          ]
+        }
+      },
+      "required": [
+        "profileId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "environmentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "weather": {
+          "enum": [
+            "晴れ",
+            "曇り",
+            "雨",
+            "雪"
+          ]
+        },
+        "hour": {
+          "type": "number",
+          "maximum": 23
+        },
+        "season": {
+          "enum": [
+            "春",
+            "夏",
+            "秋",
+            "冬"
+          ]
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "environmentId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "settingsId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "movementSpeed": {
+          "enum": [
+            1,
+            0.3333333333333333
+          ]
+        },
+        "camera": {
+          "enum": [
+            "behind"
+          ]
+        },
+        "graphics": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "audioVolume": {
+          "type": "number",
+          "maximum": 1
+        },
+        "debug": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "settingsId",
+        "version",
+        "environment"
+      ],
+      "additionalProperties": false
+    },
+    "dependency": {
+      "type": "object",
+      "properties": {
+        "masterId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "masterKind": {
+          "enum": [
+            "base",
+            "object",
+            "world",
+            "continent",
+            "stage",
+            "audio",
+            "action",
+            "ui",
+            "event",
+            "asset",
+            "motion",
+            "material",
+            "environment"
+          ]
+        },
+        "targetId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "masterId",
+        "version",
+        "environment"
+      ],
+      "additionalProperties": false
+    },
+    "history": {
+      "type": "object",
+      "properties": {
+        "revisionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "number"
+        },
+        "environment": {
+          "const": "test"
+        },
+        "targetId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "revisionId",
+        "version",
+        "environment"
+      ],
+      "additionalProperties": false
+    },
+    "batch": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "3D generation",
+            "verification",
+            "optimization",
+            "audio and motion"
+          ]
+        },
+        "programId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trigger": {
+          "type": "string"
+        },
+        "dependencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "jobId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "log": {
+      "type": "object",
+      "properties": {
+        "logId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "level": {
+          "enum": [
+            "ERROR",
+            "WARN",
+            "INFO"
+          ]
+        },
+        "screenId": {
+          "type": "string"
+        },
+        "functionId": {
+          "type": "string"
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "programId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "logId",
+        "version",
+        "environment"
+      ],
+      "additionalProperties": false
+    },
+    "release": {
+      "type": "object",
+      "properties": {
+        "releaseId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "channel": {
+          "enum": [
+            "development",
+            "test",
+            "production"
+          ]
+        },
+        "targetCommit": {
+          "type": "string"
+        },
+        "qualityStatus": {
+          "enum": [
+            "未検証",
+            "検証中",
+            "合格",
+            "不合格"
+          ]
+        }
+      },
+      "required": [
+        "releaseId",
+        "version",
+        "environment"
+      ],
+      "additionalProperties": false
+    },
+    "stage": {
+      "type": "object",
+      "properties": {
+        "stageId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        },
+        "continentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bgmAudioId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environmentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "eventIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "entranceIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "stageId",
+        "version",
+        "environment",
+        "name",
+        "continentId"
+      ],
+      "additionalProperties": false
+    },
+    "program": {
+      "type": "object",
+      "properties": {
+        "programId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "programId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "rig": {
+      "type": "object",
+      "properties": {
+        "rigId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rigId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "collider": {
+      "type": "object",
+      "properties": {
+        "colliderId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "colliderId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "floor": {
+      "type": "object",
+      "properties": {
+        "floorId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "buildingId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "floorId",
+        "version",
+        "environment",
+        "buildingId",
+        "level"
+      ],
+      "additionalProperties": false
+    },
+    "room": {
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "floorId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "geometry": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "connections": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "roomId",
+        "version",
+        "environment",
+        "floorId",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "entrance": {
+      "type": "object",
+      "properties": {
+        "entranceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "stageId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "entranceId",
+        "version",
+        "environment",
+        "stageId",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "styleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "styleId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "base": {
+      "type": "object",
+      "properties": {
+        "baseId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "baseId",
+        "version",
+        "environment",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "placement": {
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "scopeKind": {
+          "enum": [
+            "continent",
+            "stage"
+          ]
+        },
+        "scopeId": {
+          "type": "string"
+        },
+        "layer": {
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "masterId": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "masterKind": {
+          "enum": [
+            "base",
+            "object"
+          ]
+        },
+        "conditions": {
+          "type": "string"
+        },
+        "stageId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "instanceId",
+        "version",
+        "environment",
+        "scopeKind",
+        "scopeId",
+        "layer",
+        "masterKind",
+        "masterId",
+        "position",
+        "rotation",
+        "scale"
+      ],
+      "additionalProperties": false
+    },
+    "map-revision": {
+      "type": "object",
+      "properties": {
+        "revisionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "scopeKind": {
+          "enum": [
+            "continent",
+            "stage"
+          ]
+        },
+        "scopeId": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "draft",
+            "saved",
+            "generation-pending",
+            "generation-failed",
+            "generated"
+          ]
+        }
+      },
+      "required": [
+        "revisionId",
+        "version",
+        "environment",
+        "scopeKind",
+        "scopeId",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "stage-placement": {
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "continentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stageId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "instanceId",
+        "version",
+        "environment",
+        "continentId",
+        "stageId",
+        "position",
+        "rotation",
+        "scale"
+      ],
+      "additionalProperties": false
+    },
+    "interior-placement": {
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environment": {
+          "const": "test"
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "instanceId",
+        "version",
+        "environment",
+        "roomId",
+        "objectId",
+        "position",
+        "rotation",
+        "scale"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

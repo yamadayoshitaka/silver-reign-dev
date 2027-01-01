@@ -777,7 +777,7 @@
     }
   },
   "approved30Integration": {
-    "status": "draft-blocked",
+    "status": "integrated-design-contract-pending-ci",
     "screenCount": 30,
     "approvedSourceCount": 30,
     "screenRoster": "design/screen-integration-30.json",
@@ -786,50 +786,52 @@
     "stageContract": "design/internal/stage-map-contract-30.json",
     "schema": "schemas/mock30-map-data.schema.json",
     "gate": "design/mock30-gate.json",
-    "legacyPolicy": "Original 28-screen definitions retained (do not consume as current 30-screen implementation source). Candidate 30 design becomes executable only after user decisions and validation."
+    "legacyPolicy": "Original 28-screen definitions retained for compatibility/history; new mock must consume 30-screen roster, navigation and component master only.",
+    "componentMaster": "design/internal/mock30-component-master.json",
+    "recordSchema": "schemas/mock30-registry.schema.json"
   },
   "mock30Workstream": {
-    "status": "blocked",
+    "status": "design-contract-awaiting-CI",
     "items": [
       {
         "id": "M30-01",
         "task": "approved-source-inventory",
-        "status": "prepared-verified"
+        "status": "design-local-verified-ci-pending"
       },
       {
         "id": "M30-02",
         "task": "legacy-crosswalk",
-        "status": "prepared-verified"
+        "status": "design-local-verified-ci-pending"
       },
       {
         "id": "M30-03",
         "task": "navigation-design",
-        "status": "draft"
+        "status": "design-local-verified-ci-pending"
       },
       {
         "id": "M30-04",
         "task": "internal-master",
-        "status": "draft"
+        "status": "design-local-verified-ci-pending"
       },
       {
         "id": "M30-05",
         "task": "stage-map-contract",
-        "status": "draft"
+        "status": "design-local-verified-ci-pending"
       },
       {
         "id": "M30-06",
         "task": "component-schema",
-        "status": "not-started"
+        "status": "design-local-verified-ci-pending"
       },
       {
         "id": "M30-07",
         "task": "function-reconciliation",
-        "status": "not-started"
+        "status": "design-local-verified-ci-pending"
       },
       {
         "id": "M30-08",
         "task": "design-gate",
-        "status": "not-started"
+        "status": "local-pass-ci-pending"
       },
       {
         "id": "M30-09",
@@ -847,6 +849,15 @@
         "status": "not-started"
       }
     ],
-    "completionPolicy": "Only source inventory and crosswalk coverage are verified; no mock or publication."
+    "completionPolicy": "Only source inventory and crosswalk coverage are verified; no mock or publication.",
+    "priorCI": {
+      "commit": "63734b452e0cb137ec3b6bd59bbddf9ec3eb7262",
+      "runs": [
+        53093365521,
+        53093365535,
+        53093365540
+      ],
+      "result": "success"
+    }
   }
 }

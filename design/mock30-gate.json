@@ -1,18 +1,36 @@
 {
-  "schemaVersion": 1,
-  "status": "blocked",
+  "schemaVersion": 2,
+  "status": "design-contract-complete-pending-ci",
   "sourceCount": 30,
   "legacyCount": 28,
-  "openDecisions": [
-    "DEC-MOCK30-NAV"
-  ],
-  "blockers": [
-    "Additional management navigation approval pending; detail/edit consolidation approved.",
-    "Concrete per-control coordinates/assets/bindings and payload schemas incomplete.",
-    "Existing 77 provisional functions need semantic reconciliation and executable program evidence.",
-    "Component validation and CI not yet complete."
-  ],
+  "openDecisions": [],
+  "metrics": {
+    "screens": 30,
+    "transitions": 59,
+    "components": 394,
+    "events": 394,
+    "functions": 451,
+    "programContracts": 16,
+    "externalLegacyMappings": 87,
+    "internalLegacyMappings": 77,
+    "recordKinds": 37
+  },
+  "validation": {
+    "testPath": "tests/mock30-design-integration.test.mjs",
+    "local": "6/6 passed (design ID, reachability, schema, semantic mapping, gate)",
+    "ci": "pending"
+  },
   "mockImplementationAllowed": false,
   "mockPublicationAllowed": false,
-  "productionPublicationAllowed": false
+  "productionPublicationAllowed": false,
+  "completionCondition": "Run design validation on exact commit and verify CI success; then separately record gate approval before implementation. Planned mock programs are not claimed executable until phase 2 verification.",
+  "priorCI": {
+    "commit": "63734b452e0cb137ec3b6bd59bbddf9ec3eb7262",
+    "runs": [
+      53093365521,
+      53093365535,
+      53093365540
+    ],
+    "result": "success"
+  }
 }
