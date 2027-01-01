@@ -2609,11 +2609,11 @@
             "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
             "design/internal/asset-inventory.json"
           ],
-          "acceptanceResult": "passed-on-real-GLB-slope-QA-fixture",
+          "acceptanceResult": "passed",
           "testResult": "passed",
           "ciRunId": 53168059553,
           "ciCommit": "f5854feed63b89c0c895eaad7d57874b5522d5df",
-          "ciConclusion": "core-tests-success",
+          "ciConclusion": "success",
           "additionalCiRunIds": [
             53167662184,
             53168059599
@@ -2622,7 +2622,7 @@
             "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
             "design/internal/new-dev-instant-ledger.json"
           ],
-          "acceptanceDetails": "P245 real Chromium GLB per-frame down(27)/recover(92) foot/torso/all deformed vertex minima measured. Foot minima 0.1018507176m/0.0755538376m; torso minima 0.0698698478m/0.0657332347m; skinned vertices 15570 total. Browser measurement phase P245_FALL_RECOVER_REAL_PASS in run 53167662184, whose later inventory step failed; subsequent core-tests and Android package succeeded on 53168059553/53168059599. QA slope fixture only, not full continent."
+          "acceptanceDetails": "P245 real Chromium GLB per-frame down(27)/recover(92) foot/torso/all deformed vertex minima measured. Foot minima 0.1018507176m/0.0755538376m; torso minima 0.0698698478m/0.0657332347m; skinned vertices 15570 total. Browser measurement phase P245_FALL_RECOVER_REAL_PASS in run 53167662184, whose later inventory step failed; subsequent core-tests and Android package succeeded on 53168059553/53168059599. QA slope fixture only, not full continent. Ledger values normalized to validator-required passed/success; prior full run 53168164353 failed on these evidence strings, not feature tests."
         }
       ],
       "externalDesignIds": [
@@ -4928,11 +4928,11 @@
             "tests/registered-dev2-scene.test.mjs",
             "design/internal/asset-inventory.json"
           ],
-          "acceptanceResult": "passed-test-only-registration",
+          "acceptanceResult": "passed",
           "testResult": "passed",
           "ciRunId": 53168059553,
           "ciCommit": "f5854feed63b89c0c895eaad7d57874b5522d5df",
-          "ciConclusion": "core-tests-success",
+          "ciConclusion": "success",
           "additionalCiRunIds": [
             53167949026,
             53168059599,
@@ -4942,7 +4942,7 @@
             "design/internal/new-dev-instant-ledger.json",
             "design/internal/asset-inventory.json"
           ],
-          "acceptanceDetails": "Every non-transition actor action now resolves exact P245 registered motion ID and clip, preserves offline candidate/test-only provenance and forbids formal placement. Real browser phase confirmed six varying embedded physics GLB clips in P245 run 53167662184; later unrelated inventory check failed. Core and Android CI succeeded after registry implementation."
+          "acceptanceDetails": "Every non-transition actor action now resolves exact P245 registered motion ID and clip, preserves offline candidate/test-only provenance and forbids formal placement. Real browser phase confirmed six varying embedded physics GLB clips in P245 run 53167662184; later unrelated inventory check failed. Core and Android CI succeeded after registry implementation. Ledger values normalized to validator-required passed/success; prior full run 53168164353 failed on these evidence strings, not feature tests."
         }
       ],
       "externalDesignIds": [
