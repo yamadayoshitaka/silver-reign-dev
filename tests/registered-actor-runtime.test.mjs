@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createRegisteredActorRuntime} from '../src/core/registered-actor-runtime.mjs';
 import {buildTerrainLayer1} from '../src/core/terrain-layer1.mjs';
+import {stepDive} from '../src/core/dev2-physics/terrain-dive.mjs';
 const master=JSON.parse(fs.readFileSync(new URL('../design/registered-actor-runtime.json',import.meta.url)));
 const p={id:'test',speed:3.2,gravity:9.81,radius:.32,height:1.75,skinWidth:.02,maxSlopeDegrees:35,maxStepHeight:.3,snapDistance:.2,maxSubstep:.12,maxFrameSeconds:.1};
 const field=(height=0)=>buildTerrainLayer1({baseMaster:{id:'TEST'},heightfield:{width:128,depth:16,cellSizeMeters:2,heights:Array.from({length:128*16},(_,i)=>typeof height==='function'?height(i%128,Math.floor(i/128)):height)},revision:1}).collider;
@@ -424,4 +425,14 @@ test('registered drowning rules reject zero damage interval and invalid stamina 
  const valid=stepWaterVitals(state,{...args,rules:SWIM_RULES});
  assert.ok(valid.hp<=100&&valid.hp>=0);
  assert.ok(valid.underwaterSeconds>state.underwaterSeconds);
+});
+
+test('dive spawn and zero-delta frames never leave feet below registered seabed',()=>{
+ const args={terrainY:-10,waterY:0,neckHeightM:1.6,diving:true,swimming:true};
+ const atSpawn=stepDive({...args,y:-50,dt:0});
+ assert.equal(atSpawn.y,-9.85);
+ const paused=stepDive({...args,y:-50,dt:0,swimming:false});
+ assert.equal(paused.y,-9.85);
+ const advancing=stepDive({...args,y:-50,dt:.1});
+ assert.ok(advancing.y>=-9.85);
 });
