@@ -59,3 +59,17 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### Registration pipeline phase 1: Git-diff inventory batching
 - `node scripts/sync-dev-inventory.mjs --git-changed --base <known-good-SHA>` synchronizes all added/modified Git-tracked files between the chosen base and HEAD into the exact blob-hash, byte-length and history inventory. The default comparison is HEAD~1; explicit paths remain supported. Run after implementation commits, then commit inventory, then run existing inventory/core CI. This reduces repeated manual file enumeration, but does not auto-approve tests, source licenses, visual acceptance, or deployment. This is the first implemented step of the proposed shared registration/validation pipeline; schema-driven CRUD and CI aggregation remain outstanding.
+
+## INF infrastructure phase — controlled work order (not part of 120 children)
+- INF-01: inventory existing JSON masters, CRUD entrypoints, ID codec, dependency graph, CI contracts; record reusable components.
+- INF-02: enforce external-design hierarchical IDs, schema and type-specific registration contracts.
+- INF-03: shared create/update/delete service, immutable revisions, atomic writes and explicit reference checks.
+- INF-04: graph integrity, deletion protection and impact preview before mutation.
+- INF-05: Git-diff inventory synchronization, exact Git blob SHA, byte length and change history; `--git-changed --base` implementation exists, acceptance pending.
+- INF-06: dependency-closure impact selection for tests and generated assets.
+- INF-07: one CI batch for selected test jobs, cache reuse and SHA-bound evidence.
+- INF-08: parallel non-overlapping write groups with deterministic serialization of shared inventory.
+- INF-09: retry only failed jobs, preserve passing evidence and rollback failed registrations.
+- INF-10: integration gate for CRUD, deletion protection, source fidelity, tests, CI and handoff.
+- INF is a separate infrastructure track: no automatic promotion of the existing 120 children, 45 parents or 150 quality checks. Stage 2 starts only after INF-10 passes. Preserve old DEV, DEV2 and mannequin branches; no production release.
+- CI investigation 53120329936: existing NEWDEV-020-S02 had an unmet dependency NEWDEV-005-S06, despite implementation CI passing. It was demoted from complete to pending, evidence retained as deferredEvidence. Never count a child before all dependsOn IDs are complete.
