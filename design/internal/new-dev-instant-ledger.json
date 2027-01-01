@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 26,
+  "completedChildren": 28,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -1353,8 +1353,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "8eea000899bbe51301d367007848e1b080f8c9fb",
+          "changedFiles": [
+            "src/core/registered-actor-audio.mjs",
+            "tests/registered-actor-audio.test.mjs",
+            "design/registered-actor-audio.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53149660053,
+          "ciCommit": "51021318c93415b080ccd9bd844f1bb68374a8ad",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/registered-actor-audio.json"
+          ],
+          "acceptanceDetails": "Explicit stage BGM override and continent inheritance; invalid/unknown stage references rejected; prerequisite NEWDEV-005-S06 now complete; verified dual CI."
+        }
+      ],
       "externalDesignIds": [
         "EX-04-AUDIO-LIST",
         "EX-01-MAP3D-PREVIEW"
@@ -5593,8 +5612,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "831f656e2c0e24fec52b878e5b70c2f4ac3de7fb",
+          "changedFiles": [
+            "src/core/performance-measurement.mjs",
+            "tests/performance-measurement.test.mjs",
+            "design/mobile-usability-audit.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53149660053,
+          "ciCommit": "51021318c93415b080ccd9bd844f1bb68374a8ad",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/mobile-usability-audit.json"
+          ],
+          "acceptanceDetails": "Fixed same-scene device, viewport, stage revision, camera, weather, LOD and sample duration validation; comparisons reject differing conditions; no claim of real-device FPS; dual CI passed."
+        }
+      ],
       "externalDesignIds": [
         "EX-16-OPTIMIZATION-LOD-STUDIO",
         "EX-13-QUALITY-TEST-STUDIO"
