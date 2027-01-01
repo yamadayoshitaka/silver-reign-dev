@@ -239,3 +239,5 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### Browser-to-inventory shared draft adapter
 - Browser registry export now accepts explicit per-ID asset metadata (repository, path, dependency arrays and external-design IDs) and emits CLI-compatible create records without mutating the local draft. It also supports explicit remote/destructive approval flags. The default export remains an unapplied local draft and missing metadata is not fabricated. Actual remote commit and existing-record synchronization remain INF-03 acceptance work.
+
+- Shared CRUD management UI now exposes explicit per-asset metadata JSON for browser-to-inventory export, validates object shape, and clears stale preview on invalid input. Export is not a remote write; INF-03 remains open.

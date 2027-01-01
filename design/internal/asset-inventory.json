@@ -502,7 +502,7 @@
     },
     {
       "path": "src/ui/registry-management-page.mjs",
-      "blobSha": "1f59ace25707612315b4171a5c70a92df5b8e450",
+      "blobSha": "fc896ffc0560ad3b21f7d73a6011b6d7db2da254",
       "exists": true,
       "kind": "code",
       "references": [
@@ -510,18 +510,18 @@
         "src/ui/registry-delete-panel.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4875
+      "contentLength": 5434
     },
     {
       "path": "tests/registry-management-page.test.mjs",
-      "blobSha": "0c4889b6bda65a25eec09040e7eda9658b7291b2",
+      "blobSha": "566e14cb428edcae18796e7cfb63d4969748d245",
       "exists": true,
       "kind": "code",
       "references": [
         "src/ui/registry-management-page.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3403
+      "contentLength": 4294
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "d78ca1d6ad6c557869b5ec7229012341d6e5aec8",
-      "contentLength": 36318,
+      "blobSha": "6d56b9014c0c2af7ddf705d58c0f492e1a12df57",
+      "contentLength": 36543,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -5561,8 +5561,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/registry-management-page.mjs",
       "exists": true,
-      "blobSha": "1f59ace25707612315b4171a5c70a92df5b8e450",
-      "version": 2,
+      "blobSha": "fc896ffc0560ad3b21f7d73a6011b6d7db2da254",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-041",
@@ -5593,7 +5593,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4875
+        "contentLength": 5434
       },
       "changeHistory": [
         {
@@ -5602,6 +5602,13 @@
           "previousBlobSha": "c25aefa4948cd4e9ede2f8854967f03e0e9cdcf2",
           "blobSha": "1f59ace25707612315b4171a5c70a92df5b8e450",
           "note": "INF-03 shared operation export UI extension"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "1f59ace25707612315b4171a5c70a92df5b8e450",
+          "blobSha": "fc896ffc0560ad3b21f7d73a6011b6d7db2da254",
+          "note": "Wire explicit asset metadata into shared draft export UI"
         }
       ],
       "ciEvidence": {
@@ -5618,8 +5625,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registry-management-page.test.mjs",
       "exists": true,
-      "blobSha": "0c4889b6bda65a25eec09040e7eda9658b7291b2",
-      "version": 3,
+      "blobSha": "566e14cb428edcae18796e7cfb63d4969748d245",
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-045",
@@ -5640,7 +5647,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3403
+        "contentLength": 4294
       },
       "changeHistory": [
         {
@@ -5656,6 +5663,13 @@
           "previousBlobSha": "de2786ec34822083e086a1ee8f5bc14ca6d73c57",
           "blobSha": "0c4889b6bda65a25eec09040e7eda9658b7291b2",
           "note": "Fix DOM mock for shared export test"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "0c4889b6bda65a25eec09040e7eda9658b7291b2",
+          "blobSha": "566e14cb428edcae18796e7cfb63d4969748d245",
+          "note": "Wire explicit asset metadata into shared draft export UI"
         }
       ],
       "ciEvidence": {
@@ -16143,7 +16157,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 66,
+      "version": 67,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16610,11 +16624,18 @@
           "previousBlobSha": "385c44c93e593a0f5240d21cf90c0cf1120633e0",
           "blobSha": "d78ca1d6ad6c557869b5ec7229012341d6e5aec8",
           "note": "Explicit browser shared asset metadata adapter"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "d78ca1d6ad6c557869b5ec7229012341d6e5aec8",
+          "blobSha": "6d56b9014c0c2af7ddf705d58c0f492e1a12df57",
+          "note": "Wire explicit asset metadata into shared draft export UI"
         }
       ],
-      "blobSha": "d78ca1d6ad6c557869b5ec7229012341d6e5aec8",
+      "blobSha": "6d56b9014c0c2af7ddf705d58c0f492e1a12df57",
       "contentMetadata": {
-        "contentLength": 36318
+        "contentLength": 36543
       }
     },
     {

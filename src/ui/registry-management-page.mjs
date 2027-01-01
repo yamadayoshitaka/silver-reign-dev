@@ -14,11 +14,12 @@ export async function mountRegistryManagementPage({document,container,schema,sto
   transfer.appendChild(data);transfer.appendChild(exportButton);transfer.appendChild(approvalLabel);transfer.appendChild(importButton);transfer.appendChild(backup);root.appendChild(transfer);
  }
  if(store.exportSharedOperations){
-  const shared=document.createElement("section"),preview=document.createElement("textarea"),button=document.createElement("button");
+  const shared=document.createElement("section"),preview=document.createElement("textarea"),button=document.createElement("button"),metadata=document.createElement("textarea");
+  metadata.rows=5;metadata.setAttribute("aria-label","共有台帳の資産メタデータJSON");metadata.placeholder='資産ID別メタデータJSON（repository, path, dependencies, dependents, externalDesignIds）';
   preview.readOnly=true;preview.rows=8;preview.setAttribute("aria-label","共有台帳の変更要求JSON");
   button.type="button";button.textContent="共有台帳向け変更要求を書き出す（未適用）";
-  button.addEventListener("click",async()=>{try{preview.value=await store.exportSharedOperations();status.textContent="変更要求を生成しました。共有台帳への適用は未実施です"}catch(error){status.textContent=error.message}});
-  shared.appendChild(button);shared.appendChild(preview);root.appendChild(shared);
+  button.addEventListener("click",async()=>{try{const assetMetadata=metadata.value.trim()?JSON.parse(metadata.value):{};if(!assetMetadata||typeof assetMetadata!=="object"||Array.isArray(assetMetadata))throw Error("資産メタデータはID別JSONオブジェクトが必要です");preview.value=await store.exportSharedOperations({assetMetadata});status.textContent="変更要求を生成しました。共有台帳への適用は未実施です"}catch(error){preview.value="";status.textContent=error.message}});
+  shared.appendChild(button);shared.appendChild(preview);shared.appendChild(metadata);root.appendChild(shared);
  }
  root.appendChild(list);root.appendChild(editor);root.appendChild(review);container.appendChild(root);
  const clear=node=>{while(node.firstChild)node.removeChild(node.firstChild)};

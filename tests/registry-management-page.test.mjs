@@ -37,3 +37,11 @@ test("local-only registry does not show shared-write affordance",async()=>{
  const page=await mountRegistryManagementPage({document:doc,container:{appendChild(){}},schema:{properties:{id:{type:"string"}}},store:{async read(){return {records:[]}},async apply(){}}});
  assert.equal(page.element.children.length,4);
 });
+
+test("shared export UI forwards explicit asset metadata and rejects malformed JSON",async()=>{
+ let passed;const store={async read(){return {records:[]}},async apply(){},async exportSharedOperations(opts){passed=opts;return JSON.stringify({applied:false,operations:[]})}};
+ const page=await mountRegistryManagementPage({document:doc,container:{appendChild(){}},schema:{properties:{id:{type:"string"}}},store});
+ const shared=page.element.children[1],button=shared.children[0],preview=shared.children[1],metadata=shared.children[2];
+ metadata.value='{"MAT-2":{"path":"assets/MAT-2.json"}}';await button.handler();assert.equal(passed.assetMetadata["MAT-2"].path,"assets/MAT-2.json");
+ metadata.value='{invalid';await button.handler();assert.equal(preview.value,"");assert.notEqual(page.status.textContent,"変更要求を生成しました。共有台帳への適用は未実施です");
+});
