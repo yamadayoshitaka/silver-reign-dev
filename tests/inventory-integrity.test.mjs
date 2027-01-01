@@ -47,3 +47,13 @@ test("reference reconciliation creates exact reciprocal edges without mutating i
  assert.deepEqual(original.records[0].dependents,[]);
  assert.deepEqual(reconcileInventoryReferences(result),result);
 });
+
+test("CRUD automatically maintains reciprocal reference graph on create and update",()=>{
+ const original={schemaVersion:1,records:[{...record("a"),version:1},{...record("b"),version:1}]};
+ const created=mutateInventory(original,"create",{...record("c",[{targetId:"a",relation:"uses",required:true}]),version:1});
+ assert.deepEqual(created.records[0].dependents,[{targetId:"c",relation:"uses",required:true}]);
+ const changed=mutateInventory(created,"update",{...created.records[2],dependencies:[{targetId:"b",relation:"uses",required:true}]});
+ assert.deepEqual(changed.records[0].dependents,[]);
+ assert.deepEqual(changed.records[1].dependents,[{targetId:"c",relation:"uses",required:true}]);
+ assert.deepEqual(created.records[0].dependents,[{targetId:"c",relation:"uses",required:true}]);
+});
