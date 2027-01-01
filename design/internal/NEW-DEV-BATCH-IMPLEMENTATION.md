@@ -153,3 +153,7 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-04 integration gate
 - Repository-wide inventory validator and transactional CRUD CLI now enforce active required-reference integrity in addition to schema, deletion, hash and reciprocal graph checks. The guard is executed before saving any mutation. CI acceptance pending.
+
+### INF-04 certified; INF-05 synchronization hardening
+- INF-04 certified by core CI `53125029481` and Android CI `53125029494` at `682159adaffbf6f62c732e324f4ecfa18c8a064d`; infrastructure 7/10.
+- Inventory synchronization now rejects unknown CLI flags and validates/reconciles the dependency graph before persisting. CI acceptance for INF-05 remains pending.

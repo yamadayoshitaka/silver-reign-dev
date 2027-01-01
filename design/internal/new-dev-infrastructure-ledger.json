@@ -17,7 +17,7 @@
     "conclusion": "success"
   },
   "total": 10,
-  "completed": 6,
+  "completed": 7,
   "items": [
     {
       "id": "INF-01",
@@ -63,9 +63,23 @@
     {
       "id": "INF-04",
       "title": "Reference integrity and deletion guard",
-      "status": "in_progress",
-      "details": "Reverse edges and transitive guard implemented; all-master integration pending.",
-      "evidence": null
+      "status": "complete",
+      "details": "Active required-reference validation wired to persisted CRUD and repository-wide inventory CI, with reverse-edge and transitive deletion guards, regression tests and successful core/Android CI.",
+      "evidence": {
+        "verifiedCommit": "682159adaffbf6f62c732e324f4ecfa18c8a064d",
+        "coreRunId": 53125029481,
+        "androidRunId": 53125029494,
+        "changedFiles": [
+          "src/core/inventory-integrity.mjs",
+          "scripts/validate-internal-inventory.mjs",
+          "scripts/apply-inventory-mutations.mjs",
+          "tests/inventory-integrity.test.mjs"
+        ],
+        "designPaths": [
+          "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+          "design/internal/asset-inventory.json"
+        ]
+      }
     },
     {
       "id": "INF-05",

@@ -19,6 +19,9 @@ const base=baseAt>=0?args[baseAt+1]:undefined;
 if(baseAt>=0&&(!base||base.startsWith('-')||!/^[a-zA-Z0-9_./^-]+$/.test(base)))throw Error('Invalid --base ref');
 const excluded=new Set(['--git-changed','--base',base]);
 const explicit=args.filter(x=>!excluded.has(x));
+// Reject deleted or untracked paths rather than silently inventing inventory records.
+const invalidArgs=explicit.filter(x=>x.startsWith('--'));
+if(invalidArgs.length)throw Error('Unknown arguments: '+invalidArgs.join(', '));
 const gitPaths=gitChanged?execFileSync('git',['diff','--name-only','--diff-filter=ACMRT',base??'HEAD~1','HEAD'],{cwd:root,encoding:'utf8'}).split('\n').filter(Boolean):[];
 const paths=[...new Set([...explicit,...gitPaths])].filter(p=>p!==inventoryPath).sort();
 if(!paths.length)throw Error('Supply repository-relative changed file paths');
@@ -53,5 +56,10 @@ for(const [p,bytes] of changed){
   v.references=[...new Set([...(v.references??[]),target])];
  }
 }
-await writeFile(resolve(root,inventoryPath),JSON.stringify(inventory,null,2)+'\n');
+// Always verify the full dependency graph before committing synchronized metadata.
+const {validateInventory,reconcileInventoryReferences,assertActiveReferenceIntegrity}=await import('../src/core/inventory-integrity.mjs');
+const normalized=reconcileInventoryReferences(inventory);
+validateInventory(normalized);
+assertActiveReferenceIntegrity(normalized);
+await writeFile(resolve(root,inventoryPath),JSON.stringify(normalized,null,2)+'\n');
 console.log('Synchronized',paths.length,'development files; pending CI');
