@@ -47,7 +47,10 @@
             "EX-00-MENU-SPEC-ERR-INVALID-INPUT",
             "EX-00-MENU-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-00-MENU-FUNC-RENDER",
+          "legacyFunctionId": "EX-00-MENU-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -148,7 +151,10 @@
             "EX-01-WORLD-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-01-WORLD-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-WORLD-LIST-FUNC-RENDER",
+          "legacyFunctionId": "EX-01-WORLD-LIST-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-WORLD-LIST-FUNC-OP-001",
@@ -170,7 +176,10 @@
             "EX-01-WORLD-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-01-WORLD-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-WORLD-LIST-FUNC-LIST",
+          "legacyFunctionId": "EX-01-WORLD-LIST-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-WORLD-LIST-FUNC-OP-002",
@@ -192,7 +201,10 @@
             "EX-01-WORLD-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-01-WORLD-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-WORLD-LIST-FUNC-SELECT",
+          "legacyFunctionId": "EX-01-WORLD-LIST-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -295,7 +307,10 @@
             "EX-01-WORLD-DETAIL-SPEC-ERR-INVALID-INPUT",
             "EX-01-WORLD-DETAIL-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-WORLD-DETAIL-FUNC-RENDER",
+          "legacyFunctionId": "EX-01-WORLD-DETAIL-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-WORLD-DETAIL-FUNC-OP-001",
@@ -317,7 +332,10 @@
             "EX-01-WORLD-DETAIL-SPEC-ERR-INVALID-INPUT",
             "EX-01-WORLD-DETAIL-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-WORLD-DETAIL-FUNC-READ",
+          "legacyFunctionId": "EX-01-WORLD-DETAIL-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-WORLD-DETAIL-FUNC-OP-002",
@@ -339,7 +357,10 @@
             "EX-01-WORLD-DETAIL-SPEC-ERR-INVALID-INPUT",
             "EX-01-WORLD-DETAIL-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-WORLD-DETAIL-FUNC-NAVIGATE",
+          "legacyFunctionId": "EX-01-WORLD-DETAIL-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -454,7 +475,10 @@
             "EX-01-WORLD-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-WORLD-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-WORLD-EDIT-FUNC-RENDER",
+          "legacyFunctionId": "EX-01-WORLD-EDIT-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-WORLD-EDIT-FUNC-OP-001",
@@ -476,7 +500,10 @@
             "EX-01-WORLD-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-WORLD-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-WORLD-EDIT-FUNC-UPDATE",
+          "legacyFunctionId": "EX-01-WORLD-EDIT-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-WORLD-EDIT-FUNC-OP-002",
@@ -498,7 +525,10 @@
             "EX-01-WORLD-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-WORLD-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-WORLD-EDIT-FUNC-VALIDATE",
+          "legacyFunctionId": "EX-01-WORLD-EDIT-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-WORLD-EDIT-FUNC-OP-003",
@@ -520,7 +550,10 @@
             "EX-01-WORLD-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-WORLD-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-WORLD-EDIT-FUNC-SAVE",
+          "legacyFunctionId": "EX-01-WORLD-EDIT-FUNC-OP-003",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-WORLD-EDIT-FUNC-OP-004",
@@ -542,7 +575,10 @@
             "EX-01-WORLD-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-WORLD-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-WORLD-EDIT-FUNC-CANCEL",
+          "legacyFunctionId": "EX-01-WORLD-EDIT-FUNC-OP-004",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -643,7 +679,10 @@
             "EX-01-CONTINENT-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-01-CONTINENT-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-CONTINENT-LIST-FUNC-RENDER",
+          "legacyFunctionId": "EX-01-CONTINENT-LIST-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-CONTINENT-LIST-FUNC-OP-001",
@@ -665,7 +704,10 @@
             "EX-01-CONTINENT-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-01-CONTINENT-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-CONTINENT-LIST-FUNC-LIST",
+          "legacyFunctionId": "EX-01-CONTINENT-LIST-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-CONTINENT-LIST-FUNC-OP-002",
@@ -687,7 +729,10 @@
             "EX-01-CONTINENT-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-01-CONTINENT-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-CONTINENT-LIST-FUNC-SELECT",
+          "legacyFunctionId": "EX-01-CONTINENT-LIST-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -790,7 +835,10 @@
             "EX-01-CONTINENT-DETAIL-SPEC-ERR-INVALID-INPUT",
             "EX-01-CONTINENT-DETAIL-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
+          "legacyFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-001",
@@ -812,7 +860,10 @@
             "EX-01-CONTINENT-DETAIL-SPEC-ERR-INVALID-INPUT",
             "EX-01-CONTINENT-DETAIL-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-READ",
+          "legacyFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-002",
@@ -834,7 +885,10 @@
             "EX-01-CONTINENT-DETAIL-SPEC-ERR-INVALID-INPUT",
             "EX-01-CONTINENT-DETAIL-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-NAVIGATE",
+          "legacyFunctionId": "EX-01-CONTINENT-DETAIL-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -949,7 +1003,10 @@
             "EX-01-CONTINENT-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-CONTINENT-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-CONTINENT-EDIT-FUNC-RENDER",
+          "legacyFunctionId": "EX-01-CONTINENT-EDIT-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-001",
@@ -971,7 +1028,10 @@
             "EX-01-CONTINENT-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-CONTINENT-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-CONTINENT-EDIT-FUNC-UPDATE",
+          "legacyFunctionId": "EX-01-CONTINENT-EDIT-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-002",
@@ -993,7 +1053,10 @@
             "EX-01-CONTINENT-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-CONTINENT-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-CONTINENT-EDIT-FUNC-VALIDATE",
+          "legacyFunctionId": "EX-01-CONTINENT-EDIT-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-003",
@@ -1015,7 +1078,10 @@
             "EX-01-CONTINENT-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-CONTINENT-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-CONTINENT-EDIT-FUNC-SAVE",
+          "legacyFunctionId": "EX-01-CONTINENT-EDIT-FUNC-OP-003",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-CONTINENT-EDIT-FUNC-OP-004",
@@ -1037,7 +1103,10 @@
             "EX-01-CONTINENT-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-CONTINENT-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-CONTINENT-EDIT-FUNC-CANCEL",
+          "legacyFunctionId": "EX-01-CONTINENT-EDIT-FUNC-OP-004",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -1138,7 +1207,10 @@
             "EX-01-STAGE-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-01-STAGE-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-STAGE-LIST-FUNC-RENDER",
+          "legacyFunctionId": "EX-01-STAGE-LIST-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-STAGE-LIST-FUNC-OP-001",
@@ -1160,7 +1232,10 @@
             "EX-01-STAGE-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-01-STAGE-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-STAGE-LIST-FUNC-LIST",
+          "legacyFunctionId": "EX-01-STAGE-LIST-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-STAGE-LIST-FUNC-OP-002",
@@ -1182,7 +1257,10 @@
             "EX-01-STAGE-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-01-STAGE-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-STAGE-LIST-FUNC-SELECT",
+          "legacyFunctionId": "EX-01-STAGE-LIST-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -1285,7 +1363,10 @@
             "EX-01-STAGE-DETAIL-SPEC-ERR-INVALID-INPUT",
             "EX-01-STAGE-DETAIL-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-STAGE-DETAIL-FUNC-RENDER",
+          "legacyFunctionId": "EX-01-STAGE-DETAIL-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-STAGE-DETAIL-FUNC-OP-001",
@@ -1307,7 +1388,10 @@
             "EX-01-STAGE-DETAIL-SPEC-ERR-INVALID-INPUT",
             "EX-01-STAGE-DETAIL-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-STAGE-DETAIL-FUNC-READ",
+          "legacyFunctionId": "EX-01-STAGE-DETAIL-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-STAGE-DETAIL-FUNC-OP-002",
@@ -1329,7 +1413,10 @@
             "EX-01-STAGE-DETAIL-SPEC-ERR-INVALID-INPUT",
             "EX-01-STAGE-DETAIL-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-STAGE-DETAIL-FUNC-NAVIGATE",
+          "legacyFunctionId": "EX-01-STAGE-DETAIL-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -1470,7 +1557,10 @@
             "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-STAGE-EDIT-FUNC-RENDER",
+          "legacyFunctionId": "EX-01-STAGE-EDIT-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-STAGE-EDIT-FUNC-OP-001",
@@ -1492,7 +1582,10 @@
             "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-STAGE-EDIT-FUNC-UPDATE",
+          "legacyFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-STAGE-EDIT-FUNC-OP-002",
@@ -1514,7 +1607,10 @@
             "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-STAGE-EDIT-FUNC-VALIDATE",
+          "legacyFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-STAGE-EDIT-FUNC-OP-003",
@@ -1536,7 +1632,10 @@
             "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-STAGE-EDIT-FUNC-SAVE",
+          "legacyFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-003",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-STAGE-EDIT-FUNC-OP-004",
@@ -1558,7 +1657,10 @@
             "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-STAGE-EDIT-FUNC-CANCEL",
+          "legacyFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-004",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-STAGE-EDIT-FUNC-OP-005",
@@ -1580,7 +1682,10 @@
             "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-STAGE-EDIT-FUNC-SET-WEATHER",
+          "legacyFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-005",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-STAGE-EDIT-FUNC-OP-006",
@@ -1602,7 +1707,10 @@
             "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-STAGE-EDIT-FUNC-SET-HOUR",
+          "legacyFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-006",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-STAGE-EDIT-FUNC-OP-007",
@@ -1624,7 +1732,10 @@
             "EX-01-STAGE-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-STAGE-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-STAGE-EDIT-FUNC-SET-SEASON",
+          "legacyFunctionId": "EX-01-STAGE-EDIT-FUNC-OP-007",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -1748,7 +1859,10 @@
             "EX-01-MAP2D-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-MAP2D-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-RENDER",
+          "legacyFunctionId": "EX-01-MAP2D-EDIT-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-001",
@@ -1770,7 +1884,10 @@
             "EX-01-MAP2D-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-MAP2D-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-PLACE",
+          "legacyFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-002",
@@ -1792,7 +1909,10 @@
             "EX-01-MAP2D-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-MAP2D-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-REMOVE",
+          "legacyFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-003",
@@ -1814,7 +1934,10 @@
             "EX-01-MAP2D-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-MAP2D-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-SAVE",
+          "legacyFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-003",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-MAP2D-EDIT-FUNC-OP-004",
@@ -1836,7 +1959,10 @@
             "EX-01-MAP2D-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-01-MAP2D-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-MAP2D-EDIT-FUNC-PREVIEW",
+          "legacyFunctionId": "EX-01-MAP2D-EDIT-FUNC-OP-004",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -1941,7 +2067,10 @@
             "EX-01-MAP3D-PREVIEW-SPEC-ERR-INVALID-INPUT",
             "EX-01-MAP3D-PREVIEW-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
+          "legacyFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-001",
@@ -1963,7 +2092,10 @@
             "EX-01-MAP3D-PREVIEW-SPEC-ERR-INVALID-INPUT",
             "EX-01-MAP3D-PREVIEW-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-RELOAD",
+          "legacyFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-002",
@@ -1985,7 +2117,10 @@
             "EX-01-MAP3D-PREVIEW-SPEC-ERR-INVALID-INPUT",
             "EX-01-MAP3D-PREVIEW-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-BACK2D",
+          "legacyFunctionId": "EX-01-MAP3D-PREVIEW-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -2095,7 +2230,10 @@
             "EX-02-OBJECT-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-02-OBJECT-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-02-OBJECT-LIST-FUNC-RENDER",
+          "legacyFunctionId": "EX-02-OBJECT-LIST-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-02-OBJECT-LIST-FUNC-OP-001",
@@ -2117,7 +2255,10 @@
             "EX-02-OBJECT-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-02-OBJECT-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-02-OBJECT-LIST-FUNC-FILTER",
+          "legacyFunctionId": "EX-02-OBJECT-LIST-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-02-OBJECT-LIST-FUNC-OP-002",
@@ -2139,7 +2280,10 @@
             "EX-02-OBJECT-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-02-OBJECT-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-02-OBJECT-LIST-FUNC-SELECT",
+          "legacyFunctionId": "EX-02-OBJECT-LIST-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-02-OBJECT-LIST-FUNC-OP-003",
@@ -2161,7 +2305,10 @@
             "EX-02-OBJECT-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-02-OBJECT-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-02-OBJECT-LIST-FUNC-INSPECT-STATUS",
+          "legacyFunctionId": "EX-02-OBJECT-LIST-FUNC-OP-003",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -2268,7 +2415,10 @@
             "EX-02-OBJECT-DETAIL-SPEC-ERR-INVALID-INPUT",
             "EX-02-OBJECT-DETAIL-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-02-OBJECT-DETAIL-FUNC-RENDER",
+          "legacyFunctionId": "EX-02-OBJECT-DETAIL-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-02-OBJECT-DETAIL-FUNC-OP-001",
@@ -2290,7 +2440,10 @@
             "EX-02-OBJECT-DETAIL-SPEC-ERR-INVALID-INPUT",
             "EX-02-OBJECT-DETAIL-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-02-OBJECT-DETAIL-FUNC-READ",
+          "legacyFunctionId": "EX-02-OBJECT-DETAIL-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-02-OBJECT-DETAIL-FUNC-OP-002",
@@ -2312,7 +2465,10 @@
             "EX-02-OBJECT-DETAIL-SPEC-ERR-INVALID-INPUT",
             "EX-02-OBJECT-DETAIL-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-02-OBJECT-DETAIL-FUNC-INSPECT-MASTER-LINKS",
+          "legacyFunctionId": "EX-02-OBJECT-DETAIL-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -2423,7 +2579,10 @@
             "EX-02-OBJECT-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-02-OBJECT-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-02-OBJECT-EDIT-FUNC-RENDER",
+          "legacyFunctionId": "EX-02-OBJECT-EDIT-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-02-OBJECT-EDIT-FUNC-OP-001",
@@ -2445,7 +2604,10 @@
             "EX-02-OBJECT-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-02-OBJECT-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-02-OBJECT-EDIT-FUNC-VALIDATE",
+          "legacyFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-02-OBJECT-EDIT-FUNC-OP-002",
@@ -2467,7 +2629,10 @@
             "EX-02-OBJECT-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-02-OBJECT-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-02-OBJECT-EDIT-FUNC-UPDATE-DRAFT",
+          "legacyFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-02-OBJECT-EDIT-FUNC-OP-003",
@@ -2489,7 +2654,10 @@
             "EX-02-OBJECT-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-02-OBJECT-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-02-OBJECT-EDIT-FUNC-SUBMIT-FOR-REVIEW",
+          "legacyFunctionId": "EX-02-OBJECT-EDIT-FUNC-OP-003",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -2590,7 +2758,10 @@
             "EX-02-PARTS-SPEC-ERR-INVALID-INPUT",
             "EX-02-PARTS-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-02-PARTS-FUNC-RENDER",
+          "legacyFunctionId": "EX-02-PARTS-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-02-PARTS-FUNC-OP-001",
@@ -2612,7 +2783,10 @@
             "EX-02-PARTS-SPEC-ERR-INVALID-INPUT",
             "EX-02-PARTS-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-02-PARTS-FUNC-INSPECT-ASSEMBLY",
+          "legacyFunctionId": "EX-02-PARTS-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-02-PARTS-FUNC-OP-002",
@@ -2634,7 +2808,10 @@
             "EX-02-PARTS-SPEC-ERR-INVALID-INPUT",
             "EX-02-PARTS-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-02-PARTS-FUNC-LINK-COMPONENTS",
+          "legacyFunctionId": "EX-02-PARTS-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -2720,7 +2897,10 @@
             "EX-03-BUILDING-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-03-BUILDING-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-03-BUILDING-LIST-FUNC-RENDER",
+          "legacyFunctionId": "EX-03-BUILDING-LIST-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -2817,7 +2997,10 @@
             "EX-03-BUILDING-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-03-BUILDING-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-03-BUILDING-EDIT-FUNC-RENDER",
+          "legacyFunctionId": "EX-03-BUILDING-EDIT-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-03-BUILDING-EDIT-FUNC-OP-001",
@@ -2839,7 +3022,10 @@
             "EX-03-BUILDING-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-03-BUILDING-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-03-BUILDING-EDIT-FUNC-SAVE",
+          "legacyFunctionId": "EX-03-BUILDING-EDIT-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -2943,7 +3129,10 @@
             "EX-03-ASSY-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-03-ASSY-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-03-ASSY-EDIT-FUNC-RENDER",
+          "legacyFunctionId": "EX-03-ASSY-EDIT-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-03-ASSY-EDIT-FUNC-OP-001",
@@ -2965,7 +3154,10 @@
             "EX-03-ASSY-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-03-ASSY-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-03-ASSY-EDIT-FUNC-ADD",
+          "legacyFunctionId": "EX-03-ASSY-EDIT-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-03-ASSY-EDIT-FUNC-OP-002",
@@ -2987,7 +3179,10 @@
             "EX-03-ASSY-EDIT-SPEC-ERR-INVALID-INPUT",
             "EX-03-ASSY-EDIT-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-03-ASSY-EDIT-FUNC-SAVE",
+          "legacyFunctionId": "EX-03-ASSY-EDIT-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -3082,7 +3277,10 @@
             "EX-04-AUDIO-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-04-AUDIO-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-04-AUDIO-LIST-FUNC-RENDER",
+          "legacyFunctionId": "EX-04-AUDIO-LIST-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-04-AUDIO-LIST-FUNC-OP-001",
@@ -3104,7 +3302,10 @@
             "EX-04-AUDIO-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-04-AUDIO-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-04-AUDIO-LIST-FUNC-SEARCH",
+          "legacyFunctionId": "EX-04-AUDIO-LIST-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -3199,7 +3400,10 @@
             "EX-04-AUDIO-DETAIL-SPEC-ERR-INVALID-INPUT",
             "EX-04-AUDIO-DETAIL-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-04-AUDIO-DETAIL-FUNC-RENDER",
+          "legacyFunctionId": "EX-04-AUDIO-DETAIL-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-04-AUDIO-DETAIL-FUNC-OP-001",
@@ -3221,7 +3425,10 @@
             "EX-04-AUDIO-DETAIL-SPEC-ERR-INVALID-INPUT",
             "EX-04-AUDIO-DETAIL-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-04-AUDIO-DETAIL-FUNC-PREVIEW",
+          "legacyFunctionId": "EX-04-AUDIO-DETAIL-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -3316,7 +3523,10 @@
             "EX-04-AUDIO-BIND-SPEC-ERR-INVALID-INPUT",
             "EX-04-AUDIO-BIND-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-04-AUDIO-BIND-FUNC-RENDER",
+          "legacyFunctionId": "EX-04-AUDIO-BIND-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-04-AUDIO-BIND-FUNC-OP-001",
@@ -3338,7 +3548,10 @@
             "EX-04-AUDIO-BIND-SPEC-ERR-INVALID-INPUT",
             "EX-04-AUDIO-BIND-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-04-AUDIO-BIND-FUNC-SAVE",
+          "legacyFunctionId": "EX-04-AUDIO-BIND-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -3435,7 +3648,10 @@
             "EX-05-GENERATOR-SPEC-ERR-INVALID-INPUT",
             "EX-05-GENERATOR-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-05-GENERATOR-FUNC-RENDER",
+          "legacyFunctionId": "EX-05-GENERATOR-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-05-GENERATOR-FUNC-OP-001",
@@ -3457,7 +3673,10 @@
             "EX-05-GENERATOR-SPEC-ERR-INVALID-INPUT",
             "EX-05-GENERATOR-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-05-GENERATOR-FUNC-QUEUE",
+          "legacyFunctionId": "EX-05-GENERATOR-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -3553,7 +3772,10 @@
             "EX-05-JOBS-SPEC-ERR-INVALID-INPUT",
             "EX-05-JOBS-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-05-JOBS-FUNC-RENDER",
+          "legacyFunctionId": "EX-05-JOBS-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-05-JOBS-FUNC-OP-001",
@@ -3575,7 +3797,10 @@
             "EX-05-JOBS-SPEC-ERR-INVALID-INPUT",
             "EX-05-JOBS-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-05-JOBS-FUNC-RETRY",
+          "legacyFunctionId": "EX-05-JOBS-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -3676,7 +3901,10 @@
             "EX-05-QUALITY-SPEC-ERR-INVALID-INPUT",
             "EX-05-QUALITY-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-05-QUALITY-FUNC-RENDER",
+          "legacyFunctionId": "EX-05-QUALITY-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-05-QUALITY-FUNC-OP-001",
@@ -3698,7 +3926,10 @@
             "EX-05-QUALITY-SPEC-ERR-INVALID-INPUT",
             "EX-05-QUALITY-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-05-QUALITY-FUNC-APPROVE",
+          "legacyFunctionId": "EX-05-QUALITY-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-05-QUALITY-FUNC-OP-002",
@@ -3720,7 +3951,10 @@
             "EX-05-QUALITY-SPEC-ERR-INVALID-INPUT",
             "EX-05-QUALITY-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-05-QUALITY-FUNC-REJECT",
+          "legacyFunctionId": "EX-05-QUALITY-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -3813,7 +4047,10 @@
             "EX-06-UI-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-06-UI-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-06-UI-LIST-FUNC-RENDER",
+          "legacyFunctionId": "EX-06-UI-LIST-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-06-UI-LIST-FUNC-OP-001",
@@ -3835,7 +4072,10 @@
             "EX-06-UI-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-06-UI-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-06-UI-LIST-FUNC-LIST",
+          "legacyFunctionId": "EX-06-UI-LIST-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-06-UI-LIST-FUNC-OP-002",
@@ -3857,7 +4097,10 @@
             "EX-06-UI-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-06-UI-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-06-UI-LIST-FUNC-INSPECT",
+          "legacyFunctionId": "EX-06-UI-LIST-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -3950,7 +4193,10 @@
             "EX-07-BINDINGS-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-07-BINDINGS-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-07-BINDINGS-LIST-FUNC-RENDER",
+          "legacyFunctionId": "EX-07-BINDINGS-LIST-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-07-BINDINGS-LIST-FUNC-OP-001",
@@ -3972,7 +4218,10 @@
             "EX-07-BINDINGS-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-07-BINDINGS-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-07-BINDINGS-LIST-FUNC-LIST",
+          "legacyFunctionId": "EX-07-BINDINGS-LIST-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-07-BINDINGS-LIST-FUNC-OP-002",
@@ -3994,7 +4243,10 @@
             "EX-07-BINDINGS-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-07-BINDINGS-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-07-BINDINGS-LIST-FUNC-INSPECT",
+          "legacyFunctionId": "EX-07-BINDINGS-LIST-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -4087,7 +4339,10 @@
             "EX-08-CHARACTER-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-08-CHARACTER-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-08-CHARACTER-LIST-FUNC-RENDER",
+          "legacyFunctionId": "EX-08-CHARACTER-LIST-FUNC-RENDER",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-08-CHARACTER-LIST-FUNC-OP-001",
@@ -4109,7 +4364,10 @@
             "EX-08-CHARACTER-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-08-CHARACTER-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-08-CHARACTER-LIST-FUNC-LIST",
+          "legacyFunctionId": "EX-08-CHARACTER-LIST-FUNC-OP-001",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         },
         {
           "functionId": "EX-08-CHARACTER-LIST-FUNC-OP-002",
@@ -4131,7 +4389,10 @@
             "EX-08-CHARACTER-LIST-SPEC-ERR-INVALID-INPUT",
             "EX-08-CHARACTER-LIST-SPEC-ERR-UNAVAILABLE"
           ],
-          "implementationStatus": "not-implemented"
+          "implementationStatus": "not-implemented",
+          "semanticFunctionId": "EX-08-CHARACTER-LIST-FUNC-INSPECT",
+          "legacyFunctionId": "EX-08-CHARACTER-LIST-FUNC-OP-002",
+          "semanticIdStatus": "derived-from-declared-operation-not-runtime-verified"
         }
       ],
       "validationContract": {
@@ -4236,5 +4497,12 @@
       "unsaved-navigation"
     ],
     "status": "design-contract-only-runtime-validation-pending"
+  },
+  "semanticFunctionIdPolicy": {
+    "source": "functionContracts.operation",
+    "uniqueness": "per-screen",
+    "legacy": "functionId retained as immutable alias until reference migration",
+    "execution": "semantic IDs do not authorize execution or program binding",
+    "migrationStatus": "catalog-semantic-IDs-added"
   }
 }
