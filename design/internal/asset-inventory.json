@@ -2802,8 +2802,8 @@
         "src/core/registered-dev2-scene-plan.mjs",
         "data/migration/dev2-erindor/runtime-asset-manifest.json"
       ],
-      "blobSha": "6eb331ae0a21bc6894010e58b084e506fb126350",
-      "contentLength": 2923,
+      "blobSha": "558c8fbd414cb74d2ab165eae273675af2297b95",
+      "contentLength": 3702,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -16096,7 +16096,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-dev2-scene.test.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-261",
@@ -16123,11 +16123,18 @@
           "date": "2027-01-01",
           "blobSha": "6eb331ae0a21bc6894010e58b084e506fb126350",
           "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "6eb331ae0a21bc6894010e58b084e506fb126350",
+          "blobSha": "558c8fbd414cb74d2ab165eae273675af2297b95",
+          "note": "Verify registered scene detail budget, revision and focus validation"
         }
       ],
-      "blobSha": "6eb331ae0a21bc6894010e58b084e506fb126350",
+      "blobSha": "558c8fbd414cb74d2ab165eae273675af2297b95",
       "contentMetadata": {
-        "contentLength": 2923
+        "contentLength": 3702
       }
     },
     {
