@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {loadRegisteredDev2Catalog} from '../src/core/load-dev2-registered-catalog.mjs';
 import {createMockStore} from '../mock30/runtime.mjs';
-import {planRegisteredDev2Scene,generateDetailInstances} from '../src/core/registered-dev2-scene-plan.mjs';
+import {planRegisteredDev2Scene,generateDetailInstances,partitionRegisteredRailLods,validateRegisteredRailLodBounds} from '../src/core/registered-dev2-scene-plan.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(read(p));
 const catalog=await loadRegisteredDev2Catalog(json),master=json('design/internal/mock30-component-master.json'),schema=json('schemas/mock30-registry.schema.json');
 const store=()=>createMockStore(master,schema,Object.fromEntries(Object.keys(master.records).map(k=>[k,catalog.data[k]||[]])));
@@ -51,4 +51,22 @@ test('detail radius and vegetation budget are finite registered positive values'
  assert.equal(plan.revisionId,revision.revisionId);
  assert.ok(plan.cells.length>0);
  assert.ok(Number.isFinite(plan.focus.x)&&Number.isFinite(plan.focus.z));
+});
+
+test('guardrail LOD switches at exact near/mid boundaries without dropping or duplicating rails',()=>{
+ const policy={status:'test-only',nearDistanceMeters:10,midDistanceMeters:30,maxBoundsDeltaMeters:0.2};
+ const rows=[{x:0,z:0},{x:9.999,z:0},{x:10,z:0},{x:29.999,z:0},{x:30,z:0},{x:50,z:0}];
+ const g=partitionRegisteredRailLods(rows,{x:0,z:0},policy);
+ assert.deepEqual(g.near,rows.slice(0,2));
+ assert.deepEqual(g.mid,rows.slice(2,4));
+ assert.deepEqual(g.far,rows.slice(4));
+ assert.equal(Object.values(g).flat().length,rows.length);
+ const moved=partitionRegisteredRailLods(rows,{x:50,z:0},policy);
+ assert.equal(Object.values(moved).flat().length,rows.length);
+ assert.equal(new Set(Object.values(moved).flat()).size,rows.length);
+ const far={spanX:2,spanY:1,spanZ:.5};
+ assert.deepEqual(validateRegisteredRailLodBounds({near:{spanX:2.1,spanY:1,spanZ:.5},mid:far,far},policy),far);
+ assert.throws(()=>validateRegisteredRailLodBounds({near:far,far},policy),/登録LOD外形差不正/);
+ assert.throws(()=>validateRegisteredRailLodBounds({near:{...far,spanX:3},mid:far,far},policy),/登録LOD外形差不正/);
+ assert.throws(()=>partitionRegisteredRailLods([{x:NaN,z:0}],{x:0,z:0},policy),/LOD配置座標不正/);
 });
