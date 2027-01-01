@@ -15,16 +15,16 @@ function viewport(THREE,OrbitControls,container,{pixelRatio=1.5,background='#b8c
  const ambient=new THREE.HemisphereLight(0xf5f7ff,0x768075,2.0);scene.add(ambient);const sun=new THREE.DirectionalLight(0xfff0d3,2.2);sun.position.set(150,300,100);scene.add(sun);
  const fit=()=>{const w=container.clientWidth,h=container.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}};
  const observer=new ResizeObserver(fit);observer.observe(container);fit();
- const clock=new THREE.Clock();let frame=0,disposed=false,lastSample=-Infinity,lastPhase='';const cleanup=[];
- function start(update=()=>{}){function loop(){if(disposed||!container.isConnected){dispose();return}frame=requestAnimationFrame(loop);const frameSeconds=clock.getDelta(),dt=Math.min(frameSeconds,.1);if(controls.enabled)controls.update();update(dt);renderer.render(scene,camera);container.dataset.drawCalls=String(renderer.info.render.calls);container.dataset.triangles=String(renderer.info.render.triangles);
+ const clock=new THREE.Clock();let frame=0,disposed=false,lastSample=-Infinity,lastPhase='',frameElapsedMs=0,frameCount=0;const cleanup=[];
+ function start(update=()=>{}){function loop(){if(disposed||!container.isConnected){dispose();return}frame=requestAnimationFrame(loop);const frameSeconds=clock.getDelta(),dt=Math.min(frameSeconds,.1);frameElapsedMs+=frameSeconds*1000;frameCount++;if(controls.enabled)controls.update();update(dt);renderer.render(scene,camera);container.dataset.drawCalls=String(renderer.info.render.calls);container.dataset.triangles=String(renderer.info.render.triangles);
   if(container.dataset.gameplayReady==='true'){
    const action=container.dataset.actionId??'',motion=container.dataset.motionId??'';
    const phase=action.includes('slash')||motion.toLowerCase().includes('attack')?'attack':container.dataset.actorMoving==='true'?'walk':'idle';
    const key='rendererMetrics'+phase[0].toUpperCase()+phase.slice(1);
    const now=performance.now();
    if(now-lastSample>=500||phase!==lastPhase){
-    const snapshot={revisionId:container.dataset.revisionId,phase,cameraKey:[camera.position.toArray().map(v=>v.toFixed(4)).join(','),camera.quaternion.toArray().map(v=>v.toFixed(5)).join(',')].join('|'),qualitySignature:[renderer.getPixelRatio(),renderer.getSize(new THREE.Vector2()).toArray().join('x'),renderer.outputColorSpace,renderer.toneMapping].join('|'),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,frameTimeMs:frameSeconds*1000,geometryCount:renderer.info.memory.geometries,textureCount:renderer.info.memory.textures,resources:estimateSceneResources(scene),detailRegionSerial:Number(container.dataset.detailRegionSerial??0),source:'actual-three-renderer-info'};
-    container.dataset[key]=JSON.stringify(snapshot);lastPhase=phase;lastSample=now;
+    const snapshot={revisionId:container.dataset.revisionId,phase,cameraKey:[camera.position.toArray().map(v=>v.toFixed(4)).join(','),camera.quaternion.toArray().map(v=>v.toFixed(5)).join(',')].join('|'),qualitySignature:[renderer.getPixelRatio(),renderer.getSize(new THREE.Vector2()).toArray().join('x'),renderer.outputColorSpace,renderer.toneMapping].join('|'),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,frameTimeMs:frameElapsedMs/frameCount,geometryCount:renderer.info.memory.geometries,textureCount:renderer.info.memory.textures,resources:estimateSceneResources(scene),detailRegionSerial:Number(container.dataset.detailRegionSerial??0),source:'actual-three-renderer-info'};
+    container.dataset[key]=JSON.stringify(snapshot);lastPhase=phase;lastSample=now;frameElapsedMs=0;frameCount=0;
    }
   }}loop()}
  function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);observer.disconnect();for(const fn of cleanup)fn();controls.dispose();const seen=new Set(),release=x=>{if(x&&typeof x.dispose==='function'&&!seen.has(x)){seen.add(x);x.dispose()}};scene.traverse(o=>{release(o.geometry);for(const m of [].concat(o.material??[])){for(const v of Object.values(m))if(v?.isTexture)release(v);release(m)}});renderer.dispose();renderer.domElement.remove()}
