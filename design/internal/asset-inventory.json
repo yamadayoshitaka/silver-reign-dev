@@ -3140,8 +3140,8 @@
       "references": [
         "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb"
       ],
-      "blobSha": "4f410747defac69416879baba45ec2595ff06cb1",
-      "contentLength": 4972,
+      "blobSha": "ac9a5bbab33aa3add33d4b604e8bb1ea37779293",
+      "contentLength": 5712,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18435,9 +18435,9 @@
           "note": "Parallel low/high step collision and actual Three.js phase renderer metrics"
         }
       ],
-      "blobSha": "4f410747defac69416879baba45ec2595ff06cb1",
+      "blobSha": "ac9a5bbab33aa3add33d4b604e8bb1ea37779293",
       "contentMetadata": {
-        "contentLength": 4972
+        "contentLength": 5712
       }
     },
     {
