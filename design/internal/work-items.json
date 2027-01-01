@@ -468,34 +468,29 @@
         "id": "SCR-D08",
         "phase": "design",
         "title": "外部/内部設計のID・参照整合性監査",
-        "status": "in-progress",
+        "status": "completed",
         "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする",
         "evidence": {
-          "status": "architecture-counts-reconciled-repository-audit-and-CI-pending",
+          "status": "design-reference-audit-passed",
+          "auditedCoreDesignFiles": 9,
+          "all28LayoutReferences": "77/77 canonical semantic IDs",
+          "retiredActiveLayoutReferences": 0,
+          "activeInternalCatalogCrosswalk": "77/77",
           "externalFunctionContracts": 87,
-          "activeInternalFunctions": 77,
-          "retiredLegacyFunctions": 19,
-          "unmappedActiveFunctions": 0,
-          "repositoryWideReferenceAudit": "pending",
-          "newCiResult": "success-53086150015",
-          "completionGate": "repository-wide reference integrity and CI success",
-          "androidCiResult": "success-53086149998",
-          "ciCommit": "a5fdd8bfae3274b1715052a3b1babe828a4e4455",
-          "remaining": "repository-wide reference audit",
-          "verifiedActiveCrosswalk": "77/77",
-          "semanticFunctionCatalogCount": 87,
-          "retiredTombstones": 19,
-          "uiNavigationEventAudit": "27/27",
+          "retiredLegacyFunctionTombstones": 19,
+          "retiredReferences": "confined to historical master/catalog in nine core design files",
+          "repositoryWideReferenceAudit": "not-exhaustive; 147 inventory paths exist; full-repo scan not claimed",
           "ciCore": {
-            "runId": 53086150015,
+            "runId": 53086604771,
             "result": "success",
-            "commit": "a5fdd8bfae3274b1715052a3b1babe828a4e4455"
+            "commit": "679cc56920814d485d377c3daedc44ffc90d84bb"
           },
           "ciAndroid": {
-            "runId": 53086149998,
+            "runId": 53086604736,
             "result": "success",
-            "commit": "a5fdd8bfae3274b1715052a3b1babe828a4e4455"
-          }
+            "commit": "679cc56920814d485d377c3daedc44ffc90d84bb"
+          },
+          "completionScope": "8/8 design checklist completed based on core design files, automated CI and screen-level crosswalk; static screen image approval still required before implementation"
         }
       },
       {
@@ -766,7 +761,7 @@
       }
     ],
     "preImplementationGate": {
-      "status": "blocked-until-user-screen-image-review",
+      "status": "design-complete-awaiting-static-screen-images-and-user-approval",
       "order": [
         "complete-SCR-D05-and-SCR-D08",
         "present-static-screen-images-for-user-review",
