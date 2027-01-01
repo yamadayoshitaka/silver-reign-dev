@@ -89,3 +89,23 @@ export function reconcileInventoryReferences(inventory){
  }
  return next;
 }
+
+/** Select only registered assets impacted by changed repository paths. */
+export function impactedByPaths(inventory,paths){
+ validateInventory(inventory);
+ if(!Array.isArray(paths)||paths.some(p=>!safePath(p)))error("INVENTORY_SCHEMA","invalid changed paths");
+ const byPath=new Map(inventory.records.map(r=>[r.path,r.assetId]));
+ const ids=new Set();
+ for(const path of paths){
+  const id=byPath.get(path);
+  if(id)for(const affected of impactedAssets(inventory,id))ids.add(affected);
+ }
+ return [...ids];
+}
+/** Produce a preview before a registry mutation, with no changes to the input. */
+export function previewInventoryMutation(inventory,operation,record){
+ const id=typeof record==="string"?record:record?.assetId;
+ const affected=operation==="create"?[]:impactedAssets(inventory,id);
+ const next=mutateInventory(inventory,operation,record);
+ return {operation,assetId:id,affected,inventory:next};
+}
