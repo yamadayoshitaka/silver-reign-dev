@@ -23,14 +23,18 @@ function normalizeOperations(input,inventory){
   if(step.type==="create"){
    const record=step.record;
    if(!record||record.id!==record.assetId||!record.path||!record.repository||!Array.isArray(record.dependencies)||!Array.isArray(record.dependents)||!Array.isArray(record.externalDesignIds)||record.exists!==false)throw Error("SHARED_DRAFT_ASSET_SCHEMA");
-   return {operation:"create",record:{...record,version:record.version??1}};
+   const created={...record,version:record.version??1};delete created.id;
+   current.set(created.assetId,created);
+   return {operation:"create",record:created};
   }
   const id=step.id;
   if(typeof id!=="string"||!current.has(id))throw Error("SHARED_DRAFT_UNKNOWN_ASSET");
-  if(step.type==="delete")return {operation:"delete",record:id};
+  if(step.type==="delete"){current.set(id,{...current.get(id),exists:false,lifecycleStatus:"deleted",version:(current.get(id).version??0)+1});return {operation:"delete",record:id}}
   const prior=current.get(id);
   if(step.expectedVersion!==prior.version||!step.patch||typeof step.patch!=="object"||Array.isArray(step.patch)||["assetId","path","repository","version","blobSha","exists"].some(k=>Object.hasOwn(step.patch,k)))throw Error("SHARED_DRAFT_REVISION_OR_PATCH");
-  return {operation:"update",record:{...prior,...step.patch,assetId:id,version:prior.version}};
+  const updated={...prior,...step.patch,assetId:id,version:prior.version};
+  current.set(id,{...updated,version:(prior.version??0)+1});
+  return {operation:"update",record:updated};
  });
 }
 const {inventory,changes}=mutateInventoryBatch(before,normalizeOperations(request,before));

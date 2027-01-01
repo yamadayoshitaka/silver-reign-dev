@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "3e65b031cc0dc832e56e6d601999c96fda2bbf65",
-      "contentLength": 32882,
+      "blobSha": "5fa1627570294e183450a5b9c4ddac7556b7a98c",
+      "contentLength": 33277,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3217,8 +3217,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "3c36e9f196973a52519701d021fc245d62d16fa2",
-      "contentLength": 3855,
+      "blobSha": "c3a13993c9b848ebfabd63663f1e0252b7e79bd1",
+      "contentLength": 4142,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3235,8 +3235,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "808a27db9f4a07b52091082cc2d51deaee47b387",
-      "contentLength": 4227,
+      "blobSha": "18e2c72b838ba5eecdd2839f23a9bb4727fe79c3",
+      "contentLength": 5503,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -16101,7 +16101,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 59,
+      "version": 60,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16519,11 +16519,18 @@
           "previousBlobSha": "13aa02917c39d0136142a8cb4f7389476185603b",
           "blobSha": "3e65b031cc0dc832e56e6d601999c96fda2bbf65",
           "note": "Bridge browser shared draft into validated persistent CLI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "3e65b031cc0dc832e56e6d601999c96fda2bbf65",
+          "blobSha": "5fa1627570294e183450a5b9c4ddac7556b7a98c",
+          "note": "Track sequential draft operation revisions"
         }
       ],
-      "blobSha": "3e65b031cc0dc832e56e6d601999c96fda2bbf65",
+      "blobSha": "5fa1627570294e183450a5b9c4ddac7556b7a98c",
       "contentMetadata": {
-        "contentLength": 32882
+        "contentLength": 33277
       }
     },
     {
@@ -17876,7 +17883,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/apply-inventory-mutations.mjs",
       "exists": true,
-      "version": 6,
+      "version": 7,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17923,11 +17930,18 @@
           "previousBlobSha": "5187a8e2492b240a5b108f4697da888e535a027f",
           "blobSha": "3c36e9f196973a52519701d021fc245d62d16fa2",
           "note": "Bridge browser shared draft into validated persistent CLI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "3c36e9f196973a52519701d021fc245d62d16fa2",
+          "blobSha": "c3a13993c9b848ebfabd63663f1e0252b7e79bd1",
+          "note": "Track sequential draft operation revisions"
         }
       ],
-      "blobSha": "3c36e9f196973a52519701d021fc245d62d16fa2",
+      "blobSha": "c3a13993c9b848ebfabd63663f1e0252b7e79bd1",
       "contentMetadata": {
-        "contentLength": 3855
+        "contentLength": 4142
       }
     },
     {
@@ -18017,7 +18031,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/inventory-persistence.test.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18050,11 +18064,18 @@
           "previousBlobSha": "ac458c20824e802cab52f1dcca4d449e77053a5d",
           "blobSha": "808a27db9f4a07b52091082cc2d51deaee47b387",
           "note": "Bridge browser shared draft into validated persistent CLI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "808a27db9f4a07b52091082cc2d51deaee47b387",
+          "blobSha": "18e2c72b838ba5eecdd2839f23a9bb4727fe79c3",
+          "note": "Track sequential draft operation revisions"
         }
       ],
-      "blobSha": "808a27db9f4a07b52091082cc2d51deaee47b387",
+      "blobSha": "18e2c72b838ba5eecdd2839f23a9bb4727fe79c3",
       "contentMetadata": {
-        "contentLength": 4227
+        "contentLength": 5503
       }
     },
     {

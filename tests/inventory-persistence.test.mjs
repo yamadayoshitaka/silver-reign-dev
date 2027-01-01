@@ -57,3 +57,18 @@ test('browser-only shared drafts fail closed without writing inventory',async()=
   assert.equal(await readFile(registry,'utf8'),initial);
  }finally{await rm(dir,{recursive:true,force:true})}
 });
+
+test('sequential shared draft updates enforce versions across the same batch',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'shared-sequential-'));
+ const registry=join(dir,'inventory.json'),request=join(dir,'request.json');
+ const env={...process.env,NODE_ENV:'test',INVENTORY_TEST_FILE:registry,INVENTORY_MUTATION_DRY_RUN:'0'};
+ const run=()=>execFileSync(process.execPath,[script,request],{env,encoding:'utf8'});
+ try{
+  const initial=JSON.stringify({schemaVersion:1,records:[rec('A')]});await writeFile(registry,initial);
+  const batch={format:'silver-reign-shared-operations',schemaVersion:1,source:'browser-local-draft',applied:false,operations:[{type:'update',id:'A',expectedVersion:1,patch:{kind:'material'}},{type:'update',id:'A',expectedVersion:2,patch:{kind:'texture'}}]};
+  await writeFile(request,JSON.stringify(batch));assert.match(run(),/"saved": true/);
+  const saved=JSON.parse(await readFile(registry,'utf8'));assert.equal(saved.records[0].version,3);assert.equal(saved.records[0].kind,'texture');
+  await writeFile(registry,initial);batch.operations[1].expectedVersion=1;await writeFile(request,JSON.stringify(batch));
+  assert.throws(run);assert.equal(await readFile(registry,'utf8'),initial);
+ }finally{await rm(dir,{recursive:true,force:true})}
+});

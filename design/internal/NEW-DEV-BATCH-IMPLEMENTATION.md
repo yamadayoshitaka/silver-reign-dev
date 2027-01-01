@@ -218,3 +218,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-03 shared draft to persistent CLI adapter
 - The existing atomic inventory mutation CLI accepts browser `silver-reign-shared-operations` drafts, translating create/update/delete to inventory operations with strict schema and revision checks. Browser-only records lacking repository/path/dependency metadata are rejected rather than invented. Dry-run is default; explicit `INVENTORY_MUTATION_DRY_RUN=0` is required to persist, with existing lock, revision guard, and reference validation. This is a local trusted CLI bridge, not authenticated browser-to-GitHub persistence.
+
+### Shared draft ordered-batch revision integrity
+- The shared-draft CLI translator tracks created, updated and deleted records within the same batch. Subsequent operations must match the version produced by earlier steps; stale second updates abort before any disk write. Browser-only `id` is stripped from the canonical inventory record. Regression covers valid and stale two-update batches.
