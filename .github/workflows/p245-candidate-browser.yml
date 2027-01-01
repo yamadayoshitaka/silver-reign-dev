@@ -1,0 +1,44 @@
+name: Isolated P245 candidate render and walk
+on:
+  push:
+    branches: [dev-walk3d]
+    paths:
+      - 'tests/p245-candidate-browser.e2e.mjs'
+      - '.github/workflows/p245-candidate-browser.yml'
+permissions:
+  contents: read
+jobs:
+  candidate-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate exact unapproved candidate
+        run: |
+          python3 scripts/build-p245-docking-candidate.py --output candidate-inspection
+          python3 - <<'PY'
+          import json
+          expected=json.load(open('data/migration/dev2-character-audio/p245-docking-candidate-manifest.json'))['artifact']['sha256']
+          actual=json.load(open('candidate-inspection/candidate-report.json'))['sha256']
+          assert expected==actual, (expected,actual)
+          PY
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 three@0.170.0
+      - run: npx playwright install --with-deps chromium
+      - name: Inspect candidate and exercise exact embedded skeletal motion on Erindor
+        run: |
+          python3 -m http.server 8767 --bind 127.0.0.1 > /tmp/p245-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          node tests/p245-candidate-browser.e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P245-candidate-render-review
+          path: |
+            candidate-inspection/*.png
+            candidate-inspection/candidate-report.json
+          retention-days: 7
+          if-no-files-found: warn

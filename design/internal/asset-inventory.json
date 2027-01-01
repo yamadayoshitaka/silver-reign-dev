@@ -2187,6 +2187,33 @@
       "blobSha": "620d11b96a4012737f579306bef753219c6b6e5a",
       "contentLength": 3662,
       "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "tests/p245-candidate-browser.e2e.mjs",
+      "exists": true,
+      "kind": "test",
+      "references": [
+        "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json",
+        "src/viewer/registered-walk-character.mjs",
+        "src/viewer/walk3d-preview.mjs",
+        "src/core/dev2-erindor-import.mjs"
+      ],
+      "blobSha": "d97fab354eb880f098d810025065defcd1d0680f",
+      "contentLength": 6962,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": ".github/workflows/p245-candidate-browser.yml",
+      "exists": true,
+      "kind": "workflow",
+      "references": [
+        "tests/p245-candidate-browser.e2e.mjs",
+        "scripts/build-p245-docking-candidate.py",
+        "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json"
+      ],
+      "blobSha": "1e0c58afabbc335e60945227c6d5d37e4aeed44f",
+      "contentLength": 1677,
+      "verifiedBy": "local exact Git blob hash"
     }
   ],
   "notVerified": [
@@ -7440,6 +7467,11 @@
           "targetId": "FILE-197",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-205",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -7834,6 +7866,11 @@
         },
         {
           "targetId": "FILE-129",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-205",
           "relation": "referenced-by-file",
           "required": true
         }
@@ -8915,6 +8952,11 @@
         },
         {
           "targetId": "FILE-139",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-205",
           "relation": "referenced-by-file",
           "required": true
         }
@@ -11774,6 +11816,11 @@
           "targetId": "FILE-204",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-206",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -11893,6 +11940,16 @@
           "targetId": "FILE-199",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-205",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-206",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -11914,6 +11971,107 @@
       },
       "ciRunId": null,
       "testResult": "local candidate projection test passed; CI pending"
+    },
+    {
+      "assetId": "FILE-205",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/p245-candidate-browser.e2e.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-204",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-138",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-121",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-115",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-206",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [
+        "EX-08-CHARACTER-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "d97fab354eb880f098d810025065defcd1d0680f",
+          "note": "Isolated candidate render & Erindor walk browser verification, no publication"
+        }
+      ],
+      "blobSha": "d97fab354eb880f098d810025065defcd1d0680f",
+      "contentMetadata": {
+        "contentLength": 6962
+      },
+      "ciRunId": null,
+      "testResult": "browser CI pending"
+    },
+    {
+      "assetId": "FILE-206",
+      "kind": "workflow",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": ".github/workflows/p245-candidate-browser.yml",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-205",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-202",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-204",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [],
+      "externalDesignIds": [
+        "EX-08-CHARACTER-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "1e0c58afabbc335e60945227c6d5d37e4aeed44f",
+          "note": "Isolated candidate render & Erindor walk browser verification, no publication"
+        }
+      ],
+      "blobSha": "1e0c58afabbc335e60945227c6d5d37e4aeed44f",
+      "contentMetadata": {
+        "contentLength": 1677
+      },
+      "ciRunId": null,
+      "testResult": "browser CI pending"
     }
   ]
 }
