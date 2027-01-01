@@ -19,3 +19,10 @@ test('missing and mismatched master clips are explicitly reported, not fabricate
  base.actions[0].requestedMotionId=motion.id;base.actions[0].clipName='wrong';
  assert.equal(auditRegisteredMotions(character,base).issues[0].reason,'clip-mismatch');
 });
+
+test('duplicate action identifiers are rejected without claiming GLB verification',()=>{
+ const a=actor.actions[0];const report=auditRegisteredMotions(character,{...actor,actions:[a,{...a}]});
+ assert.ok(report.issues.some(x=>x.reason==='invalid-or-duplicate-action'));
+ assert.equal(report.verifiedGlbClipCount,0);
+ assert.equal(report.formalPlacementAllowed,false);
+});
