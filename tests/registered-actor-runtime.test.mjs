@@ -151,3 +151,19 @@ test('saved 2D sloped terrain drives footprint elevation without hovering or pen
  }
  assert.ok(prev>4);
 });
+
+test('saved L1 contact, step and fall regression use one registered physics source',async()=>{
+ const collider=field((x)=>x>=8?-3:x*.04);
+ const {actor}=create({collider,spawn:{x:3,z:4}});
+ const {terrainSupport}=await import('../src/core/terrain-locomotion.mjs');
+ let grounded=0,airborne=0;
+ for(let i=0;i<35;i++){
+  const s=await frame(actor,{x:1});
+  const contact=terrainSupport(collider,s.x,s.z,p);
+  assert.ok(contact);
+  if(s.grounded){grounded++;assert.ok(s.footY>=contact.footY-.03)}
+  else airborne++;
+ }
+ assert.ok(grounded>0);
+ assert.ok(airborne>0);
+});
