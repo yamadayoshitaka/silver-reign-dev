@@ -357,3 +357,27 @@ test('saved L1 inclined terrain retains capsule support through fall damage, dow
  assert.ok(sawFall&&sawDamage&&sawDown&&sawRecover);
  assert.ok(played.some(([clip])=>clip==='down')&&played.some(([clip])=>clip==='recover'));
 });
+
+test('saved L1 coastline transitions from land to water, tread, dive and surface without teleporting',async()=>{
+ const coast=field((x)=>x<8?1:-6);
+ const {actor,played}=create({collider:coast,spawn:{x:4,z:4},waterAt:()=>0,faceOffsetM:()=>.5});
+ let s=await frame(actor);
+ assert.equal(s.swimming,false);
+ let entered=false;
+ for(let i=0;i<100;i++){
+  s=await frame(actor,{x:1});
+  if(s.swimming){entered=true;break}
+ }
+ assert.ok(entered,'L1 coastline entry must occur');
+ assert.ok(s.x>=8,'entry must be over registered submerged terrain');
+ assert.equal(s.submerged,false);
+ let diveSeen=false;
+ for(let i=0;i<25;i++){s=await frame(actor,{dive:true});if(s.submerged){diveSeen=true;break}}
+ assert.ok(diveSeen,'registered dive input must submerge measured face');
+ assert.equal(s.clipName,'dive');
+ let surfaced=false;
+ for(let i=0;i<100;i++){s=await frame(actor);if(!s.submerged){surfaced=true;break}}
+ assert.ok(surfaced,'buoyancy must restore surface breathing');
+ assert.equal(s.air,master.vitals.deathSeconds);
+ assert.ok(played.some(([clip])=>clip==='dive'));
+});
