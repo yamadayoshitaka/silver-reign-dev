@@ -1,0 +1,63 @@
+name: P245 Erindor dev viewer quality gate
+on:
+  push:
+    branches: [dev-walk3d]
+    paths:
+      - '.github/workflows/p245-dev-viewer.yml'
+      - 'scripts/optimize-p245-dev.mjs'
+      - 'design/p245-dev-viewer-character.json'
+      - 'prototype/data-driven/erindor-p245-dev.html'
+      - 'tests/p245-dev-viewer.e2e.mjs'
+permissions:
+  contents: read
+jobs:
+  dev-viewer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build verified P245 candidate and optimize hair geometry only
+        run: |
+          python3 scripts/build-p245-docking-candidate.py --output candidate-inspection
+          npm install --no-save --no-package-lock --ignore-scripts @gltf-transform/core@4.1.1 @gltf-transform/extensions@4.1.1 @gltf-transform/functions@4.1.1 meshoptimizer@0.22.0 playwright@1.51.1 three@0.170.0
+          node scripts/optimize-p245-dev.mjs candidate-inspection/P245_DOCKED_CANDIDATE.glb candidate-inspection/P245_DOCKED_DEV.glb candidate-inspection/optimization.json
+          mkdir -p vendor/three
+          mkdir -p vendor/three/examples/jsm/{loaders,utils}
+          cp -a node_modules/three/build vendor/three/
+          cp node_modules/three/examples/jsm/loaders/GLTFLoader.js vendor/three/examples/jsm/loaders/
+          cp node_modules/three/examples/jsm/utils/BufferGeometryUtils.js vendor/three/examples/jsm/utils/
+      - run: npx playwright install --with-deps chromium
+      - name: Real GLB rendering, skeletal motion and walk, development entrypoint
+        run: |
+          python3 -m http.server 8767 --bind 127.0.0.1 > /tmp/p245-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          node tests/p245-dev-viewer.e2e.mjs
+      - name: Package only development viewer after gates
+        run: |
+          mkdir -p "$RUNNER_TEMP/dev-viewer/candidate-inspection"
+          mkdir -p "$RUNNER_TEMP/dev-viewer/prototype/data-driven" "$RUNNER_TEMP/dev-viewer/design" "$RUNNER_TEMP/dev-viewer/data/migration"
+          cp prototype/data-driven/erindor-p245-dev.html "$RUNNER_TEMP/dev-viewer/prototype/data-driven/"
+          cp -a src vendor "$RUNNER_TEMP/dev-viewer/"
+          cp design/{p245-dev-viewer-character,walk3d-runtime-masters,ui-atomic-masters,event-program-bindings}.json "$RUNNER_TEMP/dev-viewer/design/"
+          cp data/migration/erindor-test-stage.json "$RUNNER_TEMP/dev-viewer/data/migration/"
+          cp -a data/migration/dev2-erindor "$RUNNER_TEMP/dev-viewer/data/migration/"
+          cp candidate-inspection/P245_DOCKED_DEV.glb candidate-inspection/optimization.json "$RUNNER_TEMP/dev-viewer/candidate-inspection/"
+          printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=prototype/data-driven/erindor-p245-dev.html"><a href="prototype/data-driven/erindor-p245-dev.html">エリンドル開発専用3D</a>' > "$RUNNER_TEMP/dev-viewer/index.html"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/dev-viewer/DEV-COMMIT.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p245-erindor-dev-viewer
+          path: ${{ runner.temp }}/dev-viewer
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p245-dev-viewer-review
+          path: |
+            candidate-inspection/*.png
+            candidate-inspection/optimization.json
+          retention-days: 7

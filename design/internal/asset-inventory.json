@@ -2214,6 +2214,67 @@
       "blobSha": "1e0c58afabbc335e60945227c6d5d37e4aeed44f",
       "contentLength": 1677,
       "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "scripts/optimize-p245-dev.mjs",
+      "blobSha": "82a95744797926d1ac56d2c22d76203162c77526",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "scripts/build-p245-docking-candidate.py"
+      ],
+      "verifiedBy": "local exact Git blob hash",
+      "contentLength": 2744
+    },
+    {
+      "path": "design/p245-dev-viewer-character.json",
+      "blobSha": "68184a6b544920a5812b5223250c1bc43c386ee3",
+      "exists": true,
+      "kind": "json",
+      "references": [
+        "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json"
+      ],
+      "verifiedBy": "local exact Git blob hash",
+      "contentLength": 1454
+    },
+    {
+      "path": "prototype/data-driven/erindor-p245-dev.html",
+      "blobSha": "8a1e9c3af08ad8326476688bf645fa36e5f56af8",
+      "exists": true,
+      "kind": "code",
+      "references": [
+        "design/p245-dev-viewer-character.json",
+        "src/viewer/walk3d-preview.mjs",
+        "data/migration/erindor-test-stage.json",
+        "design/walk3d-runtime-masters.json"
+      ],
+      "verifiedBy": "local exact Git blob hash",
+      "contentLength": 2925
+    },
+    {
+      "path": "tests/p245-dev-viewer.e2e.mjs",
+      "blobSha": "b9b3db63c9fa9e548e645785c0b57a96cd464b0c",
+      "exists": true,
+      "kind": "test",
+      "references": [
+        "prototype/data-driven/erindor-p245-dev.html",
+        "design/p245-dev-viewer-character.json"
+      ],
+      "verifiedBy": "local exact Git blob hash",
+      "contentLength": 6653
+    },
+    {
+      "path": ".github/workflows/p245-dev-viewer.yml",
+      "blobSha": "eaccdcafc521fc9d6bf27673892c5353c614d589",
+      "exists": true,
+      "kind": "workflow",
+      "references": [
+        "scripts/optimize-p245-dev.mjs",
+        "tests/p245-dev-viewer.e2e.mjs",
+        "prototype/data-driven/erindor-p245-dev.html"
+      ],
+      "verifiedBy": "local exact Git blob hash",
+      "contentLength": 3498
     }
   ],
   "notVerified": [
@@ -6670,6 +6731,11 @@
           "targetId": "FILE-114",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-209",
+          "relation": "references-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -7289,6 +7355,11 @@
           "targetId": "FILE-188",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-209",
+          "relation": "references-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -7872,6 +7943,11 @@
         {
           "targetId": "FILE-205",
           "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-209",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -11828,6 +11904,11 @@
           "targetId": "FILE-206",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-207",
+          "relation": "references-file",
+          "required": true
         }
       ],
       "externalDesignIds": [
@@ -11956,6 +12037,11 @@
         {
           "targetId": "FILE-206",
           "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-208",
+          "relation": "references-file",
           "required": true
         }
       ],
@@ -12086,6 +12172,235 @@
       },
       "ciRunId": 53099404536,
       "testResult": "CI success; candidate-only"
+    },
+    {
+      "assetId": "FILE-207",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "scripts/optimize-p245-dev.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-202",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-211",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-08-CHARACTER-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "82a95744797926d1ac56d2c22d76203162c77526",
+          "note": "Development-only P245 optimized viewer quality gate; CI pending"
+        }
+      ],
+      "blobSha": "82a95744797926d1ac56d2c22d76203162c77526",
+      "contentMetadata": {
+        "contentLength": 2744
+      }
+    },
+    {
+      "assetId": "FILE-208",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/p245-dev-viewer-character.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-204",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-209",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-210",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-08-CHARACTER-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "68184a6b544920a5812b5223250c1bc43c386ee3",
+          "note": "Development-only P245 optimized viewer quality gate; CI pending"
+        }
+      ],
+      "blobSha": "68184a6b544920a5812b5223250c1bc43c386ee3",
+      "contentMetadata": {
+        "contentLength": 1454
+      }
+    },
+    {
+      "assetId": "FILE-209",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "prototype/data-driven/erindor-p245-dev.html",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-208",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-121",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-103",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-113",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-210",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-211",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-08-CHARACTER-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "8a1e9c3af08ad8326476688bf645fa36e5f56af8",
+          "note": "Development-only P245 optimized viewer quality gate; CI pending"
+        }
+      ],
+      "blobSha": "8a1e9c3af08ad8326476688bf645fa36e5f56af8",
+      "contentMetadata": {
+        "contentLength": 2925
+      }
+    },
+    {
+      "assetId": "FILE-210",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/p245-dev-viewer.e2e.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-209",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-208",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-211",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-08-CHARACTER-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "b9b3db63c9fa9e548e645785c0b57a96cd464b0c",
+          "note": "Development-only P245 optimized viewer quality gate; CI pending"
+        }
+      ],
+      "blobSha": "b9b3db63c9fa9e548e645785c0b57a96cd464b0c",
+      "contentMetadata": {
+        "contentLength": 6653
+      }
+    },
+    {
+      "assetId": "FILE-211",
+      "kind": "workflow",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": ".github/workflows/p245-dev-viewer.yml",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-207",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-210",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-209",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-08-CHARACTER-LIST"
+      ],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "blobSha": "eaccdcafc521fc9d6bf27673892c5353c614d589",
+          "note": "Development-only P245 optimized viewer quality gate; CI pending"
+        }
+      ],
+      "blobSha": "eaccdcafc521fc9d6bf27673892c5353c614d589",
+      "contentMetadata": {
+        "contentLength": 3498
+      }
     }
   ]
 }

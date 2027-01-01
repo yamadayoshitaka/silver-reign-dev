@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "qualityStatus": "test-only",
+  "characterMaster": {
+    "id": "CHAR-P245-DOCKED-DEV",
+    "modelId": "ASSET-P245-DOCKED-DEV",
+    "qualityStatus": "test-only",
+    "scale": 1,
+    "footOriginY": -0.001,
+    "forwardYawRadians": 0,
+    "fadeSeconds": 0.12,
+    "motionIds": {
+      "idle": "MOT-P245-DEV-IDLE",
+      "walk": "MOT-P245-DEV-WALK",
+      "attack": "MOT-P245-DEV-SLASH-DOWN"
+    }
+  },
+  "modelAsset": {
+    "id": "ASSET-P245-DOCKED-DEV",
+    "assetPath": "candidate-inspection/P245_DOCKED_DEV.glb",
+    "qualityStatus": "test-only",
+    "formalPlacementAllowed": false,
+    "isP245": true
+  },
+  "motionMasters": [
+    {
+      "id": "MOT-P245-DEV-IDLE",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "idle",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-WALK",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "walk",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-SLASH-DOWN",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "slash_down",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place"
+    }
+  ],
+  "sourceNote": "Optimized copy of existing P245 docking candidate; test only; all original animation names and skins must survive. No formal asset approval."
+}
