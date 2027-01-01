@@ -3,7 +3,7 @@
   "status": "draft-pending-review",
   "approval": "pending",
   "source": "design/screens.json",
-  "screenCount": 25,
+  "screenCount": 28,
   "items": [
     {
       "screenId": "EX-00-MENU",
@@ -1073,6 +1073,102 @@
       "navigationIds": [],
       "status": "draft",
       "approval": "pending"
+    },
+    {
+      "screenId": "EX-06-UI-LIST",
+      "requirementIds": [],
+      "functionIds": [
+        "EX-06-UI-LIST-FUNC-RENDER",
+        "EX-06-UI-LIST-FUNC-OP-001",
+        "EX-06-UI-LIST-FUNC-OP-002"
+      ],
+      "specIds": [
+        "EX-06-UI-LIST-SPEC-UI-RENDER",
+        "EX-06-UI-LIST-SPEC-ERR-INVALID-INPUT",
+        "EX-06-UI-LIST-SPEC-ERR-UNAVAILABLE",
+        "EX-06-UI-LIST-SPEC-OP-001",
+        "EX-06-UI-LIST-SPEC-OP-002"
+      ],
+      "operations": [
+        {
+          "operation": "list",
+          "functionId": "EX-06-UI-LIST-FUNC-OP-001",
+          "specId": "EX-06-UI-LIST-SPEC-OP-001"
+        },
+        {
+          "operation": "inspect",
+          "functionId": "EX-06-UI-LIST-FUNC-OP-002",
+          "specId": "EX-06-UI-LIST-SPEC-OP-002"
+        }
+      ],
+      "uiIds": [],
+      "navigationIds": [],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-07-BINDINGS-LIST",
+      "requirementIds": [],
+      "functionIds": [
+        "EX-07-BINDINGS-LIST-FUNC-RENDER",
+        "EX-07-BINDINGS-LIST-FUNC-OP-001",
+        "EX-07-BINDINGS-LIST-FUNC-OP-002"
+      ],
+      "specIds": [
+        "EX-07-BINDINGS-LIST-SPEC-UI-RENDER",
+        "EX-07-BINDINGS-LIST-SPEC-ERR-INVALID-INPUT",
+        "EX-07-BINDINGS-LIST-SPEC-ERR-UNAVAILABLE",
+        "EX-07-BINDINGS-LIST-SPEC-OP-001",
+        "EX-07-BINDINGS-LIST-SPEC-OP-002"
+      ],
+      "operations": [
+        {
+          "operation": "list",
+          "functionId": "EX-07-BINDINGS-LIST-FUNC-OP-001",
+          "specId": "EX-07-BINDINGS-LIST-SPEC-OP-001"
+        },
+        {
+          "operation": "inspect",
+          "functionId": "EX-07-BINDINGS-LIST-FUNC-OP-002",
+          "specId": "EX-07-BINDINGS-LIST-SPEC-OP-002"
+        }
+      ],
+      "uiIds": [],
+      "navigationIds": [],
+      "status": "draft",
+      "approval": "pending"
+    },
+    {
+      "screenId": "EX-08-CHARACTER-LIST",
+      "requirementIds": [],
+      "functionIds": [
+        "EX-08-CHARACTER-LIST-FUNC-RENDER",
+        "EX-08-CHARACTER-LIST-FUNC-OP-001",
+        "EX-08-CHARACTER-LIST-FUNC-OP-002"
+      ],
+      "specIds": [
+        "EX-08-CHARACTER-LIST-SPEC-UI-RENDER",
+        "EX-08-CHARACTER-LIST-SPEC-ERR-INVALID-INPUT",
+        "EX-08-CHARACTER-LIST-SPEC-ERR-UNAVAILABLE",
+        "EX-08-CHARACTER-LIST-SPEC-OP-001",
+        "EX-08-CHARACTER-LIST-SPEC-OP-002"
+      ],
+      "operations": [
+        {
+          "operation": "list",
+          "functionId": "EX-08-CHARACTER-LIST-FUNC-OP-001",
+          "specId": "EX-08-CHARACTER-LIST-SPEC-OP-001"
+        },
+        {
+          "operation": "inspect",
+          "functionId": "EX-08-CHARACTER-LIST-FUNC-OP-002",
+          "specId": "EX-08-CHARACTER-LIST-SPEC-OP-002"
+        }
+      ],
+      "uiIds": [],
+      "navigationIds": [],
+      "status": "draft",
+      "approval": "pending"
     }
   ],
   "rules": [
@@ -1084,6 +1180,7 @@
   "limitations": [
     "Screen operations remain provisional and may not enumerate all behaviors",
     "No browser/Android runtime verification implied",
-    "Existing IDs are opaque legacy IDs; generated suffixes do not migrate them"
+    "Existing IDs are opaque legacy IDs; generated suffixes do not migrate them",
+    "3 newly registered screen function specs are drafts; program bindings and field-level requirements are not approved"
   ]
 }
