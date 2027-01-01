@@ -7,6 +7,22 @@
       "name": "星環世界（テスト）",
       "usageType": "test",
       "description": "テスト領域。実データに接続しない"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "worldId": "TEST-WORLD-002",
+      "name": "開発テスト世界",
+      "usageType": "test",
+      "description": "モック操作確認用"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "worldId": "TEST-WORLD-003",
+      "name": "地形検証世界",
+      "usageType": "test",
+      "description": "2D配置試験用"
     }
   ],
   "world-placement": [
@@ -31,6 +47,28 @@
         1,
         1
       ]
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "instanceId": "TEST-WORLD-PLACEMENT-002",
+      "worldId": "TEST-WORLD-001",
+      "continentId": "TEST-CONTINENT-002",
+      "position": [
+        3,
+        0,
+        2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
     }
   ],
   "continent": [
@@ -39,6 +77,20 @@
       "version": 1,
       "environment": "test",
       "name": "エリンドル大陸（テスト）"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "continentId": "TEST-CONTINENT-002",
+      "name": "ノルディア大陸",
+      "description": "テスト"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "continentId": "TEST-CONTINENT-003",
+      "name": "アストリア大陸",
+      "description": "テスト"
     }
   ],
   "object": [
@@ -47,7 +99,33 @@
       "version": 1,
       "environment": "test",
       "name": "石の柱",
+      "category": "part",
+      "materialMasterId": "TEST-MATERIAL-001"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "objectId": "TEST-OBJECT-002",
+      "name": "草原のベース",
       "category": "base"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "objectId": "TEST-OBJECT-003",
+      "name": "石造門 ASSY",
+      "category": "ASSY",
+      "parts": [
+        "TEST-OBJECT-001"
+      ]
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "objectId": "TEST-OBJECT-004",
+      "name": "石柱バリエーション",
+      "category": "patterns",
+      "parentObjectId": "TEST-OBJECT-001"
     }
   ],
   "building": [
@@ -65,13 +143,35 @@
       "environment": "test",
       "name": "BGMサンプル（無音）",
       "category": "BGM"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "audioId": "TEST-AUDIO-002",
+      "name": "足音（テスト・無音）",
+      "category": "SE",
+      "targetKind": "action",
+      "targetId": "TEST-ACTION-001"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "audioId": "TEST-AUDIO-003",
+      "name": "風音（テスト・無音）",
+      "category": "ambient",
+      "targetKind": "environment",
+      "targetId": "TEST-ENVIRONMENT-001"
     }
   ],
   "generation": [
     {
       "jobId": "TEST-GENERATION-001",
       "version": 1,
-      "environment": "test"
+      "environment": "test",
+      "targetMasterKind": "object",
+      "targetMasterId": "TEST-OBJECT-003",
+      "quality": "mock",
+      "lod": true
     }
   ],
   "ui": [
@@ -79,7 +179,15 @@
       "uiId": "TEST-UI-001",
       "version": 1,
       "environment": "test",
-      "name": "攻撃ボタン"
+      "name": "攻撃ボタン",
+      "x": 80,
+      "y": 76,
+      "width": 64,
+      "height": 64,
+      "gesture": "tap",
+      "eventId": "TEST-EVENT-001",
+      "programId": "TEST-PROGRAM-001",
+      "styleId": "TEST-STYLE-001"
     }
   ],
   "event": [
@@ -87,7 +195,10 @@
       "eventId": "TEST-EVENT-001",
       "version": 1,
       "environment": "test",
-      "name": "テストイベント"
+      "name": "テストイベント",
+      "trigger": "tap",
+      "programId": "TEST-PROGRAM-001",
+      "conditions": "テスト環境"
     }
   ],
   "character": [
@@ -95,7 +206,12 @@
       "characterId": "TEST-CHARACTER-001",
       "version": 1,
       "environment": "test",
-      "name": "検証用剣士"
+      "name": "検証用剣士",
+      "rigId": "TEST-RIG-001",
+      "actionIds": [
+        "TEST-ACTION-001",
+        "TEST-ACTION-002"
+      ]
     }
   ],
   "action": [
@@ -105,6 +221,34 @@
       "environment": "test",
       "name": "歩行",
       "category": "movement"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "actionId": "TEST-ACTION-002",
+      "name": "弱攻撃",
+      "category": "combat"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "actionId": "TEST-ACTION-003",
+      "name": "着地",
+      "category": "physics"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "actionId": "TEST-ACTION-004",
+      "name": "雨の反応",
+      "category": "environment"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "actionId": "TEST-ACTION-005",
+      "name": "扉を開く",
+      "category": "interaction"
     }
   ],
   "motion": [
@@ -122,7 +266,30 @@
       "version": 1,
       "environment": "test",
       "name": "石材",
-      "category": "wood"
+      "category": "stone",
+      "mass": 10,
+      "restitution": 0.2,
+      "friction": 0.7,
+      "breakable": true,
+      "colliderId": "TEST-COLLIDER-001"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "materialId": "TEST-MATERIAL-002",
+      "name": "木材",
+      "category": "wood",
+      "mass": 4,
+      "friction": 0.5
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "materialId": "TEST-MATERIAL-003",
+      "name": "金属",
+      "category": "metal",
+      "mass": 16,
+      "friction": 0.3
     }
   ],
   "asset": [
@@ -141,6 +308,38 @@
       "environment": "test",
       "name": "参照整合性（模擬）",
       "category": "3D rendering"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "testId": "TEST-TEST-002",
+      "name": "物理（模擬）",
+      "category": "physics",
+      "qualityStatus": "未検証"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "testId": "TEST-TEST-003",
+      "name": "ゲーム操作（模擬）",
+      "category": "game controls",
+      "qualityStatus": "未検証"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "testId": "TEST-TEST-004",
+      "name": "データ整合性（模擬）",
+      "category": "data integrity",
+      "qualityStatus": "未検証"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "testId": "TEST-TEST-005",
+      "name": "Android（模擬）",
+      "category": "Android",
+      "qualityStatus": "未検証"
     }
   ],
   "master": [
@@ -157,7 +356,13 @@
       "profileId": "TEST-OPTIMIZATION-001",
       "version": 1,
       "environment": "test",
-      "name": "Pixel 8a向け"
+      "name": "Pixel 8a向け",
+      "targetMasterKind": "object",
+      "targetMasterId": "TEST-OBJECT-003",
+      "deviceProfile": "Pixel 8a",
+      "polygonBudget": 15000,
+      "textureBudget": 1024,
+      "instancing": true
     }
   ],
   "environment": [
@@ -165,14 +370,23 @@
       "environmentId": "TEST-ENVIRONMENT-001",
       "version": 1,
       "environment": "test",
-      "name": "晴天"
+      "name": "晴天",
+      "weather": "晴れ",
+      "hour": 14,
+      "season": "夏",
+      "eventId": "TEST-EVENT-001"
     }
   ],
   "settings": [
     {
       "settingsId": "TEST-SETTINGS-001",
       "version": 1,
-      "environment": "test"
+      "environment": "test",
+      "movementSpeed": 1,
+      "camera": "behind",
+      "graphics": "medium",
+      "audioVolume": 0.7,
+      "debug": false
     }
   ],
   "dependency": [
@@ -206,6 +420,26 @@
       "version": 1,
       "environment": "test",
       "level": "INFO"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "logId": "TEST-LOG-002",
+      "level": "WARN",
+      "screenId": "EX-01-MAP2D-EDIT",
+      "eventId": "TEST-EVENT-001",
+      "programId": "TEST-PROGRAM-001",
+      "runId": "TEST-RUN-001"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "logId": "TEST-LOG-003",
+      "level": "ERROR",
+      "screenId": "EX-01-MAP2D-EDIT",
+      "eventId": "TEST-EVENT-001",
+      "programId": "TEST-PROGRAM-001",
+      "runId": "TEST-RUN-001"
     }
   ],
   "release": [
@@ -294,6 +528,18 @@
       "version": 1,
       "environment": "test",
       "name": "草原ベース"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "baseId": "TEST-BASE-002",
+      "name": "砂地ベース"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "baseId": "TEST-BASE-003",
+      "name": "岩地ベース"
     }
   ],
   "placement": [
@@ -321,6 +567,57 @@
         1
       ],
       "masterKind": "base"
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "instanceId": "TEST-PLACEMENT-002",
+      "scopeKind": "continent",
+      "scopeId": "TEST-CONTINENT-001",
+      "layer": 3,
+      "masterKind": "object",
+      "masterId": "TEST-OBJECT-001",
+      "position": [
+        2,
+        0,
+        2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "instanceId": "TEST-PLACEMENT-003",
+      "scopeKind": "stage",
+      "scopeId": "TEST-STAGE-001",
+      "stageId": "TEST-STAGE-001",
+      "layer": 1,
+      "masterKind": "base",
+      "masterId": "TEST-BASE-002",
+      "position": [
+        1,
+        0,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
     }
   ],
   "map-revision": [
@@ -356,6 +653,68 @@
             1
           ],
           "masterKind": "base"
+        },
+        {
+          "version": 1,
+          "environment": "test",
+          "instanceId": "TEST-PLACEMENT-002",
+          "scopeKind": "continent",
+          "scopeId": "TEST-CONTINENT-001",
+          "layer": 3,
+          "masterKind": "object",
+          "masterId": "TEST-OBJECT-001",
+          "position": [
+            2,
+            0,
+            2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "sourceVersion": 1
+    },
+    {
+      "version": 1,
+      "environment": "test",
+      "revisionId": "TEST-MAP-REVISION-002",
+      "scopeKind": "stage",
+      "scopeId": "TEST-STAGE-001",
+      "state": "saved",
+      "snapshot": [
+        {
+          "version": 1,
+          "environment": "test",
+          "instanceId": "TEST-PLACEMENT-003",
+          "scopeKind": "stage",
+          "scopeId": "TEST-STAGE-001",
+          "stageId": "TEST-STAGE-001",
+          "layer": 1,
+          "masterKind": "base",
+          "masterId": "TEST-BASE-002",
+          "position": [
+            1,
+            0,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
         }
       ],
       "sourceVersion": 1

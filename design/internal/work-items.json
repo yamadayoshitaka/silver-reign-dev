@@ -791,7 +791,7 @@
     "recordSchema": "schemas/mock30-registry.schema.json"
   },
   "mock30Workstream": {
-    "status": "mock-foundation-implemented-browser-pending",
+    "status": "screen-specific-mock-implemented-acceptance-pending",
     "items": [
       {
         "id": "M30-01",
@@ -836,12 +836,12 @@
       {
         "id": "M30-09",
         "task": "interactive-mock",
-        "status": "implemented-partial-browser-pending"
+        "status": "enhanced-acceptance-pending"
       },
       {
         "id": "M30-10",
         "task": "mock-ci",
-        "status": "configured-pending"
+        "status": "prior-foundation-pass-expanded-CI-pending"
       },
       {
         "id": "M30-11",

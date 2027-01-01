@@ -53,14 +53,35 @@
     "result": "success"
   },
   "mockImplementation": {
-    "status": "foundation-implemented-browser-verification-pending",
+    "status": "screen-specific-mock-enhanced-acceptance-CI-pending",
     "declaredScreens": 30,
-    "localTests": "9/9 passed",
+    "localTests": "runtime 3/3 passed; prior foundation CI 4/4",
     "browserLocal": "Chromium launcher exists but /usr/lib/chromium/chromium missing; CI required",
     "limitations": [
       "3D, GLB, audio, motion, optimization, jobs and release are simulated or disabled.",
       "Individual visual fidelity and all controls require browser review; not accepted.",
       "Development-only public endpoint not configured; existing Pages workflow not dispatched."
-    ]
+    ],
+    "previousVerifiedCommit": "2fb5514392d7639f79ca8b41b08ee4a0da958a7b",
+    "previousCI": [
+      {
+        "id": 53094630310,
+        "result": "success"
+      },
+      {
+        "id": 53094630309,
+        "result": "success"
+      },
+      {
+        "id": 53094630476,
+        "result": "success"
+      },
+      {
+        "id": 53094630300,
+        "result": "success"
+      }
+    ],
+    "presentation": "mock30/presentation.json",
+    "browserAcceptance": "30 routes plus CRUD, 2D-save → mock 3D, DEBUG, settings, distinct studio panels, release protection and mobile width"
   }
 }

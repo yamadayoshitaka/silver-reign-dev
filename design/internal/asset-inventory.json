@@ -5,14 +5,14 @@
   "verifiedFiles": [
     {
       "path": "design/internal/work-items.json",
-      "blobSha": "a0eaf3482b6d23255ebee3e27045e24f44350aca",
+      "blobSha": "13b67d45b49642e1b8c6638933fdacd3025e6e8c",
       "exists": true,
       "kind": "json",
       "references": [
         "design/internal/DATA-ASSET-INVENTORY-SPEC.md"
       ],
       "verifiedBy": "local exact Git blob hash",
-      "contentLength": 32097
+      "contentLength": 32120
     },
     {
       "path": "design/internal/DATA-ASSET-INVENTORY-SPEC.md",
@@ -1864,8 +1864,8 @@
       "exists": true,
       "kind": "json",
       "references": [],
-      "blobSha": "91c7ebbf78daa64f7756b57007682a3a91db233f",
-      "contentLength": 2109,
+      "blobSha": "f8a065a281a3bb27208b39a50b8890809cbb9573",
+      "contentLength": 2725,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1922,8 +1922,8 @@
       "exists": true,
       "kind": "json",
       "references": [],
-      "blobSha": "90e9bf4aff46424035d53beef1db858b0f49ad45",
-      "contentLength": 7920,
+      "blobSha": "be94bc3994db0df7659dd90305405fd51e8d5fed",
+      "contentLength": 16125,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1955,8 +1955,8 @@
       "exists": true,
       "kind": "document",
       "references": [],
-      "blobSha": "2a1f91da4c5330e186b1b4ebcf8c778200c8f49d",
-      "contentLength": 3711,
+      "blobSha": "eea05a70ac9f78349c7a38c726b994453344b2a5",
+      "contentLength": 13946,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1970,10 +1970,12 @@
         "design/screen-integration-30.json",
         "design/navigation-30.json",
         "mock30/fixtures.json",
-        "design/mock30-gate.json"
+        "design/mock30-gate.json",
+        "mock30/views.mjs",
+        "mock30/presentation.json"
       ],
-      "blobSha": "92aab46078efd60df306acbb28f12ca6c61b3fd5",
-      "contentLength": 15552,
+      "blobSha": "e0ca9e5edcfbcc7bc4846a990003941d63f6a057",
+      "contentLength": 23243,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -1992,10 +1994,11 @@
       "exists": true,
       "kind": "test",
       "references": [
-        "mock30/index.html"
+        "mock30/index.html",
+        "mock30/presentation.json"
       ],
-      "blobSha": "3311ba582ccdd083471199cbaf5cca24a98c65ca",
-      "contentLength": 1717,
+      "blobSha": "2cd6285eb74609951af8e99ff12e20c885cf8ae7",
+      "contentLength": 3583,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2012,8 +2015,28 @@
       "exists": true,
       "kind": "document",
       "references": [],
-      "blobSha": "36cac256b5c03d7753711014888abfdb01e1b28b",
-      "contentLength": 531,
+      "blobSha": "a31ea9235f8ade214cf52c367fc2a86912da8b04",
+      "contentLength": 774,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "mock30/presentation.json",
+      "exists": true,
+      "kind": "json",
+      "references": [
+        "design/screen-integration-30.json"
+      ],
+      "blobSha": "20469178723a5edf9eee37c6c86071c79930746c",
+      "contentLength": 9225,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "mock30/views.mjs",
+      "exists": true,
+      "kind": "program",
+      "references": [],
+      "blobSha": "e38e6ce5e94e93fe6b371fca2afc1469849a6137",
+      "contentLength": 9049,
       "verifiedBy": "local exact Git blob hash"
     }
   ],
@@ -2028,7 +2051,7 @@
     "update paths and dependency links on every change",
     "verify file existence and current blob SHA before completion"
   ],
-  "lastVerification": "2027-01-01 exact local changed blob hashes; mock unit 9/9; browser pending",
+  "lastVerification": "2027-01-01 screen-specific mock exact blob hashes; local runtime tests pass; expanded remote browser pending",
   "records": [
     {
       "assetId": "FILE-001",
@@ -2036,8 +2059,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/work-items.json",
       "exists": true,
-      "blobSha": "a0eaf3482b6d23255ebee3e27045e24f44350aca",
-      "version": 14,
+      "blobSha": "13b67d45b49642e1b8c6638933fdacd3025e6e8c",
+      "version": 15,
       "dependencies": [
         {
           "targetId": "FILE-002",
@@ -2055,7 +2078,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 32097
+        "contentLength": 32120
       },
       "changeHistory": [
         {
@@ -2163,12 +2186,19 @@
           "previousBlobSha": "b8dc826060b51d630892819765e6826c42df0f8a",
           "blobSha": "a0eaf3482b6d23255ebee3e27045e24f44350aca",
           "note": "mock foundation implementation; local 9/9"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "a0eaf3482b6d23255ebee3e27045e24f44350aca",
+          "blobSha": "13b67d45b49642e1b8c6638933fdacd3025e6e8c",
+          "note": "Screen-specific mock presentation; expanded acceptance CI pending"
         }
       ],
       "ciRunId": null,
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
-      "testResult": "local-unit-pass-browser-pending"
+      "testResult": "local-runtime-pass-expanded-browser-pending"
     },
     {
       "assetId": "FILE-002",
@@ -9908,6 +9938,11 @@
           "targetId": "FILE-188",
           "relation": "referenced-by-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-193",
+          "relation": "referenced-by-file",
+          "required": true
         }
       ],
       "externalDesignIds": [],
@@ -10131,7 +10166,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/mock30-gate.json",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [],
       "dependents": [
         {
@@ -10175,14 +10210,21 @@
           "previousBlobSha": "a9934f2cecc4dffb2c2383dce4a1a17de1454bb9",
           "blobSha": "91c7ebbf78daa64f7756b57007682a3a91db233f",
           "note": "mock foundation implementation; local 9/9"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "91c7ebbf78daa64f7756b57007682a3a91db233f",
+          "blobSha": "f8a065a281a3bb27208b39a50b8890809cbb9573",
+          "note": "Screen-specific mock presentation; expanded acceptance CI pending"
         }
       ],
-      "blobSha": "91c7ebbf78daa64f7756b57007682a3a91db233f",
+      "blobSha": "f8a065a281a3bb27208b39a50b8890809cbb9573",
       "contentMetadata": {
-        "contentLength": 2109
+        "contentLength": 2725
       },
       "ciRunId": null,
-      "testResult": "local-unit-pass-browser-pending"
+      "testResult": "local-runtime-pass-expanded-browser-pending"
     },
     {
       "assetId": "FILE-180",
@@ -10406,7 +10448,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/fixtures.json",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -10417,13 +10459,21 @@
       ],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
-      "changeHistory": [],
-      "blobSha": "90e9bf4aff46424035d53beef1db858b0f49ad45",
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "90e9bf4aff46424035d53beef1db858b0f49ad45",
+          "blobSha": "be94bc3994db0df7659dd90305405fd51e8d5fed",
+          "note": "Screen-specific mock presentation; expanded acceptance CI pending"
+        }
+      ],
+      "blobSha": "be94bc3994db0df7659dd90305405fd51e8d5fed",
       "contentMetadata": {
-        "contentLength": 7920
+        "contentLength": 16125
       },
       "ciRunId": null,
-      "testResult": "local-unit-pass-browser-pending"
+      "testResult": "local-runtime-pass-expanded-browser-pending"
     },
     {
       "assetId": "FILE-185",
@@ -10508,7 +10558,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/style.css",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -10519,13 +10569,21 @@
       ],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
-      "changeHistory": [],
-      "blobSha": "2a1f91da4c5330e186b1b4ebcf8c778200c8f49d",
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "2a1f91da4c5330e186b1b4ebcf8c778200c8f49d",
+          "blobSha": "eea05a70ac9f78349c7a38c726b994453344b2a5",
+          "note": "Screen-specific mock presentation; expanded acceptance CI pending"
+        }
+      ],
+      "blobSha": "eea05a70ac9f78349c7a38c726b994453344b2a5",
       "contentMetadata": {
-        "contentLength": 3711
+        "contentLength": 13946
       },
       "ciRunId": null,
-      "testResult": "local-unit-pass-browser-pending"
+      "testResult": "local-runtime-pass-expanded-browser-pending"
     },
     {
       "assetId": "FILE-188",
@@ -10533,7 +10591,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/app.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-185",
@@ -10569,6 +10627,16 @@
           "targetId": "FILE-179",
           "relation": "references-file",
           "required": true
+        },
+        {
+          "targetId": "FILE-194",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-193",
+          "relation": "references-file",
+          "required": true
         }
       ],
       "dependents": [
@@ -10580,13 +10648,21 @@
       ],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
-      "changeHistory": [],
-      "blobSha": "92aab46078efd60df306acbb28f12ca6c61b3fd5",
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "92aab46078efd60df306acbb28f12ca6c61b3fd5",
+          "blobSha": "e0ca9e5edcfbcc7bc4846a990003941d63f6a057",
+          "note": "Screen-specific mock presentation; expanded acceptance CI pending"
+        }
+      ],
+      "blobSha": "e0ca9e5edcfbcc7bc4846a990003941d63f6a057",
       "contentMetadata": {
-        "contentLength": 15552
+        "contentLength": 23243
       },
       "ciRunId": null,
-      "testResult": "local-unit-pass-browser-pending"
+      "testResult": "local-runtime-pass-expanded-browser-pending"
     },
     {
       "assetId": "FILE-189",
@@ -10619,10 +10695,15 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/mock30-browser.e2e.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-186",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-193",
           "relation": "references-file",
           "required": true
         }
@@ -10630,13 +10711,21 @@
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
-      "changeHistory": [],
-      "blobSha": "3311ba582ccdd083471199cbaf5cca24a98c65ca",
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "3311ba582ccdd083471199cbaf5cca24a98c65ca",
+          "blobSha": "2cd6285eb74609951af8e99ff12e20c885cf8ae7",
+          "note": "Screen-specific mock presentation; expanded acceptance CI pending"
+        }
+      ],
+      "blobSha": "2cd6285eb74609951af8e99ff12e20c885cf8ae7",
       "contentMetadata": {
-        "contentLength": 1717
+        "contentLength": 3583
       },
       "ciRunId": null,
-      "testResult": "local-unit-pass-browser-pending"
+      "testResult": "local-runtime-pass-expanded-browser-pending"
     },
     {
       "assetId": "FILE-191",
@@ -10663,18 +10752,87 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "mock30/README.md",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
-      "changeHistory": [],
-      "blobSha": "36cac256b5c03d7753711014888abfdb01e1b28b",
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "36cac256b5c03d7753711014888abfdb01e1b28b",
+          "blobSha": "a31ea9235f8ade214cf52c367fc2a86912da8b04",
+          "note": "Screen-specific mock presentation; expanded acceptance CI pending"
+        }
+      ],
+      "blobSha": "a31ea9235f8ade214cf52c367fc2a86912da8b04",
       "contentMetadata": {
-        "contentLength": 531
+        "contentLength": 774
       },
       "ciRunId": null,
-      "testResult": "local-unit-pass-browser-pending"
+      "testResult": "local-runtime-pass-expanded-browser-pending"
+    },
+    {
+      "assetId": "FILE-193",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "mock30/presentation.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-174",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-188",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-190",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "20469178723a5edf9eee37c6c86071c79930746c",
+      "contentMetadata": {
+        "contentLength": 9225
+      },
+      "ciRunId": null,
+      "testResult": "local-runtime-pass-expanded-browser-pending"
+    },
+    {
+      "assetId": "FILE-194",
+      "kind": "program",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "mock30/views.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-188",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "e38e6ce5e94e93fe6b371fca2afc1469849a6137",
+      "contentMetadata": {
+        "contentLength": 9049
+      },
+      "ciRunId": null,
+      "testResult": "local-runtime-pass-expanded-browser-pending"
     }
   ]
 }

@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "source": "approved 30-screen roster and design master",
+  "labels": {
+    "1": "第1層：形状・物理",
+    "2": "第2層：PBR",
+    "3": "第3層：オブジェクト",
+    "4": "第4層：環境",
+    "base": "ベース",
+    "part": "部品",
+    "ASSY": "ASSY",
+    "patterns": "パターン",
+    "movement": "移動",
+    "combat": "戦闘",
+    "physics": "物理",
+    "environment": "環境",
+    "interaction": "インタラクション",
+    "character": "人物",
+    "animal": "動物",
+    "object": "オブジェクト",
+    "BGM": "BGM",
+    "SE": "効果音",
+    "ambient": "環境音",
+    "wood": "木材",
+    "stone": "石材",
+    "metal": "金属",
+    "glass": "ガラス",
+    "cloth": "布",
+    "rubber": "ゴム",
+    "3D rendering": "3D描画",
+    "game controls": "ゲーム操作",
+    "data integrity": "データ整合性",
+    "Android": "Android",
+    "3D generation": "3D生成",
+    "verification": "検証",
+    "optimization": "最適化",
+    "audio and motion": "音源・モーション"
+  },
+  "screens": {
+    "EX-00-MENU": {
+      "view": "menu",
+      "icons": [
+        "◇",
+        "⬡",
+        "▥",
+        "♫",
+        "◈",
+        "▣",
+        "⌘",
+        "♙"
+      ],
+      "approvedSource": "design/screen-layouts.json"
+    },
+    "EX-01-WORLD-LIST": {
+      "view": "world-list",
+      "listTitle": "登録世界",
+      "detailTitle": "世界情報",
+      "approvedSource": "design/screen-layouts.json"
+    },
+    "EX-01-WORLD-DETAIL": {
+      "view": "world-map",
+      "listTitle": "大陸配置",
+      "detailTitle": "配置設定",
+      "approvedSource": "design/screen-layouts.json"
+    },
+    "EX-01-CONTINENT-LIST": {
+      "view": "continent-list",
+      "listTitle": "登録大陸",
+      "detailTitle": "選択大陸",
+      "approvedSource": "design/screen-layouts.json"
+    },
+    "EX-01-MAP2D-EDIT": {
+      "view": "tile-map",
+      "previewTitle": "大陸2Dマップ",
+      "detailTitle": "ベース・オブジェクト配置",
+      "fixedStatus": true,
+      "approvedSource": "design/screen-layouts.json"
+    },
+    "EX-01-MAP3D-PREVIEW": {
+      "view": "game-hud",
+      "previewTitle": "保存済み2Dからの3D模擬表示",
+      "approvedSource": "design/screen-layouts.json"
+    },
+    "EX-02-OBJECT-LIST": {
+      "view": "asset-3d",
+      "listTitle": "オブジェクト階層",
+      "previewTitle": "GLBビューア",
+      "groups": "category",
+      "approvedSource": "design/approved/ex-02-object-list.json"
+    },
+    "EX-03-BUILDING-LIST": {
+      "view": "room-plan",
+      "listTitle": "建造物・階・部屋",
+      "previewTitle": "部屋と屋内配置",
+      "approvedSource": "design/approved/ex-03-building-rooms.json"
+    },
+    "EX-04-AUDIO-LIST": {
+      "view": "waveform",
+      "listTitle": "音源分類",
+      "previewTitle": "音源プレビュー",
+      "groups": "category",
+      "approvedSource": "design/approved/ex-04-audio-list.json"
+    },
+    "EX-05-3D-GENERATION-STUDIO": {
+      "view": "generation",
+      "listTitle": "生成対象",
+      "previewTitle": "生成状態",
+      "approvedSource": "design/approved/ex-05-3d-generation-studio.json"
+    },
+    "EX-06-UI-MANAGEMENT-STUDIO": {
+      "view": "hud-editor",
+      "listTitle": "UI部品ツリー",
+      "previewTitle": "ゲーム画面UI",
+      "approvedSource": "design/approved/ex-06-ui-management-studio.json"
+    },
+    "EX-07-EVENT-PROGRAM-STUDIO": {
+      "view": "event-flow",
+      "listTitle": "登録イベント",
+      "previewTitle": "実行フロー",
+      "approvedSource": "design/approved/ex-07-event-program-studio.json"
+    },
+    "EX-08-CHARACTER-STUDIO": {
+      "view": "character",
+      "listTitle": "キャラクター一覧",
+      "previewTitle": "キャラクタープレビュー",
+      "tabs": {
+        "basic": [
+          "name",
+          "assetId"
+        ],
+        "skeleton": [
+          "rigId"
+        ],
+        "equipment": [
+          "equipmentIds"
+        ],
+        "actions": [
+          "actionIds",
+          "motionId",
+          "audioId",
+          "eventId",
+          "programId",
+          "startConditions",
+          "endConditions"
+        ]
+      },
+      "tabLabels": {
+        "basic": "基本",
+        "skeleton": "骨格",
+        "equipment": "装備",
+        "actions": "アクション"
+      },
+      "approvedSource": "design/approved/ex-08-character-studio.json"
+    },
+    "EX-09-ACTION-MASTER-STUDIO": {
+      "view": "action",
+      "listTitle": "アクション分類・一覧",
+      "detailTitle": "アクション定義",
+      "groups": "category",
+      "approvedSource": "design/approved/ex-09-action-master-studio.json"
+    },
+    "EX-10-MOTION-STUDIO": {
+      "view": "motion",
+      "listTitle": "モーション分類",
+      "previewTitle": "モーション確認",
+      "groups": "category",
+      "approvedSource": "design/approved/ex-10-motion-studio.json"
+    },
+    "EX-11-MATERIAL-PHYSICS-STUDIO": {
+      "view": "material",
+      "listTitle": "材質マスタ",
+      "previewTitle": "材質・物理プレビュー",
+      "groups": "category",
+      "approvedSource": "design/approved/ex-11-material-physics-studio.json"
+    },
+    "EX-12-ASSET-MANAGEMENT-STUDIO": {
+      "view": "asset",
+      "listTitle": "登録アセット",
+      "previewTitle": "アセット情報",
+      "groups": "category",
+      "approvedSource": "design/approved/ex-12-asset-management-studio.json"
+    },
+    "EX-13-QUALITY-TEST-STUDIO": {
+      "view": "quality",
+      "listTitle": "テスト分類",
+      "previewTitle": "品質ゲートと結果",
+      "groups": "category",
+      "approvedSource": "design/approved/ex-13-quality-test-studio.json"
+    },
+    "EX-14-MASTER-DATA-STUDIO": {
+      "view": "master",
+      "listTitle": "マスタ種別と登録データ",
+      "previewTitle": "選択マスタ・参照関係",
+      "approvedSource": "design/approved/ex-14-master-data-studio.json"
+    },
+    "EX-15-INSTANCE-MANAGEMENT-STUDIO": {
+      "view": "layers",
+      "listTitle": "4層の配置一覧",
+      "previewTitle": "選択配置",
+      "groups": "layer",
+      "approvedSource": "design/approved/ex-15-instance-management-studio.json"
+    },
+    "EX-16-OPTIMIZATION-LOD-STUDIO": {
+      "view": "lod",
+      "listTitle": "最適化対象",
+      "previewTitle": "LOD比較",
+      "approvedSource": "design/approved/ex-16-optimization-lod-studio.json"
+    },
+    "EX-17-ENVIRONMENT-STUDIO": {
+      "view": "environment",
+      "previewTitle": "環境・昼夜確認",
+      "approvedSource": "design/approved/ex-17-environment-studio.json"
+    },
+    "EX-18-GAME-SETTINGS": {
+      "view": "settings",
+      "tabs": {
+        "controls": [
+          "movementSpeed"
+        ],
+        "camera": [
+          "camera"
+        ],
+        "graphics": [
+          "graphics"
+        ],
+        "audio": [
+          "audioVolume"
+        ],
+        "debug": [
+          "debug"
+        ]
+      },
+      "tabLabels": {
+        "controls": "操作",
+        "camera": "カメラ",
+        "graphics": "画質",
+        "audio": "音量",
+        "debug": "デバッグ"
+      },
+      "approvedSource": "design/approved/ex-18-game-settings.json"
+    },
+    "EX-19-DEPENDENCY-REFERENCE-STUDIO": {
+      "view": "dependency",
+      "previewTitle": "参照元・参照先",
+      "approvedSource": "design/approved/ex-19-dependency-reference-studio.json"
+    },
+    "EX-20-VERSION-CHANGE-HISTORY": {
+      "view": "history",
+      "previewTitle": "テスト変更履歴",
+      "approvedSource": "design/approved/ex-20-version-change-history.json"
+    },
+    "EX-21-BATCH-JOB-MANAGEMENT": {
+      "view": "batch",
+      "listTitle": "バッチ分類",
+      "previewTitle": "ジョブ実行状況",
+      "groups": "category",
+      "approvedSource": "design/approved/ex-21-batch-job-management.json"
+    },
+    "EX-22-LOG-ERROR-STUDIO": {
+      "view": "log",
+      "previewTitle": "ログ一覧",
+      "groups": "level",
+      "approvedSource": "design/approved/ex-22-log-error-studio.json"
+    },
+    "EX-23-RELEASE-MANAGEMENT": {
+      "view": "release",
+      "previewTitle": "リリース品質判定",
+      "approvedSource": "design/approved/ex-23-release-management.json"
+    },
+    "EX-24-STAGE-MANAGEMENT": {
+      "view": "stage",
+      "listTitle": "ステージ一覧",
+      "previewTitle": "大陸へのステージ配置",
+      "approvedSource": "design/proposals/ex-24-stage-management.json"
+    },
+    "EX-25-STAGE-EDITOR": {
+      "view": "tile-map",
+      "previewTitle": "ステージ2Dマップ",
+      "detailTitle": "選択配置の設定",
+      "fixedStatus": true,
+      "approvedSource": "design/proposals/ex-25-stage-editor.json"
+    }
+  },
+  "map": {
+    "columns": 6,
+    "rows": 8,
+    "layerNames": [
+      "形状・物理",
+      "PBR表面",
+      "オブジェクト",
+      "環境"
+    ],
+    "worldScale": 4
+  },
+  "qualityGates": [
+    "設計整合性",
+    "参照整合性",
+    "自動テスト",
+    "CI",
+    "Android実機確認",
+    "公開承認"
+  ],
+  "mockLabel": "テスト用模擬表示・本実装ではありません"
+}
