@@ -5,14 +5,14 @@
   "verifiedFiles": [
     {
       "path": "design/internal/work-items.json",
-      "blobSha": "adb9166c9b7506e4f29bccbd4a527aa92fb87988",
+      "blobSha": "d8263e473f9ae87f38b49a948de5ed9402037115",
       "exists": true,
       "kind": "json",
       "references": [
         "design/internal/DATA-ASSET-INVENTORY-SPEC.md"
       ],
-      "verifiedBy": "local Git blob hash",
-      "contentLength": 24129
+      "verifiedBy": "local exact Git blob hash",
+      "contentLength": 30989
     },
     {
       "path": "design/internal/DATA-ASSET-INVENTORY-SPEC.md",
@@ -727,12 +727,12 @@
     },
     {
       "path": "design/external.json",
-      "blobSha": "395ec8d58ab5958bc6f9100bee03aee4f32058c0",
+      "blobSha": "c0a01ae01b56b0f054b7b067c7071db7a6004b12",
       "exists": true,
       "kind": "json",
       "references": [],
-      "verifiedBy": "GitHub recursive tree",
-      "contentLength": 10381
+      "verifiedBy": "local exact Git blob hash",
+      "contentLength": 12907
     },
     {
       "path": "design/final-design-audit.json",
@@ -817,12 +817,12 @@
     },
     {
       "path": "design/navigation.json",
-      "blobSha": "be7f211fe804263f473b2dad6008e9db228be4bf",
+      "blobSha": "0f7f221d51e020db8c838919c79b43b7941b97b9",
       "exists": true,
       "kind": "json",
       "references": [],
-      "verifiedBy": "GitHub recursive tree",
-      "contentLength": 24214
+      "verifiedBy": "local exact Git blob hash",
+      "contentLength": 24933
     },
     {
       "path": "design/physics.json",
@@ -835,12 +835,12 @@
     },
     {
       "path": "design/progress.json",
-      "blobSha": "9215e5aaba2120aa1e459f0989f38b8272b6f509",
+      "blobSha": "bc905e57307cd43775c9918ef4a552499c925975",
       "exists": true,
       "kind": "json",
       "references": [],
-      "verifiedBy": "GitHub recursive tree",
-      "contentLength": 8766
+      "verifiedBy": "local exact Git blob hash",
+      "contentLength": 9415
     },
     {
       "path": "design/requirements.json",
@@ -853,12 +853,12 @@
     },
     {
       "path": "design/screens.json",
-      "blobSha": "e6f44d0071b15744a8dfb5dd2ff0fcd608c60ed7",
+      "blobSha": "756805ebdcbc84b05a69ebc3da6b9a01ad2bb60a",
       "exists": true,
       "kind": "json",
       "references": [],
-      "verifiedBy": "GitHub recursive tree",
-      "contentLength": 42310
+      "verifiedBy": "local exact Git blob hash",
+      "contentLength": 46549
     },
     {
       "path": "design/terrain-pbr.json",
@@ -1511,12 +1511,12 @@
     },
     {
       "path": "design/internal/data-driven-architecture.json",
-      "blobSha": "289d8754b0acc9a670f4566b94cbf62a9b33beac",
+      "blobSha": "15d00123c0015508f208865ddf6efc5dbc40d91b",
       "exists": true,
       "kind": "json",
       "references": [],
-      "verifiedBy": "GitHub blob SHA",
-      "contentLength": 23543
+      "verifiedBy": "local exact Git blob hash",
+      "contentLength": 25488
     },
     {
       "path": "tests/screen-internal-design.test.mjs",
@@ -1562,6 +1562,334 @@
       "references": [],
       "verifiedBy": "GitHub blob SHA",
       "contentLength": 1326
+    },
+    {
+      "path": "design/approved/ex-02-object-list.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "d5ed43169f5d0dcc49234804f7e9556dfb01d715",
+      "contentLength": 1782,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-03-building-rooms.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "f2792c26e29dee6ef89389644ca22de871fea70c",
+      "contentLength": 1691,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-04-audio-list.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "abe639af2dd971005d944796451fe32b84e2d09b",
+      "contentLength": 956,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-05-3d-generation-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "07d0ed42277d96a98f5e8350439647865cf2a698",
+      "contentLength": 787,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-06-ui-management-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "c1279ba09fc42ee7fdbf004874b69d7a4d29492a",
+      "contentLength": 1136,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-07-event-program-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "02b93f70c0d388c875641bb28a10c1656b18108c",
+      "contentLength": 740,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-08-character-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "b0f37b840c80875a8df7b978840ed908a4622217",
+      "contentLength": 1345,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-09-action-master-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "2ee604774e6906a79946e1e236d87ecea0b529f8",
+      "contentLength": 748,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-10-motion-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "bb012b2aa6be6154a0ff1d8576de7f3328b2efef",
+      "contentLength": 668,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-11-material-physics-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "4752dc0ca68eca23875c690e50c3b33d536fdbe5",
+      "contentLength": 754,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-12-asset-management-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "81c465abaf24270a8b311ea3258ae220d4adf159",
+      "contentLength": 818,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-13-quality-test-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "caee858c1d8c67d1b9a0a8e6263ea39b588caee3",
+      "contentLength": 805,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-14-master-data-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "2971fab4e9577dedb9fb1f35a783009a15a44c2c",
+      "contentLength": 665,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-15-instance-management-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "49f2ea5c8b21ddebe7060a041e6f4f7a190be6d6",
+      "contentLength": 724,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-16-optimization-lod-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "74225b8ac5a399e4eb5bba2c72aba89fe01f4235",
+      "contentLength": 690,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-17-environment-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "96188acf329fc610317c8839968655ee18962852",
+      "contentLength": 685,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-18-game-settings.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "02c285032dd463a80c14d9f88807be0e692c45a6",
+      "contentLength": 657,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-19-dependency-reference-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "e9bd1f9ef0c76a2c773f18aaeaa3bb5be77a925f",
+      "contentLength": 708,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-20-version-change-history.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "aa20c20fe618c69a97c969151af887c812868368",
+      "contentLength": 627,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-21-batch-job-management.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "42c61537cca93aab40b64926a9c66856f417f77e",
+      "contentLength": 755,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-22-log-error-studio.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "866e38ea70af9183183656f72f292074765800d3",
+      "contentLength": 550,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/approved/ex-23-release-management.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "3a648743c152c17cee1b1ed715b8ee63a1351afc",
+      "contentLength": 918,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/proposals/ex-24-stage-management.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "4e1f5a84795dca83e9e3c2125552685797e2cdbd",
+      "contentLength": 763,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/proposals/ex-25-stage-editor.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "4e36bc0ad1e97590988d1af6eb9e3c7da0da7319",
+      "contentLength": 1001,
+      "verifiedBy": "GitHub pinned tree blob SHA"
+    },
+    {
+      "path": "design/screen-integration-30.json",
+      "exists": true,
+      "kind": "json",
+      "references": [
+        "design/screen-layouts.json",
+        "design/approved/ex-02-object-list.json",
+        "design/approved/ex-03-building-rooms.json",
+        "design/approved/ex-04-audio-list.json",
+        "design/approved/ex-05-3d-generation-studio.json",
+        "design/approved/ex-06-ui-management-studio.json",
+        "design/approved/ex-07-event-program-studio.json",
+        "design/approved/ex-08-character-studio.json",
+        "design/approved/ex-09-action-master-studio.json",
+        "design/approved/ex-10-motion-studio.json",
+        "design/approved/ex-11-material-physics-studio.json",
+        "design/approved/ex-12-asset-management-studio.json",
+        "design/approved/ex-13-quality-test-studio.json",
+        "design/approved/ex-14-master-data-studio.json",
+        "design/approved/ex-15-instance-management-studio.json",
+        "design/approved/ex-16-optimization-lod-studio.json",
+        "design/approved/ex-17-environment-studio.json",
+        "design/approved/ex-18-game-settings.json",
+        "design/approved/ex-19-dependency-reference-studio.json",
+        "design/approved/ex-20-version-change-history.json",
+        "design/approved/ex-21-batch-job-management.json",
+        "design/approved/ex-22-log-error-studio.json",
+        "design/approved/ex-23-release-management.json",
+        "design/proposals/ex-24-stage-management.json",
+        "design/proposals/ex-25-stage-editor.json"
+      ],
+      "blobSha": "2885ab933d9d892e4e2943448065680d2a30faf2",
+      "contentLength": 19367,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "design/navigation-30.json",
+      "exists": true,
+      "kind": "json",
+      "references": [
+        "design/screen-integration-30.json"
+      ],
+      "blobSha": "361e141c8b7659e937de5d6c72510cfa05649cc5",
+      "contentLength": 34869,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "design/internal/screen-master-30.json",
+      "exists": true,
+      "kind": "json",
+      "references": [
+        "design/navigation-30.json"
+      ],
+      "blobSha": "54835702e88df68c939e80fda0ca9bf5067695fe",
+      "contentLength": 90193,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "design/internal/stage-map-contract-30.json",
+      "exists": true,
+      "kind": "json",
+      "references": [
+        "schemas/mock30-map-data.schema.json",
+        "design/internal/screen-master-30.json"
+      ],
+      "blobSha": "c27b06e67fcf3852dc061efc450d8c88e132bac3",
+      "contentLength": 3781,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "schemas/mock30-map-data.schema.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "f5936c9de0f54997443d11067a94dbb8e2065583",
+      "contentLength": 10517,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "design/mock30-gate.json",
+      "exists": true,
+      "kind": "json",
+      "references": [],
+      "blobSha": "e0603515b09716872e42481c93cba33a9e2e46d6",
+      "contentLength": 609,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "design/internal/MOCK30-INTEGRATION.md",
+      "exists": true,
+      "kind": "document",
+      "references": [],
+      "blobSha": "4324e414e67a01de580d04418a0626fcb2e2b22f",
+      "contentLength": 1415,
+      "verifiedBy": "local exact Git blob hash"
+    },
+    {
+      "path": "tests/mock30-design-integration.test.mjs",
+      "exists": true,
+      "kind": "test",
+      "references": [
+        "design/screen-integration-30.json",
+        "design/navigation-30.json",
+        "design/internal/screen-master-30.json",
+        "design/internal/stage-map-contract-30.json",
+        "schemas/mock30-map-data.schema.json",
+        "design/mock30-gate.json"
+      ],
+      "blobSha": "fcd49044db48fad057aab1c366485a33d0896208",
+      "contentLength": 4769,
+      "verifiedBy": "local exact Git blob hash"
     }
   ],
   "notVerified": [
@@ -1575,7 +1903,7 @@
     "update paths and dependency links on every change",
     "verify file existence and current blob SHA before completion"
   ],
-  "lastVerification": "2027-01-01 local Git staged paths and byte hashes; remote CI pending",
+  "lastVerification": "2027-01-01 pinned GitHub tree SHA + local changed-file hashes; CI pending",
   "records": [
     {
       "assetId": "FILE-001",
@@ -1583,8 +1911,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/work-items.json",
       "exists": true,
-      "blobSha": "adb9166c9b7506e4f29bccbd4a527aa92fb87988",
-      "version": 10,
+      "blobSha": "d8263e473f9ae87f38b49a948de5ed9402037115",
+      "version": 11,
       "dependencies": [
         {
           "targetId": "FILE-002",
@@ -1602,7 +1930,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 24129
+        "contentLength": 30989
       },
       "changeHistory": [
         {
@@ -1682,12 +2010,19 @@
           "previousBlobSha": "0644613531811000117e5320ed127aa980f8638e",
           "blobSha": "adb9166c9b7506e4f29bccbd4a527aa92fb87988",
           "note": "D08 core design audit completed; CI 53086604771 and 53086604736 success; full repository audit not exhaustive"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "adb9166c9b7506e4f29bccbd4a527aa92fb87988",
+          "blobSha": "d8263e473f9ae87f38b49a948de5ed9402037115",
+          "note": "30-screen design integration checkpoint; CI pending"
         }
       ],
       "ciRunId": null,
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage-or-design",
-      "testResult": "local-suite-pending-CI"
+      "testResult": "checkpoint-CI-pending"
     },
     {
       "assetId": "FILE-002",
@@ -4349,23 +4684,26 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/external.json",
       "exists": true,
-      "blobSha": "395ec8d58ab5958bc6f9100bee03aee4f32058c0",
-      "version": 1,
+      "blobSha": "c0a01ae01b56b0f054b7b067c7071db7a6004b12",
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 10381
+        "contentLength": 12907
       },
-      "changeHistory": [],
-      "ciEvidence": {
-        "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
-        "runId": 53034704524,
-        "result": "success",
-        "scope": "core inventory and suite validation"
-      },
-      "ciRunId": 53034704524
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "395ec8d58ab5958bc6f9100bee03aee4f32058c0",
+          "blobSha": "c0a01ae01b56b0f054b7b067c7071db7a6004b12",
+          "note": "30-screen design integration checkpoint; CI pending"
+        }
+      ],
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
     },
     {
       "assetId": "FILE-069",
@@ -4606,8 +4944,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/navigation.json",
       "exists": true,
-      "blobSha": "be7f211fe804263f473b2dad6008e9db228be4bf",
-      "version": 1,
+      "blobSha": "0f7f221d51e020db8c838919c79b43b7941b97b9",
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -4619,16 +4957,19 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 24214
+        "contentLength": 24933
       },
-      "changeHistory": [],
-      "ciEvidence": {
-        "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
-        "runId": 53034704524,
-        "result": "success",
-        "scope": "core inventory and suite validation"
-      },
-      "ciRunId": 53034704524
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "be7f211fe804263f473b2dad6008e9db228be4bf",
+          "blobSha": "0f7f221d51e020db8c838919c79b43b7941b97b9",
+          "note": "30-screen design integration checkpoint; CI pending"
+        }
+      ],
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
     },
     {
       "assetId": "FILE-079",
@@ -4660,23 +5001,26 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/progress.json",
       "exists": true,
-      "blobSha": "9215e5aaba2120aa1e459f0989f38b8272b6f509",
-      "version": 1,
+      "blobSha": "bc905e57307cd43775c9918ef4a552499c925975",
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 8766
+        "contentLength": 9415
       },
-      "changeHistory": [],
-      "ciEvidence": {
-        "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
-        "runId": 53034704524,
-        "result": "success",
-        "scope": "core inventory and suite validation"
-      },
-      "ciRunId": 53034704524
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "9215e5aaba2120aa1e459f0989f38b8272b6f509",
+          "blobSha": "bc905e57307cd43775c9918ef4a552499c925975",
+          "note": "30-screen design integration checkpoint; CI pending"
+        }
+      ],
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
     },
     {
       "assetId": "FILE-081",
@@ -4708,8 +5052,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/screens.json",
       "exists": true,
-      "blobSha": "e6f44d0071b15744a8dfb5dd2ff0fcd608c60ed7",
-      "version": 1,
+      "blobSha": "756805ebdcbc84b05a69ebc3da6b9a01ad2bb60a",
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -4721,16 +5065,19 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 42310
+        "contentLength": 46549
       },
-      "changeHistory": [],
-      "ciEvidence": {
-        "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
-        "runId": 53034704524,
-        "result": "success",
-        "scope": "core inventory and suite validation"
-      },
-      "ciRunId": 53034704524
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e6f44d0071b15744a8dfb5dd2ff0fcd608c60ed7",
+          "blobSha": "756805ebdcbc84b05a69ebc3da6b9a01ad2bb60a",
+          "note": "30-screen design integration checkpoint; CI pending"
+        }
+      ],
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
     },
     {
       "assetId": "FILE-083",
@@ -8204,7 +8551,13 @@
           "relation": "navigation definitions"
         }
       ],
-      "dependents": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
       "externalDesignIds": [
         "EX-00-MENU"
       ],
@@ -8364,8 +8717,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/data-driven-architecture.json",
       "exists": true,
-      "blobSha": "289d8754b0acc9a670f4566b94cbf62a9b33beac",
-      "version": 4,
+      "blobSha": "15d00123c0015508f208865ddf6efc5dbc40d91b",
+      "version": 5,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -8373,7 +8726,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 23543
+        "contentLength": 25488
       },
       "changeHistory": [
         {
@@ -8396,12 +8749,19 @@
           "previousBlobSha": "29505a059192b5aab47dae552cb93e49eb86b6f4",
           "blobSha": "289d8754b0acc9a670f4566b94cbf62a9b33beac",
           "note": "reconcile design counts and add architecture regression test; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "289d8754b0acc9a670f4566b94cbf62a9b33beac",
+          "blobSha": "15d00123c0015508f208865ddf6efc5dbc40d91b",
+          "note": "30-screen design integration checkpoint; CI pending"
         }
       ],
       "ciRunId": null,
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "design-draft",
-      "testResult": "pending-CI"
+      "testResult": "checkpoint-CI-pending"
     },
     {
       "assetId": "FILE-145",
@@ -8595,6 +8955,994 @@
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "test-stage",
       "testResult": "pending-CI"
+    },
+    {
+      "assetId": "FILE-150",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-02-object-list.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "d5ed43169f5d0dcc49234804f7e9556dfb01d715",
+      "contentMetadata": {
+        "contentLength": 1782
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-151",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-03-building-rooms.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "f2792c26e29dee6ef89389644ca22de871fea70c",
+      "contentMetadata": {
+        "contentLength": 1691
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-152",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-04-audio-list.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "abe639af2dd971005d944796451fe32b84e2d09b",
+      "contentMetadata": {
+        "contentLength": 956
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-153",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-05-3d-generation-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "07d0ed42277d96a98f5e8350439647865cf2a698",
+      "contentMetadata": {
+        "contentLength": 787
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-154",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-06-ui-management-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "c1279ba09fc42ee7fdbf004874b69d7a4d29492a",
+      "contentMetadata": {
+        "contentLength": 1136
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-155",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-07-event-program-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "02b93f70c0d388c875641bb28a10c1656b18108c",
+      "contentMetadata": {
+        "contentLength": 740
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-156",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-08-character-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "b0f37b840c80875a8df7b978840ed908a4622217",
+      "contentMetadata": {
+        "contentLength": 1345
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-157",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-09-action-master-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "2ee604774e6906a79946e1e236d87ecea0b529f8",
+      "contentMetadata": {
+        "contentLength": 748
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-158",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-10-motion-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "bb012b2aa6be6154a0ff1d8576de7f3328b2efef",
+      "contentMetadata": {
+        "contentLength": 668
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-159",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-11-material-physics-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "4752dc0ca68eca23875c690e50c3b33d536fdbe5",
+      "contentMetadata": {
+        "contentLength": 754
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-160",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-12-asset-management-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "81c465abaf24270a8b311ea3258ae220d4adf159",
+      "contentMetadata": {
+        "contentLength": 818
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-161",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-13-quality-test-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "caee858c1d8c67d1b9a0a8e6263ea39b588caee3",
+      "contentMetadata": {
+        "contentLength": 805
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-162",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-14-master-data-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "2971fab4e9577dedb9fb1f35a783009a15a44c2c",
+      "contentMetadata": {
+        "contentLength": 665
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-163",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-15-instance-management-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "49f2ea5c8b21ddebe7060a041e6f4f7a190be6d6",
+      "contentMetadata": {
+        "contentLength": 724
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-164",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-16-optimization-lod-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "74225b8ac5a399e4eb5bba2c72aba89fe01f4235",
+      "contentMetadata": {
+        "contentLength": 690
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-165",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-17-environment-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "96188acf329fc610317c8839968655ee18962852",
+      "contentMetadata": {
+        "contentLength": 685
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-166",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-18-game-settings.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "02c285032dd463a80c14d9f88807be0e692c45a6",
+      "contentMetadata": {
+        "contentLength": 657
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-167",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-19-dependency-reference-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "e9bd1f9ef0c76a2c773f18aaeaa3bb5be77a925f",
+      "contentMetadata": {
+        "contentLength": 708
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-168",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-20-version-change-history.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "aa20c20fe618c69a97c969151af887c812868368",
+      "contentMetadata": {
+        "contentLength": 627
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-169",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-21-batch-job-management.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "42c61537cca93aab40b64926a9c66856f417f77e",
+      "contentMetadata": {
+        "contentLength": 755
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-170",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-22-log-error-studio.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "866e38ea70af9183183656f72f292074765800d3",
+      "contentMetadata": {
+        "contentLength": 550
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-171",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/approved/ex-23-release-management.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "3a648743c152c17cee1b1ed715b8ee63a1351afc",
+      "contentMetadata": {
+        "contentLength": 918
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-172",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/proposals/ex-24-stage-management.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "4e1f5a84795dca83e9e3c2125552685797e2cdbd",
+      "contentMetadata": {
+        "contentLength": 763
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-173",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/proposals/ex-25-stage-editor.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-174",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "4e36bc0ad1e97590988d1af6eb9e3c7da0da7319",
+      "contentMetadata": {
+        "contentLength": 1001
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-174",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/screen-integration-30.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-142",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-150",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-151",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-152",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-153",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-154",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-155",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-156",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-157",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-158",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-159",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-160",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-161",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-162",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-163",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-164",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-165",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-166",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-167",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-168",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-169",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-170",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-171",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-172",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-173",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-175",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-181",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "2885ab933d9d892e4e2943448065680d2a30faf2",
+      "contentMetadata": {
+        "contentLength": 19367
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-175",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/navigation-30.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-174",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-176",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-181",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "361e141c8b7659e937de5d6c72510cfa05649cc5",
+      "contentMetadata": {
+        "contentLength": 34869
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-176",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/screen-master-30.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-175",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-177",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-181",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "54835702e88df68c939e80fda0ca9bf5067695fe",
+      "contentMetadata": {
+        "contentLength": 90193
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-177",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/stage-map-contract-30.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-178",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-176",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [
+        {
+          "targetId": "FILE-181",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "c27b06e67fcf3852dc061efc450d8c88e132bac3",
+      "contentMetadata": {
+        "contentLength": 3781
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-178",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "schemas/mock30-map-data.schema.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-177",
+          "relation": "referenced-by-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-181",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "f5936c9de0f54997443d11067a94dbb8e2065583",
+      "contentMetadata": {
+        "contentLength": 10517
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-179",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/mock30-gate.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [
+        {
+          "targetId": "FILE-181",
+          "relation": "referenced-by-file",
+          "required": true
+        }
+      ],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "e0603515b09716872e42481c93cba33a9e2e46d6",
+      "contentMetadata": {
+        "contentLength": 609
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-180",
+      "kind": "document",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/MOCK30-INTEGRATION.md",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "4324e414e67a01de580d04418a0626fcb2e2b22f",
+      "contentMetadata": {
+        "contentLength": 1415
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
+    },
+    {
+      "assetId": "FILE-181",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/mock30-design-integration.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [
+        {
+          "targetId": "FILE-174",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-175",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-176",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-177",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-178",
+          "relation": "references-file",
+          "required": true
+        },
+        {
+          "targetId": "FILE-179",
+          "relation": "references-file",
+          "required": true
+        }
+      ],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [],
+      "blobSha": "fcd49044db48fad057aab1c366485a33d0896208",
+      "contentMetadata": {
+        "contentLength": 4769
+      },
+      "ciRunId": null,
+      "testResult": "checkpoint-CI-pending"
     }
   ]
 }

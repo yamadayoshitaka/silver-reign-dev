@@ -1,0 +1,1041 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-awaiting-user",
+  "startScreenId": "EX-00-MENU",
+  "edges": [
+    {
+      "id": "EX-00-MENU-NAV-WORLD",
+      "from": "EX-00-MENU",
+      "to": "EX-01-WORLD-LIST",
+      "uiId": "EX-00-MENU-UI-BTN-WORLD",
+      "eventId": "EX-00-MENU-NAV-WORLD-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-OBJECTS",
+      "from": "EX-00-MENU",
+      "to": "EX-02-OBJECT-LIST",
+      "uiId": "EX-00-MENU-UI-BTN-OBJECTS",
+      "eventId": "EX-00-MENU-NAV-OBJECTS-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-BUILDINGS",
+      "from": "EX-00-MENU",
+      "to": "EX-03-BUILDING-LIST",
+      "uiId": "EX-00-MENU-UI-BTN-BUILDINGS",
+      "eventId": "EX-00-MENU-NAV-BUILDINGS-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-AUDIO",
+      "from": "EX-00-MENU",
+      "to": "EX-04-AUDIO-LIST",
+      "uiId": "EX-00-MENU-UI-BTN-AUDIO",
+      "eventId": "EX-00-MENU-NAV-AUDIO-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-GENERATOR",
+      "from": "EX-00-MENU",
+      "to": "EX-05-3D-GENERATION-STUDIO",
+      "uiId": "EX-00-MENU-UI-BTN-GENERATOR",
+      "eventId": "EX-00-MENU-NAV-GENERATOR-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-UI",
+      "from": "EX-00-MENU",
+      "to": "EX-06-UI-MANAGEMENT-STUDIO",
+      "uiId": "EX-00-MENU-UI-BTN-UI",
+      "eventId": "EX-00-MENU-NAV-UI-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-BINDINGS",
+      "from": "EX-00-MENU",
+      "to": "EX-07-EVENT-PROGRAM-STUDIO",
+      "uiId": "EX-00-MENU-UI-BTN-BINDINGS",
+      "eventId": "EX-00-MENU-NAV-BINDINGS-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-CHARACTERS",
+      "from": "EX-00-MENU",
+      "to": "EX-08-CHARACTER-STUDIO",
+      "uiId": "EX-00-MENU-UI-BTN-CHARACTERS",
+      "eventId": "EX-00-MENU-NAV-CHARACTERS-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-01-WORLD-LIST-NAV-OPEN",
+      "from": "EX-01-WORLD-LIST",
+      "to": "EX-01-WORLD-DETAIL",
+      "uiId": "EX-01-WORLD-LIST-UI-OPEN",
+      "eventId": "EX-01-WORLD-LIST-NAV-OPEN-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [
+        "worldId"
+      ],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-01-WORLD-DETAIL-NAV-CONTINENTS",
+      "from": "EX-01-WORLD-DETAIL",
+      "to": "EX-01-CONTINENT-LIST",
+      "uiId": "EX-01-WORLD-DETAIL-UI-CONTINENTS",
+      "eventId": "EX-01-WORLD-DETAIL-NAV-CONTINENTS-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [
+        "worldId"
+      ],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-01-CONTINENT-LIST-NAV-DETAIL-TO-2D",
+      "from": "EX-01-CONTINENT-LIST",
+      "to": "EX-01-MAP2D-EDIT",
+      "uiId": "EX-01-CONTINENT-LIST-UI-DETAIL-TO-2D",
+      "eventId": "EX-01-CONTINENT-LIST-NAV-DETAIL-TO-2D-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [
+        "continentId"
+      ],
+      "status": "user-approved",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-01-MAP2D-EDIT-NAV-PREVIEW",
+      "from": "EX-01-MAP2D-EDIT",
+      "to": "EX-01-MAP3D-PREVIEW",
+      "uiId": "EX-01-MAP2D-EDIT-UI-PREVIEW",
+      "eventId": "EX-01-MAP2D-EDIT-NAV-PREVIEW-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [
+        "scopeKind",
+        "scopeId",
+        "revision"
+      ],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-01-MAP3D-PREVIEW-NAV-SETTINGS",
+      "from": "EX-01-MAP3D-PREVIEW",
+      "to": "EX-18-GAME-SETTINGS",
+      "uiId": "EX-01-MAP3D-PREVIEW-UI-SETTINGS",
+      "eventId": "EX-01-MAP3D-PREVIEW-NAV-SETTINGS-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [
+        "scopeKind",
+        "scopeId",
+        "revision"
+      ],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-01-CONTINENT-LIST-NAV-STAGES",
+      "from": "EX-01-CONTINENT-LIST",
+      "to": "EX-24-STAGE-MANAGEMENT",
+      "uiId": "EX-01-CONTINENT-LIST-UI-STAGES",
+      "eventId": "EX-01-CONTINENT-LIST-NAV-STAGES-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [
+        "continentId"
+      ],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-24-STAGE-MANAGEMENT-NAV-EDIT",
+      "from": "EX-24-STAGE-MANAGEMENT",
+      "to": "EX-25-STAGE-EDITOR",
+      "uiId": "EX-24-STAGE-MANAGEMENT-UI-EDIT",
+      "eventId": "EX-24-STAGE-MANAGEMENT-NAV-EDIT-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [
+        "continentId",
+        "stageId"
+      ],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-25-STAGE-EDITOR-NAV-PREVIEW",
+      "from": "EX-25-STAGE-EDITOR",
+      "to": "EX-01-MAP3D-PREVIEW",
+      "uiId": "EX-25-STAGE-EDITOR-UI-PREVIEW",
+      "eventId": "EX-25-STAGE-EDITOR-NAV-PREVIEW-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [
+        "scopeKind",
+        "scopeId",
+        "revision"
+      ],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-TOOLS-09-ACTION-MASTER-STUDIO",
+      "from": "EX-00-MENU",
+      "to": "EX-09-ACTION-MASTER-STUDIO",
+      "uiId": "EX-00-MENU-UI-TOOLS-09-ACTION-MASTER-STUDIO",
+      "eventId": "EX-00-MENU-NAV-TOOLS-09-ACTION-MASTER-STUDIO-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-TOOLS-10-MOTION-STUDIO",
+      "from": "EX-00-MENU",
+      "to": "EX-10-MOTION-STUDIO",
+      "uiId": "EX-00-MENU-UI-TOOLS-10-MOTION-STUDIO",
+      "eventId": "EX-00-MENU-NAV-TOOLS-10-MOTION-STUDIO-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-TOOLS-11-MATERIAL-PHYSICS-STUDIO",
+      "from": "EX-00-MENU",
+      "to": "EX-11-MATERIAL-PHYSICS-STUDIO",
+      "uiId": "EX-00-MENU-UI-TOOLS-11-MATERIAL-PHYSICS-STUDIO",
+      "eventId": "EX-00-MENU-NAV-TOOLS-11-MATERIAL-PHYSICS-STUDIO-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-TOOLS-12-ASSET-MANAGEMENT-STUDIO",
+      "from": "EX-00-MENU",
+      "to": "EX-12-ASSET-MANAGEMENT-STUDIO",
+      "uiId": "EX-00-MENU-UI-TOOLS-12-ASSET-MANAGEMENT-STUDIO",
+      "eventId": "EX-00-MENU-NAV-TOOLS-12-ASSET-MANAGEMENT-STUDIO-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-TOOLS-13-QUALITY-TEST-STUDIO",
+      "from": "EX-00-MENU",
+      "to": "EX-13-QUALITY-TEST-STUDIO",
+      "uiId": "EX-00-MENU-UI-TOOLS-13-QUALITY-TEST-STUDIO",
+      "eventId": "EX-00-MENU-NAV-TOOLS-13-QUALITY-TEST-STUDIO-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-TOOLS-14-MASTER-DATA-STUDIO",
+      "from": "EX-00-MENU",
+      "to": "EX-14-MASTER-DATA-STUDIO",
+      "uiId": "EX-00-MENU-UI-TOOLS-14-MASTER-DATA-STUDIO",
+      "eventId": "EX-00-MENU-NAV-TOOLS-14-MASTER-DATA-STUDIO-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-TOOLS-15-INSTANCE-MANAGEMENT-STUDIO",
+      "from": "EX-00-MENU",
+      "to": "EX-15-INSTANCE-MANAGEMENT-STUDIO",
+      "uiId": "EX-00-MENU-UI-TOOLS-15-INSTANCE-MANAGEMENT-STUDIO",
+      "eventId": "EX-00-MENU-NAV-TOOLS-15-INSTANCE-MANAGEMENT-STUDIO-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-TOOLS-16-OPTIMIZATION-LOD-STUDIO",
+      "from": "EX-00-MENU",
+      "to": "EX-16-OPTIMIZATION-LOD-STUDIO",
+      "uiId": "EX-00-MENU-UI-TOOLS-16-OPTIMIZATION-LOD-STUDIO",
+      "eventId": "EX-00-MENU-NAV-TOOLS-16-OPTIMIZATION-LOD-STUDIO-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-TOOLS-17-ENVIRONMENT-STUDIO",
+      "from": "EX-00-MENU",
+      "to": "EX-17-ENVIRONMENT-STUDIO",
+      "uiId": "EX-00-MENU-UI-TOOLS-17-ENVIRONMENT-STUDIO",
+      "eventId": "EX-00-MENU-NAV-TOOLS-17-ENVIRONMENT-STUDIO-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-TOOLS-19-DEPENDENCY-REFERENCE-STUDIO",
+      "from": "EX-00-MENU",
+      "to": "EX-19-DEPENDENCY-REFERENCE-STUDIO",
+      "uiId": "EX-00-MENU-UI-TOOLS-19-DEPENDENCY-REFERENCE-STUDIO",
+      "eventId": "EX-00-MENU-NAV-TOOLS-19-DEPENDENCY-REFERENCE-STUDIO-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-TOOLS-20-VERSION-CHANGE-HISTORY",
+      "from": "EX-00-MENU",
+      "to": "EX-20-VERSION-CHANGE-HISTORY",
+      "uiId": "EX-00-MENU-UI-TOOLS-20-VERSION-CHANGE-HISTORY",
+      "eventId": "EX-00-MENU-NAV-TOOLS-20-VERSION-CHANGE-HISTORY-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-TOOLS-21-BATCH-JOB-MANAGEMENT",
+      "from": "EX-00-MENU",
+      "to": "EX-21-BATCH-JOB-MANAGEMENT",
+      "uiId": "EX-00-MENU-UI-TOOLS-21-BATCH-JOB-MANAGEMENT",
+      "eventId": "EX-00-MENU-NAV-TOOLS-21-BATCH-JOB-MANAGEMENT-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-TOOLS-22-LOG-ERROR-STUDIO",
+      "from": "EX-00-MENU",
+      "to": "EX-22-LOG-ERROR-STUDIO",
+      "uiId": "EX-00-MENU-UI-TOOLS-22-LOG-ERROR-STUDIO",
+      "eventId": "EX-00-MENU-NAV-TOOLS-22-LOG-ERROR-STUDIO-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-00-MENU-NAV-TOOLS-23-RELEASE-MANAGEMENT",
+      "from": "EX-00-MENU",
+      "to": "EX-23-RELEASE-MANAGEMENT",
+      "uiId": "EX-00-MENU-UI-TOOLS-23-RELEASE-MANAGEMENT",
+      "eventId": "EX-00-MENU-NAV-TOOLS-23-RELEASE-MANAGEMENT-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "pending-navigation-approval",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-01-WORLD-LIST-NAV-MENU",
+      "from": "EX-01-WORLD-LIST",
+      "to": "EX-00-MENU",
+      "uiId": "EX-01-WORLD-LIST-UI-MENU",
+      "eventId": "EX-01-WORLD-LIST-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-01-WORLD-DETAIL-NAV-MENU",
+      "from": "EX-01-WORLD-DETAIL",
+      "to": "EX-00-MENU",
+      "uiId": "EX-01-WORLD-DETAIL-UI-MENU",
+      "eventId": "EX-01-WORLD-DETAIL-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-01-CONTINENT-LIST-NAV-MENU",
+      "from": "EX-01-CONTINENT-LIST",
+      "to": "EX-00-MENU",
+      "uiId": "EX-01-CONTINENT-LIST-UI-MENU",
+      "eventId": "EX-01-CONTINENT-LIST-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-01-MAP2D-EDIT-NAV-MENU",
+      "from": "EX-01-MAP2D-EDIT",
+      "to": "EX-00-MENU",
+      "uiId": "EX-01-MAP2D-EDIT-UI-MENU",
+      "eventId": "EX-01-MAP2D-EDIT-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-01-MAP3D-PREVIEW-NAV-MENU",
+      "from": "EX-01-MAP3D-PREVIEW",
+      "to": "EX-00-MENU",
+      "uiId": "EX-01-MAP3D-PREVIEW-UI-MENU",
+      "eventId": "EX-01-MAP3D-PREVIEW-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-02-OBJECT-LIST-NAV-MENU",
+      "from": "EX-02-OBJECT-LIST",
+      "to": "EX-00-MENU",
+      "uiId": "EX-02-OBJECT-LIST-UI-MENU",
+      "eventId": "EX-02-OBJECT-LIST-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-03-BUILDING-LIST-NAV-MENU",
+      "from": "EX-03-BUILDING-LIST",
+      "to": "EX-00-MENU",
+      "uiId": "EX-03-BUILDING-LIST-UI-MENU",
+      "eventId": "EX-03-BUILDING-LIST-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-04-AUDIO-LIST-NAV-MENU",
+      "from": "EX-04-AUDIO-LIST",
+      "to": "EX-00-MENU",
+      "uiId": "EX-04-AUDIO-LIST-UI-MENU",
+      "eventId": "EX-04-AUDIO-LIST-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-05-3D-GENERATION-STUDIO-NAV-MENU",
+      "from": "EX-05-3D-GENERATION-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-05-3D-GENERATION-STUDIO-UI-MENU",
+      "eventId": "EX-05-3D-GENERATION-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-06-UI-MANAGEMENT-STUDIO-NAV-MENU",
+      "from": "EX-06-UI-MANAGEMENT-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-06-UI-MANAGEMENT-STUDIO-UI-MENU",
+      "eventId": "EX-06-UI-MANAGEMENT-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-07-EVENT-PROGRAM-STUDIO-NAV-MENU",
+      "from": "EX-07-EVENT-PROGRAM-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-07-EVENT-PROGRAM-STUDIO-UI-MENU",
+      "eventId": "EX-07-EVENT-PROGRAM-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-08-CHARACTER-STUDIO-NAV-MENU",
+      "from": "EX-08-CHARACTER-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-08-CHARACTER-STUDIO-UI-MENU",
+      "eventId": "EX-08-CHARACTER-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-09-ACTION-MASTER-STUDIO-NAV-MENU",
+      "from": "EX-09-ACTION-MASTER-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-09-ACTION-MASTER-STUDIO-UI-MENU",
+      "eventId": "EX-09-ACTION-MASTER-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-10-MOTION-STUDIO-NAV-MENU",
+      "from": "EX-10-MOTION-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-10-MOTION-STUDIO-UI-MENU",
+      "eventId": "EX-10-MOTION-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-11-MATERIAL-PHYSICS-STUDIO-NAV-MENU",
+      "from": "EX-11-MATERIAL-PHYSICS-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-11-MATERIAL-PHYSICS-STUDIO-UI-MENU",
+      "eventId": "EX-11-MATERIAL-PHYSICS-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-12-ASSET-MANAGEMENT-STUDIO-NAV-MENU",
+      "from": "EX-12-ASSET-MANAGEMENT-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-12-ASSET-MANAGEMENT-STUDIO-UI-MENU",
+      "eventId": "EX-12-ASSET-MANAGEMENT-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-13-QUALITY-TEST-STUDIO-NAV-MENU",
+      "from": "EX-13-QUALITY-TEST-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-13-QUALITY-TEST-STUDIO-UI-MENU",
+      "eventId": "EX-13-QUALITY-TEST-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-14-MASTER-DATA-STUDIO-NAV-MENU",
+      "from": "EX-14-MASTER-DATA-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-14-MASTER-DATA-STUDIO-UI-MENU",
+      "eventId": "EX-14-MASTER-DATA-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-15-INSTANCE-MANAGEMENT-STUDIO-NAV-MENU",
+      "from": "EX-15-INSTANCE-MANAGEMENT-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-UI-MENU",
+      "eventId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-16-OPTIMIZATION-LOD-STUDIO-NAV-MENU",
+      "from": "EX-16-OPTIMIZATION-LOD-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-16-OPTIMIZATION-LOD-STUDIO-UI-MENU",
+      "eventId": "EX-16-OPTIMIZATION-LOD-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-17-ENVIRONMENT-STUDIO-NAV-MENU",
+      "from": "EX-17-ENVIRONMENT-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-17-ENVIRONMENT-STUDIO-UI-MENU",
+      "eventId": "EX-17-ENVIRONMENT-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-18-GAME-SETTINGS-NAV-MENU",
+      "from": "EX-18-GAME-SETTINGS",
+      "to": "EX-00-MENU",
+      "uiId": "EX-18-GAME-SETTINGS-UI-MENU",
+      "eventId": "EX-18-GAME-SETTINGS-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-19-DEPENDENCY-REFERENCE-STUDIO-NAV-MENU",
+      "from": "EX-19-DEPENDENCY-REFERENCE-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-19-DEPENDENCY-REFERENCE-STUDIO-UI-MENU",
+      "eventId": "EX-19-DEPENDENCY-REFERENCE-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-20-VERSION-CHANGE-HISTORY-NAV-MENU",
+      "from": "EX-20-VERSION-CHANGE-HISTORY",
+      "to": "EX-00-MENU",
+      "uiId": "EX-20-VERSION-CHANGE-HISTORY-UI-MENU",
+      "eventId": "EX-20-VERSION-CHANGE-HISTORY-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-21-BATCH-JOB-MANAGEMENT-NAV-MENU",
+      "from": "EX-21-BATCH-JOB-MANAGEMENT",
+      "to": "EX-00-MENU",
+      "uiId": "EX-21-BATCH-JOB-MANAGEMENT-UI-MENU",
+      "eventId": "EX-21-BATCH-JOB-MANAGEMENT-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-22-LOG-ERROR-STUDIO-NAV-MENU",
+      "from": "EX-22-LOG-ERROR-STUDIO",
+      "to": "EX-00-MENU",
+      "uiId": "EX-22-LOG-ERROR-STUDIO-UI-MENU",
+      "eventId": "EX-22-LOG-ERROR-STUDIO-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-23-RELEASE-MANAGEMENT-NAV-MENU",
+      "from": "EX-23-RELEASE-MANAGEMENT",
+      "to": "EX-00-MENU",
+      "uiId": "EX-23-RELEASE-MANAGEMENT-UI-MENU",
+      "eventId": "EX-23-RELEASE-MANAGEMENT-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-24-STAGE-MANAGEMENT-NAV-MENU",
+      "from": "EX-24-STAGE-MANAGEMENT",
+      "to": "EX-00-MENU",
+      "uiId": "EX-24-STAGE-MANAGEMENT-UI-MENU",
+      "eventId": "EX-24-STAGE-MANAGEMENT-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    },
+    {
+      "id": "EX-25-STAGE-EDITOR-NAV-MENU",
+      "from": "EX-25-STAGE-EDITOR",
+      "to": "EX-00-MENU",
+      "uiId": "EX-25-STAGE-EDITOR-UI-MENU",
+      "eventId": "EX-25-STAGE-EDITOR-NAV-MENU-EVT",
+      "programId": "PRG-MOCK30-NAVIGATE",
+      "requiredContext": [],
+      "status": "source-supported",
+      "guardIds": [
+        "GUARD-MOCK30-ENV",
+        "GUARD-MOCK30-DIRTY",
+        "GUARD-MOCK30-CONTEXT"
+      ],
+      "history": "push-origin-context; restore on back/cancel/save",
+      "onFailure": "stay-and-report"
+    }
+  ],
+  "history": {
+    "back": "restore prior registered screen and context or menu",
+    "cancel": "discard only after confirmation, restore original selection",
+    "save": "commit after validation, return to origin if editor is modal, preserve updated selection",
+    "deepLink": "resolve route and validate IDs; missing context opens selection rather than fabricating data",
+    "dirtyGuard": "save/discard/stay",
+    "noCyclesRule": "navigation has intentional back loops; only ownership and executable dependency graphs must be acyclic"
+  }
+}

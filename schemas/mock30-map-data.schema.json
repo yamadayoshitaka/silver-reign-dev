@@ -1,0 +1,529 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:silver-reign:mock30:design-data",
+  "title": "Mock30 test-only map and placement contract (draft)",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vector": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "scopeKind": {
+      "enum": [
+        "continent",
+        "stage"
+      ]
+    },
+    "world": {
+      "type": "object",
+      "properties": {
+        "worldId": {
+          "$ref": "#/$defs/id"
+        },
+        "usageType": {
+          "const": "test"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "worldId",
+        "usageType",
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "continent": {
+      "type": "object",
+      "properties": {
+        "continentId": {
+          "$ref": "#/$defs/id"
+        },
+        "usageType": {
+          "const": "test"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "continentId",
+        "usageType",
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "worldContinentPlacement": {
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "$ref": "#/$defs/id"
+        },
+        "usageType": {
+          "const": "test"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "worldId": {
+          "$ref": "#/$defs/id"
+        },
+        "continentId": {
+          "$ref": "#/$defs/id"
+        },
+        "position": {
+          "$ref": "#/$defs/vector"
+        },
+        "rotation": {
+          "$ref": "#/$defs/vector"
+        },
+        "scale": {
+          "$ref": "#/$defs/vector"
+        }
+      },
+      "required": [
+        "instanceId",
+        "usageType",
+        "version",
+        "worldId",
+        "continentId",
+        "position",
+        "rotation",
+        "scale"
+      ],
+      "additionalProperties": true
+    },
+    "stage": {
+      "type": "object",
+      "properties": {
+        "stageId": {
+          "$ref": "#/$defs/id"
+        },
+        "usageType": {
+          "const": "test"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "continentId": {
+          "$ref": "#/$defs/id"
+        },
+        "bgmAudioId": {
+          "$ref": "#/$defs/id"
+        },
+        "environmentId": {
+          "$ref": "#/$defs/id"
+        },
+        "eventIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "entranceIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "required": [
+        "stageId",
+        "usageType",
+        "version",
+        "continentId"
+      ],
+      "additionalProperties": true
+    },
+    "continentStagePlacement": {
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "$ref": "#/$defs/id"
+        },
+        "usageType": {
+          "const": "test"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "continentId": {
+          "$ref": "#/$defs/id"
+        },
+        "stageId": {
+          "$ref": "#/$defs/id"
+        },
+        "position": {
+          "$ref": "#/$defs/vector"
+        },
+        "rotation": {
+          "$ref": "#/$defs/vector"
+        },
+        "scale": {
+          "$ref": "#/$defs/vector"
+        }
+      },
+      "required": [
+        "instanceId",
+        "usageType",
+        "version",
+        "continentId",
+        "stageId",
+        "position",
+        "rotation",
+        "scale"
+      ],
+      "additionalProperties": true
+    },
+    "mapRevision": {
+      "type": "object",
+      "properties": {
+        "revisionId": {
+          "$ref": "#/$defs/id"
+        },
+        "usageType": {
+          "const": "test"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scopeKind": {
+          "$ref": "#/$defs/scopeKind"
+        },
+        "scopeId": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "enum": [
+            "draft",
+            "saved",
+            "generation-pending",
+            "generation-failed",
+            "generated"
+          ]
+        }
+      },
+      "required": [
+        "revisionId",
+        "usageType",
+        "version",
+        "scopeKind",
+        "scopeId",
+        "state"
+      ],
+      "additionalProperties": true
+    },
+    "placement": {
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "$ref": "#/$defs/id"
+        },
+        "usageType": {
+          "const": "test"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mapRevisionId": {
+          "$ref": "#/$defs/id"
+        },
+        "position": {
+          "$ref": "#/$defs/vector"
+        },
+        "rotation": {
+          "$ref": "#/$defs/vector"
+        },
+        "scale": {
+          "$ref": "#/$defs/vector"
+        },
+        "masterKind": {
+          "enum": [
+            "base",
+            "object"
+          ]
+        },
+        "masterId": {
+          "$ref": "#/$defs/id"
+        },
+        "layer": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        }
+      },
+      "required": [
+        "instanceId",
+        "usageType",
+        "version",
+        "mapRevisionId",
+        "position",
+        "rotation",
+        "scale",
+        "masterKind",
+        "masterId",
+        "layer"
+      ],
+      "additionalProperties": true
+    },
+    "entrance": {
+      "type": "object",
+      "properties": {
+        "entranceId": {
+          "$ref": "#/$defs/id"
+        },
+        "usageType": {
+          "const": "test"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stageId": {
+          "$ref": "#/$defs/id"
+        },
+        "eventId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "entranceId",
+        "usageType",
+        "version",
+        "stageId"
+      ],
+      "additionalProperties": true
+    },
+    "base": {
+      "type": "object",
+      "properties": {
+        "baseId": {
+          "$ref": "#/$defs/id"
+        },
+        "usageType": {
+          "const": "test"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "baseId",
+        "usageType",
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "object": {
+      "type": "object",
+      "properties": {
+        "objectId": {
+          "$ref": "#/$defs/id"
+        },
+        "usageType": {
+          "const": "test"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "objectId",
+        "usageType",
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "environmentId": {
+          "$ref": "#/$defs/id"
+        },
+        "usageType": {
+          "const": "test"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "environmentId",
+        "usageType",
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "audioId": {
+          "$ref": "#/$defs/id"
+        },
+        "usageType": {
+          "const": "test"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "audioId",
+        "usageType",
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "$ref": "#/$defs/id"
+        },
+        "usageType": {
+          "const": "test"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "eventId",
+        "usageType",
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "program": {
+      "type": "object",
+      "properties": {
+        "programId": {
+          "$ref": "#/$defs/id"
+        },
+        "usageType": {
+          "const": "test"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "programId",
+        "usageType",
+        "version"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "type": "object",
+  "properties": {
+    "world": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/world"
+      }
+    },
+    "continent": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/continent"
+      }
+    },
+    "worldContinentPlacement": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/worldContinentPlacement"
+      }
+    },
+    "stage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stage"
+      }
+    },
+    "continentStagePlacement": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/continentStagePlacement"
+      }
+    },
+    "mapRevision": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mapRevision"
+      }
+    },
+    "placement": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/placement"
+      }
+    },
+    "entrance": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entrance"
+      }
+    },
+    "base": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/base"
+      }
+    },
+    "object": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/object"
+      }
+    },
+    "environment": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/environment"
+      }
+    },
+    "audio": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/audio"
+      }
+    },
+    "event": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "program": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/program"
+      }
+    }
+  },
+  "additionalProperties": false
+}

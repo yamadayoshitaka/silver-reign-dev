@@ -407,5 +407,17 @@
   ],
   "internalDesignBoundary": "実体ファイル・具体的なデータインスタンス・プログラム実装・参照依存台帳は内部設計で管理",
   "approval": "pending",
-  "managementUiImplementation": "removed-awaiting-redesign"
+  "managementUiImplementation": "removed-awaiting-redesign",
+  "approved30Integration": {
+    "status": "draft-blocked",
+    "screenCount": 30,
+    "approvedSourceCount": 30,
+    "screenRoster": "design/screen-integration-30.json",
+    "navigation": "design/navigation-30.json",
+    "internalMaster": "design/internal/screen-master-30.json",
+    "stageContract": "design/internal/stage-map-contract-30.json",
+    "schema": "schemas/mock30-map-data.schema.json",
+    "gate": "design/mock30-gate.json",
+    "legacyPolicy": "Original 28-screen definitions retained (do not consume as current 30-screen implementation source). Candidate 30 design becomes executable only after user decisions and validation."
+  }
 }

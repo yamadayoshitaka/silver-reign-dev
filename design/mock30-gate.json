@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "status": "blocked",
+  "sourceCount": 30,
+  "legacyCount": 28,
+  "openDecisions": [
+    "DEC-MOCK30-NAV"
+  ],
+  "blockers": [
+    "Additional management navigation approval pending; detail/edit consolidation approved.",
+    "Concrete per-control coordinates/assets/bindings and payload schemas incomplete.",
+    "Existing 77 provisional functions need semantic reconciliation and executable program evidence.",
+    "Component validation and CI not yet complete."
+  ],
+  "mockImplementationAllowed": false,
+  "mockPublicationAllowed": false,
+  "productionPublicationAllowed": false
+}

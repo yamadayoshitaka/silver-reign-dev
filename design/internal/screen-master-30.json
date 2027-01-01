@@ -1,0 +1,2444 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-awaiting-user-and-component-resolution",
+  "source": "design/screen-integration-30.json",
+  "navigation": "design/navigation-30.json",
+  "programs": [
+    {
+      "id": "PRG-MOCK30-NAVIGATE",
+      "existingCandidate": "src/core/screen-registry.mjs",
+      "exportName": "createScreenRegistry",
+      "status": "existing-export-candidate-adapter-not-verified",
+      "permission": "test-only",
+      "inputSchemaId": "SCHEMA-MOCK30-CONTEXT"
+    },
+    {
+      "id": "PRG-MOCK30-CRUD",
+      "existingCandidate": "src/core/registry-crud.mjs",
+      "exportName": "transact",
+      "status": "existing-export-candidate-adapter-not-verified",
+      "permission": "test-only",
+      "inputSchemaId": "SCHEMA-MOCK30-CONTEXT"
+    },
+    {
+      "id": "PRG-MOCK30-DELETE-INSPECT",
+      "existingCandidate": "src/core/registry-crud.mjs",
+      "exportName": "inspectDelete",
+      "status": "existing-export-candidate-adapter-not-verified",
+      "permission": "test-only",
+      "inputSchemaId": "SCHEMA-MOCK30-CONTEXT"
+    },
+    {
+      "id": "PRG-MOCK30-DISPATCH",
+      "existingCandidate": "src/core/event-dispatcher.mjs",
+      "exportName": "createEventDispatcher",
+      "status": "existing-export-candidate-adapter-not-verified",
+      "permission": "test-only",
+      "inputSchemaId": "SCHEMA-MOCK30-CONTEXT"
+    },
+    {
+      "id": "PRG-MOCK30-SAVE-2D",
+      "existingCandidate": "src/core/stage-store.mjs",
+      "exportName": "commitStage",
+      "status": "existing-export-candidate-adapter-not-verified",
+      "permission": "test-only",
+      "inputSchemaId": "SCHEMA-MOCK30-CONTEXT"
+    },
+    {
+      "id": "PRG-MOCK30-SCENE-PLAN",
+      "existingCandidate": "src/core/scene-render-plan.mjs",
+      "exportName": "buildSceneRenderPlan",
+      "status": "existing-export-candidate-adapter-not-verified",
+      "permission": "test-only",
+      "inputSchemaId": "SCHEMA-MOCK30-CONTEXT"
+    },
+    {
+      "id": "PRG-MOCK30-BIND",
+      "existingCandidate": "src/core/screen-data-binding.mjs",
+      "exportName": "createScreenDataBindingResolver",
+      "status": "existing-export-candidate-adapter-not-verified",
+      "permission": "test-only",
+      "inputSchemaId": "SCHEMA-MOCK30-CONTEXT"
+    },
+    {
+      "id": "PRG-MOCK30-OPTIMIZE",
+      "existingCandidate": null,
+      "exportName": null,
+      "status": "planned-no-executable",
+      "permission": "test-only",
+      "inputSchemaId": "SCHEMA-MOCK30-CONTEXT"
+    },
+    {
+      "id": "PRG-MOCK30-GENERATE",
+      "existingCandidate": null,
+      "exportName": null,
+      "status": "planned-no-executable",
+      "permission": "test-only",
+      "inputSchemaId": "SCHEMA-MOCK30-CONTEXT"
+    },
+    {
+      "id": "PRG-MOCK30-PREVIEW",
+      "existingCandidate": null,
+      "exportName": null,
+      "status": "planned-no-executable",
+      "permission": "test-only",
+      "inputSchemaId": "SCHEMA-MOCK30-CONTEXT"
+    },
+    {
+      "id": "PRG-MOCK30-VALIDATE",
+      "existingCandidate": null,
+      "exportName": null,
+      "status": "planned-no-executable",
+      "permission": "test-only",
+      "inputSchemaId": "SCHEMA-MOCK30-CONTEXT"
+    },
+    {
+      "id": "PRG-MOCK30-HISTORY",
+      "existingCandidate": null,
+      "exportName": null,
+      "status": "planned-no-executable",
+      "permission": "test-only",
+      "inputSchemaId": "SCHEMA-MOCK30-CONTEXT"
+    }
+  ],
+  "layouts": [
+    {
+      "screenId": "EX-00-MENU",
+      "internalId": "INT-SCR-001",
+      "route": "/mock30/#/ex-00-menu",
+      "domain": "navigation",
+      "source": "design/screen-layouts.json",
+      "contextFields": [],
+      "layoutId": "EX-00-MENU-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-00-MENU-UI-BTN-WORLD",
+          "eventId": "EX-00-MENU-NAV-WORLD-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-WORLD",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-BTN-OBJECTS",
+          "eventId": "EX-00-MENU-NAV-OBJECTS-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-OBJECTS",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-BTN-BUILDINGS",
+          "eventId": "EX-00-MENU-NAV-BUILDINGS-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-BUILDINGS",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-BTN-AUDIO",
+          "eventId": "EX-00-MENU-NAV-AUDIO-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-AUDIO",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-BTN-GENERATOR",
+          "eventId": "EX-00-MENU-NAV-GENERATOR-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-GENERATOR",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-BTN-UI",
+          "eventId": "EX-00-MENU-NAV-UI-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-UI",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-BTN-BINDINGS",
+          "eventId": "EX-00-MENU-NAV-BINDINGS-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-BINDINGS",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-BTN-CHARACTERS",
+          "eventId": "EX-00-MENU-NAV-CHARACTERS-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-CHARACTERS",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-TOOLS-09-ACTION-MASTER-STUDIO",
+          "eventId": "EX-00-MENU-NAV-TOOLS-09-ACTION-MASTER-STUDIO-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-TOOLS-09-ACTION-MASTER-STUDIO",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-TOOLS-10-MOTION-STUDIO",
+          "eventId": "EX-00-MENU-NAV-TOOLS-10-MOTION-STUDIO-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-TOOLS-10-MOTION-STUDIO",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-TOOLS-11-MATERIAL-PHYSICS-STUDIO",
+          "eventId": "EX-00-MENU-NAV-TOOLS-11-MATERIAL-PHYSICS-STUDIO-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-TOOLS-11-MATERIAL-PHYSICS-STUDIO",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-TOOLS-12-ASSET-MANAGEMENT-STUDIO",
+          "eventId": "EX-00-MENU-NAV-TOOLS-12-ASSET-MANAGEMENT-STUDIO-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-TOOLS-12-ASSET-MANAGEMENT-STUDIO",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-TOOLS-13-QUALITY-TEST-STUDIO",
+          "eventId": "EX-00-MENU-NAV-TOOLS-13-QUALITY-TEST-STUDIO-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-TOOLS-13-QUALITY-TEST-STUDIO",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-TOOLS-14-MASTER-DATA-STUDIO",
+          "eventId": "EX-00-MENU-NAV-TOOLS-14-MASTER-DATA-STUDIO-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-TOOLS-14-MASTER-DATA-STUDIO",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-TOOLS-15-INSTANCE-MANAGEMENT-STUDIO",
+          "eventId": "EX-00-MENU-NAV-TOOLS-15-INSTANCE-MANAGEMENT-STUDIO-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-TOOLS-15-INSTANCE-MANAGEMENT-STUDIO",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-TOOLS-16-OPTIMIZATION-LOD-STUDIO",
+          "eventId": "EX-00-MENU-NAV-TOOLS-16-OPTIMIZATION-LOD-STUDIO-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-TOOLS-16-OPTIMIZATION-LOD-STUDIO",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-TOOLS-17-ENVIRONMENT-STUDIO",
+          "eventId": "EX-00-MENU-NAV-TOOLS-17-ENVIRONMENT-STUDIO-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-TOOLS-17-ENVIRONMENT-STUDIO",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-TOOLS-19-DEPENDENCY-REFERENCE-STUDIO",
+          "eventId": "EX-00-MENU-NAV-TOOLS-19-DEPENDENCY-REFERENCE-STUDIO-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-TOOLS-19-DEPENDENCY-REFERENCE-STUDIO",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-TOOLS-20-VERSION-CHANGE-HISTORY",
+          "eventId": "EX-00-MENU-NAV-TOOLS-20-VERSION-CHANGE-HISTORY-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-TOOLS-20-VERSION-CHANGE-HISTORY",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-TOOLS-21-BATCH-JOB-MANAGEMENT",
+          "eventId": "EX-00-MENU-NAV-TOOLS-21-BATCH-JOB-MANAGEMENT-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-TOOLS-21-BATCH-JOB-MANAGEMENT",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-TOOLS-22-LOG-ERROR-STUDIO",
+          "eventId": "EX-00-MENU-NAV-TOOLS-22-LOG-ERROR-STUDIO-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-TOOLS-22-LOG-ERROR-STUDIO",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-00-MENU-UI-TOOLS-23-RELEASE-MANAGEMENT",
+          "eventId": "EX-00-MENU-NAV-TOOLS-23-RELEASE-MANAGEMENT-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-00-MENU-NAV-TOOLS-23-RELEASE-MANAGEMENT",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        }
+      ],
+      "binding": {
+        "id": "EX-00-MENU-BIND-CONTEXT",
+        "fields": [],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-01-WORLD-LIST",
+      "internalId": "INT-SCR-002",
+      "route": "/mock30/#/ex-01-world-list",
+      "domain": "world",
+      "source": "design/screen-layouts.json",
+      "contextFields": [
+        "worldId",
+        "usageType",
+        "name"
+      ],
+      "layoutId": "EX-01-WORLD-LIST-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-01-WORLD-LIST-UI-OPEN",
+          "eventId": "EX-01-WORLD-LIST-NAV-OPEN-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-01-WORLD-LIST-NAV-OPEN",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-01-WORLD-LIST-UI-MENU",
+          "eventId": "EX-01-WORLD-LIST-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-01-WORLD-LIST-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-01-WORLD-LIST-UI-DRAFT-CREATE",
+          "eventId": "EX-01-WORLD-LIST-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-WORLD-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-01-WORLD-LIST-UI-DRAFT-UPDATE",
+          "eventId": "EX-01-WORLD-LIST-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-WORLD-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-01-WORLD-LIST-UI-DRAFT-DELETE",
+          "eventId": "EX-01-WORLD-LIST-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-WORLD-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-01-WORLD-LIST-UI-DRAFT-CANCEL",
+          "eventId": "EX-01-WORLD-LIST-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-WORLD-LIST-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-01-WORLD-LIST-BIND-CONTEXT",
+        "fields": [
+          "worldId",
+          "usageType",
+          "name"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-01-WORLD-DETAIL",
+      "internalId": "INT-SCR-003",
+      "route": "/mock30/#/ex-01-world-detail",
+      "domain": "world-placement",
+      "source": "design/screen-layouts.json",
+      "contextFields": [
+        "worldId",
+        "continentId",
+        "instanceId",
+        "position",
+        "rotation",
+        "scale"
+      ],
+      "layoutId": "EX-01-WORLD-DETAIL-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-CONTINENTS",
+          "eventId": "EX-01-WORLD-DETAIL-NAV-CONTINENTS-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-01-WORLD-DETAIL-NAV-CONTINENTS",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-MENU",
+          "eventId": "EX-01-WORLD-DETAIL-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-01-WORLD-DETAIL-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-DRAFT-CREATE",
+          "eventId": "EX-01-WORLD-DETAIL-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-WORLD-DETAIL-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-DRAFT-UPDATE",
+          "eventId": "EX-01-WORLD-DETAIL-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-WORLD-DETAIL-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-DRAFT-DELETE",
+          "eventId": "EX-01-WORLD-DETAIL-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-WORLD-DETAIL-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-01-WORLD-DETAIL-UI-DRAFT-CANCEL",
+          "eventId": "EX-01-WORLD-DETAIL-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-WORLD-DETAIL-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-01-WORLD-DETAIL-BIND-CONTEXT",
+        "fields": [
+          "worldId",
+          "continentId",
+          "instanceId",
+          "position",
+          "rotation",
+          "scale"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-01-CONTINENT-LIST",
+      "internalId": "INT-SCR-005",
+      "route": "/mock30/#/ex-01-continent-list",
+      "domain": "continent",
+      "source": "design/screen-layouts.json",
+      "contextFields": [
+        "continentId",
+        "name"
+      ],
+      "layoutId": "EX-01-CONTINENT-LIST-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-01-CONTINENT-LIST-UI-DETAIL-TO-2D",
+          "eventId": "EX-01-CONTINENT-LIST-NAV-DETAIL-TO-2D-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-01-CONTINENT-LIST-NAV-DETAIL-TO-2D",
+          "kind": "navigation",
+          "layoutStatus": "user-approved",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-01-CONTINENT-LIST-UI-STAGES",
+          "eventId": "EX-01-CONTINENT-LIST-NAV-STAGES-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-01-CONTINENT-LIST-NAV-STAGES",
+          "kind": "navigation",
+          "layoutStatus": "pending-navigation-approval",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-01-CONTINENT-LIST-UI-MENU",
+          "eventId": "EX-01-CONTINENT-LIST-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-01-CONTINENT-LIST-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-01-CONTINENT-LIST-UI-DRAFT-CREATE",
+          "eventId": "EX-01-CONTINENT-LIST-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-CONTINENT-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-LIST-UI-DRAFT-UPDATE",
+          "eventId": "EX-01-CONTINENT-LIST-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-CONTINENT-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-LIST-UI-DRAFT-DELETE",
+          "eventId": "EX-01-CONTINENT-LIST-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-CONTINENT-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-01-CONTINENT-LIST-UI-DRAFT-CANCEL",
+          "eventId": "EX-01-CONTINENT-LIST-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-CONTINENT-LIST-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-01-CONTINENT-LIST-BIND-CONTEXT",
+        "fields": [
+          "continentId",
+          "name"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-01-MAP2D-EDIT",
+      "internalId": "INT-SCR-011",
+      "route": "/mock30/#/ex-01-map2d-edit",
+      "domain": "map2d",
+      "source": "design/screen-layouts.json",
+      "contextFields": [
+        "scopeKind",
+        "scopeId",
+        "revision"
+      ],
+      "layoutId": "EX-01-MAP2D-EDIT-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-PREVIEW",
+          "eventId": "EX-01-MAP2D-EDIT-NAV-PREVIEW-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-01-MAP2D-EDIT-NAV-PREVIEW",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-MENU",
+          "eventId": "EX-01-MAP2D-EDIT-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-01-MAP2D-EDIT-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-DRAFT-CREATE",
+          "eventId": "EX-01-MAP2D-EDIT-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-MAP2D-EDIT-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-DRAFT-UPDATE",
+          "eventId": "EX-01-MAP2D-EDIT-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-MAP2D-EDIT-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-DRAFT-DELETE",
+          "eventId": "EX-01-MAP2D-EDIT-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-MAP2D-EDIT-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-01-MAP2D-EDIT-UI-DRAFT-CANCEL",
+          "eventId": "EX-01-MAP2D-EDIT-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-01-MAP2D-EDIT-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-01-MAP2D-EDIT-BIND-CONTEXT",
+        "fields": [
+          "scopeKind",
+          "scopeId",
+          "revision"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-01-MAP3D-PREVIEW",
+      "internalId": "INT-SCR-012",
+      "route": "/mock30/#/ex-01-map3d-preview",
+      "domain": "map3d",
+      "source": "design/screen-layouts.json",
+      "contextFields": [
+        "scopeKind",
+        "scopeId",
+        "revision"
+      ],
+      "layoutId": "EX-01-MAP3D-PREVIEW-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-SETTINGS",
+          "eventId": "EX-01-MAP3D-PREVIEW-NAV-SETTINGS-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-01-MAP3D-PREVIEW-NAV-SETTINGS",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-01-MAP3D-PREVIEW-UI-MENU",
+          "eventId": "EX-01-MAP3D-PREVIEW-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-01-MAP3D-PREVIEW-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        }
+      ],
+      "binding": {
+        "id": "EX-01-MAP3D-PREVIEW-BIND-CONTEXT",
+        "fields": [
+          "scopeKind",
+          "scopeId",
+          "revision"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-02-OBJECT-LIST",
+      "internalId": "INT-SCR-013",
+      "route": "/mock30/#/ex-02-object-list",
+      "domain": "object",
+      "source": "design/approved/ex-02-object-list.json",
+      "contextFields": [
+        "objectId"
+      ],
+      "layoutId": "EX-02-OBJECT-LIST-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-MENU",
+          "eventId": "EX-02-OBJECT-LIST-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-02-OBJECT-LIST-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-DRAFT-CREATE",
+          "eventId": "EX-02-OBJECT-LIST-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-02-OBJECT-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-DRAFT-UPDATE",
+          "eventId": "EX-02-OBJECT-LIST-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-02-OBJECT-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-DRAFT-DELETE",
+          "eventId": "EX-02-OBJECT-LIST-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-02-OBJECT-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-02-OBJECT-LIST-UI-DRAFT-CANCEL",
+          "eventId": "EX-02-OBJECT-LIST-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-02-OBJECT-LIST-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-02-OBJECT-LIST-BIND-CONTEXT",
+        "fields": [
+          "objectId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-03-BUILDING-LIST",
+      "internalId": "INT-SCR-017",
+      "route": "/mock30/#/ex-03-building-list",
+      "domain": "building",
+      "source": "design/approved/ex-03-building-rooms.json",
+      "contextFields": [
+        "buildingId",
+        "floorId",
+        "roomId"
+      ],
+      "layoutId": "EX-03-BUILDING-LIST-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-03-BUILDING-LIST-UI-MENU",
+          "eventId": "EX-03-BUILDING-LIST-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-03-BUILDING-LIST-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-03-BUILDING-LIST-UI-DRAFT-CREATE",
+          "eventId": "EX-03-BUILDING-LIST-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-03-BUILDING-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-03-BUILDING-LIST-UI-DRAFT-UPDATE",
+          "eventId": "EX-03-BUILDING-LIST-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-03-BUILDING-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-03-BUILDING-LIST-UI-DRAFT-DELETE",
+          "eventId": "EX-03-BUILDING-LIST-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-03-BUILDING-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-03-BUILDING-LIST-UI-DRAFT-CANCEL",
+          "eventId": "EX-03-BUILDING-LIST-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-03-BUILDING-LIST-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-03-BUILDING-LIST-BIND-CONTEXT",
+        "fields": [
+          "buildingId",
+          "floorId",
+          "roomId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-04-AUDIO-LIST",
+      "internalId": "INT-SCR-020",
+      "route": "/mock30/#/ex-04-audio-list",
+      "domain": "audio",
+      "source": "design/approved/ex-04-audio-list.json",
+      "contextFields": [
+        "audioId"
+      ],
+      "layoutId": "EX-04-AUDIO-LIST-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-MENU",
+          "eventId": "EX-04-AUDIO-LIST-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-04-AUDIO-LIST-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-DRAFT-CREATE",
+          "eventId": "EX-04-AUDIO-LIST-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-04-AUDIO-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-DRAFT-UPDATE",
+          "eventId": "EX-04-AUDIO-LIST-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-04-AUDIO-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-DRAFT-DELETE",
+          "eventId": "EX-04-AUDIO-LIST-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-04-AUDIO-LIST-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-04-AUDIO-LIST-UI-DRAFT-CANCEL",
+          "eventId": "EX-04-AUDIO-LIST-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-04-AUDIO-LIST-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-04-AUDIO-LIST-BIND-CONTEXT",
+        "fields": [
+          "audioId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-05-3D-GENERATION-STUDIO",
+      "internalId": "INT-SCR-029",
+      "route": "/mock30/#/ex-05-3d-generation-studio",
+      "domain": "generation",
+      "source": "design/approved/ex-05-3d-generation-studio.json",
+      "contextFields": [
+        "targetMasterId",
+        "jobId"
+      ],
+      "layoutId": "EX-05-3D-GENERATION-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-05-3D-GENERATION-STUDIO-UI-MENU",
+          "eventId": "EX-05-3D-GENERATION-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-05-3D-GENERATION-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        }
+      ],
+      "binding": {
+        "id": "EX-05-3D-GENERATION-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "targetMasterId",
+          "jobId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-06-UI-MANAGEMENT-STUDIO",
+      "internalId": "INT-SCR-030",
+      "route": "/mock30/#/ex-06-ui-management-studio",
+      "domain": "ui",
+      "source": "design/approved/ex-06-ui-management-studio.json",
+      "contextFields": [
+        "uiId",
+        "eventId",
+        "programId"
+      ],
+      "layoutId": "EX-06-UI-MANAGEMENT-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-06-UI-MANAGEMENT-STUDIO-UI-MENU",
+          "eventId": "EX-06-UI-MANAGEMENT-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-06-UI-MANAGEMENT-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-06-UI-MANAGEMENT-STUDIO-UI-DRAFT-CREATE",
+          "eventId": "EX-06-UI-MANAGEMENT-STUDIO-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-06-UI-MANAGEMENT-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-06-UI-MANAGEMENT-STUDIO-UI-DRAFT-UPDATE",
+          "eventId": "EX-06-UI-MANAGEMENT-STUDIO-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-06-UI-MANAGEMENT-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-06-UI-MANAGEMENT-STUDIO-UI-DRAFT-DELETE",
+          "eventId": "EX-06-UI-MANAGEMENT-STUDIO-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-06-UI-MANAGEMENT-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-06-UI-MANAGEMENT-STUDIO-UI-DRAFT-CANCEL",
+          "eventId": "EX-06-UI-MANAGEMENT-STUDIO-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-06-UI-MANAGEMENT-STUDIO-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-06-UI-MANAGEMENT-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "uiId",
+          "eventId",
+          "programId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-07-EVENT-PROGRAM-STUDIO",
+      "internalId": "INT-SCR-031",
+      "route": "/mock30/#/ex-07-event-program-studio",
+      "domain": "event",
+      "source": "design/approved/ex-07-event-program-studio.json",
+      "contextFields": [
+        "eventId",
+        "programId"
+      ],
+      "layoutId": "EX-07-EVENT-PROGRAM-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-07-EVENT-PROGRAM-STUDIO-UI-MENU",
+          "eventId": "EX-07-EVENT-PROGRAM-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-07-EVENT-PROGRAM-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-07-EVENT-PROGRAM-STUDIO-UI-DRAFT-CREATE",
+          "eventId": "EX-07-EVENT-PROGRAM-STUDIO-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-07-EVENT-PROGRAM-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-07-EVENT-PROGRAM-STUDIO-UI-DRAFT-UPDATE",
+          "eventId": "EX-07-EVENT-PROGRAM-STUDIO-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-07-EVENT-PROGRAM-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-07-EVENT-PROGRAM-STUDIO-UI-DRAFT-DELETE",
+          "eventId": "EX-07-EVENT-PROGRAM-STUDIO-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-07-EVENT-PROGRAM-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-07-EVENT-PROGRAM-STUDIO-UI-DRAFT-CANCEL",
+          "eventId": "EX-07-EVENT-PROGRAM-STUDIO-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-07-EVENT-PROGRAM-STUDIO-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-07-EVENT-PROGRAM-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "eventId",
+          "programId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-08-CHARACTER-STUDIO",
+      "internalId": "INT-SCR-032",
+      "route": "/mock30/#/ex-08-character-studio",
+      "domain": "character",
+      "source": "design/approved/ex-08-character-studio.json",
+      "contextFields": [
+        "characterId"
+      ],
+      "layoutId": "EX-08-CHARACTER-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-08-CHARACTER-STUDIO-UI-MENU",
+          "eventId": "EX-08-CHARACTER-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-08-CHARACTER-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-08-CHARACTER-STUDIO-UI-DRAFT-CREATE",
+          "eventId": "EX-08-CHARACTER-STUDIO-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-08-CHARACTER-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-08-CHARACTER-STUDIO-UI-DRAFT-UPDATE",
+          "eventId": "EX-08-CHARACTER-STUDIO-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-08-CHARACTER-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-08-CHARACTER-STUDIO-UI-DRAFT-DELETE",
+          "eventId": "EX-08-CHARACTER-STUDIO-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-08-CHARACTER-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-08-CHARACTER-STUDIO-UI-DRAFT-CANCEL",
+          "eventId": "EX-08-CHARACTER-STUDIO-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-08-CHARACTER-STUDIO-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-08-CHARACTER-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "characterId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-09-ACTION-MASTER-STUDIO",
+      "internalId": "INT-SCR-033",
+      "route": "/mock30/#/ex-09-action-master-studio",
+      "domain": "action",
+      "source": "design/approved/ex-09-action-master-studio.json",
+      "contextFields": [
+        "actionId"
+      ],
+      "layoutId": "EX-09-ACTION-MASTER-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-09-ACTION-MASTER-STUDIO-UI-MENU",
+          "eventId": "EX-09-ACTION-MASTER-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-09-ACTION-MASTER-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-09-ACTION-MASTER-STUDIO-UI-DRAFT-CREATE",
+          "eventId": "EX-09-ACTION-MASTER-STUDIO-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-09-ACTION-MASTER-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-09-ACTION-MASTER-STUDIO-UI-DRAFT-UPDATE",
+          "eventId": "EX-09-ACTION-MASTER-STUDIO-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-09-ACTION-MASTER-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-09-ACTION-MASTER-STUDIO-UI-DRAFT-DELETE",
+          "eventId": "EX-09-ACTION-MASTER-STUDIO-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-09-ACTION-MASTER-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-09-ACTION-MASTER-STUDIO-UI-DRAFT-CANCEL",
+          "eventId": "EX-09-ACTION-MASTER-STUDIO-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-09-ACTION-MASTER-STUDIO-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-09-ACTION-MASTER-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "actionId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-10-MOTION-STUDIO",
+      "internalId": "INT-SCR-034",
+      "route": "/mock30/#/ex-10-motion-studio",
+      "domain": "motion",
+      "source": "design/approved/ex-10-motion-studio.json",
+      "contextFields": [
+        "motionId"
+      ],
+      "layoutId": "EX-10-MOTION-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-10-MOTION-STUDIO-UI-MENU",
+          "eventId": "EX-10-MOTION-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-10-MOTION-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-10-MOTION-STUDIO-UI-DRAFT-CREATE",
+          "eventId": "EX-10-MOTION-STUDIO-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-10-MOTION-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-10-MOTION-STUDIO-UI-DRAFT-UPDATE",
+          "eventId": "EX-10-MOTION-STUDIO-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-10-MOTION-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-10-MOTION-STUDIO-UI-DRAFT-DELETE",
+          "eventId": "EX-10-MOTION-STUDIO-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-10-MOTION-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-10-MOTION-STUDIO-UI-DRAFT-CANCEL",
+          "eventId": "EX-10-MOTION-STUDIO-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-10-MOTION-STUDIO-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-10-MOTION-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "motionId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-11-MATERIAL-PHYSICS-STUDIO",
+      "internalId": "INT-SCR-035",
+      "route": "/mock30/#/ex-11-material-physics-studio",
+      "domain": "material",
+      "source": "design/approved/ex-11-material-physics-studio.json",
+      "contextFields": [
+        "materialId"
+      ],
+      "layoutId": "EX-11-MATERIAL-PHYSICS-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-11-MATERIAL-PHYSICS-STUDIO-UI-MENU",
+          "eventId": "EX-11-MATERIAL-PHYSICS-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-11-MATERIAL-PHYSICS-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-11-MATERIAL-PHYSICS-STUDIO-UI-DRAFT-CREATE",
+          "eventId": "EX-11-MATERIAL-PHYSICS-STUDIO-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-11-MATERIAL-PHYSICS-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-11-MATERIAL-PHYSICS-STUDIO-UI-DRAFT-UPDATE",
+          "eventId": "EX-11-MATERIAL-PHYSICS-STUDIO-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-11-MATERIAL-PHYSICS-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-11-MATERIAL-PHYSICS-STUDIO-UI-DRAFT-DELETE",
+          "eventId": "EX-11-MATERIAL-PHYSICS-STUDIO-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-11-MATERIAL-PHYSICS-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-11-MATERIAL-PHYSICS-STUDIO-UI-DRAFT-CANCEL",
+          "eventId": "EX-11-MATERIAL-PHYSICS-STUDIO-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-11-MATERIAL-PHYSICS-STUDIO-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-11-MATERIAL-PHYSICS-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "materialId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-12-ASSET-MANAGEMENT-STUDIO",
+      "internalId": "INT-SCR-036",
+      "route": "/mock30/#/ex-12-asset-management-studio",
+      "domain": "asset",
+      "source": "design/approved/ex-12-asset-management-studio.json",
+      "contextFields": [
+        "assetId"
+      ],
+      "layoutId": "EX-12-ASSET-MANAGEMENT-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-12-ASSET-MANAGEMENT-STUDIO-UI-MENU",
+          "eventId": "EX-12-ASSET-MANAGEMENT-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-12-ASSET-MANAGEMENT-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-12-ASSET-MANAGEMENT-STUDIO-UI-DRAFT-CREATE",
+          "eventId": "EX-12-ASSET-MANAGEMENT-STUDIO-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-12-ASSET-MANAGEMENT-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-12-ASSET-MANAGEMENT-STUDIO-UI-DRAFT-UPDATE",
+          "eventId": "EX-12-ASSET-MANAGEMENT-STUDIO-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-12-ASSET-MANAGEMENT-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-12-ASSET-MANAGEMENT-STUDIO-UI-DRAFT-DELETE",
+          "eventId": "EX-12-ASSET-MANAGEMENT-STUDIO-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-12-ASSET-MANAGEMENT-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-12-ASSET-MANAGEMENT-STUDIO-UI-DRAFT-CANCEL",
+          "eventId": "EX-12-ASSET-MANAGEMENT-STUDIO-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-12-ASSET-MANAGEMENT-STUDIO-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-12-ASSET-MANAGEMENT-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "assetId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-13-QUALITY-TEST-STUDIO",
+      "internalId": "INT-SCR-037",
+      "route": "/mock30/#/ex-13-quality-test-studio",
+      "domain": "test",
+      "source": "design/approved/ex-13-quality-test-studio.json",
+      "contextFields": [
+        "testId"
+      ],
+      "layoutId": "EX-13-QUALITY-TEST-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-13-QUALITY-TEST-STUDIO-UI-MENU",
+          "eventId": "EX-13-QUALITY-TEST-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-13-QUALITY-TEST-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        }
+      ],
+      "binding": {
+        "id": "EX-13-QUALITY-TEST-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "testId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-14-MASTER-DATA-STUDIO",
+      "internalId": "INT-SCR-038",
+      "route": "/mock30/#/ex-14-master-data-studio",
+      "domain": "master",
+      "source": "design/approved/ex-14-master-data-studio.json",
+      "contextFields": [
+        "masterId"
+      ],
+      "layoutId": "EX-14-MASTER-DATA-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-14-MASTER-DATA-STUDIO-UI-MENU",
+          "eventId": "EX-14-MASTER-DATA-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-14-MASTER-DATA-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-14-MASTER-DATA-STUDIO-UI-DRAFT-CREATE",
+          "eventId": "EX-14-MASTER-DATA-STUDIO-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-14-MASTER-DATA-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-14-MASTER-DATA-STUDIO-UI-DRAFT-UPDATE",
+          "eventId": "EX-14-MASTER-DATA-STUDIO-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-14-MASTER-DATA-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-14-MASTER-DATA-STUDIO-UI-DRAFT-DELETE",
+          "eventId": "EX-14-MASTER-DATA-STUDIO-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-14-MASTER-DATA-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-14-MASTER-DATA-STUDIO-UI-DRAFT-CANCEL",
+          "eventId": "EX-14-MASTER-DATA-STUDIO-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-14-MASTER-DATA-STUDIO-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-14-MASTER-DATA-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "masterId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-15-INSTANCE-MANAGEMENT-STUDIO",
+      "internalId": "INT-SCR-039",
+      "route": "/mock30/#/ex-15-instance-management-studio",
+      "domain": "instance",
+      "source": "design/approved/ex-15-instance-management-studio.json",
+      "contextFields": [
+        "instanceId"
+      ],
+      "layoutId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-UI-MENU",
+          "eventId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-UI-DRAFT-CREATE",
+          "eventId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-UI-DRAFT-UPDATE",
+          "eventId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-UI-DRAFT-DELETE",
+          "eventId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-UI-DRAFT-CANCEL",
+          "eventId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-15-INSTANCE-MANAGEMENT-STUDIO-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-15-INSTANCE-MANAGEMENT-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "instanceId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-16-OPTIMIZATION-LOD-STUDIO",
+      "internalId": "INT-SCR-040",
+      "route": "/mock30/#/ex-16-optimization-lod-studio",
+      "domain": "optimization",
+      "source": "design/approved/ex-16-optimization-lod-studio.json",
+      "contextFields": [
+        "profileId"
+      ],
+      "layoutId": "EX-16-OPTIMIZATION-LOD-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-16-OPTIMIZATION-LOD-STUDIO-UI-MENU",
+          "eventId": "EX-16-OPTIMIZATION-LOD-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-16-OPTIMIZATION-LOD-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        }
+      ],
+      "binding": {
+        "id": "EX-16-OPTIMIZATION-LOD-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "profileId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-17-ENVIRONMENT-STUDIO",
+      "internalId": "INT-SCR-041",
+      "route": "/mock30/#/ex-17-environment-studio",
+      "domain": "environment",
+      "source": "design/approved/ex-17-environment-studio.json",
+      "contextFields": [
+        "environmentId"
+      ],
+      "layoutId": "EX-17-ENVIRONMENT-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-17-ENVIRONMENT-STUDIO-UI-MENU",
+          "eventId": "EX-17-ENVIRONMENT-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-17-ENVIRONMENT-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-17-ENVIRONMENT-STUDIO-UI-DRAFT-CREATE",
+          "eventId": "EX-17-ENVIRONMENT-STUDIO-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-17-ENVIRONMENT-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-17-ENVIRONMENT-STUDIO-UI-DRAFT-UPDATE",
+          "eventId": "EX-17-ENVIRONMENT-STUDIO-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-17-ENVIRONMENT-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-17-ENVIRONMENT-STUDIO-UI-DRAFT-DELETE",
+          "eventId": "EX-17-ENVIRONMENT-STUDIO-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-17-ENVIRONMENT-STUDIO-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-17-ENVIRONMENT-STUDIO-UI-DRAFT-CANCEL",
+          "eventId": "EX-17-ENVIRONMENT-STUDIO-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-17-ENVIRONMENT-STUDIO-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-17-ENVIRONMENT-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "environmentId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-18-GAME-SETTINGS",
+      "internalId": "INT-SCR-042",
+      "route": "/mock30/#/ex-18-game-settings",
+      "domain": "settings",
+      "source": "design/approved/ex-18-game-settings.json",
+      "contextFields": [
+        "scopeKind",
+        "scopeId"
+      ],
+      "layoutId": "EX-18-GAME-SETTINGS-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-18-GAME-SETTINGS-UI-MENU",
+          "eventId": "EX-18-GAME-SETTINGS-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-18-GAME-SETTINGS-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-18-GAME-SETTINGS-UI-DRAFT-CREATE",
+          "eventId": "EX-18-GAME-SETTINGS-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-18-GAME-SETTINGS-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-18-GAME-SETTINGS-UI-DRAFT-UPDATE",
+          "eventId": "EX-18-GAME-SETTINGS-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-18-GAME-SETTINGS-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-18-GAME-SETTINGS-UI-DRAFT-DELETE",
+          "eventId": "EX-18-GAME-SETTINGS-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-18-GAME-SETTINGS-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-18-GAME-SETTINGS-UI-DRAFT-CANCEL",
+          "eventId": "EX-18-GAME-SETTINGS-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-18-GAME-SETTINGS-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-18-GAME-SETTINGS-BIND-CONTEXT",
+        "fields": [
+          "scopeKind",
+          "scopeId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-19-DEPENDENCY-REFERENCE-STUDIO",
+      "internalId": "INT-SCR-043",
+      "route": "/mock30/#/ex-19-dependency-reference-studio",
+      "domain": "dependency",
+      "source": "design/approved/ex-19-dependency-reference-studio.json",
+      "contextFields": [
+        "masterId"
+      ],
+      "layoutId": "EX-19-DEPENDENCY-REFERENCE-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-19-DEPENDENCY-REFERENCE-STUDIO-UI-MENU",
+          "eventId": "EX-19-DEPENDENCY-REFERENCE-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-19-DEPENDENCY-REFERENCE-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        }
+      ],
+      "binding": {
+        "id": "EX-19-DEPENDENCY-REFERENCE-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "masterId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-20-VERSION-CHANGE-HISTORY",
+      "internalId": "INT-SCR-044",
+      "route": "/mock30/#/ex-20-version-change-history",
+      "domain": "history",
+      "source": "design/approved/ex-20-version-change-history.json",
+      "contextFields": [
+        "masterId",
+        "revision"
+      ],
+      "layoutId": "EX-20-VERSION-CHANGE-HISTORY-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-20-VERSION-CHANGE-HISTORY-UI-MENU",
+          "eventId": "EX-20-VERSION-CHANGE-HISTORY-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-20-VERSION-CHANGE-HISTORY-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        }
+      ],
+      "binding": {
+        "id": "EX-20-VERSION-CHANGE-HISTORY-BIND-CONTEXT",
+        "fields": [
+          "masterId",
+          "revision"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-21-BATCH-JOB-MANAGEMENT",
+      "internalId": "INT-SCR-045",
+      "route": "/mock30/#/ex-21-batch-job-management",
+      "domain": "batch",
+      "source": "design/approved/ex-21-batch-job-management.json",
+      "contextFields": [
+        "jobId",
+        "runId"
+      ],
+      "layoutId": "EX-21-BATCH-JOB-MANAGEMENT-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-21-BATCH-JOB-MANAGEMENT-UI-MENU",
+          "eventId": "EX-21-BATCH-JOB-MANAGEMENT-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-21-BATCH-JOB-MANAGEMENT-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        }
+      ],
+      "binding": {
+        "id": "EX-21-BATCH-JOB-MANAGEMENT-BIND-CONTEXT",
+        "fields": [
+          "jobId",
+          "runId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-22-LOG-ERROR-STUDIO",
+      "internalId": "INT-SCR-046",
+      "route": "/mock30/#/ex-22-log-error-studio",
+      "domain": "log",
+      "source": "design/approved/ex-22-log-error-studio.json",
+      "contextFields": [
+        "logId"
+      ],
+      "layoutId": "EX-22-LOG-ERROR-STUDIO-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-22-LOG-ERROR-STUDIO-UI-MENU",
+          "eventId": "EX-22-LOG-ERROR-STUDIO-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-22-LOG-ERROR-STUDIO-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        }
+      ],
+      "binding": {
+        "id": "EX-22-LOG-ERROR-STUDIO-BIND-CONTEXT",
+        "fields": [
+          "logId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-23-RELEASE-MANAGEMENT",
+      "internalId": "INT-SCR-047",
+      "route": "/mock30/#/ex-23-release-management",
+      "domain": "release",
+      "source": "design/approved/ex-23-release-management.json",
+      "contextFields": [
+        "releaseId"
+      ],
+      "layoutId": "EX-23-RELEASE-MANAGEMENT-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-23-RELEASE-MANAGEMENT-UI-MENU",
+          "eventId": "EX-23-RELEASE-MANAGEMENT-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-23-RELEASE-MANAGEMENT-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        }
+      ],
+      "binding": {
+        "id": "EX-23-RELEASE-MANAGEMENT-BIND-CONTEXT",
+        "fields": [
+          "releaseId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-24-STAGE-MANAGEMENT",
+      "internalId": "INT-SCR-048",
+      "route": "/mock30/#/ex-24-stage-management",
+      "domain": "stage",
+      "source": "design/proposals/ex-24-stage-management.json",
+      "contextFields": [
+        "continentId",
+        "stageId",
+        "stageInstanceId"
+      ],
+      "layoutId": "EX-24-STAGE-MANAGEMENT-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-24-STAGE-MANAGEMENT-UI-EDIT",
+          "eventId": "EX-24-STAGE-MANAGEMENT-NAV-EDIT-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-24-STAGE-MANAGEMENT-NAV-EDIT",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-24-STAGE-MANAGEMENT-UI-MENU",
+          "eventId": "EX-24-STAGE-MANAGEMENT-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-24-STAGE-MANAGEMENT-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-24-STAGE-MANAGEMENT-UI-DRAFT-CREATE",
+          "eventId": "EX-24-STAGE-MANAGEMENT-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-24-STAGE-MANAGEMENT-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-24-STAGE-MANAGEMENT-UI-DRAFT-UPDATE",
+          "eventId": "EX-24-STAGE-MANAGEMENT-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-24-STAGE-MANAGEMENT-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-24-STAGE-MANAGEMENT-UI-DRAFT-DELETE",
+          "eventId": "EX-24-STAGE-MANAGEMENT-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-24-STAGE-MANAGEMENT-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-24-STAGE-MANAGEMENT-UI-DRAFT-CANCEL",
+          "eventId": "EX-24-STAGE-MANAGEMENT-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-24-STAGE-MANAGEMENT-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-24-STAGE-MANAGEMENT-BIND-CONTEXT",
+        "fields": [
+          "continentId",
+          "stageId",
+          "stageInstanceId"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    },
+    {
+      "screenId": "EX-25-STAGE-EDITOR",
+      "internalId": "INT-SCR-049",
+      "route": "/mock30/#/ex-25-stage-editor",
+      "domain": "stage-map",
+      "source": "design/proposals/ex-25-stage-editor.json",
+      "contextFields": [
+        "stageId",
+        "scopeKind",
+        "scopeId",
+        "revision"
+      ],
+      "layoutId": "EX-25-STAGE-EDITOR-LAYOUT",
+      "layoutSource": "approved source (not expanded to concrete components yet)",
+      "controls": [
+        {
+          "uiId": "EX-25-STAGE-EDITOR-UI-PREVIEW",
+          "eventId": "EX-25-STAGE-EDITOR-NAV-PREVIEW-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-25-STAGE-EDITOR-NAV-PREVIEW",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-25-STAGE-EDITOR-UI-MENU",
+          "eventId": "EX-25-STAGE-EDITOR-NAV-MENU-EVT",
+          "programId": "PRG-MOCK30-NAVIGATE",
+          "transitionId": "EX-25-STAGE-EDITOR-NAV-MENU",
+          "kind": "navigation",
+          "layoutStatus": "source-supported",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": null
+        },
+        {
+          "uiId": "EX-25-STAGE-EDITOR-UI-DRAFT-CREATE",
+          "eventId": "EX-25-STAGE-EDITOR-EVT-DRAFT-CREATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "create",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-25-STAGE-EDITOR-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-25-STAGE-EDITOR-UI-DRAFT-UPDATE",
+          "eventId": "EX-25-STAGE-EDITOR-EVT-DRAFT-UPDATE",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "update",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-25-STAGE-EDITOR-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-25-STAGE-EDITOR-UI-DRAFT-DELETE",
+          "eventId": "EX-25-STAGE-EDITOR-EVT-DRAFT-DELETE",
+          "programId": "PRG-MOCK30-DELETE-INSPECT",
+          "kind": "candidate-operation",
+          "operation": "delete",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-25-STAGE-EDITOR-BIND-CONTEXT"
+        },
+        {
+          "uiId": "EX-25-STAGE-EDITOR-UI-DRAFT-CANCEL",
+          "eventId": "EX-25-STAGE-EDITOR-EVT-DRAFT-CANCEL",
+          "programId": "PRG-MOCK30-CRUD",
+          "kind": "candidate-operation",
+          "operation": "cancel",
+          "layoutStatus": "candidate-not-approved-component",
+          "styleId": "STYLE-MOCK30-NAVY",
+          "dataBindingId": "EX-25-STAGE-EDITOR-BIND-CONTEXT"
+        }
+      ],
+      "binding": {
+        "id": "EX-25-STAGE-EDITOR-BIND-CONTEXT",
+        "fields": [
+          "stageId",
+          "scopeKind",
+          "scopeId",
+          "revision"
+        ],
+        "environment": "test",
+        "source": "schema-driven registry"
+      },
+      "mobile": {
+        "minTapTargetPx": 44,
+        "layout": "approved source plus responsive rules; concrete coordinates pending"
+      },
+      "implementationStatus": "not-implemented"
+    }
+  ],
+  "guards": [
+    {
+      "id": "GUARD-MOCK30-ENV",
+      "rule": "test-only; no production writes"
+    },
+    {
+      "id": "GUARD-MOCK30-DIRTY",
+      "rule": "save/discard/stay; never discard implicitly"
+    },
+    {
+      "id": "GUARD-MOCK30-CONTEXT",
+      "rule": "validate immutable IDs, existence and ownership before transition"
+    }
+  ],
+  "styles": [
+    {
+      "id": "STYLE-MOCK30-NAVY",
+      "source": "VIS-SILVER-REIGN-2027-01-01-V1",
+      "assetPolicy": "only registered assets or visibly labeled sample placeholder"
+    }
+  ],
+  "contextSchema": {
+    "id": "SCHEMA-MOCK30-CONTEXT",
+    "fields": [
+      "worldId",
+      "usageType",
+      "name",
+      "continentId",
+      "instanceId",
+      "position",
+      "rotation",
+      "scale",
+      "scopeKind",
+      "scopeId",
+      "revision",
+      "stageId",
+      "stageInstanceId",
+      "objectId",
+      "buildingId",
+      "floorId",
+      "roomId",
+      "audioId",
+      "targetMasterId",
+      "jobId",
+      "uiId",
+      "eventId",
+      "programId",
+      "characterId",
+      "actionId",
+      "motionId",
+      "materialId",
+      "assetId",
+      "testId",
+      "masterId",
+      "profileId",
+      "environmentId",
+      "runId",
+      "logId",
+      "releaseId"
+    ],
+    "scopeKind": [
+      "continent",
+      "stage"
+    ],
+    "storageNamespace": "mock30-test-only",
+    "note": "Scope and revision resolved by ID, no implicit default production record."
+  },
+  "dependencyGraph": [
+    [
+      "validation",
+      "2d-storage"
+    ],
+    [
+      "2d-storage",
+      "optimization"
+    ],
+    [
+      "optimization",
+      "generation"
+    ],
+    [
+      "generation",
+      "quality"
+    ],
+    [
+      "quality",
+      "3d-read"
+    ]
+  ],
+  "completionPolicy": "No planned program or candidate UI deemed implemented. Coordinates, image assets, actual schema and event payload contracts need concrete review before gate."
+}

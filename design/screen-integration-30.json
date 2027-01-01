@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 1,
+  "documentId": "EX-SCREEN-INTEGRATION-30",
+  "baseline": "d013aace4b2bcf80a694b7d4b4d94803f3098944",
+  "status": "integration-draft-blocked",
+  "screenCount": 30,
+  "approvalSourcePolicy": "Original approved specs unchanged; retain old IDs and route records for traceability. Proposed role mappings are not approval of any visual or behavior changes.",
+  "screens": [
+    {
+      "id": "EX-00-MENU",
+      "name": "開発メニュー",
+      "source": "design/screen-layouts.json",
+      "selector": "EX-00-MENU",
+      "internalId": "INT-SCR-001",
+      "route": "/mock30/#/ex-00-menu",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-00-MENU"
+      ]
+    },
+    {
+      "id": "EX-01-WORLD-LIST",
+      "name": "世界一覧",
+      "source": "design/screen-layouts.json",
+      "selector": "EX-01-WORLD-LIST",
+      "internalId": "INT-SCR-002",
+      "route": "/mock30/#/ex-01-world-list",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-01-WORLD-LIST",
+        "EX-01-WORLD-EDIT"
+      ]
+    },
+    {
+      "id": "EX-01-WORLD-DETAIL",
+      "name": "世界詳細",
+      "source": "design/screen-layouts.json",
+      "selector": "EX-01-WORLD-DETAIL",
+      "internalId": "INT-SCR-003",
+      "route": "/mock30/#/ex-01-world-detail",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-01-WORLD-DETAIL"
+      ]
+    },
+    {
+      "id": "EX-01-CONTINENT-LIST",
+      "name": "大陸一覧",
+      "source": "design/screen-layouts.json",
+      "selector": "EX-01-CONTINENT-LIST",
+      "internalId": "INT-SCR-005",
+      "route": "/mock30/#/ex-01-continent-list",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-01-CONTINENT-LIST",
+        "EX-01-CONTINENT-DETAIL",
+        "EX-01-CONTINENT-EDIT"
+      ]
+    },
+    {
+      "id": "EX-01-MAP2D-EDIT",
+      "name": "2D区画編集",
+      "source": "design/screen-layouts.json",
+      "selector": "EX-01-MAP2D-EDIT",
+      "internalId": "INT-SCR-011",
+      "route": "/mock30/#/ex-01-map2d-edit",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-01-MAP2D-EDIT"
+      ]
+    },
+    {
+      "id": "EX-01-MAP3D-PREVIEW",
+      "name": "3Dプレビュー",
+      "source": "design/screen-layouts.json",
+      "selector": "EX-01-MAP3D-PREVIEW",
+      "internalId": "INT-SCR-012",
+      "route": "/mock30/#/ex-01-map3d-preview",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-01-MAP3D-PREVIEW"
+      ]
+    },
+    {
+      "id": "EX-02-OBJECT-LIST",
+      "name": "オブジェクト管理",
+      "source": "design/approved/ex-02-object-list.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-013",
+      "route": "/mock30/#/ex-02-object-list",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-02-OBJECT-LIST",
+        "EX-02-OBJECT-DETAIL",
+        "EX-02-OBJECT-EDIT",
+        "EX-02-PARTS",
+        "EX-03-ASSY-EDIT"
+      ]
+    },
+    {
+      "id": "EX-03-BUILDING-LIST",
+      "name": "建造物管理",
+      "source": "design/approved/ex-03-building-rooms.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-017",
+      "route": "/mock30/#/ex-03-building-list",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-03-BUILDING-LIST",
+        "EX-03-BUILDING-EDIT"
+      ]
+    },
+    {
+      "id": "EX-04-AUDIO-LIST",
+      "name": "音源管理",
+      "source": "design/approved/ex-04-audio-list.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-020",
+      "route": "/mock30/#/ex-04-audio-list",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-04-AUDIO-LIST",
+        "EX-04-AUDIO-DETAIL",
+        "EX-04-AUDIO-BIND"
+      ]
+    },
+    {
+      "id": "EX-05-3D-GENERATION-STUDIO",
+      "name": "3D生成",
+      "source": "design/approved/ex-05-3d-generation-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-029",
+      "route": "/mock30/#/ex-05-3d-generation-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-05-GENERATOR"
+      ]
+    },
+    {
+      "id": "EX-06-UI-MANAGEMENT-STUDIO",
+      "name": "UI管理",
+      "source": "design/approved/ex-06-ui-management-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-030",
+      "route": "/mock30/#/ex-06-ui-management-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-06-UI-LIST"
+      ]
+    },
+    {
+      "id": "EX-07-EVENT-PROGRAM-STUDIO",
+      "name": "イベント・プログラム管理",
+      "source": "design/approved/ex-07-event-program-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-031",
+      "route": "/mock30/#/ex-07-event-program-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-07-BINDINGS-LIST"
+      ]
+    },
+    {
+      "id": "EX-08-CHARACTER-STUDIO",
+      "name": "キャラクター管理",
+      "source": "design/approved/ex-08-character-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-032",
+      "route": "/mock30/#/ex-08-character-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-08-CHARACTER-LIST"
+      ]
+    },
+    {
+      "id": "EX-09-ACTION-MASTER-STUDIO",
+      "name": "共通アクション管理",
+      "source": "design/approved/ex-09-action-master-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-033",
+      "route": "/mock30/#/ex-09-action-master-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": []
+    },
+    {
+      "id": "EX-10-MOTION-STUDIO",
+      "name": "モーション管理",
+      "source": "design/approved/ex-10-motion-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-034",
+      "route": "/mock30/#/ex-10-motion-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": []
+    },
+    {
+      "id": "EX-11-MATERIAL-PHYSICS-STUDIO",
+      "name": "材質・物理管理",
+      "source": "design/approved/ex-11-material-physics-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-035",
+      "route": "/mock30/#/ex-11-material-physics-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": []
+    },
+    {
+      "id": "EX-12-ASSET-MANAGEMENT-STUDIO",
+      "name": "アセット管理",
+      "source": "design/approved/ex-12-asset-management-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-036",
+      "route": "/mock30/#/ex-12-asset-management-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": []
+    },
+    {
+      "id": "EX-13-QUALITY-TEST-STUDIO",
+      "name": "品質検証・テスト管理",
+      "source": "design/approved/ex-13-quality-test-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-037",
+      "route": "/mock30/#/ex-13-quality-test-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-05-QUALITY"
+      ]
+    },
+    {
+      "id": "EX-14-MASTER-DATA-STUDIO",
+      "name": "マスタ・データ管理",
+      "source": "design/approved/ex-14-master-data-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-038",
+      "route": "/mock30/#/ex-14-master-data-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": []
+    },
+    {
+      "id": "EX-15-INSTANCE-MANAGEMENT-STUDIO",
+      "name": "配置インスタンス管理",
+      "source": "design/approved/ex-15-instance-management-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-039",
+      "route": "/mock30/#/ex-15-instance-management-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": []
+    },
+    {
+      "id": "EX-16-OPTIMIZATION-LOD-STUDIO",
+      "name": "最適化・LOD管理",
+      "source": "design/approved/ex-16-optimization-lod-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-040",
+      "route": "/mock30/#/ex-16-optimization-lod-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": []
+    },
+    {
+      "id": "EX-17-ENVIRONMENT-STUDIO",
+      "name": "環境・天候・時間管理",
+      "source": "design/approved/ex-17-environment-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-041",
+      "route": "/mock30/#/ex-17-environment-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": []
+    },
+    {
+      "id": "EX-18-GAME-SETTINGS",
+      "name": "ゲーム設定",
+      "source": "design/approved/ex-18-game-settings.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-042",
+      "route": "/mock30/#/ex-18-game-settings",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": []
+    },
+    {
+      "id": "EX-19-DEPENDENCY-REFERENCE-STUDIO",
+      "name": "依存関係・参照整合性管理",
+      "source": "design/approved/ex-19-dependency-reference-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-043",
+      "route": "/mock30/#/ex-19-dependency-reference-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": []
+    },
+    {
+      "id": "EX-20-VERSION-CHANGE-HISTORY",
+      "name": "変更履歴・バージョン管理",
+      "source": "design/approved/ex-20-version-change-history.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-044",
+      "route": "/mock30/#/ex-20-version-change-history",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": []
+    },
+    {
+      "id": "EX-21-BATCH-JOB-MANAGEMENT",
+      "name": "バッチ・ジョブ管理",
+      "source": "design/approved/ex-21-batch-job-management.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-045",
+      "route": "/mock30/#/ex-21-batch-job-management",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-05-JOBS"
+      ]
+    },
+    {
+      "id": "EX-22-LOG-ERROR-STUDIO",
+      "name": "ログ・エラー管理",
+      "source": "design/approved/ex-22-log-error-studio.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-046",
+      "route": "/mock30/#/ex-22-log-error-studio",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": []
+    },
+    {
+      "id": "EX-23-RELEASE-MANAGEMENT",
+      "name": "公開・リリース管理",
+      "source": "design/approved/ex-23-release-management.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-047",
+      "route": "/mock30/#/ex-23-release-management",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": []
+    },
+    {
+      "id": "EX-24-STAGE-MANAGEMENT",
+      "name": "ステージ管理",
+      "source": "design/proposals/ex-24-stage-management.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-048",
+      "route": "/mock30/#/ex-24-stage-management",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": [
+        "EX-01-STAGE-LIST",
+        "EX-01-STAGE-DETAIL",
+        "EX-01-STAGE-EDIT"
+      ]
+    },
+    {
+      "id": "EX-25-STAGE-EDITOR",
+      "name": "ステージ編集",
+      "source": "design/proposals/ex-25-stage-editor.json",
+      "selector": "screenId",
+      "internalId": "INT-SCR-049",
+      "route": "/mock30/#/ex-25-stage-editor",
+      "implementationStatus": "not-implemented",
+      "approval": "approved-source",
+      "legacyIds": []
+    }
+  ],
+  "legacyCrosswalk": [
+    {
+      "legacyId": "EX-00-MENU",
+      "legacyInternalId": "INT-SCR-001",
+      "targetId": "EX-00-MENU",
+      "mode": "same-screen",
+      "status": "identity"
+    },
+    {
+      "legacyId": "EX-01-WORLD-LIST",
+      "legacyInternalId": "INT-SCR-002",
+      "targetId": "EX-01-WORLD-LIST",
+      "mode": "same-screen",
+      "status": "identity"
+    },
+    {
+      "legacyId": "EX-01-WORLD-DETAIL",
+      "legacyInternalId": "INT-SCR-003",
+      "targetId": "EX-01-WORLD-DETAIL",
+      "mode": "same-screen",
+      "status": "identity"
+    },
+    {
+      "legacyId": "EX-01-WORLD-EDIT",
+      "legacyInternalId": "INT-SCR-004",
+      "targetId": "EX-01-WORLD-LIST",
+      "mode": "edit-dialog",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-01-CONTINENT-LIST",
+      "legacyInternalId": "INT-SCR-005",
+      "targetId": "EX-01-CONTINENT-LIST",
+      "mode": "same-screen",
+      "status": "identity"
+    },
+    {
+      "legacyId": "EX-01-CONTINENT-DETAIL",
+      "legacyInternalId": "INT-SCR-006",
+      "targetId": "EX-01-CONTINENT-LIST",
+      "mode": "detail-state-before-2d",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-01-CONTINENT-EDIT",
+      "legacyInternalId": "INT-SCR-007",
+      "targetId": "EX-01-CONTINENT-LIST",
+      "mode": "edit-dialog",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-01-STAGE-LIST",
+      "legacyInternalId": "INT-SCR-008",
+      "targetId": "EX-24-STAGE-MANAGEMENT",
+      "mode": "registry",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-01-STAGE-DETAIL",
+      "legacyInternalId": "INT-SCR-009",
+      "targetId": "EX-24-STAGE-MANAGEMENT",
+      "mode": "detail",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-01-STAGE-EDIT",
+      "legacyInternalId": "INT-SCR-010",
+      "targetId": "EX-24-STAGE-MANAGEMENT",
+      "mode": "metadata-edit",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-01-MAP2D-EDIT",
+      "legacyInternalId": "INT-SCR-011",
+      "targetId": "EX-01-MAP2D-EDIT",
+      "mode": "same-screen",
+      "status": "identity"
+    },
+    {
+      "legacyId": "EX-01-MAP3D-PREVIEW",
+      "legacyInternalId": "INT-SCR-012",
+      "targetId": "EX-01-MAP3D-PREVIEW",
+      "mode": "same-screen",
+      "status": "identity"
+    },
+    {
+      "legacyId": "EX-02-OBJECT-LIST",
+      "legacyInternalId": "INT-SCR-013",
+      "targetId": "EX-02-OBJECT-LIST",
+      "mode": "same-screen",
+      "status": "identity"
+    },
+    {
+      "legacyId": "EX-02-OBJECT-DETAIL",
+      "legacyInternalId": "INT-SCR-014",
+      "targetId": "EX-02-OBJECT-LIST",
+      "mode": "selected-node",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-02-OBJECT-EDIT",
+      "legacyInternalId": "INT-SCR-015",
+      "targetId": "EX-02-OBJECT-LIST",
+      "mode": "edit",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-02-PARTS",
+      "legacyInternalId": "INT-SCR-016",
+      "targetId": "EX-02-OBJECT-LIST",
+      "mode": "parts-tree",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-03-BUILDING-LIST",
+      "legacyInternalId": "INT-SCR-017",
+      "targetId": "EX-03-BUILDING-LIST",
+      "mode": "same-screen",
+      "status": "identity"
+    },
+    {
+      "legacyId": "EX-03-BUILDING-EDIT",
+      "legacyInternalId": "INT-SCR-018",
+      "targetId": "EX-03-BUILDING-LIST",
+      "mode": "shell-room-edit",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-03-ASSY-EDIT",
+      "legacyInternalId": "INT-SCR-019",
+      "targetId": "EX-02-OBJECT-LIST",
+      "mode": "assy-tree",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-04-AUDIO-LIST",
+      "legacyInternalId": "INT-SCR-020",
+      "targetId": "EX-04-AUDIO-LIST",
+      "mode": "same-screen",
+      "status": "identity"
+    },
+    {
+      "legacyId": "EX-04-AUDIO-DETAIL",
+      "legacyInternalId": "INT-SCR-021",
+      "targetId": "EX-04-AUDIO-LIST",
+      "mode": "preview",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-04-AUDIO-BIND",
+      "legacyInternalId": "INT-SCR-022",
+      "targetId": "EX-04-AUDIO-LIST",
+      "mode": "binding",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-05-GENERATOR",
+      "legacyInternalId": "INT-SCR-023",
+      "targetId": "EX-05-3D-GENERATION-STUDIO",
+      "mode": "studio",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-05-JOBS",
+      "legacyInternalId": "INT-SCR-024",
+      "targetId": "EX-21-BATCH-JOB-MANAGEMENT",
+      "mode": "job",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-05-QUALITY",
+      "legacyInternalId": "INT-SCR-025",
+      "targetId": "EX-13-QUALITY-TEST-STUDIO",
+      "mode": "quality",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-06-UI-LIST",
+      "legacyInternalId": "INT-SCR-026",
+      "targetId": "EX-06-UI-MANAGEMENT-STUDIO",
+      "mode": "studio",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-07-BINDINGS-LIST",
+      "legacyInternalId": "INT-SCR-027",
+      "targetId": "EX-07-EVENT-PROGRAM-STUDIO",
+      "mode": "studio",
+      "status": "user-approved-screen-state-integration"
+    },
+    {
+      "legacyId": "EX-08-CHARACTER-LIST",
+      "legacyInternalId": "INT-SCR-028",
+      "targetId": "EX-08-CHARACTER-STUDIO",
+      "mode": "studio",
+      "status": "user-approved-screen-state-integration"
+    }
+  ],
+  "openDecisions": [
+    {
+      "id": "DEC-MOCK30-NAV",
+      "reason": "Approved menu specifies eight canonical cards; no approved visible navigation to every new studio.",
+      "proposed": "Preserve all eight cards and use a common management-tools launcher that does not count as a screen.",
+      "status": "awaiting-user"
+    },
+    {
+      "id": "DEC-MOCK30-MERGE",
+      "reason": "Approved continent list says continent detail then 2D, but there is no separate continent-detail image in 30-source roster; old building AL/ASSY edit role differs from approved building shell/rooms.",
+      "proposed": "Use selected continent context within 2D and building/ASSY operations in the approved respective studios; preserve list/detail/edit as states rather than additional screen IDs.",
+      "status": "user-approved"
+    }
+  ]
+}

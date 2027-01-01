@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "status": "design-draft",
+  "schema": "schemas/mock30-map-data.schema.json",
+  "idPolicy": "Immutable IDs; master and placement distinct. Scope-qualified lookup and version checked on writes.",
+  "sources": [
+    "design/screen-layouts.json",
+    "design/proposals/ex-24-stage-management.json",
+    "design/proposals/ex-25-stage-editor.json",
+    "design/approved/ex-15-instance-management-studio.json"
+  ],
+  "ownership": [
+    [
+      "world",
+      "worldContinentPlacement"
+    ],
+    [
+      "continent",
+      "continentStagePlacement"
+    ],
+    [
+      "continent",
+      "stage"
+    ],
+    [
+      "mapRevision",
+      "placement"
+    ],
+    [
+      "stage",
+      "entrance"
+    ]
+  ],
+  "referenceRules": {
+    "worldContinentPlacement": {
+      "worldId": "world",
+      "continentId": "continent"
+    },
+    "stage": {
+      "continentId": "continent",
+      "bgmAudioId": "audio",
+      "environmentId": "environment",
+      "eventIds": "event",
+      "entranceIds": "entrance"
+    },
+    "continentStagePlacement": {
+      "continentId": "continent",
+      "stageId": "stage"
+    },
+    "mapRevision": {},
+    "placement": {
+      "mapRevisionId": "mapRevision"
+    },
+    "entrance": {
+      "stageId": "stage",
+      "eventId": "event"
+    }
+  },
+  "polymorphicReferences": [
+    {
+      "entity": "mapRevision",
+      "kindField": "scopeKind",
+      "idField": "scopeId",
+      "allowed": [
+        "continent",
+        "stage"
+      ]
+    },
+    {
+      "entity": "placement",
+      "kindField": "masterKind",
+      "idField": "masterId",
+      "allowed": [
+        "base",
+        "object"
+      ]
+    }
+  ],
+  "constraints": [
+    "Stage instance continentId matches stage parent continentId.",
+    "No stage nesting until separately approved; stage placements exist only on continent.",
+    "World placement deletion never deletes continent master.",
+    "Stage placement deletion never deletes stage master.",
+    "All four layers are scoped to saved 2D revision; layer1 shape/physics, layer2 PBR, layer3 objects, layer4 environment.",
+    "No direct writes from 3D view.",
+    "No production data or production storage."
+  ],
+  "pipeline": [
+    {
+      "id": "STEP-VALIDATE",
+      "programId": "PRG-MOCK30-VALIDATE",
+      "input": "draft2D + referenced masters",
+      "output": "validated snapshot"
+    },
+    {
+      "id": "STEP-SAVE",
+      "programId": "PRG-MOCK30-SAVE-2D",
+      "input": "validated snapshot + expected version",
+      "output": "immutable saved revision"
+    },
+    {
+      "id": "STEP-OPTIMIZE",
+      "programId": "PRG-MOCK30-OPTIMIZE",
+      "input": "saved revision + device profile",
+      "output": "derived optimization plan"
+    },
+    {
+      "id": "STEP-GENERATE",
+      "programId": "PRG-MOCK30-GENERATE",
+      "input": "saved revision + derived plan",
+      "output": "generated artifact metadata"
+    },
+    {
+      "id": "STEP-QUALITY",
+      "programId": "PRG-MOCK30-VALIDATE",
+      "input": "artifact metadata + expected revision/hash",
+      "output": "quality decision"
+    },
+    {
+      "id": "STEP-VIEW",
+      "programId": "PRG-MOCK30-SCENE-PLAN",
+      "input": "quality-approved artifact referenced by saved revision",
+      "output": "read-only 3D preview"
+    }
+  ],
+  "failure": "Invalid save does not commit; failed generation retains prior valid artifact, surfaces failure, never treats stale preview as latest. Retry same revision; no overwrite of canonical placement.",
+  "crud": "Create requires unique stable ID/schema/refs; update validates expected revision and shows change impact; delete inspects inbound references and requires explicit confirmation; history stores before/after/version and restore runs validation; no cascade unless explicit approved contract."
+}
