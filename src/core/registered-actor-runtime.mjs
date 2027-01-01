@@ -4,7 +4,7 @@ import { createEventDispatcher } from './event-dispatcher.mjs';
 import { terrainSupport, validateLocomotionPolicy } from './terrain-locomotion.mjs';
 import { stepGroundVertical } from './dev2-physics/terrain-capsule-physics.mjs';
 import { stepDive } from './dev2-physics/terrain-dive.mjs';
-import { shouldEnterSwimming } from './dev2-physics/terrain-swim-transition.mjs';
+import { shouldEnterSwimming,resolveRegisteredWaterDepth } from './dev2-physics/terrain-swim-transition.mjs';
 import { swimFaceState } from './dev2-physics/swim-face-clearance.mjs';
 import { stepWaterVitals } from './dev2-physics/water-vitals.mjs';
 const finite=Number.isFinite;
@@ -124,12 +124,14 @@ export function createRegisteredActorRuntime({
    const ground=terrainSupport(collider,state.x,state.z,p);
    if(!ground)throw Error('Actor left registered terrain');
    const oldSwim=state.swimming,oldSub=state.submerged,oldHP=state.hp,oldFall=state.fallStartY;
-   const waterY=waterAt(state.x,state.z),faceHeight=face();
+   const registeredWater=resolveRegisteredWaterDepth({collider,x:state.x,z:state.z,waterY:waterAt(state.x,state.z)});
+   if(!registeredWater)throw Error('Water query outside saved L1 terrain');
+   const {waterY,terrainY}=registeredWater,faceHeight=face();
    // Canonical source requires actual neck/face immersion, not only water below avatar.
-   if(state.hp>0)state.swimming=finite(waterY)&&shouldEnterSwimming({waterY,terrainY:ground.footY,avatarY:state.footY,neckHeightM:faceHeight,wasSwimming:state.swimming});
+   if(state.hp>0)state.swimming=finite(waterY)&&shouldEnterSwimming({waterY,terrainY,avatarY:state.footY,neckHeightM:faceHeight,wasSwimming:state.swimming});
    if(state.swimming&&finite(waterY)){
     if(!oldSwim){actionEvents.add('enterWater');state.fallHurt=false;}
-    const w=stepDive({y:state.footY,velocity:state.velocityY,terrainY:ground.footY,waterY,neckHeightM:faceHeight,dt:h,diving:state.diving,swimming:true,alive:state.hp>0,exhausted:state.exhausted});
+    const w=stepDive({y:state.footY,velocity:state.velocityY,terrainY,waterY,neckHeightM:faceHeight,dt:h,diving:state.diving,swimming:true,alive:state.hp>0,exhausted:state.exhausted});
     state.footY=w.y;state.velocityY=w.velocity;state.fallStartY=null;state.fallSeconds=0;state.grounded=false;
    }else{
     if(oldSwim)actionEvents.add('exitWater');
