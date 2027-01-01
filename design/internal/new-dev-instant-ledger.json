@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 6,
+  "completedChildren": 8,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -1456,8 +1456,26 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "5f19f10e0dbd1913986126dabde79d2ad9c75875",
+          "changedFiles": [
+            "tests/registered-actor-audio.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53143043520,
+          "ciCommit": "5f19f10e0dbd1913986126dabde79d2ad9c75875",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/registered-actor-audio.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Walk/run footstep events resolve to CC0 Kenney OGG, pinned source blob SHA and byte size; Core full suite and Android CI passed"
+        }
+      ],
       "externalDesignIds": [
         "EX-04-AUDIO-LIST",
         "EX-01-MAP3D-PREVIEW"
@@ -1497,8 +1515,26 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "5f19f10e0dbd1913986126dabde79d2ad9c75875",
+          "changedFiles": [
+            "tests/registered-actor-audio.test.mjs",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53143043520,
+          "ciCommit": "5f19f10e0dbd1913986126dabde79d2ad9c75875",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/registered-actor-audio.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Landing start event resolves to CC0 impactSoft OGG with pinned source blob SHA and byte size; Core full suite and Android CI passed"
+        }
+      ],
       "externalDesignIds": [
         "EX-04-AUDIO-LIST",
         "EX-01-MAP3D-PREVIEW"
