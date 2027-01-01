@@ -19,6 +19,7 @@ on:
       - 'prototype/data-driven/erindor-p245-dev.html'
       - 'tests/p245-dev-viewer.e2e.mjs'
       - 'tests/registered-gameplay-browser.e2e.mjs'
+      - 'tests/mock30-browser.e2e.mjs'
       - 'src/viewer/**'
       - 'src/core/**'
       - 'src/ui/**'
