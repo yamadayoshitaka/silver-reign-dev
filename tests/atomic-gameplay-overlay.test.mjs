@@ -140,3 +140,22 @@ test("HUD uses CSS safe-area clamps without changing atomic master geometry", ()
   assert.match(config.rules.at(-1), /Portrait and landscape/);
   runtime.dispose();
 });
+
+test("lostpointercapture and window blur both release movement without stale finger control", async () => {
+  const container = fakeHost();
+  const log = [];
+  const handlers = Object.fromEntries(bindings.programs.map(program => [program.handlerKey, event => log.push(event)]));
+  const runtime = mountGameplayOverlay({container, masterConfig:config, eventBindings:bindings, handlers});
+  const lever = container.children[0].children[0];
+  const pointer = (pointerId) => ({pointerId, clientX:100, clientY:50});
+  lever.fire("pointerdown", pointer(7));
+  lever.fire("lostpointercapture", pointer(7));
+  lever.fire("pointermove", pointer(7));
+  await Promise.resolve();
+  assert.deepEqual(log.at(-1).payload, {x:0,y:0,strength:0});
+  lever.fire("pointerdown", pointer(8));
+  container.ownerDocument.defaultView.fire("blur");
+  await Promise.resolve();
+  assert.deepEqual(log.at(-1).payload, {x:0,y:0,strength:0});
+  runtime.dispose();
+});
