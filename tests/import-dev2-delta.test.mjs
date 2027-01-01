@@ -11,6 +11,7 @@ test('identical source and local content skips reimport',()=>{
 test('changed blob or missing destination requires review, never automatic approval',()=>{
  assert.equal(planMigrationDelta([{...entry,sourceBlobSha:'d'.repeat(40)}],[entry],contract)[0].action,'review');
  assert.equal(planMigrationDelta([entry],[],contract)[0].action,'review');
- assert.equal(planMigrationDelta([],[entry],contract)[0].action,'retain');
+ assert.equal(planMigrationDelta([],[entry],contract)[0].action,'delete-candidate');
+ assert.equal(planMigrationDelta([],[entry],contract,{referencedPaths:[entry.localPath]})[0].action,'blocked-delete');
  assert.throws(()=>planMigrationDelta([entry,entry],[],contract),/Duplicate/);
 });
