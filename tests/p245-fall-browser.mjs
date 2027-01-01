@@ -89,7 +89,7 @@ export async function verifyP245FallBrowser(page) {
    return {motionId:character.getActiveMotionId(),source:runtime.source,correction,raw,post};
   };
   const clipSweep=name=>{
-   const state={...spawn,footY:support.footY,yaw:0,moving:false,grounded:true};
+   const state={...spawn,footY:support.footY,yaw:0,moving:false,grounded:true,groundPoseSupportActive:true};
    finished.length=0;
    if(!character.playClip(name,{loop:false,restart:true})||character.getActiveMotionSource()!=='embedded-glb')throw Error('Required embedded clip missing: '+name);
    const frames=[];
