@@ -147,5 +147,73 @@
       "clipName": null,
       "status": "event-only"
     }
-  ]
+  ],
+  "missingMotionDisposition": [
+    {
+      "role": "fall",
+      "requestedMotionId": "MOT-P245-DEV-FALL",
+      "clipName": "fall",
+      "admission": "blocked",
+      "runtimeBehavior": "report-missing-motion-and-preserve-physics",
+      "requires": "actual skinned GLB clip with exact name and approved motion master"
+    },
+    {
+      "role": "land",
+      "requestedMotionId": "MOT-P245-DEV-LAND",
+      "clipName": "land",
+      "admission": "blocked",
+      "runtimeBehavior": "report-missing-motion-and-preserve-physics",
+      "requires": "actual skinned GLB clip with exact name and approved motion master"
+    },
+    {
+      "role": "swim",
+      "requestedMotionId": "MOT-P245-DEV-SWIM",
+      "clipName": "swim",
+      "admission": "blocked",
+      "runtimeBehavior": "report-missing-motion-and-preserve-physics",
+      "requires": "actual skinned GLB clip with exact name and approved motion master"
+    },
+    {
+      "role": "tread",
+      "requestedMotionId": "MOT-P245-DEV-SWIM-TREAD",
+      "clipName": "swim_tread",
+      "admission": "blocked",
+      "runtimeBehavior": "report-missing-motion-and-preserve-physics",
+      "requires": "actual skinned GLB clip with exact name and approved motion master"
+    },
+    {
+      "role": "dive",
+      "requestedMotionId": "MOT-P245-DEV-DIVE",
+      "clipName": "dive",
+      "admission": "blocked",
+      "runtimeBehavior": "report-missing-motion-and-preserve-physics",
+      "requires": "actual skinned GLB clip with exact name and approved motion master"
+    },
+    {
+      "role": "drown",
+      "requestedMotionId": "MOT-P245-DEV-DROWN",
+      "clipName": "drown",
+      "admission": "blocked",
+      "runtimeBehavior": "report-missing-motion-and-preserve-physics",
+      "requires": "actual skinned GLB clip with exact name and approved motion master"
+    }
+  ],
+  "auditPolicy": {
+    "status": "candidate-only",
+    "source": "design/registered-actor-runtime.json and design/p245-dev-viewer-character.json",
+    "verifiedGlbClips": 0,
+    "missingRoles": [
+      "fall",
+      "land",
+      "swim",
+      "tread",
+      "dive",
+      "drown"
+    ],
+    "rules": [
+      "Do not synthesize absent GLB clips or promote candidates to formal placement.",
+      "Each action must reference an exact registered clip or remain visibly missing.",
+      "Physics events can fire even when visual motion is unavailable."
+    ]
+  }
 }
