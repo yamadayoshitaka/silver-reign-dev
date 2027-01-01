@@ -1493,12 +1493,12 @@
     },
     {
       "path": "design/screen-layouts.json",
-      "blobSha": "de037f5df5e02fdb440da8b45f0601523e4d15cb",
+      "blobSha": "bd467e27d89e138130866359b11512a45282d8c0",
       "exists": true,
       "kind": "design",
       "references": [],
       "verifiedBy": "GitHub tree",
-      "contentLength": 117193
+      "contentLength": 118664
     },
     {
       "path": "design/internal/screen-master.json",
@@ -8190,8 +8190,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/screen-layouts.json",
       "exists": true,
-      "blobSha": "de037f5df5e02fdb440da8b45f0601523e4d15cb",
-      "version": 2,
+      "blobSha": "bd467e27d89e138130866359b11512a45282d8c0",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-082",
@@ -8221,12 +8221,19 @@
           "previousBlobSha": "1aee153f655c45dbf6a1d2c5dd0f06e133e76ff3",
           "blobSha": "de037f5df5e02fdb440da8b45f0601523e4d15cb",
           "note": "77 canonical layout references, 19 retired references removed, regression test"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "de037f5df5e02fdb440da8b45f0601523e4d15cb",
+          "blobSha": "bd467e27d89e138130866359b11512a45282d8c0",
+          "note": "User-approved visual concept; text-only screen review; concept asset not repository-tracked"
         }
       ],
       "license": "project-code",
       "qualityStatus": "design-draft",
       "contentMetadata": {
-        "contentLength": 117193
+        "contentLength": 118664
       }
     },
     {
