@@ -2941,8 +2941,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "482eb78a413fcb465a233f39195dcf80029b2cde",
-      "contentLength": 4721,
+      "blobSha": "c52793194536598f6e196d994477ba48a5003eae",
+      "contentLength": 4746,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3096,8 +3096,8 @@
         "src/core/registered-base-colliders.mjs",
         "src/core/dev2-environment-runtime.mjs"
       ],
-      "blobSha": "1c1748f9311fa30f1489c57fda91a9f31d24cd24",
-      "contentLength": 9126,
+      "blobSha": "de0ffeab6efeec388a7f9644d63ef4c5a597030b",
+      "contentLength": 9699,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17088,7 +17088,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-environment-runtime.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -17111,11 +17111,18 @@
           "previousBlobSha": null,
           "blobSha": "482eb78a413fcb465a233f39195dcf80029b2cde",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "482eb78a413fcb465a233f39195dcf80029b2cde",
+          "blobSha": "c52793194536598f6e196d994477ba48a5003eae",
+          "note": "Night stars suppressed under all registered cloudy/rain/snow/storm weather; regression"
         }
       ],
-      "blobSha": "482eb78a413fcb465a233f39195dcf80029b2cde",
+      "blobSha": "c52793194536598f6e196d994477ba48a5003eae",
       "contentMetadata": {
-        "contentLength": 4721
+        "contentLength": 4746
       }
     },
     {
@@ -17704,7 +17711,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/dev2-world-runtime.test.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-261",
@@ -17751,11 +17758,18 @@
           "previousBlobSha": "b4fcb691ca0a1caa8d0801438b5a8137fd8932b8",
           "blobSha": "1c1748f9311fa30f1489c57fda91a9f31d24cd24",
           "note": "Parallel BGM day-night and star event regressions; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "1c1748f9311fa30f1489c57fda91a9f31d24cd24",
+          "blobSha": "de0ffeab6efeec388a7f9644d63ef4c5a597030b",
+          "note": "Night stars suppressed under all registered cloudy/rain/snow/storm weather; regression"
         }
       ],
-      "blobSha": "1c1748f9311fa30f1489c57fda91a9f31d24cd24",
+      "blobSha": "de0ffeab6efeec388a7f9644d63ef4c5a597030b",
       "contentMetadata": {
-        "contentLength": 9126
+        "contentLength": 9699
       }
     },
     {
