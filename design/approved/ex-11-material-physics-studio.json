@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-11-MATERIAL-PHYSICS-STUDIO",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "left": "material masters",
+    "right": "PBR and physics preview",
+    "bottom": "mass, restitution, friction, breakable, colliderId, destructionActionId"
+  },
+  "materials": [
+    "wood",
+    "stone",
+    "metal",
+    "glass",
+    "cloth",
+    "rubber"
+  ],
+  "rules": [
+    "PBR material, collider, mass, and destruction action are ID-managed",
+    "physics settings applicable at ASSY part level",
+    "registered references only",
+    "reference guards and validation for mass/friction/restitution",
+    "preview and physics test are illustrative only"
+  ]
+}
