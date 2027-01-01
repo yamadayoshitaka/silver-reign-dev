@@ -2,11 +2,13 @@
 import {readFile} from "node:fs/promises";
 import {resolve} from "node:path";
 import {createHash} from "node:crypto";
-import {validateInventory} from "../src/core/inventory-integrity.mjs";
+import {validateInventory,assertActiveReferenceIntegrity} from "../src/core/inventory-integrity.mjs";
 const root=resolve(import.meta.dirname,"..");
 const inventory=JSON.parse(await readFile(resolve(root,"design/internal/asset-inventory.json"),"utf8"));
 const records=inventory.records??(inventory.verifiedFiles??[]).map((r,i)=>({assetId:"FILE-"+String(i+1).padStart(3,"0"),kind:r.kind==="document"?"document":r.kind,repository:"yamadayoshitaka/silver-reign-dev",path:r.path,exists:r.exists,blobSha:r.blobSha,dependencies:[],dependents:[],externalDesignIds:[],lifecycleStatus:"active"}));
 const validated=validateInventory({schemaVersion:1,records});
+// Validate active required references before checking physical hashes.
+assertActiveReferenceIntegrity({schemaVersion:1,records});
 const index=new Map(records.map(r=>[r.assetId,r]));
 let graphFailures=0;
 for(const record of records){

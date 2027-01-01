@@ -120,7 +120,7 @@
     },
     {
       "path": "scripts/validate-internal-inventory.mjs",
-      "blobSha": "451b32b6bd602183d9a8b926c6e1668a200a58fb",
+      "blobSha": "36c6223dd4d884e09390142080d9e69654c53d78",
       "exists": true,
       "kind": "code",
       "references": [
@@ -128,7 +128,7 @@
         "design/internal/asset-inventory.json"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3065
+      "contentLength": 3227
     },
     {
       "path": "tests/registry-crud.test.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "a0dbab905e12b898dae9ddb0c5b3aa73b170943b",
-      "contentLength": 25472,
+      "blobSha": "b2e928b5376e73d725ce1513df841ee247cc94ae",
+      "contentLength": 25754,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3217,8 +3217,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "1da897d1b7ea13d2e5f71fb4fd5a756c476517f0",
-      "contentLength": 2112,
+      "blobSha": "5187a8e2492b240a5b108f4697da888e535a027f",
+      "contentLength": 2186,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3906,8 +3906,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/validate-internal-inventory.mjs",
       "exists": true,
-      "blobSha": "451b32b6bd602183d9a8b926c6e1668a200a58fb",
-      "version": 3,
+      "blobSha": "36c6223dd4d884e09390142080d9e69654c53d78",
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-011",
@@ -3925,7 +3925,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3065
+        "contentLength": 3227
       },
       "changeHistory": [
         {
@@ -3937,6 +3937,13 @@
           "date": "2027-01-01",
           "reason": "Fail CI when verifiedFiles and records disagree on paths, hashes or byte lengths",
           "blobSha": "451b32b6bd602183d9a8b926c6e1668a200a58fb"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "451b32b6bd602183d9a8b926c6e1668a200a58fb",
+          "blobSha": "36c6223dd4d884e09390142080d9e69654c53d78",
+          "note": "Integrate INF-04 integrity checks into validator and CRUD"
         }
       ],
       "ciEvidence": {
@@ -15925,7 +15932,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 37,
+      "version": 38,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16189,11 +16196,18 @@
           "previousBlobSha": "d4b64d779de29f197ed189201710a1cc896bc321",
           "blobSha": "a0dbab905e12b898dae9ddb0c5b3aa73b170943b",
           "note": "INF-04 active required reference guard"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "a0dbab905e12b898dae9ddb0c5b3aa73b170943b",
+          "blobSha": "b2e928b5376e73d725ce1513df841ee247cc94ae",
+          "note": "Integrate INF-04 integrity checks into validator and CRUD"
         }
       ],
-      "blobSha": "a0dbab905e12b898dae9ddb0c5b3aa73b170943b",
+      "blobSha": "b2e928b5376e73d725ce1513df841ee247cc94ae",
       "contentMetadata": {
-        "contentLength": 25472
+        "contentLength": 25754
       }
     },
     {
@@ -17525,7 +17539,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/apply-inventory-mutations.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17558,11 +17572,18 @@
           "previousBlobSha": "06974754849d3b38fae14e1fb650bd29cd9790e1",
           "blobSha": "1da897d1b7ea13d2e5f71fb4fd5a756c476517f0",
           "note": "INF-09 bounded retry and rollback regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "1da897d1b7ea13d2e5f71fb4fd5a756c476517f0",
+          "blobSha": "5187a8e2492b240a5b108f4697da888e535a027f",
+          "note": "Integrate INF-04 integrity checks into validator and CRUD"
         }
       ],
-      "blobSha": "1da897d1b7ea13d2e5f71fb4fd5a756c476517f0",
+      "blobSha": "5187a8e2492b240a5b108f4697da888e535a027f",
       "contentMetadata": {
-        "contentLength": 2112
+        "contentLength": 2186
       }
     },
     {

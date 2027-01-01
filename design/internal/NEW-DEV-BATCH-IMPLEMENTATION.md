@@ -150,3 +150,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-04 active reference guard
 - `assertActiveReferenceIntegrity` rejects required edges from existing active records to missing or tombstoned assets, while permitting optional edges. Existing reverse dependency deletion guard remains enforced by CRUD. Regression tests added; all-master wiring and acceptance pending.
+
+### INF-04 integration gate
+- Repository-wide inventory validator and transactional CRUD CLI now enforce active required-reference integrity in addition to schema, deletion, hash and reciprocal graph checks. The guard is executed before saving any mutation. CI acceptance pending.

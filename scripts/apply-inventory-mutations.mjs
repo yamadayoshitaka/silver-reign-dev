@@ -3,7 +3,7 @@ import {readFile,writeFile,rename,unlink,mkdir,rmdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {setTimeout as sleep} from 'node:timers/promises';
-import {mutateInventoryBatch,validateInventory} from '../src/core/inventory-integrity.mjs';
+import {mutateInventoryBatch,validateInventory,assertActiveReferenceIntegrity} from '../src/core/inventory-integrity.mjs';
 const root=resolve(import.meta.dirname,'..');
 const registry=process.env.INVENTORY_TEST_FILE&&process.env.NODE_ENV==='test'?resolve(process.env.INVENTORY_TEST_FILE):resolve(root,'design/internal/asset-inventory.json');
 const requestPath=process.argv[2];
@@ -14,6 +14,7 @@ const originalSha=createHash('sha256').update(originalBytes).digest('hex');
 const before=JSON.parse(originalBytes.toString('utf8'));
 const {inventory,changes}=mutateInventoryBatch(before,request.operations);
 validateInventory(inventory);
+assertActiveReferenceIntegrity(inventory);
 if(process.env.INVENTORY_MUTATION_DRY_RUN!=='0'){
  console.log(JSON.stringify({dryRun:true,changes},null,2));
 }else{
