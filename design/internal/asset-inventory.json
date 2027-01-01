@@ -1227,14 +1227,14 @@
     },
     {
       "path": "src/core/terrain-locomotion.mjs",
-      "blobSha": "24cf13152237c035f0186c916fb356834f713429",
+      "blobSha": "9c12a8c2720cac53d17d06fc3413d628d0f5512b",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/terrain-layer1.mjs"
       ],
       "verifiedBy": "exact GitHub blob SHA",
-      "contentLength": 5863
+      "contentLength": 5943
     },
     {
       "path": "src/ui/atomic-gameplay-overlay.mjs",
@@ -1349,7 +1349,7 @@
     },
     {
       "path": "tests/terrain-locomotion.test.mjs",
-      "blobSha": "88b05f856c60db8160ce275626b5fc6da0c19e2c",
+      "blobSha": "8808c6e416c04c60e83ae85f92cb3f847325fa7c",
       "exists": true,
       "kind": "code",
       "references": [
@@ -1358,7 +1358,7 @@
         "src/core/terrain-locomotion.mjs"
       ],
       "verifiedBy": "exact GitHub blob SHA",
-      "contentLength": 3869
+      "contentLength": 4132
     },
     {
       "path": "tests/walk3d-preview.test.mjs",
@@ -2945,8 +2945,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "2866c7738268d7734a65566493711a44947f1e46",
-      "contentLength": 6715,
+      "blobSha": "bf6f3695d380e7263869018f83464d739d77a1fe",
+      "contentLength": 6768,
       "verifiedBy": "exact GitHub blob SHA"
     },
     {
@@ -3556,8 +3556,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "aac9880afb85d6620b2c5879ab6e684c38909031",
-      "contentLength": 2615,
+      "blobSha": "ee6158a79f8acb7d294db11c2e3322177264e9f5",
+      "contentLength": 2889,
       "verifiedBy": "exact GitHub blob SHA"
     },
     {
@@ -9760,7 +9760,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/terrain-locomotion.mjs",
       "exists": true,
-      "blobSha": "24cf13152237c035f0186c916fb356834f713429",
+      "blobSha": "9c12a8c2720cac53d17d06fc3413d628d0f5512b",
       "version": 1,
       "dependencies": [
         {
@@ -9802,7 +9802,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 5863
+        "contentLength": 5943
       },
       "changeHistory": [
         {
@@ -10485,7 +10485,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/terrain-locomotion.test.mjs",
       "exists": true,
-      "blobSha": "88b05f856c60db8160ce275626b5fc6da0c19e2c",
+      "blobSha": "8808c6e416c04c60e83ae85f92cb3f847325fa7c",
       "version": 1,
       "dependencies": [
         {
@@ -10517,7 +10517,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3869
+        "contentLength": 4132
       },
       "changeHistory": [
         {
@@ -18032,9 +18032,9 @@
           "note": "Preserve dry actor altitude and exact terrain material classification"
         }
       ],
-      "blobSha": "2866c7738268d7734a65566493711a44947f1e46",
+      "blobSha": "bf6f3695d380e7263869018f83464d739d77a1fe",
       "contentMetadata": {
-        "contentLength": 6715
+        "contentLength": 6768
       }
     },
     {
@@ -21383,9 +21383,9 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "changeHistory": [],
-      "blobSha": "aac9880afb85d6620b2c5879ab6e684c38909031",
+      "blobSha": "ee6158a79f8acb7d294db11c2e3322177264e9f5",
       "contentMetadata": {
-        "contentLength": 2615
+        "contentLength": 2889
       }
     },
     {

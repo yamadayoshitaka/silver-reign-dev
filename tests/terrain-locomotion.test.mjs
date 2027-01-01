@@ -43,3 +43,5 @@ test('substep budget rejects unbounded velocity without a partial update',()=>{c
 test('overflowing joystick magnitude fails before moving the actor',()=>{const c=terrain(()=>0),actor=spawnTerrainActor(c,{x:3,z:3},p);assert.throws(()=>stepTerrainActor(c,actor,{x:1e308,y:1e308},.05,p),/Invalid physics input magnitude/);assert.equal(actor.x,3);});
 
 test('nonfinite sampled terrain height never produces a valid support',()=>{const c=terrain(()=>0);c.heights[3*9+3]=NaN;assert.equal(terrainSupport(c,3,3,p),null);});
+
+test('stale grounded actor above support resumes gravity',()=>{const c=terrain(()=>0),a={...spawnTerrainActor(c,{x:3,z:3},p),footY:3,grounded:true,velocityY:0};const b=stepTerrainActor(c,a,{x:0,y:0},.05,p);assert.equal(b.grounded,false);assert.ok(b.footY<3);});

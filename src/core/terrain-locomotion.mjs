@@ -58,6 +58,7 @@ export function stepTerrainActor(collider,state,input,seconds,policy) {
     const from=terrainSupport(collider,next.x,next.z,p);
     if(!from)throw Error("Actor is outside L1 collider");
     if(next.footY<from.footY){next.footY=from.footY;next.velocityY=0;next.grounded=true;}
+    if(next.grounded&&next.footY>from.footY+p.snapDistance)next.grounded=false;
     const move=(dx,dz)=>{
       const target=terrainSupport(collider,next.x+dx,next.z+dz,p);
       if(!target)return false;

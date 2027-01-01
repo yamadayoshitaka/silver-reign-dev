@@ -12,3 +12,5 @@ test('environment advance leaves state unchanged when calendar exceeds safe rang
 
 test('environment refuses duplicate animation bindings',()=>{const m=clone(source);m.animationBindings.push({...m.animationBindings[0]});assert.throws(()=>createDev2Environment(m,profile.environment),/duplicate animation binding ID/);});
 test('environment refuses degenerate sky interpolation',()=>{const p=clone(profile.environment);p.sky.solarDaylightEnd=p.sky.solarDaylightStart;assert.throws(()=>createDev2Environment(source,p),/invalid sky profile/);});
+
+test('environment rejects nonfinite duration without mutating state',()=>{const env=createDev2Environment(source,profile.environment);const before=env.getState();assert.throws(()=>env.advance(Infinity),/invalid update duration/);assert.deepEqual(env.getState(),before);});
