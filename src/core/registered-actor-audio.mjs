@@ -22,7 +22,7 @@ export function buildRegisteredActorAudio({master,sourceManifest,sourceBindings}
    sourceManifest.continentBgm.proposedNewContinentId!==root.instanceId||sourceManifest.continentBgm.proposedNewBgmId!==root.bgmId)throw Error('Invalid continent BGM binding');
  const stages=new Map();
  for(const s of sourceBindings.stages??[]){
-  if(s.kind!=='stage'||s.parentInstanceId!==root.instanceId||stages.has(s.instanceId)||!tracks.has(s.bgmId)||
+  if(s.kind!=='stage'||!s.instanceId||s.instanceId===root.instanceId||s.parentInstanceId!==root.instanceId||stages.has(s.instanceId)||!tracks.has(s.bgmId)||
      !sourceManifest.continentBgm.stages.some(t=>t.proposedNewId===s.instanceId&&t.bgmId===s.bgmId))throw Error('Invalid stage BGM binding');
   stages.set(s.instanceId,s);
  }
