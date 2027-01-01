@@ -59,7 +59,8 @@
     "Renderer resolves masters by stable IDs; missing and duplicate IDs fail validation",
     "Test and production placements are independent; no environment cross-write",
     "Only movement lever and attack button are registered",
-    "All L1 terrain, L2 materials, L3 objects, character, audio and collision components follow same master -> composition -> instance -> render contract"
+    "All L1 terrain, L2 materials, L3 objects, character, audio and collision components follow same master -> composition -> instance -> render contract",
+    "Portrait and landscape placements preserve master diameters and anchors; renderer clamps horizontal and vertical offsets against CSS safe-area insets"
   ],
   "integration": {
     "renderer": true,
