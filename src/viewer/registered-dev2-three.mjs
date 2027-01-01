@@ -23,7 +23,7 @@ function viewport(THREE,OrbitControls,container,{pixelRatio=1.5,background='#b8c
    const key='rendererMetrics'+phase[0].toUpperCase()+phase.slice(1);
    const now=performance.now();
    if(now-lastSample>=500||phase!==lastPhase){
-    const snapshot={revisionId:container.dataset.revisionId,phase,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,frameTimeMs:frameSeconds*1000,geometryCount:renderer.info.memory.geometries,textureCount:renderer.info.memory.textures,resources:estimateSceneResources(scene),detailRegionSerial:Number(container.dataset.detailRegionSerial??0),source:'actual-three-renderer-info'};
+    const snapshot={revisionId:container.dataset.revisionId,phase,cameraKey:[camera.position.toArray().map(v=>v.toFixed(4)).join(','),camera.quaternion.toArray().map(v=>v.toFixed(5)).join(',')].join('|'),qualitySignature:[renderer.getPixelRatio(),renderer.getSize(new THREE.Vector2()).toArray().join('x'),renderer.outputColorSpace,renderer.toneMapping].join('|'),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,frameTimeMs:frameSeconds*1000,geometryCount:renderer.info.memory.geometries,textureCount:renderer.info.memory.textures,resources:estimateSceneResources(scene),detailRegionSerial:Number(container.dataset.detailRegionSerial??0),source:'actual-three-renderer-info'};
     container.dataset[key]=JSON.stringify(snapshot);lastPhase=phase;lastSample=now;
    }
   }}loop()}
