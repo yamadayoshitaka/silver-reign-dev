@@ -68,3 +68,15 @@ test('physics rejects inverted water surfaces and invalid capsule movement bound
  assert.equal(shouldEnterSwimming({waterY:-1,terrainY:0,avatarY:0,neckHeightM:1}),false);
  assert.throws(()=>stepDive({y:0,terrainY:0,waterY:-1,neckHeightM:1,dt:.016,diving:true,swimming:true}),/invalid dive state/);
 });
+
+test('DEV2 slope and support provenance stays tied to pinned source and L1 triangles',async()=>{
+ const {terrainSupport}=await import('../src/core/terrain-locomotion.mjs');
+ const {readFileSync}=await import('node:fs');
+ const source=JSON.parse(readFileSync(new URL('../data/migration/dev2-erindor/source-manifest.json',import.meta.url)));
+ assert.equal(master.sourceCommit,source.source.commitSha);
+ assert.equal(source.worldGeometry.triangleDiagonal,'NE-SW');
+ const collider=field(0),a=terrainSupport(collider,2,2,p);
+ assert.ok(a&&Math.abs(a.slope)<1e-9);
+ assert.equal(a.footY,p.skinWidth);
+ assert.equal(p.maxSlopeDegrees,35);
+});
