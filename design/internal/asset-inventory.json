@@ -3032,8 +3032,8 @@
         "src/core/dev2-physics/swim-face-clearance.mjs",
         "src/core/dev2-physics/water-vitals.mjs"
       ],
-      "blobSha": "868b9df59018955a9d087fd5d80b6ef35ee3e41e",
-      "contentLength": 12595,
+      "blobSha": "0912338eaf02a724d94b41f6f2e5c977d1af611f",
+      "contentLength": 12793,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "d727f03d43d6b798a0633bc6b7e28408e010f782",
-      "contentLength": 219587,
+      "blobSha": "69f7812f56b1c6c30e259995a6cf521156e3eeb1",
+      "contentLength": 220532,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -17605,7 +17605,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-actor-runtime.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-116",
@@ -17664,11 +17664,18 @@
           "previousBlobSha": null,
           "blobSha": "868b9df59018955a9d087fd5d80b6ef35ee3e41e",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "868b9df59018955a9d087fd5d80b6ef35ee3e41e",
+          "blobSha": "0912338eaf02a724d94b41f6f2e5c977d1af611f",
+          "note": "Accepted motion audit; wired saved L1 seabed to actor swim runtime"
         }
       ],
-      "blobSha": "868b9df59018955a9d087fd5d80b6ef35ee3e41e",
+      "blobSha": "0912338eaf02a724d94b41f6f2e5c977d1af611f",
       "contentMetadata": {
-        "contentLength": 12595
+        "contentLength": 12793
       }
     },
     {
@@ -18329,7 +18336,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 24,
+      "version": 25,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18502,11 +18509,18 @@
           "previousBlobSha": "866c846d43f4dcf3dcae66236662578fa281e6ac",
           "blobSha": "d727f03d43d6b798a0633bc6b7e28408e010f782",
           "note": "Accepted parallel DEV2 slope and L1 water depth work after CI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "d727f03d43d6b798a0633bc6b7e28408e010f782",
+          "blobSha": "69f7812f56b1c6c30e259995a6cf521156e3eeb1",
+          "note": "Accepted motion audit; wired saved L1 seabed to actor swim runtime"
         }
       ],
-      "blobSha": "d727f03d43d6b798a0633bc6b7e28408e010f782",
+      "blobSha": "69f7812f56b1c6c30e259995a6cf521156e3eeb1",
       "contentMetadata": {
-        "contentLength": 219587
+        "contentLength": 220532
       }
     },
     {
