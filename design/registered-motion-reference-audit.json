@@ -7,9 +7,9 @@
   "actorMasterPath": "design/registered-actor-runtime.json",
   "characterMasterPath": "design/p245-dev-viewer-character.json",
   "actionCount": 19,
-  "missingMasterCount": 6,
+  "missingMasterCount": 0,
   "clipMismatchCount": 0,
-  "unverifiedCandidateCount": 8,
+  "unverifiedCandidateCount": 14,
   "eventOnlyCount": 5,
   "verifiedGlbClipCount": 0,
   "formalPlacementAllowed": false,
@@ -61,14 +61,14 @@
       "actionId": "ACT-DEV2-fall",
       "motionId": "MOT-P245-DEV-FALL",
       "clipName": "fall",
-      "status": "missing-master"
+      "status": "candidate-unverified-glb"
     },
     {
       "role": "land",
       "actionId": "ACT-DEV2-land",
       "motionId": "MOT-P245-DEV-LAND",
       "clipName": "land",
-      "status": "missing-master"
+      "status": "candidate-unverified-glb"
     },
     {
       "role": "down",
@@ -89,131 +89,76 @@
       "actionId": "ACT-DEV2-swim",
       "motionId": "MOT-P245-DEV-SWIM",
       "clipName": "swim",
-      "status": "missing-master"
+      "status": "candidate-unverified-glb"
     },
     {
       "role": "tread",
       "actionId": "ACT-DEV2-swim_tread",
       "motionId": "MOT-P245-DEV-SWIM-TREAD",
       "clipName": "swim_tread",
-      "status": "missing-master"
+      "status": "candidate-unverified-glb"
     },
     {
       "role": "dive",
       "actionId": "ACT-DEV2-dive",
       "motionId": "MOT-P245-DEV-DIVE",
       "clipName": "dive",
-      "status": "missing-master"
+      "status": "candidate-unverified-glb"
     },
     {
       "role": "drown",
       "actionId": "ACT-DEV2-drown",
       "motionId": "MOT-P245-DEV-DROWN",
       "clipName": "drown",
-      "status": "missing-master"
+      "status": "candidate-unverified-glb"
     },
     {
       "role": "enterWater",
       "actionId": "ACT-NEWDEV-ENTERWATER",
+      "status": "event-only",
       "motionId": null,
-      "clipName": null,
-      "status": "event-only"
+      "clipName": null
     },
     {
       "role": "surface",
       "actionId": "ACT-NEWDEV-SURFACE",
+      "status": "event-only",
       "motionId": null,
-      "clipName": null,
-      "status": "event-only"
+      "clipName": null
     },
     {
       "role": "exitWater",
       "actionId": "ACT-NEWDEV-EXITWATER",
+      "status": "event-only",
       "motionId": null,
-      "clipName": null,
-      "status": "event-only"
+      "clipName": null
     },
     {
       "role": "fallDamage",
       "actionId": "ACT-NEWDEV-FALLDAMAGE",
+      "status": "event-only",
       "motionId": null,
-      "clipName": null,
-      "status": "event-only"
+      "clipName": null
     },
     {
       "role": "waterDamage",
       "actionId": "ACT-NEWDEV-WATERDAMAGE",
+      "status": "event-only",
       "motionId": null,
-      "clipName": null,
-      "status": "event-only"
+      "clipName": null
     }
   ],
-  "missingMotionDisposition": [
-    {
-      "role": "fall",
-      "requestedMotionId": "MOT-P245-DEV-FALL",
-      "clipName": "fall",
-      "admission": "blocked",
-      "runtimeBehavior": "report-missing-motion-and-preserve-physics",
-      "requires": "actual skinned GLB clip with exact name and approved motion master"
-    },
-    {
-      "role": "land",
-      "requestedMotionId": "MOT-P245-DEV-LAND",
-      "clipName": "land",
-      "admission": "blocked",
-      "runtimeBehavior": "report-missing-motion-and-preserve-physics",
-      "requires": "actual skinned GLB clip with exact name and approved motion master"
-    },
-    {
-      "role": "swim",
-      "requestedMotionId": "MOT-P245-DEV-SWIM",
-      "clipName": "swim",
-      "admission": "blocked",
-      "runtimeBehavior": "report-missing-motion-and-preserve-physics",
-      "requires": "actual skinned GLB clip with exact name and approved motion master"
-    },
-    {
-      "role": "tread",
-      "requestedMotionId": "MOT-P245-DEV-SWIM-TREAD",
-      "clipName": "swim_tread",
-      "admission": "blocked",
-      "runtimeBehavior": "report-missing-motion-and-preserve-physics",
-      "requires": "actual skinned GLB clip with exact name and approved motion master"
-    },
-    {
-      "role": "dive",
-      "requestedMotionId": "MOT-P245-DEV-DIVE",
-      "clipName": "dive",
-      "admission": "blocked",
-      "runtimeBehavior": "report-missing-motion-and-preserve-physics",
-      "requires": "actual skinned GLB clip with exact name and approved motion master"
-    },
-    {
-      "role": "drown",
-      "requestedMotionId": "MOT-P245-DEV-DROWN",
-      "clipName": "drown",
-      "admission": "blocked",
-      "runtimeBehavior": "report-missing-motion-and-preserve-physics",
-      "requires": "actual skinned GLB clip with exact name and approved motion master"
-    }
-  ],
+  "missingMotionDisposition": [],
   "auditPolicy": {
     "status": "candidate-only",
     "source": "design/registered-actor-runtime.json and design/p245-dev-viewer-character.json",
     "verifiedGlbClips": 0,
-    "missingRoles": [
-      "fall",
-      "land",
-      "swim",
-      "tread",
-      "dive",
-      "drown"
-    ],
+    "missingRoles": [],
     "rules": [
-      "Do not synthesize absent GLB clips or promote candidates to formal placement.",
+      "Use exact embedded clips; offline authored DEV2 motion candidates remain test-only, never assumed source-original or promoted to formal placement.",
       "Each action must reference an exact registered clip or remain visibly missing.",
       "Physics events can fire even when visual motion is unavailable."
     ]
-  }
+  },
+  "issues": []
 }

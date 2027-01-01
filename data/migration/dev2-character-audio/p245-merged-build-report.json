@@ -3,10 +3,10 @@
   "characterId": "CHAR-P245-DOCKED-DEV",
   "assetId": "ASSET-P245-DOCKED-DEV",
   "assetPath": "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
-  "modelSha256": "6681670bb1d59cd342e0e8ab5422fee5d0dd949655a61fc6f89ad2e1a7faed22",
-  "bytes": 38715188,
-  "sourceCommit": "d17d8dafc3f34ed42c861367f8669e7939405713",
-  "runId": "53116137432",
+  "modelSha256": "9187bd0ac4b755ce08fb5c1c9d5d009031792b45a36ec232802a23e7ec0065eb",
+  "bytes": 38748100,
+  "sourceCommit": "638969dcc83d01c70d974fddb23ddee64d87f887",
+  "runId": "53163529398",
   "qualityStatus": "browser-verified-test-only",
   "formalPlacementAllowed": false,
   "seam": {
@@ -38,13 +38,66 @@
   },
   "optimization": {
     "inputBytes": 61638728,
-    "outputBytes": 38715188,
+    "outputBytes": 38748100,
     "beforeTriangles": 733942,
     "afterTriangles": 334602,
     "hairPrimitivesSimplified": 11,
-    "clips": 71,
+    "clips": 77,
     "skins": 2,
     "maxTriangles": 430000
+  },
+  "physicsBake": {
+    "schemaVersion": 1,
+    "qualityStatus": "test-only",
+    "formalPlacementAllowed": false,
+    "inputSha256": "6681670bb1d59cd342e0e8ab5422fee5d0dd949655a61fc6f89ad2e1a7faed22",
+    "outputSha256": "9187bd0ac4b755ce08fb5c1c9d5d009031792b45a36ec232802a23e7ec0065eb",
+    "bytes": 38748100,
+    "added": 6,
+    "rows": [
+      {
+        "name": "fall",
+        "source": "offline-candidate",
+        "channels": 6,
+        "frames": 25,
+        "definitionSha256": "d5d61b079019e947031b978a614755326c64638fe4b37a5a4fb1c08fb2014150"
+      },
+      {
+        "name": "land",
+        "source": "offline-candidate",
+        "channels": 6,
+        "frames": 19,
+        "definitionSha256": "dc6585ac8d835fbf3eb47ab56b7cd802d63c9b03ae06ffa17a90f95f0fe961ea"
+      },
+      {
+        "name": "swim",
+        "source": "offline-candidate",
+        "channels": 5,
+        "frames": 37,
+        "definitionSha256": "07c27c1007a4077068468864df9521a2f52992d4ca22908e7aab51ae601d83ae"
+      },
+      {
+        "name": "swim_tread",
+        "source": "offline-candidate",
+        "channels": 7,
+        "frames": 43,
+        "definitionSha256": "08c4cdc1d88394d9f35895bb623873a9275afcf5530d7d71230fa4a9c7d588e3"
+      },
+      {
+        "name": "dive",
+        "source": "offline-candidate",
+        "channels": 8,
+        "frames": 37,
+        "definitionSha256": "ec4e82a4ee195fbbda917fe72971c06d160688a00692c2acb571001b02f39caa"
+      },
+      {
+        "name": "drown",
+        "source": "offline-candidate",
+        "channels": 6,
+        "frames": 46,
+        "definitionSha256": "fdbb04c14aad84bb0b6691f4a1966cc821e0efe41de6efe2f65751d043b9bac2"
+      }
+    ]
   },
   "manualPending": [
     "visual seam",

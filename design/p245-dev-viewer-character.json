@@ -20,7 +20,7 @@
         "MOT-P245-DEV-DOWN",
         "MOT-P245-DEV-RECOVER"
       ],
-      "maxCorrectionM": 1.0,
+      "maxCorrectionM": 1,
       "scope": "test-only: measure actual deformed skinned vertices against saved L1 at each grounded down/recover frame; shift visual pivot only; Pixel 8a cost not verified"
     }
   },
@@ -441,7 +441,73 @@
       "qualityStatus": "test-only",
       "loop": false,
       "rootMotionPolicy": "in-place"
+    },
+    {
+      "id": "MOT-P245-DEV-FALL",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "fall",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place",
+      "source": "offline-candidate",
+      "definitionSha256": "d5d61b079019e947031b978a614755326c64638fe4b37a5a4fb1c08fb2014150",
+      "formalPlacementAllowed": false
+    },
+    {
+      "id": "MOT-P245-DEV-LAND",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "land",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place",
+      "source": "offline-candidate",
+      "definitionSha256": "dc6585ac8d835fbf3eb47ab56b7cd802d63c9b03ae06ffa17a90f95f0fe961ea",
+      "formalPlacementAllowed": false
+    },
+    {
+      "id": "MOT-P245-DEV-SWIM",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "swim",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place",
+      "source": "offline-candidate",
+      "definitionSha256": "07c27c1007a4077068468864df9521a2f52992d4ca22908e7aab51ae601d83ae",
+      "formalPlacementAllowed": false
+    },
+    {
+      "id": "MOT-P245-DEV-SWIM-TREAD",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "swim_tread",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place",
+      "source": "offline-candidate",
+      "definitionSha256": "08c4cdc1d88394d9f35895bb623873a9275afcf5530d7d71230fa4a9c7d588e3",
+      "formalPlacementAllowed": false
+    },
+    {
+      "id": "MOT-P245-DEV-DIVE",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "dive",
+      "qualityStatus": "test-only",
+      "loop": true,
+      "rootMotionPolicy": "in-place",
+      "source": "offline-candidate",
+      "definitionSha256": "ec4e82a4ee195fbbda917fe72971c06d160688a00692c2acb571001b02f39caa",
+      "formalPlacementAllowed": false
+    },
+    {
+      "id": "MOT-P245-DEV-DROWN",
+      "modelId": "ASSET-P245-DOCKED-DEV",
+      "clipName": "drown",
+      "qualityStatus": "test-only",
+      "loop": false,
+      "rootMotionPolicy": "in-place",
+      "source": "offline-candidate",
+      "definitionSha256": "fdbb04c14aad84bb0b6691f4a1966cc821e0efe41de6efe2f65751d043b9bac2",
+      "formalPlacementAllowed": false
     }
   ],
-  "sourceNote": "Actual Blender-fitted skinned neck bridge generated from unchanged source candidate; output persists only after merged GLB browser/structural gates. Test-only; visual seam, rights and real Pixel 8a acceptance pending. 51 exact embedded body clip names registered; no fabricated swimming clips."
+  "sourceNote": "Actual skinned P245/R53 merged development GLB; original source clips preserved. Six physics motions explicitly registered from embedded original or offline authored DEV2 candidate keyframes, test-only; manual visual/rights/physical device review pending."
 }
