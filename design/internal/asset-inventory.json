@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "7e5ffee7e368ce712c1a250d67786159e18d8227",
-      "contentLength": 12056,
+      "blobSha": "abe86802a003170c5150dd773533598465a24522",
+      "contentLength": 12784,
       "verifiedBy": "exact Git blob hash"
     },
     {
@@ -2932,8 +2932,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "f9a3762e5992c3a02740857c4155852bb116be48",
-      "contentLength": 3467,
+      "blobSha": "8b2fcac9bd583cc5bd13bce630abd3b4672beedf",
+      "contentLength": 4310,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -15726,7 +15726,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 10,
+      "version": 11,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15801,11 +15801,18 @@
           "previousBlobSha": "0d90e6b4024677af4cb2a989a1eca398ce5060d3",
           "blobSha": "7e5ffee7e368ce712c1a250d67786159e18d8227",
           "note": "Parallel BGM day-night and star event regressions; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "7e5ffee7e368ce712c1a250d67786159e18d8227",
+          "blobSha": "abe86802a003170c5150dd773533598465a24522",
+          "note": "Git-diff batch inventory sync first phase, CI pending"
         }
       ],
-      "blobSha": "7e5ffee7e368ce712c1a250d67786159e18d8227",
+      "blobSha": "abe86802a003170c5150dd773533598465a24522",
       "contentMetadata": {
-        "contentLength": 12056
+        "contentLength": 12784
       }
     },
     {
@@ -16034,7 +16041,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/sync-dev-inventory.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16046,11 +16053,18 @@
           "previousBlobSha": null,
           "blobSha": "f9a3762e5992c3a02740857c4155852bb116be48",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "f9a3762e5992c3a02740857c4155852bb116be48",
+          "blobSha": "8b2fcac9bd583cc5bd13bce630abd3b4672beedf",
+          "note": "Git-diff batch inventory sync first phase, CI pending"
         }
       ],
-      "blobSha": "f9a3762e5992c3a02740857c4155852bb116be48",
+      "blobSha": "8b2fcac9bd583cc5bd13bce630abd3b4672beedf",
       "contentMetadata": {
-        "contentLength": 3467
+        "contentLength": 4310
       }
     },
     {
