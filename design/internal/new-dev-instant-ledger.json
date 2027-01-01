@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 7,
+  "completedChildren": 6,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -1206,8 +1206,13 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "complete",
-      "evidence": [
+      "status": "pending",
+      "evidence": [],
+      "externalDesignIds": [
+        "EX-04-AUDIO-LIST",
+        "EX-01-MAP3D-PREVIEW"
+      ],
+      "deferredEvidence": [
         {
           "implementationCommit": "8eea000899bbe51301d367007848e1b080f8c9fb",
           "changedFiles": [
@@ -1230,10 +1235,7 @@
           "acceptanceDetails": "Null stage inherits continent BGM, explicit stages override, duplicate/invalid/shadowing stage IDs rejected; core and Android CI succeeded."
         }
       ],
-      "externalDesignIds": [
-        "EX-04-AUDIO-LIST",
-        "EX-01-MAP3D-PREVIEW"
-      ]
+      "blockedReason": "Implementation and CI passed but prerequisite NEWDEV-005-S06 is not complete; do not credit until dependency accepted."
     },
     {
       "id": "NEWDEV-020-S03",
