@@ -3129,8 +3129,8 @@
         "src/core/terrain-layer1.mjs",
         "design/registered-actor-runtime.json"
       ],
-      "blobSha": "175ca8db8849074e885d130d63732a9c9cbf2c51",
-      "contentLength": 6810,
+      "blobSha": "0cc6d9cf43e86587d86ab931b1e3591ecc4e35e2",
+      "contentLength": 7890,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18112,7 +18112,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -18168,11 +18168,18 @@
           "previousBlobSha": "229fcc16f374609399c0f7421b4d0ffad8553715",
           "blobSha": "175ca8db8849074e885d130d63732a9c9cbf2c51",
           "note": "S06 accepted; L1 water depth source and tests"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "175ca8db8849074e885d130d63732a9c9cbf2c51",
+          "blobSha": "0cc6d9cf43e86587d86ab931b1e3591ecc4e35e2",
+          "note": "Parallel water entry and slope collision acceptance tests"
         }
       ],
-      "blobSha": "175ca8db8849074e885d130d63732a9c9cbf2c51",
+      "blobSha": "0cc6d9cf43e86587d86ab931b1e3591ecc4e35e2",
       "contentMetadata": {
-        "contentLength": 6810
+        "contentLength": 7890
       }
     },
     {
