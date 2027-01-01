@@ -138,6 +138,9 @@ test('WebGL comparison rejects unequal camera or scene instead of claiming a fic
  assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,detailRegionSerial:1.5}),/identical scene/);
  assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,detailRegionSerial:4}),/identical scene/);
  assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,drawCalls:NaN}),/identical scene/);
+ assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,frameSampleCount:0}),/identical scene/);
+ assert.throws(()=>compareRegisteredRenderMetrics(before,{...after,frameSampleCount:1.5}),/identical scene/);
+ assert.equal(compareRegisteredRenderMetrics({...before,frameSampleCount:12},{...after,frameSampleCount:15}).measured,true);
 });
 
 test('registered actor physics actions resolve exact P245 clip masters without promoting candidates',()=>{
