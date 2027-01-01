@@ -1516,6 +1516,15 @@
       "references": [],
       "verifiedBy": "GitHub blob SHA",
       "contentLength": 6143
+    },
+    {
+      "path": "tests/screen-internal-design.test.mjs",
+      "blobSha": "8d9344fe0ca77b5b2dc479c236d941c15542b1ad",
+      "exists": true,
+      "kind": "javascript",
+      "references": [],
+      "verifiedBy": "GitHub blob SHA",
+      "contentLength": 2103
     }
   ],
   "notVerified": [
@@ -8160,6 +8169,29 @@
       "ciRunId": null,
       "license": "project-code-or-design; no new third-party asset",
       "qualityStatus": "design-draft",
+      "testResult": "pending-CI"
+    },
+    {
+      "assetId": "FILE-145",
+      "kind": "javascript",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/screen-internal-design.test.mjs",
+      "exists": true,
+      "blobSha": "8d9344fe0ca77b5b2dc479c236d941c15542b1ad",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [
+        "EX-00-MENU"
+      ],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 2103
+      },
+      "changeHistory": [],
+      "ciRunId": null,
+      "license": "project-code-or-design; no new third-party asset",
+      "qualityStatus": "test-stage",
       "testResult": "pending-CI"
     }
   ]
