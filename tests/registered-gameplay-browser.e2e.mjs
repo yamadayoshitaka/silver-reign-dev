@@ -26,14 +26,21 @@ try{
  // Compare only real WebGL snapshots at the same stationary actor/camera and detail epoch.
  const stationary=await box.evaluate(async container=>{
   const {compareRegisteredRenderMetrics}=await import('/src/viewer/registered-dev2-three.mjs');
-  const first=JSON.parse(container.dataset.rendererMetricsIdle);
-  await new Promise(resolve=>setTimeout(resolve,650));
-  const second=JSON.parse(container.dataset.rendererMetricsIdle);
-  const comparison=compareRegisteredRenderMetrics(first,second);
-  return {revisionId:comparison.revisionId,phase:comparison.phase,detailRegionSerial:comparison.detailRegionSerial,
-   before:{drawCalls:first.drawCalls,triangles:first.triangles,frameTimeMs:first.frameTimeMs},
-   after:{drawCalls:second.drawCalls,triangles:second.triangles,frameTimeMs:second.frameTimeMs},
-   delta:comparison.delta,measured:comparison.measured,qualityVerifiedExternally:comparison.qualityVerifiedExternally};
+  let lastError='';
+  for(let attempt=0;attempt<8;attempt++){
+   const first=JSON.parse(container.dataset.rendererMetricsIdle);
+   await new Promise(resolve=>setTimeout(resolve,650));
+   const second=JSON.parse(container.dataset.rendererMetricsIdle);
+   try{
+    const comparison=compareRegisteredRenderMetrics(first,second);
+    return {revisionId:comparison.revisionId,phase:comparison.phase,detailRegionSerial:comparison.detailRegionSerial,
+     cameraKey:comparison.cameraKey,qualitySignature:comparison.qualitySignature,
+     before:{drawCalls:first.drawCalls,triangles:first.triangles,frameTimeMs:first.frameTimeMs},
+     after:{drawCalls:second.drawCalls,triangles:second.triangles,frameTimeMs:second.frameTimeMs},
+     delta:comparison.delta,measured:comparison.measured,qualityVerifiedExternally:comparison.qualityVerifiedExternally,attempts:attempt+1};
+   }catch(error){lastError=error.message}
+  }
+  throw Error('No comparable real WebGL same-scene pair after eight attempts: '+lastError);
  });
  assert.equal(stationary.measured,true);
  assert.equal(stationary.qualityVerifiedExternally,false);
