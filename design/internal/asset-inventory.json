@@ -1984,7 +1984,7 @@
         "design/walk3d-runtime-masters.json",
         "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json"
       ],
-      "blobSha": "c26fb444bbda591d46e367194370606cd067ae63",
+      "blobSha": "14a562c8bc51518a7665fdf11a4c64b20bc601d1",
       "contentLength": 27148,
       "verifiedBy": "local exact Git blob hash"
     },
@@ -2048,7 +2048,7 @@
       "references": [
         "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json"
       ],
-      "blobSha": "7112c3d77386f3ae909b606f5b36569ef4dccea4",
+      "blobSha": "5c49cd55b9d3fab73a8a8017acbc1030dcad1e3b",
       "contentLength": 9894,
       "verifiedBy": "local exact Git blob hash"
     },
@@ -11204,7 +11204,7 @@
           "note": "Register generated P245 artifact evidence as candidate only; no runtime admission"
         }
       ],
-      "blobSha": "c26fb444bbda591d46e367194370606cd067ae63",
+      "blobSha": "14a562c8bc51518a7665fdf11a4c64b20bc601d1",
       "contentMetadata": {
         "contentLength": 27148
       },
@@ -11426,7 +11426,7 @@
           "note": "Register generated P245 artifact evidence as candidate only; no runtime admission"
         }
       ],
-      "blobSha": "7112c3d77386f3ae909b606f5b36569ef4dccea4",
+      "blobSha": "5c49cd55b9d3fab73a8a8017acbc1030dcad1e3b",
       "contentMetadata": {
         "contentLength": 9894
       },
