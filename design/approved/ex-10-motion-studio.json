@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-10-MOTION-STUDIO",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "layout": {
+    "left": "motion categories and motion list",
+    "right": "3D motion viewer",
+    "bottom": "speed, loop, motion ID and target skeleton/object ID"
+  },
+  "categories": [
+    "character",
+    "animal",
+    "object",
+    "environment"
+  ],
+  "rules": [
+    "motion masters shared across object types",
+    "action ID references motion ID",
+    "target rig/object compatibility validated",
+    "registered asset references only",
+    "preview play/reset and persistence are mock-only"
+  ]
+}
