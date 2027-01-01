@@ -790,12 +790,12 @@
     },
     {
       "path": "design/mobile-usability-audit.json",
-      "blobSha": "22ae240651d3ff4dabe5a16e34fd0b2bc7dd3866",
+      "blobSha": "7527afe6e8b11bb495a485a08561727dbbb3ba60",
       "exists": true,
       "kind": "json",
       "references": [],
-      "verifiedBy": "GitHub recursive tree",
-      "contentLength": 1789
+      "verifiedBy": "exact Git blob SHA",
+      "contentLength": 2950
     },
     {
       "path": "design/mock-consistency-audit.json",
@@ -3325,6 +3325,24 @@
       "references": [],
       "blobSha": "1f6a1a4b101701f65eeac3bb0f59124ccb4a8e86",
       "contentLength": 2019,
+      "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "src/core/registered-motion-audit.mjs",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "040c3947c6499face0415adc7b98ff561947d1fc",
+      "contentLength": 1240,
+      "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "tests/registered-motion-audit.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [],
+      "blobSha": "2779da0e9b612e823b266120b37244cf05acf89f",
+      "contentLength": 1357,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -6880,16 +6898,24 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/mobile-usability-audit.json",
       "exists": true,
-      "blobSha": "22ae240651d3ff4dabe5a16e34fd0b2bc7dd3866",
-      "version": 1,
+      "blobSha": "7527afe6e8b11bb495a485a08561727dbbb3ba60",
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1789
+        "contentLength": 2950
       },
-      "changeHistory": [],
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "22ae240651d3ff4dabe5a16e34fd0b2bc7dd3866",
+          "blobSha": "7527afe6e8b11bb495a485a08561727dbbb3ba60",
+          "note": "Parallel action motion audit and reproducible device benchmark contract"
+        }
+      ],
       "ciEvidence": {
         "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
         "runId": 53034704524,
@@ -19164,6 +19190,56 @@
           "note": "Accepted S05 and verified pinned-source rerun idempotence test"
         }
       ]
+    },
+    {
+      "assetId": "FILE-317",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/core/registered-motion-audit.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "040c3947c6499face0415adc7b98ff561947d1fc",
+          "note": "Parallel action motion audit and reproducible device benchmark contract"
+        }
+      ],
+      "blobSha": "040c3947c6499face0415adc7b98ff561947d1fc",
+      "contentMetadata": {
+        "contentLength": 1240
+      }
+    },
+    {
+      "assetId": "FILE-318",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/registered-motion-audit.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "2779da0e9b612e823b266120b37244cf05acf89f",
+          "note": "Parallel action motion audit and reproducible device benchmark contract"
+        }
+      ],
+      "blobSha": "2779da0e9b612e823b266120b37244cf05acf89f",
+      "contentMetadata": {
+        "contentLength": 1357
+      }
     }
   ]
 }
