@@ -402,22 +402,28 @@
         "id": "SCR-D05",
         "phase": "design",
         "title": "UIイベントと機能・プログラムIDの対応",
-        "status": "in-progress",
+        "status": "completed",
         "acceptance": "設計JSON・ID対応・受入条件を確定しレビュー可能にする",
         "evidence": {
-          "status": "design-mapping-documented-runtime-pending",
-          "navigationEvents": 27,
-          "declaredFunctionLinkedEvents": 1,
+          "status": "design-complete-runtime-binding-deferred",
+          "externalContracts": 87,
+          "canonicalInternalSemanticFunctions": 77,
+          "retiredPlaceholders": 19,
+          "uiEvents": 27,
+          "designLinkedFunctionEvents": 1,
           "routeOnlyEvents": 26,
-          "activeSemanticFunctionIds": 77,
-          "unverifiedProgramBindings": 77,
-          "semanticallyVerifiedRuntimeFunctions": 0,
-          "completionGate": "review design mapping, run tests and CI; implementation remains blocked until mock approval",
-          "ciResult": "success-53086150015",
-          "androidCiResult": "success-53086149998",
-          "ciCommit": "a5fdd8bfae3274b1715052a3b1babe828a4e4455",
-          "designCompletion": "event mapping documented; 77 runtime program bindings intentionally deferred to implementation",
-          "remaining": "design review and screen image approval"
+          "programBindingPolicy": "programId=null until actual implementation; fail-closed; no fictitious function IDs",
+          "ciCore": {
+            "runId": 53086150015,
+            "result": "success",
+            "commit": "a5fdd8bfae3274b1715052a3b1babe828a4e4455"
+          },
+          "ciAndroid": {
+            "runId": 53086149998,
+            "result": "success",
+            "commit": "a5fdd8bfae3274b1715052a3b1babe828a4e4455"
+          },
+          "boundary": "design completion only; runtime unimplemented; static screen image approval required before Sol implementation"
         }
       },
       {
