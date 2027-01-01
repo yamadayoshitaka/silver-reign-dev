@@ -41,7 +41,9 @@ export function createDev2Environment(master,profile,overrides={}){
   need(finite(dt)&&dt>=0&&dt<=60,'invalid update duration');
   const previous=state,hour=state.hour+dt*c.minutesPerSecond/60;
   need(finite(hour)&&state.day+Math.floor(hour/c.hoursPerDay)<=Number.MAX_SAFE_INTEGER-1,'calendar overflow');
-  state={...state,day:state.day+Math.floor(hour/c.hoursPerDay),hour:mod(hour,c.hoursPerDay)};elapsed+=dt;
+  const next={...state,day:state.day+Math.floor(hour/c.hoursPerDay),hour:mod(hour,c.hoursPerDay)};
+  validate(next);
+  state=next;elapsed+=dt;
   return frame(changed(previous,state));
  }
  return {getState:()=>frame(),set,advance};

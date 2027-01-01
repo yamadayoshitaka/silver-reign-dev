@@ -39,3 +39,5 @@ test('terrain support rejects non-finite focus and malformed collider',()=>{cons
 test('actor spawn rejects malformed coordinates',()=>assert.throws(()=>spawnTerrainActor(terrain(()=>0),{x:NaN,z:3},p),/Invalid actor spawn coordinates/));
 test('physics frame requires boolean grounded and finite movement',()=>{const c=terrain(()=>0),a=spawnTerrainActor(c,{x:3,z:3},p);assert.throws(()=>stepTerrainActor(c,{...a,grounded:null},{x:0,y:0},.05,p),/Invalid physics frame/);assert.throws(()=>stepTerrainActor(c,a,{x:Infinity,y:0},.05,p),/Invalid physics frame/);});
 test('substep budget rejects unbounded velocity without a partial update',()=>{const c=terrain(()=>0),a=spawnTerrainActor(c,{x:3,z:3},p);assert.throws(()=>stepTerrainActor(c,{...a,velocityY:1e10,grounded:false},{x:0,y:0},.05,p),/Physics substep budget exceeded/);assert.equal(a.footY,p.skinWidth);});
+
+test('overflowing joystick magnitude fails before moving the actor',()=>{const c=terrain(()=>0),actor=spawnTerrainActor(c,{x:3,z:3},p);assert.throws(()=>stepTerrainActor(c,actor,{x:1e308,y:1e308},.05,p),/Invalid physics input magnitude/);assert.equal(actor.x,3);});

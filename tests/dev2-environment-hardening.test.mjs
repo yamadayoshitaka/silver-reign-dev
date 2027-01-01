@@ -7,3 +7,5 @@ test('reject invalid environment patch without modifying current state',()=>{con
 test('reject calendar day overflow',()=>{const env=createDev2Environment(source,profile.environment,{day:Number.MAX_SAFE_INTEGER-1,hour:23.99});assert.throws(()=>env.advance(60),/calendar overflow/);});
 test('reject malformed terrain material ID',()=>assert.throws(()=>terrainWeatherFrame(null,{weather:'clear',season:'summer'},profile.environment.surfaceWeather),/invalid terrain material ID/));
 test('reject invalid surface coefficients',()=>{const policy=clone(profile.environment.surfaceWeather);policy.roadSnowFactor=NaN;assert.throws(()=>terrainWeatherFrame('ROAD',{weather:'snow',season:'winter'},policy),/invalid surface weather coefficients/);});
+
+test('environment advance leaves state unchanged when calendar exceeds safe range',()=>{const env=createDev2Environment(source,profile.environment,{day:Number.MAX_SAFE_INTEGER-1,hour:23.99});const before=env.getState();assert.throws(()=>env.advance(60),/calendar overflow/);assert.deepEqual(env.getState(),before);});

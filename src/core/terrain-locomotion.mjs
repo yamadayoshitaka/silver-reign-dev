@@ -47,7 +47,9 @@ export function spawnTerrainActor(collider,spawn,policy){
 export function stepTerrainActor(collider,state,input,seconds,policy) {
   const p=validateLocomotionPolicy(policy);
   if(!state||!input||typeof state.grounded!=='boolean'||![state.x,state.z,state.footY,state.velocityY,state.yaw,input.x,input.y,seconds].every(finite)||seconds<0||seconds>p.maxFrameSeconds)throw Error("Invalid physics frame");
-  const length=Math.max(1,Math.hypot(input.x,input.y)), vx=input.x/length*p.speed, vz=input.y/length*p.speed;
+  const magnitude=Math.hypot(input.x,input.y);
+  const length=Math.max(1,magnitude), vx=input.x/length*p.speed, vz=input.y/length*p.speed;
+  if(![magnitude,vx,vz].every(finite))throw Error("Invalid physics input magnitude");
   const steps=Math.max(1,Math.ceil(Math.max(Math.hypot(vx,vz)*seconds,Math.abs(state.velocityY)*seconds+p.gravity*seconds*seconds)/p.maxSubstep));
   if(!Number.isSafeInteger(steps)||steps>10000)throw Error('Physics substep budget exceeded');
   const dt=seconds/steps, next={...state};next.moving=false;

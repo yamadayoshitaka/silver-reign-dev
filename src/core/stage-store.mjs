@@ -46,7 +46,7 @@ export async function loadSceneFromSavedStage(path,masters){
  */
 export async function prefetchSavedStageRegion(path,masters,{x,z,radius=1,expectedRevision}={}){
  if(![x,z,radius].every(Number.isFinite)||radius<=0||radius>10000)throw Error('Invalid prefetch focus');
- const saved=await loadSavedStage(path);
+ const saved=await withFileLock(resolve(path),()=>loadSavedStage(path));
  if(!saved||!Number.isSafeInteger(saved.revision)||saved.revision<1)throw Error('Saved stage revision required for prefetch');
  if(expectedRevision!==undefined&&(!Number.isSafeInteger(expectedRevision)||saved.revision!==expectedRevision))throw Error('Stale prefetch revision');
  const scene=derive3D(saved,masters);
@@ -67,7 +67,7 @@ export async function validatePrefetchedStageMovement(path,ticket,{targetX,targe
  if(!Number.isFinite(targetX)||!Number.isFinite(targetZ))throw Error('Invalid movement destination');
  if(!ticket.focus||![ticket.focus.x,ticket.focus.z,ticket.focus.radius].every(Number.isFinite)||ticket.focus.radius<=0||ticket.focus.radius>10000)throw Error('Invalid prefetch ticket focus');
  if(Math.abs(targetX-ticket.focus.x)>ticket.focus.radius||Math.abs(targetZ-ticket.focus.z)>ticket.focus.radius)throw Error('Movement outside prefetched region');
- const saved=await loadSavedStage(path);
+ const saved=await withFileLock(resolve(path),()=>loadSavedStage(path));
  if(!saved||saved.stageId!==ticket.stageId||saved.revision!==ticket.sourceRevision)throw Error('Stale movement prefetch');
  const match=Array.isArray(ticket.cells)&&ticket.cells.some(c=>c.x===targetX&&c.z===targetZ&&typeof c.baseId==='string'&&saved.cells?.some(v=>v.x===c.x&&v.z===c.z&&v.baseId===c.baseId));
  if(!match)throw Error('Movement target not covered by saved terrain prefetch');
