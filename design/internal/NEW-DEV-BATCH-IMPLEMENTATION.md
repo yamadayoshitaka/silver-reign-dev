@@ -221,3 +221,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### Shared draft ordered-batch revision integrity
 - The shared-draft CLI translator tracks created, updated and deleted records within the same batch. Subsequent operations must match the version produced by earlier steps; stale second updates abort before any disk write. Browser-only `id` is stripped from the canonical inventory record. Regression covers valid and stale two-update batches.
+
+### Shared persistence request boundary
+- Both raw CLI operation batches and browser-exported shared drafts reject more than 1000 operations. Unknown request formats and unexpected shared operation fields are rejected before any persistent write. Regression tests verify unchanged inventory after rejection. Authenticated remote commits remain pending.

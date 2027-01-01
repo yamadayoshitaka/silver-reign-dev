@@ -72,3 +72,18 @@ test('sequential shared draft updates enforce versions across the same batch',as
   assert.throws(run);assert.equal(await readFile(registry,'utf8'),initial);
  }finally{await rm(dir,{recursive:true,force:true})}
 });
+
+test('persistent mutation entrypoint rejects unknown envelope and oversized batches',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'request-guard-'));
+ const registry=join(dir,'inventory.json'),request=join(dir,'request.json');
+ const initial=JSON.stringify({schemaVersion:1,records:[]});
+ const env={...process.env,NODE_ENV:'test',INVENTORY_TEST_FILE:registry,INVENTORY_MUTATION_DRY_RUN:'0'};
+ const run=()=>execFileSync(process.execPath,[script,request],{env,encoding:'utf8',stdio:'pipe'});
+ try{
+  await writeFile(registry,initial);
+  await writeFile(request,JSON.stringify({format:'unknown',operations:[{operation:'create',record:rec('A')}]}));assert.throws(run);
+  await writeFile(request,JSON.stringify({operations:Array.from({length:1001},()=>({operation:'delete',record:'A'}))}));assert.throws(run);
+  await writeFile(request,JSON.stringify({format:'silver-reign-shared-operations',schemaVersion:1,source:'browser-local-draft',applied:false,operations:[{type:'create',record:{...rec('A'),id:'A'},unexpected:true}]}));assert.throws(run);
+  assert.equal(await readFile(registry,'utf8'),initial);
+ }finally{await rm(dir,{recursive:true,force:true})}
+});
