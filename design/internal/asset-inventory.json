@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "e50394e1185e98ca84e3cd86c89bb41afd272c6b",
-      "contentLength": 223063,
+      "blobSha": "2515b518df3df49442d731883aef6825f37256cd",
+      "contentLength": 224742,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3370,6 +3370,24 @@
       "references": [],
       "blobSha": "a6a8738ce417db5aaf4891c5c3a4e7043ffe1501",
       "contentLength": 1428,
+      "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "scripts/plan-newdev-batches.mjs",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "6a8e98ebc6c49be1778db0391137544360b17dfa",
+      "contentLength": 2345,
+      "verifiedBy": "exact Git blob SHA"
+    },
+    {
+      "path": "tests/plan-newdev-batches.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [],
+      "blobSha": "0df156de894f7a77e41ede9a3cf84270b882b37f",
+      "contentLength": 1482,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -18389,7 +18407,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 28,
+      "version": 29,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18590,11 +18608,18 @@
           "previousBlobSha": "e50394e1185e98ca84e3cd86c89bb41afd272c6b",
           "blobSha": "e50394e1185e98ca84e3cd86c89bb41afd272c6b",
           "note": "Accept step CI and implement comparable device performance measurement contract"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "e50394e1185e98ca84e3cd86c89bb41afd272c6b",
+          "blobSha": "2515b518df3df49442d731883aef6825f37256cd",
+          "note": "Replanned remaining tasks into 12-way CI-efficient dependency-safe batches"
         }
       ],
-      "blobSha": "e50394e1185e98ca84e3cd86c89bb41afd272c6b",
+      "blobSha": "2515b518df3df49442d731883aef6825f37256cd",
       "contentMetadata": {
-        "contentLength": 223063
+        "contentLength": 224742
       }
     },
     {
@@ -19418,6 +19443,56 @@
       "blobSha": "a6a8738ce417db5aaf4891c5c3a4e7043ffe1501",
       "contentMetadata": {
         "contentLength": 1428
+      }
+    },
+    {
+      "assetId": "FILE-322",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "scripts/plan-newdev-batches.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "6a8e98ebc6c49be1778db0391137544360b17dfa",
+          "note": "Replanned remaining tasks into 12-way CI-efficient dependency-safe batches"
+        }
+      ],
+      "blobSha": "6a8e98ebc6c49be1778db0391137544360b17dfa",
+      "contentMetadata": {
+        "contentLength": 2345
+      }
+    },
+    {
+      "assetId": "FILE-323",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/plan-newdev-batches.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "0df156de894f7a77e41ede9a3cf84270b882b37f",
+          "note": "Replanned remaining tasks into 12-way CI-efficient dependency-safe batches"
+        }
+      ],
+      "blobSha": "0df156de894f7a77e41ede9a3cf84270b882b37f",
+      "contentMetadata": {
+        "contentLength": 1482
       }
     }
   ]
