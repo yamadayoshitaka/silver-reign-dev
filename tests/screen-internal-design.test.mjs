@@ -89,3 +89,19 @@ test('external function IDs are unique, declared, and never equal to retired pla
  assert.equal(internal.verification.functionCatalogCrosswalk.totalInternalFunctions,77);
  assert.equal(internal.verification.functionCatalogCrosswalk.retiredCount,19);
 });
+
+test('retired placeholders are referenced only in historical audit or tombstone records',()=>{
+ const retired=new Set(internal.retiredFunctionIds.items.map(x=>x.id));
+ const historicalKeys=new Set(['retiredFunctionIds','historicalUnmapped','issues']);
+ const walk=(value,path=[],historical=false)=>{
+  if(Array.isArray(value)){value.forEach((item,i)=>walk(item,[...path,String(i)],historical));return;}
+  if(value&&typeof value==='object'){
+   for(const [key,item] of Object.entries(value))walk(item,[...path,key],historical||historicalKeys.has(key));
+   return;
+  }
+  if(typeof value==='string'&&!historical){
+   for(const id of retired) assert.ok(!value.includes(id),path.join('.')+' references '+id);
+  }
+ };
+ walk(internal);
+});
