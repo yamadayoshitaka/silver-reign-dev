@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "screenId": "EX-04-AUDIO-LIST",
+  "approval": "approved",
+  "approvedOn": "2027-01-01",
+  "implementationStatus": "not-implemented",
+  "visual": {
+    "theme": "dark navy silver gold",
+    "left": "audio master hierarchy by BGM, sound effects, ambient audio",
+    "right": "selected audio preview with waveform, playback controls and target binding",
+    "actions": [
+      "register",
+      "preview",
+      "bind",
+      "delete"
+    ]
+  },
+  "binding": {
+    "bgmTargets": [
+      "continent",
+      "stage",
+      "context",
+      "day-night"
+    ],
+    "sfxTargets": [
+      "action",
+      "material-event"
+    ],
+    "ambientTargets": [
+      "environment",
+      "weather",
+      "building-room"
+    ],
+    "masterDriven": true,
+    "stableIds": true,
+    "eventProgramIds": true,
+    "deleteReferenceGuard": true
+  },
+  "note": "Audio waveform and playback in review mock are illustrative; actual audio not connected."
+}
