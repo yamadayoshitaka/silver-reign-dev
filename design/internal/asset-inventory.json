@@ -3140,8 +3140,8 @@
         "src/core/terrain-locomotion.mjs",
         "data/migration/dev2-erindor/source-manifest.json"
       ],
-      "blobSha": "3f948e4956af87d97d0ef3c61b2ea71c36c60c04",
-      "contentLength": 15495,
+      "blobSha": "6cd91d88c3672d1d6a0e7399d31f723aab875665",
+      "contentLength": 16641,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -19051,9 +19051,9 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "3f948e4956af87d97d0ef3c61b2ea71c36c60c04",
+      "blobSha": "6cd91d88c3672d1d6a0e7399d31f723aab875665",
       "contentMetadata": {
-        "contentLength": 15495
+        "contentLength": 16641
       }
     },
     {
