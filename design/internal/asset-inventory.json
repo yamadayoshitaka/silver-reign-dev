@@ -3015,8 +3015,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "fd6a2ba789ab0c4632258f2225a7405c8ecf1d92",
-      "contentLength": 5346,
+      "blobSha": "2e702af4ac7001bca251b949820878933c09b666",
+      "contentLength": 5357,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3116,8 +3116,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "07d58b82bacf75dc26f10f17e4445512b791d854",
-      "contentLength": 13793,
+      "blobSha": "66041d7e158b8c3ad3e24a3ac5311277dc0719fd",
+      "contentLength": 14144,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3359,8 +3359,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "105a62c0db80692ac772eaa90f9df76e849b8b8d",
-      "contentLength": 1609,
+      "blobSha": "bf2e8465009fda76e68d8383646589f0679d7767",
+      "contentLength": 1656,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3368,8 +3368,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "e8f85a50a3872548822def85192a5ed6921218ae",
-      "contentLength": 1708,
+      "blobSha": "4037f35840486d54550553f24073c57248c9ee06",
+      "contentLength": 1998,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -17709,9 +17709,9 @@
           "note": "Day/night source-pinned BGM resolution and no duplicate playback"
         }
       ],
-      "blobSha": "fd6a2ba789ab0c4632258f2225a7405c8ecf1d92",
+      "blobSha": "2e702af4ac7001bca251b949820878933c09b666",
       "contentMetadata": {
-        "contentLength": 5346
+        "contentLength": 5357
       }
     },
     {
@@ -18251,9 +18251,9 @@
           "note": "Accepted terrain/BGM and batched integrated fall and audio gesture regression"
         }
       ],
-      "blobSha": "07d58b82bacf75dc26f10f17e4445512b791d854",
+      "blobSha": "66041d7e158b8c3ad3e24a3ac5311277dc0719fd",
       "contentMetadata": {
-        "contentLength": 13793
+        "contentLength": 14144
       }
     },
     {
@@ -19627,9 +19627,9 @@
           "note": "Accept step CI and implement comparable device performance measurement contract"
         }
       ],
-      "blobSha": "105a62c0db80692ac772eaa90f9df76e849b8b8d",
+      "blobSha": "bf2e8465009fda76e68d8383646589f0679d7767",
       "contentMetadata": {
-        "contentLength": 1609
+        "contentLength": 1656
       }
     },
     {
@@ -19652,9 +19652,9 @@
           "note": "Accept step CI and implement comparable device performance measurement contract"
         }
       ],
-      "blobSha": "e8f85a50a3872548822def85192a5ed6921218ae",
+      "blobSha": "4037f35840486d54550553f24073c57248c9ee06",
       "contentMetadata": {
-        "contentLength": 1708
+        "contentLength": 1998
       }
     },
     {
