@@ -123,3 +123,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-09 completed (verified)
 - Commit `fd2caed34153cd1b9a1cd08d32c9981fb40ead0a`: core CI `53122678950` and Android CI `53122678930` both succeeded. Includes rollback after a later batch operation fails, bounded cooperative lock retries and exhaustion protection. No forced stale-lock deletion. Infrastructure 4/10.
+
+### Atomic multi-file Git commit policy (INF-05)
+- Every implementation or design update and its corresponding `asset-inventory.json` hash/byte metadata must be published together in one Git tree/commit. Build blobs first, update both inventory views with exact blob SHA, create a tree based on the current branch tree, create one commit, then advance `dev-walk3d` with a non-force ref update. This prevents intermediate CI runs with stale inventory metadata. Legacy branches, DEV2, mannequin, and production remain untouched.

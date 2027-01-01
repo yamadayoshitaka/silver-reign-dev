@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "729de94036f50041f7b47a7aad50e065c914b793",
-      "contentLength": 22343,
+      "blobSha": "5b53362e8ef53424feb6bbbe808ac0a202184128",
+      "contentLength": 22871,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -15860,7 +15860,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 28,
+      "version": 29,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16061,11 +16061,18 @@
           "previousBlobSha": "2b85d810728f614dc6886767bc86c27533a73b1a",
           "blobSha": "729de94036f50041f7b47a7aad50e065c914b793",
           "note": "INF-09 verified completion"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "729de94036f50041f7b47a7aad50e065c914b793",
+          "blobSha": "5b53362e8ef53424feb6bbbe808ac0a202184128",
+          "note": "Atomic Git tree publishing policy"
         }
       ],
-      "blobSha": "729de94036f50041f7b47a7aad50e065c914b793",
+      "blobSha": "5b53362e8ef53424feb6bbbe808ac0a202184128",
       "contentMetadata": {
-        "contentLength": 22343
+        "contentLength": 22871
       }
     },
     {
