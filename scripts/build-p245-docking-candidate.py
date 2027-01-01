@@ -165,7 +165,7 @@ def build(out):
     body['nodes'][oldhead].pop('weights',None)
     cut=None
     triangles=0
-    hidden=[];hidden_indices=set()
+    hidden=[];hidden_indices={oldhead}
     for i,n in enumerate(body['nodes']):
         if n.get('mesh') is not None and n.get('name','').startswith(profile['oldFacePrefix']) and i!=oldhead:
             hidden.append(n.get('name'));hidden_indices.add(i);n.pop('mesh');n.pop('skin',None);n.pop('weights',None)
