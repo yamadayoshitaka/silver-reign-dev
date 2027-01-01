@@ -5,14 +5,14 @@
   "verifiedFiles": [
     {
       "path": "design/internal/work-items.json",
-      "blobSha": "2e77287e91c32cb011904c790b00edfd68a8e364",
+      "blobSha": "5932bf2c4ae227c091379b5f720871288346e546",
       "exists": true,
       "kind": "json",
       "references": [
         "design/internal/DATA-ASSET-INVENTORY-SPEC.md"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 18133
+      "contentLength": 18679
     },
     {
       "path": "design/internal/DATA-ASSET-INVENTORY-SPEC.md",
@@ -1582,7 +1582,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/work-items.json",
       "exists": true,
-      "blobSha": "2e77287e91c32cb011904c790b00edfd68a8e364",
+      "blobSha": "5932bf2c4ae227c091379b5f720871288346e546",
       "version": 4,
       "dependencies": [
         {
@@ -1601,7 +1601,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 18133
+        "contentLength": 18679
       },
       "changeHistory": [
         {
