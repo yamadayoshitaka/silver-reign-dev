@@ -17,7 +17,7 @@
     "conclusion": "success"
   },
   "total": 10,
-  "completed": 2,
+  "completed": 3,
   "items": [
     {
       "id": "INF-01",
@@ -37,9 +37,21 @@
     {
       "id": "INF-02",
       "title": "ID and schema standardization",
-      "status": "pending",
-      "details": "",
-      "evidence": null
+      "status": "complete",
+      "details": "Canonical asset ID and repository-relative path validation enforced in shared registry validator; regression tests and full core/Android CI passed against existing inventory.",
+      "evidence": {
+        "verifiedCommit": "d93f2662e7be80a4826030e3f15d85b6fbff5520",
+        "coreRunId": 53122334718,
+        "androidRunId": 53122334724,
+        "changedFiles": [
+          "src/core/inventory-integrity.mjs",
+          "tests/inventory-integrity.test.mjs"
+        ],
+        "designPaths": [
+          "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+          "design/internal/asset-inventory.json"
+        ]
+      }
     },
     {
       "id": "INF-03",
