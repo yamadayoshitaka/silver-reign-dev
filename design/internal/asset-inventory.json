@@ -2154,8 +2154,8 @@
         "assets/migration/dev2-character-audio/commander-female_P245_ACTION_REVIEW.glb",
         "assets/migration/dev2-character-audio/dev2-inspection-body.glb"
       ],
-      "blobSha": "babc3acccaf84d9bfc9d43c25b9caaa3f90d8e50",
-      "contentLength": 11380,
+      "blobSha": "d420ece4de7d9b4e399d59424dc3babec7057cdf",
+      "contentLength": 11801,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -11639,7 +11639,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/build-p245-docking-candidate.py",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-201",
@@ -11685,14 +11685,21 @@
           "previousBlobSha": null,
           "blobSha": "babc3acccaf84d9bfc9d43c25b9caaa3f90d8e50",
           "note": "Isolated candidate generation, no admission or publication"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "babc3acccaf84d9bfc9d43c25b9caaa3f90d8e50",
+          "blobSha": "d420ece4de7d9b4e399d59424dc3babec7057cdf",
+          "note": "CI 53098908780 detected obsolete R53 face weight channels; remove only channels targeting explicitly removed old face meshes, preserve skeletal channels"
         }
       ],
-      "blobSha": "babc3acccaf84d9bfc9d43c25b9caaa3f90d8e50",
+      "blobSha": "d420ece4de7d9b4e399d59424dc3babec7057cdf",
       "contentMetadata": {
-        "contentLength": 11380
+        "contentLength": 11801
       },
       "ciRunId": null,
-      "testResult": "generation CI pending"
+      "testResult": "generation CI rerun pending"
     },
     {
       "assetId": "FILE-203",

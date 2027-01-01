@@ -157,15 +157,22 @@ def build(out):
     hbound=bounds(head,one(head,profile['sourceSkinNode']),hw)
     cut=point(m,hbound[0])[1]+profile['neckOverlapMeters']
     triangles=trim_neck(body,bb,oldhead,bw,cut)
-    hidden=[]
+    hidden=[];hidden_indices=set()
     for i,n in enumerate(body['nodes']):
         if n.get('mesh') is not None and n.get('name','').startswith(profile['oldFacePrefix']) and i!=oldhead:
-            hidden.append(n.get('name'));n.pop('mesh');n.pop('skin',None);n.pop('weights',None)
+            hidden.append(n.get('name'));hidden_indices.add(i);n.pop('mesh');n.pop('skin',None);n.pop('weights',None)
     assert len(hidden)==15,hidden
     # Existing body animation channels targeting removed face mesh weights would be invalid.
     # Retain the nodes and skeletal tracks; remove only an obsolete face-weight track, if any.
     bodyClips=[a['name'] for a in body['animations']]
-    assert not any(c['target'].get('path')=='weights' and body['nodes'][c['target']['node']].get('mesh') is None for a in body['animations'] for c in a['channels']),'obsolete face weight track requires explicit review'
+    removed_face_tracks=0
+    for a in body['animations']:
+        channels=a['channels']
+        a['channels']=[c for c in channels if not (c['target'].get('path')=='weights' and c['target'].get('node') in hidden_indices)]
+        removed_face_tracks+=len(channels)-len(a['channels'])
+        assert a['channels'],('body clip would become empty',a.get('name'))
+        assert all(c['target'].get('path')!='weights' or body['nodes'][c['target']['node']].get('mesh') is not None for c in a['channels']),'unreviewed non-mesh weight track'
+
     headClips=len(head.get('animations',[]));roots=merge_head(body,bb,head,hb)
     local_attach=mul(inverse(bw(joint)),m)
     root=len(body['nodes']);body['nodes'].append({'name':'P245_DockingCandidate_HeadAttachment','matrix':[local_attach[i][j] for j in range(4) for i in range(4)],'children':roots})
@@ -174,7 +181,7 @@ def build(out):
     assert len(body['animations'])==len(bodyClips)+headClips
     out.mkdir(parents=True,exist_ok=True);file=out/'P245_DOCKED_CANDIDATE.glb'
     sha,size=serialize(body,bb,file)
-    report={'status':'unapproved-docking-candidate','formalPlacementAllowed':False,'file':file.name,'sha256':sha,'bytes':size,'bodyClips':bodyClips,'faceClips':headClips,'retainedNeckTriangles':triangles,'headJointIndex':joint,'headJointName':body['nodes'][joint]['name'],'scale':scale,'translation':offset,'neckCutoffWorldY':cut,'hiddenOldFaceMeshes':hidden,'headAttachmentMode':'rigid bone parent, original facial morph targets','limitations':['Neck seam requires visual inspection; head retains rigid bone parenting rather than blended neck weights.','Pixel 8a performance, texture memory and locomotion visual acceptance not performed.','This artifact is not registered as a playable character and not for publication.']}
+    report={'status':'unapproved-docking-candidate','formalPlacementAllowed':False,'file':file.name,'sha256':sha,'bytes':size,'bodyClips':bodyClips,'faceClips':headClips,'removedObsoleteR53FaceWeightChannels':removed_face_tracks,'retainedNeckTriangles':triangles,'headJointIndex':joint,'headJointName':body['nodes'][joint]['name'],'scale':scale,'translation':offset,'neckCutoffWorldY':cut,'hiddenOldFaceMeshes':hidden,'headAttachmentMode':'rigid bone parent, original facial morph targets','limitations':['Neck seam requires visual inspection; head retains rigid bone parenting rather than blended neck weights.','Pixel 8a performance, texture memory and locomotion visual acceptance not performed.','This artifact is not registered as a playable character and not for publication.']}
     (out/'candidate-report.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report))
 if __name__=='__main__':
