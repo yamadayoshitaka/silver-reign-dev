@@ -2009,8 +2009,8 @@
         "mock30/presentation.json",
         "mock30/app.mjs"
       ],
-      "blobSha": "8e6d84b8256f7316aa9e18cdbb0f79ea52fcd7c2",
-      "contentLength": 5769,
+      "blobSha": "4d2fad93ff50bac4222ebbbe7035cd4302d5380f",
+      "contentLength": 6332,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -2018,8 +2018,8 @@
       "exists": true,
       "kind": "document",
       "references": [],
-      "blobSha": "9eaeb4fc8ef9f67d3c0f9a8b8d79c3c407bed273",
-      "contentLength": 1788,
+      "blobSha": "282bd196e4d4c4206252f4db6a6c788ad07444ae",
+      "contentLength": 2056,
       "verifiedBy": "local exact Git blob hash"
     },
     {
@@ -11811,7 +11811,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/mock30-browser.e2e.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-186",
@@ -11862,11 +11862,17 @@
           "date": "2027-01-01",
           "blobSha": "8e6d84b8256f7316aa9e18cdbb0f79ea52fcd7c2",
           "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "blobSha": "4d2fad93ff50bac4222ebbbe7035cd4302d5380f",
+          "note": "Verify active camera view, near foliage, real rendered frame and animation evidence"
         }
       ],
-      "blobSha": "8e6d84b8256f7316aa9e18cdbb0f79ea52fcd7c2",
+      "blobSha": "4d2fad93ff50bac4222ebbbe7035cd4302d5380f",
       "contentMetadata": {
-        "contentLength": 5769
+        "contentLength": 6332
       },
       "ciRunId": 53099194544,
       "testResult": "CI success; candidate-only"
@@ -11877,7 +11883,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/mock30-browser.yml",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -11888,11 +11894,17 @@
           "date": "2027-01-01",
           "blobSha": "9eaeb4fc8ef9f67d3c0f9a8b8d79c3c407bed273",
           "note": "Registered DEV2 test import and exact-file SHA synchronization"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "blobSha": "282bd196e4d4c4206252f4db6a6c788ad07444ae",
+          "note": "Verify active camera view, near foliage, real rendered frame and animation evidence"
         }
       ],
-      "blobSha": "9eaeb4fc8ef9f67d3c0f9a8b8d79c3c407bed273",
+      "blobSha": "282bd196e4d4c4206252f4db6a6c788ad07444ae",
       "contentMetadata": {
-        "contentLength": 1788
+        "contentLength": 2056
       },
       "ciRunId": null,
       "testResult": "local-unit-pass-browser-pending"

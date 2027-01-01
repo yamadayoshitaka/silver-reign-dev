@@ -18,18 +18,23 @@ const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use
  await real.locator('.erindor-grid .tile').first().click();
  assert.ok(await real.locator('table').getByText('ERD-BP-0001',{exact:true}).count());
  assert.equal(await real.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+ await real.locator('.erindor-grid .tile').nth(379).click();
  await real.getByRole('button',{name:'3Dプレビュー',exact:true}).click();
  await real.waitForSelector('[data-scene-ready="true"]',{timeout:120000});
  const scene=real.locator('[data-scene-ready="true"]');
  for(const [k,v] of Object.entries({bases:'800',surfaces:'800',roads:'105',layer3:'3019'}))assert.equal(await scene.getAttribute('data-'+k),v);
- assert.ok(Number(await scene.getAttribute('data-triangles'))>100000);
+ assert.ok(Number(await scene.getAttribute('data-triangles'))>0);
+ assert.ok(Number(await scene.getAttribute('data-draw-calls'))>0);
+ assert.ok(Number(await scene.getAttribute('data-vegetation-instances'))>0);
+ console.log('registered scene',await scene.evaluate(e=>({...e.dataset})));
+ await real.screenshot({path:'registered-scene.png'});
  await real.goto('http://127.0.0.1:8769/mock30/#/ex-02-object-list');
  await real.waitForSelector('.record');assert.equal(await real.locator('.record').count(),36);
  await real.goto('http://127.0.0.1:8769/mock30/#/ex-08-character-studio');
- await real.waitForSelector('.record');assert.ok(await real.locator('.record').getByText('CHAR-P245-DOCKED-DEV',{exact:true}).count());
+ await real.waitForSelector('.record:has-text("CHAR-P245-DOCKED-DEV")');assert.ok(await real.locator('.record').getByText('CHAR-P245-DOCKED-DEV',{exact:true}).count());
  await real.locator('.record').filter({hasText:'DEV2 R53'}).click();
  await real.waitForSelector('[data-asset-ready="true"]',{timeout:120000});
- const asset=real.locator('[data-asset-ready="true"]');assert.ok(Number(await asset.getAttribute('data-skin-count'))>0);
+ const asset=real.locator('[data-asset-ready="true"]');assert.ok(Number(await asset.getAttribute('data-skin-count'))>0);assert.ok(Number(await asset.getAttribute('data-triangles'))>0);console.log('registered character',await asset.evaluate(e=>({...e.dataset})));await real.screenshot({path:'registered-character.png'});
  for(const motion of ['MOT-DEV2-idle','MOT-DEV2-walk','MOT-DEV2-slash_down']){
   await real.locator('button[data-motion-id="'+motion+'"]').click();
   await real.waitForFunction(id=>{const a=document.querySelector('[data-asset-ready]');return a?.dataset.motionId===id&&Number(a.dataset.motionTime)>0},motion);

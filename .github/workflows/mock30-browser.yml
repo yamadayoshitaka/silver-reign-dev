@@ -38,6 +38,14 @@ jobs:
           trap 'kill "$server" || true' EXIT
           node --test tests/mock30-runtime.test.mjs tests/mock30-design-integration.test.mjs
           node tests/mock30-browser.e2e.mjs
+      - name: Save actual browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registered-dev2-browser-evidence
+          path: registered-*.png
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Package isolated development mock
         if: success()
         uses: actions/upload-artifact@v4
