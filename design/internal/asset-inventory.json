@@ -1461,7 +1461,7 @@
     },
     {
       "path": "src/viewer/registered-walk-character.mjs",
-      "blobSha": "5592311890475ae6151dd9e7587ad66de4331256",
+      "blobSha": "a3579373a791b998a52993e98fc1cc8d5611f85a",
       "exists": true,
       "kind": "code",
       "references": [
@@ -1469,18 +1469,18 @@
         "src/core/dev2-physics/animation-master-clip-builder.mjs"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 18370
+      "contentLength": 19127
     },
     {
       "path": "tests/registered-walk-character.test.mjs",
-      "blobSha": "ad11dcea80fc31c979f7f35047015ffd4987c2bc",
+      "blobSha": "b266b8867f25fa0a8225e6d3df6ed779d199f921",
       "exists": true,
       "kind": "code",
       "references": [
         "src/viewer/registered-walk-character.mjs"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 10944
+      "contentLength": 12062
     },
     {
       "path": ".github/workflows/walk3d-test-build.yml",
@@ -11098,7 +11098,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-walk-character.mjs",
       "exists": true,
-      "blobSha": "5592311890475ae6151dd9e7587ad66de4331256",
+      "blobSha": "a3579373a791b998a52993e98fc1cc8d5611f85a",
       "version": 5,
       "dependencies": [
         {
@@ -11140,7 +11140,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 18370
+        "contentLength": 19127
       },
       "changeHistory": [
         {
@@ -11200,7 +11200,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-walk-character.test.mjs",
       "exists": true,
-      "blobSha": "ad11dcea80fc31c979f7f35047015ffd4987c2bc",
+      "blobSha": "b266b8867f25fa0a8225e6d3df6ed779d199f921",
       "version": 2,
       "dependencies": [
         {
@@ -11222,7 +11222,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 10944
+        "contentLength": 12062
       },
       "changeHistory": [
         {
