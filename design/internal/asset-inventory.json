@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "90ce1451af5472e1561333ea1b9b446d4a3b99e2",
-      "contentLength": 19222,
+      "blobSha": "b0646b85c2ea7908bbed40249fd4ea3500a01e68",
+      "contentLength": 19634,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3217,8 +3217,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "37cf7ab056646f0acabcef033aa90379cf8a9097",
-      "contentLength": 1199,
+      "blobSha": "96b01019e76a9a63e18d7bb470c6416fbda742bd",
+      "contentLength": 1531,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -15837,7 +15837,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 20,
+      "version": 21,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -15982,11 +15982,18 @@
           "previousBlobSha": "4c4d1db671112a2b090fb74f66283bcc34478ebf",
           "blobSha": "90ce1451af5472e1561333ea1b9b446d4a3b99e2",
           "note": "INF gate ledger and audited completion; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "90ce1451af5472e1561333ea1b9b446d4a3b99e2",
+          "blobSha": "b0646b85c2ea7908bbed40249fd4ea3500a01e68",
+          "note": "Exclusive registry lock and revision check; CI pending"
         }
       ],
-      "blobSha": "90ce1451af5472e1561333ea1b9b446d4a3b99e2",
+      "blobSha": "b0646b85c2ea7908bbed40249fd4ea3500a01e68",
       "contentMetadata": {
-        "contentLength": 19222
+        "contentLength": 19634
       }
     },
     {
@@ -17318,7 +17325,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/apply-inventory-mutations.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17330,11 +17337,18 @@
           "previousBlobSha": null,
           "blobSha": "37cf7ab056646f0acabcef033aa90379cf8a9097",
           "note": "Batch persistence entry point; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "37cf7ab056646f0acabcef033aa90379cf8a9097",
+          "blobSha": "96b01019e76a9a63e18d7bb470c6416fbda742bd",
+          "note": "Exclusive registry lock and revision check; CI pending"
         }
       ],
-      "blobSha": "37cf7ab056646f0acabcef033aa90379cf8a9097",
+      "blobSha": "96b01019e76a9a63e18d7bb470c6416fbda742bd",
       "contentMetadata": {
-        "contentLength": 1199
+        "contentLength": 1531
       }
     },
     {
