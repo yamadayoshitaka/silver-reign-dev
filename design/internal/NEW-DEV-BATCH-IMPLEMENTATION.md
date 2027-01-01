@@ -120,3 +120,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-09 bounded contention retry
 - Registry CLI supports `INVENTORY_LOCK_RETRIES=0..5` (default 0), waiting 100ms, 200ms, ... on `EEXIST` only. The original inventory SHA256 is still checked after acquiring the lock, so stale snapshots are rejected rather than overwritten. Added persistent-lock exhaustion regression; combined with batch rollback tests. No automatic stale-lock deletion. CI acceptance pending.
+
+### INF-09 completed (verified)
+- Commit `fd2caed34153cd1b9a1cd08d32c9981fb40ead0a`: core CI `53122678950` and Android CI `53122678930` both succeeded. Includes rollback after a later batch operation fails, bounded cooperative lock retries and exhaustion protection. No forced stale-lock deletion. Infrastructure 4/10.
