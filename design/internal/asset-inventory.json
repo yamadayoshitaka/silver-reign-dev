@@ -2774,8 +2774,8 @@
       "references": [
         "src/core/terrain-layer1.mjs"
       ],
-      "blobSha": "2e893f431beaa78b223b4108cd752815d11169de",
-      "contentLength": 8756,
+      "blobSha": "e526d7ffdb4827b788746ce687c0369201bc8ebf",
+      "contentLength": 9021,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2923,8 +2923,8 @@
         "src/core/registered-dev2-scene-plan.mjs",
         "src/core/registered-base-colliders.mjs"
       ],
-      "blobSha": "53033e7a8faf35f423a3209991c35cb717f4c511",
-      "contentLength": 4655,
+      "blobSha": "800e73e702b3f4dda51dbefca133520fa89c630b",
+      "contentLength": 4781,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -15951,7 +15951,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-dev2-scene-plan.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -16006,11 +16006,18 @@
           "previousBlobSha": "76616347106b6c0bf9405d37acabdab455839010",
           "blobSha": "2e893f431beaa78b223b4108cd752815d11169de",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "2e893f431beaa78b223b4108cd752815d11169de",
+          "blobSha": "e526d7ffdb4827b788746ce687c0369201bc8ebf",
+          "note": "Independent E-group detail budget and saved revision collider-cache input hardening"
         }
       ],
-      "blobSha": "2e893f431beaa78b223b4108cd752815d11169de",
+      "blobSha": "e526d7ffdb4827b788746ce687c0369201bc8ebf",
       "contentMetadata": {
-        "contentLength": 8756
+        "contentLength": 9021
       }
     },
     {
@@ -16987,7 +16994,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/build-dev2-collider-cache.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-261",
@@ -17015,11 +17022,18 @@
           "previousBlobSha": null,
           "blobSha": "53033e7a8faf35f423a3209991c35cb717f4c511",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "53033e7a8faf35f423a3209991c35cb717f4c511",
+          "blobSha": "800e73e702b3f4dda51dbefca133520fa89c630b",
+          "note": "Independent E-group detail budget and saved revision collider-cache input hardening"
         }
       ],
-      "blobSha": "53033e7a8faf35f423a3209991c35cb717f4c511",
+      "blobSha": "800e73e702b3f4dda51dbefca133520fa89c630b",
       "contentMetadata": {
-        "contentLength": 4655
+        "contentLength": 4781
       }
     },
     {
