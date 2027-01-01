@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "fd9b993f18d1d650d0dfbd6de9e9bd56168dfaa0",
-      "contentLength": 222204,
+      "blobSha": "e50394e1185e98ca84e3cd86c89bb41afd272c6b",
+      "contentLength": 223063,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -18371,7 +18371,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 26,
+      "version": 27,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18558,11 +18558,18 @@
           "previousBlobSha": "69f7812f56b1c6c30e259995a6cf521156e3eeb1",
           "blobSha": "fd9b993f18d1d650d0dfbd6de9e9bd56168dfaa0",
           "note": "Accepted parallel slope/water CI; documented missing motion admission blockers"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "fd9b993f18d1d650d0dfbd6de9e9bd56168dfaa0",
+          "blobSha": "e50394e1185e98ca84e3cd86c89bb41afd272c6b",
+          "note": "Accepted policy-owned step threshold after dual CI"
         }
       ],
-      "blobSha": "fd9b993f18d1d650d0dfbd6de9e9bd56168dfaa0",
+      "blobSha": "e50394e1185e98ca84e3cd86c89bb41afd272c6b",
       "contentMetadata": {
-        "contentLength": 222204
+        "contentLength": 223063
       }
     },
     {
