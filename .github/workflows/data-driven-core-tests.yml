@@ -97,6 +97,8 @@ jobs:
         run: |
           node scripts/apply-inventory-mutations.mjs "$RUNNER_TEMP/shared-operations.json"
           node scripts/validate-internal-inventory.mjs
+          node scripts/audit-inventory-coverage.mjs
+          node --test tests/*.test.mjs prototype/data-driven/stage-core.test.mjs
       - name: Commit shared registry only to protected development scope
         run: |
           test "$(git branch --show-current)" = "dev-walk3d"

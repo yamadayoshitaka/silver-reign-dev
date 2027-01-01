@@ -176,7 +176,7 @@
     },
     {
       "path": ".github/workflows/data-driven-core-tests.yml",
-      "blobSha": "19b5dc40b58125d6518bda061a35f7058f5c71e8",
+      "blobSha": "b7725ed59e5da5f9c5467bebe45c0a3ea1aedc02",
       "exists": true,
       "kind": "document",
       "references": [
@@ -217,7 +217,7 @@
         "tests/registered-walk-character.test.mjs"
       ],
       "verifiedBy": "exact Git blob SHA",
-      "contentLength": 4973
+      "contentLength": 5106
     },
     {
       "path": "tests/registry-lifecycle.test.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "2b599ba84eb22b4f2f7908bd985fa6a2b9787428",
-      "contentLength": 34742,
+      "blobSha": "ae27b11f7f4d28af2e34bbee3e0ff53b74094548",
+      "contentLength": 35237,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -4226,8 +4226,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/data-driven-core-tests.yml",
       "exists": true,
-      "blobSha": "19b5dc40b58125d6518bda061a35f7058f5c71e8",
-      "version": 12,
+      "blobSha": "b7725ed59e5da5f9c5467bebe45c0a3ea1aedc02",
+      "version": 13,
       "dependencies": [
         {
           "targetId": "FILE-013",
@@ -4409,7 +4409,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4973
+        "contentLength": 5106
       },
       "changeHistory": [
         {
@@ -4483,6 +4483,13 @@
           "previousBlobSha": "a789611ce6dd39ad3be408d39c18ae7cd208dd4b",
           "blobSha": "19b5dc40b58125d6518bda061a35f7058f5c71e8",
           "note": "Add manual dev-only GitHub Actions shared CRUD persistence"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "19b5dc40b58125d6518bda061a35f7058f5c71e8",
+          "blobSha": "b7725ed59e5da5f9c5467bebe45c0a3ea1aedc02",
+          "note": "Enforce full validation before authenticated shared registry commit"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -16108,7 +16115,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 63,
+      "version": 64,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16554,11 +16561,18 @@
           "previousBlobSha": "e0c78f522569dc82fe13ed91ae27ddcaa76d9a46",
           "blobSha": "2b599ba84eb22b4f2f7908bd985fa6a2b9787428",
           "note": "Add manual dev-only GitHub Actions shared CRUD persistence"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "2b599ba84eb22b4f2f7908bd985fa6a2b9787428",
+          "blobSha": "ae27b11f7f4d28af2e34bbee3e0ff53b74094548",
+          "note": "Enforce full validation before authenticated shared registry commit"
         }
       ],
-      "blobSha": "2b599ba84eb22b4f2f7908bd985fa6a2b9787428",
+      "blobSha": "ae27b11f7f4d28af2e34bbee3e0ff53b74094548",
       "contentMetadata": {
-        "contentLength": 34742
+        "contentLength": 35237
       }
     },
     {
