@@ -45,7 +45,7 @@ export function createDev2Environment(master,profile,overrides={}){
  return {getState:()=>frame(),set,advance};
 }
 export function terrainWeatherFrame(id,frame,policy){
- const water=/WATER|RIVER|OCEAN|SEA|LAVA|川|海|水/i.test(id),road=/ROAD|GRAVEL|PAVEMENT|STONE|道|砂利|石畳/i.test(id),snow=/SNOW|ICE|雪/i.test(id);
+ const water=/WATER|RIVER|OCEAN|SEA|川|海|水/i.test(id),road=/ROAD|GRAVEL|PAVEMENT|STONE|道|砂利|石畳/i.test(id),snow=/SNOW|ICE|雪/i.test(id);
  const coverage=frame.weather==='snow'?policy.snowWeatherCoverage:frame.season==='winter'?policy.winterCoverage:0,wet=['rain','storm'].includes(frame.weather);
  return {water,snow,coverage:water?0:snow?1:road?coverage*policy.roadSnowFactor:coverage,wetness:water||!wet?0:road?policy.roadWetnessFactor:policy.otherWetnessFactor};
 }
