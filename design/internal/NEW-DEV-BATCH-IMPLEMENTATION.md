@@ -160,3 +160,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 
 ### INF-05 synchronization hardening
 - Inventory sync supports non-writing `--check`, exclusive lock, stale snapshot rejection, atomic rename and temporary file cleanup. End-to-end CI acceptance remains pending.
+
+### INF-05 read-only rejection regression (2027-01-01)
+- Added negative acceptance checks for nonexistent files and repository path traversal in `--check` mode. These checks must not modify the asset inventory.

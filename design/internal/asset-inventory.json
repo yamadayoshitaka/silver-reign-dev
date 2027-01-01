@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "931b082bb90a165d65b480df185cabe6c2f53dc7",
-      "contentLength": 26329,
+      "blobSha": "8b985ee5319fbe258160fd39169e57ed1cc337b6",
+      "contentLength": 26541,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -3253,8 +3253,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "ae58be3d0ffac1b1085df0b44ef9505934a05196",
-      "contentLength": 600,
+      "blobSha": "1f3a99b28e5fd227db17c9a8d1493d11cb366762",
+      "contentLength": 1099,
       "verifiedBy": "exact Git blob SHA"
     }
   ],
@@ -15941,7 +15941,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 40,
+      "version": 41,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16226,11 +16226,18 @@
           "previousBlobSha": "0ea5d498a8db0327ece2889746fbc7d13cca4187",
           "blobSha": "931b082bb90a165d65b480df185cabe6c2f53dc7",
           "note": "INF-05 synchronization hardening CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "931b082bb90a165d65b480df185cabe6c2f53dc7",
+          "blobSha": "8b985ee5319fbe258160fd39169e57ed1cc337b6",
+          "note": "INF-05 check-mode rejection tests"
         }
       ],
-      "blobSha": "931b082bb90a165d65b480df185cabe6c2f53dc7",
+      "blobSha": "8b985ee5319fbe258160fd39169e57ed1cc337b6",
       "contentMetadata": {
-        "contentLength": 26329
+        "contentLength": 26541
       }
     },
     {
@@ -17774,7 +17781,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/inventory-sync.test.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17786,11 +17793,18 @@
           "previousBlobSha": null,
           "blobSha": "ae58be3d0ffac1b1085df0b44ef9505934a05196",
           "note": "INF-05 synchronization hardening CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "ae58be3d0ffac1b1085df0b44ef9505934a05196",
+          "blobSha": "1f3a99b28e5fd227db17c9a8d1493d11cb366762",
+          "note": "INF-05 check-mode rejection tests"
         }
       ],
-      "blobSha": "ae58be3d0ffac1b1085df0b44ef9505934a05196",
+      "blobSha": "1f3a99b28e5fd227db17c9a8d1493d11cb366762",
       "contentMetadata": {
-        "contentLength": 600
+        "contentLength": 1099
       }
     }
   ]
