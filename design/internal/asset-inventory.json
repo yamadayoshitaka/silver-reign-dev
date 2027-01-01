@@ -273,25 +273,25 @@
     },
     {
       "path": "src/core/stage-store.mjs",
-      "blobSha": "d572f1141627b7175945215c41ad931a6ec24388",
+      "blobSha": "651d3349a073586f24bacb227ee68d9134880c3c",
       "exists": true,
       "kind": "code",
       "references": [
         "prototype/data-driven/stage-core.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1928
+      "contentLength": 2916
     },
     {
       "path": "tests/stage-store.test.mjs",
-      "blobSha": "f6111f029cee71eb78fa03a54ce06e565fa7a6b2",
+      "blobSha": "704a65b227bf4145124bac93bd5965aff6ef8f73",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/stage-store.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 3481
+      "contentLength": 4596
     },
     {
       "path": "src/core/scene-render-plan.mjs",
@@ -3188,8 +3188,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "80632f6730b95a334b0340e940919ed04a0157a2",
-      "contentLength": 230698,
+      "blobSha": "b0f66bfe4ae4a5008c7a2a85db72bc21b919d1ed",
+      "contentLength": 232351,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -4834,8 +4834,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/stage-store.mjs",
       "exists": true,
-      "blobSha": "d572f1141627b7175945215c41ad931a6ec24388",
-      "version": 2,
+      "blobSha": "651d3349a073586f24bacb227ee68d9134880c3c",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-003",
@@ -4866,7 +4866,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1928
+        "contentLength": 2916
       },
       "changeHistory": [
         {
@@ -4875,6 +4875,13 @@
           "previousBlobSha": "23dc386c161b76d9287f565e329fc97fc7916e69",
           "blobSha": "d572f1141627b7175945215c41ad931a6ec24388",
           "note": "Saved stage derivation job dependency chain and regression tests"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "d572f1141627b7175945215c41ad931a6ec24388",
+          "blobSha": "651d3349a073586f24bacb227ee68d9134880c3c",
+          "note": "Accept dual CI audio and physics; add saved-revision adjacent region prefetch"
         }
       ],
       "ciEvidence": {
@@ -4891,8 +4898,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/stage-store.test.mjs",
       "exists": true,
-      "blobSha": "f6111f029cee71eb78fa03a54ce06e565fa7a6b2",
-      "version": 2,
+      "blobSha": "704a65b227bf4145124bac93bd5965aff6ef8f73",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-024",
@@ -4913,7 +4920,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3481
+        "contentLength": 4596
       },
       "changeHistory": [
         {
@@ -4922,6 +4929,13 @@
           "previousBlobSha": "d8f896ae3e6b20af88ffb82769875a2955044bf5",
           "blobSha": "f6111f029cee71eb78fa03a54ce06e565fa7a6b2",
           "note": "Saved stage derivation job dependency chain and regression tests"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "f6111f029cee71eb78fa03a54ce06e565fa7a6b2",
+          "blobSha": "704a65b227bf4145124bac93bd5965aff6ef8f73",
+          "note": "Accept dual CI audio and physics; add saved-revision adjacent region prefetch"
         }
       ],
       "ciEvidence": {
@@ -18498,7 +18512,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 35,
+      "version": 36,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -18748,11 +18762,18 @@
           "previousBlobSha": "80632f6730b95a334b0340e940919ed04a0157a2",
           "blobSha": "80632f6730b95a334b0340e940919ed04a0157a2",
           "note": "Accepted terrain/BGM and batched integrated fall and audio gesture regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "80632f6730b95a334b0340e940919ed04a0157a2",
+          "blobSha": "b0f66bfe4ae4a5008c7a2a85db72bc21b919d1ed",
+          "note": "Accept dual CI audio and physics; add saved-revision adjacent region prefetch"
         }
       ],
-      "blobSha": "80632f6730b95a334b0340e940919ed04a0157a2",
+      "blobSha": "b0f66bfe4ae4a5008c7a2a85db72bc21b919d1ed",
       "contentMetadata": {
-        "contentLength": 230698
+        "contentLength": 232351
       }
     },
     {
