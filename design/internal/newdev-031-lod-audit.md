@@ -18,3 +18,9 @@ Scope: `dev-walk3d` only. No production release. Source DEV2 is read-only.
 4. Record successful Core and Android CI run IDs for the integrated commit, and synchronize the design ledger and asset inventory.
 
 Status: **in progress / not accepted**. This document is an audit trail, not evidence of a passing CI run.
+
+## Runtime cross-check (2027-01-02)
+
+- `src/viewer/registered-dev2-three.mjs` uses `prepareRailLodBatch` and `updateRailLods`; the latter is called on mount and every frame. Missing or inconsistent registered level sets cause an exception.
+- `tests/registered-dev2-scene.test.mjs` asserts dependency protection of all three registered LOD asset IDs, rejects a missing LOD and rejects a swapped near/mid asset.
+- This cross-check confirms code wiring only; it does not claim that transformed GLB bounds or browser/device frame rate have passed. Original audit acceptance prerequisites remain mandatory.
