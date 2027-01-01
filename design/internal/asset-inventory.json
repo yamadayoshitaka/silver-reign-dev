@@ -2983,8 +2983,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "e39097e458f32b5ad60747452a61fb19a40dab47",
-      "contentLength": 3173,
+      "blobSha": "5ff67c65ca5a6b098e61c1e33f86318da6aaa188",
+      "contentLength": 3330,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3140,8 +3140,8 @@
         "src/core/terrain-locomotion.mjs",
         "data/migration/dev2-erindor/source-manifest.json"
       ],
-      "blobSha": "8f49c807c9a78889544d90faa5291426d241692b",
-      "contentLength": 25484,
+      "blobSha": "104eb0a1b555e54236d2c2bf6edf615d587a23db",
+      "contentLength": 25857,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18040,7 +18040,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-physics/terrain-capsule-physics.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [
         {
@@ -18070,11 +18070,18 @@
           "previousBlobSha": "9c05bc2c25799ad758ac1f24f755eac4c9771078",
           "blobSha": "e39097e458f32b5ad60747452a61fb19a40dab47",
           "note": "Independent terrain sweep and swimming/dive geometry parameter hardening"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "e39097e458f32b5ad60747452a61fb19a40dab47",
+          "blobSha": "5ff67c65ca5a6b098e61c1e33f86318da6aaa188",
+          "note": "Preserve ground fall state on paused frames with regression test"
         }
       ],
-      "blobSha": "e39097e458f32b5ad60747452a61fb19a40dab47",
+      "blobSha": "5ff67c65ca5a6b098e61c1e33f86318da6aaa188",
       "contentMetadata": {
-        "contentLength": 3173
+        "contentLength": 3330
       }
     },
     {
@@ -18926,7 +18933,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 20,
+      "version": 21,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -19112,11 +19119,18 @@
           "previousBlobSha": "c6b01fcc238366484ff13af67ef888d1075f7bec",
           "blobSha": "8f49c807c9a78889544d90faa5291426d241692b",
           "note": "Prevent swimmer from launching above waterline; regression coverage"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "8f49c807c9a78889544d90faa5291426d241692b",
+          "blobSha": "104eb0a1b555e54236d2c2bf6edf615d587a23db",
+          "note": "Preserve ground fall state on paused frames with regression test"
         }
       ],
-      "blobSha": "8f49c807c9a78889544d90faa5291426d241692b",
+      "blobSha": "104eb0a1b555e54236d2c2bf6edf615d587a23db",
       "contentMetadata": {
-        "contentLength": 25484
+        "contentLength": 25857
       }
     },
     {
