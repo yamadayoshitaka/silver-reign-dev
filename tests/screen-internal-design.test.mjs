@@ -114,3 +114,27 @@ test('per-screen active function counts and unbound references are reconciled',(
   for(const id of screen.functionBindingPolicy.unboundFunctionIds) assert.ok(ids.has(id),id);
  }
 });
+
+test('87 operation-semantic function IDs are unique and 77 internal aliases resolve',()=>{
+ const byId=new Map();
+ const semanticIds=new Set();
+ for(const item of catalog.items)for(const c of item.functionContracts){
+  assert.ok(c.semanticFunctionId.startsWith(item.screenId+'-FUNC-'));
+  assert.ok(c.operation);
+  assert.ok(!semanticIds.has(c.semanticFunctionId),c.semanticFunctionId);
+  semanticIds.add(c.semanticFunctionId);
+  byId.set(c.functionId,c);
+ }
+ assert.equal(semanticIds.size,87);
+ let count=0;
+ for(const screen of internal.screens)for(const fn of screen.functions){
+  const c=byId.get(fn.catalogFunctionId);
+  assert.ok(c,fn.catalogFunctionId);
+  assert.equal(fn.semanticFunctionId,c.semanticFunctionId);
+  assert.equal(fn.semanticOperation,c.operation);
+  assert.equal(fn.legacyInternalFunctionId,fn.externalFunctionId);
+  assert.equal(fn.programId,null);
+  count++;
+ }
+ assert.equal(count,77);
+});
