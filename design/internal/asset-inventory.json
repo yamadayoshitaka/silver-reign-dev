@@ -525,7 +525,7 @@
     },
     {
       "path": "src/ui/browser-registry-store.mjs",
-      "blobSha": "440f609007925afb490ba2c5155d6d0de5f49e81",
+      "blobSha": "9690e437295f4f8e7f35d33680f8f7a9474314ac",
       "exists": true,
       "kind": "code",
       "references": [
@@ -533,7 +533,7 @@
         "src/ui/registry-transfer.mjs"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 4059
+      "contentLength": 4367
     },
     {
       "path": "prototype/data-driven/registry.html",
@@ -549,7 +549,7 @@
     },
     {
       "path": "tests/browser-registry-store.test.mjs",
-      "blobSha": "a6c6cdcac476f92de9fdc3158e16f700ae12fddf",
+      "blobSha": "4af4731ff4802bc780aec4b883194a8c956451b1",
       "exists": true,
       "kind": "code",
       "references": [
@@ -557,7 +557,7 @@
         "prototype/data-driven/registry.html"
       ],
       "verifiedBy": "GitHub fetch_file",
-      "contentLength": 7747
+      "contentLength": 8656
     },
     {
       "path": "src/ui/registry-transfer.mjs",
@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "6d56b9014c0c2af7ddf705d58c0f492e1a12df57",
-      "contentLength": 36543,
+      "blobSha": "94692710c05110d64a303e9d09639a5915233894",
+      "contentLength": 36859,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -5686,8 +5686,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/ui/browser-registry-store.mjs",
       "exists": true,
-      "blobSha": "440f609007925afb490ba2c5155d6d0de5f49e81",
-      "version": 11,
+      "blobSha": "9690e437295f4f8e7f35d33680f8f7a9474314ac",
+      "version": 12,
       "dependencies": [
         {
           "targetId": "FILE-009",
@@ -5723,7 +5723,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4059
+        "contentLength": 4367
       },
       "changeHistory": [
         {
@@ -5795,6 +5795,13 @@
           "previousBlobSha": "c523d3c64a615b255a96d4f8b7c8e415f627119e",
           "blobSha": "440f609007925afb490ba2c5155d6d0de5f49e81",
           "note": "Fix JSON newline regression observed in Core CI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "440f609007925afb490ba2c5155d6d0de5f49e81",
+          "blobSha": "9690e437295f4f8e7f35d33680f8f7a9474314ac",
+          "note": "Reject unsafe browser shared asset metadata"
         }
       ],
       "ciEvidence": {
@@ -5855,8 +5862,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/browser-registry-store.test.mjs",
       "exists": true,
-      "blobSha": "a6c6cdcac476f92de9fdc3158e16f700ae12fddf",
-      "version": 9,
+      "blobSha": "4af4731ff4802bc780aec4b883194a8c956451b1",
+      "version": 10,
       "dependencies": [
         {
           "targetId": "FILE-047",
@@ -5879,7 +5886,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 7747
+        "contentLength": 8656
       },
       "changeHistory": [
         {
@@ -5937,6 +5944,13 @@
           "previousBlobSha": "f6259d09c06a0dc11fdfcd85e17a7a7b12de74f5",
           "blobSha": "a6c6cdcac476f92de9fdc3158e16f700ae12fddf",
           "note": "Explicit browser shared asset metadata adapter"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "a6c6cdcac476f92de9fdc3158e16f700ae12fddf",
+          "blobSha": "4af4731ff4802bc780aec4b883194a8c956451b1",
+          "note": "Reject unsafe browser shared asset metadata"
         }
       ],
       "ciEvidence": {
@@ -16157,7 +16171,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 67,
+      "version": 68,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16631,11 +16645,18 @@
           "previousBlobSha": "d78ca1d6ad6c557869b5ec7229012341d6e5aec8",
           "blobSha": "6d56b9014c0c2af7ddf705d58c0f492e1a12df57",
           "note": "Wire explicit asset metadata into shared draft export UI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "6d56b9014c0c2af7ddf705d58c0f492e1a12df57",
+          "blobSha": "94692710c05110d64a303e9d09639a5915233894",
+          "note": "Reject unsafe browser shared asset metadata"
         }
       ],
-      "blobSha": "6d56b9014c0c2af7ddf705d58c0f492e1a12df57",
+      "blobSha": "94692710c05110d64a303e9d09639a5915233894",
       "contentMetadata": {
-        "contentLength": 36543
+        "contentLength": 36859
       }
     },
     {

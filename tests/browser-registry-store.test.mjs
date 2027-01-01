@@ -85,3 +85,14 @@ test("shared create export can attach explicit inventory metadata without modify
  assert.equal(JSON.parse(await store.exportSharedOperations()).operations[0].record.assetId,undefined);
  await assert.rejects(store.exportSharedOperations({assetMetadata:{"MAT-2":{...metadata,repository:"other/repo"}}}),/SHARED_DRAFT_ASSET_METADATA_REQUIRED/);
 });
+
+test("shared asset metadata rejects identity override, path traversal and malformed dependency IDs",async()=>{
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const store=createBrowserRegistryStore({storage,key:"metadata-guards"});
+ await store.apply({type:"create",record:{id:"MAT-3",kind:"material",references:[]}});
+ const base={path:"assets/MAT-3.json",repository:"yamadayoshitaka/silver-reign-dev",dependencies:[],dependents:[],externalDesignIds:[]};
+ for(const patch of [{id:"OVERRIDE"},{path:"../outside.json"},{path:"/absolute.json"},{dependencies:[null]},{kind:"malicious"}]){
+  await assert.rejects(store.exportSharedOperations({assetMetadata:{"MAT-3":{...base,...patch}}}),/SHARED_DRAFT_ASSET_METADATA_REQUIRED/);
+ }
+ assert.equal(JSON.parse(await store.exportSharedOperations({assetMetadata:{"MAT-3":base}})).operations[0].record.kind,"material");
+});

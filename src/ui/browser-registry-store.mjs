@@ -12,7 +12,7 @@ export function createBrowserRegistryStore({storage,key="silver-reign-registry-v
    if(op.type!=="create")return structuredClone(op);
    const id=op.record?.id,metadata=assetMetadata[id];
    if(!metadata)return structuredClone(op);
-   if(!metadata.path||metadata.repository!=="yamadayoshitaka/silver-reign-dev"||!Array.isArray(metadata.dependencies)||!Array.isArray(metadata.dependents)||!Array.isArray(metadata.externalDesignIds))throw Error("SHARED_DRAFT_ASSET_METADATA_REQUIRED: "+id);
+   if(!metadata||typeof metadata!=="object"||Array.isArray(metadata)||Object.keys(metadata).some(k=>!["path","repository","dependencies","dependents","externalDesignIds"].includes(k))||typeof metadata.path!=="string"||!metadata.path||metadata.path.startsWith("/")||metadata.path.split("/").includes("..")||metadata.repository!=="yamadayoshitaka/silver-reign-dev"||!["dependencies","dependents","externalDesignIds"].every(k=>Array.isArray(metadata[k])&&metadata[k].every(x=>typeof x==="string"&&x.length>0)))throw Error("SHARED_DRAFT_ASSET_METADATA_REQUIRED: "+id);
    return {type:"create",record:{...op.record,...metadata,id,assetId:id,exists:false,version:1,lifecycleStatus:"draft"}};
   });
   return JSON.stringify({format:"silver-reign-shared-operations",schemaVersion:1,source:"browser-local-draft",applied:false,...(confirmRemoteCommit?{confirmRemoteCommit:true}:{}),...(confirmDestructive?{confirmDestructive:true}:{}),operations},null,2)+"\n";
