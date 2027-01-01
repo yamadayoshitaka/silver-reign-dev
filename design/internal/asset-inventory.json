@@ -5,14 +5,14 @@
   "verifiedFiles": [
     {
       "path": "design/internal/work-items.json",
-      "blobSha": "4f0c971a33611e2719b9cde57be1af55a3b331f5",
+      "blobSha": "d496778a319382a789c4143724bdc7c7f4439cc4",
       "exists": true,
       "kind": "json",
       "references": [
         "design/internal/DATA-ASSET-INVENTORY-SPEC.md"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 22488
+      "contentLength": 22822
     },
     {
       "path": "design/internal/DATA-ASSET-INVENTORY-SPEC.md",
@@ -1510,21 +1510,21 @@
     },
     {
       "path": "design/internal/data-driven-architecture.json",
-      "blobSha": "29505a059192b5aab47dae552cb93e49eb86b6f4",
+      "blobSha": "289d8754b0acc9a670f4566b94cbf62a9b33beac",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "GitHub blob SHA",
-      "contentLength": 22964
+      "contentLength": 23543
     },
     {
       "path": "tests/screen-internal-design.test.mjs",
-      "blobSha": "ccd5c47e0b4f0833a42c11f519efda3ce9e14fad",
+      "blobSha": "e109ff4feda42b696235ccf242313741daa2b6cb",
       "exists": true,
       "kind": "javascript",
       "references": [],
       "verifiedBy": "GitHub blob SHA",
-      "contentLength": 9138
+      "contentLength": 10246
     },
     {
       "path": "src/core/screen-registry.mjs",
@@ -1582,8 +1582,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/work-items.json",
       "exists": true,
-      "blobSha": "4f0c971a33611e2719b9cde57be1af55a3b331f5",
-      "version": 6,
+      "blobSha": "d496778a319382a789c4143724bdc7c7f4439cc4",
+      "version": 7,
       "dependencies": [
         {
           "targetId": "FILE-002",
@@ -1601,7 +1601,7 @@
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 22488
+        "contentLength": 22822
       },
       "changeHistory": [
         {
@@ -1653,6 +1653,13 @@
           "previousBlobSha": "779476f4da39ac5e3c21d4ab4673c790067f0310",
           "blobSha": "4f0c971a33611e2719b9cde57be1af55a3b331f5",
           "note": "explicit mock review and design approval gate before implementation"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "4f0c971a33611e2719b9cde57be1af55a3b331f5",
+          "blobSha": "d496778a319382a789c4143724bdc7c7f4439cc4",
+          "note": "reconcile design counts and add architecture regression test; CI pending"
         }
       ],
       "ciRunId": null,
@@ -8269,8 +8276,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/data-driven-architecture.json",
       "exists": true,
-      "blobSha": "29505a059192b5aab47dae552cb93e49eb86b6f4",
-      "version": 3,
+      "blobSha": "289d8754b0acc9a670f4566b94cbf62a9b33beac",
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -8278,7 +8285,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 22964
+        "contentLength": 23543
       },
       "changeHistory": [
         {
@@ -8294,6 +8301,13 @@
           "previousBlobSha": "70d4bb1ed5eee7950cba72f0c8e5c05efa061eb3",
           "blobSha": "29505a059192b5aab47dae552cb93e49eb86b6f4",
           "note": "19 mapping review classification; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "29505a059192b5aab47dae552cb93e49eb86b6f4",
+          "blobSha": "289d8754b0acc9a670f4566b94cbf62a9b33beac",
+          "note": "reconcile design counts and add architecture regression test; CI pending"
         }
       ],
       "ciRunId": null,
@@ -8307,8 +8321,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/screen-internal-design.test.mjs",
       "exists": true,
-      "blobSha": "ccd5c47e0b4f0833a42c11f519efda3ce9e14fad",
-      "version": 10,
+      "blobSha": "e109ff4feda42b696235ccf242313741daa2b6cb",
+      "version": 11,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -8316,7 +8330,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 9138
+        "contentLength": 10246
       },
       "changeHistory": [
         {
@@ -8381,6 +8395,13 @@
           "previousBlobSha": "55703f5dc794ce1655b8d52d42ff69e53fb96d30",
           "blobSha": "ccd5c47e0b4f0833a42c11f519efda3ce9e14fad",
           "note": "27 navigation event mappings and test; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "ccd5c47e0b4f0833a42c11f519efda3ce9e14fad",
+          "blobSha": "e109ff4feda42b696235ccf242313741daa2b6cb",
+          "note": "reconcile design counts and add architecture regression test; CI pending"
         }
       ],
       "ciRunId": null,
