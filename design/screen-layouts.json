@@ -1526,7 +1526,7 @@
         }
       ],
       "implementationStatus": "not-implemented",
-      "approval": "pending",
+      "approval": "approved",
       "layoutId": "EX-01-MAP2D-EDIT-LAYOUT",
       "functionIds": [
         "EX-01-MAP2D-EDIT-FUNC-RENDER",
@@ -1676,8 +1676,28 @@
           "verification": "design-contract-only-physical-device-test-pending"
         }
       },
-      "layoutReviewStatus": "contract-complete-visual-approval-pending",
-      "reservedRoutePath": "/screens/ex-01-map2d-edit/"
+      "layoutReviewStatus": "user-approved",
+      "reservedRoutePath": "/screens/ex-01-map2d-edit/",
+      "approvedVisualSpec": {
+        "date": "2027-01-01",
+        "theme": "dark navy silver/gold fantasy",
+        "layout": {
+          "top": "fixed continent 2D map",
+          "middle": "scrollable selection and terrain/object editing",
+          "bottom": "always-visible fixed confirmation/status window with selected tile, pending changes and save status"
+        },
+        "confirmation": "persistent anchored confirmation/status panel; destructive operations require explicit confirm/cancel in fixed panel; do not permanently show blocking modal",
+        "flows": [
+          "select tile",
+          "change layer 1 terrain base",
+          "place/delete layer 3 object instance",
+          "save 2D master",
+          "trigger optimized 3D generation after successful save"
+        ],
+        "dataModel": "2D authoritative; tile/terrain/object IDs, layers 2 and 4 associated with tile ID",
+        "preview": "illustrative 80-tile sample only; not actual continent data",
+        "implementation": "design only"
+      }
     },
     {
       "screenId": "EX-01-MAP3D-PREVIEW",
@@ -4152,6 +4172,12 @@
           "screen-specific preview still pending"
         ],
         "approvalDate": "2027-01-01"
+      },
+      {
+        "screenId": "EX-01-MAP2D-EDIT",
+        "reviewStatus": "formally-approved",
+        "approvalDate": "2027-01-01",
+        "note": "Persistent fixed confirmation/status window"
       }
     ],
     "implementationApproval": "not-granted; register only the screen images and behavior reviewed so far",
