@@ -193,3 +193,26 @@ test('registered day-night condition reuses BGM player without restarting',async
  assert.throws(()=>catalog.bgmForConditions({stageId:'unknown',timeOfDay:'night'}),/Unknown explicit stage/);
  audio.dispose();
 });
+
+test('BGM matrix: inheritance, explicit stage, same track and night condition do not duplicate playback',async()=>{
+ const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
+ const players=[];
+ const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/',audioFactory:()=>{
+  const p={playCount:0,paused:false,play(){this.playCount++;return Promise.resolve()},pause(){this.paused=true},load(){}};players.push(p);return p;
+ }});
+ await audio.start(null,{timeOfDay:'day'});
+ assert.equal(audio.getState().current,'BGM_FIELD');
+ assert.equal(await audio.start('ERINDOR_FIELD',{timeOfDay:'night'}),false);
+ assert.equal(players.length,1);
+ assert.equal(players[0].playCount,1);
+ await audio.start('ERINDOR_COAST',{timeOfDay:'night'});
+ assert.equal(audio.getState().current,'BGM_COAST');
+ assert.equal(players.length,2);
+ assert.equal(players[0].paused,true);
+ assert.equal(await audio.start('ERINDOR_COAST',{timeOfDay:'day'}),false);
+ assert.equal(players.length,2);
+ await assert.rejects(audio.start('ERINDOR_UNKNOWN',{timeOfDay:'night'}),/Unknown explicit stage/);
+ assert.equal(audio.getState().current,'BGM_COAST');
+ audio.dispose();
+ assert.ok(players.every(x=>x.paused));
+});
