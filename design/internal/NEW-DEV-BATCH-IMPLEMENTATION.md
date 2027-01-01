@@ -167,3 +167,6 @@ The baseline remains 25/45 parent items and 110/150 quality checks, runtime SHA 
 ### INF-05 CI enforcement (2027-01-01)
 - Core validation now rejects a push if any added, copied, modified, renamed or type-changed file in the commit lacks synchronized Git blob SHA and byte length in `asset-inventory.json`.
 - `--git-changed --check --base HEAD^` is read-only and runs after full inventory validation; no automatic commit or production deployment occurs.
+
+### INF-05 CI gate correction
+- Read-only verification compares registered Git blob SHA and byte length per changed file rather than requiring an exact serialized inventory match. Full inventory integrity validation still runs separately. This avoids false failures caused by normalization or historical metadata changes.

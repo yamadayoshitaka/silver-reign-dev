@@ -2865,8 +2865,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "315e8a0f93dd0458a931157d30235f519b519566",
-      "contentLength": 26915,
+      "blobSha": "1fcbbebb32af626b000f9413ad18f803071d834e",
+      "contentLength": 27238,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -2932,8 +2932,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "99a215174a0b8e840f3c5b0328a2d0ddea14b5e5",
-      "contentLength": 5538,
+      "blobSha": "895c83a1275c38ba104bfdded1b70336f63f3b98",
+      "contentLength": 6121,
       "verifiedBy": "exact Git blob SHA"
     },
     {
@@ -15948,7 +15948,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 42,
+      "version": 43,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16247,11 +16247,18 @@
           "previousBlobSha": "8b985ee5319fbe258160fd39169e57ed1cc337b6",
           "blobSha": "315e8a0f93dd0458a931157d30235f519b519566",
           "note": "INF-05 CI changed-file inventory acceptance gate"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "315e8a0f93dd0458a931157d30235f519b519566",
+          "blobSha": "1fcbbebb32af626b000f9413ad18f803071d834e",
+          "note": "INF-05 CI false-positive correction"
         }
       ],
-      "blobSha": "315e8a0f93dd0458a931157d30235f519b519566",
+      "blobSha": "1fcbbebb32af626b000f9413ad18f803071d834e",
       "contentMetadata": {
-        "contentLength": 26915
+        "contentLength": 27238
       }
     },
     {
@@ -16480,7 +16487,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/sync-dev-inventory.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -16513,11 +16520,18 @@
           "previousBlobSha": "88e1d37c0294f67452069f0405955321f9ddd480",
           "blobSha": "99a215174a0b8e840f3c5b0328a2d0ddea14b5e5",
           "note": "INF-05 synchronization hardening CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "99a215174a0b8e840f3c5b0328a2d0ddea14b5e5",
+          "blobSha": "895c83a1275c38ba104bfdded1b70336f63f3b98",
+          "note": "INF-05 CI false-positive correction"
         }
       ],
-      "blobSha": "99a215174a0b8e840f3c5b0328a2d0ddea14b5e5",
+      "blobSha": "895c83a1275c38ba104bfdded1b70336f63f3b98",
       "contentMetadata": {
-        "contentLength": 5538
+        "contentLength": 6121
       }
     },
     {

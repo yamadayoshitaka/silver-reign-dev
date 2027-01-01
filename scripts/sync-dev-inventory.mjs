@@ -7,6 +7,7 @@ const root=resolve(import.meta.dirname,'..');
 const inventoryPath='design/internal/asset-inventory.json';
 const initialText=await readFile(resolve(root,inventoryPath),'utf8');
 const inventory=JSON.parse(initialText);
+const inventoryBefore=JSON.parse(initialText);
 const byPath=new Map(inventory.records.map(x=>[x.path,x])),verified=new Map(inventory.verifiedFiles.map(x=>[x.path,x]));
 const ids=new Set(inventory.records.map(x=>x.assetId));
 const date=new Date().toISOString().slice(0,10);
@@ -65,7 +66,13 @@ validateInventory(normalized);
 assertActiveReferenceIntegrity(normalized);
 const output=JSON.stringify(normalized,null,2)+'\n';
 if(checkOnly){
- if(initialText!==output)throw Error('Inventory synchronization required');
+ for(const p of paths){
+ const oldRecord=inventoryBefore.records.find(x=>x.path===p);
+ const newRecord=normalized.records.find(x=>x.path===p);
+ const oldVerified=inventoryBefore.verifiedFiles.find(x=>x.path===p);
+ const newVerified=normalized.verifiedFiles.find(x=>x.path===p);
+ if(!oldRecord||!oldVerified||!newRecord||!newVerified||oldRecord.blobSha!==newRecord.blobSha||oldVerified.blobSha!==newVerified.blobSha||oldRecord.contentMetadata?.contentLength!==newRecord.contentMetadata?.contentLength||oldVerified.contentLength!==newVerified.contentLength)throw Error('Inventory synchronization required: '+p);
+}
  console.log('Inventory verified:',paths.length);
 }else{
  const lock=resolve(root,inventoryPath+'.lock'),tmp=resolve(root,inventoryPath+'.sync-'+process.pid);
