@@ -145,3 +145,28 @@ test('environment rejects cloud counts and drift outside registered mobile budge
  }
  assert.equal(createDev2Environment(environment,profile.environment).getState().environmentId,environment.id);
 });
+
+test('all registered seasons preserve finite solar lunar and lighting transitions',()=>{
+ const sky=profile.environment.sky;
+ for(const season of Object.keys(environment.seasons)){
+  const runtime=createDev2Environment(environment,profile.environment,{season,hour:2,weather:'clear'});
+  const night=runtime.getState();
+  assert.equal(night.starVisible,true);
+  assert.equal(night.moonVisible,true);
+  for(const hour of [6,12,18,23]){
+   const frame=runtime.set({hour});
+   assert.equal(frame.season,season);
+   assert.ok(Number.isFinite(frame.sunIntensity)&&frame.sunIntensity>=0);
+   assert.ok(Number.isFinite(frame.ambientIntensity)&&frame.ambientIntensity>=0);
+   assert.ok(frame.sunDirection.length===3&&frame.sunDirection.every(Number.isFinite));
+   assert.ok(Number.isFinite(frame.fogNear)&&Number.isFinite(frame.fogFar)&&frame.fogNear<frame.fogFar);
+   if(hour===12){assert.equal(frame.starVisible,false);assert.equal(frame.moonVisible,false);}
+  }
+  for(const weather of Object.keys(environment.weathers)){
+   const frame=runtime.set({hour:23,weather});
+   assert.equal(frame.starVisible,weather==='clear');
+   assert.ok(Number.isFinite(frame.sunIntensity)&&Number.isFinite(frame.ambientIntensity));
+  }
+  assert.ok(sky.cloudCount>0&&sky.cloudCount<=64);
+ }
+});
