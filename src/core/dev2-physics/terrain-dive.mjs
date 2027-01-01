@@ -13,6 +13,8 @@ export function stepDive({y,velocity=0,terrainY,waterY,neckHeightM,dt,diving,swi
  if(!swimming||!alive)return {y:pos,velocity:0,submerged:pos+neckHeightM<waterY};
  // Integrate at bounded substeps. Positive buoyancy cancels gravity at the
  // equilibrium face height; damping resists motion through water.
+ // A paused frame must not mutate velocity through the integration loop.
+ if(dt===0)return {y:pos,velocity:v,submerged:pos+neckHeightM<waterY};
  const steps=Math.max(1,Math.ceil(dt*60)),h=dt/steps,g=9.81;
  for(let i=0;i<steps;i++){
   let buoyancy;
