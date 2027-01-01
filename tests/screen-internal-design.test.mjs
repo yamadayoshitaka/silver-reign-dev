@@ -23,3 +23,35 @@ test('program module paths and design inventory references are present',()=>{
  assert.ok(paths.has('design/internal/screen-master.json'));
  assert.ok(paths.has('design/internal/data-driven-architecture.json'));
 });
+
+const catalog=read('design/function-spec-catalog.json');
+test('all provisional and unresolved function mappings are fail-closed',()=>{
+ const byScreen=new Map(catalog.items.map(x=>[x.screenId,new Set(x.functionContracts.map(y=>y.functionId))]));
+ let unresolved=0;
+ for(const screen of internal.screens){
+  assert.ok(byScreen.has(screen.externalScreenId));
+  for(const fn of screen.functions){
+   const verified=fn.catalogMappingStatus==='semantic-verified';
+   if(!verified){
+    unresolved++;
+    assert.notEqual(fn.status,'executable',fn.externalFunctionId);
+    assert.equal(fn.programId,null,fn.externalFunctionId);
+   }else{
+    assert.ok(byScreen.get(screen.externalScreenId).has(fn.catalogFunctionId));
+   }
+  }
+ }
+ assert.ok(unresolved>=catalog.internalFunctionReconciliation.missingMappingCount);
+});
+test('navigation event references are internally consistent and do not imply deployment',()=>{
+ const ids=new Set(internal.screens.map(x=>x.externalScreenId));
+ for(const screen of internal.screens){
+  const seen=new Set();
+  for(const event of screen.events){
+   assert.ok(event.uiId && event.eventId && event.handlerId);
+   assert.ok(!seen.has(event.eventBindingId));
+   seen.add(event.eventBindingId);
+   if(event.nextScreenId) assert.ok(ids.has(event.nextScreenId),event.nextScreenId);
+  }
+ }
+});
