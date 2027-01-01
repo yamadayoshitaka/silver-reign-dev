@@ -3200,9 +3200,9 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "contentLength": 261997,
+      "contentLength": 263124,
       "verifiedBy": "exact local Git blob hash",
-      "blobSha": "a7c586425edcec41e76b2ef973185dcaa0abff3c"
+      "blobSha": "ab3f9fd469060030c876dd263214052907a89f10"
     },
     {
       "path": "scripts/instant-dev-ledger.mjs",
@@ -19573,9 +19573,9 @@
         }
       ],
       "contentMetadata": {
-        "contentLength": 261997
+        "contentLength": 263124
       },
-      "blobSha": "a7c586425edcec41e76b2ef973185dcaa0abff3c"
+      "blobSha": "ab3f9fd469060030c876dd263214052907a89f10"
     },
     {
       "assetId": "FILE-303",
