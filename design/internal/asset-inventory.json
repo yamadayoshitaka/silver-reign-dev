@@ -3129,8 +3129,8 @@
         "src/core/terrain-layer1.mjs",
         "design/registered-actor-runtime.json"
       ],
-      "blobSha": "a888ec54ea8c6b73d8030770a0107180d097f60b",
-      "contentLength": 8462,
+      "blobSha": "9e2d8be38de1a3554957321477480ec004cdc2ba",
+      "contentLength": 8519,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18112,7 +18112,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 8,
+      "version": 9,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -18189,11 +18189,18 @@
           "previousBlobSha": "33e7ab75cd86def817ba6eec782b2b3a77442602",
           "blobSha": "a888ec54ea8c6b73d8030770a0107180d097f60b",
           "note": "Repair step threshold regression failing core CI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "a888ec54ea8c6b73d8030770a0107180d097f60b",
+          "blobSha": "9e2d8be38de1a3554957321477480ec004cdc2ba",
+          "note": "Separate step snap threshold from slope collision after two failing CI runs"
         }
       ],
-      "blobSha": "a888ec54ea8c6b73d8030770a0107180d097f60b",
+      "blobSha": "9e2d8be38de1a3554957321477480ec004cdc2ba",
       "contentMetadata": {
-        "contentLength": 8462
+        "contentLength": 8519
       }
     },
     {
