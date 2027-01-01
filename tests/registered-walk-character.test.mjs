@@ -208,3 +208,16 @@ test("measured support samples current deformed skinned vertices in terrain worl
   assert.ok(Math.abs(result.minClearance-(-.25))<1e-9);
   assert.throws(()=>measureSkinnedGroundClearance({meshes:[mesh],vector,sampleGroundY:()=>null}),/outside saved L1/);
 });
+
+test("down/recover correction stays visual-only in authoritative L1 world coordinates",async()=>{
+ const {resolveRegisteredGroundPoseCorrection}=await import('../src/viewer/registered-walk-character.mjs');
+ const report={minClearance:-.12};
+ const result=resolveRegisteredGroundPoseCorrection({report,maxCorrectionM:.2,capsuleFootY:1.05,supportFootY:1});
+ assert.ok(Math.abs(result.correctionM-.12)<1e-10);
+ assert.equal(result.capsuleFootY,1.05);
+ assert.ok(Math.abs(result.correctedMinClearance)<1e-10);
+ assert.equal(resolveRegisteredGroundPoseCorrection({report:{minClearance:.05},maxCorrectionM:.2,capsuleFootY:1.05,supportFootY:1}).correctionM,0);
+ assert.throws(()=>resolveRegisteredGroundPoseCorrection({report,maxCorrectionM:.1,capsuleFootY:1.05,supportFootY:1}),/exceeds registered limit/);
+ assert.throws(()=>resolveRegisteredGroundPoseCorrection({report,maxCorrectionM:.2,capsuleFootY:.8,supportFootY:1}),/saved L1 world coordinates/);
+ assert.throws(()=>resolveRegisteredGroundPoseCorrection({report:{minClearance:NaN},maxCorrectionM:.2,capsuleFootY:1,supportFootY:1}),/saved L1 world coordinates/);
+});
