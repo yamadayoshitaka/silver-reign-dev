@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 45,
+  "completedChildren": 46,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -5437,8 +5437,33 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "b46972fe6d8dd02f9ccc39f5b4c3415738bbff22",
+          "ciCommit": "b46972fe6d8dd02f9ccc39f5b4c3415738bbff22",
+          "ciRunId": 53160551235,
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53160551253,
+            53160551216,
+            53160551438
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "changedFiles": [
+            "src/core/registered-dev2-scene-plan.mjs",
+            "src/viewer/registered-dev2-three.mjs",
+            "tests/dev2-world-runtime.test.mjs",
+            "tests/registered-detail-stream.test.mjs"
+          ],
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Actual saved revision ERD-REGISTERED-REVISION-001: next focus (5347.5, 2432) precomputed while active region remained unchanged; 18 registered bases, 3964 vegetation instances and 3721 measured registered colliders; stale and foreign tickets rejected. Core 301/301, required mock30 and Android workflow success. Real browser long-distance traversal/atomic swap remains separate."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
