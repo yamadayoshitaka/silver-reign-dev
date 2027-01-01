@@ -3019,8 +3019,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "2ed7573e15cba98e8e79b09816a13cead53ea242",
-      "contentLength": 7055,
+      "blobSha": "ec74778c6aab3cae88489cd0f972310e24a8634f",
+      "contentLength": 7141,
       "verifiedBy": "exact GitHub blob SHA"
     },
     {
@@ -3122,8 +3122,8 @@
       "references": [
         "src/core/registered-actor-audio.mjs"
       ],
-      "blobSha": "e0c086bd039613cc314c13c2add18f1b2c74c783",
-      "contentLength": 21020,
+      "blobSha": "9c1c062003c0dde9af3b183214ae3592c2de72a1",
+      "contentLength": 21640,
       "verifiedBy": "exact GitHub blob SHA"
     },
     {
@@ -18526,9 +18526,9 @@
           "note": "Batch: deep-water shoreline acceptance and registered audio action-ID integrity"
         }
       ],
-      "blobSha": "2ed7573e15cba98e8e79b09816a13cead53ea242",
+      "blobSha": "ec74778c6aab3cae88489cd0f972310e24a8634f",
       "contentMetadata": {
-        "contentLength": 7055
+        "contentLength": 7141
       }
     },
     {
@@ -19195,9 +19195,9 @@
           "note": "Batch: deep-water shoreline acceptance and registered audio action-ID integrity"
         }
       ],
-      "blobSha": "e0c086bd039613cc314c13c2add18f1b2c74c783",
+      "blobSha": "9c1c062003c0dde9af3b183214ae3592c2de72a1",
       "contentMetadata": {
-        "contentLength": 21020
+        "contentLength": 21640
       }
     },
     {

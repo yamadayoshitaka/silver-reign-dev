@@ -360,3 +360,5 @@ test('late failed effect after dispose does not report obsolete error',async()=>
  const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/',onError:e=>errors.push(e),audioFactory:()=>({play(){return ++calls===1?Promise.resolve():new Promise((_,reject)=>{rejectEffect=reject})},pause(){},load(){},addEventListener(){}})});
  await audio.start();const pending=audio.emit('ACT-DEV2-slash_down','start');audio.dispose();rejectEffect(Error('obsolete'));assert.equal(await pending,null);assert.equal(errors.length,0);
 });
+
+test('failed BGM audio factory preserves currently playing registered track',async()=>{const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});let calls=0;const audio=createRegisteredActorAudio({catalog,rootUrl:'https://example.invalid/',audioFactory:()=>{if(++calls===2)throw Error('audio device unavailable');return {play(){return Promise.resolve()},pause(){},load(){},addEventListener(){}}}});await audio.start();const before=audio.getState();assert.throws(()=>audio.start('ERINDOR_COAST'),/audio device unavailable/);assert.equal(audio.getState().current,before.current);audio.dispose();});
