@@ -3153,6 +3153,24 @@
       "blobSha": "1cc618ea7f729f070a10bd9eb66658cf4f088bdf",
       "contentLength": 1074,
       "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "9851fe46d99ddb2490bc3ea7dd4218ee654adc9a",
+      "contentLength": 38715188,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "data/migration/dev2-character-audio/p245-merged-build-report.json",
+      "kind": "json",
+      "exists": true,
+      "references": [],
+      "blobSha": "d3769eb47c59076d4c758dfb5051be662408de1c",
+      "contentLength": 1745,
+      "verifiedBy": "exact local Git blob hash"
     }
   ],
   "notVerified": [
@@ -16554,6 +16572,56 @@
       "blobSha": "1cc618ea7f729f070a10bd9eb66658cf4f088bdf",
       "contentMetadata": {
         "contentLength": 1074
+      }
+    },
+    {
+      "assetId": "FILE-299",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "9851fe46d99ddb2490bc3ea7dd4218ee654adc9a",
+          "note": "New DEV change; CI verification pending"
+        }
+      ],
+      "blobSha": "9851fe46d99ddb2490bc3ea7dd4218ee654adc9a",
+      "contentMetadata": {
+        "contentLength": 38715188
+      }
+    },
+    {
+      "assetId": "FILE-300",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "data/migration/dev2-character-audio/p245-merged-build-report.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-01",
+          "previousBlobSha": null,
+          "blobSha": "d3769eb47c59076d4c758dfb5051be662408de1c",
+          "note": "New DEV change; CI verification pending"
+        }
+      ],
+      "blobSha": "d3769eb47c59076d4c758dfb5051be662408de1c",
+      "contentMetadata": {
+        "contentLength": 1745
       }
     }
   ]

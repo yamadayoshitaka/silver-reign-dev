@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "characterId": "CHAR-P245-DOCKED-DEV",
+  "assetId": "ASSET-P245-DOCKED-DEV",
+  "assetPath": "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
+  "modelSha256": "6681670bb1d59cd342e0e8ab5422fee5d0dd949655a61fc6f89ad2e1a7faed22",
+  "bytes": 38715188,
+  "sourceCommit": "d17d8dafc3f34ed42c861367f8669e7939405713",
+  "runId": "53116137432",
+  "qualityStatus": "browser-verified-test-only",
+  "formalPlacementAllowed": false,
+  "seam": {
+    "status": "blender-skinned-transition-created",
+    "formalPlacementAllowed": false,
+    "seamWelded": false,
+    "seamTransitionCreated": true,
+    "sourceSha256": "0e715069825357c2a7bcea052b8105435151805e6ee79b07d0df7edf1a2fb12f",
+    "sha256": "be50cc67249cc2a4fe75419def284060fb948f21ba257bb280d687c611785d31",
+    "bytes": 61638728,
+    "headVertices": 35542,
+    "seamVertices": 960,
+    "seamFaces": 768,
+    "seamTriangles": 1536,
+    "neckGapMeters": 0.05733966827392578,
+    "rimMaxFitErrorMeters": 0.0,
+    "headExactRimContact": true,
+    "removedFlatCapTriangles": 192,
+    "matchedRimNormals": 192,
+    "collarOverlapMeters": 0.014999999999999902,
+    "headBoneNode": 731,
+    "neckBoneNode": 806,
+    "bodyClipsPreserved": 71,
+    "requires": [
+      "visual neck seam approval",
+      "animation deformation visual review",
+      "Pixel 8a device validation"
+    ]
+  },
+  "optimization": {
+    "inputBytes": 61638728,
+    "outputBytes": 38715188,
+    "beforeTriangles": 733942,
+    "afterTriangles": 334602,
+    "hairPrimitivesSimplified": 11,
+    "clips": 71,
+    "skins": 2,
+    "maxTriangles": 430000
+  },
+  "manualPending": [
+    "visual seam",
+    "visual animation deformation",
+    "rights review",
+    "physical Pixel 8a performance"
+  ]
+}
