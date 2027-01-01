@@ -37,3 +37,17 @@ export async function loadSceneFromSavedStage(path,masters){
  const saved=await loadSavedStage(path);
  return derive3D(saved,masters);
 }
+
+/**
+ * Prepare the adjacent saved-2D region before movement. No unsaved draft or
+ * unregistered object can be introduced through this path.
+ */
+export async function prefetchSavedStageRegion(path,masters,{x,z,radius=1,expectedRevision}={}){
+ if(![x,z,radius].every(Number.isFinite)||radius<=0)throw Error('Invalid prefetch focus');
+ const saved=await loadSavedStage(path);
+ if(!saved||!Number.isSafeInteger(saved.revision)||saved.revision<1)throw Error('Saved stage revision required for prefetch');
+ if(expectedRevision!==undefined&&saved.revision!==expectedRevision)throw Error('Stale prefetch revision');
+ const scene=derive3D(saved,masters);
+ const inRange=p=>Number.isFinite(p?.x)&&Number.isFinite(p?.z)&&Math.abs(p.x-x)<=radius&&Math.abs(p.z-z)<=radius;
+ return {stageId:saved.stageId,sourceRevision:saved.revision,focus:{x,z,radius},cells:scene.terrain?.filter(inRange)??[],objects:scene.objects?.filter(o=>inRange(o.transform))??[],derivationJobs:stageDerivationJobs(saved)};
+}
