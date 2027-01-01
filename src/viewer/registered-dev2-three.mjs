@@ -249,6 +249,7 @@ export function compareRegisteredRenderMetrics(before,after){
   typeof x.revisionId==='string'&&x.revisionId.length>0&&
   typeof x.cameraKey==='string'&&x.cameraKey.length>0&&
   typeof x.qualitySignature==='string'&&x.qualitySignature.length>0&&
+  ['idle','walk','attack'].includes(x.phase)&&Number.isSafeInteger(x.detailRegionSerial)&&x.detailRegionSerial>=0&&
   ['drawCalls','triangles','frameTimeMs','geometryCount','textureCount'].every(k=>Number.isFinite(x[k])&&x[k]>=0);
  if(!valid(before)||!valid(after)||before.revisionId!==after.revisionId||
   before.cameraKey!==after.cameraKey||before.qualitySignature!==after.qualitySignature||
