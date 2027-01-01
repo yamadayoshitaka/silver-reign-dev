@@ -3129,8 +3129,8 @@
         "src/core/terrain-layer1.mjs",
         "design/registered-actor-runtime.json"
       ],
-      "blobSha": "068b36f2cea43b68e5c4b5c4b24388add75163ff",
-      "contentLength": 10286,
+      "blobSha": "d51de59ca5311324361b607aa2da094fdab9295e",
+      "contentLength": 10643,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18197,7 +18197,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-actor-runtime.test.mjs",
       "exists": true,
-      "version": 14,
+      "version": 15,
       "dependencies": [
         {
           "targetId": "FILE-288",
@@ -18316,11 +18316,18 @@
           "previousBlobSha": "e958bab7c28aa05da69423c71638f5405d4e7691",
           "blobSha": "068b36f2cea43b68e5c4b5c4b24388add75163ff",
           "note": "Accepted terrain/BGM and batched integrated fall and audio gesture regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-01",
+          "previousBlobSha": "068b36f2cea43b68e5c4b5c4b24388add75163ff",
+          "blobSha": "d51de59ca5311324361b607aa2da094fdab9295e",
+          "note": "Fix false fall expectation using explicitly unsupported spawn"
         }
       ],
-      "blobSha": "068b36f2cea43b68e5c4b5c4b24388add75163ff",
+      "blobSha": "d51de59ca5311324361b607aa2da094fdab9295e",
       "contentMetadata": {
-        "contentLength": 10286
+        "contentLength": 10643
       }
     },
     {
