@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {mkdtemp,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
-import {commitStage,loadSavedStage,loadSceneFromSavedStage,stageDerivationJobs} from "../src/core/stage-store.mjs";
+import {commitStage,loadSavedStage,loadSceneFromSavedStage,stageDerivationJobs,prefetchSavedStageRegion} from "../src/core/stage-store.mjs";
 const masters={terrain:{"BASE-GRASS":{}},object:{"OBJ-TREE":{qualityStatus:"approved"}}};
 test("saved 2D revision is sole source of 3D and stale saves conflict",async()=>{
  const dir=await mkdtemp(join(tmpdir(),"sr-stage-"));
@@ -54,4 +54,20 @@ test('saved revision produces deterministic ordered derivation job dependencies'
  assert.deepEqual(first[2].dependsOn,[first[1].id]);
  assert.notEqual(first[0].id,stageDerivationJobs({stageId:'STAGE-1',revision:4})[0].id);
  assert.throws(()=>stageDerivationJobs({stageId:'STAGE-1',revision:0}),/Saved stage revision/);
+});
+
+test('adjacent region prefetch reads only persisted revision and rejects stale movement requests',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'sr-prefetch-'));
+ try{
+  const path=join(dir,'stage.json');
+  const draft={schemaVersion:1,stageId:'STAGE-P',revision:0,cells:[{x:0,z:0,baseId:'BASE-GRASS'},{x:4,z:4,baseId:'BASE-GRASS'}],placements:[{instanceId:'TREE-P',objectId:'OBJ-TREE',x:1,z:1,rotation:0,elevation:0}]};
+  const {saved}=await commitStage(path,draft,masters);
+  const near=await prefetchSavedStageRegion(path,masters,{x:0,z:0,radius:2,expectedRevision:saved.revision});
+  assert.equal(near.sourceRevision,1);
+  assert.equal(near.objects.length,1);
+  assert.equal(near.objects[0].instanceId,'TREE-P');
+  assert.ok(near.derivationJobs.every(x=>x.id.startsWith('STAGE-P:1:')));
+  await assert.rejects(prefetchSavedStageRegion(path,masters,{x:0,z:0,radius:2,expectedRevision:2}),/Stale prefetch revision/);
+  await assert.rejects(prefetchSavedStageRegion(path,masters,{x:0,z:0,radius:-1}),/Invalid prefetch focus/);
+ }finally{await rm(dir,{recursive:true,force:true})}
 });
