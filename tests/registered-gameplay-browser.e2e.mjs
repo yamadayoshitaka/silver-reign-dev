@@ -19,6 +19,7 @@ try{
  await box.waitFor({timeout:180000});
  const get=()=>box.evaluate(e=>({...e.dataset}));
  let state=await get();
+ assert.equal(state.registeredRockAsset,'ASSET-ERD-FIELD-ROCK-EXACT-GLB-DEV');
  assert.equal(state.characterId,'CHAR-P245-DOCKED-DEV');assert.equal(state.bases,'800');assert.equal(state.roads,'105');assert.equal(state.layer3,'3019');assert.ok(+state.colliderCount>0);
  // The real GLB gameplay adapter must expose water/face/air state even on dry spawn.
  assert.equal(state.swimming,'false');assert.equal(state.submerged,'false');
@@ -219,12 +220,18 @@ try{
  // Real saved Erindor shoreline: no synthetic terrain, dummy actor, or clip bypass.
  const shorePage=await browser.newPage({viewport:{width:393,height:873},deviceScaleFactor:1});
  try{
+  await shorePage.addInitScript(()=>{
+   const original=HTMLMediaElement.prototype.play;window.__waterAudioPlayed=[];
+   HTMLMediaElement.prototype.play=function(){const src=this.src;return original.call(this).then(()=>{if(src.includes('NEWDEV-SFX-WATER-'))window.__waterAudioPlayed.push(src.split('/').at(-1));});};
+  });
   await shorePage.goto((process.env.REGISTERED_BROWSER_ORIGIN??'http://127.0.0.1:8769')+'/mock30/?registeredShoreTest=1#/ex-01-map2d-edit');
   await shorePage.waitForSelector('.erindor-grid .tile');
   await shorePage.locator('.erindor-grid .tile').nth(379).click();
   await shorePage.getByRole('button',{name:'3Dプレビュー',exact:true}).click();
   const shoreBox=shorePage.locator('[data-gameplay-ready="true"]');
   await shoreBox.waitFor({timeout:180000});
+  await shorePage.locator('button[data-ui-master-id="UI-GAME-DIVE"]').click();
+  await shorePage.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.audioUnlocked==='true',null,{timeout:30000});
   const result=await shoreBox.evaluate(async node=>{
    const shore=JSON.parse(node.dataset.shoreline);
    if(shore.source!=='registered-saved-L1'||!(shore.landY>shore.seaLevel)||!(shore.waterTerrainY<shore.seaLevel))throw Error('Not a real saved shoreline');
@@ -300,6 +307,8 @@ try{
   });
   assert.equal(result.swam,'swim');assert.equal(result.dived,'dive');assert.ok(result.health>0);
   console.log('REGISTERED_REAL_ERINDOR_SHORE_SWIM_DIVE_LAND_PASS',JSON.stringify(result));
+  await shorePage.waitForFunction(()=>['SPLASH','STROKE','DIVE'].every(k=>window.__waterAudioPlayed.includes('NEWDEV-SFX-WATER-'+k+'.ogg')),null,{timeout:30000});
+  console.log('REGISTERED_ORIGINAL_WATER_AUDIO_REAL_PASS',JSON.stringify(await shorePage.evaluate(()=>window.__waterAudioPlayed)));
  }finally{await shorePage.close()}
 
 }finally{await browser.close()}

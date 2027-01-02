@@ -12,7 +12,7 @@ export function buildRegisteredActorAudio({master,sourceManifest,sourceBindings,
  for(const a of master.effects??[]){
   if(!validId(a.id)||effects.has(a.id)||!local(a.path)||!a.status?.startsWith('test-only-byte-and-decode-verified')||
      !a.sourceRegistry?.licenseVerified||!a.sourceRegistry?.commercialUse||!a.sourceRegistry?.redistributionAllowed||
-     a.sourceRegistry?.category!=='effect'||!/^([a-f0-9]{40})$/.test(a.sourceBlobSha))throw Error('Invalid imported effect');
+     a.sourceRegistry?.category!=='effect'||!(a.origin==='new-dev-original-procedural-sfx'?a.formalPlacementAllowed===false&&a.generator==='scripts/generate-newdev-water-sfx.py'&&a.sourceRegistry.license==='original-project-asset'&&/^[a-f0-9]{64}$/.test(a.generatedSha256)&&/^[a-f0-9]{40}$/.test(a.generatedGitBlobSha):/^([a-f0-9]{40})$/.test(a.sourceBlobSha)))throw Error('Invalid imported effect');
   effects.set(a.id,a);
  }
  for(const t of sourceManifest.tracks??[]){

@@ -145,5 +145,34 @@
       "sourceLimits": "Star count, cloud mesh geometry and visibility threshold are runtime adapter values, not fields in DEV2 environment-master.json; visual and device acceptance pending",
       "formalPlacementAllowed": false
     }
+  },
+  "registeredGeometryAssets": {
+    "ERD_FIELD_ROCK_INSTANCED_V1": {
+      "assetId": "ASSET-ERD-FIELD-ROCK-EXACT-GLB-DEV",
+      "path": "assets/migration/dev2-erindor/derived/ERD_FIELD_ROCK_INSTANCED_V1.glb",
+      "sourceMasterId": "ERD_FIELD_ROCK_INSTANCED_V1",
+      "sourceRenderProfile": "lowpoly_rock_instanced_v1",
+      "sourceHeightM": 1.1,
+      "provenance": "exact existing registered procedural geometry; not alternate candidate",
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "sha256": "72de5c5a74be72d08216b73112e3c7bf224e450804fdf7348e193e1bc1c4b07e",
+      "bytes": 2380,
+      "triangles": 20,
+      "bounds": {
+        "min": [
+          -0.60821533203125,
+          -0.011764904484152794,
+          -0.5169830322265625
+        ],
+        "max": [
+          0.60821533203125,
+          0.6937649250030518,
+          0.5169830322265625
+        ]
+      },
+      "meshVolumeM3": 0.4570251788432527,
+      "obbVolumeM3": 0.8873787506044276
+    }
   }
 }

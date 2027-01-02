@@ -59,7 +59,7 @@ function meshFrom(THREE,positions,uvs,indices,mat){const g=new THREE.BufferGeome
 function foliage(THREE,recipe){
  const profile=recipe.renderProfile,tree=profile==='crossed_alpha_foliage_instanced_v1',grass=profile.includes('grass'),flower=profile.includes('flower'),rock=profile==='lowpoly_rock_instanced_v1';
  const h=recipe.dimensions.height_m,w=recipe.dimensions.crown_width_m??(grass?h*.7:flower?h:h*1.1);
- if(rock){const g=new THREE.IcosahedronGeometry(h*.65,0);g.scale(1,.58,.85);g.translate(0,h*.31,0);return [{geometry:g,material:new THREE.MeshStandardMaterial({color:0x8b8e7c,roughness:.96,flatShading:true}),yaw:0}]}
+ if(rock)throw Error('Registered rock must load its exact generated GLB');
  const canvas=document.createElement('canvas');canvas.width=canvas.height=tree?512:256;
  const c=canvas.getContext('2d'),side=canvas.width;let seed=0x9e3779b9;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
  c.scale(side/512,side/512);c.lineCap='round';
@@ -172,6 +172,25 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
    }
    return railCache.get(path);
   };
+  let rockJob=null;
+  async function registeredRock(id,recipe){
+   const a=worldProfile.registeredGeometryAssets?.[id];
+   if(!a||recipe.registeredGlb?.assetId!==a.assetId||recipe.registeredGlb?.path!==a.path||recipe.registeredGlb?.hash!==a.sha256||a.sourceMasterId!==id||a.sourceRenderProfile!==recipe.renderProfile||a.sourceHeightM!==recipe.dimensions.height_m||a.formalPlacementAllowed!==false||a.qualityStatus!=='test-only')throw Error('Rock GLB registration missing');
+   if(!rockJob)rockJob=(async()=>{
+    const resp=await fetch(url(a.path));if(!resp.ok)throw Error('Rock GLB unavailable');
+    const bytes=await resp.arrayBuffer();
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+    if(bytes.byteLength!==a.bytes||hash!==a.sha256)throw Error('Rock GLB integrity mismatch');
+    const gltf=await new Promise((resolve,reject)=>new GLTFLoader().parse(bytes,'',resolve,reject));
+    gltf.scene.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(gltf.scene);
+    for(const [actual,expected] of [[bounds.min.toArray(),a.bounds.min],[bounds.max.toArray(),a.bounds.max]])if(actual.some((v,i)=>Math.abs(v-expected[i])>1e-6))throw Error('Rock GLB bounds drift');
+    const parts=[];gltf.scene.traverse(m=>{if(m.isMesh){m.material.flatShading=true;parts.push({geometry:m.geometry,material:m.material,yaw:0})}});
+    if(parts.length!==1||parts[0].geometry.attributes.position.count/3!==a.triangles)throw Error('Rock geometry mismatch');
+    if(detailDisposed){releasePieces(parts);throw Error('Detail viewport disposed')}
+    foliageCache.set(id,parts);container.dataset.registeredRockAsset=a.assetId;return parts;
+   })();
+   return rockJob;
+  }
   async function buildRegion(regionPlan,ticket=prefetchRegisteredSceneRegion(regionPlan,{...regionPlan.focus,radiusMeters:regionPlan.policy.detailRadiusMeters})){
    if(detailDisposed)throw Error('Detail viewport disposed');
    const group=new THREE.Group(),region={group,revisionId:regionPlan.revisionId,focus:regionPlan.focus,railLodBatches:[]};
@@ -179,7 +198,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
     const detail=generateDetailInstances(regionPlan),rails=generateRegisteredRailInstances(regionPlan,worldProfile.collision),railBoundsByPath=new Map();
     const ownership=validateRegisteredDetailOwnership(regionPlan,ticket,detail,rails);
     for(const [id,{recipe,instances}] of detail.entries){
-     if(!foliageCache.has(id))foliageCache.set(id,foliage(THREE,recipe));
+     if(!foliageCache.has(id)){if(recipe.renderProfile==='lowpoly_rock_instanced_v1')await registeredRock(id,recipe);else foliageCache.set(id,foliage(THREE,recipe));}
      for(const p of foliageCache.get(id))instanced(THREE,group,p.geometry,p.material,instances,(o,r)=>{o.position.set(r.x,r.y,r.z);o.rotation.set(0,r.rotation+p.yaw,0);o.scale.setScalar(r.scale)});
     }
     let railCount=0;

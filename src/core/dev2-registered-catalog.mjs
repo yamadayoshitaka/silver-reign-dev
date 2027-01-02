@@ -45,6 +45,12 @@ export function buildRegisteredDev2Catalog(input){
    }
   }
  }
+ for(const [id,g] of Object.entries(input.worldProfile?.registeredGeometryAssets??{})){
+  const obj=byObj.get(id);
+  need(obj&&g.sourceMasterId===id&&g.formalPlacementAllowed===false&&g.qualityStatus==='test-only','derived geometry source mismatch');
+  d.asset.push(row('assetId',g.assetId,{name:id+' exact GLB',category:'GLB',path:g.path,hash:g.sha256,qualityStatus:'検証中',sourceDefinition:serial(g)}));
+  obj.geometryRef=g.assetId;
+ }
  // Material physics metadata is registered separately, without inventing mass/density conversions.
  for(const m of materials.items){
   d.material.push(row('materialId','MAT-DEV2-'+m.id,{name:m.name??m.id,sourceDefinition:serial(m)}));
@@ -120,7 +126,8 @@ export function buildRegisteredDev2Catalog(input){
    const g=c.defaults??c;
    d.ui.push(row('uiId',c.id,{name:c.label,eventId:event.id,programId:event.programId,width:g.diameterPx??g.widthPx??0,height:g.diameterPx??g.heightPx??0,x:g.leftPercent??(100-(g.rightPercent??0)),y:g.topPercent??(100-(g.bottomPercent??0)),conditions:serial(c)}));
   }
-  for(const eff of input.audioMaster.effects)d.asset.push(row('assetId','ASSET-SFX-DEV2-'+eff.id,{name:eff.id,category:'audio',path:eff.path,hash:eff.sourceBlobSha,qualityStatus:'検証中'}));
+  const effectAssetId=eff=> (eff.origin==='new-dev-original-procedural-sfx'?'ASSET-SFX-NEWDEV-':'ASSET-SFX-DEV2-')+eff.id;
+  for(const eff of input.audioMaster.effects)d.asset.push(row('assetId',effectAssetId(eff),{name:eff.id,category:'audio',path:eff.path,hash:eff.sourceBlobSha??eff.generatedSha256,qualityStatus:'検証中',sourceDefinition:serial(eff)}));
   for(const a of input.actorMaster.actions){
    let r=d.action.find(x=>x.actionId===a.actionId);
    if(!r){r=row('actionId',a.actionId,{name:a.role,category:'physics',sourceDefinition:serial(a)});d.action.push(r)}
@@ -139,7 +146,7 @@ export function buildRegisteredDev2Catalog(input){
   for(const b of input.audioMaster.bindings){
    const id='SE-DEV2-'+b.actionId+'-'+b.event,r=d.action.find(x=>x.actionId===b.actionId);
    need(r,'sound action unresolved '+b.actionId);
-   d.audio.push(row('audioId',id,{name:b.audioId,category:'SE',assetId:'ASSET-SFX-DEV2-'+b.audioId,targetKind:'action',targetId:b.actionId,context:b.event,dayNight:'any'}));r.audioId=id;
+   d.audio.push(row('audioId',id,{name:b.audioId,category:'SE',assetId:effectAssetId(input.audioMaster.effects.find(e=>e.id===b.audioId)),targetKind:'action',targetId:b.actionId,context:b.event,dayNight:'any'}));r.audioId=id;
   }
   // Existing stage records are road anchors, not the provisional DEV2 coastal/field/snow stage IDs.
   // Preserve the explicit source stage audio map without inventing stage placement.

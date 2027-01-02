@@ -11,8 +11,8 @@
     "successful Actions run ID and commit",
     "design/inventory synchronized"
   ],
-  "completedWorkItems": 30,
-  "completedQualityChecks": 122,
+  "completedWorkItems": 31,
+  "completedQualityChecks": 125,
   "qualityTotal": 150,
   "workTotal": 45,
   "phases": [
@@ -654,8 +654,15 @@
         "NEWDEV-Q115",
         "NEWDEV-Q116"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "ea6936a9b7d0a0a77491e6184c97a37b1e89620f",
+          "runId": "53226616507",
+          "result": "success",
+          "scope": "Actual same camera saved Erindor scene: 1,158,430 to 807,806 triangles (-30.27%), 459 to 465 draw calls, 870 total rails and 2,518 colliders unchanged. Actual PNGs 589x1309 from artifact 18435853037 SHA256 029763bb5c3dc4067ce32f5336a54183b9abcd4d2b48805a47d88649f413b57e verified and visually compared: no discernible loss of rail silhouette, placement, or overall scene at the sampled distance. Mean absolute RGB difference 0.00216558/255, changed pixel fraction 0.000007782. This is scoped to this comparison, not global mobile or art-quality approval. Core 399/399, Android HTTP gate successful."
+        }
+      ]
     },
     {
       "id": "NEWDEV-032",
@@ -2520,22 +2527,43 @@
       "id": "NEWDEV-Q114",
       "workId": "NEWDEV-031",
       "acceptance": "LOD",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "ea6936a9b7d0a0a77491e6184c97a37b1e89620f",
+          "runId": "53226616507",
+          "result": "success",
+          "scope": "Actual same camera saved Erindor scene: 1,158,430 to 807,806 triangles (-30.27%), 459 to 465 draw calls, 870 total rails and 2,518 colliders unchanged. Actual PNGs 589x1309 from artifact 18435853037 SHA256 029763bb5c3dc4067ce32f5336a54183b9abcd4d2b48805a47d88649f413b57e verified and visually compared: no discernible loss of rail silhouette, placement, or overall scene at the sampled distance. Mean absolute RGB difference 0.00216558/255, changed pixel fraction 0.000007782. This is scoped to this comparison, not global mobile or art-quality approval. Core 399/399, Android HTTP gate successful."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q115",
       "workId": "NEWDEV-031",
       "acceptance": "インスタンス",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "ea6936a9b7d0a0a77491e6184c97a37b1e89620f",
+          "runId": "53226616507",
+          "result": "success",
+          "scope": "Actual same camera saved Erindor scene: 1,158,430 to 807,806 triangles (-30.27%), 459 to 465 draw calls, 870 total rails and 2,518 colliders unchanged. Actual PNGs 589x1309 from artifact 18435853037 SHA256 029763bb5c3dc4067ce32f5336a54183b9abcd4d2b48805a47d88649f413b57e verified and visually compared: no discernible loss of rail silhouette, placement, or overall scene at the sampled distance. Mean absolute RGB difference 0.00216558/255, changed pixel fraction 0.000007782. This is scoped to this comparison, not global mobile or art-quality approval. Core 399/399, Android HTTP gate successful."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q116",
       "workId": "NEWDEV-031",
       "acceptance": "描画負荷",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "ea6936a9b7d0a0a77491e6184c97a37b1e89620f",
+          "runId": "53226616507",
+          "result": "success",
+          "scope": "Actual same camera saved Erindor scene: 1,158,430 to 807,806 triangles (-30.27%), 459 to 465 draw calls, 870 total rails and 2,518 colliders unchanged. Actual PNGs 589x1309 from artifact 18435853037 SHA256 029763bb5c3dc4067ce32f5336a54183b9abcd4d2b48805a47d88649f413b57e verified and visually compared: no discernible loss of rail silhouette, placement, or overall scene at the sampled distance. Mean absolute RGB difference 0.00216558/255, changed pixel fraction 0.000007782. This is scoped to this comparison, not global mobile or art-quality approval. Core 399/399, Android HTTP gate successful."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q117",

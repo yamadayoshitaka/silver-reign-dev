@@ -6,13 +6,13 @@ test('all source effect bytes match original blob SHA; bind real catalog IDs onl
  const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
  for(const a of catalog.effects){
   const b=fs.readFileSync(new URL('../'+a.path,import.meta.url));
-  assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),a.sourceBlobSha);
+  assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),a.sourceBlobSha??a.generatedGitBlobSha);if(a.origin==='new-dev-original-procedural-sfx')assert.equal(crypto.createHash('sha256').update(b).digest('hex'),a.generatedSha256);
   assert.equal(a.bytes,b.length);
  }
  assert.equal(catalog.bgm().id,'BGM_FIELD');assert.equal(catalog.bgm('ERINDOR_COAST').id,'BGM_COAST');assert.equal(catalog.bgm('ERINDOR_SNOW').id,'BGM_SNOW');
  assert.throws(()=>catalog.bgm('inferred-from-terrain'));
  assert.equal(catalog.effect('ACT-DEV2-walk','footstep').id,'kenney_impact_footstep_grass_000');
- assert.equal(catalog.effect('ACT-DEV2-swim','start'),null);
+ assert.equal(catalog.effect('ACT-DEV2-swim','start').id,'NEWDEV-SFX-WATER-STROKE');
 });
 test('gesture starts BGM then action effects use distinct local players, dispose all',async()=>{
  const catalog=buildRegisteredActorAudio({master,sourceManifest,sourceBindings});
@@ -111,7 +111,7 @@ test('pinned walk, run and landing events resolve to distinct verified OGG binar
   assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),effect.sourceBlobSha);
  }
  assert.equal(catalog.effect('ACT-DEV2-land','footstep'),null);
- assert.equal(catalog.effect('ACT-DEV2-swim','start'),null);
+ assert.equal(catalog.effect('ACT-DEV2-swim','start').id,'NEWDEV-SFX-WATER-STROKE');
 });
 
 test('stale rejected BGM play after stage switch cannot interrupt the new track',async()=>{

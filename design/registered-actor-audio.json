@@ -101,6 +101,69 @@
         "author": "Kenney"
       },
       "status": "test-only-byte-and-decode-verified"
+    },
+    {
+      "id": "NEWDEV-SFX-WATER-SPLASH",
+      "path": "assets/migration/dev2-character-audio/effects/NEWDEV-SFX-WATER-SPLASH.ogg",
+      "bytes": 7081,
+      "generatedSha256": "5ccf0a3985f9c77143a08d312bce2792c5f9f04d82c667de79057eda76a386b0",
+      "generatedGitBlobSha": "27ff90ee330c6f1ed0a226b63219bcabc500b216",
+      "origin": "new-dev-original-procedural-sfx",
+      "generator": "scripts/generate-newdev-water-sfx.py",
+      "seed": 710,
+      "status": "test-only-byte-and-decode-verified-new-dev-original",
+      "formalPlacementAllowed": false,
+      "sourceRegistry": {
+        "category": "effect",
+        "license": "original-project-asset",
+        "licenseVerified": true,
+        "commercialUse": true,
+        "redistributionAllowed": true,
+        "loop": false,
+        "duration": 0.67
+      }
+    },
+    {
+      "id": "NEWDEV-SFX-WATER-STROKE",
+      "path": "assets/migration/dev2-character-audio/effects/NEWDEV-SFX-WATER-STROKE.ogg",
+      "bytes": 5938,
+      "generatedSha256": "dab31ae34678dfc812bc5a13f6596264c312577ad1b44cf9a8db1bfd8a79762d",
+      "generatedGitBlobSha": "9da27e70506433af60446223fc65fc2b0f5c8d44",
+      "origin": "new-dev-original-procedural-sfx",
+      "generator": "scripts/generate-newdev-water-sfx.py",
+      "seed": 711,
+      "status": "test-only-byte-and-decode-verified-new-dev-original",
+      "formalPlacementAllowed": false,
+      "sourceRegistry": {
+        "category": "effect",
+        "license": "original-project-asset",
+        "licenseVerified": true,
+        "commercialUse": true,
+        "redistributionAllowed": true,
+        "loop": false,
+        "duration": 0.43
+      }
+    },
+    {
+      "id": "NEWDEV-SFX-WATER-DIVE",
+      "path": "assets/migration/dev2-character-audio/effects/NEWDEV-SFX-WATER-DIVE.ogg",
+      "bytes": 6332,
+      "generatedSha256": "05cd48b0d05e40826fba277db7482d360d0b5eeddf134b5e786a99ad24d0b035",
+      "generatedGitBlobSha": "fbb0eceeb404bd4b4dc96beb2457f863507b30b2",
+      "origin": "new-dev-original-procedural-sfx",
+      "generator": "scripts/generate-newdev-water-sfx.py",
+      "seed": 712,
+      "status": "test-only-byte-and-decode-verified-new-dev-original",
+      "formalPlacementAllowed": false,
+      "sourceRegistry": {
+        "category": "effect",
+        "license": "original-project-asset",
+        "licenseVerified": true,
+        "commercialUse": true,
+        "redistributionAllowed": true,
+        "loop": false,
+        "duration": 0.53
+      }
     }
   ],
   "policy": {
@@ -144,21 +207,51 @@
       "event": "start",
       "audioId": "kenney_impact_impactSoft_medium_000",
       "status": "test-only-provisional; audition pending"
-    }
-  ],
-  "unbound": [
+    },
     {
-      "actions": [
-        "ACT-NEWDEV-ENTERWATER",
-        "ACT-DEV2-swim",
-        "ACT-DEV2-swim_tread",
-        "ACT-DEV2-dive",
-        "ACT-NEWDEV-SURFACE",
-        "ACT-NEWDEV-EXITWATER"
-      ],
-      "reason": "No approved source water effect binary in pinned DEV2; environment WATER_LOOP_TEST is fixture-only and may not be substituted."
+      "actionId": "ACT-NEWDEV-ENTERWATER",
+      "event": "start",
+      "audioId": "NEWDEV-SFX-WATER-SPLASH",
+      "status": "test-only-new-dev-original; audition pending"
+    },
+    {
+      "actionId": "ACT-NEWDEV-SURFACE",
+      "event": "start",
+      "audioId": "NEWDEV-SFX-WATER-SPLASH",
+      "status": "test-only-new-dev-original; audition pending"
+    },
+    {
+      "actionId": "ACT-NEWDEV-EXITWATER",
+      "event": "start",
+      "audioId": "NEWDEV-SFX-WATER-SPLASH",
+      "status": "test-only-new-dev-original; audition pending"
+    },
+    {
+      "actionId": "ACT-DEV2-swim",
+      "event": "start",
+      "audioId": "NEWDEV-SFX-WATER-STROKE",
+      "status": "test-only-new-dev-original; audition pending"
+    },
+    {
+      "actionId": "ACT-DEV2-swim",
+      "event": "stroke",
+      "audioId": "NEWDEV-SFX-WATER-STROKE",
+      "status": "test-only-new-dev-original; audition pending"
+    },
+    {
+      "actionId": "ACT-DEV2-swim_tread",
+      "event": "start",
+      "audioId": "NEWDEV-SFX-WATER-STROKE",
+      "status": "test-only-new-dev-original; audition pending"
+    },
+    {
+      "actionId": "ACT-DEV2-dive",
+      "event": "start",
+      "audioId": "NEWDEV-SFX-WATER-DIVE",
+      "status": "test-only-new-dev-original; audition pending"
     }
   ],
+  "unbound": [],
   "bgm": {
     "sourceManifestPath": "data/migration/dev2-character-audio/source-manifest.json",
     "sourceBindingsPath": "data/migration/dev2-character-audio/source/instance-audio-bindings.json",
@@ -199,5 +292,14 @@
       "behavior": "Keep registered continent/stage BGM on day-night changes; do not synthesize a night track",
       "formalPlacementAllowed": false
     }
+  },
+  "waterSourceAudit": {
+    "pinnedDEV2WaterAudioFound": false,
+    "replacementOrigin": "New DEV original non-musical procedural SFX; not a DEV2 migration",
+    "formalPlacementAllowed": false,
+    "requires": [
+      "audition",
+      "actual browser event playback"
+    ]
   }
 }

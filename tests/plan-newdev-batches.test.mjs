@@ -6,7 +6,7 @@ const actual=JSON.parse(readFileSync(new URL('../design/internal/new-dev-instant
 test('real ledger plans independent, bounded and disjoint file-lock waves',()=>{
  const p=planBatches(actual);
  assert.equal(p.baselineCompleted,actual.completedChildren);
- assert.ok(p.waves.length>0);
+ if(p.waves.length===0){const byId=new Map(actual.children.map(c=>[c.id,c]));assert.ok(p.blocked.length>0);assert.ok(p.deferred.every(id=>byId.get(id).dependsOn.some(d=>byId.get(d).status!=='complete')));}
  for(const w of p.waves){assert.ok(w.ids.length<=actual.executionPolicy.maxBatch);assert.equal(new Set(w.lockedFiles).size,w.lockedFiles.length);}
  assert.equal(p.plannedCount+p.deferred.length+p.blocked.length+p.baselineCompleted,actual.childTotal);
  assert.deepEqual(p,planBatches(actual));

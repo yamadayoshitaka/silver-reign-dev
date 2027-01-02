@@ -55,6 +55,9 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
    const total=source.reduce((a,b)=>a+b.weight,0);let done=0,cumulative=0;
    source.forEach((c,i)=>{cumulative+=c.weight;const next=i===source.length-1?count:Math.round(count*cumulative/total);
     const master=object(c.assetId),recipe=parse(master);need(recipe.renderProfile?.startsWith('crossed_alpha_')||recipe.renderProfile==='lowpoly_rock_instanced_v1','第3層未対応レシピ '+c.assetId);
+    if(recipe.renderProfile==='lowpoly_rock_instanced_v1'){
+     const g=asset(master.geometryRef);need(g.path.endsWith('.glb'),'registered rock GLB missing');recipe.registeredGlb={assetId:g.assetId,path:g.path,hash:g.hash};
+    }
     if(next>done)vegetation.push({id:p.instanceId,masterId:master.objectId,componentIndex:i,recipe,cell:cells.get(k),count:next-done,region,seed:(seed+i)>>>0,slopeLimit:d.slopeLimitDeg??40,scale:p.scale[0],rotation:p.rotation[1]});done=next;
    });
    continue;

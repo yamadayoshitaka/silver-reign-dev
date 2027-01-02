@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 70,
+  "completedChildren": 72,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -3854,14 +3854,13 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "blocked",
+      "status": "pending",
       "evidence": [],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
         "EX-11-MATERIAL-PHYSICS-STUDIO"
-      ],
-      "blockedReason": "Registered placed rock is a procedural instanced profile, not a GLB; candidate rock GLBs belong to distinct unregistered objects. Actual GLB equivalence cannot be claimed. Evidence: design/internal/dev2-runtime-source-candidate-audit.json"
+      ]
     },
     {
       "id": "NEWDEV-026-S02",
@@ -5092,8 +5091,28 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "ea6936a9b7d0a0a77491e6184c97a37b1e89620f",
+          "changedFiles": [
+            "src/viewer/registered-dev2-three.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            ".github/workflows/p245-dev-viewer.yml"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53226616507,
+          "ciCommit": "ea6936a9b7d0a0a77491e6184c97a37b1e89620f",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+          ],
+          "acceptanceDetails": "Actual same camera saved Erindor scene: 1,158,430 to 807,806 triangles (-30.27%), 459 to 465 draw calls, 870 total rails and 2,518 colliders unchanged. Actual PNGs 589x1309 from artifact 18435853037 SHA256 029763bb5c3dc4067ce32f5336a54183b9abcd4d2b48805a47d88649f413b57e verified and visually compared: no discernible loss of rail silhouette, placement, or overall scene at the sampled distance. Mean absolute RGB difference 0.00216558/255, changed pixel fraction 0.000007782. This is scoped to this comparison, not global mobile or art-quality approval. Core 399/399, Android HTTP gate successful."
+        }
+      ],
       "externalDesignIds": [
         "EX-16-OPTIMIZATION-LOD-STUDIO",
         "EX-13-QUALITY-TEST-STUDIO"
@@ -5141,8 +5160,28 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "ea6936a9b7d0a0a77491e6184c97a37b1e89620f",
+          "changedFiles": [
+            "src/viewer/registered-dev2-three.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            ".github/workflows/p245-dev-viewer.yml"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53226616507,
+          "ciCommit": "ea6936a9b7d0a0a77491e6184c97a37b1e89620f",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+          ],
+          "acceptanceDetails": "Actual same camera saved Erindor scene: 1,158,430 to 807,806 triangles (-30.27%), 459 to 465 draw calls, 870 total rails and 2,518 colliders unchanged. Actual PNGs 589x1309 from artifact 18435853037 SHA256 029763bb5c3dc4067ce32f5336a54183b9abcd4d2b48805a47d88649f413b57e verified and visually compared: no discernible loss of rail silhouette, placement, or overall scene at the sampled distance. Mean absolute RGB difference 0.00216558/255, changed pixel fraction 0.000007782. This is scoped to this comparison, not global mobile or art-quality approval. Core 399/399, Android HTTP gate successful."
+        }
+      ],
       "externalDesignIds": [
         "EX-16-OPTIMIZATION-LOD-STUDIO",
         "EX-13-QUALITY-TEST-STUDIO"
@@ -7755,10 +7794,10 @@
     "scope": "dev-walk3d only; old DEV/DEV2/mannequin and production protected"
   },
   "dependencyBatchReplan": {
-    "sourceCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
-    "verifiedCiRun": 53224027813,
-    "childBaseline": 70,
-    "remaining": 50,
+    "sourceCommit": "ea6936a9b7d0a0a77491e6184c97a37b1e89620f",
+    "verifiedCiRun": 53226616507,
+    "childBaseline": 72,
+    "remaining": 48,
     "groups": [
       {
         "group": "C",
@@ -7796,10 +7835,11 @@
           "NEWDEV-037-S06"
         ],
         "blockingRootIds": [
-          "NEWDEV-026-S01",
           "NEWDEV-026-S03"
         ],
-        "readyIds": []
+        "readyIds": [
+          "NEWDEV-026-S01"
+        ]
       },
       {
         "group": "F",
@@ -7823,21 +7863,16 @@
       {
         "group": "G",
         "title": "描画最適化・実機",
-        "count": 5,
+        "count": 3,
         "ids": [
-          "NEWDEV-031-S05",
-          "NEWDEV-031-S06",
           "NEWDEV-043-S04",
           "NEWDEV-043-S05",
           "NEWDEV-043-S06"
         ],
         "blockingRootIds": [
-          "NEWDEV-026-S03",
-          "NEWDEV-043-S05"
+          "NEWDEV-026-S03"
         ],
-        "readyIds": [
-          "NEWDEV-031-S05"
-        ]
+        "readyIds": []
       },
       {
         "group": "H",
@@ -7880,14 +7915,9 @@
         ],
         "blockingRootIds": [
           "NEWDEV-044-S02",
-          "NEWDEV-044-S03",
           "NEWDEV-021-S03",
           "NEWDEV-026-S03",
-          "NEWDEV-030-S02",
-          "NEWDEV-043-S05",
-          "NEWDEV-045-S03",
-          "NEWDEV-045-S04",
-          "NEWDEV-045-S05"
+          "NEWDEV-030-S02"
         ],
         "readyIds": []
       }
@@ -7902,14 +7932,8 @@
       "production": false
     },
     "promotedIds": [
-      "NEWDEV-024-S05",
-      "NEWDEV-024-S06",
-      "NEWDEV-025-S01",
-      "NEWDEV-025-S02",
-      "NEWDEV-025-S03",
-      "NEWDEV-025-S04",
-      "NEWDEV-025-S05",
-      "NEWDEV-025-S06"
+      "NEWDEV-031-S05",
+      "NEWDEV-031-S06"
     ]
   }
 }

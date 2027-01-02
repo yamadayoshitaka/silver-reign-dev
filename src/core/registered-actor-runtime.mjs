@@ -174,6 +174,7 @@ export function createRegisteredActorRuntime({
   await selectMotion();
   // Physical displacement drives real action sound; no fabricated timer while stationary or swimming.
   if(state.moving&&state.grounded&&state.hp>0){footstepClock+=dt;if(footstepClock>=m.movement.footstepIntervalSeconds){footstepClock%=m.movement.footstepIntervalSeconds;sound(actions.get(state.speedMode==='horse'?'fast':'walk').actionId,'footstep');}}
+  else if(state.moving&&state.swimming&&!state.diving&&state.hp>0){footstepClock+=dt;if(footstepClock>=m.movement.footstepIntervalSeconds){footstepClock%=m.movement.footstepIntervalSeconds;sound(actions.get('swim').actionId,'stroke');}}
   else footstepClock=0;
   return snapshot();
  }
