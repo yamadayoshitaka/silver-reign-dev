@@ -4227,6 +4227,1473 @@
       "exists": true,
       "blobSha": "291d2a5254318b64ef8fb69c77b77f2ec2a94042",
       "contentLength": 3620
+    },
+    {
+      "path": ".github/workflows/layer3-asset-persist.yml",
+      "kind": "workflow",
+      "exists": true,
+      "references": [],
+      "blobSha": "124616174eb8878dd531936681139010879743df",
+      "contentLength": 2696,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V01_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "7d8c643b74538308dfd7dad29b955bcc30ff23f8",
+      "contentLength": 29928,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V01_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "276c00fd879c5f153261e4487800d4b68535752c",
+      "contentLength": 21260,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V02_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "ee2b4c1fcb67e10acbcc24ab7634280a0cda4120",
+      "contentLength": 30064,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V02_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "1ca5fbddd0d1aa02d17cdbf482d41cb90ab8e2c7",
+      "contentLength": 21392,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V03_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "80f2d513d47d4221af62f4b659dd10492b8706b9",
+      "contentLength": 29992,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V03_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "af90d5b30178a1d207e1a136c22a72e51587a606",
+      "contentLength": 21328,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V04_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "24f92cc1ce6b9feed7b6ae254c3810df71bd6cc5",
+      "contentLength": 30216,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V04_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "a27ca6dc524709a580e1c1d2c7be3b98a6f3e417",
+      "contentLength": 21544,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V05_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "45017bc52897d73c0643e67657946b0878a999c6",
+      "contentLength": 30152,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V05_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "c3906da11bb2024b763691efba601471c98246fc",
+      "contentLength": 21492,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V06_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "7a986a06ab9f4db454525c711c4d2eba7f544343",
+      "contentLength": 30292,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V06_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "bbe4079471b245a41a09716109e7cb09f08fdeca",
+      "contentLength": 21628,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V07_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "bb40483546c93ce2b0eb5511a79d44eb5e0dc5f6",
+      "contentLength": 30352,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V07_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "453b124d036f1e6b015987adff99bb9830946ef7",
+      "contentLength": 21684,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V08_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "fdf8db3f045bcc73182130da8db124adcd2ec522",
+      "contentLength": 30364,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V08_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "6182aff129fbb800342a13c3ea3f3f095d046213",
+      "contentLength": 21696,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V09_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "e8cd64ec7bbaafaa8a9037db3949d81f3a0331d7",
+      "contentLength": 30504,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V09_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "9efde7a920fba216e51aa2a51cb5b63ca0314cce",
+      "contentLength": 21832,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V10_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "d8e828bed4bed7812a13ee8ea4e12e70e28c5f49",
+      "contentLength": 30544,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V10_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "3506a6a981f2c2980747b44f10764963a8e82b14",
+      "contentLength": 21872,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V01_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "3a62254110ebb43cd25c3ecc4a3d116257436c6b",
+      "contentLength": 13296,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V01_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "a359917dc3470036924d55702dfef7328db1f392",
+      "contentLength": 12108,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V02_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "b09b3072486e08cf706787564272e5eb85e0a601",
+      "contentLength": 15652,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V02_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "10650b0db98eb5fa603b13790e62dc56e4712358",
+      "contentLength": 12144,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V03_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "a3424eecd412cf9b063716bc8ba90a8cad7c3a49",
+      "contentLength": 17940,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V03_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "fd1abbe6d0da30d254dfb266bc4b11403c389c08",
+      "contentLength": 12148,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V04_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "43094e6e1a5f22bd364a256790bb91ccda2b0daa",
+      "contentLength": 13324,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V04_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "de64e6e7bf09364fa87e12efae85b4ba9a759504",
+      "contentLength": 12092,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V05_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "181a986320962798a12d3ebed24a7b1769af112c",
+      "contentLength": 15596,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V05_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "18a862d0d1d253bbd41a3bc9621459d6f3ffbde4",
+      "contentLength": 12128,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V06_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "d35662e40b9bead4f456708b6331073677e36833",
+      "contentLength": 17936,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V06_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "7bbc8f83692509240a43fcc6c1310261a1f2c9dd",
+      "contentLength": 12144,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V07_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "7dae87327c528df8b61402a86840093465985d5f",
+      "contentLength": 13356,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V07_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "ab2f3c21345babc9cee090626f3e289069d0e4df",
+      "contentLength": 12128,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V08_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "34cce9f91af09a97237c4c1d37e1df6817abe4b6",
+      "contentLength": 15592,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V08_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "ff573a217721ac009dcf8b1874a8b24e14dff6f7",
+      "contentLength": 12112,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V09_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "dfe9d3261095a8690fb935344e34d9982df0d564",
+      "contentLength": 17880,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V09_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "b2ad189c65d308de5f2d8b90f302d6d34be5b6f0",
+      "contentLength": 12128,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V10_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "016451bb16757e77ad3b04ef1a7eb4403b9142a1",
+      "contentLength": 13356,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V10_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "40a8ae51ecfa749356d22e80fad6a55822895702",
+      "contentLength": 12128,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V01_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "eab1f1ad9e480eba3d2075c5eb0f1b48ce8929dd",
+      "contentLength": 23952,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V01_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "1a64583ea497b746a762c527f5f390ca0dc26d25",
+      "contentLength": 20752,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V02_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "a6c6a8a81dbb332e69c21a8064cec9bb00b2df84",
+      "contentLength": 24052,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V02_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "848e0b5c2f3014764ce537b4ecc9b80d11b6f96b",
+      "contentLength": 20856,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V03_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "41f5018a64547ee0916a8f344479d6e8efba961c",
+      "contentLength": 23984,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V03_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "9d35f7651113c0ced1895bc8bd9128d74e00826f",
+      "contentLength": 20784,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V04_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "33bd554303065f27b6d501671a13116ce64aceda",
+      "contentLength": 24200,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V04_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "4b65e5bd0377227801cbfc553cbf71bd32ecb90e",
+      "contentLength": 21004,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V05_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "de0481206bbe16afd6881a0cf35af8bc4a6a64a0",
+      "contentLength": 24152,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V05_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "13febf51241405a107003b7a169b59ab03cce81f",
+      "contentLength": 20960,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V06_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "98570e48c7f454e0980e6d23bde783633cdaf527",
+      "contentLength": 24280,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V06_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "95fab3b239a57ebe73eed5b4b52b5db98db64eed",
+      "contentLength": 21080,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V07_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "8b4d4a87c6e22a5f2dcdb12180e327ee3e944ea8",
+      "contentLength": 24340,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V07_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "c0c273f597b152fa233af9b5f25a6a58dbec1bac",
+      "contentLength": 21148,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V08_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "59bff9e30b1c339cdfbfc200238b9854545ebafc",
+      "contentLength": 24356,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V08_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "a631a817a95d2e40da95325608da2e775127de7d",
+      "contentLength": 21152,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V09_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "685d7b954cbd418d8f342cd7b790f4585c102372",
+      "contentLength": 24496,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V09_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "4e05a014afeb537a7716a8284c39a33cf056ca70",
+      "contentLength": 21300,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V10_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "2497dbc0059bb9c28bb329458c5d32585ec9a493",
+      "contentLength": 24532,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V10_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "d9c4d350fb2ab1e6dd4099b9f8857df4851e7779",
+      "contentLength": 21332,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V01_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "a42dc197674cb7b6705da71b8db5cdbe373d27e8",
+      "contentLength": 23904,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V01_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "47996746bff91ba05082bb013c81defac0357ffb",
+      "contentLength": 22076,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V02_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "e9b312818e21d70320510b5862a7b8d89da85990",
+      "contentLength": 23944,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V02_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "d8d93b15ec1b2423714f3b9c73f29fc19749e108",
+      "contentLength": 22112,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V03_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "76d615f79563bd58530897f33fbb38a7c7ff04a9",
+      "contentLength": 23900,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V03_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "fc8bc49dd94a758062d3a742bf545bdb56765179",
+      "contentLength": 22124,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V04_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "abb9a6ba5f26d916147c4a26512a035a6aaea215",
+      "contentLength": 24124,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V04_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "c510e32a334b2b8c059db3455eecebeeb0efc391",
+      "contentLength": 22296,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V05_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "e1faa4f30c07fabb0d53b090cea879f3a64a5b36",
+      "contentLength": 24108,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V05_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "706ce52df6a920c6d2a32418964663b5a7335014",
+      "contentLength": 22280,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V06_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "7feb6b81a3078414f6b167419080272ae6b6f3a5",
+      "contentLength": 24180,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V06_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "85e838bcda4d04d0f12bd3be8ebeff48f30a4e8a",
+      "contentLength": 22344,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V07_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "d08c351d2939cdbd8b481600194827c66e1e182b",
+      "contentLength": 24260,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V07_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "640ada4ba6194b8e6cd922be127e8b81da3b7c44",
+      "contentLength": 22428,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V08_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "8c1109ce3bd6df5da581df17526bff92d8d0eb9a",
+      "contentLength": 24152,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V08_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "175302949d6f8c550dcb03c40e853d054e062cef",
+      "contentLength": 22320,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V09_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "ab2013b12a2afe9eb2f2705bf27cc6f0eff23335",
+      "contentLength": 24292,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V09_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "89d329faafaadbe99190e91f5f3661eec6ea9b22",
+      "contentLength": 22460,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V10_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "72ba9d38921a94765de7343cf77bab201d59dafc",
+      "contentLength": 24364,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V10_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "9f897fa64b0eb4bb2e05da9bbdadb06860335cbb",
+      "contentLength": 22536,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V01_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "023947efd4d1fd433058b52105e4c720f0d8dc7b",
+      "contentLength": 13680,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V01_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "b619535fb2ddbe9f6e586f6985b59f7592935a72",
+      "contentLength": 10976,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V02_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "25c8f45a7277adcf0b689d06ce3e19196655294c",
+      "contentLength": 13756,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V02_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "336e4d04330cb28f3960f219d27612af351e681c",
+      "contentLength": 11020,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V03_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "acbfbb748fd9beadfa8d6ccc8350397760bc1ab1",
+      "contentLength": 13780,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V03_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "fc90b24bd13532fcba568e3acdef55a60d6099dc",
+      "contentLength": 11044,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V04_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "61d275d0eaf2482fffb98da0c8e61ce0b4109540",
+      "contentLength": 13936,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V04_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "c6bcfee18b5a404a35bc538488535bb862b08c6a",
+      "contentLength": 11200,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V05_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "14ac5b809a174c2ee9931090a986ff8a2488469c",
+      "contentLength": 13924,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V05_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "d6267665bf0dcf1de5083eac93e2a8c155925274",
+      "contentLength": 11180,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V06_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "b0a4c78c5f51eaf285281aed2b309514ccb1aa0d",
+      "contentLength": 13980,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V06_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "eb915de12ec579bac60d291b0660566ece33a992",
+      "contentLength": 11248,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V07_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "c3ebbfb7606a9f27dee912aca651d76f5abc9712",
+      "contentLength": 14068,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V07_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "42a124739600a4048a4b1ed176cf3a75c2acb2b1",
+      "contentLength": 11332,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V08_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "35b1a1f61121e0b0bd94956c5f75481905bfd186",
+      "contentLength": 14008,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V08_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "aa122ddf9c8dc6b4b0797a8fbbd5b0c47132f97c",
+      "contentLength": 11268,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V09_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "c7b6e55d3a3c01ef073c23529508c1ce17029033",
+      "contentLength": 14104,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V09_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "9aea76eb3ebee5c8ea8014e6339415efaddf9ac8",
+      "contentLength": 11364,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V10_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "cfc0d41b00f108f49dfbcb4ebcb0980e46bd791a",
+      "contentLength": 14180,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V10_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "0385698dc2f48d1e1d5560b737a0331e9798b95d",
+      "contentLength": 11440,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V01_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "e8bfead5b7602f8e24aa75c83e2efbce6861c84e",
+      "contentLength": 25856,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V01_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "a4eced5486678b0e0061eba4857450e6e9cf0aa0",
+      "contentLength": 21544,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V02_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "c3bd1dd80e1777516123bbec18a72dfe2448aae3",
+      "contentLength": 26108,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V02_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "daa371df9e8fbb6486fd55f5b4feb29f04d67e68",
+      "contentLength": 21780,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V03_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "dbb7c26941b8ac4fff35fbef4c4312422670dbf0",
+      "contentLength": 26024,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V03_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "c72675c998c49b303a2930d74537742e7d355ac1",
+      "contentLength": 21712,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V04_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "95a90a59b7f098e588e5065e72635769f5d0832e",
+      "contentLength": 26232,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V04_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "d317d4b4a701c40d418a8a736c20b462a5f9e604",
+      "contentLength": 21916,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V05_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "6824676e3734be58ebd7e19abc691ed6d5b394e3",
+      "contentLength": 26184,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V05_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "6d2a46aef3623986bd8371046fabd5798ecc9521",
+      "contentLength": 21880,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V06_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "dbb8cfbe8c17b416f08a82dbd10784e80327fbb5",
+      "contentLength": 26304,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V06_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "bf6297fcf8e4d99f50b2c8aeb6716b2d448f2ea3",
+      "contentLength": 21996,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V07_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "f32bec36f7d864eddeea93d38989a1ca831965f0",
+      "contentLength": 26380,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V07_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "6f239b5913f382a8777b8e25b3eb17bfd7a9cb09",
+      "contentLength": 22064,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V08_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "e507b39c8148e2bba21dbcc1596f41d7e4d0cfa5",
+      "contentLength": 26384,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V08_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "2c164829a06bb58c34a9b41efd3c691d2fb68f0e",
+      "contentLength": 22072,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V09_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "efd0152b836d0456ea46787922ddb01605a504b7",
+      "contentLength": 26524,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V09_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "0e9dcf83505e7a105fb82f39b32574d606d20610",
+      "contentLength": 22212,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V10_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "66ecefa1b2bfafe75fb55ade89f9effecaaf01af",
+      "contentLength": 26484,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V10_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "75f476910b1965df0f9fc12dcfc8752a1963ac8d",
+      "contentLength": 22188,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V01_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "17ebfc245af072da8bcce6d97eaab23bd5368d99",
+      "contentLength": 11868,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V01_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "684a5b0c547b57d2b498df22fcc31ec68925708f",
+      "contentLength": 11872,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V02_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "db53e93e27d4d53323d02a2cf3e842efcf609885",
+      "contentLength": 11888,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V02_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "e9767f70e51a05830c45fcdbc5ec477825becb6b",
+      "contentLength": 11888,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V03_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "44a4b30a54b7e429afabf9f3464e4d915a232ae8",
+      "contentLength": 11572,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V03_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "b5d6da208a2005992a6712ab1dc7781717755215",
+      "contentLength": 11572,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V04_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "4eadff44e48d035a9455d2531cc7edfe0dd27ed7",
+      "contentLength": 11804,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V04_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "dd4a9d4800a9512f61fbb5834ec01b87473e7e0c",
+      "contentLength": 11804,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V05_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "00378c979f31bda56e2d8e617944626099317bd4",
+      "contentLength": 11860,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V05_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "c89ffb644725a8364426fb78a6958fbc8efcb8fe",
+      "contentLength": 11860,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V06_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "ea9da0b438c12a94ec5dac6c3f71e6937b0626dc",
+      "contentLength": 11936,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V06_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "53d77827aa37903a50d45de8ed71d6cde7c5ac98",
+      "contentLength": 11936,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V07_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "b712053d021423e4170fbdc5c3fbb589f3cdaf18",
+      "contentLength": 11836,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V07_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "def240ea24a5ac401656d2b67e2540aa0fb22614",
+      "contentLength": 11836,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V08_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "cc3eb674034fc4bf03427f311e73f11e0afefd3f",
+      "contentLength": 11736,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V08_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "fe84ed4bce709a473e4c4111aa1e95940c2b42a7",
+      "contentLength": 11736,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V09_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "55a4bda2efa50a949b3930c97dc972ade844a383",
+      "contentLength": 12004,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V09_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "c806df824c24568bbaf12acb876ed3eb2992d6f2",
+      "contentLength": 12004,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V10_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "32ec2c7d0992e2752aa7549723ea05b5b549ccc6",
+      "contentLength": 11968,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V10_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "d5506a15f8bc696c8d6772415953092d006a11b1",
+      "contentLength": 11968,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V01_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "4e759101a0265cf91169d7a1a8a8afcc384683ab",
+      "contentLength": 19852,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V01_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "d390ab154ef55fb2a771eaa21bc5fd9ebd5986fc",
+      "contentLength": 11756,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V02_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "8cc37427444b507501e5b2ae7f88cfc20b5f1575",
+      "contentLength": 19832,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V02_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "999d768f67d551665ed77a9936fc134be2234e88",
+      "contentLength": 11776,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V03_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "a759f92797980f701ade3abc7f17c1616c18c85c",
+      "contentLength": 19868,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V03_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "2d1fc91c8b3de8aeabe86890bee64dcb192c33b6",
+      "contentLength": 11808,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V04_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "7e1f4580fd5681eb57ce378802bad9bebd3306b9",
+      "contentLength": 20052,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V04_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "73699ab4b687eb1a8aeddfb3ab02eaebf0d27126",
+      "contentLength": 11968,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V05_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "88281d2f8aaf4d0060d34dc357eaab09ec24c268",
+      "contentLength": 19996,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V05_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "e8a01145f45a47f655b0633158bde6588c4b0b7e",
+      "contentLength": 11932,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V06_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "c92de89f6ed96b27b687563cb7d9f81af0664036",
+      "contentLength": 20068,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V06_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "c9840e98ff28d0192e2d4a676b6cca01bee79350",
+      "contentLength": 12004,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V07_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "9f373560d92ce73d3652e5bf233321e4889f9a70",
+      "contentLength": 20180,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V07_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "493b8d4810d677b20320935c95b95b786c1b8b1b",
+      "contentLength": 12092,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V08_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "7beb1f3bea1acb806996754e7b414824e58829b5",
+      "contentLength": 20092,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V08_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "a5d2ba5503ef8cc770ac363aa7979a8dfe51a5bc",
+      "contentLength": 12016,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V09_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "c284740fcce778ea5a2b8d884ce8c39796faa491",
+      "contentLength": 20184,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V09_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "edbff19185baaf17aaf2d595940c04fddf7aaf11",
+      "contentLength": 12120,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V10_LOD0_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "c8e2b7b22ec6f29e58c70e7ce88e7213d3fc975f",
+      "contentLength": 20272,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V10_LOD1_CANDIDATE.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "b6283dd664fa33d3e8a91de0aa2e7f9837fe4e96",
+      "contentLength": 12192,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/candidate-manifest.json",
+      "kind": "json",
+      "exists": true,
+      "references": [],
+      "blobSha": "10c8a2dc49f927a068713affe35fddf58019824c",
+      "contentLength": 103259,
+      "verifiedBy": "exact Git tree blob hash"
+    },
+    {
+      "path": "assets/generated/layer3-candidates/registered-model-candidates.json",
+      "kind": "json",
+      "exists": true,
+      "references": [],
+      "blobSha": "b4c97486e4ee780a9ded6497ba1ab93d9b734918",
+      "contentLength": 91559,
+      "verifiedBy": "exact Git tree blob hash"
     }
   ],
   "notVerified": [
@@ -25931,6 +27398,4081 @@
       "license": "project-generated",
       "qualityStatus": "test-stage-or-design",
       "testResult": "pending"
+    },
+    {
+      "assetId": "FILE-404",
+      "kind": "workflow",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": ".github/workflows/layer3-asset-persist.yml",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "124616174eb8878dd531936681139010879743df",
+      "contentMetadata": {
+        "contentLength": 2696
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "124616174eb8878dd531936681139010879743df",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-405",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V01_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "7d8c643b74538308dfd7dad29b955bcc30ff23f8",
+      "contentMetadata": {
+        "contentLength": 29928
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "7d8c643b74538308dfd7dad29b955bcc30ff23f8",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-406",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V01_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "276c00fd879c5f153261e4487800d4b68535752c",
+      "contentMetadata": {
+        "contentLength": 21260
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "276c00fd879c5f153261e4487800d4b68535752c",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-407",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V02_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "ee2b4c1fcb67e10acbcc24ab7634280a0cda4120",
+      "contentMetadata": {
+        "contentLength": 30064
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "ee2b4c1fcb67e10acbcc24ab7634280a0cda4120",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-408",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V02_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "1ca5fbddd0d1aa02d17cdbf482d41cb90ab8e2c7",
+      "contentMetadata": {
+        "contentLength": 21392
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "1ca5fbddd0d1aa02d17cdbf482d41cb90ab8e2c7",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-409",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V03_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "80f2d513d47d4221af62f4b659dd10492b8706b9",
+      "contentMetadata": {
+        "contentLength": 29992
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "80f2d513d47d4221af62f4b659dd10492b8706b9",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-410",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V03_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "af90d5b30178a1d207e1a136c22a72e51587a606",
+      "contentMetadata": {
+        "contentLength": 21328
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "af90d5b30178a1d207e1a136c22a72e51587a606",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-411",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V04_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "24f92cc1ce6b9feed7b6ae254c3810df71bd6cc5",
+      "contentMetadata": {
+        "contentLength": 30216
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "24f92cc1ce6b9feed7b6ae254c3810df71bd6cc5",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-412",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V04_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "a27ca6dc524709a580e1c1d2c7be3b98a6f3e417",
+      "contentMetadata": {
+        "contentLength": 21544
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "a27ca6dc524709a580e1c1d2c7be3b98a6f3e417",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-413",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V05_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "45017bc52897d73c0643e67657946b0878a999c6",
+      "contentMetadata": {
+        "contentLength": 30152
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "45017bc52897d73c0643e67657946b0878a999c6",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-414",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V05_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "c3906da11bb2024b763691efba601471c98246fc",
+      "contentMetadata": {
+        "contentLength": 21492
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "c3906da11bb2024b763691efba601471c98246fc",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-415",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V06_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "7a986a06ab9f4db454525c711c4d2eba7f544343",
+      "contentMetadata": {
+        "contentLength": 30292
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "7a986a06ab9f4db454525c711c4d2eba7f544343",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-416",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V06_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "bbe4079471b245a41a09716109e7cb09f08fdeca",
+      "contentMetadata": {
+        "contentLength": 21628
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "bbe4079471b245a41a09716109e7cb09f08fdeca",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-417",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V07_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "bb40483546c93ce2b0eb5511a79d44eb5e0dc5f6",
+      "contentMetadata": {
+        "contentLength": 30352
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "bb40483546c93ce2b0eb5511a79d44eb5e0dc5f6",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-418",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V07_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "453b124d036f1e6b015987adff99bb9830946ef7",
+      "contentMetadata": {
+        "contentLength": 21684
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "453b124d036f1e6b015987adff99bb9830946ef7",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-419",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V08_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "fdf8db3f045bcc73182130da8db124adcd2ec522",
+      "contentMetadata": {
+        "contentLength": 30364
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "fdf8db3f045bcc73182130da8db124adcd2ec522",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-420",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V08_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "6182aff129fbb800342a13c3ea3f3f095d046213",
+      "contentMetadata": {
+        "contentLength": 21696
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "6182aff129fbb800342a13c3ea3f3f095d046213",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-421",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V09_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "e8cd64ec7bbaafaa8a9037db3949d81f3a0331d7",
+      "contentMetadata": {
+        "contentLength": 30504
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "e8cd64ec7bbaafaa8a9037db3949d81f3a0331d7",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-422",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V09_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "9efde7a920fba216e51aa2a51cb5b63ca0314cce",
+      "contentMetadata": {
+        "contentLength": 21832
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "9efde7a920fba216e51aa2a51cb5b63ca0314cce",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-423",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V10_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "d8e828bed4bed7812a13ee8ea4e12e70e28c5f49",
+      "contentMetadata": {
+        "contentLength": 30544
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "d8e828bed4bed7812a13ee8ea4e12e70e28c5f49",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-424",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V10_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "3506a6a981f2c2980747b44f10764963a8e82b14",
+      "contentMetadata": {
+        "contentLength": 21872
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "3506a6a981f2c2980747b44f10764963a8e82b14",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-425",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V01_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "3a62254110ebb43cd25c3ecc4a3d116257436c6b",
+      "contentMetadata": {
+        "contentLength": 13296
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "3a62254110ebb43cd25c3ecc4a3d116257436c6b",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-426",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V01_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "a359917dc3470036924d55702dfef7328db1f392",
+      "contentMetadata": {
+        "contentLength": 12108
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "a359917dc3470036924d55702dfef7328db1f392",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-427",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V02_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "b09b3072486e08cf706787564272e5eb85e0a601",
+      "contentMetadata": {
+        "contentLength": 15652
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "b09b3072486e08cf706787564272e5eb85e0a601",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-428",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V02_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "10650b0db98eb5fa603b13790e62dc56e4712358",
+      "contentMetadata": {
+        "contentLength": 12144
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "10650b0db98eb5fa603b13790e62dc56e4712358",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-429",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V03_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "a3424eecd412cf9b063716bc8ba90a8cad7c3a49",
+      "contentMetadata": {
+        "contentLength": 17940
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "a3424eecd412cf9b063716bc8ba90a8cad7c3a49",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-430",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V03_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "fd1abbe6d0da30d254dfb266bc4b11403c389c08",
+      "contentMetadata": {
+        "contentLength": 12148
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "fd1abbe6d0da30d254dfb266bc4b11403c389c08",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-431",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V04_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "43094e6e1a5f22bd364a256790bb91ccda2b0daa",
+      "contentMetadata": {
+        "contentLength": 13324
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "43094e6e1a5f22bd364a256790bb91ccda2b0daa",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-432",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V04_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "de64e6e7bf09364fa87e12efae85b4ba9a759504",
+      "contentMetadata": {
+        "contentLength": 12092
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "de64e6e7bf09364fa87e12efae85b4ba9a759504",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-433",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V05_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "181a986320962798a12d3ebed24a7b1769af112c",
+      "contentMetadata": {
+        "contentLength": 15596
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "181a986320962798a12d3ebed24a7b1769af112c",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-434",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V05_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "18a862d0d1d253bbd41a3bc9621459d6f3ffbde4",
+      "contentMetadata": {
+        "contentLength": 12128
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "18a862d0d1d253bbd41a3bc9621459d6f3ffbde4",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-435",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V06_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "d35662e40b9bead4f456708b6331073677e36833",
+      "contentMetadata": {
+        "contentLength": 17936
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "d35662e40b9bead4f456708b6331073677e36833",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-436",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V06_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "7bbc8f83692509240a43fcc6c1310261a1f2c9dd",
+      "contentMetadata": {
+        "contentLength": 12144
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "7bbc8f83692509240a43fcc6c1310261a1f2c9dd",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-437",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V07_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "7dae87327c528df8b61402a86840093465985d5f",
+      "contentMetadata": {
+        "contentLength": 13356
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "7dae87327c528df8b61402a86840093465985d5f",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-438",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V07_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "ab2f3c21345babc9cee090626f3e289069d0e4df",
+      "contentMetadata": {
+        "contentLength": 12128
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "ab2f3c21345babc9cee090626f3e289069d0e4df",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-439",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V08_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "34cce9f91af09a97237c4c1d37e1df6817abe4b6",
+      "contentMetadata": {
+        "contentLength": 15592
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "34cce9f91af09a97237c4c1d37e1df6817abe4b6",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-440",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V08_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "ff573a217721ac009dcf8b1874a8b24e14dff6f7",
+      "contentMetadata": {
+        "contentLength": 12112
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "ff573a217721ac009dcf8b1874a8b24e14dff6f7",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-441",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V09_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "dfe9d3261095a8690fb935344e34d9982df0d564",
+      "contentMetadata": {
+        "contentLength": 17880
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "dfe9d3261095a8690fb935344e34d9982df0d564",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-442",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V09_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "b2ad189c65d308de5f2d8b90f302d6d34be5b6f0",
+      "contentMetadata": {
+        "contentLength": 12128
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "b2ad189c65d308de5f2d8b90f302d6d34be5b6f0",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-443",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V10_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "016451bb16757e77ad3b04ef1a7eb4403b9142a1",
+      "contentMetadata": {
+        "contentLength": 13356
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "016451bb16757e77ad3b04ef1a7eb4403b9142a1",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-444",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V10_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "40a8ae51ecfa749356d22e80fad6a55822895702",
+      "contentMetadata": {
+        "contentLength": 12128
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "40a8ae51ecfa749356d22e80fad6a55822895702",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-445",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V01_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "eab1f1ad9e480eba3d2075c5eb0f1b48ce8929dd",
+      "contentMetadata": {
+        "contentLength": 23952
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "eab1f1ad9e480eba3d2075c5eb0f1b48ce8929dd",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-446",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V01_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "1a64583ea497b746a762c527f5f390ca0dc26d25",
+      "contentMetadata": {
+        "contentLength": 20752
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "1a64583ea497b746a762c527f5f390ca0dc26d25",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-447",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V02_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "a6c6a8a81dbb332e69c21a8064cec9bb00b2df84",
+      "contentMetadata": {
+        "contentLength": 24052
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "a6c6a8a81dbb332e69c21a8064cec9bb00b2df84",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-448",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V02_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "848e0b5c2f3014764ce537b4ecc9b80d11b6f96b",
+      "contentMetadata": {
+        "contentLength": 20856
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "848e0b5c2f3014764ce537b4ecc9b80d11b6f96b",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-449",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V03_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "41f5018a64547ee0916a8f344479d6e8efba961c",
+      "contentMetadata": {
+        "contentLength": 23984
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "41f5018a64547ee0916a8f344479d6e8efba961c",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-450",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V03_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "9d35f7651113c0ced1895bc8bd9128d74e00826f",
+      "contentMetadata": {
+        "contentLength": 20784
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "9d35f7651113c0ced1895bc8bd9128d74e00826f",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-451",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V04_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "33bd554303065f27b6d501671a13116ce64aceda",
+      "contentMetadata": {
+        "contentLength": 24200
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "33bd554303065f27b6d501671a13116ce64aceda",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-452",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V04_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "4b65e5bd0377227801cbfc553cbf71bd32ecb90e",
+      "contentMetadata": {
+        "contentLength": 21004
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "4b65e5bd0377227801cbfc553cbf71bd32ecb90e",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-453",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V05_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "de0481206bbe16afd6881a0cf35af8bc4a6a64a0",
+      "contentMetadata": {
+        "contentLength": 24152
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "de0481206bbe16afd6881a0cf35af8bc4a6a64a0",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-454",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V05_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "13febf51241405a107003b7a169b59ab03cce81f",
+      "contentMetadata": {
+        "contentLength": 20960
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "13febf51241405a107003b7a169b59ab03cce81f",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-455",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V06_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "98570e48c7f454e0980e6d23bde783633cdaf527",
+      "contentMetadata": {
+        "contentLength": 24280
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "98570e48c7f454e0980e6d23bde783633cdaf527",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-456",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V06_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "95fab3b239a57ebe73eed5b4b52b5db98db64eed",
+      "contentMetadata": {
+        "contentLength": 21080
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "95fab3b239a57ebe73eed5b4b52b5db98db64eed",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-457",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V07_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "8b4d4a87c6e22a5f2dcdb12180e327ee3e944ea8",
+      "contentMetadata": {
+        "contentLength": 24340
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "8b4d4a87c6e22a5f2dcdb12180e327ee3e944ea8",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-458",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V07_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "c0c273f597b152fa233af9b5f25a6a58dbec1bac",
+      "contentMetadata": {
+        "contentLength": 21148
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "c0c273f597b152fa233af9b5f25a6a58dbec1bac",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-459",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V08_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "59bff9e30b1c339cdfbfc200238b9854545ebafc",
+      "contentMetadata": {
+        "contentLength": 24356
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "59bff9e30b1c339cdfbfc200238b9854545ebafc",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-460",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V08_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "a631a817a95d2e40da95325608da2e775127de7d",
+      "contentMetadata": {
+        "contentLength": 21152
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "a631a817a95d2e40da95325608da2e775127de7d",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-461",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V09_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "685d7b954cbd418d8f342cd7b790f4585c102372",
+      "contentMetadata": {
+        "contentLength": 24496
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "685d7b954cbd418d8f342cd7b790f4585c102372",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-462",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V09_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "4e05a014afeb537a7716a8284c39a33cf056ca70",
+      "contentMetadata": {
+        "contentLength": 21300
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "4e05a014afeb537a7716a8284c39a33cf056ca70",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-463",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V10_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "2497dbc0059bb9c28bb329458c5d32585ec9a493",
+      "contentMetadata": {
+        "contentLength": 24532
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "2497dbc0059bb9c28bb329458c5d32585ec9a493",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-464",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V10_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "d9c4d350fb2ab1e6dd4099b9f8857df4851e7779",
+      "contentMetadata": {
+        "contentLength": 21332
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "d9c4d350fb2ab1e6dd4099b9f8857df4851e7779",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-465",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V01_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "a42dc197674cb7b6705da71b8db5cdbe373d27e8",
+      "contentMetadata": {
+        "contentLength": 23904
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "a42dc197674cb7b6705da71b8db5cdbe373d27e8",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-466",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V01_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "47996746bff91ba05082bb013c81defac0357ffb",
+      "contentMetadata": {
+        "contentLength": 22076
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "47996746bff91ba05082bb013c81defac0357ffb",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-467",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V02_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "e9b312818e21d70320510b5862a7b8d89da85990",
+      "contentMetadata": {
+        "contentLength": 23944
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "e9b312818e21d70320510b5862a7b8d89da85990",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-468",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V02_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "d8d93b15ec1b2423714f3b9c73f29fc19749e108",
+      "contentMetadata": {
+        "contentLength": 22112
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "d8d93b15ec1b2423714f3b9c73f29fc19749e108",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-469",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V03_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "76d615f79563bd58530897f33fbb38a7c7ff04a9",
+      "contentMetadata": {
+        "contentLength": 23900
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "76d615f79563bd58530897f33fbb38a7c7ff04a9",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-470",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V03_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "fc8bc49dd94a758062d3a742bf545bdb56765179",
+      "contentMetadata": {
+        "contentLength": 22124
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "fc8bc49dd94a758062d3a742bf545bdb56765179",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-471",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V04_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "abb9a6ba5f26d916147c4a26512a035a6aaea215",
+      "contentMetadata": {
+        "contentLength": 24124
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "abb9a6ba5f26d916147c4a26512a035a6aaea215",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-472",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V04_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "c510e32a334b2b8c059db3455eecebeeb0efc391",
+      "contentMetadata": {
+        "contentLength": 22296
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "c510e32a334b2b8c059db3455eecebeeb0efc391",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-473",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V05_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "e1faa4f30c07fabb0d53b090cea879f3a64a5b36",
+      "contentMetadata": {
+        "contentLength": 24108
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "e1faa4f30c07fabb0d53b090cea879f3a64a5b36",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-474",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V05_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "706ce52df6a920c6d2a32418964663b5a7335014",
+      "contentMetadata": {
+        "contentLength": 22280
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "706ce52df6a920c6d2a32418964663b5a7335014",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-475",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V06_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "7feb6b81a3078414f6b167419080272ae6b6f3a5",
+      "contentMetadata": {
+        "contentLength": 24180
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "7feb6b81a3078414f6b167419080272ae6b6f3a5",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-476",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V06_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "85e838bcda4d04d0f12bd3be8ebeff48f30a4e8a",
+      "contentMetadata": {
+        "contentLength": 22344
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "85e838bcda4d04d0f12bd3be8ebeff48f30a4e8a",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-477",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V07_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "d08c351d2939cdbd8b481600194827c66e1e182b",
+      "contentMetadata": {
+        "contentLength": 24260
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "d08c351d2939cdbd8b481600194827c66e1e182b",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-478",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V07_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "640ada4ba6194b8e6cd922be127e8b81da3b7c44",
+      "contentMetadata": {
+        "contentLength": 22428
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "640ada4ba6194b8e6cd922be127e8b81da3b7c44",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-479",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V08_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "8c1109ce3bd6df5da581df17526bff92d8d0eb9a",
+      "contentMetadata": {
+        "contentLength": 24152
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "8c1109ce3bd6df5da581df17526bff92d8d0eb9a",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-480",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V08_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "175302949d6f8c550dcb03c40e853d054e062cef",
+      "contentMetadata": {
+        "contentLength": 22320
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "175302949d6f8c550dcb03c40e853d054e062cef",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-481",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V09_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "ab2013b12a2afe9eb2f2705bf27cc6f0eff23335",
+      "contentMetadata": {
+        "contentLength": 24292
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "ab2013b12a2afe9eb2f2705bf27cc6f0eff23335",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-482",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V09_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "89d329faafaadbe99190e91f5f3661eec6ea9b22",
+      "contentMetadata": {
+        "contentLength": 22460
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "89d329faafaadbe99190e91f5f3661eec6ea9b22",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-483",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V10_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "72ba9d38921a94765de7343cf77bab201d59dafc",
+      "contentMetadata": {
+        "contentLength": 24364
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "72ba9d38921a94765de7343cf77bab201d59dafc",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-484",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V10_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "9f897fa64b0eb4bb2e05da9bbdadb06860335cbb",
+      "contentMetadata": {
+        "contentLength": 22536
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "9f897fa64b0eb4bb2e05da9bbdadb06860335cbb",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-485",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V01_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "023947efd4d1fd433058b52105e4c720f0d8dc7b",
+      "contentMetadata": {
+        "contentLength": 13680
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "023947efd4d1fd433058b52105e4c720f0d8dc7b",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-486",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V01_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "b619535fb2ddbe9f6e586f6985b59f7592935a72",
+      "contentMetadata": {
+        "contentLength": 10976
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "b619535fb2ddbe9f6e586f6985b59f7592935a72",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-487",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V02_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "25c8f45a7277adcf0b689d06ce3e19196655294c",
+      "contentMetadata": {
+        "contentLength": 13756
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "25c8f45a7277adcf0b689d06ce3e19196655294c",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-488",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V02_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "336e4d04330cb28f3960f219d27612af351e681c",
+      "contentMetadata": {
+        "contentLength": 11020
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "336e4d04330cb28f3960f219d27612af351e681c",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-489",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V03_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "acbfbb748fd9beadfa8d6ccc8350397760bc1ab1",
+      "contentMetadata": {
+        "contentLength": 13780
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "acbfbb748fd9beadfa8d6ccc8350397760bc1ab1",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-490",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V03_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "fc90b24bd13532fcba568e3acdef55a60d6099dc",
+      "contentMetadata": {
+        "contentLength": 11044
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "fc90b24bd13532fcba568e3acdef55a60d6099dc",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-491",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V04_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "61d275d0eaf2482fffb98da0c8e61ce0b4109540",
+      "contentMetadata": {
+        "contentLength": 13936
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "61d275d0eaf2482fffb98da0c8e61ce0b4109540",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-492",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V04_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "c6bcfee18b5a404a35bc538488535bb862b08c6a",
+      "contentMetadata": {
+        "contentLength": 11200
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "c6bcfee18b5a404a35bc538488535bb862b08c6a",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-493",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V05_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "14ac5b809a174c2ee9931090a986ff8a2488469c",
+      "contentMetadata": {
+        "contentLength": 13924
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "14ac5b809a174c2ee9931090a986ff8a2488469c",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-494",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V05_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "d6267665bf0dcf1de5083eac93e2a8c155925274",
+      "contentMetadata": {
+        "contentLength": 11180
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "d6267665bf0dcf1de5083eac93e2a8c155925274",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-495",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V06_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "b0a4c78c5f51eaf285281aed2b309514ccb1aa0d",
+      "contentMetadata": {
+        "contentLength": 13980
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "b0a4c78c5f51eaf285281aed2b309514ccb1aa0d",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-496",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V06_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "eb915de12ec579bac60d291b0660566ece33a992",
+      "contentMetadata": {
+        "contentLength": 11248
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "eb915de12ec579bac60d291b0660566ece33a992",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-497",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V07_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "c3ebbfb7606a9f27dee912aca651d76f5abc9712",
+      "contentMetadata": {
+        "contentLength": 14068
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "c3ebbfb7606a9f27dee912aca651d76f5abc9712",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-498",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V07_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "42a124739600a4048a4b1ed176cf3a75c2acb2b1",
+      "contentMetadata": {
+        "contentLength": 11332
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "42a124739600a4048a4b1ed176cf3a75c2acb2b1",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-499",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V08_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "35b1a1f61121e0b0bd94956c5f75481905bfd186",
+      "contentMetadata": {
+        "contentLength": 14008
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "35b1a1f61121e0b0bd94956c5f75481905bfd186",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-500",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V08_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "aa122ddf9c8dc6b4b0797a8fbbd5b0c47132f97c",
+      "contentMetadata": {
+        "contentLength": 11268
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "aa122ddf9c8dc6b4b0797a8fbbd5b0c47132f97c",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-501",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V09_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "c7b6e55d3a3c01ef073c23529508c1ce17029033",
+      "contentMetadata": {
+        "contentLength": 14104
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "c7b6e55d3a3c01ef073c23529508c1ce17029033",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-502",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V09_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "9aea76eb3ebee5c8ea8014e6339415efaddf9ac8",
+      "contentMetadata": {
+        "contentLength": 11364
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "9aea76eb3ebee5c8ea8014e6339415efaddf9ac8",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-503",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V10_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "cfc0d41b00f108f49dfbcb4ebcb0980e46bd791a",
+      "contentMetadata": {
+        "contentLength": 14180
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "cfc0d41b00f108f49dfbcb4ebcb0980e46bd791a",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-504",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V10_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "0385698dc2f48d1e1d5560b737a0331e9798b95d",
+      "contentMetadata": {
+        "contentLength": 11440
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "0385698dc2f48d1e1d5560b737a0331e9798b95d",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-505",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V01_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "e8bfead5b7602f8e24aa75c83e2efbce6861c84e",
+      "contentMetadata": {
+        "contentLength": 25856
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "e8bfead5b7602f8e24aa75c83e2efbce6861c84e",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-506",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V01_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "a4eced5486678b0e0061eba4857450e6e9cf0aa0",
+      "contentMetadata": {
+        "contentLength": 21544
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "a4eced5486678b0e0061eba4857450e6e9cf0aa0",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-507",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V02_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "c3bd1dd80e1777516123bbec18a72dfe2448aae3",
+      "contentMetadata": {
+        "contentLength": 26108
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "c3bd1dd80e1777516123bbec18a72dfe2448aae3",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-508",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V02_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "daa371df9e8fbb6486fd55f5b4feb29f04d67e68",
+      "contentMetadata": {
+        "contentLength": 21780
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "daa371df9e8fbb6486fd55f5b4feb29f04d67e68",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-509",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V03_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "dbb7c26941b8ac4fff35fbef4c4312422670dbf0",
+      "contentMetadata": {
+        "contentLength": 26024
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "dbb7c26941b8ac4fff35fbef4c4312422670dbf0",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-510",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V03_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "c72675c998c49b303a2930d74537742e7d355ac1",
+      "contentMetadata": {
+        "contentLength": 21712
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "c72675c998c49b303a2930d74537742e7d355ac1",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-511",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V04_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "95a90a59b7f098e588e5065e72635769f5d0832e",
+      "contentMetadata": {
+        "contentLength": 26232
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "95a90a59b7f098e588e5065e72635769f5d0832e",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-512",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V04_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "d317d4b4a701c40d418a8a736c20b462a5f9e604",
+      "contentMetadata": {
+        "contentLength": 21916
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "d317d4b4a701c40d418a8a736c20b462a5f9e604",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-513",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V05_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "6824676e3734be58ebd7e19abc691ed6d5b394e3",
+      "contentMetadata": {
+        "contentLength": 26184
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "6824676e3734be58ebd7e19abc691ed6d5b394e3",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-514",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V05_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "6d2a46aef3623986bd8371046fabd5798ecc9521",
+      "contentMetadata": {
+        "contentLength": 21880
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "6d2a46aef3623986bd8371046fabd5798ecc9521",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-515",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V06_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "dbb8cfbe8c17b416f08a82dbd10784e80327fbb5",
+      "contentMetadata": {
+        "contentLength": 26304
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "dbb8cfbe8c17b416f08a82dbd10784e80327fbb5",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-516",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V06_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "bf6297fcf8e4d99f50b2c8aeb6716b2d448f2ea3",
+      "contentMetadata": {
+        "contentLength": 21996
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "bf6297fcf8e4d99f50b2c8aeb6716b2d448f2ea3",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-517",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V07_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "f32bec36f7d864eddeea93d38989a1ca831965f0",
+      "contentMetadata": {
+        "contentLength": 26380
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "f32bec36f7d864eddeea93d38989a1ca831965f0",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-518",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V07_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "6f239b5913f382a8777b8e25b3eb17bfd7a9cb09",
+      "contentMetadata": {
+        "contentLength": 22064
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "6f239b5913f382a8777b8e25b3eb17bfd7a9cb09",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-519",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V08_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "e507b39c8148e2bba21dbcc1596f41d7e4d0cfa5",
+      "contentMetadata": {
+        "contentLength": 26384
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "e507b39c8148e2bba21dbcc1596f41d7e4d0cfa5",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-520",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V08_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "2c164829a06bb58c34a9b41efd3c691d2fb68f0e",
+      "contentMetadata": {
+        "contentLength": 22072
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "2c164829a06bb58c34a9b41efd3c691d2fb68f0e",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-521",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V09_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "efd0152b836d0456ea46787922ddb01605a504b7",
+      "contentMetadata": {
+        "contentLength": 26524
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "efd0152b836d0456ea46787922ddb01605a504b7",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-522",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V09_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "0e9dcf83505e7a105fb82f39b32574d606d20610",
+      "contentMetadata": {
+        "contentLength": 22212
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "0e9dcf83505e7a105fb82f39b32574d606d20610",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-523",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V10_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "66ecefa1b2bfafe75fb55ade89f9effecaaf01af",
+      "contentMetadata": {
+        "contentLength": 26484
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "66ecefa1b2bfafe75fb55ade89f9effecaaf01af",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-524",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V10_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "75f476910b1965df0f9fc12dcfc8752a1963ac8d",
+      "contentMetadata": {
+        "contentLength": 22188
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "75f476910b1965df0f9fc12dcfc8752a1963ac8d",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-525",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V01_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "17ebfc245af072da8bcce6d97eaab23bd5368d99",
+      "contentMetadata": {
+        "contentLength": 11868
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "17ebfc245af072da8bcce6d97eaab23bd5368d99",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-526",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V01_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "684a5b0c547b57d2b498df22fcc31ec68925708f",
+      "contentMetadata": {
+        "contentLength": 11872
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "684a5b0c547b57d2b498df22fcc31ec68925708f",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-527",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V02_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "db53e93e27d4d53323d02a2cf3e842efcf609885",
+      "contentMetadata": {
+        "contentLength": 11888
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "db53e93e27d4d53323d02a2cf3e842efcf609885",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-528",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V02_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "e9767f70e51a05830c45fcdbc5ec477825becb6b",
+      "contentMetadata": {
+        "contentLength": 11888
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "e9767f70e51a05830c45fcdbc5ec477825becb6b",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-529",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V03_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "44a4b30a54b7e429afabf9f3464e4d915a232ae8",
+      "contentMetadata": {
+        "contentLength": 11572
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "44a4b30a54b7e429afabf9f3464e4d915a232ae8",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-530",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V03_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "b5d6da208a2005992a6712ab1dc7781717755215",
+      "contentMetadata": {
+        "contentLength": 11572
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "b5d6da208a2005992a6712ab1dc7781717755215",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-531",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V04_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "4eadff44e48d035a9455d2531cc7edfe0dd27ed7",
+      "contentMetadata": {
+        "contentLength": 11804
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "4eadff44e48d035a9455d2531cc7edfe0dd27ed7",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-532",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V04_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "dd4a9d4800a9512f61fbb5834ec01b87473e7e0c",
+      "contentMetadata": {
+        "contentLength": 11804
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "dd4a9d4800a9512f61fbb5834ec01b87473e7e0c",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-533",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V05_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "00378c979f31bda56e2d8e617944626099317bd4",
+      "contentMetadata": {
+        "contentLength": 11860
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "00378c979f31bda56e2d8e617944626099317bd4",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-534",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V05_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "c89ffb644725a8364426fb78a6958fbc8efcb8fe",
+      "contentMetadata": {
+        "contentLength": 11860
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "c89ffb644725a8364426fb78a6958fbc8efcb8fe",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-535",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V06_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "ea9da0b438c12a94ec5dac6c3f71e6937b0626dc",
+      "contentMetadata": {
+        "contentLength": 11936
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "ea9da0b438c12a94ec5dac6c3f71e6937b0626dc",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-536",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V06_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "53d77827aa37903a50d45de8ed71d6cde7c5ac98",
+      "contentMetadata": {
+        "contentLength": 11936
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "53d77827aa37903a50d45de8ed71d6cde7c5ac98",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-537",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V07_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "b712053d021423e4170fbdc5c3fbb589f3cdaf18",
+      "contentMetadata": {
+        "contentLength": 11836
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "b712053d021423e4170fbdc5c3fbb589f3cdaf18",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-538",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V07_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "def240ea24a5ac401656d2b67e2540aa0fb22614",
+      "contentMetadata": {
+        "contentLength": 11836
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "def240ea24a5ac401656d2b67e2540aa0fb22614",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-539",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V08_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "cc3eb674034fc4bf03427f311e73f11e0afefd3f",
+      "contentMetadata": {
+        "contentLength": 11736
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "cc3eb674034fc4bf03427f311e73f11e0afefd3f",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-540",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V08_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "fe84ed4bce709a473e4c4111aa1e95940c2b42a7",
+      "contentMetadata": {
+        "contentLength": 11736
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "fe84ed4bce709a473e4c4111aa1e95940c2b42a7",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-541",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V09_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "55a4bda2efa50a949b3930c97dc972ade844a383",
+      "contentMetadata": {
+        "contentLength": 12004
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "55a4bda2efa50a949b3930c97dc972ade844a383",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-542",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V09_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "c806df824c24568bbaf12acb876ed3eb2992d6f2",
+      "contentMetadata": {
+        "contentLength": 12004
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "c806df824c24568bbaf12acb876ed3eb2992d6f2",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-543",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V10_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "32ec2c7d0992e2752aa7549723ea05b5b549ccc6",
+      "contentMetadata": {
+        "contentLength": 11968
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "32ec2c7d0992e2752aa7549723ea05b5b549ccc6",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-544",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V10_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "d5506a15f8bc696c8d6772415953092d006a11b1",
+      "contentMetadata": {
+        "contentLength": 11968
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "d5506a15f8bc696c8d6772415953092d006a11b1",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-545",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V01_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "4e759101a0265cf91169d7a1a8a8afcc384683ab",
+      "contentMetadata": {
+        "contentLength": 19852
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "4e759101a0265cf91169d7a1a8a8afcc384683ab",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-546",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V01_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "d390ab154ef55fb2a771eaa21bc5fd9ebd5986fc",
+      "contentMetadata": {
+        "contentLength": 11756
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "d390ab154ef55fb2a771eaa21bc5fd9ebd5986fc",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-547",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V02_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "8cc37427444b507501e5b2ae7f88cfc20b5f1575",
+      "contentMetadata": {
+        "contentLength": 19832
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "8cc37427444b507501e5b2ae7f88cfc20b5f1575",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-548",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V02_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "999d768f67d551665ed77a9936fc134be2234e88",
+      "contentMetadata": {
+        "contentLength": 11776
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "999d768f67d551665ed77a9936fc134be2234e88",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-549",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V03_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "a759f92797980f701ade3abc7f17c1616c18c85c",
+      "contentMetadata": {
+        "contentLength": 19868
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "a759f92797980f701ade3abc7f17c1616c18c85c",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-550",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V03_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "2d1fc91c8b3de8aeabe86890bee64dcb192c33b6",
+      "contentMetadata": {
+        "contentLength": 11808
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "2d1fc91c8b3de8aeabe86890bee64dcb192c33b6",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-551",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V04_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "7e1f4580fd5681eb57ce378802bad9bebd3306b9",
+      "contentMetadata": {
+        "contentLength": 20052
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "7e1f4580fd5681eb57ce378802bad9bebd3306b9",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-552",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V04_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "73699ab4b687eb1a8aeddfb3ab02eaebf0d27126",
+      "contentMetadata": {
+        "contentLength": 11968
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "73699ab4b687eb1a8aeddfb3ab02eaebf0d27126",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-553",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V05_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "88281d2f8aaf4d0060d34dc357eaab09ec24c268",
+      "contentMetadata": {
+        "contentLength": 19996
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "88281d2f8aaf4d0060d34dc357eaab09ec24c268",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-554",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V05_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "e8a01145f45a47f655b0633158bde6588c4b0b7e",
+      "contentMetadata": {
+        "contentLength": 11932
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "e8a01145f45a47f655b0633158bde6588c4b0b7e",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-555",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V06_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "c92de89f6ed96b27b687563cb7d9f81af0664036",
+      "contentMetadata": {
+        "contentLength": 20068
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "c92de89f6ed96b27b687563cb7d9f81af0664036",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-556",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V06_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "c9840e98ff28d0192e2d4a676b6cca01bee79350",
+      "contentMetadata": {
+        "contentLength": 12004
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "c9840e98ff28d0192e2d4a676b6cca01bee79350",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-557",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V07_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "9f373560d92ce73d3652e5bf233321e4889f9a70",
+      "contentMetadata": {
+        "contentLength": 20180
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "9f373560d92ce73d3652e5bf233321e4889f9a70",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-558",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V07_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "493b8d4810d677b20320935c95b95b786c1b8b1b",
+      "contentMetadata": {
+        "contentLength": 12092
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "493b8d4810d677b20320935c95b95b786c1b8b1b",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-559",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V08_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "7beb1f3bea1acb806996754e7b414824e58829b5",
+      "contentMetadata": {
+        "contentLength": 20092
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "7beb1f3bea1acb806996754e7b414824e58829b5",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-560",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V08_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "a5d2ba5503ef8cc770ac363aa7979a8dfe51a5bc",
+      "contentMetadata": {
+        "contentLength": 12016
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "a5d2ba5503ef8cc770ac363aa7979a8dfe51a5bc",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-561",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V09_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "c284740fcce778ea5a2b8d884ce8c39796faa491",
+      "contentMetadata": {
+        "contentLength": 20184
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "c284740fcce778ea5a2b8d884ce8c39796faa491",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-562",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V09_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "edbff19185baaf17aaf2d595940c04fddf7aaf11",
+      "contentMetadata": {
+        "contentLength": 12120
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "edbff19185baaf17aaf2d595940c04fddf7aaf11",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-563",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V10_LOD0_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "c8e2b7b22ec6f29e58c70e7ce88e7213d3fc975f",
+      "contentMetadata": {
+        "contentLength": 20272
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "c8e2b7b22ec6f29e58c70e7ce88e7213d3fc975f",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-564",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V10_LOD1_CANDIDATE.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "b6283dd664fa33d3e8a91de0aa2e7f9837fe4e96",
+      "contentMetadata": {
+        "contentLength": 12192
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "b6283dd664fa33d3e8a91de0aa2e7f9837fe4e96",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-565",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/candidate-manifest.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "10c8a2dc49f927a068713affe35fddf58019824c",
+      "contentMetadata": {
+        "contentLength": 103259
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "10c8a2dc49f927a068713affe35fddf58019824c",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
+    },
+    {
+      "assetId": "FILE-566",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/generated/layer3-candidates/registered-model-candidates.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "blobSha": "b4c97486e4ee780a9ded6497ba1ab93d9b734918",
+      "contentMetadata": {
+        "contentLength": 91559
+      },
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "b4c97486e4ee780a9ded6497ba1ab93d9b734918",
+          "note": "Registered verified persisted development candidate"
+        }
+      ]
     }
   ]
 }
