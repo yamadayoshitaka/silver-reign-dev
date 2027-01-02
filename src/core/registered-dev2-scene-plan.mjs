@@ -33,6 +33,12 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
   const o=object(p.masterId),def=parse(o),d=p.conditions?parse(p,'conditions'):{};
   if(def.kind==='road-network'){
    need(p.layer===3&&Array.isArray(d.centerline)&&d.centerline.length>=2&&d.centerline.every(point)&&d.widthM>0&&d.guardrailPitchM>0,'街道定義不正');
+   need(Number.isFinite(d.widthM)&&Number.isFinite(d.guardrailPitchM)&&d.centerline.every(v=>Number.isFinite(v.x)&&Number.isFinite(v.z)),'街道寸法不正');
+   const roadGeometry=catalog.renderPolicy?.roadGeometry;
+   if(roadGeometry){
+    need(Number.isFinite(roadGeometry.segmentLengthMeters)&&roadGeometry.segmentLengthMeters>0&&Number.isSafeInteger(roadGeometry.maxSegmentsPerCenterlineEdge)&&roadGeometry.maxSegmentsPerCenterlineEdge>0,'街道分割マスタ不正');
+    need(d.centerline.slice(1).every((v,i)=>Math.hypot(v.x-d.centerline[i].x,v.z-d.centerline[i].z)<=roadGeometry.segmentLengthMeters*roadGeometry.maxSegmentsPerCenterlineEdge),'街道分割上限超過');
+   }
    const rail=object(d.guardrailAssetId);need(o.parts?.includes(rail.objectId)&&rail.geometryRef,'街道ASSY参照不正');
    const railDefinition=parse(rail),levels=['near','mid','far'];
    need(Array.isArray(rail.lodAssetIds)&&rail.lodAssetIds.length===3&&new Set(rail.lodAssetIds).size===3&&rail.lodAssetIds[2]===rail.geometryRef,'街道LOD参照不足: '+rail.objectId);

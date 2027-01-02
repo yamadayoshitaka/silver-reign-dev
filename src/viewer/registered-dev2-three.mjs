@@ -105,7 +105,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
   }
   const roadBatches=new Map(),worldProfile=gameplay?.worldProfile??await fetch(url("design/dev2-world-runtime-profile.json")).then(r=>{if(!r.ok)throw Error("world runtime profile missing");return r.json()});
   const roadGeometry=policy.roadGeometry;
-  if(!roadGeometry?.id||!['segmentLengthMeters','shoulderWidthFactor','minShoulderMeters','maxShoulderMeters','edgeOffsetFactor','maxEdgeOffsetMeters','uvRepeatMeters'].every(k=>Number.isFinite(roadGeometry[k])&&roadGeometry[k]>0)||!Number.isSafeInteger(roadGeometry.maxSegmentsPerCenterlineEdge)||roadGeometry.maxSegmentsPerCenterlineEdge<1||roadGeometry.maxShoulderMeters<roadGeometry.minShoulderMeters||roadGeometry.minShoulderMeters>roadGeometry.maxShoulderMeters)throw Error('Registered road geometry master invalid');
+  if(!roadGeometry?.id||!['segmentLengthMeters','shoulderWidthFactor','minShoulderMeters','maxShoulderMeters','edgeOffsetFactor','maxEdgeOffsetMeters','uvRepeatMeters'].every(k=>Number.isFinite(roadGeometry[k])&&roadGeometry[k]>0)||!Number.isSafeInteger(roadGeometry.maxSegmentsPerCenterlineEdge)||roadGeometry.maxSegmentsPerCenterlineEdge<1||roadGeometry.maxShoulderMeters<roadGeometry.minShoulderMeters)throw Error('Registered road geometry master invalid');
   for(const r of plan.roads){
    let roadDistanceMeters=0;
    if(!roadBatches.has(r.material.id))roadBatches.set(r.material.id,{mat:r.material,positions:[],uvs:[],indices:[]});
