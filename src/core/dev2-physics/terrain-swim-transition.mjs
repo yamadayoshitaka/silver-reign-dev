@@ -8,7 +8,10 @@ export function shouldEnterSwimming({waterY,terrainY,avatarY,neckHeightM,hasAvat
  if(waterY<=terrainY)return false; // Dry terrain above sea level is normal, not malformed water.
  // The dive controller keeps the feet at least 0.15m above seabed while
  // floating targets the neck 0.12m below the waterline: require 0.27m clearance.
- if(!hasAvatar||waterY-terrainY<neckHeightM+0.15+SURFACE_FACE_CLEARANCE_M)return false;
+ // The saved seabed fluctuates near the shore. Use a narrower exit band
+ // while already swimming, preventing one-sample swim/land oscillation.
+ const clearance=neckHeightM+0.15+(wasSwimming?0:SURFACE_FACE_CLEARANCE_M);
+ if(!hasAvatar||waterY-terrainY<clearance)return false;
  if(avatarY===null||avatarY===undefined)return true; // initial spawn in deep water
  // Hysteresis: the swimming target is slightly ABOVE the entry threshold.
  // Preserve swimming until the seabed becomes too shallow, without toggling.

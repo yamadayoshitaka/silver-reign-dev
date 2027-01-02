@@ -3001,8 +3001,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "2a70989323c9d35e09b2994da5ba01d72fa0b87e",
-      "contentLength": 1980,
+      "blobSha": "b0c4a1dbd5c567f11d5c69aef36ee234b5e41b00",
+      "contentLength": 2170,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3140,8 +3140,8 @@
         "src/core/terrain-locomotion.mjs",
         "data/migration/dev2-erindor/source-manifest.json"
       ],
-      "blobSha": "7ec3af2861604f2b35b84de32407a7b232310273",
-      "contentLength": 29285,
+      "blobSha": "66976b4eab239d087a517b6aa437030c72b82cae",
+      "contentLength": 29939,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18361,9 +18361,9 @@
           "note": "Swimmer surface restore and waterline hysteresis regression"
         }
       ],
-      "blobSha": "2a70989323c9d35e09b2994da5ba01d72fa0b87e",
+      "blobSha": "b0c4a1dbd5c567f11d5c69aef36ee234b5e41b00",
       "contentMetadata": {
-        "contentLength": 1980
+        "contentLength": 2170
       }
     },
     {
@@ -19415,9 +19415,9 @@
           "note": "Reject invalid underwater air budget; preserve immediate surface recovery contract"
         }
       ],
-      "blobSha": "7ec3af2861604f2b35b84de32407a7b232310273",
+      "blobSha": "66976b4eab239d087a517b6aa437030c72b82cae",
       "contentMetadata": {
-        "contentLength": 29285
+        "contentLength": 29939
       }
     },
     {

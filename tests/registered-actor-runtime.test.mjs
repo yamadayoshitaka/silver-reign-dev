@@ -525,3 +525,11 @@ test('water damage boundaries are exact at 25 and 30 seconds, and surfacing clea
  const surfaced=stepWaterVitals({...after25,underwaterSeconds:29.95,air:.05},{dt:0,swimming:true,submerged:false});
  assert.equal(surfaced.underwaterSeconds,0);assert.equal(surfaced.air,30);assert.equal(surfaced.drowned,false);
 });
+
+test('shoreline depth hysteresis retains registered swimming across a shallow L1 seam',()=>{
+ const f={waterY:-5,neckHeightM:1.6,avatarY:-6.5};
+ assert.equal(shouldEnterSwimming({...f,terrainY:-6.80,wasSwimming:false}),false,'new entry requires full face-clearance margin');
+ assert.equal(shouldEnterSwimming({...f,terrainY:-6.80,wasSwimming:true}),true,'already-swimming actor must not flip to falling at seam');
+ assert.equal(shouldEnterSwimming({...f,terrainY:-6.70,wasSwimming:true}),false,'actual shallow exit must still work');
+ assert.equal(shouldEnterSwimming({...f,terrainY:-5,wasSwimming:true}),false,'dry land must never keep swimming');
+});
