@@ -273,14 +273,14 @@
     },
     {
       "path": "src/core/stage-store.mjs",
-      "blobSha": "a0ab4253bfa6e5e120df5bb069a88fe6b990b15e",
+      "blobSha": "91dc8e1062fadc359c1a5c48145626b2d20fd82e",
       "exists": true,
       "kind": "code",
       "references": [
         "prototype/data-driven/stage-core.mjs"
       ],
-      "verifiedBy": "exact GitHub blob SHA",
-      "contentLength": 4977
+      "verifiedBy": "exact local Git blob hash",
+      "contentLength": 5679
     },
     {
       "path": "tests/stage-store.test.mjs",
@@ -5233,8 +5233,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/stage-store.mjs",
       "exists": true,
-      "blobSha": "a0ab4253bfa6e5e120df5bb069a88fe6b990b15e",
-      "version": 6,
+      "blobSha": "91dc8e1062fadc359c1a5c48145626b2d20fd82e",
+      "version": 7,
       "dependencies": [
         {
           "targetId": "FILE-003",
@@ -5265,7 +5265,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4977
+        "contentLength": 5679
       },
       "changeHistory": [
         {
@@ -5302,6 +5302,13 @@
           "previousBlobSha": "36edcc2306e819eb02ef993dac884d0a49ce7cb3",
           "blobSha": "3518605c1c94ea5801bbbd169c4594c9a91fbc99",
           "note": "Add saved-revision prefetch movement authorization and regression"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "a0ab4253bfa6e5e120df5bb069a88fe6b990b15e",
+          "blobSha": "91dc8e1062fadc359c1a5c48145626b2d20fd82e",
+          "note": "Dispatch registered event after persisted stage save without hardcoded event/program IDs"
         }
       ],
       "ciEvidence": {

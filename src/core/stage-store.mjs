@@ -18,7 +18,9 @@ export function stageDerivationJobs(saved){
   {id:revisionKey+':scene',dependsOn:[revisionKey+':collider'],kind:'scene'}
  ];
 }
-export async function commitStage(path,draft,masters){
+export async function commitStage(path,draft,masters,{dispatch,eventId}={}){
+ if((dispatch===undefined)!==(eventId===undefined))throw Error('Stage save event requires both dispatcher and registered event ID');
+ if(dispatch!==undefined&&(typeof dispatch!=='function'||typeof eventId!=='string'||!eventId.trim()))throw Error('Invalid stage save event binding');
  const key=resolve(path);
  const prior=queues.get(key)??Promise.resolve();
  const job=prior.catch(()=>{}).then(()=>withFileLock(key,async()=>{
@@ -33,7 +35,13 @@ export async function commitStage(path,draft,masters){
   return {saved,scene,derivationJobs};
  }));
  queues.set(key,job);
- try{return await job}finally{if(queues.get(key)===job)queues.delete(key)}
+ try{
+  const result=await job;
+  // The saved revision is authoritative; event/program IDs come from the caller's registry.
+  // Dispatch only after persistence and outside the file lock to avoid reentrant deadlocks.
+  if(dispatch)await dispatch(eventId,{stageId:result.saved.stageId,sourceRevision:result.saved.revision,derivationJobs:result.derivationJobs,saved:result.saved,scene:result.scene});
+  return result;
+ }finally{if(queues.get(key)===job)queues.delete(key)}
 }
 export async function loadSceneFromSavedStage(path,masters){
  return withFileLock(resolve(path),async()=>{
