@@ -32,14 +32,18 @@ try{
     if(s.hp<=0)throw Error('Actor died before swimming');
    }
    if(!entered||!swam)throw Error('Saved shoreline did not trigger embedded GLB swim');
-   // Advance into registered deep water before diving; the shoreline transition band is too shallow to surface in place.
-   let deepWater=null;
-   for(let i=0;i<180;i++){
+   // Swim to the registered sea-side sample, not a fixed number of frames: a
+   // long unconditional advance can cross the opposite shoreline on real L1.
+   let deepWater=swam;
+   const distanceToWater=st=>Math.hypot(st.x-shore.water.x,st.z-shore.water.z);
+   const firstDistance=distanceToWater(swam);
+   for(let i=0;i<180&&distanceToWater(deepWater)>0.75;i++){
     const st=await step({...direction,dt:1/30});
-    if(!st.swimming)throw Error('Left registered water while moving to dive depth');
+    if(!st.swimming)throw Error('Left registered water before reaching the sea-side sample: '+JSON.stringify({shore,firstDistance,current:{x:st.x,z:st.z},distance:distanceToWater(st)}));
+    if(distanceToWater(st)>=distanceToWater(deepWater))break;
     deepWater=st;
    }
-   if(!deepWater?.swimming)throw Error('No deep-water dive position');
+   if(!deepWater?.swimming)throw Error('No registered water at dive position');
    for(let i=0;i<300;i++){
     const s=await step({x:0,z:0,dive:true,dt:1/30});
     if(s.swimming&&s.submerged&&s.clipName==='dive'&&s.motionSource==='embedded-glb'){dived={...s};break}
