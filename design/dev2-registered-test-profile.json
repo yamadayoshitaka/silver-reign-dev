@@ -89,7 +89,8 @@
       "maxShoulderMeters": 2,
       "edgeOffsetFactor": 0.2,
       "maxEdgeOffsetMeters": 0.015,
-      "uvRepeatMeters": 4
+      "uvRepeatMeters": 4,
+      "maxSegmentsPerCenterlineEdge": 4096
     }
   },
   "sourcePaths": {

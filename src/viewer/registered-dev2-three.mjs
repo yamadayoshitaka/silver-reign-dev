@@ -107,6 +107,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
   const roadGeometry=policy.roadGeometry;
   if(!roadGeometry?.id||!['segmentLengthMeters','shoulderWidthFactor','minShoulderMeters','maxShoulderMeters','edgeOffsetFactor','maxEdgeOffsetMeters','uvRepeatMeters'].every(k=>Number.isFinite(roadGeometry[k])&&roadGeometry[k]>0)||roadGeometry.maxShoulderMeters<roadGeometry.minShoulderMeters)throw Error('Registered road geometry master invalid');
   for(const r of plan.roads){
+   let roadDistanceMeters=0;
    if(!roadBatches.has(r.material.id))roadBatches.set(r.material.id,{mat:r.material,positions:[],uvs:[],indices:[]});
    const b=roadBatches.get(r.material.id);
    for(let i=1;i<r.centerline.length;i++){
@@ -114,6 +115,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
     // Cross-section uses shared saved centerline, with tapered shoulders following actual L1.
     // Five vertices per slice: shoulders blend into the base without changing saved geography.
     const nx=-dz/len,nz=dx/len,steps=Math.max(1,Math.ceil(len/roadGeometry.segmentLengthMeters)),off=b.positions.length/3;
+    if(steps>roadGeometry.maxSegmentsPerCenterlineEdge)throw Error('Registered road segment budget exceeded: '+r.id);
     const shoulder=Math.min(roadGeometry.maxShoulderMeters,Math.max(roadGeometry.minShoulderMeters,r.width*roadGeometry.shoulderWidthFactor));
     const cross=[-r.width/2-shoulder,-r.width/2,0,r.width/2,r.width/2+shoulder];
     for(let j=0;j<=steps;j++){
@@ -123,13 +125,14 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
       const inner=k>0&&k<cross.length-1;
       const lift=inner?policy.roadVerticalOffsetMeters:Math.min(roadGeometry.maxEdgeOffsetMeters,policy.roadVerticalOffsetMeters*roadGeometry.edgeOffsetFactor);
       b.positions.push(x,(ground??seaLevel)+lift,z);
-      b.uvs.push(len*t/roadGeometry.uvRepeatMeters,(cross[k]+r.width/2+shoulder)/roadGeometry.uvRepeatMeters);
+      b.uvs.push((roadDistanceMeters+len*t)/roadGeometry.uvRepeatMeters,(cross[k]+r.width/2+shoulder)/roadGeometry.uvRepeatMeters);
      }
     }
     for(let j=0;j<steps;j++)for(let k=0;k<cross.length-1;k++){
      const n=off+j*cross.length+k;
      b.indices.push(n,n+1,n+cross.length,n+1,n+cross.length+1,n+cross.length);
     }
+    roadDistanceMeters+=len;
 
    }
   }
