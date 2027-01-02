@@ -4136,8 +4136,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "b94e22eb43f61190f20348a2d5622d578f6f9277",
-      "contentLength": 6400,
+      "blobSha": "4272244bb4e61e5b246ff18c4b2c40fbc97a2a8f",
+      "contentLength": 6441,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -25502,9 +25502,9 @@
           "note": "Master-driven water road slope and blocked-cell exclusion for layer-3 placement"
         }
       ],
-      "blobSha": "b94e22eb43f61190f20348a2d5622d578f6f9277",
+      "blobSha": "4272244bb4e61e5b246ff18c4b2c40fbc97a2a8f",
       "contentMetadata": {
-        "contentLength": 6400
+        "contentLength": 6441
       },
       "history": [
         {
