@@ -9,14 +9,20 @@
     "shallowOpacity": 0.18,
     "deepOpacity": 0.91,
     "depthMeters": 8,
-    "fresnelStrength": 0.4
+    "fresnelStrength": 0.4,
+    "foamWidthMeters": 0.8,
+    "foamStrength": 0.32,
+    "foamColor": "#d5e9e7",
+    "waveStrength": 0.25,
+    "waveScaleMeters": 7
   },
   "implementation": "src/viewer/registered-water-material.mjs",
   "constraints": [
     "depth attribute generated from saved 2D bathymetry",
     "no unregistered water rendering",
     "transparent material requires sorted surfaces and device validation",
-    "no change to existing swim collision or physics"
+    "no change to existing swim collision or physics",
+    "foam and wave are shader effects only; gameplay wave physics unchanged"
   ],
   "acceptance": {
     "shaderImplemented": true,
