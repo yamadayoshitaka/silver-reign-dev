@@ -3443,7 +3443,7 @@
       "references": [
         "src/core/registered-dev2-scene-plan.mjs"
       ],
-      "blobSha": "27919e259446482ebf691624c7faf3b48a659e35",
+      "blobSha": "bc81a2e7795143f7176f516ceaddf9a7b08cbb55",
       "contentLength": 7632,
       "verifiedBy": "exact local Git blob hash"
     },
@@ -21691,7 +21691,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-detail-stream.test.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [
         {
           "targetId": "FILE-262",
@@ -21728,9 +21728,15 @@
           "date": "2027-01-02",
           "previousBlobSha": "0b2ad738fb8ca30a17d764f18c28fdbc4c19d389",
           "blobSha": "27919e259446482ebf691624c7faf3b48a659e35"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "27919e259446482ebf691624c7faf3b48a659e35",
+          "blobSha": "bc81a2e7795143f7176f516ceaddf9a7b08cbb55"
         }
       ],
-      "blobSha": "27919e259446482ebf691624c7faf3b48a659e35",
+      "blobSha": "bc81a2e7795143f7176f516ceaddf9a7b08cbb55",
       "contentMetadata": {
         "contentLength": 7632
       }
