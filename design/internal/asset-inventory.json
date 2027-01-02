@@ -2278,7 +2278,7 @@
     },
     {
       "path": ".github/workflows/p245-dev-viewer.yml",
-      "blobSha": "af1d556666c94aaa5d4ee0f068fccf0113b815c2",
+      "blobSha": "663385e05c5ad0c25fdf170b2601e27919a929be",
       "exists": true,
       "kind": "workflow",
       "references": [
@@ -2287,7 +2287,7 @@
         "prototype/data-driven/erindor-p245-dev.html"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 19252
+      "contentLength": 19447
     },
     {
       "path": "design/character-management-registry.json",
@@ -4118,8 +4118,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "980822bb41d5fe0b7bdae062c6bd43ab2e1a362a",
-      "contentLength": 2941,
+      "blobSha": "fb55c7b7289da0802c98256a14102c6149c41b37",
+      "contentLength": 3673,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4136,8 +4136,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "85a6b678c270f351097f421a9975d32d7e08cc32",
-      "contentLength": 2432,
+      "blobSha": "daaf6755e02f0f50de9d639f3cd8ab0222fec836",
+      "contentLength": 2569,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -15763,7 +15763,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/p245-dev-viewer.yml",
       "exists": true,
-      "version": 17,
+      "version": 18,
       "dependencies": [
         {
           "targetId": "FILE-207",
@@ -15904,11 +15904,18 @@
           "previousBlobSha": "220a766668b8fe004f6b9bc9fc3a80e91ce65645",
           "blobSha": "af1d556666c94aaa5d4ee0f068fccf0113b815c2",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "af1d556666c94aaa5d4ee0f068fccf0113b815c2",
+          "blobSha": "663385e05c5ad0c25fdf170b2601e27919a929be",
+          "note": "Freeze L3 deployment and move legacy master IDs into registry"
         }
       ],
-      "blobSha": "af1d556666c94aaa5d4ee0f068fccf0113b815c2",
+      "blobSha": "663385e05c5ad0c25fdf170b2601e27919a929be",
       "contentMetadata": {
-        "contentLength": 19252
+        "contentLength": 19447
       }
     },
     {
@@ -25262,7 +25269,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/biome-nature-ocean-candidates.json",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25281,11 +25288,18 @@
           "previousBlobSha": null,
           "blobSha": "980822bb41d5fe0b7bdae062c6bd43ab2e1a362a",
           "note": "Registered preview adapter"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "980822bb41d5fe0b7bdae062c6bd43ab2e1a362a",
+          "blobSha": "fb55c7b7289da0802c98256a14102c6149c41b37",
+          "note": "Freeze L3 deployment and move legacy master IDs into registry"
         }
       ],
-      "blobSha": "980822bb41d5fe0b7bdae062c6bd43ab2e1a362a",
+      "blobSha": "fb55c7b7289da0802c98256a14102c6149c41b37",
       "contentMetadata": {
-        "contentLength": 2941
+        "contentLength": 3673
       }
     },
     {
@@ -25319,7 +25333,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-biome-patterns.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25331,11 +25345,18 @@
           "previousBlobSha": null,
           "blobSha": "85a6b678c270f351097f421a9975d32d7e08cc32",
           "note": "DD-01 registered existing asset"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "85a6b678c270f351097f421a9975d32d7e08cc32",
+          "blobSha": "daaf6755e02f0f50de9d639f3cd8ab0222fec836",
+          "note": "Freeze L3 deployment and move legacy master IDs into registry"
         }
       ],
-      "blobSha": "85a6b678c270f351097f421a9975d32d7e08cc32",
+      "blobSha": "daaf6755e02f0f50de9d639f3cd8ab0222fec836",
       "contentMetadata": {
-        "contentLength": 2432
+        "contentLength": 2569
       }
     },
     {

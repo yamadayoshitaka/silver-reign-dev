@@ -273,8 +273,10 @@ jobs:
           retention-days: 7
 
 
+  # Layer 3 is incomplete: CI and downloadable review artifacts remain enabled.
+  # Explicitly re-enable only after the complete L3 visual/performance acceptance gate.
   deploy-development-pages:
-    if: github.ref == 'refs/heads/dev-walk3d'
+    if: false # L3_DEPLOY_FREEZE: no intermediate development deployment
     needs: dev-viewer
     runs-on: ubuntu-latest
     concurrency:

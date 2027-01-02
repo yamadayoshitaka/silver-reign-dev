@@ -107,5 +107,26 @@
     "instanced": true,
     "qualityGate": "actual GLB bytes and triangle count",
     "formalPlacementAllowed": false
+  },
+  "existingRegisteredMasterIds": [
+    "ERD_FIELD_ROCK_INSTANCED_V1",
+    "ERD_GRASS_TUFT_INSTANCED_V1",
+    "ERD_LOW_SHRUB_INSTANCED_V1",
+    "ERD_WILDFLOWER_INSTANCED_V1"
+  ],
+  "layer3ReleaseGate": {
+    "status": "blocked",
+    "reason": "Complete all layer-3 assets, terrain patterns, PBR, LOD, instancing and physical device review before deploying",
+    "deploymentAllowed": false,
+    "requiredChecks": [
+      "all biome masters registered",
+      "large-to-small rock variants",
+      "grass, flowers, shrubs, trees, cactus and palm",
+      "PBR and shoreline transitions",
+      "LOD and instancing",
+      "no floating or buried placements",
+      "Pixel 8a visual and performance review",
+      "CI success"
+    ]
   }
 }
