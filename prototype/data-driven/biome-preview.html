@@ -61,7 +61,12 @@ else{
   // Prevent camera ground penetration and uncontrolled clipping on steep saved-map terrain.
   controls.minDistance=2;controls.maxDistance=Math.max(40,Math.hypot(bounds.maxX-bounds.minX,bounds.maxZ-bounds.minZ)*2);
   controls.minPolarAngle=.08;controls.maxPolarAngle=Math.PI/2-.06;
-  camera.position.set((bounds.minX+bounds.maxX)/2,Math.max(15,bounds.maxX-bounds.minX),bounds.maxZ+25);controls.target.set((bounds.minX+bounds.maxX)/2,0,(bounds.minZ+bounds.maxZ)/2);controls.update();
+  const mapSpan=Math.max(bounds.maxX-bounds.minX+1,bounds.maxZ-bounds.minZ+1);
+  let minHeight=Infinity,maxHeight=-Infinity;
+  for(const cell of cells){const h=Number.isFinite(cell.centerHeightM)?cell.centerHeightM:0;minHeight=Math.min(minHeight,h);maxHeight=Math.max(maxHeight,h)}
+  const focusHeight=(minHeight+maxHeight)/2;
+  camera.position.set((bounds.minX+bounds.maxX)/2,focusHeight+Math.max(15,mapSpan*.8),bounds.maxZ+Math.max(15,mapSpan*.65));
+  controls.target.set((bounds.minX+bounds.maxX)/2,focusHeight,(bounds.minZ+bounds.maxZ)/2);controls.update();
   const savedHeight=(x,z)=>{const cell=cellIndex.get(Math.floor(x)+','+Math.floor(z));return Number.isFinite(cell?.centerHeightM)?cell.centerHeightM:0};
   const preview=await mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedMap,registry,generatedRegistry,terrainHeight:savedHeight,assetBaseUrl:p=>new URL('../../'+p,import.meta.url).href});
   const resize=()=>{const w=target.clientWidth,h=target.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}};
