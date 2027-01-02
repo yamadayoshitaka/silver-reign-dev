@@ -120,11 +120,14 @@ jobs:
         if: hashFiles('erindor-layer2-pbr.zip') != ''
         run: |
           python3 - <<'PY'
-          import json,zipfile,pathlib
+          import json,zipfile,pathlib,hashlib
           root=pathlib.Path('assets/migration/dev2-erindor')
           registry=pathlib.Path('data/migration/dev2-erindor/source/object-registry.json')
           data=json.loads(registry.read_text())
           paths=[]
+          manifest=pathlib.Path('data/migration/dev2-erindor/runtime-asset-manifest.json')
+          assets=json.loads(manifest.read_text())
+          entries={f['localPath']:f for f in assets['files']}
           with zipfile.ZipFile('erindor-layer2-pbr.zip') as z:
             names=[n for n in z.namelist() if n.startswith('map-tiles/terrain-pbr/erindor-v1/') and n.endswith('.webp')]
             assert len(names)==33
@@ -134,6 +137,12 @@ jobs:
               p.parent.mkdir(parents=True,exist_ok=True)
               p.write_bytes(z.read(n))
               paths.append(str(p))
+              raw=p.read_bytes()
+              entry=entries.get(str(p))
+              if entry is None:
+                entry={'sourcePath':'dev2/objects/'+n,'localPath':str(p)}
+                assets['files'].append(entry)
+              entry.update(blobSha=hashlib.sha1(('blob '+str(len(raw))+'\x00').encode()+raw).hexdigest(),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),derivedSource='erindor-layer2-pbr.zip')
             count=0
             for item in data['items']:
               if not item.get('pbrMaps'): continue
@@ -148,7 +157,8 @@ jobs:
               count+=1
             assert count==14
           registry.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-          paths.extend([str(registry),'erindor-layer2-pbr.zip','.github/workflows/p245-dev-viewer.yml'])
+          manifest.write_text(json.dumps(assets,ensure_ascii=False,indent=2)+'\n')
+          paths.extend([str(manifest),str(registry),'erindor-layer2-pbr.zip','.github/workflows/p245-dev-viewer.yml'])
           pathlib.Path('/tmp/layer2-paths').write_text('\n'.join(paths)+'\n')
           PY
           mapfile -t paths < /tmp/layer2-paths
