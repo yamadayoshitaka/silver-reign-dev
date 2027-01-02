@@ -390,7 +390,10 @@
     "resourceDisposal": "dispose shared geometries/materials once per asset; detach all spatial batches",
     "errorHandling": "cleanup loaded resources on GLB mismatch or incomplete batch",
     "maxCandidates": 120000,
-    "distanceBounds": "3D camera distance to actual instance world-space centers plus transformed GLB bounding-sphere radius; terrain height included"
+    "distanceBounds": "3D camera distance to actual instance world-space centers plus transformed GLB bounding-sphere radius; terrain height included",
+    "waterRoadEdgeInsetFraction": 0.24,
+    "placementSeedPolicy": "stable per saved cell coordinate, surface master and biome master; source revision remains audit-only",
+    "edgeSetbackPolicy": "candidate-only setbacks against saved excluded water, roads and blocked neighbors; no placement writes"
   },
   "placementExclusions": {
     "surfaceMasterIds": [
