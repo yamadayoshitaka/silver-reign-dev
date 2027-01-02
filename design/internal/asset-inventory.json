@@ -4136,8 +4136,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "62e7fc60193f560a179d2b0718bf8aaa55ed4385",
-      "contentLength": 4647,
+      "blobSha": "ea9ced88d4d6889a0eb51b524898f319f87cf4a1",
+      "contentLength": 4740,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4181,8 +4181,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "d31b7da802f0b68d3a0790349642e99f75acc659",
-      "contentLength": 6973,
+      "blobSha": "5db80f1654cbe41555bfafcd1bff90d0285f9f3d",
+      "contentLength": 7088,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4190,8 +4190,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "bd0377f3472a5be72501175f4c748f7639953cf1",
-      "contentLength": 7965,
+      "blobSha": "2d895d606c0f11322bfa7c5978db16ae2e661ce0",
+      "contentLength": 8027,
       "verifiedBy": "exact local Git blob hash"
     }
   ],
@@ -25403,7 +25403,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-biome-patterns.mjs",
       "exists": true,
-      "version": 8,
+      "version": 9,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25466,10 +25466,19 @@
           "note": "Master-driven water road slope and blocked-cell exclusion for layer-3 placement"
         }
       ],
-      "blobSha": "62e7fc60193f560a179d2b0718bf8aaa55ed4385",
+      "blobSha": "ea9ced88d4d6889a0eb51b524898f319f87cf4a1",
       "contentMetadata": {
-        "contentLength": 4647
-      }
+        "contentLength": 4740
+      },
+      "history": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "62e7fc60193f560a179d2b0718bf8aaa55ed4385",
+          "blobSha": "ea9ced88d4d6889a0eb51b524898f319f87cf4a1",
+          "note": "Candidate slope review audit and preview status"
+        }
+      ]
     },
     {
       "assetId": "FILE-398",
@@ -25598,7 +25607,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-biome-preview-three.mjs",
       "exists": true,
-      "version": 8,
+      "version": 9,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25654,9 +25663,9 @@
           "note": "Use real 3D terrain elevation and geometry bounds for spatial instance culling"
         }
       ],
-      "blobSha": "d31b7da802f0b68d3a0790349642e99f75acc659",
+      "blobSha": "5db80f1654cbe41555bfafcd1bff90d0285f9f3d",
       "contentMetadata": {
-        "contentLength": 6973
+        "contentLength": 7088
       },
       "history": [
         {
@@ -25665,6 +25674,13 @@
           "previousBlobSha": "7f5e98edc8f94531153b29ec2825d5ff7fe54ab1",
           "blobSha": "d31b7da802f0b68d3a0790349642e99f75acc659",
           "note": "Layer3 preview height grounding / GLB batch memory safety"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "d31b7da802f0b68d3a0790349642e99f75acc659",
+          "blobSha": "5db80f1654cbe41555bfafcd1bff90d0285f9f3d",
+          "note": "Candidate slope review audit and preview status"
         }
       ]
     },
@@ -25674,7 +25690,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "prototype/data-driven/biome-preview.html",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25702,9 +25718,9 @@
           "note": "Render master-colored saved 2D terrain cells in both 2D and 3D candidate preview, report omitted GLBs"
         }
       ],
-      "blobSha": "bd0377f3472a5be72501175f4c748f7639953cf1",
+      "blobSha": "2d895d606c0f11322bfa7c5978db16ae2e661ce0",
       "contentMetadata": {
-        "contentLength": 7965
+        "contentLength": 8027
       },
       "history": [
         {
@@ -25720,6 +25736,13 @@
           "previousBlobSha": "45671074924b58d8ab8341583a5d8e127efaa15b",
           "blobSha": "bd0377f3472a5be72501175f4c748f7639953cf1",
           "note": "Layer3 preview height grounding / GLB batch memory safety"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "bd0377f3472a5be72501175f4c748f7639953cf1",
+          "blobSha": "2d895d606c0f11322bfa7c5978db16ae2e661ce0",
+          "note": "Candidate slope review audit and preview status"
         }
       ]
     }
