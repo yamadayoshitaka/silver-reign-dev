@@ -26,43 +26,48 @@ def cone(name,r1,r2,h,xyz,segments,m):
 def blade(name,xyz,scale,angle,m):
  bpy.ops.mesh.primitive_plane_add(size=1,location=xyz)
  o=bpy.context.object;o.name=name;o.scale=scale;o.rotation_euler=(.7,0,angle);o.data.materials.append(m)
-def build(kind,lod):
+def build(kind,lod,variant):
+ v=variant/9
+ phase=variant*2.3999632297
+ shape=0.78+0.045*variant
+ spread=0.65+0.07*(variant%5)
+ height=0.83+0.06*(variant%6)
  bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
- bark=mat("bark",(.27,.16,.09));leaf=mat("foliage",(.15,.34,.12));rock=mat("rock",(.36,.35,.32))
+ bark=mat("bark",(.23+.045*v,.14+.03*v,.075+.025*v));leaf=mat("foliage",(.11+.065*v,.29+.055*v,.095+.035*v));rock=mat("rock",(.30+.095*v,.29+.08*v,.28+.07*v))
  n=8 if lod==0 else 5
  if kind in ("BROADLEAF","CONIFER","PALM"):
-  cone("trunk",.22,.1,3,(0,0,1.5),n,bark)
+  cone("trunk",.17+.025*(variant%4),.075+.009*(variant%3),3*height,(0,0,1.5*height),n,bark)
   if kind=="CONIFER":
-   for i in range(3 if lod==0 else 2):cone("conifer crown",1.3-i*.3,0,2.2,(0,0,2.6+i*.85),n,leaf)
+   for i in range(3 if lod==0 else 2):cone("conifer crown",(1.3-i*.3)*spread,0,2.2*height,(0,0,(2.6+i*.85)*height),n,leaf)
   elif kind=="BROADLEAF":
    for i in range(5 if lod==0 else 2):
-    a=i*math.tau/(5 if lod==0 else 2);cone("broadleaf crown",.8,.1,1.7,(math.cos(a)*.55,math.sin(a)*.55,3.5),n,leaf)
+    a=i*math.tau/(5 if lod==0 else 2)+phase;cone("broadleaf crown",.8*spread,.1,1.7*height,(math.cos(a)*spread,math.sin(a)*spread,3.5*height),n,leaf)
   else:
    for i in range(8 if lod==0 else 4):
-    a=i*math.tau/(8 if lod==0 else 4);blade("palm frond",(math.cos(a)*.6,math.sin(a)*.6,3.1),(2.2,.5,1),a,leaf)
+    a=i*math.tau/(8 if lod==0 else 4)+phase;blade("palm frond",(math.cos(a)*.6,math.sin(a)*.6,3.1*height),(1.7+spread,.4+.1*v,1),a,leaf)
  elif kind=="CACTUS":
-  cactus=mat("cactus",(.18,.35,.15));cone("stem",.34,.24,2.7,(0,0,1.35),n,cactus)
-  for i in range(2 if lod==0 else 1):cone("arm",.16,.12,1,(.5 if i==0 else -.5,0,1.3+i*.4),n,cactus)
+  cactus=mat("cactus",(.18,.35,.15));cone("stem",.25+.03*(variant%4),.18+.02*(variant%3),2.7*height,(0,0,1.35*height),n,cactus)
+  for i in range((variant%3+1) if lod==0 else 1):cone("arm",.12+.02*v,.1,(.7+.1*(variant%4)),((.45 if i%2==0 else -.45),.13*(variant%3),1.0+i*.37),n,cactus)
  elif kind=="ROCK":
   bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1,location=(0,0,.7))
-  o=bpy.context.object;o.scale=(1.2,.85,.7);o.data.materials.append(rock)
+  o=bpy.context.object;o.scale=(.8+.13*(variant%5),.65+.09*(variant%4),.5+.07*(variant%6));o.data.materials.append(rock)
   for vertex in o.data.vertices:
    x,y,z=vertex.co
-   wobble=1+.14*math.sin(x*7+y*4+z*3)+.08*math.cos(y*9-z*2)
+   wobble=1+.14*math.sin(x*7+y*4+z*3+phase)+.08*math.cos(y*9-z*2+phase)
    vertex.co=(x*wobble,y*wobble,z*wobble)
   o.data.update()
  elif kind=="SHRUB":
   for i in range(5 if lod==0 else 2):
-   a=i*math.tau/(5 if lod==0 else 2);cone("shrub",.42,.05,.7,(math.cos(a)*.3,math.sin(a)*.3,.4),n,leaf)
+   a=i*math.tau/(5 if lod==0 else 2)+phase;cone("shrub",.3+.09*v,.05,.55+.06*(variant%4),(math.cos(a)*spread*.4,math.sin(a)*spread*.4,.4),n,leaf)
  elif kind=="GRASS":
   for i in range(6 if lod==0 else 3):
-   a=i*math.tau/(6 if lod==0 else 3);blade("grass",(math.cos(a)*.12,math.sin(a)*.12,.3),(.12,.65,1),a,leaf)
+   a=i*math.tau/(6 if lod==0 else 3)+phase;blade("grass",(math.cos(a)*.12,math.sin(a)*.12,.3),(.09+.01*(variant%4),.4+.06*(variant%6),1),a,leaf)
  elif kind=="FLOWER":
   cone("stem",.035,.025,.7,(0,0,.35),5,leaf)
   petal=mat("petal",(.78,.48,.2))
   for i in range(5 if lod==0 else 3):
-   a=i*math.tau/(5 if lod==0 else 3);blade("petal",(math.cos(a)*.15,math.sin(a)*.15,.72),(.3,.2,1),a,petal)
- path=out/("ERD_"+kind+"_LOD"+str(lod)+"_CANDIDATE.glb")
+   a=i*math.tau/(5 if lod==0 else 3)+phase;blade("petal",(math.cos(a)*.15,math.sin(a)*.15,.72),(.2+.025*(variant%5),.15+.01*(variant%4),1),a,petal)
+ path=out/("ERD_"+kind+"_V"+str(variant+1).zfill(2)+"_LOD"+str(lod)+"_CANDIDATE.glb")
  bpy.ops.export_scene.gltf(filepath=str(path),export_format="GLB",export_apply=True)
  data=path.read_bytes()
  assert data[:4]==b'glTF' and len(data)>100
@@ -79,7 +84,7 @@ def build(kind,lod):
  assert all('uri' not in image for image in doc['images']), (kind,lod,'external image reference')
  assert all('bufferView' in image for image in doc['images']), (kind,lod,'unpacked image')
  assert all(mat.get('pbrMetallicRoughness',{}).get('baseColorTexture') is not None for mat in doc.get('materials',[])), (kind,lod,'untextured material')
- return dict(masterId=path.stem,path=str(path),bytes=len(data),triangleCount=triangles,imageCount=len(doc['images']),sha256=hashlib.sha256(data).hexdigest(),formalPlacementAllowed=False,qualityStatus='test-only',texturePolicy='embedded-albedo',roughnessSourceStatus='Blender image generated, GLB ORM export pending')
-assets=[build(k,l) for k in ("BROADLEAF","CONIFER","PALM","CACTUS","ROCK","SHRUB","GRASS","FLOWER") for l in (0,1)]
+ return dict(masterId=path.stem,kind=kind,variant=variant+1,lod=lod,path=str(path),bytes=len(data),triangleCount=triangles,imageCount=len(doc['images']),sha256=hashlib.sha256(data).hexdigest(),formalPlacementAllowed=False,qualityStatus='test-only',texturePolicy='embedded-albedo',roughnessSourceStatus='Blender image generated, GLB ORM export pending')
+assets=[build(k,l,v) for k in ("BROADLEAF","CONIFER","PALM","CACTUS","ROCK","SHRUB","GRASS","FLOWER") for v in range(10) for l in (0,1)]
 (out/"candidate-manifest.json").write_text(json.dumps(dict(assets=assets,textureStatus="packed 64x64 albedo texture; normal, roughness and AO texture baking pending",formalPlacementAllowed=False),indent=2))
 print("GLB candidates generated:",len(assets))
