@@ -126,12 +126,20 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
  const {policy,geometry,collider,focus,seaLevel}=plan,size=geometry.sectorSizeMeters,sub=geometry.runtimeSubdivisionsPerSector;
  const diagnostics=policy.streamDiagnostics;if(diagnostics?.status!=='test-only'||!Number.isFinite(diagnostics.sampleIntervalMs)||diagnostics.sampleIntervalMs<=0||!Number.isSafeInteger(diagnostics.maxSamples)||diagnostics.maxSamples<=0||diagnostics.maxLiveRegions!==2)throw Error('Invalid registered diagnostics policy');
  const v=viewport(THREE,OrbitControls,container,{pixelRatio:policy.maxPixelRatio,background:policy.backgroundColor,telemetryPolicy:diagnostics});const {scene,camera,controls}=v;
+ // Atmospheric perspective is registered as scene data, never per-object logic.
+ const atmosphere=policy.depthAtmosphere;
+ if(atmosphere){
+  if(atmosphere.status!=='test-only'||!/^#[0-9a-fA-F]{6}$/.test(atmosphere.color)||!Number.isFinite(atmosphere.nearMeters)||!Number.isFinite(atmosphere.farMeters)||atmosphere.nearMeters<0||atmosphere.farMeters<=atmosphere.nearMeters||atmosphere.farMeters>30000)throw Error('Invalid registered depth atmosphere');
+  scene.fog=new THREE.Fog(atmosphere.color,atmosphere.nearMeters,atmosphere.farMeters);
+  scene.background=new THREE.Color(atmosphere.color);
+  container.dataset.depthAtmosphereMasterId=atmosphere.id??'';
+ }
  try{
   const texLoader=new THREE.TextureLoader(),matCache=new Map();
   const loadMat=async m=>{
    if(matCache.has(m.id))return matCache.get(m.id);
    const maps=await Promise.all(['baseColor','normal','roughness'].map(k=>texLoader.loadAsync(url(m.paths[k]))));
-   for(const t of maps){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(4,v.renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true}
+   for(const t of maps){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(8,v.renderer.capabilities.getMaxAnisotropy());t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.needsUpdate=true}
    maps[0].colorSpace=THREE.SRGBColorSpace;
    const mat=new THREE.MeshStandardMaterial({map:maps[0],normalMap:maps[1],roughnessMap:maps[2],roughness:1});
    mat.userData.registeredPbrMasterId=m.id;matCache.set(m.id,mat);return mat;
