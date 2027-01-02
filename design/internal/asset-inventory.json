@@ -315,12 +315,12 @@
     },
     {
       "path": "src/viewer/render-scene-three.mjs",
-      "blobSha": "a09b5bd5815e051c44b198a8a7bf537ce0ae960a",
+      "blobSha": "5c748069531e52b02da5225e3dc211d6cbca9ae9",
       "exists": true,
       "kind": "code",
       "references": [],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 2574
+      "contentLength": 2905
     },
     {
       "path": "tests/render-scene-three.test.mjs",
@@ -5482,8 +5482,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/render-scene-three.mjs",
       "exists": true,
-      "blobSha": "a09b5bd5815e051c44b198a8a7bf537ce0ae960a",
-      "version": 2,
+      "blobSha": "5c748069531e52b02da5225e3dc211d6cbca9ae9",
+      "version": 3,
       "dependencies": [],
       "dependents": [
         {
@@ -5507,7 +5507,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2574
+        "contentLength": 2905
       },
       "changeHistory": [
         {
@@ -5516,6 +5516,13 @@
           "previousBlobSha": "781b742ef8be960284cb3338f670133da1d4b80a",
           "blobSha": "a09b5bd5815e051c44b198a8a7bf537ce0ae960a",
           "note": "Stage 3D render activation only after registered collider update succeeds"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "a09b5bd5815e051c44b198a8a7bf537ce0ae960a",
+          "blobSha": "5c748069531e52b02da5225e3dc211d6cbca9ae9",
+          "note": "Deduplicate registered GLB loads per revision and clone scene nodes per placement"
         }
       ],
       "ciEvidence": {

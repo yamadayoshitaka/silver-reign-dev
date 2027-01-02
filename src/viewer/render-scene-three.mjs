@@ -5,6 +5,9 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
  const loader=new GLTFLoader();
  const created=[];
  const ownedMaterials=[];
+ // Reuse each registered GLB download within this saved revision. Clone scene
+ // nodes per placement so transform and material assignment stay independent.
+ const loadedGeometry=new Map();
  const cleanup=()=>{for(const root of created)scene.remove(root);for(const material of ownedMaterials)material.dispose?.()};
  const load=(url)=>new Promise((resolve,reject)=>loader.load(url,resolve,undefined,reject));
  try{
@@ -18,7 +21,10 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
    for(const geometry of object.geometry??[]){
     const path=geometry.assetPath;
     if(typeof path!=="string"||!path.endsWith(".glb")||path.startsWith("/")||path.split("/").some(part=>part===".."||part==="."||!part)||!/^[a-zA-Z0-9_./-]+$/.test(path))throw Error("unsafe or invalid registered GLB path: "+path);
-    const gltf=await load(assetBaseUrl+path);
+    let pending=loadedGeometry.get(path);
+    if(!pending){pending=load(assetBaseUrl+path);loadedGeometry.set(path,pending);}
+    const gltf=await pending;
+    const model=gltf.scene.clone(true);
     if(object.materials?.length){
      const pbr=object.materials[0].pbr??{};
      for(const key of ["metalness","roughness","opacity"])if(pbr[key]!==undefined&&(typeof pbr[key]!=="number"||!Number.isFinite(pbr[key])||pbr[key]<0||pbr[key]>1))throw Error("invalid registered PBR "+key);
@@ -29,9 +35,9 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
       ...(pbr.opacity!==undefined?{opacity:pbr.opacity,transparent:pbr.opacity<1}:{})
      });
      ownedMaterials.push(material);
-     gltf.scene.traverse?.(node=>{if(node.isMesh)node.material=material});
+     model.traverse?.(node=>{if(node.isMesh)node.material=material});
     }
-    root.add(gltf.scene);
+    root.add(model);
    }
    if(!deferActivation)scene.add(root);
   }
