@@ -4118,8 +4118,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "b7f6f838b78705195b4aeed631fe2660c209e3d6",
-      "contentLength": 8396,
+      "blobSha": "d898363e515b35009cbc7e5af2814bea3aeb3167",
+      "contentLength": 8554,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4181,8 +4181,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "2c3f1a50ec04b6876a79b183dd77cd3f70ca80e1",
-      "contentLength": 4363,
+      "blobSha": "27e61db37d5f189e7b9bd8783fd97cf841bd0ac4",
+      "contentLength": 5443,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4190,8 +4190,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "a0c42d401ebb5df3474bbcc0520b349c40a2e7f3",
-      "contentLength": 4808,
+      "blobSha": "4e9d95073cca2d0bca4463671d8dab1501d2aaba",
+      "contentLength": 4831,
       "verifiedBy": "exact local Git blob hash"
     }
   ],
@@ -25269,7 +25269,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/biome-nature-ocean-candidates.json",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25309,11 +25309,18 @@
           "previousBlobSha": "357b0c9da0c5647592f47b7c65dddba7c8d7d130",
           "blobSha": "b7f6f838b78705195b4aeed631fe2660c209e3d6",
           "note": "L3 batched biome and mobile rendering policy"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "b7f6f838b78705195b4aeed631fe2660c209e3d6",
+          "blobSha": "d898363e515b35009cbc7e5af2814bea3aeb3167",
+          "note": "Actual camera-driven distance culling by registered spatial instance batches"
         }
       ],
-      "blobSha": "b7f6f838b78705195b4aeed631fe2660c209e3d6",
+      "blobSha": "d898363e515b35009cbc7e5af2814bea3aeb3167",
       "contentMetadata": {
-        "contentLength": 8396
+        "contentLength": 8554
       }
     },
     {
@@ -25507,7 +25514,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-biome-preview-three.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25533,11 +25540,18 @@
           "previousBlobSha": "ad42f9e952d441aae228473d80e8f0d31e7c158f",
           "blobSha": "2c3f1a50ec04b6876a79b183dd77cd3f70ca80e1",
           "note": "L3 batched biome and mobile rendering policy"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "2c3f1a50ec04b6876a79b183dd77cd3f70ca80e1",
+          "blobSha": "27e61db37d5f189e7b9bd8783fd97cf841bd0ac4",
+          "note": "Actual camera-driven distance culling by registered spatial instance batches"
         }
       ],
-      "blobSha": "2c3f1a50ec04b6876a79b183dd77cd3f70ca80e1",
+      "blobSha": "27e61db37d5f189e7b9bd8783fd97cf841bd0ac4",
       "contentMetadata": {
-        "contentLength": 4363
+        "contentLength": 5443
       }
     },
     {
@@ -25546,7 +25560,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "prototype/data-driven/biome-preview.html",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25558,11 +25572,18 @@
           "previousBlobSha": null,
           "blobSha": "a0c42d401ebb5df3474bbcc0520b349c40a2e7f3",
           "note": "Saved 2D biome and ocean preview"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "a0c42d401ebb5df3474bbcc0520b349c40a2e7f3",
+          "blobSha": "4e9d95073cca2d0bca4463671d8dab1501d2aaba",
+          "note": "Actual camera-driven distance culling by registered spatial instance batches"
         }
       ],
-      "blobSha": "a0c42d401ebb5df3474bbcc0520b349c40a2e7f3",
+      "blobSha": "4e9d95073cca2d0bca4463671d8dab1501d2aaba",
       "contentMetadata": {
-        "contentLength": 4808
+        "contentLength": 4831
       }
     }
   ]

@@ -349,7 +349,9 @@
     "lodFarMeters": 180,
     "frustumCulling": true,
     "geometrySharing": "per-master instanced",
-    "lodStatus": "distance policy only; actual geometry decimation pending",
-    "pixel8aReview": "pending"
+    "lodStatus": "far-distance culling active, geometric LOD mesh reduction pending",
+    "pixel8aReview": "pending",
+    "spatialBatchMeters": 24,
+    "distanceCulling": "active spatial cluster culling beyond lodFarMeters; near/far mesh LOD geometry still pending"
   }
 }
