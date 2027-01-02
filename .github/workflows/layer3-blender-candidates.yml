@@ -27,6 +27,14 @@ jobs:
           root=pathlib.Path('assets/generated/layer3-candidates')
           data=json.loads((root/'candidate-manifest.json').read_text())
           assert len(data['assets'])==160
+          registry=json.loads((root/'registered-model-candidates.json').read_text())
+          assert registry['formalPlacementAllowed'] is False
+          assert len(registry['modelAssets'])==160
+          import hashlib
+          for model in registry['modelAssets']:
+              payload=pathlib.Path(model['path']).read_bytes()
+              actual=hashlib.sha1(b'blob '+str(len(payload)).encode()+b'\\0'+payload).hexdigest()
+              assert actual==model['gitBlobSha'], model['id']
           for row in data['assets']:
               p=pathlib.Path(row['path'])
               assert p.is_file() and p.stat().st_size==row['bytes'] and p.read_bytes()[:4]==b'glTF'
