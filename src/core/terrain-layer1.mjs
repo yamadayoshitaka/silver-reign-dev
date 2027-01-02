@@ -6,6 +6,33 @@ export function buildTerrainLayer1({baseMaster, heightfield, revision, policy = 
   if (!Number.isInteger(width) || !Number.isInteger(depth) || width < 2 || depth < 2 || width * depth > 4_000_000) throw new Error("Invalid heightfield dimensions");
   if (!Array.isArray(heights) || heights.length !== width * depth || !heights.every(Number.isFinite)) throw new Error("Invalid heightfield elevations");
   if (!(cellSizeMeters > 0) || !Number.isFinite(cellSizeMeters) || !Number.isFinite(originX) || !Number.isFinite(originZ)) throw new Error("Invalid terrain scale");
+  // Optional visual-quality replacement: refine the saved surface without moving its source vertices.
+  // The collider uses the identical refined heightfield, so physics and mesh cannot diverge.
+  const subdivisions = policy.refineTerrain === true ? 2 : 1;
+  if (subdivisions > 1) {
+    const newWidth = (width - 1) * subdivisions + 1;
+    const newDepth = (depth - 1) * subdivisions + 1;
+    if (newWidth * newDepth > 4_000_000) throw new Error("Refined heightfield too large");
+    const refined = [];
+    const at = (ix, iz) => heights[iz * width + ix];
+    for (let z = 0; z < newDepth; z++) for (let x = 0; x < newWidth; x++) {
+      const fx = x / subdivisions, fz = z / subdivisions;
+      const ix = Math.min(Math.floor(fx), width - 2), iz = Math.min(Math.floor(fz), depth - 2);
+      const tx = fx - ix, tz = fz - iz;
+      const a = at(ix,iz), b = at(ix+1,iz), cc = at(ix,iz+1), d = at(ix+1,iz+1);
+      const base = tx+tz<=1 ? a+(b-a)*tx+(cc-a)*tz : d+(cc-d)*(1-tx)+(b-d)*(1-tz);
+      // Zero displacement on original samples and along outer edges: preserved boundaries.
+      const interior = Math.sin(Math.PI*tx)*Math.sin(Math.PI*tz);
+      const edge = x===0||z===0||x===newWidth-1||z===newDepth-1 ? 0 : 1;
+      const noise = Math.sin((originX + fx*cellSizeMeters)*0.37 + (originZ+fz*cellSizeMeters)*0.19)
+        * Math.cos((originZ+fz*cellSizeMeters)*0.29 - (originX+fx*cellSizeMeters)*0.13);
+      const amplitude = Math.min(0.18, cellSizeMeters*0.025);
+      refined.push(base + edge*interior*noise*amplitude);
+    }
+    return buildTerrainLayer1({baseMaster,revision,
+      heightfield:{width:newWidth,depth:newDepth,heights:refined,cellSizeMeters:cellSizeMeters/subdivisions,originX,originZ},
+      policy:{...policy,refineTerrain:false}});
+  }
   const vertices = [], triangles = [];
   for (let z = 0; z < depth; z++) for (let x = 0; x < width; x++) vertices.push([originX + x * cellSizeMeters, heights[z * width + x], originZ + z * cellSizeMeters]);
   for (let z = 0; z < depth - 1; z++) for (let x = 0; x < width - 1; x++) {
