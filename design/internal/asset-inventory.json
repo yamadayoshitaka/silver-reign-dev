@@ -4193,6 +4193,33 @@
       "blobSha": "2d895d606c0f11322bfa7c5978db16ae2e661ce0",
       "contentLength": 8027,
       "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "scripts/blender-layer3-candidates.py",
+      "exists": true,
+      "kind": "python",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file blob SHA",
+      "contentLength": 3631,
+      "blobSha": "e1301f964e036e644e27657a9b09550e1a16a31d"
+    },
+    {
+      "path": ".github/workflows/layer3-blender-candidates.yml",
+      "exists": true,
+      "kind": "yaml",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file blob SHA",
+      "contentLength": 1469,
+      "blobSha": "59b17afdf3614ccc84b08a3545e96619881e89d6"
+    },
+    {
+      "path": "design/internal/layer3-blender-lowpoly-quality.md",
+      "exists": true,
+      "kind": "markdown",
+      "references": [],
+      "verifiedBy": "GitHub fetch_file blob SHA",
+      "contentLength": 1897,
+      "blobSha": "54c2a93466d327199a47c96de0a93331aaa9002b"
     }
   ],
   "notVerified": [
@@ -25761,6 +25788,96 @@
           "note": "Candidate slope review audit and preview status"
         }
       ]
+    },
+    {
+      "assetId": "L3-CAND-1",
+      "kind": "python",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "scripts/blender-layer3-candidates.py",
+      "exists": true,
+      "blobSha": "e1301f964e036e644e27657a9b09550e1a16a31d",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [
+        "L3-AST-2027-01-02"
+      ],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 3631
+      },
+      "changeHistory": [
+        {
+          "event": "created",
+          "date": "2027-01-02",
+          "blobSha": "e1301f964e036e644e27657a9b09550e1a16a31d",
+          "note": "Blender GLB candidate generation; CI acceptance pending"
+        }
+      ],
+      "ciRunId": null,
+      "license": "project-generated",
+      "qualityStatus": "test-stage-or-design",
+      "testResult": "pending"
+    },
+    {
+      "assetId": "L3-CAND-2",
+      "kind": "yaml",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": ".github/workflows/layer3-blender-candidates.yml",
+      "exists": true,
+      "blobSha": "59b17afdf3614ccc84b08a3545e96619881e89d6",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [
+        "L3-AST-2027-01-02"
+      ],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1469
+      },
+      "changeHistory": [
+        {
+          "event": "created",
+          "date": "2027-01-02",
+          "blobSha": "59b17afdf3614ccc84b08a3545e96619881e89d6",
+          "note": "Blender GLB candidate generation; CI acceptance pending"
+        }
+      ],
+      "ciRunId": null,
+      "license": "project-generated",
+      "qualityStatus": "test-stage-or-design",
+      "testResult": "pending"
+    },
+    {
+      "assetId": "L3-CAND-3",
+      "kind": "markdown",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/internal/layer3-blender-lowpoly-quality.md",
+      "exists": true,
+      "blobSha": "54c2a93466d327199a47c96de0a93331aaa9002b",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [
+        "L3-AST-2027-01-02"
+      ],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 1897
+      },
+      "changeHistory": [
+        {
+          "event": "created",
+          "date": "2027-01-02",
+          "blobSha": "54c2a93466d327199a47c96de0a93331aaa9002b",
+          "note": "Blender GLB candidate generation; CI acceptance pending"
+        }
+      ],
+      "ciRunId": null,
+      "license": "project-generated",
+      "qualityStatus": "test-stage-or-design",
+      "testResult": "pending"
     }
   ]
 }
