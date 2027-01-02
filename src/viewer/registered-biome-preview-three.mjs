@@ -14,6 +14,7 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
  const resources=[],audit=[];
  const registeredCandidateCount=[...batches.values()].reduce((n,rows)=>n+rows.length,0);
  const ownedGeometries=new Set(),ownedMaterials=new Set();
+ const sourceMaterials=new Set();
  const spatialBatches=[];
  const renderPolicy=registry.previewRenderPolicy??{};
  const maxInstances=renderPolicy.maxInstances??12000;
@@ -39,7 +40,7 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
    }
    const gltf=await new Promise((resolve,reject)=>new GLTFLoader().parse(bytes,'',resolve,reject));
    gltf.scene.updateMatrixWorld(true);
-   const meshes=[];gltf.scene.traverse(node=>{if(node.isMesh){const geometry=node.geometry.clone();geometry.applyMatrix4(node.matrixWorld);meshes.push({geometry,material:node.material})}});
+   const meshes=[];gltf.scene.traverse(node=>{if(node.isMesh){const geometry=node.geometry.clone();geometry.applyMatrix4(node.matrixWorld);meshes.push({geometry,material:node.material});for(const m of (Array.isArray(node.material)?node.material:[node.material]))if(m)sourceMaterials.add(m)}});
    for(const m of meshes)ownedGeometries.add(m.geometry);
    const triangles=meshes.reduce((sum,m)=>sum+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0);
    if(triangles!==asset.triangleCount)throw Error('Preview GLB triangle count mismatch: '+id)
@@ -64,12 +65,12 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
      mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.userData={registeredPreviewMasterId:id,sourceRevision:savedMap.revision,formalPlacementAllowed:false,lodNearMeters:lodNear,lodFarMeters:lodFar};
      mesh.frustumCulled=true;group.add(mesh);resources.push({mesh});
      const geometryRadius=geometry.boundingSphere?.radius??0;
-     const radius=Math.max(...worldPositions.map(r=>r.position.distanceTo(center)+r.scale*geometryRadius));
+     let radius=0;for(const r of worldPositions)radius=Math.max(radius,r.position.distanceTo(center)+r.scale*geometryRadius);
      spatialBatches.push({mesh,center,radius});
     }
     audit.push({masterId:id,instances:rows.length,trianglesPerInstance:triangles,drawCalls:clusters.size,renderedTriangles:triangles*rows.length});
    }
   }
- }catch(error){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();throw error}
- return {audit,candidateCount:candidates.length,renderedCandidateCount:registeredCandidateCount,omittedRegisteredIds:[...omittedRegisteredIds],update(camera){if(!camera?.position)throw Error('Preview camera required');let visible=0;for(const batch of spatialBatches){const distance=batch.center.distanceTo(camera.position);batch.mesh.visible=distance-batch.radius<=lodFar;if(batch.mesh.visible)visible++}return {visibleBatches:visible,totalBatches:spatialBatches.length,farCulledBatches:spatialBatches.length-visible}},dispose(){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose()}};
+ }catch(error){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();for(const m of sourceMaterials)m.dispose();throw error}
+ return {audit,candidateCount:candidates.length,renderedCandidateCount:registeredCandidateCount,omittedRegisteredIds:[...omittedRegisteredIds],update(camera){if(!camera?.position)throw Error('Preview camera required');let visible=0;for(const batch of spatialBatches){const distance=batch.center.distanceTo(camera.position);batch.mesh.visible=distance-batch.radius<=lodFar;if(batch.mesh.visible)visible++}return {visibleBatches:visible,totalBatches:spatialBatches.length,farCulledBatches:spatialBatches.length-visible}},dispose(){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();for(const m of sourceMaterials)m.dispose()}};
 }
