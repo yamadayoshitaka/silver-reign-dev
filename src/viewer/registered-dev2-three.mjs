@@ -87,7 +87,11 @@ function foliage(THREE,recipe){
  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=2;
  const mat=new THREE.MeshStandardMaterial({map:tex,alphaTest:.43,side:THREE.DoubleSide,roughness:.87,depthWrite:true});
  const crown=new THREE.PlaneGeometry(w,tree?h*.75:h);crown.translate(0,tree?h*.625:h/2,0);
- const pieces=Array.from({length:3},(_,i)=>({geometry:crown,material:mat,yaw:i*Math.PI/3}));
+ // Multiple intersecting vertical leaf sheets improve near-field volume without
+ // introducing one draw call per plant. Quality is bounded for mobile budgets.
+ const quality=recipe.visualQuality??{},sheetCount=quality.crossedPlaneCount??(tree?5:4);
+ if(!Number.isSafeInteger(sheetCount)||sheetCount<2||sheetCount>6)throw Error('Invalid registered foliage plane count');
+ const pieces=Array.from({length:sheetCount},(_,i)=>({geometry:crown,material:mat,yaw:i*Math.PI/sheetCount}));
  if(tree){const trunk=new THREE.CylinderGeometry(recipe.dimensions.trunk_diameter_m*.35,recipe.dimensions.trunk_diameter_m*.6,h*.42,6);trunk.translate(0,h*.21,0);pieces.push({geometry:trunk,material:new THREE.MeshStandardMaterial({color:0x655141,roughness:.97}),yaw:0})}
  return pieces;
 }
