@@ -54,6 +54,41 @@ else{
   const groundMaterialCache=new Map(),groundGeometry=new THREE.PlaneGeometry(1,1);
   const surfaceGroups=new Map();for(const cell of cells){const color=surfacePalette[cell.surfaceMasterId];if(!color||cell.surfaceMasterId===registry.ocean2D.id)continue;if(!surfaceGroups.has(color))surfaceGroups.set(color,[]);surfaceGroups.get(color).push(cell)}
   for(const [color,rows] of surfaceGroups){const material=new THREE.MeshStandardMaterial({color,roughness:1,metalness:0,side:THREE.DoubleSide});groundMaterialCache.set(color,material);const mesh=new THREE.InstancedMesh(groundGeometry,material,rows.length),obj=new THREE.Object3D();rows.forEach((cell,i)=>{obj.position.set(cell.x+.5,Number.isFinite(cell.centerHeightM)?cell.centerHeightM:-.03,cell.z+.5);obj.rotation.set(-Math.PI/2,0,0);obj.scale.set(1,1,1);obj.updateMatrix();mesh.setMatrixAt(i,obj.matrix)});mesh.instanceMatrix.needsUpdate=true;group.add(mesh)}
+  // Data-driven 3D surface transitions: blend adjacent saved land-cell colors on
+  // the actual terrain plane, not just on the 2D canvas. Excluded roads/water stay crisp.
+  const blendVertices=[],blendColors=[],blendIndices=[];
+  const blendFraction=Math.min(.45,Math.max(0,Number(registry.previewBoundaryBlendPixels??3)/16));
+  if(!Number.isFinite(blendFraction))throw Error('Invalid registered 3D transition width');
+  for(const cell of cells){
+   const a=surfacePalette[cell.surfaceMasterId];
+   if(!a||blendExcluded.has(cell.surfaceMasterId)||blendFraction===0)continue;
+   for(const [dx,dz] of [[1,0],[0,1]]){
+    const other=cellIndex.get((cell.x+dx)+','+(cell.z+dz));
+    const b=other&&surfacePalette[other.surfaceMasterId];
+    if(!b||a===b||blendExcluded.has(other.surfaceMasterId))continue;
+    const ca=new THREE.Color(a),cb=new THREE.Color(b);
+    const horizontal=dx===1,edgeX=cell.x+1,edgeZ=cell.z+1;
+    const y1=Number.isFinite(cell.centerHeightM)?cell.centerHeightM:0;
+    const y2=Number.isFinite(other.centerHeightM)?other.centerHeightM:0;
+    // Follow each saved cell elevation; never generate geometry over a missing cell.
+    const w=blendFraction;
+    const points=horizontal?
+      [[edgeX-w,y1+.012,cell.z],[edgeX+w,y2+.012,cell.z],[edgeX-w,y1+.012,cell.z+1],[edgeX+w,y2+.012,cell.z+1]]:
+      [[cell.x,y1+.012,edgeZ-w],[cell.x+1,y1+.012,edgeZ-w],[cell.x,y2+.012,edgeZ+w],[cell.x+1,y2+.012,edgeZ+w]];
+    const base=blendVertices.length/3;
+    for(let i=0;i<4;i++){blendVertices.push(...points[i]);const c=(horizontal?(i%2===0):(i<2))?ca:cb;blendColors.push(c.r,c.g,c.b)}
+    blendIndices.push(base,base+2,base+1,base+1,base+2,base+3);
+   }
+  }
+  let blendGeometry=null,blendMaterial=null;
+  if(blendIndices.length){
+   blendGeometry=new THREE.BufferGeometry();
+   blendGeometry.setAttribute('position',new THREE.Float32BufferAttribute(blendVertices,3));
+   blendGeometry.setAttribute('color',new THREE.Float32BufferAttribute(blendColors,3));
+   blendGeometry.setIndex(blendIndices);
+   blendMaterial=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0,side:THREE.DoubleSide,depthWrite:false});
+   group.add(new THREE.Mesh(blendGeometry,blendMaterial));
+  }
   const camera=new THREE.PerspectiveCamera(55,1,.1,3000),renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));target.append(renderer.domElement);
   const {OrbitControls}=await import('../../vendor/three/examples/jsm/controls/OrbitControls.js');
@@ -71,7 +106,7 @@ else{
   const preview=await mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedMap,registry,generatedRegistry,terrainHeight:savedHeight,assetBaseUrl:p=>new URL('../../'+p,import.meta.url).href});
   const resize=()=>{const w=target.clientWidth,h=target.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}};
   new ResizeObserver(resize).observe(target);resize();
-  const animate=()=>{if(!target.isConnected){preview.dispose();groundGeometry.dispose();for(const m of groundMaterialCache.values())m.dispose();renderer.dispose();return}requestAnimationFrame(animate);controls.update();const floor=savedHeight(camera.position.x,camera.position.z)+1.2;if(camera.position.y<floor){camera.position.y=floor;controls.update()}preview.update(camera);renderer.render(scene,camera)};animate();
+  const animate=()=>{if(!target.isConnected){preview.dispose();groundGeometry.dispose();blendGeometry?.dispose();blendMaterial?.dispose();for(const m of groundMaterialCache.values())m.dispose();renderer.dispose();return}requestAnimationFrame(animate);controls.update();const floor=savedHeight(camera.position.x,camera.position.z)+1.2;if(camera.position.y<floor){camera.position.y=floor;controls.update()}preview.update(camera);renderer.render(scene,camera)};animate();
   status.textContent='保存リビジョン '+savedMap.revision+' / 海セル '+ocean.length+' / 地形 '+[...surfaceGroups.values()].reduce((n,a)=>n+a.length,0)+' / 植生候補 '+preview.candidateCount+' / 斜面未測定候補 '+preview.slopeReviewCandidateCount+' / GLB描画候補 '+preview.renderedCandidateCount+' / 未描画マスタ '+(preview.omittedRegisteredIds.join(', ')||'なし');
  }catch(error){status.textContent='プレビュー失敗: '+error.message;console.error(error)}
 }
