@@ -4118,8 +4118,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "d4bf65ee76859ff7b48c7f168cab477525652406",
-      "contentLength": 2632,
+      "blobSha": "980822bb41d5fe0b7bdae062c6bd43ab2e1a362a",
+      "contentLength": 2941,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4174,6 +4174,15 @@
       "references": [],
       "blobSha": "583321cb7f7c80386558572bd2edf3d01f0599bd",
       "contentLength": 1444,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "src/viewer/registered-biome-preview-three.mjs",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "88085826dc33004927dd58bc1b78c87b34022034",
+      "contentLength": 3015,
       "verifiedBy": "exact local Git blob hash"
     }
   ],
@@ -25244,7 +25253,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/biome-nature-ocean-candidates.json",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25256,11 +25265,18 @@
           "previousBlobSha": null,
           "blobSha": "d4bf65ee76859ff7b48c7f168cab477525652406",
           "note": "DD-01 registered existing asset"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "980822bb41d5fe0b7bdae062c6bd43ab2e1a362a",
+          "note": "Registered preview adapter"
         }
       ],
-      "blobSha": "d4bf65ee76859ff7b48c7f168cab477525652406",
+      "blobSha": "980822bb41d5fe0b7bdae062c6bd43ab2e1a362a",
       "contentMetadata": {
-        "contentLength": 2632
+        "contentLength": 2941
       }
     },
     {
@@ -25411,6 +25427,31 @@
       "blobSha": "583321cb7f7c80386558572bd2edf3d01f0599bd",
       "contentMetadata": {
         "contentLength": 1444
+      }
+    },
+    {
+      "assetId": "FILE-402",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/viewer/registered-biome-preview-three.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "88085826dc33004927dd58bc1b78c87b34022034",
+          "note": "Registered preview adapter"
+        }
+      ],
+      "blobSha": "88085826dc33004927dd58bc1b78c87b34022034",
+      "contentMetadata": {
+        "contentLength": 3015
       }
     }
   ]

@@ -98,5 +98,14 @@
     "register actual GLB and texture masters before formal 3D placement",
     "2D ocean cells saved before 3D generation",
     "no unregistered IDs or unsaved changes in runtime"
-  ]
+  ],
+  "previewRenderer": {
+    "module": "src/viewer/registered-biome-preview-three.mjs",
+    "api": "mountRegisteredBiomePreview",
+    "state": "test-only",
+    "usesSaved2DRevision": true,
+    "instanced": true,
+    "qualityGate": "actual GLB bytes and triangle count",
+    "formalPlacementAllowed": false
+  }
 }
