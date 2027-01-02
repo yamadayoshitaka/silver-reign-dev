@@ -16,6 +16,20 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
   batches.get(row.masterId).push(row);
  }
  const resources=[],audit=[];
+ const glbByteCache=new Map();
+ async function verifiedBytes(asset){
+  const cached=glbByteCache.get(asset.path);if(cached)return cached;
+  const promise=(async()=>{
+   const response=await fetch(assetBaseUrl(asset.path));if(!response.ok)throw Error('Missing preview GLB: '+asset.id);
+   const bytes=await response.arrayBuffer();if(bytes.byteLength!==asset.bytes)throw Error('GLB byte count mismatch: '+asset.id);
+   if(!/^[a-f0-9]{40}$/.test(asset.gitBlobSha)||!globalThis.crypto?.subtle)throw Error('GLB integrity unavailable: '+asset.id);
+   const prefix=new TextEncoder().encode('blob '+bytes.byteLength+'\\0'.replace('\\0','\u0000'));
+   const raw=new Uint8Array(prefix.byteLength+bytes.byteLength);raw.set(prefix);raw.set(new Uint8Array(bytes),prefix.byteLength);
+   const digest=new Uint8Array(await crypto.subtle.digest('SHA-1',raw));
+   if(Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('')!==asset.gitBlobSha)throw Error('GLB SHA mismatch: '+asset.id);
+   return bytes;
+  })();glbByteCache.set(asset.path,promise);return promise;
+ }
  const lodPairs=new Map();
  for(const a of assets.values())if(a.lod===1){const nearId=a.id.replace(/_LOD1_CANDIDATE$/,'_LOD0_CANDIDATE');if(assets.has(nearId))lodPairs.set(nearId,a)}
  const registeredCandidateCount=[...batches.values()].reduce((n,rows)=>n+rows.length,0);
@@ -32,18 +46,7 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
   for(const [id,rows] of batches){
    const asset=assets.get(id);
    if(asset.qualityStatus!=='test-only'||asset.formalPlacementAllowed!==false||!asset.path.endsWith('.glb')||!Number.isSafeInteger(asset.triangleCount)||asset.triangleCount<=0||asset.triangleCount>1000)throw Error('Unapproved registered preview GLB: '+id);
-   const response=await fetch(assetBaseUrl(asset.path));if(!response.ok)throw Error('Missing preview GLB: '+id);
-   const bytes=await response.arrayBuffer();
-   if(bytes.byteLength!==asset.bytes)throw Error('Preview GLB byte count mismatch: '+id);
-   if(asset.gitBlobSha){
-    if(!/^[a-f0-9]{40}$/.test(asset.gitBlobSha))throw Error('Invalid registered Git blob SHA: '+id);
-    if(!globalThis.crypto?.subtle)throw Error('GLB integrity crypto unavailable');
-    const prefix=new TextEncoder().encode('blob '+bytes.byteLength+'\\0'.replace('\\0','\u0000'));
-    const raw=new Uint8Array(prefix.byteLength+bytes.byteLength);raw.set(prefix);raw.set(new Uint8Array(bytes),prefix.byteLength);
-    const digest=new Uint8Array(await crypto.subtle.digest('SHA-1',raw));
-    const actual=Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('');
-    if(actual!==asset.gitBlobSha)throw Error('Preview GLB Git blob SHA mismatch: '+id);
-   }
+   const bytes=await verifiedBytes(asset);
    const gltf=await new Promise((resolve,reject)=>new GLTFLoader().parse(bytes,'',resolve,reject));
    gltf.scene.updateMatrixWorld(true);
    const meshes=[];gltf.scene.traverse(node=>{if(node.isMesh){const geometry=node.geometry.clone();geometry.applyMatrix4(node.matrixWorld);meshes.push({geometry,material:node.material});for(const m of (Array.isArray(node.material)?node.material:[node.material]))if(m)sourceMaterials.add(m)}});
@@ -87,13 +90,7 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
    if(!farAsset)continue;
    let entry=lodSwitches.get(batch.nearId);
    if(!entry){
-    const response=await fetch(assetBaseUrl(farAsset.path));if(!response.ok)throw Error('Missing LOD1 GLB: '+farAsset.id);
-    const bytes=await response.arrayBuffer();if(bytes.byteLength!==farAsset.bytes)throw Error('LOD1 GLB bytes mismatch: '+farAsset.id);
-    if(!/^[a-f0-9]{40}$/.test(farAsset.gitBlobSha)||!globalThis.crypto?.subtle)throw Error('LOD1 integrity unavailable: '+farAsset.id);
-    const prefix=new TextEncoder().encode('blob '+bytes.byteLength+'\\0'.replace('\\0','\u0000'));
-    const raw=new Uint8Array(prefix.byteLength+bytes.byteLength);raw.set(prefix);raw.set(new Uint8Array(bytes),prefix.byteLength);
-    const digest=new Uint8Array(await crypto.subtle.digest('SHA-1',raw));
-    if(Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('')!==farAsset.gitBlobSha)throw Error('LOD1 SHA mismatch: '+farAsset.id);
+    const bytes=await verifiedBytes(farAsset);
     const gltf=await new Promise((resolve,reject)=>new GLTFLoader().parse(bytes,'',resolve,reject));
     gltf.scene.updateMatrixWorld(true);const meshes=[];
     gltf.scene.traverse(node=>{if(node.isMesh){const geometry=node.geometry.clone();geometry.applyMatrix4(node.matrixWorld);ownedGeometries.add(geometry);meshes.push({geometry,material:node.material});for(const m of (Array.isArray(node.material)?node.material:[node.material]))if(m)sourceMaterials.add(m)}});
