@@ -1,6 +1,6 @@
 // DD-08/09: Three.js adapter; import a Three namespace and GLTFLoader constructor from the host.
 // No object-specific branching; caller must supply the saved-stage-derived render plan.
-export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBaseUrl=""}){
+export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBaseUrl="",deferActivation=false}){
  if(!THREE||!GLTFLoader||!scene||!plan||plan.sourceRevision<1)throw Error("valid saved scene and Three.js adapter required");
  const loader=new GLTFLoader();
  const created=[];
@@ -33,10 +33,13 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
     }
     root.add(gltf.scene);
    }
-   scene.add(root);
+   if(!deferActivation)scene.add(root);
   }
-  let disposed=false;
-  return {sourceRevision:plan.sourceRevision,instances:created,dispose(){
+  let disposed=false,activated=!deferActivation;
+  return {sourceRevision:plan.sourceRevision,instances:created,activate(){
+   if(disposed)throw Error("Cannot activate disposed scene");
+   if(!activated){for(const root of created)scene.add(root);activated=true;}
+  },dispose(){
    if(disposed)return;disposed=true;cleanup();
   }};
  }catch(error){cleanup();throw error}

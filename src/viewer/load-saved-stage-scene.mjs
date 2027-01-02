@@ -3,11 +3,11 @@ import {loadSceneFromSavedStage,commitStage} from "../core/stage-store.mjs";
 import {createEventDispatcher} from "../core/event-dispatcher.mjs";
 import {buildSceneRenderPlan} from "../core/scene-render-plan.mjs";
 import {renderRegisteredScene} from "./render-scene-three.mjs";
-export async function displaySavedStage({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl=""}){
+export async function displaySavedStage({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl="",deferActivation=false}){
  if(typeof stageFile!=="string"||!stageFile)throw Error("stageFile required");
  const derived=await loadSceneFromSavedStage(stageFile,masters);
  const plan=buildSceneRenderPlan(derived,registry);
- const rendered=await renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBaseUrl});
+ const rendered=await renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBaseUrl,deferActivation});
  return {stageId:plan.stageId,sourceRevision:plan.sourceRevision,rendered,plan};
 }
 
@@ -22,13 +22,14 @@ export function createSavedStageRenderHandler({stageFile,masters,registry,THREE,
  const apply=async ({payload})=>{
   if(!payload||typeof payload.stageId!=="string"||!Number.isSafeInteger(payload.sourceRevision)||payload.sourceRevision<1)throw Error("Registered saved stage event requires revision");
   if(revision!==null&&payload.sourceRevision<=revision)throw Error('Stale saved stage render event');
-  const next=await displaySavedStage({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl});
+  const next=await displaySavedStage({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl,deferActivation:true});
   if(next.stageId!==payload.stageId||next.sourceRevision!==payload.sourceRevision){
    next.rendered.dispose();
    throw Error("Stage changed before saved revision render");
   }
   try{if(beforeActivate)await beforeActivate({payload,plan:next.plan});}
   catch(error){next.rendered.dispose();throw error;}
+  next.rendered.activate();
   const previous=active;
   active=next;
   revision=next.sourceRevision;
