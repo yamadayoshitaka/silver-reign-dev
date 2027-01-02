@@ -34,6 +34,20 @@ jobs:
               assert row['imageCount']>0
           print('Verified 16 GLB candidates')
           PY
+      - name: Verify LOD triangle ordering and unique asset IDs
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          rows=json.loads(pathlib.Path('assets/generated/layer3-candidates/candidate-manifest.json').read_text())['assets']
+          ids=[r['masterId'] for r in rows]
+          assert len(ids)==len(set(ids))==16
+          byid={r['masterId']:r for r in rows}
+          for name in ('BROADLEAF','CONIFER','PALM','CACTUS','ROCK','SHRUB','GRASS','FLOWER'):
+              a=byid['ERD_'+name+'_LOD0_CANDIDATE']
+              b=byid['ERD_'+name+'_LOD1_CANDIDATE']
+              assert b['triangleCount']<=a['triangleCount'], (name,a,b)
+          print('Verified unique candidate masters and LOD budgets')
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: layer3-blender-candidate-glbs
