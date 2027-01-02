@@ -105,7 +105,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
   }
   const roadBatches=new Map(),worldProfile=gameplay?.worldProfile??await fetch(url("design/dev2-world-runtime-profile.json")).then(r=>{if(!r.ok)throw Error("world runtime profile missing");return r.json()});
   const roadGeometry=policy.roadGeometry;
-  if(!roadGeometry?.id||!['segmentLengthMeters','shoulderWidthFactor','minShoulderMeters','maxShoulderMeters','edgeOffsetFactor','maxEdgeOffsetMeters','uvRepeatMeters'].every(k=>Number.isFinite(roadGeometry[k])&&roadGeometry[k]>0)||roadGeometry.maxShoulderMeters<roadGeometry.minShoulderMeters)throw Error('Registered road geometry master invalid');
+  if(!roadGeometry?.id||!['segmentLengthMeters','shoulderWidthFactor','minShoulderMeters','maxShoulderMeters','edgeOffsetFactor','maxEdgeOffsetMeters','uvRepeatMeters'].every(k=>Number.isFinite(roadGeometry[k])&&roadGeometry[k]>0)||!Number.isSafeInteger(roadGeometry.maxSegmentsPerCenterlineEdge)||roadGeometry.maxSegmentsPerCenterlineEdge<1||roadGeometry.maxShoulderMeters<roadGeometry.minShoulderMeters||roadGeometry.minShoulderMeters>roadGeometry.maxShoulderMeters)throw Error('Registered road geometry master invalid');
   for(const r of plan.roads){
    let roadDistanceMeters=0;
    if(!roadBatches.has(r.material.id))roadBatches.set(r.material.id,{mat:r.material,positions:[],uvs:[],indices:[]});
@@ -116,6 +116,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
     // Five vertices per slice: shoulders blend into the base without changing saved geography.
     const nx=-dz/len,nz=dx/len,steps=Math.max(1,Math.ceil(len/roadGeometry.segmentLengthMeters)),off=b.positions.length/3;
     if(steps>roadGeometry.maxSegmentsPerCenterlineEdge)throw Error('Registered road segment budget exceeded: '+r.id);
+    if(!Number.isFinite(r.width)||r.width<=0||!Number.isFinite(policy.roadVerticalOffsetMeters)||policy.roadVerticalOffsetMeters<0)throw Error('Registered road width/offset invalid: '+r.id);
     const shoulder=Math.min(roadGeometry.maxShoulderMeters,Math.max(roadGeometry.minShoulderMeters,r.width*roadGeometry.shoulderWidthFactor));
     const cross=[-r.width/2-shoulder,-r.width/2,0,r.width/2,r.width/2+shoulder];
     for(let j=0;j<=steps;j++){
@@ -124,7 +125,8 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
       const x=cx+nx*cross[k],z=cz+nz*cross[k],ground=h(x,z);
       const inner=k>0&&k<cross.length-1;
       const lift=inner?policy.roadVerticalOffsetMeters:Math.min(roadGeometry.maxEdgeOffsetMeters,policy.roadVerticalOffsetMeters*roadGeometry.edgeOffsetFactor);
-      b.positions.push(x,(ground??seaLevel)+lift,z);
+      if(ground===null||!Number.isFinite(ground))throw Error('Registered road crosses missing saved terrain: '+r.id);
+      b.positions.push(x,ground+lift,z);
       b.uvs.push((roadDistanceMeters+len*t)/roadGeometry.uvRepeatMeters,(cross[k]+r.width/2+shoulder)/roadGeometry.uvRepeatMeters);
      }
     }

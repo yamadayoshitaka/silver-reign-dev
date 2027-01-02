@@ -2792,7 +2792,7 @@
         "src/viewer/dev2-environment-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs"
       ],
-      "blobSha": "b6cb1eb12ae286805e7f0acb96af2c754edf99f9",
+      "blobSha": "f880da0b0c7c9127ee35750bb3c0ab0a144f8103",
       "contentLength": 30556,
       "verifiedBy": "exact local Git blob hash"
     },
@@ -17086,7 +17086,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-dev2-three.mjs",
       "exists": true,
-      "version": 16,
+      "version": 17,
       "dependencies": [
         {
           "targetId": "FILE-262",
@@ -17236,11 +17236,17 @@
           "date": "2027-01-02",
           "previousBlobSha": "6c25a37577fe10b8a4435bcf9336cd2fe7d86241",
           "blobSha": "b6cb1eb12ae286805e7f0acb96af2c754edf99f9"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "b6cb1eb12ae286805e7f0acb96af2c754edf99f9",
+          "blobSha": "f880da0b0c7c9127ee35750bb3c0ab0a144f8103"
         }
       ],
-      "blobSha": "b6cb1eb12ae286805e7f0acb96af2c754edf99f9",
+      "blobSha": "f880da0b0c7c9127ee35750bb3c0ab0a144f8103",
       "contentMetadata": {
-        "contentLength": 31965
+        "contentLength": 32436
       }
     },
     {
