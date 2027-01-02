@@ -4209,8 +4209,8 @@
       "kind": "yaml",
       "references": [],
       "verifiedBy": "GitHub fetch_file blob SHA",
-      "contentLength": 3049,
-      "blobSha": "15176f4f0411541a6989ece9cd816245a26de39e"
+      "contentLength": 4059,
+      "blobSha": "51bfba4de34eb51d0c02ccef08c503020e4be35a"
     },
     {
       "path": "design/internal/layer3-blender-lowpoly-quality.md",
@@ -25838,14 +25838,14 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/layer3-blender-candidates.yml",
       "exists": true,
-      "blobSha": "15176f4f0411541a6989ece9cd816245a26de39e",
+      "blobSha": "51bfba4de34eb51d0c02ccef08c503020e4be35a",
       "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3049
+        "contentLength": 4059
       },
       "changeHistory": [
         {
