@@ -4118,8 +4118,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "d898363e515b35009cbc7e5af2814bea3aeb3167",
-      "contentLength": 8554,
+      "blobSha": "5641114a4609e1dadee7efe3f6029cbc80db9d21",
+      "contentLength": 8745,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4181,8 +4181,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "27e61db37d5f189e7b9bd8783fd97cf841bd0ac4",
-      "contentLength": 5443,
+      "blobSha": "f7bc3fe6f67027d4269967ab024c3ef20267e275",
+      "contentLength": 5604,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -25269,7 +25269,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/biome-nature-ocean-candidates.json",
       "exists": true,
-      "version": 6,
+      "version": 7,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25316,11 +25316,18 @@
           "previousBlobSha": "b7f6f838b78705195b4aeed631fe2660c209e3d6",
           "blobSha": "d898363e515b35009cbc7e5af2814bea3aeb3167",
           "note": "Actual camera-driven distance culling by registered spatial instance batches"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "d898363e515b35009cbc7e5af2814bea3aeb3167",
+          "blobSha": "5641114a4609e1dadee7efe3f6029cbc80db9d21",
+          "note": "Fix instanced preview shared GPU resource lifetime and failed load cleanup"
         }
       ],
-      "blobSha": "d898363e515b35009cbc7e5af2814bea3aeb3167",
+      "blobSha": "5641114a4609e1dadee7efe3f6029cbc80db9d21",
       "contentMetadata": {
-        "contentLength": 8554
+        "contentLength": 8745
       }
     },
     {
@@ -25514,7 +25521,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-biome-preview-three.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25547,11 +25554,18 @@
           "previousBlobSha": "2c3f1a50ec04b6876a79b183dd77cd3f70ca80e1",
           "blobSha": "27e61db37d5f189e7b9bd8783fd97cf841bd0ac4",
           "note": "Actual camera-driven distance culling by registered spatial instance batches"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "27e61db37d5f189e7b9bd8783fd97cf841bd0ac4",
+          "blobSha": "f7bc3fe6f67027d4269967ab024c3ef20267e275",
+          "note": "Fix instanced preview shared GPU resource lifetime and failed load cleanup"
         }
       ],
-      "blobSha": "27e61db37d5f189e7b9bd8783fd97cf841bd0ac4",
+      "blobSha": "f7bc3fe6f67027d4269967ab024c3ef20267e275",
       "contentMetadata": {
-        "contentLength": 5443
+        "contentLength": 5604
       }
     },
     {

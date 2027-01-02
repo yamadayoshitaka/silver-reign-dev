@@ -352,6 +352,8 @@
     "lodStatus": "far-distance culling active, geometric LOD mesh reduction pending",
     "pixel8aReview": "pending",
     "spatialBatchMeters": 24,
-    "distanceCulling": "active spatial cluster culling beyond lodFarMeters; near/far mesh LOD geometry still pending"
+    "distanceCulling": "active spatial cluster culling beyond lodFarMeters; near/far mesh LOD geometry still pending",
+    "resourceDisposal": "dispose shared geometries/materials once per asset; detach all spatial batches",
+    "errorHandling": "cleanup loaded resources on GLB mismatch or incomplete batch"
   }
 }

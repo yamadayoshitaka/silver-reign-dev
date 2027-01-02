@@ -11,6 +11,7 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
   batches.get(row.masterId).push(row);
  }
  const resources=[],audit=[];
+ const ownedGeometries=new Set(),ownedMaterials=new Set();
  const spatialBatches=[];
  const renderPolicy=registry.previewRenderPolicy??{};
  const maxInstances=renderPolicy.maxInstances??12000;
@@ -28,19 +29,21 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
    const gltf=await new Promise((resolve,reject)=>new GLTFLoader().parse(bytes,'',resolve,reject));
    gltf.scene.updateMatrixWorld(true);
    const meshes=[];gltf.scene.traverse(node=>{if(node.isMesh){const geometry=node.geometry.clone();geometry.applyMatrix4(node.matrixWorld);meshes.push({geometry,material:node.material})}});
+   for(const m of meshes)ownedGeometries.add(m.geometry);
    const triangles=meshes.reduce((sum,m)=>sum+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0);
-   if(triangles!==asset.triangleCount){for(const m of meshes)m.geometry.dispose();throw Error('Preview GLB triangle count mismatch: '+id)}
+   if(triangles!==asset.triangleCount)throw Error('Preview GLB triangle count mismatch: '+id)
    const tileMeters=renderPolicy.spatialBatchMeters??24;
    if(!Number.isFinite(tileMeters)||tileMeters<=0||tileMeters>256)throw Error('Invalid spatial batch size');
    const clusters=new Map();
    for(const row of rows){const key=Math.floor(row.x/tileMeters)+':'+Math.floor(row.z/tileMeters);if(!clusters.has(key))clusters.set(key,[]);clusters.get(key).push(row)}
    for(const {geometry,material} of meshes){
+    ownedGeometries.add(geometry);
     // Material policy is master-owned; GLB geometry stays minimal and is shared across instances.
     const pbr=asset.pbrPreview;
     let drawMaterial=material;
     if(pbr){
      if(!Number.isFinite(pbr.roughness)||pbr.roughness<0||pbr.roughness>1||!Number.isFinite(pbr.metalness)||pbr.metalness<0||pbr.metalness>1)throw Error('Invalid preview PBR master: '+id);
-     drawMaterial=material.clone();drawMaterial.roughness=pbr.roughness;drawMaterial.metalness=pbr.metalness;
+     drawMaterial=material.clone();drawMaterial.roughness=pbr.roughness;drawMaterial.metalness=pbr.metalness;ownedMaterials.add(drawMaterial);
     }
     for(const clusterRows of clusters.values()){
      const mesh=new THREE.InstancedMesh(geometry,drawMaterial,clusterRows.length),obj=new THREE.Object3D();
@@ -48,12 +51,12 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
      clusterRows.forEach((r,i)=>{const y=terrainHeight(r.x,r.z);if(!Number.isFinite(y))throw Error('Invalid preview terrain height');obj.position.set(r.x,y,r.z);obj.scale.setScalar(r.scale);obj.rotation.set(0,r.yawRadians??0,0);obj.updateMatrix();mesh.setMatrixAt(i,obj.matrix);center.add(obj.position)});
      center.multiplyScalar(1/clusterRows.length);
      mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.userData={registeredPreviewMasterId:id,sourceRevision:savedMap.revision,formalPlacementAllowed:false,lodNearMeters:lodNear,lodFarMeters:lodFar};
-     mesh.frustumCulled=true;group.add(mesh);resources.push({mesh,geometry,material:drawMaterial!==material?drawMaterial:null});
+     mesh.frustumCulled=true;group.add(mesh);resources.push({mesh});
      const radius=Math.max(...clusterRows.map(r=>Math.hypot(r.x-center.x,r.z-center.z)+r.scale*3));spatialBatches.push({mesh,center,radius});
     }
     audit.push({masterId:id,instances:rows.length,trianglesPerInstance:triangles,drawCalls:clusters.size,renderedTriangles:triangles*rows.length});
    }
   }
- }catch(error){for(const r of resources){group.remove(r.mesh);r.geometry.dispose();r.material?.dispose()}throw error}
- return {audit,candidateCount:candidates.length,update(camera){if(!camera?.position)throw Error('Preview camera required');let visible=0;for(const batch of spatialBatches){const distance=batch.center.distanceTo(camera.position);batch.mesh.visible=distance-batch.radius<=lodFar;if(batch.mesh.visible)visible++}return {visibleBatches:visible,totalBatches:spatialBatches.length,farCulledBatches:spatialBatches.length-visible}},dispose(){for(const r of resources){group.remove(r.mesh);r.geometry.dispose();r.material?.dispose()}}};
+ }catch(error){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();throw error}
+ return {audit,candidateCount:candidates.length,update(camera){if(!camera?.position)throw Error('Preview camera required');let visible=0;for(const batch of spatialBatches){const distance=batch.center.distanceTo(camera.position);batch.mesh.visible=distance-batch.radius<=lodFar;if(batch.mesh.visible)visible++}return {visibleBatches:visible,totalBatches:spatialBatches.length,farCulledBatches:spatialBatches.length-visible}},dispose(){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose()}};
 }
