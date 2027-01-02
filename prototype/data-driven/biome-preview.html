@@ -15,6 +15,14 @@ else{
   const [stageResponse,registryResponse]=await Promise.all([fetch(stageUrl),fetch(registryUrl)]);
   if(!stageResponse.ok||!registryResponse.ok)throw Error('保存マップまたは登録マスタが取得できません');
   const [savedMap,registry]=await Promise.all([stageResponse.json(),registryResponse.json()]);
+  // Generated masters are opt-in; no unregistered candidate is placed automatically.
+  const generatedUrl=params.get('generatedRegistry');
+  let generatedRegistry=null;
+  if(generatedUrl){
+   const response=await fetch(generatedUrl);
+   if(!response.ok)throw Error('生成GLBマスタが取得できません');
+   generatedRegistry=await response.json();
+  }
   if(!Number.isSafeInteger(savedMap.revision)||savedMap.revision<1)throw Error('保存済み2Dリビジョンが必要です');
   const canvas=document.getElementById('map'),ctx=canvas.getContext('2d');if(!ctx)throw Error('2D canvasが利用できません');
   const cells=savedMap.cells??[];const bounds=cells.reduce((b,c)=>({minX:Math.min(b.minX,c.x),minZ:Math.min(b.minZ,c.z),maxX:Math.max(b.maxX,c.x),maxZ:Math.max(b.maxZ,c.z)}),{minX:0,minZ:0,maxX:0,maxZ:0});
