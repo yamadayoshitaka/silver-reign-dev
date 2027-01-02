@@ -47,18 +47,21 @@ const boundError=Math.max(...[0,1,2].flatMap(i=>[Math.abs(measured.min[i]-rockAs
 if(boundError>1e-5)throw Error('Registered rock GLB bounds differ from master');
 const rockRows=rows.filter(r=>r.masterId===rockMasterId);
 if(!rockRows.length)throw Error('Registered rock has no collider instances');
-const sourceHeight=rockAsset.sourceHeightM;
-if(!Number.isFinite(sourceHeight)||sourceHeight<=0)throw Error('Registered rock source height missing');
+const rockInstances=detail.entries.get(rockMasterId)?.instances??[];
+const identity=r=>JSON.stringify([r.baseInstanceId,r.placementId,r.masterId,r.childIndex]);
+const instancesByIdentity=new Map(rockInstances.map(r=>[identity(r),r]));
+if(instancesByIdentity.size!==rockInstances.length||rockRows.length!==rockInstances.length)throw Error('Registered rock collider/instance identity mismatch');
 const rockColliderAudit={masterId:rockMasterId,assetId:rockAsset.assetId,sha256:rockAsset.sha256,instanceCount:rockRows.length,measuredBounds:measured,maxMasterBoundErrorM:boundError,maxColliderBoundsErrorM:0};
 for(const row of rockRows){
- if(row.shape!=='box'||!Number.isFinite(row.halfX)||!Number.isFinite(row.halfZ))throw Error('Registered rock collider shape invalid');
- // The GLB is an axis-aligned local mesh; the saved instance uses the same
- // uniform scale and Y rotation as its collision component.
- const scale=(row.maxY-row.minY)/((profile.collision.collisionComponentOverrides[rockMasterId][0].centerHeightFactor+profile.collision.collisionComponentOverrides[rockMasterId][0].halfExtentsHeightFactors[1])*sourceHeight);
- if(!Number.isFinite(scale)||scale<=0)throw Error('Registered rock instance scale invalid');
+ const instance=instancesByIdentity.get(identity(row));
+ if(!instance||row.shape!=='box'||!Number.isFinite(row.halfX)||!Number.isFinite(row.halfZ))throw Error('Registered rock collider identity/shape invalid');
+ // Compare against the actual saved placement transform, never infer scale from
+ // collider dimensions (which could conceal the very mismatch being audited).
+ const scale=instance.scale;
+ if(!Number.isFinite(scale)||scale<=0||Math.abs(row.yaw-instance.rotation)>1e-8)throw Error('Registered rock instance transform mismatch');
  const width=(measured.max[0]-measured.min[0])*scale,depth=(measured.max[2]-measured.min[2])*scale;
  const horizontalError=Math.max(Math.abs(2*row.halfX-width),Math.abs(2*row.halfZ-depth));
- const verticalError=Math.max(0,measured.max[1]*scale-(row.maxY-row.minY));
+ const verticalError=Math.max(0,instance.y+measured.max[1]*scale-row.maxY,row.minY-(instance.y+measured.min[1]*scale));
  rockColliderAudit.maxColliderBoundsErrorM=Math.max(rockColliderAudit.maxColliderBoundsErrorM,horizontalError,verticalError);
 }
 if(rockColliderAudit.maxColliderBoundsErrorM>0.02)throw Error('Registered rock GLB/collider mismatch '+rockColliderAudit.maxColliderBoundsErrorM);
