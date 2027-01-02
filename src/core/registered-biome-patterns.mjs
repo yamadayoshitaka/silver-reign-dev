@@ -19,12 +19,18 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
  const knownLegacy=new Set(existingIds);
  const out=[];
  const seenCells=new Set();
+ const exclusions=new Set(registry.placementExclusions?.surfaceMasterIds??[]);
+ assert([...exclusions].every(id=>typeof id==='string'&&id.length>0),'invalid exclusion master');
+ const maximumSlope=registry.placementExclusions?.maxSlopeDegrees??45;
+ assert(Number.isFinite(maximumSlope)&&maximumSlope>=0&&maximumSlope<=90,'invalid slope threshold');
  const maxCandidates=registry.previewRenderPolicy?.maxCandidates??120000;
  assert(Number.isSafeInteger(maxCandidates)&&maxCandidates>=0&&maxCandidates<=1000000,'invalid candidate budget');
  for(const cell of savedMap.cells){
   assert(Number.isSafeInteger(cell.x)&&Number.isSafeInteger(cell.z),'invalid cell coordinate');
   const cellKey=cell.x+':'+cell.z;
   assert(!seenCells.has(cellKey),'duplicate saved cell');seenCells.add(cellKey);
+  if(exclusions.has(cell.surfaceMasterId)||cell.placementBlocked===true)continue;
+  if(cell.slopeDegrees!==undefined){assert(Number.isFinite(cell.slopeDegrees)&&cell.slopeDegrees>=0&&cell.slopeDegrees<=90,'invalid saved slope');if(cell.slopeDegrees>maximumSlope)continue}
   const pattern=patternsBySurface.get(cell.surfaceMasterId);
   if(!pattern)continue;
   assert(Array.isArray(pattern.objects)&&pattern.objects.length>0&&pattern.objects.every(o=>(registered.has(o.masterId)||knownLegacy.has(o.masterId))&&Number.isFinite(o.weight)&&o.weight>0),'unregistered object or invalid weight');
@@ -44,7 +50,7 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
    assert(Number.isFinite(scaleVariation)&&scaleVariation>=0&&scaleVariation<=0.5,'invalid scale jitter');
    const finalScale=scale*(1+(rng()*2-1)*scaleVariation);
    const yawRadians=rng()*Math.PI*2;
-   out.push({candidateId:pattern.id+':'+cell.x+':'+cell.z+':'+i,patternId:pattern.id,masterId:selected.masterId,x:cell.x+inset+rng()*(1-2*inset),z:cell.z+inset+rng()*(1-2*inset),scale:finalScale,yawRadians,sourceRevision:savedMap.revision,status:'preview-only',formalPlacementAllowed:false});
+   out.push({candidateId:pattern.id+':'+cell.x+':'+cell.z+':'+i,patternId:pattern.id,masterId:selected.masterId,x:cell.x+inset+rng()*(1-2*inset),z:cell.z+inset+rng()*(1-2*inset),scale:finalScale,yawRadians,sourceRevision:savedMap.revision,sourceSurfaceMasterId:cell.surfaceMasterId,status:'preview-only',formalPlacementAllowed:false});
   }
  }
  return out;

@@ -4118,8 +4118,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "36244f2b81a9fa2ecfd1bbd45f096646d4b26fb3",
-      "contentLength": 9826,
+      "blobSha": "2d2d8713f99b171776580486969a2fb442ccaaab",
+      "contentLength": 10326,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4136,8 +4136,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "829fb420a9819728ca95cf0144adb56104e53144",
-      "contentLength": 3983,
+      "blobSha": "62e7fc60193f560a179d2b0718bf8aaa55ed4385",
+      "contentLength": 4647,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4163,8 +4163,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "6b55cc33599b62634cf3f063d60d48327ae32100",
-      "contentLength": 2370,
+      "blobSha": "892433f036c6955b898e2ef50b81f400383802d6",
+      "contentLength": 3073,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -25269,7 +25269,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/biome-nature-ocean-candidates.json",
       "exists": true,
-      "version": 11,
+      "version": 12,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25351,11 +25351,18 @@
           "previousBlobSha": "d5899a970d6ffc8f183e3187705cccf47a7a714f",
           "blobSha": "36244f2b81a9fa2ecfd1bbd45f096646d4b26fb3",
           "note": "Use real 3D terrain elevation and geometry bounds for spatial instance culling"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "36244f2b81a9fa2ecfd1bbd45f096646d4b26fb3",
+          "blobSha": "2d2d8713f99b171776580486969a2fb442ccaaab",
+          "note": "Master-driven water road slope and blocked-cell exclusion for layer-3 placement"
         }
       ],
-      "blobSha": "36244f2b81a9fa2ecfd1bbd45f096646d4b26fb3",
+      "blobSha": "2d2d8713f99b171776580486969a2fb442ccaaab",
       "contentMetadata": {
-        "contentLength": 9826
+        "contentLength": 10326
       }
     },
     {
@@ -25389,7 +25396,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-biome-patterns.mjs",
       "exists": true,
-      "version": 7,
+      "version": 8,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25443,11 +25450,18 @@
           "previousBlobSha": "d06f5427ebf10b85631b6a3afed1ef0f6c4f43ef",
           "blobSha": "829fb420a9819728ca95cf0144adb56104e53144",
           "note": "Biome edge inset, scale jitter, candidate cap and duplicate saved cell rejection"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "829fb420a9819728ca95cf0144adb56104e53144",
+          "blobSha": "62e7fc60193f560a179d2b0718bf8aaa55ed4385",
+          "note": "Master-driven water road slope and blocked-cell exclusion for layer-3 placement"
         }
       ],
-      "blobSha": "829fb420a9819728ca95cf0144adb56104e53144",
+      "blobSha": "62e7fc60193f560a179d2b0718bf8aaa55ed4385",
       "contentMetadata": {
-        "contentLength": 3983
+        "contentLength": 4647
       }
     },
     {
@@ -25506,7 +25520,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-biome-patterns.test.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25532,11 +25546,18 @@
           "previousBlobSha": "bcb1f9c8e5b44ebb5fb68261e2b813fcc6431328",
           "blobSha": "6b55cc33599b62634cf3f063d60d48327ae32100",
           "note": "Biome edge inset, scale jitter, candidate cap and duplicate saved cell rejection"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "6b55cc33599b62634cf3f063d60d48327ae32100",
+          "blobSha": "892433f036c6955b898e2ef50b81f400383802d6",
+          "note": "Master-driven water road slope and blocked-cell exclusion for layer-3 placement"
         }
       ],
-      "blobSha": "6b55cc33599b62634cf3f063d60d48327ae32100",
+      "blobSha": "892433f036c6955b898e2ef50b81f400383802d6",
       "contentMetadata": {
-        "contentLength": 2370
+        "contentLength": 3073
       }
     },
     {

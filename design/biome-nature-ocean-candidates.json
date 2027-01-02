@@ -373,7 +373,8 @@
     ],
     "note": "Unrendered legacy candidates explicitly reported; formal integration and visual acceptance pending.",
     "surfaceMasterReconciliation": "blocked: candidate surface IDs must be validated against persisted stage master IDs before formal placement",
-    "noAmbiguousBiomeSurfaces": true
+    "noAmbiguousBiomeSurfaces": true,
+    "terrainPlacement": "candidate preview excludes registered water/road surfaces, saved blocked cells and slopes above 35 degrees; formal saved map integration pending"
   },
   "previewRenderPolicy": {
     "maxInstances": 12000,
@@ -389,5 +390,16 @@
     "errorHandling": "cleanup loaded resources on GLB mismatch or incomplete batch",
     "maxCandidates": 120000,
     "distanceBounds": "3D camera distance to actual instance world-space centers plus transformed GLB bounding-sphere radius; terrain height included"
+  },
+  "placementExclusions": {
+    "surfaceMasterIds": [
+      "ocean",
+      "deep_ocean",
+      "river_water",
+      "road_surface"
+    ],
+    "maxSlopeDegrees": 35,
+    "requiresSavedCellSlopeForSlopeGate": true,
+    "note": "Only apply saved cell slope when present; unknown slope must be reviewed before formal placement"
   }
 }
