@@ -1,6 +1,6 @@
 name: P245 Erindor dev viewer quality gate
 # Validate batched development commits; superseded runs are cancelled to avoid CI queues.
-# The integration job runs once per pushed commit, with no redundant in-progress cancellation.
+# Workflow-level concurrency cancels obsolete queued runs before any expensive job starts.
 on:
   push:
     branches: [dev-walk3d]
@@ -8,6 +8,9 @@ on:
       - 'design/internal/asset-inventory.json'
       - '**/*.md'
   workflow_dispatch:
+concurrency:
+  group: p245-dev-workflow-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: write
   pages: write
@@ -17,10 +20,6 @@ jobs:
     if: github.ref == 'refs/heads/dev-walk3d'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    concurrency:
-      # Only the newest branch revision needs this expensive Blender/browser gate.
-      group: p245-dev-asset-persist-${{ github.ref }}
-      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
         with:
