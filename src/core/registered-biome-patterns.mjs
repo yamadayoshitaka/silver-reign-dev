@@ -37,9 +37,6 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
   assert(Array.isArray(pattern.objects)&&pattern.objects.length>0&&pattern.objects.every(o=>(registered.has(o.masterId)||knownLegacy.has(o.masterId))&&Number.isFinite(o.weight)&&o.weight>0),'unregistered object or invalid weight');
   const total=pattern.objects.reduce((s,o)=>s+o.weight,0),rng=rand(hash([savedMap.revision,cell.x,cell.z,pattern.id].join(':')));
   const density=pattern.densityPerCell??densityPerCell;
-  const placement=pattern.placement??{};
-  const edgeExclusion=placement.excludeAdjacentSurfaceMasterIds??[];
-  assert(Array.isArray(edgeExclusion)&&edgeExclusion.every(id=>typeof id==='string'&&id.length>0),'invalid edge exclusion masters');
   assert(Number.isSafeInteger(density)&&density>=0&&density<=12,'invalid biome density');
   assert(out.length+density<=maxCandidates,'candidate budget exceeded');
   for(let i=0;i<density;i++){
