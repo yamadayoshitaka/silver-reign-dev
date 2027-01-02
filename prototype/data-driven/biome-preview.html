@@ -16,7 +16,10 @@ else{
   if(!stageResponse.ok||!registryResponse.ok)throw Error('保存マップまたは登録マスタが取得できません');
   const [savedMap,registry]=await Promise.all([stageResponse.json(),registryResponse.json()]);
   // Generated masters are opt-in; no unregistered candidate is placed automatically.
-  const generatedUrl=params.get('generatedRegistry');
+  // Generated assets are now committed at fixed registered paths; load the
+  // test-only overlay by default without altering the saved 2D source of truth.
+  // Explicit query override remains available for isolated candidate reviews.
+  const generatedUrl=params.get('generatedRegistry')??'../../assets/generated/layer3-candidates/registered-model-candidates.json';
   let generatedRegistry=null;
   if(generatedUrl){
    const response=await fetch(generatedUrl);
