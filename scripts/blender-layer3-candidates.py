@@ -42,6 +42,11 @@ def build(kind,lod):
  elif kind=="ROCK":
   bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1,location=(0,0,.7))
   o=bpy.context.object;o.scale=(1.2,.85,.7);o.data.materials.append(rock)
+  for vertex in o.data.vertices:
+   x,y,z=vertex.co
+   wobble=1+.14*math.sin(x*7+y*4+z*3)+.08*math.cos(y*9-z*2)
+   vertex.co=(x*wobble,y*wobble,z*wobble)
+  o.data.update()
  elif kind=="SHRUB":
   for i in range(5 if lod==0 else 2):
    a=i*math.tau/(5 if lod==0 else 2);cone("shrub",.42,.05,.7,(math.cos(a)*.3,math.sin(a)*.3,.4),n,leaf)
