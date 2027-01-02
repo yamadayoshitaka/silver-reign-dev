@@ -3,7 +3,7 @@ export function mergeLayer3CandidateMasters(registry,generated){
  if(registry?.status!=='test-only'||registry.formalPlacementAllowed!==false)throw Error('Preview registry required');
  if(generated?.status!=='test-only'||generated.formalPlacementAllowed!==false||!Array.isArray(generated.modelAssets))throw Error('Unapproved generated registry');
  const assets=[...(registry.modelAssets??[])],ids=new Set(assets.map(a=>a.id));
- const aliases={CACTUS:'ERD_DESERT_CACTUS_LOW_V1',PALM:'ERD_COAST_PALM_LOW_V1',ROCK:'ERD_FIELD_ROCK_INSTANCED_V1',SHRUB:'ERD_LOW_SHRUB_INSTANCED_V1',GRASS:'ERD_GRASS_TUFT_INSTANCED_V1',FLOWER:'ERD_WILDFLOWER_INSTANCED_V1'};
+ const aliases={CACTUS:'ERD_DESERT_CACTUS_LOW_V1',PALM:'ERD_COAST_PALM_LOW_V1',ROCK:'ERD_FIELD_ROCK_INSTANCED_V1',SHRUB:'ERD_LOW_SHRUB_INSTANCED_V1',GRASS:'ERD_GRASS_TUFT_INSTANCED_V1',FLOWER:'ERD_WILDFLOWER_INSTANCED_V1',BROADLEAF:'ERD_BROADLEAF_V01_LOD0_CANDIDATE',CONIFER:'ERD_CONIFER_V01_LOD0_CANDIDATE'};
  const patternMasters=new Set((registry.biomePatterns??[]).flatMap(p=>(p.objects??[]).map(o=>o.masterId)));
  const reverse=new Map(Object.entries(aliases));
  const seenVariants=new Set();
@@ -13,7 +13,7 @@ export function mergeLayer3CandidateMasters(registry,generated){
   const match=/^ERD_([A-Z]+)_V(0[1-9]|10)_LOD([01])_CANDIDATE$/.exec(a.id);
   if(!match||Number(match[2])!==a.variant||Number(match[3])!==a.lod)throw Error('Candidate ID metadata mismatch: '+a.id);
   const legacy=reverse.get(match[1]);
-  if(a.lod===0&&legacy&&patternMasters.has(legacy)){
+  if(a.lod===0&&legacy&&(patternMasters.has(legacy)||match[1]==='BROADLEAF'||match[1]==='CONIFER')){
    a={...a,variantOf:legacy};
   }
   if(seenVariants.has(a.id))throw Error('Duplicate variant: '+a.id);
