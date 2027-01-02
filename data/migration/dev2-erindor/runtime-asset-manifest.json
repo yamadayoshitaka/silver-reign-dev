@@ -14,192 +14,219 @@
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/cliff_slope_albedo.webp",
-      "blobSha": "482a356c904f103238c17fc9caf318aec476789d",
-      "bytes": 4644,
+      "blobSha": "fd866f53692c31e558d3ef39ce6d94e84bb55e1e",
+      "bytes": 475836,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/cliff_slope_albedo.webp",
-      "sha256": "418b41e2ffc1f38f8fc3651131249c12649a8e3f7d4d60c56d45a63359a38830"
+      "sha256": "ab718e76a86a53772744b3753976416aad964af777d1c779af1c4b1c4904f5c6",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/cliff_slope_normal.webp",
-      "blobSha": "697edf61dafa2da63d42c982f37ed10aaccce1ae",
-      "bytes": 5764,
+      "blobSha": "bd269925d8407cfa6d9c4529142a2d53a8462108",
+      "bytes": 351124,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/cliff_slope_normal.webp",
-      "sha256": "63476226ea83fbd6acf46954017211784ee1a0dbd4206da0b4d4b0b9a48d73dc"
+      "sha256": "fdf142a4d33d11b2c68a691b0f6d5e902d8e076ee332605343c27afac3092832",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/cliff_slope_roughness.webp",
-      "blobSha": "a2251b953ce4b51cd987f905b99ad0a29d33fb9e",
-      "bytes": 3696,
+      "blobSha": "b1104cd6ea730df2727e108917119e5d783ed4e7",
+      "bytes": 14642,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/cliff_slope_roughness.webp",
-      "sha256": "edfee2d5e502aea60ae744dd093292fd55856a08298e8532ef60faa121ce010a"
+      "sha256": "c0b59d3b010ccdd27ec73bb44bd17e89c2ec4b89e9bf5769ec20b96b2acfae69",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/coast_inland_albedo.webp",
-      "blobSha": "95a6d51e90efbaf026909011ec5688176b354ccd",
-      "bytes": 3850,
+      "blobSha": "653bfd7f3c0d4371c4f531e813fec1b2664988da",
+      "bytes": 483236,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/coast_inland_albedo.webp",
-      "sha256": "a8f01612a191fbcddc1881cad1595132fbba24be6e3e2895f0061d8baf391e7f"
+      "sha256": "dd3f936cb52ed09e0b20e295c2e9ab0624d7c89335fdf896a3a622972fc6e57a",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/coast_inland_normal.webp",
-      "blobSha": "fb9a72d3b58b5504555c303059b3fea5ad664fd4",
-      "bytes": 4726,
+      "blobSha": "b5dc436b11d7612e4153cbd63d5a277654ddad46",
+      "bytes": 373126,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/coast_inland_normal.webp",
-      "sha256": "a79b18a70cf0d66005a81a011a8e762f1ae16f3d8508afe67da007bdb5568bc2"
+      "sha256": "cb7c5f02e97b0f8b79cd5f4d8efa46e32f2b5ee5ba3cf3e937428a288ed9ee0a",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/coast_inland_roughness.webp",
-      "blobSha": "59151a512843183651ddd895af2626672f7f58a4",
-      "bytes": 3202,
+      "blobSha": "85f7258710ce766fd11bfd7cf0e27af4c3beef10",
+      "bytes": 15624,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/coast_inland_roughness.webp",
-      "sha256": "9fac4251f21ae7b8ad7364ff5995e50545b8309fbb47225086e890bdc6a2ff44"
+      "sha256": "aa807c092324d4a8006b8a043daf1cdde03a7ff74ec410e8a09a913f118f57f7",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/forest_grass_albedo.webp",
-      "blobSha": "4312b04b412eb21ec17a920f055cb88eebd6bc15",
-      "bytes": 3862,
+      "blobSha": "74ad790c6cef198b177cbbce2f5b0492da44baaa",
+      "bytes": 453484,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/forest_grass_albedo.webp",
-      "sha256": "a747ec70c573cdfd8bca13c9bad07ad98d681079fb6b87d570e0a03bd27d04ae"
+      "sha256": "df304e4fe3d32ee4b7f3354f4369dd9623b8e6109225123b2d74998ff1550509",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/forest_grass_normal.webp",
-      "blobSha": "e510f27091c242fe8eec230e789498a6fd0d606f",
-      "bytes": 4794,
+      "blobSha": "e5d5fd9a9dfb95798c199ef0b98c0ffc2fcb6325",
+      "bytes": 364094,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/forest_grass_normal.webp",
-      "sha256": "96083a69149bfcedaf9ae2bd9ee686c49587a242a638348e7bda6e100e8dabb4"
+      "sha256": "d2bc032e0c6b6fe63e3886930ebdfc14109f931f49d3642547370f11828c8853",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/forest_grass_roughness.webp",
-      "blobSha": "720628c88feb4e4e6ca6f0f9affef2dca1520327",
-      "bytes": 3048,
+      "blobSha": "c53cfd0debff4f3968e80601382ba2841e3e379a",
+      "bytes": 14806,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/forest_grass_roughness.webp",
-      "sha256": "0eda9b204d7523b4f8fba932a8a2149fc8682362e771ce73eca86c9962fde1db"
+      "sha256": "1b6cafd6f0856323a1a4f128b97c21da0f90829893d0af1bead7ff3b4ae96048",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/grass_rock_albedo.webp",
-      "blobSha": "7f552a542aa1177fa78435f9bb0cd307a0a5ff6f",
-      "bytes": 4052,
+      "blobSha": "e8137497b6f52cee83e084b466a703975d0322fc",
+      "bytes": 455750,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_rock_albedo.webp",
-      "sha256": "cf851cdad3cafdd874954a060576a9c20e1508fcfcd47c8b8c9f74036ca50045"
+      "sha256": "2bd5a47788045cd6efa5d532598efdf6c8af5a6bec2e3d77b729b4ba8518ce87",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/grass_rock_normal.webp",
-      "blobSha": "3b9e4d9e242735b61d4033a1f93223bcf52cd9de",
-      "bytes": 4592,
+      "blobSha": "039abfaca025074077f8e03185cb14342b5e3ef9",
+      "bytes": 320408,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_rock_normal.webp",
-      "sha256": "35b0fa106928bd552636b3df5ef8972e4f88fc2aec018ff4cf1dc5cb8f65ccd0"
+      "sha256": "3990bc6a049d6957912bb8b87dc81fb96f7c6c54b3d3f26684755a242f24215f",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/grass_rock_roughness.webp",
-      "blobSha": "0a94c12c325ba0988cbc022d935532900332886a",
-      "bytes": 3044,
+      "blobSha": "2db664cc51702283df748cbf4c0b5fa97a06659a",
+      "bytes": 10288,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_rock_roughness.webp",
-      "sha256": "f26971cd49b190d552f9c9f0678b97d536a5827e51a2f0b261ad43f5805d90b3"
+      "sha256": "823406b7d62cc65d5223236ac5fde290259d9f43853ca1a36b9ccdbcf1329254",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/mountain_pass_albedo.webp",
-      "blobSha": "094cf6744be00b0ff48399260994515575cab1f5",
-      "bytes": 4586,
+      "blobSha": "fab5ec16f7090734af9613adf5d9dd243f6af29c",
+      "bytes": 501038,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/mountain_pass_albedo.webp",
-      "sha256": "543620ec9c90c9d960ab0f04fbadc25190d60abf48ba6ae72836f6f60f4adb1c"
+      "sha256": "2cce23abce0af17d412fe0773a02bf30a23e28dfc645c8f8c622573d5256b804",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/mountain_pass_normal.webp",
-      "blobSha": "8074791bc1f72698c0796569a20039d269a8c2cf",
-      "bytes": 4900,
+      "blobSha": "a850426301b2f872c2088ebcee1fc33440693d46",
+      "bytes": 400000,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/mountain_pass_normal.webp",
-      "sha256": "03e7388e3b08407a025347a0a5a07874d2aee5cda749b891147b5faceea30178"
+      "sha256": "4e27083b8cd718d41b39dd1243b2cb2c61413bbc8210dfe2f2802e737179c8ab",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/mountain_pass_roughness.webp",
-      "blobSha": "c8f29e213b70c2a728107be574517d636d34672e",
-      "bytes": 3212,
+      "blobSha": "d9e47ef1747655ec8ad9181c5139218a7602bfd0",
+      "bytes": 19154,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/mountain_pass_roughness.webp",
-      "sha256": "8d6c9570bd9874486cfc91303f631d5dabbad454d99e44120758cd4237dc9e08"
+      "sha256": "e304a87fddb55287b9aa251ff0adb1bc599ea65a0155f5549b2c3e83fcb20f64",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/plateau_albedo.webp",
-      "blobSha": "689cb233b002f7e5303bd8c372ee6c09e5308c1b",
-      "bytes": 3798,
+      "blobSha": "e1e581cadb3046fecdec63fbbcc250366d2bd7f1",
+      "bytes": 526204,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/plateau_albedo.webp",
-      "sha256": "859dd1b56baeb031c0701a1f4c13147301d24cd4157f0edc402e3e06ba19dbc9"
+      "sha256": "8b832a35025dc685a817a0b5242dc4fbc6e533677540af5a8d37dc3a88721141",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/plateau_normal.webp",
-      "blobSha": "b59d5ff1aeead9f3226f1834f420bf53bfb103ba",
-      "bytes": 4532,
+      "blobSha": "65e2ead80e98fb4958b2cc5e2838afd0682fee50",
+      "bytes": 339534,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/plateau_normal.webp",
-      "sha256": "c949b85e1cc2e8aa72450cea3cb8ba249e615ec16b35cece5ce596ecb0a8f00f"
+      "sha256": "780ead1dafa59ad4b52f6eeee6807aa4f8b05fe95e8779efbd9b5f7bc7c412a0",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/plateau_roughness.webp",
-      "blobSha": "74c14fd7c98fda726f9c8d974323266153f9c859",
-      "bytes": 2972,
+      "blobSha": "9cc1ad6848fb3a658831e4401d2923966429f8e4",
+      "bytes": 12090,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/plateau_roughness.webp",
-      "sha256": "752c262683bbbd3ad2229565a6e496fb4eb568933dec684e1d47ab112847d456"
+      "sha256": "d27d8e6da9d4ba4d5531db8460f4135157e8f178ddbc6286630d2f6ec547ca0e",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/riverbed_albedo.webp",
-      "blobSha": "9ebfca609cf8dd0e89a52bf7a77a1fc57ba213f1",
-      "bytes": 4224,
+      "blobSha": "af9ef82a72481cd5626300a8f00bf84c86ef35bd",
+      "bytes": 392198,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/riverbed_albedo.webp",
-      "sha256": "3932a79bcf187a2f6047dcb154036ac3dafcf10bd1cbb9e7774a69e5e0b5ada0"
+      "sha256": "44753b5d4409e0077f9f27de0cf985d2a5e0826393d2eac1f56d45d4ef1c0fa1",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/riverbed_normal.webp",
-      "blobSha": "60d61a35db0d14b32b7e5fd06f9ff99c206c2fbf",
-      "bytes": 5118,
+      "blobSha": "8fe771f2c68f12a5b2cb26162f48355405b7c5b7",
+      "bytes": 325226,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/riverbed_normal.webp",
-      "sha256": "74392c6302dfaefefeaa9b8c600e2b06ea0cbcf7bc8a71f625bf69674b43ce56"
+      "sha256": "14a1fd1679b2032cf9b62be7921b6701d69ff510b5676e279bf229794738d4a4",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/riverbed_roughness.webp",
-      "blobSha": "5ed3127bd70192284e85e7092d66283e7c70bd48",
-      "bytes": 3458,
+      "blobSha": "513c1599a3d2c579f130395ae7c8f4492bace1c8",
+      "bytes": 12958,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/riverbed_roughness.webp",
-      "sha256": "f64ea3cc65706c5ab1feb9d0f214056c6646c0ba3f9220c42a4fdad540f44311"
+      "sha256": "acfcf37e18fb45ca9705869b56293ddd96bbfeb2cb777380e1b0466bf4056395",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/road_gravel_albedo.webp",
-      "blobSha": "0b83de63cd5a9b1d0ddccefef12ca72a8ba3c5d3",
-      "bytes": 4372,
+      "blobSha": "54663bd304f8016c0d120f8dcc340259863835b5",
+      "bytes": 381990,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/road_gravel_albedo.webp",
-      "sha256": "5ee19fc285e9b4e16be57c14a3f91689eaa7bce9faed6206cd0d94b4a7fcef30"
+      "sha256": "c434f6365109a71cfa3250a2b7fc7e41535efc1e60c2298c91a8550762b618ba",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/road_gravel_normal.webp",
-      "blobSha": "313727cbcd293df85e2b15c121de83c9c279c1f4",
-      "bytes": 5436,
+      "blobSha": "0699115320e6d058140418181fd4b20b7bd8bfa9",
+      "bytes": 288652,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/road_gravel_normal.webp",
-      "sha256": "619c1c1c2ae627fac4fa5ff5aa495e4a034de01b72b6e7d816c547e1a24e5df7"
+      "sha256": "4e677ac7efdeefd863f5cc69035c665be1d6c4b4682804fb815b7543cfbe365c",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/road_gravel_roughness.webp",
-      "blobSha": "bd340c43caf6e5f3370a0e5493c53a95de271d22",
-      "bytes": 3592,
+      "blobSha": "64a4b74d8d46467ef3e6be0ed4334e11b9ea94b9",
+      "bytes": 8296,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/road_gravel_roughness.webp",
-      "sha256": "1ee7f2f5ba1bb05da9cd2ed02a1250e3d87e543cae8d809267d18f0d12b3dd85"
+      "sha256": "996ac165209fc78688bb6cef838a8a01fe53119ed8f984995c74dcfef6f2d833",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/snow_rock_albedo.webp",
-      "blobSha": "868216296abde533930dd26a73d27e137b5d37cd",
-      "bytes": 4434,
+      "blobSha": "ec5442e2abcb629199ac583efe580a1815e618de",
+      "bytes": 387266,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/snow_rock_albedo.webp",
-      "sha256": "ee4a19f67a5c6ab179cd0223767c40697833eae34747f0ae0ec690cafee39a70"
+      "sha256": "bab0963be9344eec78ff80e82b386828eec78a2ed180e793cd44e37756075236",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/snow_rock_normal.webp",
-      "blobSha": "528fafd19043c7697a63d4c6e52ac0b4593d13c5",
-      "bytes": 5906,
+      "blobSha": "74cb5f0346c7566e46bf87c4cfd1c7ac99911463",
+      "bytes": 338232,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/snow_rock_normal.webp",
-      "sha256": "d22fe32d94517faffbda8bee9c6f3e56a4db91b899c450773b0ecc3d3396662c"
+      "sha256": "d9af8dbc5d6610ce2d8f9e5117102ad28e005a1884739b6dae5e2438d7ac8293",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/snow_rock_roughness.webp",
-      "blobSha": "dd010b9c88a663d23d8c11c32ba8e560d0dce32e",
-      "bytes": 3580,
+      "blobSha": "b08aa74c3f1a792c725eba2c2d5959c510ad1e46",
+      "bytes": 14586,
       "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/snow_rock_roughness.webp",
-      "sha256": "bb73f9500f09c4edd13b4ae3ef7ad6ca8281f24ce31b8c324a677fb1dcf047a9"
+      "sha256": "8706efd891b27c56de301744fe56b4a79a58f42a65e03663deec2ea4b95dbae7",
+      "derivedSource": "erindor-layer2-pbr.zip"
     },
     {
       "sourcePath": "dev2/objects/map-tiles/terrain-pbr/grass_albedo.png",
@@ -298,6 +325,54 @@
       "bytes": 4574008,
       "localPath": "assets/migration/dev2-erindor/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb",
       "sha256": "e123d4c9db6728c1e0ff2efdf33175c9235790553f24a2f9b0f501bc76a5b525"
+    },
+    {
+      "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/grass_albedo.webp",
+      "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_albedo.webp",
+      "blobSha": "45c833dccc9350fd0e57f47a771c2bcec2161674",
+      "bytes": 343330,
+      "sha256": "236192f816faba04bf325a51e937514c397a13882f213a111bc5e24c392ae9b7",
+      "derivedSource": "erindor-layer2-pbr.zip"
+    },
+    {
+      "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/grass_normal.webp",
+      "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_normal.webp",
+      "blobSha": "f8d76ebc6239c84b4955401f329a72d55e7e1077",
+      "bytes": 422076,
+      "sha256": "3b3f8b08c01837c6cb42b72a7f5b9f9defd427b546458bb65876eb6520feffd8",
+      "derivedSource": "erindor-layer2-pbr.zip"
+    },
+    {
+      "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/grass_roughness.webp",
+      "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/grass_roughness.webp",
+      "blobSha": "ac60ac5cedecc9da769c34c70d68fe6d0d3a21d6",
+      "bytes": 20164,
+      "sha256": "3b69556abec68d7f93c13ff68d4641aa9f3969658b0486f32f715a86fc95f579",
+      "derivedSource": "erindor-layer2-pbr.zip"
+    },
+    {
+      "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/desert_sand_albedo.webp",
+      "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/desert_sand_albedo.webp",
+      "blobSha": "a54e858e6f03c1e38b11dbdad3b8f4d1e52027b1",
+      "bytes": 194116,
+      "sha256": "81292a952c3577d69d0cef01cf50c9c759a72c6a9023f1c4cc899a3d5578ace6",
+      "derivedSource": "erindor-layer2-pbr.zip"
+    },
+    {
+      "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/desert_sand_normal.webp",
+      "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/desert_sand_normal.webp",
+      "blobSha": "08649d0372454269b57e43f7f9399df2563692e0",
+      "bytes": 227228,
+      "sha256": "2acbec2ab3151b5c29d4c5b0b306310b3ef45fd9cda2dc64ad962279986aaac3",
+      "derivedSource": "erindor-layer2-pbr.zip"
+    },
+    {
+      "sourcePath": "dev2/objects/map-tiles/terrain-pbr/erindor-v1/desert_sand_roughness.webp",
+      "localPath": "assets/migration/dev2-erindor/map-tiles/terrain-pbr/erindor-v1/desert_sand_roughness.webp",
+      "blobSha": "d5e0e9974d2e52021550ee1dd778230649f6d705",
+      "bytes": 5438,
+      "sha256": "417cb702871b81ec5e2dd3f2259f799630c38a97ba808796404e8dc29f1d6e0f",
+      "derivedSource": "erindor-layer2-pbr.zip"
     }
   ]
 }

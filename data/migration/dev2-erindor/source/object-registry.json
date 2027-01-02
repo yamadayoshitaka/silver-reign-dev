@@ -378,8 +378,8 @@
         "normal": "map-tiles/terrain-pbr/erindor-v1/cliff_slope_normal.webp",
         "roughness": "map-tiles/terrain-pbr/erindor-v1/cliff_slope_roughness.webp"
       },
-      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
-      "textureResolution": 512,
+      "source": "ImageGen derived mobile PBR; visual approval pending",
+      "textureResolution": 1024,
       "materialOnly": true,
       "hdPbrProfile": {
         "base": [
@@ -421,8 +421,8 @@
         "normal": "map-tiles/terrain-pbr/erindor-v1/coast_inland_normal.webp",
         "roughness": "map-tiles/terrain-pbr/erindor-v1/coast_inland_roughness.webp"
       },
-      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
-      "textureResolution": 512,
+      "source": "ImageGen derived mobile PBR; visual approval pending",
+      "textureResolution": 1024,
       "materialOnly": true,
       "hdPbrProfile": {
         "base": [
@@ -464,8 +464,8 @@
         "normal": "map-tiles/terrain-pbr/erindor-v1/forest_grass_normal.webp",
         "roughness": "map-tiles/terrain-pbr/erindor-v1/forest_grass_roughness.webp"
       },
-      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
-      "textureResolution": 512,
+      "source": "ImageGen derived mobile PBR; visual approval pending",
+      "textureResolution": 1024,
       "materialOnly": true,
       "hdPbrProfile": {
         "base": [
@@ -507,8 +507,8 @@
         "normal": "map-tiles/terrain-pbr/erindor-v1/grass_rock_normal.webp",
         "roughness": "map-tiles/terrain-pbr/erindor-v1/grass_rock_roughness.webp"
       },
-      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
-      "textureResolution": 512,
+      "source": "ImageGen derived mobile PBR; visual approval pending",
+      "textureResolution": 1024,
       "materialOnly": true,
       "hdPbrProfile": {
         "base": [
@@ -550,8 +550,8 @@
         "normal": "map-tiles/terrain-pbr/erindor-v1/mountain_pass_normal.webp",
         "roughness": "map-tiles/terrain-pbr/erindor-v1/mountain_pass_roughness.webp"
       },
-      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
-      "textureResolution": 512,
+      "source": "ImageGen derived mobile PBR; visual approval pending",
+      "textureResolution": 1024,
       "materialOnly": true,
       "hdPbrProfile": {
         "base": [
@@ -593,8 +593,8 @@
         "normal": "map-tiles/terrain-pbr/erindor-v1/plateau_normal.webp",
         "roughness": "map-tiles/terrain-pbr/erindor-v1/plateau_roughness.webp"
       },
-      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
-      "textureResolution": 512,
+      "source": "ImageGen derived mobile PBR; visual approval pending",
+      "textureResolution": 1024,
       "materialOnly": true,
       "hdPbrProfile": {
         "base": [
@@ -636,8 +636,8 @@
         "normal": "map-tiles/terrain-pbr/erindor-v1/road_gravel_normal.webp",
         "roughness": "map-tiles/terrain-pbr/erindor-v1/road_gravel_roughness.webp"
       },
-      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
-      "textureResolution": 512,
+      "source": "ImageGen derived mobile PBR; visual approval pending",
+      "textureResolution": 1024,
       "materialOnly": true,
       "hdPbrProfile": {
         "base": [
@@ -679,8 +679,8 @@
         "normal": "map-tiles/terrain-pbr/erindor-v1/snow_rock_normal.webp",
         "roughness": "map-tiles/terrain-pbr/erindor-v1/snow_rock_roughness.webp"
       },
-      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
-      "textureResolution": 512,
+      "source": "ImageGen derived mobile PBR; visual approval pending",
+      "textureResolution": 1024,
       "materialOnly": true,
       "hdPbrProfile": {
         "base": [
@@ -722,8 +722,8 @@
         "normal": "map-tiles/terrain-pbr/erindor-v1/riverbed_normal.webp",
         "roughness": "map-tiles/terrain-pbr/erindor-v1/riverbed_roughness.webp"
       },
-      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
-      "textureResolution": 512,
+      "source": "ImageGen derived mobile PBR; visual approval pending",
+      "textureResolution": 1024,
       "materialOnly": true,
       "hdPbrProfile": {
         "base": [
@@ -761,11 +761,11 @@
       "viewerEnabled": false,
       "active": false,
       "pbrMaps": {
-        "baseColor": "map-tiles/terrain-pbr/grass_albedo.png",
-        "normal": "map-tiles/terrain-pbr/grass_normal.png",
-        "roughness": "map-tiles/terrain-pbr/grass_roughness.png"
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/grass_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/grass_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/grass_roughness.webp"
       },
-      "source": "existing registered grass/soil PBR paths",
+      "source": "ImageGen derived mobile PBR; visual approval pending",
       "textureResolution": 1024,
       "materialOnly": true,
       "hdPbrProfile": {
@@ -831,12 +831,12 @@
       "viewerEnabled": false,
       "active": false,
       "pbrMaps": {
-        "baseColor": "map-tiles/terrain-pbr/erindor-v1/coast_inland_albedo.webp",
-        "normal": "map-tiles/terrain-pbr/erindor-v1/coast_inland_normal.webp",
-        "roughness": "map-tiles/terrain-pbr/erindor-v1/coast_inland_roughness.webp"
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/desert_sand_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/desert_sand_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/desert_sand_roughness.webp"
       },
-      "source": "Canonical ERD layer-2 surface asset ID; registered to preserve existing 800 layer-1/2 base placements",
-      "textureResolution": 512,
+      "source": "ImageGen derived mobile PBR; visual approval pending",
+      "textureResolution": 1024,
       "materialOnly": true,
       "aliasOf": "DEV2_SURFACE_COAST_INLAND_V1",
       "hdPbrProfile": {
@@ -879,8 +879,8 @@
         "normal": "map-tiles/terrain-pbr/erindor-v1/cliff_slope_normal.webp",
         "roughness": "map-tiles/terrain-pbr/erindor-v1/cliff_slope_roughness.webp"
       },
-      "source": "Canonical ERD layer-2 surface asset ID; registered to preserve existing 800 layer-1/2 base placements",
-      "textureResolution": 512,
+      "source": "ImageGen derived mobile PBR; visual approval pending",
+      "textureResolution": 1024,
       "materialOnly": true,
       "aliasOf": "DEV2_SURFACE_CLIFF_SLOPE_V1",
       "hdPbrProfile": {
@@ -923,8 +923,8 @@
         "normal": "map-tiles/terrain-pbr/erindor-v1/forest_grass_normal.webp",
         "roughness": "map-tiles/terrain-pbr/erindor-v1/forest_grass_roughness.webp"
       },
-      "source": "Canonical ERD layer-2 surface asset ID; registered to preserve existing 800 layer-1/2 base placements",
-      "textureResolution": 512,
+      "source": "ImageGen derived mobile PBR; visual approval pending",
+      "textureResolution": 1024,
       "materialOnly": true,
       "aliasOf": "DEV2_SURFACE_FOREST_GRASS_V1",
       "hdPbrProfile": {
@@ -963,11 +963,11 @@
       "viewerEnabled": false,
       "active": false,
       "pbrMaps": {
-        "baseColor": "map-tiles/terrain-pbr/grass_albedo.png",
-        "normal": "map-tiles/terrain-pbr/grass_normal.png",
-        "roughness": "map-tiles/terrain-pbr/grass_roughness.png"
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/grass_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/grass_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/grass_roughness.webp"
       },
-      "source": "Canonical ERD layer-2 surface asset ID; registered to preserve existing 800 layer-1/2 base placements",
+      "source": "ImageGen derived mobile PBR; visual approval pending",
       "textureResolution": 1024,
       "materialOnly": true,
       "aliasOf": "DEV2_SURFACE_GRASS_SOIL_V1",
