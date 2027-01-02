@@ -4181,8 +4181,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "37c3deb3ea96935d18ddeacb1a531eae299e5e65",
-      "contentLength": 10862,
+      "blobSha": "0b8356183eb62fe80f73e84ee38766d6fbe98286",
+      "contentLength": 10234,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -25713,9 +25713,9 @@
           "note": "Use real 3D terrain elevation and geometry bounds for spatial instance culling"
         }
       ],
-      "blobSha": "37c3deb3ea96935d18ddeacb1a531eae299e5e65",
+      "blobSha": "0b8356183eb62fe80f73e84ee38766d6fbe98286",
       "contentMetadata": {
-        "contentLength": 10862
+        "contentLength": 10234
       },
       "history": [
         {
