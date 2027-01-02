@@ -227,12 +227,18 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
   // the camera, active saved revision, actor, weather, and collider identical.
   if(new URLSearchParams(container.ownerDocument.defaultView.location.search).get('registeredLodAudit')==='1'&&activeRegion){
    const region=activeRegion,serial=container.dataset.detailRegionSerial,cameraKey=JSON.stringify([camera.position.toArray(),camera.quaternion.toArray()]);
+   const frames=[];
    const sample=(options)=>{const counts=updateRailLods(region,camera.position,options);v.renderer.render(scene,camera);
+    // Grab the actual WebGL backbuffer synchronously before the next animation frame.
+    // Canvas readback is QA-only; normal gameplay pays no screenshot cost.
+    frames.push(v.renderer.domElement.toDataURL('image/png'));
     return {counts,drawCalls:v.renderer.info.render.calls,triangles:v.renderer.info.render.triangles,colliders:region.colliderIndex.list().length};};
    let before,after;
    try{before=sample({forceNear:true});after=sample({forceNear:false})}
    finally{updateRailLods(region,camera.position)}
    if(!before||!after||before.colliders!==after.colliders||Object.values(before.counts).reduce((a,b)=>a+b,0)!==Object.values(after.counts).reduce((a,b)=>a+b,0))throw Error('Rail LOD A/B changed placement or collision');
+   container.__registeredRailLodFrames=frames;
+   v.cleanup.push(()=>{delete container.__registeredRailLodFrames});
    container.dataset.railLodAudit=JSON.stringify({source:'actual-three-renderer-info',revisionId:plan.revisionId,serial,cameraKey,before,after,delta:{drawCalls:after.drawCalls-before.drawCalls,triangles:after.triangles-before.triangles},visualQualityVerified:false});
   }
   v.start(dt=>{if(env){env.update(dt);container.dataset.environmentHour=String(env.getState().displayHour)}player?.update(dt);if(activeRegion)updateRailLods(activeRegion,camera.position)});return v;

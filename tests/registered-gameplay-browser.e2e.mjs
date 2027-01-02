@@ -1,7 +1,7 @@
 // End-to-end only when merged real GLB is present. No fixture/dummy bypass.
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {existsSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {verifyRegisteredGameplayHud} from './registered-gameplay-hud-browser.mjs';
 assert.ok(existsSync(new URL('../assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb',import.meta.url)),'Persistent merged GLB missing');
@@ -93,6 +93,34 @@ try{
  assert.ok(lodAudit.before.triangles>0&&lodAudit.after.triangles>0);
  assert.equal(lodAudit.visualQualityVerified,false);
  console.log('REGISTERED_RAIL_LOD_REAL_AB',JSON.stringify(lodAudit));
+ const visual=await box.evaluate(async container=>{
+  const frames=container.__registeredRailLodFrames;
+  if(!Array.isArray(frames)||frames.length!==2)throw Error('Missing actual same-frame rail LOD capture');
+  const pixels=await Promise.all(frames.map(async url=>{
+   const image=new Image();image.src=url;await image.decode();
+   const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
+   return {width:canvas.width,height:canvas.height,data:ctx.getImageData(0,0,canvas.width,canvas.height).data};
+  }));
+  const [a,b]=pixels;if(a.width!==b.width||a.height!==b.height)throw Error('LOD image dimensions differ');
+  let abs=0,large=0,visible=0;const n=a.width*a.height;
+  for(let i=0;i<a.data.length;i+=4){
+   const d=[0,1,2].map(k=>Math.abs(a.data[i+k]-b.data[i+k]));
+   abs+=d[0]+d[1]+d[2];if(Math.max(...d)>24)large++;
+   if(a.data[i]+a.data[i+1]+a.data[i+2]>0)visible++;
+  }
+  if(!visible)throw Error('Blank actual WebGL frame');
+  return {frames,width:a.width,height:a.height,meanAbsoluteRgbDifference:abs/(n*3),changedPixelFraction:large/n,nonBlackFraction:visible/n};
+ });
+ const visuals=visual.frames.map((url,i)=>{
+  assert.match(url,/^data:image\/png;base64,/);
+  const png=Buffer.from(url.split(',')[1],'base64');
+  writeFileSync('registered-rail-lod-'+(i===0?'all-near':'distance')+'.png',png);
+  return createHash('sha256').update(png).digest('hex');
+ });
+ delete visual.frames;
+ console.log('REGISTERED_RAIL_LOD_VISUAL_EVIDENCE',JSON.stringify({...visual,sha256:visuals,reviewRequired:true}));
+
 
  // Actual gameplay scene, same camera and terrain: exercise registered environment presets.
  const environmentFrames=[];

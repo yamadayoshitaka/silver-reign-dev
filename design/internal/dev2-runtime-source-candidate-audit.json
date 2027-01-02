@@ -185,5 +185,155 @@
     },
     "reason": "No approved water-specific file or runtime binding among inspected pinned paths/manifests. Filename audit is not audio content audition; coast.ogg is stage BGM, not water effect."
   },
-  "disposition": "Keep blocked until actual registered IDs/material/base placement and applicable permissions exist; no production or source changes."
+  "disposition": "Keep blocked until actual registered IDs/material/base placement and applicable permissions exist; no production or source changes.",
+  "isolatedByteReview": {
+    "status": "local-exact-source-byte-staging-passed",
+    "placementAllowed": false,
+    "deploymentAllowed": false,
+    "reviewScript": "scripts/stage-dev2-nature-review.py",
+    "candidates": [
+      {
+        "id": "NATURE_REBUILD_RIVER_REVISION",
+        "sourceManifestBlob": "163fe25d95f57810d7855dc3b25bb094e9d38d03",
+        "declaredLicense": "CC0-1.0",
+        "licenseUrl": "https://docs.ambientcg.com/license/",
+        "visualApproved": false,
+        "registered": false,
+        "formalPlacementAllowed": false,
+        "models": [
+          {
+            "level": "far",
+            "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/far.glb",
+            "gitBlobSha": "4b6d806d8eeb5c5f089bd548b594c47eca99aa6f",
+            "sha256": "069377ec6f8dffc7100177716f7bd9efef415d31ecb45e1b8d7ffc1cd85f7361",
+            "bytes": 191292,
+            "triangles": 784,
+            "meshes": 2,
+            "animations": [],
+            "materials": 2,
+            "images": 4
+          },
+          {
+            "level": "mid",
+            "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/mid.glb",
+            "gitBlobSha": "e79f1e65152673132c0990412d715d4d7d01860b",
+            "sha256": "867edd885d1a0015400cbb6b4df8ecc103e1f76d54c031413fa06a8365c045d7",
+            "bytes": 865948,
+            "triangles": 4096,
+            "meshes": 2,
+            "animations": [],
+            "materials": 2,
+            "images": 4
+          },
+          {
+            "level": "near",
+            "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/near.glb",
+            "gitBlobSha": "1f9df6552fc81f9ad645846e08b1518c57782c5c",
+            "sha256": "56a2a8da4a26071bdbedef1cc42ac92a8f0e97a90a9b538ddfbd356023e9eeac",
+            "bytes": 3611724,
+            "triangles": 16384,
+            "meshes": 2,
+            "animations": [],
+            "materials": 2,
+            "images": 4
+          }
+        ]
+      },
+      {
+        "id": "NATURE_REBUILD_WATERFALL",
+        "sourceManifestBlob": "4a5ad3500d3fa216de7558dedeeed19d37b6e184",
+        "declaredLicense": "CC0-1.0",
+        "licenseUrl": "https://docs.ambientcg.com/license/",
+        "visualApproved": false,
+        "registered": false,
+        "formalPlacementAllowed": false,
+        "models": [
+          {
+            "level": "far",
+            "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/far.glb",
+            "gitBlobSha": "32c9fb94d1f32a11c02d2bbcc4d7964bba21cd8c",
+            "sha256": "36719dceb352e24ebf00dbae5452562537fdb536dedac9db91fe94e736c94231",
+            "bytes": 224280,
+            "triangles": 1528,
+            "meshes": 5,
+            "animations": [],
+            "materials": 4,
+            "images": 4
+          },
+          {
+            "level": "mid",
+            "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/mid.glb",
+            "gitBlobSha": "330e6679bd025f58851e09a6e00608996667291e",
+            "sha256": "942e465b6dc576b9ce99e7d584dcf577637d0c4006db4f5111bfe3777be5c77e",
+            "bytes": 815280,
+            "triangles": 6016,
+            "meshes": 5,
+            "animations": [],
+            "materials": 4,
+            "images": 4
+          },
+          {
+            "level": "near",
+            "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/near.glb",
+            "gitBlobSha": "b4024c614430821c8999798998fe27c5adc485ab",
+            "sha256": "c2b5a2ca3f999074c89f7313d1cc1e7cb6c84c895aac5972a938793e5ddf2acc",
+            "bytes": 2883908,
+            "triangles": 21248,
+            "meshes": 5,
+            "animations": [],
+            "materials": 4,
+            "images": 4
+          }
+        ]
+      },
+      {
+        "id": "NATURE_REBUILD_ROCK_REVISION",
+        "sourceManifestBlob": "f64d34346a95e5edbd7c22a0e4809ae056f3fa2d",
+        "declaredLicense": "CC0-1.0",
+        "licenseUrl": "https://docs.ambientcg.com/license/",
+        "visualApproved": false,
+        "registered": false,
+        "formalPlacementAllowed": false,
+        "models": [
+          {
+            "level": "far",
+            "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/far.glb",
+            "gitBlobSha": "1bebe76088a7ec98b157c3595345585524ca5999",
+            "sha256": "dd9c682300d1b84222d9ba27d86a62439ab75b00c5db0bfe01182cb5c26c38c4",
+            "bytes": 150620,
+            "triangles": 196,
+            "meshes": 1,
+            "animations": [],
+            "materials": 1,
+            "images": 3
+          },
+          {
+            "level": "mid",
+            "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/mid.glb",
+            "gitBlobSha": "b08a525e3c9c8ec43245d3dc70cb6141341d4968",
+            "sha256": "d67602b1196d78ec7c23e3946b23943af5a6e03b0ce6255131ad16e82c79232b",
+            "bytes": 591312,
+            "triangles": 960,
+            "meshes": 1,
+            "animations": [],
+            "materials": 1,
+            "images": 3
+          },
+          {
+            "level": "near",
+            "sourcePath": "dev2/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/near.glb",
+            "gitBlobSha": "334241a91435badac4177f5611f2a0d3a2db16cf",
+            "sha256": "1825fd3c6d2d914744d432a4a04c4f643a0aad87884f143383bbba6bc3e2ffa2",
+            "bytes": 2226600,
+            "triangles": 3968,
+            "meshes": 1,
+            "animations": [],
+            "materials": 1,
+            "images": 3
+          }
+        ]
+      }
+    ],
+    "note": "Actual source models have no embedded animation. Rendering/action/material and placement approval remain open; candidate rock is not the current procedural rock."
+  }
 }

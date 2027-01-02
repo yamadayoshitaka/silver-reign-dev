@@ -141,6 +141,13 @@ jobs:
             git commit -m "Persist browser-verified P245 model and candidate motion registration"
             git push origin HEAD:dev-walk3d
           fi
+      - name: Stage exact pinned CC0-declared nature candidates for isolated review
+        run: python3 scripts/stage-dev2-nature-review.py --output "$RUNNER_TEMP/dev2-nature-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-nature-review-not-for-deployment
+          path: ${{ runner.temp }}/dev2-nature-review
+          retention-days: 7
       - name: Package only development viewer after gates
         run: |
           mkdir -p "$RUNNER_TEMP/dev-viewer/candidate-inspection"
