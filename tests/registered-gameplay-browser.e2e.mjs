@@ -231,7 +231,7 @@ try{
   const shoreBox=shorePage.locator('[data-gameplay-ready="true"]');
   await shoreBox.waitFor({timeout:180000});
   await shorePage.locator('button[data-ui-master-id="UI-GAME-DIVE"]').click();
-  await shorePage.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.audioUnlocked==='true',null,{timeout:30000});
+  await shorePage.waitForFunction(()=>{const node=document.querySelector('[data-gameplay-ready="true"]');if(node?.dataset.gameplayError)throw Error(node.dataset.gameplayError);return node?.dataset.audioUnlocked==='true'},null,{timeout:30000});
   const result=await shoreBox.evaluate(async node=>{
    const shore=JSON.parse(node.dataset.shoreline);
    if(shore.source!=='registered-saved-L1'||!(shore.landY>shore.seaLevel)||!(shore.waterTerrainY<shore.seaLevel))throw Error('Not a real saved shoreline');

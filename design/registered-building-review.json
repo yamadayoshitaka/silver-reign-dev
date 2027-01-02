@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "status": "test-only-isolated",
+  "formalPlacementAllowed": false,
+  "objectId": "OBJ-NEWDEV-OPEN-DOOR-BUILDING-DEV",
+  "assetId": "ASSET-NEWDEV-OPEN-DOOR-BUILDING-GLB",
+  "assetPath": "assets/migration/dev2-erindor/derived/NEWDEV_OPEN_DOOR_BUILDING.glb",
+  "origin": "original-new-dev-component-design",
+  "scope": "isolated-building-review",
+  "materialId": "MAT-DEV2-STONE_GREY_DRAFT",
+  "components": [
+    {
+      "id": "wall-front-left",
+      "center": [
+        -1.3,
+        1.4,
+        2
+      ],
+      "halfExtents": [
+        0.7,
+        1.4,
+        0.15
+      ]
+    },
+    {
+      "id": "wall-front-right",
+      "center": [
+        1.3,
+        1.4,
+        2
+      ],
+      "halfExtents": [
+        0.7,
+        1.4,
+        0.15
+      ]
+    },
+    {
+      "id": "lintel",
+      "center": [
+        0,
+        2.6,
+        2
+      ],
+      "halfExtents": [
+        0.6,
+        0.2,
+        0.15
+      ]
+    },
+    {
+      "id": "wall-back",
+      "center": [
+        0,
+        1.4,
+        -2
+      ],
+      "halfExtents": [
+        2,
+        1.4,
+        0.15
+      ]
+    },
+    {
+      "id": "wall-left",
+      "center": [
+        -2,
+        1.4,
+        0
+      ],
+      "halfExtents": [
+        0.15,
+        1.4,
+        2
+      ]
+    },
+    {
+      "id": "wall-right",
+      "center": [
+        2,
+        1.4,
+        0
+      ],
+      "halfExtents": [
+        0.15,
+        1.4,
+        2
+      ]
+    },
+    {
+      "id": "roof",
+      "center": [
+        0,
+        2.95,
+        0
+      ],
+      "halfExtents": [
+        2.15,
+        0.15,
+        2.15
+      ]
+    }
+  ],
+  "reviewPlacement": {
+    "baseId": "BASE-NEWDEV-BUILDING-REVIEW",
+    "baseInstanceId": "BASE-INSTANCE-NEWDEV-BUILDING-REVIEW",
+    "placementId": "PLACE-NEWDEV-BUILDING-REVIEW",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "yaw": 0,
+    "scale": 1
+  },
+  "sha256": "d128d1649663775977f42ee16b99bb663c1be0ce259b2d2fa8d5efba1023f482",
+  "bytes": 9540
+}

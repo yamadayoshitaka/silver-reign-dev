@@ -143,6 +143,15 @@ jobs:
           fi
       - name: Stage exact pinned CC0-declared nature candidates for isolated review
         run: python3 scripts/stage-dev2-nature-review.py --output "$RUNNER_TEMP/dev2-nature-review"
+      - name: Real isolated nature GLB flow review (no game placement)
+        run: |
+          mkdir -p "$RUNNER_TEMP/nature-review-http"
+          for dir in vendor src design tests assets; do ln -s "$GITHUB_WORKSPACE/$dir" "$RUNNER_TEMP/nature-review-http/$dir"; done
+          ln -s "$RUNNER_TEMP/dev2-nature-review" "$RUNNER_TEMP/nature-review-http/nature-review-assets"
+          python3 -m http.server 8772 --directory "$RUNNER_TEMP/nature-review-http" --bind 127.0.0.1 >/tmp/nature-review-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          node tests/registered-nature-flow-browser.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: dev2-nature-review-not-for-deployment

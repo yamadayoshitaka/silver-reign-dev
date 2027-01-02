@@ -47,7 +47,10 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
     container.dataset.contactCount=String(result.contacts.length);return result;
    }});
   controls.enabled=false;
-  const startAudio=()=>{if(audioPending||audio?.getState?.().unlocked)return;try{audioPending=true;Promise.resolve(audio?.start()).catch(onError).finally(()=>{audioPending=false})}catch(e){audioPending=false;onError(e)}};
+  // Publish the actual media promise result independently of the physics clock (also
+  // required when the isolated deterministic shoreline clock is paused).
+  const publishAudio=()=>{if(!disposed){const state=audio?.getState?.();container.dataset.audioUnlocked=String(state?.unlocked??false);container.dataset.bgmId=state?.current??'';}};
+  const startAudio=()=>{if(audioPending||audio?.getState?.().unlocked)return;try{audioPending=true;Promise.resolve(audio?.start()).catch(onError).finally(()=>{audioPending=false;publishAudio()})}catch(e){audioPending=false;onError(e);publishAudio()}};
   overlay=mountGameplayOverlay({container,masterConfig:uiMaster,eventBindings,environment:'test',storage:settings,onError,handlers:{
    'movement.analog':({payload})=>{input={x:payload.x,y:payload.y};if(payload.strength>0)startAudio()},
    'combat.attack':()=>{startAudio();return actor.attack()}
