@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "status": "test-only",
+  "formalPlacementAllowed": false,
+  "sourceOfTruth": "persisted-2d-stage-map",
+  "modelAssets": [
+    {
+      "id": "ERD_DESERT_CACTUS_LOW_V1",
+      "path": "assets/migration/dev2-erindor/derived/ERD_DESERT_CACTUS_LOW_V1.glb",
+      "gitBlobSha": "43b0a4a969c73d0e5dfdc7f4a09156a4ace75d34",
+      "triangleCount": 62,
+      "bytes": 3136,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "low-poly vertex color; registered PBR texture upgrade required"
+    },
+    {
+      "id": "ERD_COAST_PALM_LOW_V1",
+      "path": "assets/migration/dev2-erindor/derived/ERD_COAST_PALM_LOW_V1.glb",
+      "gitBlobSha": "f640bcfcc15faedf9617ea413e71b396ed0d72e9",
+      "triangleCount": 32,
+      "bytes": 2496,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "low-poly vertex color; registered PBR texture upgrade required"
+    }
+  ],
+  "biomePatterns": [
+    {
+      "id": "BIOME-DESERT-NATURE-V1",
+      "surfaceMasterIds": [
+        "desert_sand"
+      ],
+      "objects": [
+        {
+          "masterId": "ERD_DESERT_CACTUS_LOW_V1",
+          "weight": 0.16,
+          "scaleTiers": [
+            0.4,
+            1,
+            1.8
+          ]
+        },
+        {
+          "masterId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "weight": 0.3
+        },
+        {
+          "masterId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "weight": 0.54
+        }
+      ]
+    },
+    {
+      "id": "BIOME-COAST-NATURE-V1",
+      "surfaceMasterIds": [
+        "coast_inland"
+      ],
+      "objects": [
+        {
+          "masterId": "ERD_COAST_PALM_LOW_V1",
+          "weight": 0.2,
+          "scaleTiers": [
+            0.5,
+            1,
+            1.5
+          ]
+        },
+        {
+          "masterId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "weight": 0.25
+        },
+        {
+          "masterId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "weight": 0.55
+        }
+      ]
+    }
+  ],
+  "ocean2D": {
+    "id": "SURFACE-OCEAN-2D-V1",
+    "layer": "L2",
+    "kind": "water-surface",
+    "render2D": {
+      "fill": "#237b9b",
+      "shallowFill": "#55b7c5",
+      "deepFill": "#10486d",
+      "shoreBlendMeters": 12,
+      "contourLines": true
+    },
+    "savedMapRequired": true,
+    "derived3D": {
+      "waterOpticsMasterRequired": true,
+      "seaLevelFromSavedMap": true
+    }
+  },
+  "acceptance": [
+    "register actual GLB and texture masters before formal 3D placement",
+    "2D ocean cells saved before 3D generation",
+    "no unregistered IDs or unsaved changes in runtime"
+  ]
+}
