@@ -13,7 +13,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
-      group: p245-dev-asset-persist-${{ github.ref }}
+      # Distinct commits must not replace each other's pending quality gates.
+      # Serialize only identical commit attempts; batch source changes before pushing.
+      group: p245-dev-asset-persist-${{ github.ref }}-${{ github.sha }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
