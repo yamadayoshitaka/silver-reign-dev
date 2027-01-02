@@ -2928,8 +2928,8 @@
         "src/core/registered-dev2-scene-plan.mjs",
         "src/core/registered-base-colliders.mjs"
       ],
-      "blobSha": "800e73e702b3f4dda51dbefca133520fa89c630b",
-      "contentLength": 4781,
+      "blobSha": "3359cc51b55c8400e0229098c923d11c32b0ff2b",
+      "contentLength": 7876,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -18443,7 +18443,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/build-dev2-collider-cache.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-261",
@@ -18478,11 +18478,18 @@
           "previousBlobSha": "53033e7a8faf35f423a3209991c35cb717f4c511",
           "blobSha": "800e73e702b3f4dda51dbefca133520fa89c630b",
           "note": "Independent E-group detail budget and saved revision collider-cache input hardening"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "800e73e702b3f4dda51dbefca133520fa89c630b",
+          "blobSha": "3359cc51b55c8400e0229098c923d11c32b0ff2b",
+          "note": "Registered GLB collider measurement audit"
         }
       ],
-      "blobSha": "800e73e702b3f4dda51dbefca133520fa89c630b",
+      "blobSha": "3359cc51b55c8400e0229098c923d11c32b0ff2b",
       "contentMetadata": {
-        "contentLength": 4781
+        "contentLength": 7876
       }
     },
     {
