@@ -9,3 +9,25 @@ export async function displaySavedStage({stageFile,masters,registry,THREE,GLTFLo
  const rendered=await renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBaseUrl});
  return {stageId:plan.stageId,sourceRevision:plan.sourceRevision,rendered,plan};
 }
+
+/**
+ * Registered stage-save event handler for a live 3D scene. The dispatcher resolves
+ * event/program IDs from JSON; this adapter only handles the validated saved revision.
+ * Rebuild before disposing the previous render so a failed update leaves it visible.
+ */
+export function createSavedStageRenderHandler({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl=""}){
+ let active=null,revision=null;
+ return async ({payload})=>{
+  if(!payload||typeof payload.stageId!=="string"||!Number.isSafeInteger(payload.sourceRevision)||payload.sourceRevision<1)throw Error("Registered saved stage event requires revision");
+  const next=await displaySavedStage({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl});
+  if(next.stageId!==payload.stageId||next.sourceRevision!==payload.sourceRevision){
+   next.rendered.dispose();
+   throw Error("Stage changed before saved revision render");
+  }
+  const previous=active;
+  active=next;
+  revision=next.sourceRevision;
+  previous?.rendered.dispose();
+  return {stageId:next.stageId,sourceRevision:revision,plan:next.plan};
+ };
+}
