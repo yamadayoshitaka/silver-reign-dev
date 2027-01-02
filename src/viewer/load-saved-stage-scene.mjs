@@ -1,5 +1,6 @@
 // DD-09: one-way stage save -> derived scene -> registered asset render plan -> Three.js.
-import {loadSceneFromSavedStage} from "../core/stage-store.mjs";
+import {loadSceneFromSavedStage,commitStage} from "../core/stage-store.mjs";
+import {createEventDispatcher} from "../core/event-dispatcher.mjs";
 import {buildSceneRenderPlan} from "../core/scene-render-plan.mjs";
 import {renderRegisteredScene} from "./render-scene-three.mjs";
 export async function displaySavedStage({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl=""}){
@@ -30,4 +31,18 @@ export function createSavedStageRenderHandler({stageFile,masters,registry,THREE,
   previous?.rendered.dispose();
   return {stageId:next.stageId,sourceRevision:revision,plan:next.plan};
  };
+}
+
+/**
+ * Wire the registered stage-save event to the persisted 2D commit and live 3D
+ * refresh. All event IDs, program IDs and handler keys are supplied by masters.
+ */
+export function createRegisteredStageSavePipeline({stageFile,masters,registry,eventBindings,saveEventId,THREE,GLTFLoader,scene,assetBaseUrl=""}){
+ if(typeof saveEventId!=="string"||!saveEventId.trim()||!eventBindings||!Array.isArray(eventBindings.events)||!Array.isArray(eventBindings.programs))throw Error("Registered stage save event bindings required");
+ const event=eventBindings.events.find(item=>item.id===saveEventId);
+ const program=eventBindings.programs.find(item=>item.id===event?.programId);
+ if(!program||typeof program.handlerKey!=="string"||!program.handlerKey.trim())throw Error("Registered stage save program required");
+ const refresh=createSavedStageRenderHandler({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl});
+ const dispatch=createEventDispatcher({events:eventBindings.events,programs:eventBindings.programs,handlers:{[program.handlerKey]:refresh}});
+ return async draft=>commitStage(stageFile,draft,masters,{dispatch,eventId:saveEventId});
 }

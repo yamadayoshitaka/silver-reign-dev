@@ -335,7 +335,7 @@
     },
     {
       "path": "src/viewer/load-saved-stage-scene.mjs",
-      "blobSha": "966ee62087ec2c6c241ca9f107f49e4caf9b40d5",
+      "blobSha": "df59708347f63059e23bbb67b3ee22fa162c1bd5",
       "exists": true,
       "kind": "code",
       "references": [
@@ -344,7 +344,7 @@
         "src/viewer/render-scene-three.mjs"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 1859
+      "contentLength": 3092
     },
     {
       "path": "tests/load-saved-stage-scene.test.mjs",
@@ -5555,8 +5555,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/load-saved-stage-scene.mjs",
       "exists": true,
-      "blobSha": "966ee62087ec2c6c241ca9f107f49e4caf9b40d5",
-      "version": 2,
+      "blobSha": "df59708347f63059e23bbb67b3ee22fa162c1bd5",
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-024",
@@ -5587,7 +5587,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1859
+        "contentLength": 3092
       },
       "changeHistory": [
         {
@@ -5596,6 +5596,13 @@
           "previousBlobSha": "eb8f529f88b8d4ca83fdc0acd617d0c0d73b8e9b",
           "blobSha": "966ee62087ec2c6c241ca9f107f49e4caf9b40d5",
           "note": "Implement saved revision event handler to refresh registered 3D scene"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "966ee62087ec2c6c241ca9f107f49e4caf9b40d5",
+          "blobSha": "df59708347f63059e23bbb67b3ee22fa162c1bd5",
+          "note": "Wire registered event dispatcher and persisted stage commit to live 3D refresh"
         }
       ],
       "ciEvidence": {
