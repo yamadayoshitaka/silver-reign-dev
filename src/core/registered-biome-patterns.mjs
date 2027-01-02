@@ -67,7 +67,7 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
    // Cycle deterministically and avoid adjacent repeated variants where possible.
    const variantIds=(registry.modelAssets??[]).filter(a=>a.variantOf===selected.masterId&&a.lod===0&&a.qualityStatus==='test-only'&&a.formalPlacementAllowed===false).map(a=>a.id).sort();
    let resolvedMasterId=selected.masterId;
-   if(variantIds.length){const offset=hash(pattern.id+':'+cell.x+':'+cell.z+':'+selected.masterId)%variantIds.length;resolvedMasterId=variantIds[(offset+i)%variantIds.length]}
+   if(variantIds.length){const offset=((hash(pattern.id+':'+selected.masterId)%variantIds.length)+cell.x+3*cell.z+variantIds.length*100000)%variantIds.length;resolvedMasterId=variantIds[(offset+i)%variantIds.length]}
    out.push({candidateId:pattern.id+':'+cell.x+':'+cell.z+':'+i,patternId:pattern.id,masterId:resolvedMasterId,variantOf:resolvedMasterId===selected.masterId?null:selected.masterId,x,z,scale:finalScale,yawRadians,sourceRevision:savedMap.revision,sourceSurfaceMasterId:cell.surfaceMasterId,slopeReviewRequired:cell.slopeDegrees===undefined,status:'preview-only',formalPlacementAllowed:false});
   }
  }
