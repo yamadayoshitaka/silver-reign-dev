@@ -315,12 +315,12 @@
     },
     {
       "path": "src/viewer/render-scene-three.mjs",
-      "blobSha": "5c748069531e52b02da5225e3dc211d6cbca9ae9",
+      "blobSha": "e92871fcd9b83e08a29988370375b59c08a1c1c0",
       "exists": true,
       "kind": "code",
       "references": [],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 2905
+      "contentLength": 3555
     },
     {
       "path": "tests/render-scene-three.test.mjs",
@@ -5482,8 +5482,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/render-scene-three.mjs",
       "exists": true,
-      "blobSha": "5c748069531e52b02da5225e3dc211d6cbca9ae9",
-      "version": 3,
+      "blobSha": "e92871fcd9b83e08a29988370375b59c08a1c1c0",
+      "version": 4,
       "dependencies": [],
       "dependents": [
         {
@@ -5507,7 +5507,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2905
+        "contentLength": 3555
       },
       "changeHistory": [
         {
@@ -5523,6 +5523,13 @@
           "previousBlobSha": "a09b5bd5815e051c44b198a8a7bf537ce0ae960a",
           "blobSha": "5c748069531e52b02da5225e3dc211d6cbca9ae9",
           "note": "Deduplicate registered GLB loads per revision and clone scene nodes per placement"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "5c748069531e52b02da5225e3dc211d6cbca9ae9",
+          "blobSha": "e92871fcd9b83e08a29988370375b59c08a1c1c0",
+          "note": "Cross-revision registered GLB cache with failure eviction and safe skinned clone enforcement"
         }
       ],
       "ciEvidence": {

@@ -1,13 +1,14 @@
 // DD-08/09: Three.js adapter; import a Three namespace and GLTFLoader constructor from the host.
 // No object-specific branching; caller must supply the saved-stage-derived render plan.
-export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBaseUrl="",deferActivation=false}){
+export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBaseUrl="",deferActivation=false,assetCache,cloneSkinnedScene}){
  if(!THREE||!GLTFLoader||!scene||!plan||plan.sourceRevision<1)throw Error("valid saved scene and Three.js adapter required");
  const loader=new GLTFLoader();
  const created=[];
  const ownedMaterials=[];
  // Reuse each registered GLB download within this saved revision. Clone scene
  // nodes per placement so transform and material assignment stay independent.
- const loadedGeometry=new Map();
+ const loadedGeometry=assetCache??new Map();
+ if(!(loadedGeometry instanceof Map))throw Error("registered GLB cache must be a Map");
  const cleanup=()=>{for(const root of created)scene.remove(root);for(const material of ownedMaterials)material.dispose?.()};
  const load=(url)=>new Promise((resolve,reject)=>loader.load(url,resolve,undefined,reject));
  try{
@@ -23,8 +24,12 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
     if(typeof path!=="string"||!path.endsWith(".glb")||path.startsWith("/")||path.split("/").some(part=>part===".."||part==="."||!part)||!/^[a-zA-Z0-9_./-]+$/.test(path))throw Error("unsafe or invalid registered GLB path: "+path);
     let pending=loadedGeometry.get(path);
     if(!pending){pending=load(assetBaseUrl+path);loadedGeometry.set(path,pending);}
-    const gltf=await pending;
-    const model=gltf.scene.clone(true);
+    let gltf;
+    try{gltf=await pending;}catch(error){if(loadedGeometry.get(path)===pending)loadedGeometry.delete(path);throw error;}
+    const hasSkinnedMesh=(()=>{let found=false;gltf.scene.traverse?.(node=>{if(node.isSkinnedMesh)found=true});return found})();
+    if(hasSkinnedMesh&&typeof cloneSkinnedScene!=="function")throw Error("Skinned registered GLB requires skeleton-safe clone adapter: "+path);
+    const model=hasSkinnedMesh?cloneSkinnedScene(gltf.scene):gltf.scene.clone(true);
+    if(!model||model===gltf.scene)throw Error("Registered GLB clone must be independent: "+path);
     if(object.materials?.length){
      const pbr=object.materials[0].pbr??{};
      for(const key of ["metalness","roughness","opacity"])if(pbr[key]!==undefined&&(typeof pbr[key]!=="number"||!Number.isFinite(pbr[key])||pbr[key]<0||pbr[key]>1))throw Error("invalid registered PBR "+key);
