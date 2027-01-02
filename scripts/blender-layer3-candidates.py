@@ -15,6 +15,10 @@ def mat(name,rgb):
  image.pixels[:]=pixels;image.pack()
  tex=m.node_tree.nodes.new("ShaderNodeTexImage");tex.image=image
  m.node_tree.links.new(tex.outputs["Color"],p.inputs["Base Color"])
+ rough=bpy.data.images.new(name+'_roughness',width=64,height=64,alpha=True)
+ rough.pixels[:]=[v for y in range(64) for x in range(64) for v in ((.72+.2*abs(math.sin(x*.19+y*.31))),)*3+(1,)]
+ rough.pack()
+ # Roughness map is a source texture candidate; GLB export of ORM awaits a packed metallic-roughness channel setup.
  return m
 def cone(name,r1,r2,h,xyz,segments,m):
  bpy.ops.mesh.primitive_cone_add(vertices=segments,radius1=r1,radius2=r2,depth=h,location=xyz)
@@ -75,7 +79,7 @@ def build(kind,lod):
  assert all('uri' not in image for image in doc['images']), (kind,lod,'external image reference')
  assert all('bufferView' in image for image in doc['images']), (kind,lod,'unpacked image')
  assert all(mat.get('pbrMetallicRoughness',{}).get('baseColorTexture') is not None for mat in doc.get('materials',[])), (kind,lod,'untextured material')
- return dict(masterId=path.stem,path=str(path),bytes=len(data),triangleCount=triangles,imageCount=len(doc['images']),sha256=hashlib.sha256(data).hexdigest(),formalPlacementAllowed=False,qualityStatus='test-only',texturePolicy='embedded-albedo')
+ return dict(masterId=path.stem,path=str(path),bytes=len(data),triangleCount=triangles,imageCount=len(doc['images']),sha256=hashlib.sha256(data).hexdigest(),formalPlacementAllowed=False,qualityStatus='test-only',texturePolicy='embedded-albedo',roughnessSourceStatus='Blender image generated, GLB ORM export pending')
 assets=[build(k,l) for k in ("BROADLEAF","CONIFER","PALM","CACTUS","ROCK","SHRUB","GRASS","FLOWER") for l in (0,1)]
 (out/"candidate-manifest.json").write_text(json.dumps(dict(assets=assets,textureStatus="packed 64x64 albedo texture; normal, roughness and AO texture baking pending",formalPlacementAllowed=False),indent=2))
 print("GLB candidates generated:",len(assets))
