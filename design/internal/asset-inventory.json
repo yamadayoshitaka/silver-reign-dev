@@ -335,7 +335,7 @@
     },
     {
       "path": "src/viewer/load-saved-stage-scene.mjs",
-      "blobSha": "3d51c61e0ad4b13c5d87111f93e6db62dc99b1bd",
+      "blobSha": "9159868d1a1d0fe42f69ef11ae0683d9d23eb58d",
       "exists": true,
       "kind": "code",
       "references": [
@@ -344,7 +344,7 @@
         "src/viewer/render-scene-three.mjs"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 4542
+      "contentLength": 4383
     },
     {
       "path": "tests/load-saved-stage-scene.test.mjs",
@@ -5555,8 +5555,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/load-saved-stage-scene.mjs",
       "exists": true,
-      "blobSha": "3d51c61e0ad4b13c5d87111f93e6db62dc99b1bd",
-      "version": 5,
+      "blobSha": "9159868d1a1d0fe42f69ef11ae0683d9d23eb58d",
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-024",
@@ -5587,7 +5587,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4542
+        "contentLength": 4383
       },
       "changeHistory": [
         {
@@ -5617,6 +5617,13 @@
           "previousBlobSha": "1d19e464053dddb798adc570a94c3c59fab92503",
           "blobSha": "3d51c61e0ad4b13c5d87111f93e6db62dc99b1bd",
           "note": "Connect saved stage pipeline to registered collider batch refresh adapter"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "3d51c61e0ad4b13c5d87111f93e6db62dc99b1bd",
+          "blobSha": "9159868d1a1d0fe42f69ef11ae0683d9d23eb58d",
+          "note": "Prevent new 3D scene activation until atomic registered collider update succeeds"
         }
       ],
       "ciEvidence": {

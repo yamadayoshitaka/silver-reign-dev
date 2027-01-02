@@ -16,7 +16,7 @@ export async function displaySavedStage({stageFile,masters,registry,THREE,GLTFLo
  * event/program IDs from JSON; this adapter only handles the validated saved revision.
  * Rebuild before disposing the previous render so a failed update leaves it visible.
  */
-export function createSavedStageRenderHandler({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl=""}){
+export function createSavedStageRenderHandler({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl="",beforeActivate}){
  let active=null,revision=null;
  let pending=Promise.resolve();
  const apply=async ({payload})=>{
@@ -27,6 +27,8 @@ export function createSavedStageRenderHandler({stageFile,masters,registry,THREE,
    next.rendered.dispose();
    throw Error("Stage changed before saved revision render");
   }
+  try{if(beforeActivate)await beforeActivate({payload,plan:next.plan});}
+  catch(error){next.rendered.dispose();throw error;}
   const previous=active;
   active=next;
   revision=next.sourceRevision;
@@ -51,20 +53,15 @@ export function createRegisteredStageSavePipeline({stageFile,masters,registry,ev
  if(!program||typeof program.handlerKey!=="string"||!program.handlerKey.trim())throw Error("Registered stage save program required");
  if((colliderIndex===undefined)!==(deriveColliderChanges===undefined))throw Error("Collider refresh requires both index and registered derivation callback");
  if(colliderIndex!==undefined&&(typeof colliderIndex.replaceBases!=="function"||typeof deriveColliderChanges!=="function"))throw Error("Invalid registered collider refresh adapter");
- const refreshScene=createSavedStageRenderHandler({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl});
- const refresh=async context=>{
-  // Derive collision rows from the same committed revision, never from the draft.
-  // Reject stale or malformed changes before touching the live collider index.
-  let changes;
-  if(colliderIndex){
-   changes=await deriveColliderChanges({saved:context.payload.saved,scene:context.payload.scene,sourceRevision:context.payload.sourceRevision});
+ const refresh=createSavedStageRenderHandler({
+  stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl,
+  beforeActivate:colliderIndex?async ({payload})=>{
+   const changes=await deriveColliderChanges({saved:payload.saved,scene:payload.scene,sourceRevision:payload.sourceRevision});
    if(!Array.isArray(changes))throw Error("Registered collider derivation must return base changes");
-   if(changes.length&&colliderIndex.revisionId!==undefined&&colliderIndex.revisionId!==String(context.payload.sourceRevision))throw Error("Collider index revision mismatch");
-  }
-  const result=await refreshScene(context);
-  if(changes?.length)colliderIndex.replaceBases(changes);
-  return {...result,collidersUpdated:changes?.length??0};
- };
+   if(changes.length&&colliderIndex.revisionId!==undefined&&colliderIndex.revisionId!==String(payload.sourceRevision))throw Error("Collider index revision mismatch");
+   if(changes.length)colliderIndex.replaceBases(changes);
+  }:undefined
+ });
  const dispatch=createEventDispatcher({events:eventBindings.events,programs:eventBindings.programs,handlers:{[program.handlerKey]:refresh}});
  return async draft=>commitStage(stageFile,draft,masters,{dispatch,eventId:saveEventId});
 }
