@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "WAT-OPTICS-PIXEL8A-V1",
+  "status": "candidate-not-device-validated",
+  "sourceOfTruth": "saved-2D-revision",
+  "approvalRule": "runtime master approval must be approved after asset and bathymetry verification",
+  "optics": {
+    "color": "#236f89",
+    "shallowOpacity": 0.18,
+    "deepOpacity": 0.91,
+    "depthMeters": 8,
+    "fresnelStrength": 0.4
+  },
+  "implementation": "src/viewer/registered-water-material.mjs",
+  "constraints": [
+    "depth attribute generated from saved 2D bathymetry",
+    "no unregistered water rendering",
+    "transparent material requires sorted surfaces and device validation",
+    "no change to existing swim collision or physics"
+  ],
+  "acceptance": {
+    "shaderImplemented": true,
+    "masterRegisteredForRelease": false,
+    "rendererConnected": false,
+    "deviceValidated": false
+  }
+}
