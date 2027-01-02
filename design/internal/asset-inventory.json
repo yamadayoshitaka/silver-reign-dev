@@ -2884,8 +2884,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "15e9263fed2e02316bed43badd4406e298230317",
-      "contentLength": 73849,
+      "blobSha": "33f5af0598fa3bfd8e0ca3542829cbf6450bdee9",
+      "contentLength": 75989,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2902,8 +2902,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "485a75496972ddb01f01ee9b3438e2f02d0cac56",
-      "contentLength": 102568,
+      "blobSha": "079e247738c8707b660800ed080e9718e56bb915",
+      "contentLength": 109968,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3215,9 +3215,9 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "contentLength": 308943,
+      "contentLength": 325887,
       "verifiedBy": "exact local Git blob hash",
-      "blobSha": "b50073c5290fe5cc53768eeca7274800395f56bd"
+      "blobSha": "ee13fdb7ad639a1a8eff4049f3b1a338a71c7cb6"
     },
     {
       "path": "scripts/instant-dev-ledger.mjs",
@@ -18675,7 +18675,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 92,
+      "version": 93,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -19324,11 +19324,18 @@
           "previousBlobSha": "b87433a16bd9d70761812c0bdfbd8453a70e336f",
           "blobSha": "15e9263fed2e02316bed43badd4406e298230317",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "15e9263fed2e02316bed43badd4406e298230317",
+          "blobSha": "33f5af0598fa3bfd8e0ca3542829cbf6450bdee9",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "15e9263fed2e02316bed43badd4406e298230317",
+      "blobSha": "33f5af0598fa3bfd8e0ca3542829cbf6450bdee9",
       "contentMetadata": {
-        "contentLength": 73849
+        "contentLength": 75989
       }
     },
     {
@@ -19362,7 +19369,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-batch-ledger.json",
       "exists": true,
-      "version": 8,
+      "version": 9,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -19423,11 +19430,18 @@
           "previousBlobSha": "51fd41edf17a6e7e829be3b690aa0a7f8068e303",
           "blobSha": "485a75496972ddb01f01ee9b3438e2f02d0cac56",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "485a75496972ddb01f01ee9b3438e2f02d0cac56",
+          "blobSha": "079e247738c8707b660800ed080e9718e56bb915",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "485a75496972ddb01f01ee9b3438e2f02d0cac56",
+      "blobSha": "079e247738c8707b660800ed080e9718e56bb915",
       "contentMetadata": {
-        "contentLength": 102568
+        "contentLength": 109968
       }
     },
     {
@@ -21559,7 +21573,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 48,
+      "version": 49,
       "dependencies": [],
       "dependents": [
         {
@@ -21906,12 +21920,19 @@
           "previousBlobSha": "f4a317f6816c53a37f28a529b3fae1ab0ef808ac",
           "blobSha": "b50073c5290fe5cc53768eeca7274800395f56bd",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "b50073c5290fe5cc53768eeca7274800395f56bd",
+          "blobSha": "ee13fdb7ad639a1a8eff4049f3b1a338a71c7cb6",
+          "note": "New DEV change; CI verification pending"
         }
       ],
       "contentMetadata": {
-        "contentLength": 308943
+        "contentLength": 325887
       },
-      "blobSha": "b50073c5290fe5cc53768eeca7274800395f56bd"
+      "blobSha": "ee13fdb7ad639a1a8eff4049f3b1a338a71c7cb6"
     },
     {
       "assetId": "FILE-303",
@@ -24827,7 +24848,11 @@
       "version": 4,
       "dependencies": [],
       "dependents": [],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-05-QUALITY",
+        "EX-05-JOBS"
+      ],
       "lifecycleStatus": "active",
       "changeHistory": [
         {
@@ -24925,7 +24950,11 @@
           "required": true
         }
       ],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-02-OBJECT-DETAIL"
+      ],
       "lifecycleStatus": "active",
       "changeHistory": [
         {
@@ -24967,7 +24996,11 @@
           "required": true
         }
       ],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP3D-PREVIEW",
+        "EX-05-QUALITY",
+        "EX-05-JOBS"
+      ],
       "lifecycleStatus": "active",
       "changeHistory": [
         {
@@ -25025,7 +25058,11 @@
         }
       ],
       "dependents": [],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-02-OBJECT-DETAIL"
+      ],
       "lifecycleStatus": "active",
       "changeHistory": [
         {
@@ -25050,7 +25087,11 @@
       "version": 1,
       "dependencies": [],
       "dependents": [],
-      "externalDesignIds": [],
+      "externalDesignIds": [
+        "EX-01-MAP2D-EDIT",
+        "EX-01-MAP3D-PREVIEW",
+        "EX-02-OBJECT-DETAIL"
+      ],
       "lifecycleStatus": "active",
       "changeHistory": [
         {

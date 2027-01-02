@@ -11,8 +11,8 @@
     "successful Actions run ID and commit",
     "design/inventory synchronized"
   ],
-  "completedWorkItems": 36,
-  "completedQualityChecks": 137,
+  "completedWorkItems": 42,
+  "completedQualityChecks": 147,
   "qualityTotal": 150,
   "workTotal": 45,
   "phases": [
@@ -151,8 +151,15 @@
         "NEWDEV-Q018",
         "NEWDEV-Q019"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "e344e00ab327896c93eec414a4875ed18840b685",
+          "runId": "53147093868",
+          "result": "success",
+          "scope": "Pinned source SHA and exact blob verification; identical source skip-only plan; changed/missing source and referenced deletion classification. All historical CI jobs succeeded or intentionally skipped."
+        }
+      ]
     },
     {
       "id": "NEWDEV-006",
@@ -476,8 +483,15 @@
         "NEWDEV-Q072",
         "NEWDEV-Q073"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "5c32875f238a33c2a31f0f5cb2de5bf8759f3acc",
+          "runId": "53152031293",
+          "result": "success",
+          "scope": "Explicit source stage ID override/continent inheritance; registered day/night condition retains identical source BGM when no alternate exists, no restart; invalid IDs rejected. Prior core and latest actual audio browser integration; no fabricated night track or unregistered stage."
+        }
+      ]
     },
     {
       "id": "NEWDEV-021",
@@ -509,8 +523,15 @@
         "NEWDEV-Q080",
         "NEWDEV-Q081"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "5c32875f238a33c2a31f0f5cb2de5bf8759f3acc",
+          "runId": "53152031293",
+          "result": "success",
+          "scope": "Registered L1 slope threshold and foot support; low 0.3m ledge traversable, high 2m ledge blocked under 0.5m master allowance; exact child integration regressed in current core CI."
+        }
+      ]
     },
     {
       "id": "NEWDEV-023",
@@ -522,8 +543,15 @@
         "NEWDEV-Q084",
         "NEWDEV-Q085"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "cf16c624b5e69bcc7f548df58c6aa7198c475344",
+          "runId": "53171140279",
+          "result": "success",
+          "scope": "Real registered P245 skinned GLB down/recover ground-clearance measurements and fall threshold with four distinct images; latest integrated real fall regressions. Separate physical device and art quality gates remain open."
+        }
+      ]
     },
     {
       "id": "NEWDEV-024",
@@ -757,8 +785,15 @@
         "NEWDEV-Q127",
         "NEWDEV-Q128"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "runId": "53266847869",
+          "result": "success",
+          "scope": "Integrated exact actual 2D save/region derivation, GLB wall relocation and old collision absence, persistent reload."
+        }
+      ]
     },
     {
       "id": "NEWDEV-036",
@@ -788,8 +823,15 @@
         "NEWDEV-Q133",
         "NEWDEV-Q134"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "runId": "53266847869",
+          "result": "success",
+          "scope": "Integrated 800-sector real actor traversal with multiple region swaps and actual rock and rail collisions, registered revision and resource lifecycle preservation."
+        }
+      ]
     },
     {
       "id": "NEWDEV-038",
@@ -1204,22 +1246,43 @@
       "id": "NEWDEV-Q017",
       "workId": "NEWDEV-005",
       "acceptance": "SHA固定取得",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "e344e00ab327896c93eec414a4875ed18840b685",
+          "runId": "53147093868",
+          "result": "success",
+          "scope": "Pinned source SHA and exact blob verification; identical source skip-only plan; changed/missing source and referenced deletion classification. All historical CI jobs succeeded or intentionally skipped."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q018",
       "workId": "NEWDEV-005",
       "acceptance": "同一SHAスキップ",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "e344e00ab327896c93eec414a4875ed18840b685",
+          "runId": "53147093868",
+          "result": "success",
+          "scope": "Pinned source SHA and exact blob verification; identical source skip-only plan; changed/missing source and referenced deletion classification. All historical CI jobs succeeded or intentionally skipped."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q019",
       "workId": "NEWDEV-005",
       "acceptance": "変更検出",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "e344e00ab327896c93eec414a4875ed18840b685",
+          "runId": "53147093868",
+          "result": "success",
+          "scope": "Pinned source SHA and exact blob verification; identical source skip-only plan; changed/missing source and referenced deletion classification. All historical CI jobs succeeded or intentionally skipped."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q020",
@@ -2064,15 +2127,29 @@
       "id": "NEWDEV-Q072",
       "workId": "NEWDEV-020",
       "acceptance": "ステージ継承",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "5c32875f238a33c2a31f0f5cb2de5bf8759f3acc",
+          "runId": "53152031293",
+          "result": "success",
+          "scope": "Explicit source stage ID override/continent inheritance; registered day/night condition retains identical source BGM when no alternate exists, no restart; invalid IDs rejected. Prior core and latest actual audio browser integration; no fabricated night track or unregistered stage."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q073",
       "workId": "NEWDEV-020",
       "acceptance": "昼夜条件",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "5c32875f238a33c2a31f0f5cb2de5bf8759f3acc",
+          "runId": "53152031293",
+          "result": "success",
+          "scope": "Explicit source stage ID override/continent inheritance; registered day/night condition retains identical source BGM when no alternate exists, no restart; invalid IDs rejected. Prior core and latest actual audio browser integration; no fabricated night track or unregistered stage."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q074",
@@ -2148,15 +2225,29 @@
       "id": "NEWDEV-Q079",
       "workId": "NEWDEV-022",
       "acceptance": "斜面",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "5c32875f238a33c2a31f0f5cb2de5bf8759f3acc",
+          "runId": "53152031293",
+          "result": "success",
+          "scope": "Registered L1 slope threshold and foot support; low 0.3m ledge traversable, high 2m ledge blocked under 0.5m master allowance; exact child integration regressed in current core CI."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q080",
       "workId": "NEWDEV-022",
       "acceptance": "段差",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "5c32875f238a33c2a31f0f5cb2de5bf8759f3acc",
+          "runId": "53152031293",
+          "result": "success",
+          "scope": "Registered L1 slope threshold and foot support; low 0.3m ledge traversable, high 2m ledge blocked under 0.5m master allowance; exact child integration regressed in current core CI."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q081",
@@ -2218,8 +2309,15 @@
       "id": "NEWDEV-Q085",
       "workId": "NEWDEV-023",
       "acceptance": "ダウン埋没防止",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "cf16c624b5e69bcc7f548df58c6aa7198c475344",
+          "runId": "53171140279",
+          "result": "success",
+          "scope": "Real registered P245 skinned GLB down/recover ground-clearance measurements and fall threshold with four distinct images; latest integrated real fall regressions. Separate physical device and art quality gates remain open."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q086",
@@ -2824,8 +2922,15 @@
       "id": "NEWDEV-Q127",
       "workId": "NEWDEV-035",
       "acceptance": "自動コライダー",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "runId": "53266847869",
+          "result": "success",
+          "scope": "Integrated exact actual 2D save/region derivation, GLB wall relocation and old collision absence, persistent reload."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q128",
@@ -2915,8 +3020,15 @@
       "id": "NEWDEV-Q134",
       "workId": "NEWDEV-037",
       "acceptance": "実衝突",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "runId": "53266847869",
+          "result": "success",
+          "scope": "Integrated 800-sector real actor traversal with multiple region swaps and actual rock and rail collisions, registered revision and resource lifecycle preservation."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q135",
@@ -3165,18 +3277,43 @@
     "androidBuildRun": "53116137451"
   },
   "latestExecution": {
-    "commit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+    "commit": "2f972c0252b373067c71982a8baaa73178d795ca",
     "runs": {
-      "integratedDevelopmentViewer": 53257127192
+      "integratedDevelopmentViewer": 53266847869
     },
     "allRunsSuccessful": true,
-    "deployment": "development-only; formal/production prohibited",
+    "deployment": "development-only preview; final development and formal/production prohibited",
     "remaining": [
-      "saved 2D incremental collider cache and actual before/after scene CI",
-      "multi-region collision and measured memory/performance trend",
-      "physical Pixel 8a measurement",
-      "visual neck and actual motion approval",
-      "final 150-quality release gate and final development acceptance"
+      "physical Pixel 8a measurements and numerical thresholds",
+      "neck visual candidate still fails; all real motion visual review",
+      "final approval/integrated quality gate",
+      "final development-only acceptance"
+    ],
+    "artifacts": [
+      {
+        "id": 18453895223,
+        "name": "p245-erindor-dev-viewer",
+        "digest": "sha256:8fddea563a5b53ed0ec534b187011cc96911f80941b8bdd33bcc191420745fc7",
+        "size": 71466495
+      },
+      {
+        "id": 18453860294,
+        "name": "dev2-nature-review-not-for-deployment",
+        "digest": "sha256:b2eac0eede39ef58c0b2432823976a4eba717bd59e31b73b00094bcd34a8108b",
+        "size": 10809881
+      },
+      {
+        "id": 18453407053,
+        "name": "github-pages",
+        "digest": "sha256:390ffac95232fa58788f09e56494738d1ac822eae5d60797dc47350901d93222",
+        "size": 71484666
+      },
+      {
+        "id": 18451959998,
+        "name": "p245-dev-viewer-review",
+        "digest": "sha256:fa52d54aa101cb4ee1f7f9b471d28210d03e6e5add9e1b3dc90e9b1342793737",
+        "size": 30039932
+      }
     ]
   },
   "previousExecutionHistory": [
@@ -3200,6 +3337,21 @@
         "all-world streaming and persistent editor invalidation",
         "actual building collision fixture and physical gameplay water/fall regression",
         "runtime-wide authoring persistence and optimization validation"
+      ]
+    },
+    {
+      "commit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+      "runs": {
+        "integratedDevelopmentViewer": 53257127192
+      },
+      "allRunsSuccessful": true,
+      "deployment": "development-only; formal/production prohibited",
+      "remaining": [
+        "saved 2D incremental collider cache and actual before/after scene CI",
+        "multi-region collision and measured memory/performance trend",
+        "physical Pixel 8a measurement",
+        "visual neck and actual motion approval",
+        "final 150-quality release gate and final development acceptance"
       ]
     }
   ]

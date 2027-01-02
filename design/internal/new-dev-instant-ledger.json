@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 98,
+  "completedChildren": 107,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -6124,14 +6124,28 @@
         "src/core/stage-store.mjs",
         "scripts/build-dev2-collider-cache.mjs",
         "tests/mock30-runtime.test.mjs",
-        "src/core/registered-base-colliders.mjs"
+        "src/core/registered-base-colliders.mjs",
+        "mock30/app.mjs",
+        "src/core/registered-collider-derivation.mjs",
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-test-prop-three.mjs",
+        "tests/registered-collider-derivation.test.mjs",
+        "tests/registered-saved-region-browser.mjs"
       ],
       "writeLocks": [
         "mock30/runtime.mjs",
         "src/core/stage-store.mjs",
         "scripts/build-dev2-collider-cache.mjs",
         "tests/mock30-runtime.test.mjs",
-        "src/core/registered-base-colliders.mjs"
+        "src/core/registered-base-colliders.mjs",
+        "mock30/app.mjs",
+        "src/core/registered-collider-derivation.mjs",
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-test-prop-three.mjs",
+        "tests/registered-collider-derivation.test.mjs",
+        "tests/registered-saved-region-browser.mjs"
       ],
       "dependsOn": [
         "NEWDEV-035-S02",
@@ -6154,8 +6168,35 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "changedFiles": [
+            "mock30/runtime.mjs",
+            "mock30/app.mjs",
+            "src/core/registered-collider-derivation.mjs",
+            "src/core/registered-dev2-scene-plan.mjs",
+            "src/viewer/registered-dev2-three.mjs",
+            "src/viewer/registered-test-prop-three.mjs",
+            "tests/mock30-runtime.test.mjs",
+            "tests/registered-collider-derivation.test.mjs",
+            "tests/registered-saved-region-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53266847869,
+          "ciCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Real saved-region building moved to a different base, yaw pi/2 and scale 2; 13 unchanged bases reused, 2 affected bases derived; exact direct-vs-cached per-component equality and corrupted-cache rejection."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
@@ -6177,7 +6218,13 @@
         "scripts/build-dev2-collider-cache.mjs",
         "tests/mock30-runtime.test.mjs",
         "src/ui/browser-registry-store.mjs",
-        "src/core/registered-dev2-scene-plan.mjs"
+        "src/core/registered-dev2-scene-plan.mjs",
+        "mock30/app.mjs",
+        "src/core/registered-collider-derivation.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-test-prop-three.mjs",
+        "tests/registered-collider-derivation.test.mjs",
+        "tests/registered-saved-region-browser.mjs"
       ],
       "writeLocks": [
         "mock30/runtime.mjs",
@@ -6185,7 +6232,13 @@
         "scripts/build-dev2-collider-cache.mjs",
         "tests/mock30-runtime.test.mjs",
         "src/ui/browser-registry-store.mjs",
-        "src/core/registered-dev2-scene-plan.mjs"
+        "src/core/registered-dev2-scene-plan.mjs",
+        "mock30/app.mjs",
+        "src/core/registered-collider-derivation.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-test-prop-three.mjs",
+        "tests/registered-collider-derivation.test.mjs",
+        "tests/registered-saved-region-browser.mjs"
       ],
       "dependsOn": [
         "NEWDEV-035-S03"
@@ -6207,8 +6260,35 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "changedFiles": [
+            "mock30/runtime.mjs",
+            "mock30/app.mjs",
+            "src/core/registered-collider-derivation.mjs",
+            "src/core/registered-dev2-scene-plan.mjs",
+            "src/viewer/registered-dev2-three.mjs",
+            "src/viewer/registered-test-prop-three.mjs",
+            "tests/mock30-runtime.test.mjs",
+            "tests/registered-collider-derivation.test.mjs",
+            "tests/registered-saved-region-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53266847869,
+          "ciCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "IndexedDB derives exact input-keyed records; full browser reload of the saved new revision reused all 15 zone bases. The compact revision journal persists independent immutable snapshots against signed source and supports legacy full snapshots."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
@@ -6229,14 +6309,28 @@
         "src/core/stage-store.mjs",
         "scripts/build-dev2-collider-cache.mjs",
         "tests/mock30-runtime.test.mjs",
-        "tests/mock30-browser.e2e.mjs"
+        "tests/mock30-browser.e2e.mjs",
+        "mock30/app.mjs",
+        "src/core/registered-collider-derivation.mjs",
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-test-prop-three.mjs",
+        "tests/registered-collider-derivation.test.mjs",
+        "tests/registered-saved-region-browser.mjs"
       ],
       "writeLocks": [
         "mock30/runtime.mjs",
         "src/core/stage-store.mjs",
         "scripts/build-dev2-collider-cache.mjs",
         "tests/mock30-runtime.test.mjs",
-        "tests/mock30-browser.e2e.mjs"
+        "tests/mock30-browser.e2e.mjs",
+        "mock30/app.mjs",
+        "src/core/registered-collider-derivation.mjs",
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-test-prop-three.mjs",
+        "tests/registered-collider-derivation.test.mjs",
+        "tests/registered-saved-region-browser.mjs"
       ],
       "dependsOn": [
         "NEWDEV-035-S04"
@@ -6258,8 +6352,35 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "changedFiles": [
+            "mock30/runtime.mjs",
+            "mock30/app.mjs",
+            "src/core/registered-collider-derivation.mjs",
+            "src/core/registered-dev2-scene-plan.mjs",
+            "src/viewer/registered-dev2-three.mjs",
+            "src/viewer/registered-test-prop-three.mjs",
+            "tests/mock30-runtime.test.mjs",
+            "tests/registered-collider-derivation.test.mjs",
+            "tests/registered-saved-region-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53266847869,
+          "ciCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Real registered GLB transform and seven live component rows; wall-left actual sweep before relocation and at new position, zero old placement contact after save, reload preserves fresh pose."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
@@ -6279,13 +6400,29 @@
         "mock30/runtime.mjs",
         "src/core/stage-store.mjs",
         "scripts/build-dev2-collider-cache.mjs",
-        "tests/mock30-runtime.test.mjs"
+        "tests/mock30-runtime.test.mjs",
+        "mock30/app.mjs",
+        "src/core/registered-collider-derivation.mjs",
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-test-prop-three.mjs",
+        "tests/registered-collider-derivation.test.mjs",
+        "tests/registered-saved-region-browser.mjs",
+        ".github/workflows/p245-dev-viewer.yml"
       ],
       "writeLocks": [
         "mock30/runtime.mjs",
         "src/core/stage-store.mjs",
         "scripts/build-dev2-collider-cache.mjs",
-        "tests/mock30-runtime.test.mjs"
+        "tests/mock30-runtime.test.mjs",
+        "mock30/app.mjs",
+        "src/core/registered-collider-derivation.mjs",
+        "src/core/registered-dev2-scene-plan.mjs",
+        "src/viewer/registered-dev2-three.mjs",
+        "src/viewer/registered-test-prop-three.mjs",
+        "tests/registered-collider-derivation.test.mjs",
+        "tests/registered-saved-region-browser.mjs",
+        ".github/workflows/p245-dev-viewer.yml"
       ],
       "dependsOn": [
         "NEWDEV-035-S05"
@@ -6307,8 +6444,36 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "changedFiles": [
+            "mock30/runtime.mjs",
+            "mock30/app.mjs",
+            "src/core/registered-collider-derivation.mjs",
+            "src/core/registered-dev2-scene-plan.mjs",
+            "src/viewer/registered-dev2-three.mjs",
+            "src/viewer/registered-test-prop-three.mjs",
+            "tests/mock30-runtime.test.mjs",
+            "tests/registered-collider-derivation.test.mjs",
+            "tests/registered-saved-region-browser.mjs",
+            ".github/workflows/p245-dev-viewer.yml"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53266847869,
+          "ciCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Integrated CI actual real saved-region and protected 800/105/3010 source validation, inventory and complete core regression; no source/layout rollback."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
@@ -6464,13 +6629,17 @@
         "src/core/registered-dev2-scene-plan.mjs",
         "src/viewer/registered-dev2-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs",
-        "tests/registered-gameplay-browser.e2e.mjs"
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "tests/registered-long-stream-browser.mjs",
+        "design/dev2-registered-test-profile.json"
       ],
       "writeLocks": [
         "src/core/registered-dev2-scene-plan.mjs",
         "src/viewer/registered-dev2-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs",
-        "tests/registered-gameplay-browser.e2e.mjs"
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "tests/registered-long-stream-browser.mjs",
+        "design/dev2-registered-test-profile.json"
       ],
       "dependsOn": [
         "NEWDEV-037-S02",
@@ -6494,8 +6663,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "changedFiles": [
+            "src/viewer/registered-dev2-three.mjs",
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "src/core/registered-dev2-scene-plan.mjs",
+            "tests/registered-long-stream-browser.mjs",
+            "design/dev2-registered-test-profile.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53266847869,
+          "ciCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Actual render + collider swap uses identical saved revision; prefetch authorization blocks unprepared area, verified resource release on each swap and at most 2 registered live regions."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
@@ -6516,14 +6708,18 @@
         "src/viewer/registered-dev2-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs",
         "tests/registered-gameplay-browser.e2e.mjs",
-        "src/core/registered-base-colliders.mjs"
+        "src/core/registered-base-colliders.mjs",
+        "tests/registered-long-stream-browser.mjs",
+        "design/dev2-registered-test-profile.json"
       ],
       "writeLocks": [
         "src/core/registered-dev2-scene-plan.mjs",
         "src/viewer/registered-dev2-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs",
         "tests/registered-gameplay-browser.e2e.mjs",
-        "src/core/registered-base-colliders.mjs"
+        "src/core/registered-base-colliders.mjs",
+        "tests/registered-long-stream-browser.mjs",
+        "design/dev2-registered-test-profile.json"
       ],
       "dependsOn": [
         "NEWDEV-037-S03"
@@ -6545,8 +6741,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "changedFiles": [
+            "src/viewer/registered-dev2-three.mjs",
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "src/core/registered-dev2-scene-plan.mjs",
+            "tests/registered-long-stream-browser.mjs",
+            "design/dev2-registered-test-profile.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53266847869,
+          "ciCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Real actor over >1.9 km, actual collision IDs and stopped steps for rock and guardrail both before and after streamed boundaries; no teleport or movement into unprepared detail."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
@@ -6566,13 +6785,17 @@
         "src/core/registered-dev2-scene-plan.mjs",
         "src/viewer/registered-dev2-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs",
-        "tests/registered-gameplay-browser.e2e.mjs"
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "tests/registered-long-stream-browser.mjs",
+        "design/dev2-registered-test-profile.json"
       ],
       "writeLocks": [
         "src/core/registered-dev2-scene-plan.mjs",
         "src/viewer/registered-dev2-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs",
-        "tests/registered-gameplay-browser.e2e.mjs"
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "tests/registered-long-stream-browser.mjs",
+        "design/dev2-registered-test-profile.json"
       ],
       "dependsOn": [
         "NEWDEV-037-S04",
@@ -6597,8 +6820,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "changedFiles": [
+            "src/viewer/registered-dev2-three.mjs",
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "src/core/registered-dev2-scene-plan.mjs",
+            "tests/registered-long-stream-browser.mjs",
+            "design/dev2-registered-test-profile.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53266847869,
+          "ciCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Actual Erindor 800-cell source, multiple streamed region boundaries, same revision; contact targets selected from actual registered source in the visited region."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
@@ -6618,13 +6864,19 @@
         "src/core/registered-dev2-scene-plan.mjs",
         "src/viewer/registered-dev2-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs",
-        "tests/registered-gameplay-browser.e2e.mjs"
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "tests/registered-long-stream-browser.mjs",
+        "design/dev2-registered-test-profile.json",
+        ".github/workflows/p245-dev-viewer.yml"
       ],
       "writeLocks": [
         "src/core/registered-dev2-scene-plan.mjs",
         "src/viewer/registered-dev2-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs",
-        "tests/registered-gameplay-browser.e2e.mjs"
+        "tests/registered-gameplay-browser.e2e.mjs",
+        "tests/registered-long-stream-browser.mjs",
+        "design/dev2-registered-test-profile.json",
+        ".github/workflows/p245-dev-viewer.yml"
       ],
       "dependsOn": [
         "NEWDEV-037-S05"
@@ -6647,8 +6899,32 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "changedFiles": [
+            "src/viewer/registered-dev2-three.mjs",
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "src/core/registered-dev2-scene-plan.mjs",
+            "tests/registered-long-stream-browser.mjs",
+            "design/dev2-registered-test-profile.json",
+            ".github/workflows/p245-dev-viewer.yml"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53266847869,
+          "ciCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Integrated actual browser saved-map/collider/renderer tests and long-region telemetry; live region and released-instance buffer counts checked; full core package CI."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
@@ -7307,13 +7583,21 @@
         "src/viewer/registered-dev2-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs",
         "tests/registered-gameplay-browser.e2e.mjs",
-        "design/mobile-usability-audit.json"
+        "design/mobile-usability-audit.json",
+        "src/viewer/registered-telemetry-export.mjs",
+        "mock30/app.mjs",
+        "design/dev2-registered-test-profile.json",
+        "tests/registered-long-stream-browser.mjs"
       ],
       "writeLocks": [
         "src/viewer/registered-dev2-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs",
         "tests/registered-gameplay-browser.e2e.mjs",
-        "design/mobile-usability-audit.json"
+        "design/mobile-usability-audit.json",
+        "src/viewer/registered-telemetry-export.mjs",
+        "mock30/app.mjs",
+        "design/dev2-registered-test-profile.json",
+        "tests/registered-long-stream-browser.mjs"
       ],
       "dependsOn": [
         "NEWDEV-043-S03",
@@ -7337,8 +7621,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "changedFiles": [
+            "src/viewer/registered-dev2-three.mjs",
+            "src/viewer/registered-telemetry-export.mjs",
+            "mock30/app.mjs",
+            "design/dev2-registered-test-profile.json",
+            "tests/registered-long-stream-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53266847869,
+          "ciCommit": "2f972c0252b373067c71982a8baaa73178d795ca",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/asset-inventory.json"
+          ],
+          "acceptanceDetails": "Actual sustained renderer frame time and mounted-resource estimates, timeline sampling, released-region count, per-frame p50/p95, development-only real debug JSON download. No exact device/GPU memory or physical acceptance inferred."
+        }
+      ],
       "externalDesignIds": [
         "EX-16-OPTIMIZATION-LOD-STUDIO",
         "EX-13-QUALITY-TEST-STUDIO"
@@ -7382,12 +7689,13 @@
         "artifactOrScreenshot"
       ],
       "manualRequired": true,
-      "status": "pending",
+      "status": "blocked",
       "evidence": [],
       "externalDesignIds": [
         "EX-16-OPTIMIZATION-LOD-STUDIO",
         "EX-13-QUALITY-TEST-STUDIO"
-      ]
+      ],
+      "blockedReason": "Physical Pixel 8a portrait/landscape: actual device logs, screenshot and measured thresholds remain mandatory; available development debug export is unreviewed and desktop Chromium is not a device substitute."
     },
     {
       "id": "NEWDEV-043-S06",
@@ -7544,7 +7852,7 @@
         "EX-08-CHARACTER-STUDIO",
         "EX-01-MAP3D-PREVIEW"
       ],
-      "blockedReason": "Reviewed actual #53222073644 artifact 18434097824: neck visually overlong and collar gap visible. Local candidate lowers measured gap from 0.05734m to 0.027m; 71 source clips, exact head rim contact and 960 bridge vertices structurally verified, visual approval and integrated browser CI still pending."
+      "blockedReason": "Previous candidate still has visibly long neck and excessive collar opening in actual registered GLB front/side/attack view. Current local review hashes: front 62c2a93f3b4793a790d0cbba36d4f722123e246172eb3e0957af34165c0330e3; side 950f1aa43bd10d7c45db39b9e72cc58d841ddcb62045ef3e57f47778b6856971; attack 1d37253e6e593e52fde082d2991d3227a235f14412f51bddc0075b596f983dd1. Exact skinned rim and motion passed, visual appearance remains not passed."
     },
     {
       "id": "NEWDEV-044-S03",
@@ -8335,6 +8643,51 @@
     "design/internal/new-dev-parallel-wave-ci-evidence.json": {
       "status": "planned-new",
       "kind": "blob"
+    },
+    "mock30/app.mjs": {
+      "status": "planned-new",
+      "kind": "blob",
+      "implementedCommit": "2f972c0252b373067c71982a8baaa73178d795ca"
+    },
+    "src/core/registered-collider-derivation.mjs": {
+      "status": "planned-new",
+      "kind": "blob",
+      "implementedCommit": "2f972c0252b373067c71982a8baaa73178d795ca"
+    },
+    "src/viewer/registered-test-prop-three.mjs": {
+      "status": "planned-new",
+      "kind": "blob",
+      "implementedCommit": "2f972c0252b373067c71982a8baaa73178d795ca"
+    },
+    "tests/registered-collider-derivation.test.mjs": {
+      "status": "planned-new",
+      "kind": "blob",
+      "implementedCommit": "2f972c0252b373067c71982a8baaa73178d795ca"
+    },
+    "tests/registered-saved-region-browser.mjs": {
+      "status": "planned-new",
+      "kind": "blob",
+      "implementedCommit": "2f972c0252b373067c71982a8baaa73178d795ca"
+    },
+    ".github/workflows/p245-dev-viewer.yml": {
+      "status": "planned-new",
+      "kind": "blob",
+      "implementedCommit": "2f972c0252b373067c71982a8baaa73178d795ca"
+    },
+    "tests/registered-long-stream-browser.mjs": {
+      "status": "planned-new",
+      "kind": "blob",
+      "implementedCommit": "2f972c0252b373067c71982a8baaa73178d795ca"
+    },
+    "design/dev2-registered-test-profile.json": {
+      "status": "planned-new",
+      "kind": "blob",
+      "implementedCommit": "2f972c0252b373067c71982a8baaa73178d795ca"
+    },
+    "src/viewer/registered-telemetry-export.mjs": {
+      "status": "planned-new",
+      "kind": "blob",
+      "implementedCommit": "2f972c0252b373067c71982a8baaa73178d795ca"
     }
   },
   "infrastructureBatchReplan": {
