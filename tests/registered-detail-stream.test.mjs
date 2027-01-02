@@ -68,3 +68,11 @@ test('saved vegetation coordinates respect nonzero continent origin and road exc
  const excluded=generateDetailInstances({...shifted,roads:[{id:'saved-road',width:20,centerline:[{x:110,z:210},{x:120,z:220}]}]});
  assert.equal(excluded.count,0);
 });
+
+test('wide registered roads exclude vegetation even when their centerline is beyond detail radius',()=>{
+ const recipe={renderProfile:'lowpoly_rock_instanced_v1',visualVariants:[{scale:1}]};
+ const source={...plan,policy:{...plan.policy,detailRadiusMeters:5,roadClearanceMarginMeters:1},focus:{x:15,z:15},vegetation:[{id:'wide-road-rock',masterId:'registered-rock',recipe,cell:{sx:1,sz:1,instanceId:'base-1-1',baseId:'base-master'},count:100,region:[.4,.4,.6,.6],seed:3,scale:1,rotation:0,slopeLimit:40,componentIndex:0}]};
+ assert.ok(generateDetailInstances(source).count>0);
+ const road={id:'wide-road',width:50,centerline:[{x:50,z:0},{x:50,z:40}]};
+ assert.equal(generateDetailInstances({...source,roads:[road]}).count,0);
+});

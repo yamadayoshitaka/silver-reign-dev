@@ -86,7 +86,7 @@ export function generateDetailInstances(plan){
  const {focus,policy,geometry,vegetation,roads,collider,seaLevel}=plan;
  const size=geometry.sectorSizeMeters,originX=geometry.originX??0,originZ=geometry.originZ??0,dist=(x,z)=>Math.hypot(x-focus.x,z-focus.z),radius=policy.detailRadiusMeters;
  const h=(x,z)=>sampleTerrainHeight(collider,x,z);
- const segments=roads.flatMap(r=>r.centerline.slice(1).map((b,i)=>({a:r.centerline[i],b,width:r.width,id:r.id}))).filter(s=>segmentDistance(focus.x,focus.z,s.a,s.b)<radius+size);
+ const segments=roads.flatMap(r=>r.centerline.slice(1).map((b,i)=>({a:r.centerline[i],b,width:r.width,id:r.id}))).filter(s=>segmentDistance(focus.x,focus.z,s.a,s.b)<radius+size+s.width/2+policy.roadClearanceMarginMeters);
  const entries=new Map();let count=0,skipped=0;
  // A conservative per-cell road index avoids scanning every road for every foliage instance.
  // The half-diagonal bound guarantees no candidate inside the cell loses a road exclusion.
