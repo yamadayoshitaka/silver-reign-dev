@@ -2278,7 +2278,7 @@
     },
     {
       "path": ".github/workflows/p245-dev-viewer.yml",
-      "blobSha": "8e0713bd5b677fb9d40eb5a21e4c899eafb565a0",
+      "blobSha": "af322297341a3a52d2aad9d773eda58c80d962ff",
       "exists": true,
       "kind": "workflow",
       "references": [
@@ -2287,7 +2287,7 @@
         "prototype/data-driven/erindor-p245-dev.html"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 19754
+      "contentLength": 20600
     },
     {
       "path": "design/character-management-registry.json",
@@ -17414,9 +17414,9 @@
           "note": "Freeze L3 deployment and move legacy master IDs into registry"
         }
       ],
-      "blobSha": "8e0713bd5b677fb9d40eb5a21e4c899eafb565a0",
+      "blobSha": "af322297341a3a52d2aad9d773eda58c80d962ff",
       "contentMetadata": {
-        "contentLength": 19754
+        "contentLength": 20600
       }
     },
     {

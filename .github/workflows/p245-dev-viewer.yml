@@ -190,6 +190,19 @@ jobs:
         run: |
           node scripts/validate-internal-inventory.mjs
           node scripts/audit-inventory-coverage.mjs
+          # All generated Layer 3 assets must be present and byte-identical to the
+          # registered master before the development viewer can be packaged.
+          python3 - <<'PY_LAYER3'
+          import hashlib,json,pathlib
+          root=pathlib.Path('assets/generated/layer3-candidates')
+          registry=json.loads((root/'registered-model-candidates.json').read_text())
+          assert registry['formalPlacementAllowed'] is False and len(registry['modelAssets'])==160
+          for a in registry['modelAssets']:
+              p=pathlib.Path(a['path']);raw=p.read_bytes()
+              assert raw[:4]==b'glTF' and len(raw)==a['bytes'],a['id']
+              assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==a['gitBlobSha'],a['id']
+          print('LAYER3_160_PERSISTED_ASSET_GATE_PASS')
+          PY_LAYER3
           node --test tests/*.test.mjs prototype/data-driven/stage-core.test.mjs
           for sound in assets/migration/dev2-character-audio/effects/NEWDEV-SFX-WATER-*.ogg assets/migration/dev2-erindor/adopted-nature/NEWDEV-SFX-FLOW-LOOP.ogg; do
             ffmpeg -v error -i "$sound" -f null -
