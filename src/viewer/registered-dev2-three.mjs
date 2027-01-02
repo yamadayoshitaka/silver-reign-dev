@@ -75,7 +75,7 @@ function foliage(THREE,recipe){
  const h=recipe.dimensions.height_m,w=recipe.dimensions.crown_width_m??(grass?h*.7:flower?h:h*1.1);
  if(rock)throw Error('Registered rock must load its exact generated GLB');
  const canvas=document.createElement('canvas');canvas.width=canvas.height=tree?512:256;
- const c=canvas.getContext('2d'),side=canvas.width;let seed=0x9e3779b9;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const c=canvas.getContext('2d'),side=canvas.width;let seed=Array.from(String(recipe.id??recipe.masterId??recipe.renderProfile)).reduce((h,c)=>(Math.imul(h^c.charCodeAt(0),16777619)>>>0),2166136261);const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
  c.scale(side/512,side/512);c.lineCap='round';
  if(tree){for(let b=0;b<38;b++){const x=256+(rnd()-.5)*190,y=385-rnd()*230;c.strokeStyle='rgba(60,44,29,.84)';c.lineWidth=1.3+rnd()*3;c.beginPath();c.moveTo(256,494);c.quadraticCurveTo(255+(x-256)*.35,345,x,y);c.stroke()}}
  const palette=grass?['#385e30','#587b3c','#86a253','#a8b36b','#486a35']:['#203e26','#315332','#3d673e','#50774a','#668b56','#8da66e'];
@@ -193,8 +193,8 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
   // Saved collider is the only bathymetry source. Water optics must be approved
   // in the registered world policy; never silently substitute unregistered shaders.
   const waterOptics=policy.waterOpticsMaster;
-  const waterSegments=waterOptics?.segmentsPerAxis??64;
-  if(!Number.isSafeInteger(waterSegments)||waterSegments<8||waterSegments>128)throw Error('Invalid registered water segment budget');
+  const waterSegments=waterOptics?.segmentsPerAxis??1;
+  if(!Number.isSafeInteger(waterSegments)||(waterOptics?(waterSegments<8||waterSegments>128):waterSegments!==1))throw Error('Invalid registered water segment budget');
   const waterGeometry=new THREE.PlaneGeometry(geometry.columns*size,geometry.rows*size,waterSegments,waterSegments);
   let waterMaterial;
   if(waterOptics){
