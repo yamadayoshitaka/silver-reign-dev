@@ -44,12 +44,27 @@ export function createSavedStageRenderHandler({stageFile,masters,registry,THREE,
  * Wire the registered stage-save event to the persisted 2D commit and live 3D
  * refresh. All event IDs, program IDs and handler keys are supplied by masters.
  */
-export function createRegisteredStageSavePipeline({stageFile,masters,registry,eventBindings,saveEventId,THREE,GLTFLoader,scene,assetBaseUrl=""}){
+export function createRegisteredStageSavePipeline({stageFile,masters,registry,eventBindings,saveEventId,THREE,GLTFLoader,scene,assetBaseUrl="",colliderIndex,deriveColliderChanges}){
  if(typeof saveEventId!=="string"||!saveEventId.trim()||!eventBindings||!Array.isArray(eventBindings.events)||!Array.isArray(eventBindings.programs))throw Error("Registered stage save event bindings required");
  const event=eventBindings.events.find(item=>item.id===saveEventId);
  const program=eventBindings.programs.find(item=>item.id===event?.programId);
  if(!program||typeof program.handlerKey!=="string"||!program.handlerKey.trim())throw Error("Registered stage save program required");
- const refresh=createSavedStageRenderHandler({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl});
+ if((colliderIndex===undefined)!==(deriveColliderChanges===undefined))throw Error("Collider refresh requires both index and registered derivation callback");
+ if(colliderIndex!==undefined&&(typeof colliderIndex.replaceBases!=="function"||typeof deriveColliderChanges!=="function"))throw Error("Invalid registered collider refresh adapter");
+ const refreshScene=createSavedStageRenderHandler({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl});
+ const refresh=async context=>{
+  // Derive collision rows from the same committed revision, never from the draft.
+  // Reject stale or malformed changes before touching the live collider index.
+  let changes;
+  if(colliderIndex){
+   changes=await deriveColliderChanges({saved:context.payload.saved,scene:context.payload.scene,sourceRevision:context.payload.sourceRevision});
+   if(!Array.isArray(changes))throw Error("Registered collider derivation must return base changes");
+   if(changes.length&&colliderIndex.revisionId!==undefined&&colliderIndex.revisionId!==String(context.payload.sourceRevision))throw Error("Collider index revision mismatch");
+  }
+  const result=await refreshScene(context);
+  if(changes?.length)colliderIndex.replaceBases(changes);
+  return {...result,collidersUpdated:changes?.length??0};
+ };
  const dispatch=createEventDispatcher({events:eventBindings.events,programs:eventBindings.programs,handlers:{[program.handlerKey]:refresh}});
  return async draft=>commitStage(stageFile,draft,masters,{dispatch,eventId:saveEventId});
 }
