@@ -15,6 +15,13 @@
       "defaults": {
         "mode": "primary"
       }
+    },
+    {
+      "id": "PGM-STAGE-SAVED-DERIVATION",
+      "handlerKey": "stage.saved.derivation",
+      "defaults": {
+        "requireSavedRevision": true
+      }
     }
   ],
   "events": [
@@ -29,6 +36,12 @@
       "sourceUiMasterId": "UI-GAME-ATTACK",
       "programId": "PGM-COMBAT-ATTACK",
       "parameters": {}
+    },
+    {
+      "id": "EVT-STAGE-SAVED",
+      "sourceMasterId": "STAGE-SAVED-REVISION",
+      "programId": "PGM-STAGE-SAVED-DERIVATION",
+      "parameters": {}
     }
   ],
   "rules": [
@@ -36,7 +49,8 @@
     "Dispatcher resolves program IDs via registry, not per-control switch statements",
     "Handler keys map to trusted pre-registered code; never evaluate code strings from JSON",
     "Validate duplicate IDs, missing dependencies, parameter schema and allowed event source",
-    "Event-to-program mapping changes do not require editing UI code"
+    "Event-to-program mapping changes do not require editing UI code",
+    "After a successful 2D stage commit, EVT-STAGE-SAVED dispatches the registered derivation program; handlers must derive only from persisted saved revisions."
   ],
   "verification": {
     "runtimeDispatcherImplemented": true,

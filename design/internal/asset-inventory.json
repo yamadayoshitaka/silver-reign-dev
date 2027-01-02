@@ -1087,12 +1087,12 @@
     },
     {
       "path": "design/event-program-bindings.json",
-      "blobSha": "56c30195eb996905b6a1390c2cb5dc3b24e3c7f2",
+      "blobSha": "cd0a661ac053d3ea8618420f3844eadd7561a42f",
       "exists": true,
       "kind": "json",
       "references": [],
-      "verifiedBy": "local Git blob hash",
-      "contentLength": 1291
+      "verifiedBy": "exact local Git blob hash",
+      "contentLength": 1784
     },
     {
       "path": "design/gameplay-controls.json",
@@ -8985,8 +8985,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/event-program-bindings.json",
       "exists": true,
-      "blobSha": "56c30195eb996905b6a1390c2cb5dc3b24e3c7f2",
-      "version": 2,
+      "blobSha": "cd0a661ac053d3ea8618420f3844eadd7561a42f",
+      "version": 3,
       "dependencies": [],
       "dependents": [
         {
@@ -9016,7 +9016,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1291
+        "contentLength": 1784
       },
       "changeHistory": [
         {
@@ -9035,6 +9035,13 @@
             "result": "success",
             "scope": "core inventory and suite validation"
           }
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "56c30195eb996905b6a1390c2cb5dc3b24e3c7f2",
+          "blobSha": "cd0a661ac053d3ea8618420f3844eadd7561a42f",
+          "note": "Register persisted stage-save derivation event and program IDs"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
