@@ -4190,8 +4190,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "51b7a943e6bb373a9e72ab136e62c2c0afe44e02",
-      "contentLength": 6439,
+      "blobSha": "45671074924b58d8ab8341583a5d8e127efaa15b",
+      "contentLength": 7786,
       "verifiedBy": "exact local Git blob hash"
     }
   ],
@@ -25665,7 +25665,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "prototype/data-driven/biome-preview.html",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25693,10 +25693,19 @@
           "note": "Render master-colored saved 2D terrain cells in both 2D and 3D candidate preview, report omitted GLBs"
         }
       ],
-      "blobSha": "51b7a943e6bb373a9e72ab136e62c2c0afe44e02",
+      "blobSha": "45671074924b58d8ab8341583a5d8e127efaa15b",
       "contentMetadata": {
-        "contentLength": 6439
-      }
+        "contentLength": 7786
+      },
+      "history": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "51b7a943e6bb373a9e72ab136e62c2c0afe44e02",
+          "blobSha": "45671074924b58d8ab8341583a5d8e127efaa15b",
+          "note": "Saved 2D master-driven land-only boundary blending; no formal placement"
+        }
+      ]
     }
   ]
 }
