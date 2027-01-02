@@ -315,12 +315,12 @@
     },
     {
       "path": "src/viewer/render-scene-three.mjs",
-      "blobSha": "e92871fcd9b83e08a29988370375b59c08a1c1c0",
+      "blobSha": "a455dfe13e729e9b10db5c1058e860b4650981c5",
       "exists": true,
       "kind": "code",
       "references": [],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 3555
+      "contentLength": 3620
     },
     {
       "path": "tests/render-scene-three.test.mjs",
@@ -360,7 +360,7 @@
     },
     {
       "path": "src/viewer/browser-stage-viewer.mjs",
-      "blobSha": "fef20cee360252fe6f40e0c2bd7730e846b5f8d2",
+      "blobSha": "2f800e1d36b7dcd8e4ef90409d4d93d01be015a9",
       "exists": true,
       "kind": "code",
       "references": [
@@ -368,8 +368,8 @@
         "src/core/scene-render-plan.mjs",
         "src/viewer/render-scene-three.mjs"
       ],
-      "verifiedBy": "GitHub fetch_file",
-      "contentLength": 1105
+      "verifiedBy": "exact local Git blob hash",
+      "contentLength": 1163
     },
     {
       "path": "tests/browser-stage-viewer.test.mjs",
@@ -384,14 +384,14 @@
     },
     {
       "path": "src/viewer/browser-stage-viewer-page.mjs",
-      "blobSha": "8b2beee89a31a3ea81ea646ff9062cc27009a3a1",
+      "blobSha": "bcf6b760d5291b2378a96ca54df3a797ed5c8254",
       "exists": true,
       "kind": "code",
       "references": [
         "src/viewer/browser-stage-viewer.mjs"
       ],
-      "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2040
+      "verifiedBy": "exact local Git blob hash",
+      "contentLength": 2120
     },
     {
       "path": "tests/browser-stage-viewer-page.test.mjs",
@@ -5482,8 +5482,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/render-scene-three.mjs",
       "exists": true,
-      "blobSha": "e92871fcd9b83e08a29988370375b59c08a1c1c0",
-      "version": 4,
+      "blobSha": "a455dfe13e729e9b10db5c1058e860b4650981c5",
+      "version": 5,
       "dependencies": [],
       "dependents": [
         {
@@ -5507,7 +5507,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3555
+        "contentLength": 3620
       },
       "changeHistory": [
         {
@@ -5530,6 +5530,13 @@
           "previousBlobSha": "5c748069531e52b02da5225e3dc211d6cbca9ae9",
           "blobSha": "e92871fcd9b83e08a29988370375b59c08a1c1c0",
           "note": "Cross-revision registered GLB cache with failure eviction and safe skinned clone enforcement"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "e92871fcd9b83e08a29988370375b59c08a1c1c0",
+          "blobSha": "a455dfe13e729e9b10db5c1058e860b4650981c5",
+          "note": "Wire browser registered GLB cache and skeleton adapter; support independent plain fixture scene cloning"
         }
       ],
       "ciEvidence": {
@@ -5734,8 +5741,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/browser-stage-viewer.mjs",
       "exists": true,
-      "blobSha": "fef20cee360252fe6f40e0c2bd7730e846b5f8d2",
-      "version": 1,
+      "blobSha": "2f800e1d36b7dcd8e4ef90409d4d93d01be015a9",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-003",
@@ -5770,9 +5777,17 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1105
+        "contentLength": 1163
       },
-      "changeHistory": [],
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "fef20cee360252fe6f40e0c2bd7730e846b5f8d2",
+          "blobSha": "2f800e1d36b7dcd8e4ef90409d4d93d01be015a9",
+          "note": "Wire browser registered GLB cache and skeleton adapter; support independent plain fixture scene cloning"
+        }
+      ],
       "ciEvidence": {
         "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
         "runId": 53034704524,
@@ -5825,8 +5840,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/browser-stage-viewer-page.mjs",
       "exists": true,
-      "blobSha": "8b2beee89a31a3ea81ea646ff9062cc27009a3a1",
-      "version": 1,
+      "blobSha": "bcf6b760d5291b2378a96ca54df3a797ed5c8254",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-032",
@@ -5851,9 +5866,17 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2040
+        "contentLength": 2120
       },
-      "changeHistory": [],
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "8b2beee89a31a3ea81ea646ff9062cc27009a3a1",
+          "blobSha": "bcf6b760d5291b2378a96ca54df3a797ed5c8254",
+          "note": "Wire browser registered GLB cache and skeleton adapter; support independent plain fixture scene cloning"
+        }
+      ],
       "ciEvidence": {
         "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
         "runId": 53034704524,
