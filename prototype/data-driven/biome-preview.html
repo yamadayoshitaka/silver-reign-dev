@@ -54,7 +54,7 @@ else{
   const resize=()=>{const w=target.clientWidth,h=target.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}};
   new ResizeObserver(resize).observe(target);resize();
   const animate=()=>{if(!target.isConnected){preview.dispose();groundGeometry.dispose();for(const m of groundMaterialCache.values())m.dispose();renderer.dispose();return}requestAnimationFrame(animate);controls.update();preview.update(camera);renderer.render(scene,camera)};animate();
-  status.textContent='保存リビジョン '+savedMap.revision+' / 海セル '+ocean.length+' / 地形 '+[...surfaceGroups.values()].reduce((n,a)=>n+a.length,0)+' / 植生候補 '+preview.candidateCount+' / GLB描画候補 '+preview.renderedCandidateCount+' / 未描画マスタ '+(preview.omittedRegisteredIds.join(', ')||'なし');
+  status.textContent='保存リビジョン '+savedMap.revision+' / 海セル '+ocean.length+' / 地形 '+[...surfaceGroups.values()].reduce((n,a)=>n+a.length,0)+' / 植生候補 '+preview.candidateCount+' / 斜面未測定候補 '+preview.slopeReviewCandidateCount+' / GLB描画候補 '+preview.renderedCandidateCount+' / 未描画マスタ '+(preview.omittedRegisteredIds.join(', ')||'なし');
  }catch(error){status.textContent='プレビュー失敗: '+error.message;console.error(error)}
 }
 </script></body></html>
