@@ -16,7 +16,24 @@ export function deriveRegisteredOcean2D(savedMap, oceanMaster) {
  }
  return result;
 }
-export function paintRegisteredOcean2D(ctx,tiles,{tilePixels,offsetX=0,offsetY=0}){
- if(!Number.isFinite(tilePixels)||tilePixels<=0)throw Error('Invalid 2D tile scale');
- for(const tile of tiles){ctx.fillStyle=tile.color;ctx.fillRect(offsetX+tile.x*tilePixels,offsetY+tile.z*tilePixels,tilePixels,tilePixels)}
+// Coastline feathering is derived from neighboring saved cells, never invented 3D water.
+export function paintRegisteredOcean2D(ctx,tiles,{tilePixels,offsetX=0,offsetY=0,shoreBlendFraction=.18,shoreColor='#b6d9ca'}){
+ if(!Number.isFinite(tilePixels)||tilePixels<=0||!Number.isFinite(shoreBlendFraction)||shoreBlendFraction<0||shoreBlendFraction>.45||!/^#[0-9a-fA-F]{6}$/.test(shoreColor))throw Error('Invalid 2D ocean paint settings');
+ const occupied=new Set(tiles.map(t=>t.x+','+t.z));
+ for(const tile of tiles){
+  const x=offsetX+tile.x*tilePixels,y=offsetY+tile.z*tilePixels,edge=tilePixels*shoreBlendFraction;
+  ctx.fillStyle=tile.color;ctx.fillRect(x,y,tilePixels,tilePixels);
+  if(!edge||typeof ctx.createLinearGradient!=='function')continue;
+  const neighbors=[[-1,0,x,x+edge,y,y],[1,0,x+tilePixels,x+tilePixels-edge,y,y],[0,-1,x,x,y,y+edge],[0,1,x,x,y+tilePixels,y+tilePixels-edge]];
+  for(const [dx,dz,x0,x1,y0,y1] of neighbors){
+   if(occupied.has((tile.x+dx)+','+(tile.z+dz)))continue;
+   const gradient=ctx.createLinearGradient(x0,y0,x1,y1);
+   gradient.addColorStop(0,shoreColor);gradient.addColorStop(1,tile.color);
+   ctx.fillStyle=gradient;
+   if(dx<0)ctx.fillRect(x,y,edge,tilePixels);
+   else if(dx>0)ctx.fillRect(x+tilePixels-edge,y,edge,tilePixels);
+   else if(dz<0)ctx.fillRect(x,y,tilePixels,edge);
+   else ctx.fillRect(x,y+tilePixels-edge,tilePixels,edge);
+  }
+ }
 }

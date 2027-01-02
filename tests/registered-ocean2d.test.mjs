@@ -9,3 +9,5 @@ test('saved 2D ocean cells map to shallow/deep palette without 3D writes',()=>{
  paintRegisteredOcean2D(ctx,cells,{tilePixels:16});assert.equal(calls.length,2);assert.deepEqual(calls[0],['#55b7c5',16,32,16,16]);
 });
 test('unsaved ocean data is rejected',()=>assert.throws(()=>deriveRegisteredOcean2D({cells:[]},master),/revision/));
+
+test('coastline feathering only paints exposed saved-ocean edges',()=>{const gradients=[],fills=[],ctx={set fillStyle(v){this.color=v},fillRect(...args){fills.push(args)},createLinearGradient(...args){const g={addColorStop(){}};gradients.push(args);return g}};paintRegisteredOcean2D(ctx,[{x:0,z:0,color:'#237b9b'},{x:1,z:0,color:'#237b9b'}],{tilePixels:20});assert.equal(gradients.length,6);assert.equal(fills.length,8)});
