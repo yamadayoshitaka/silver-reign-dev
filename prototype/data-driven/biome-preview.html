@@ -25,11 +25,12 @@ else{
   }
   if(!Number.isSafeInteger(savedMap.revision)||savedMap.revision<1)throw Error('保存済み2Dリビジョンが必要です');
   const canvas=document.getElementById('map'),ctx=canvas.getContext('2d');if(!ctx)throw Error('2D canvasが利用できません');
-  const cells=savedMap.cells??[];const bounds=cells.reduce((b,c)=>({minX:Math.min(b.minX,c.x),minZ:Math.min(b.minZ,c.z),maxX:Math.max(b.maxX,c.x),maxZ:Math.max(b.maxZ,c.z)}),{minX:0,minZ:0,maxX:0,maxZ:0});
+  const cells=savedMap.cells??[];if(!Array.isArray(cells)||!cells.length)throw Error('保存済み2D区画がありません');
+  const bounds=cells.reduce((b,c)=>({minX:Math.min(b.minX,c.x),minZ:Math.min(b.minZ,c.z),maxX:Math.max(b.maxX,c.x),maxZ:Math.max(b.maxZ,c.z)}),{minX:Infinity,minZ:Infinity,maxX:-Infinity,maxZ:-Infinity});
   const ocean=deriveRegisteredOcean2D(savedMap,registry.ocean2D);
   const surfacePalette=registry.previewSurfacePalette??{};
   for(const [id,color] of Object.entries(surfacePalette)){if(!/^#[0-9a-fA-F]{6}$/.test(color))throw Error('不正な地形パレット: '+id)}
-  const tile=16;canvas.width=Math.min(4096,(bounds.maxX-bounds.minX+1)*tile);canvas.height=Math.min(4096,(bounds.maxZ-bounds.minZ+1)*tile);
+  const tile=Math.min(16,4096/(bounds.maxX-bounds.minX+1),4096/(bounds.maxZ-bounds.minZ+1));canvas.width=Math.max(1,Math.ceil((bounds.maxX-bounds.minX+1)*tile));canvas.height=Math.max(1,Math.ceil((bounds.maxZ-bounds.minZ+1)*tile));
   const cellIndex=new Map();for(const cell of cells){if(!Number.isSafeInteger(cell.x)||!Number.isSafeInteger(cell.z))throw Error('不正な2D区画座標');const key=cell.x+','+cell.z;if(cellIndex.has(key))throw Error('重複した保存2D区画: '+key);cellIndex.set(key,cell)}
   for(const cell of cells){const color=surfacePalette[cell.surfaceMasterId];if(color){ctx.fillStyle=color;ctx.fillRect((cell.x-bounds.minX)*tile,(cell.z-bounds.minZ)*tile,tile,tile)}}
   // Saved 2D cells remain authoritative. Blend only registered adjacent land surfaces,
