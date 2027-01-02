@@ -29,7 +29,9 @@ jobs:
           assert len(data['assets'])==16
           for row in data['assets']:
               p=pathlib.Path(row['path'])
-              assert p.is_file() and p.stat().st_size>100 and p.read_bytes()[:4]==b'glTF'
+              assert p.is_file() and p.stat().st_size==row['bytes'] and p.read_bytes()[:4]==b'glTF'
+              assert row['triangleCount']<= (400 if 'LOD0' in row['masterId'] else 200)
+              assert row['imageCount']>0
           print('Verified 16 GLB candidates')
           PY
       - uses: actions/upload-artifact@v4
