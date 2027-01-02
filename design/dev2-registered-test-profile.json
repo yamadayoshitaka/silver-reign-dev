@@ -102,5 +102,11 @@
     "characterMaster": "data/migration/dev2-character-audio/source/character-master.json",
     "characterRegistry": "design/character-management-registry.json",
     "characterProfile": "design/p245-dev-viewer-character.json"
+  },
+  "terrainMaterialScale": {
+    "id": "MAT-TERRAIN-UV-TEST-V1",
+    "status": "test-only",
+    "repeatMeters": 2,
+    "sourceRepeatMeters": 16
   }
 }
