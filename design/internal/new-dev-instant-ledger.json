@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 72,
+  "completedChildren": 73,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -3854,8 +3854,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "3c3f868cb504113827b078f7eb5e3cf146566a61",
+          "changedFiles": [
+            "scripts/build-dev2-collider-cache.mjs",
+            "design/dev2-world-runtime-profile.json",
+            "tests/registered-rock-glb.test.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53235619159,
+          "ciCommit": "3c3f868cb504113827b078f7eb5e3cf146566a61",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/dev2-world-runtime-profile.json",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "810 registered rock instances compared against actual GLB accessor bounds; maximum envelope error 0.014470832515485199m < 0.02m. Exact registered GLB hash and meshVolumeM3/obbVolumeM3 recorded in profile; missing/unregistered GLB rejected. Full integrated CI ran collider cache script and passed."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
