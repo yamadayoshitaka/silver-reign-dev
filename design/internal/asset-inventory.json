@@ -9840,8 +9840,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/terrain-layer1.mjs",
       "exists": true,
-      "blobSha": "62ed2c87b97e052c3c4556a2e117c6bd3b627ebe",
-      "version": 1,
+      "blobSha": "37bef7dd18b5e26a3c7cb29c9429f5f5fe3e8e84",
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -9911,13 +9911,19 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3041
+        "contentLength": 4810
       },
       "changeHistory": [
         {
           "event": "registered-existing-or-new-file",
           "date": "2027-01-01",
           "blobSha": "62ed2c87b97e052c3c4556a2e117c6bd3b627ebe"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "62ed2c87b97e052c3c4556a2e117c6bd3b627ebe",
+          "blobSha": "37bef7dd18b5e26a3c7cb29c9429f5f5fe3e8e84"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -10157,8 +10163,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/walk3d-preview.mjs",
       "exists": true,
-      "blobSha": "ebb19cd392ab2ce04713a7fd42b9317de3dcb6be",
-      "version": 3,
+      "blobSha": "91276566d918ec94dbfb517a930ada0fa91a7c90",
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-113",
@@ -10219,7 +10225,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 5648
+        "contentLength": 5667
       },
       "changeHistory": [
         {
@@ -10250,6 +10256,12 @@
             "result": "success",
             "scope": "core inventory and suite validation"
           }
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "ebb19cd392ab2ce04713a7fd42b9317de3dcb6be",
+          "blobSha": "91276566d918ec94dbfb517a930ada0fa91a7c90"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -10614,8 +10626,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/terrain-layer1.test.mjs",
       "exists": true,
-      "blobSha": "7643244bac8d9261063f181a0c179bd80650066a",
-      "version": 1,
+      "blobSha": "c1524bbb945db351e84e8712dca0146831c9ec47",
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -10636,13 +10648,19 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1268
+        "contentLength": 1881
       },
       "changeHistory": [
         {
           "event": "registered-existing-or-new-file",
           "date": "2027-01-01",
           "blobSha": "7643244bac8d9261063f181a0c179bd80650066a"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "7643244bac8d9261063f181a0c179bd80650066a",
+          "blobSha": "c1524bbb945db351e84e8712dca0146831c9ec47"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
