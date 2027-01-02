@@ -5,12 +5,14 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
  const candidates=deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCell});
  const assets=new Map(registry.modelAssets.map(a=>[a.id,a]));
  const batches=new Map();
+ const omittedRegisteredIds=new Set();
  for(const row of candidates){
-  if(!assets.has(row.masterId))continue; // Legacy assets use the existing registered runtime, not this adapter.
+  if(!assets.has(row.masterId)){omittedRegisteredIds.add(row.masterId);continue} // Never pretend legacy candidates were rendered.
   if(!batches.has(row.masterId))batches.set(row.masterId,[]);
   batches.get(row.masterId).push(row);
  }
  const resources=[],audit=[];
+ const registeredCandidateCount=[...batches.values()].reduce((n,rows)=>n+rows.length,0);
  const ownedGeometries=new Set(),ownedMaterials=new Set();
  const spatialBatches=[];
  const renderPolicy=registry.previewRenderPolicy??{};
@@ -26,6 +28,15 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
    const response=await fetch(assetBaseUrl(asset.path));if(!response.ok)throw Error('Missing preview GLB: '+id);
    const bytes=await response.arrayBuffer();
    if(bytes.byteLength!==asset.bytes)throw Error('Preview GLB byte count mismatch: '+id);
+   if(asset.gitBlobSha){
+    if(!/^[a-f0-9]{40}$/.test(asset.gitBlobSha))throw Error('Invalid registered Git blob SHA: '+id);
+    if(!globalThis.crypto?.subtle)throw Error('GLB integrity crypto unavailable');
+    const prefix=new TextEncoder().encode('blob '+bytes.byteLength+'\\0'.replace('\\0','\u0000'));
+    const raw=new Uint8Array(prefix.byteLength+bytes.byteLength);raw.set(prefix);raw.set(new Uint8Array(bytes),prefix.byteLength);
+    const digest=new Uint8Array(await crypto.subtle.digest('SHA-1',raw));
+    const actual=Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('');
+    if(actual!==asset.gitBlobSha)throw Error('Preview GLB Git blob SHA mismatch: '+id);
+   }
    const gltf=await new Promise((resolve,reject)=>new GLTFLoader().parse(bytes,'',resolve,reject));
    gltf.scene.updateMatrixWorld(true);
    const meshes=[];gltf.scene.traverse(node=>{if(node.isMesh){const geometry=node.geometry.clone();geometry.applyMatrix4(node.matrixWorld);meshes.push({geometry,material:node.material})}});
@@ -58,5 +69,5 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
    }
   }
  }catch(error){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();throw error}
- return {audit,candidateCount:candidates.length,update(camera){if(!camera?.position)throw Error('Preview camera required');let visible=0;for(const batch of spatialBatches){const distance=batch.center.distanceTo(camera.position);batch.mesh.visible=distance-batch.radius<=lodFar;if(batch.mesh.visible)visible++}return {visibleBatches:visible,totalBatches:spatialBatches.length,farCulledBatches:spatialBatches.length-visible}},dispose(){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose()}};
+ return {audit,candidateCount:candidates.length,renderedCandidateCount:registeredCandidateCount,omittedRegisteredIds:[...omittedRegisteredIds],update(camera){if(!camera?.position)throw Error('Preview camera required');let visible=0;for(const batch of spatialBatches){const distance=batch.center.distanceTo(camera.position);batch.mesh.visible=distance-batch.radius<=lodFar;if(batch.mesh.visible)visible++}return {visibleBatches:visible,totalBatches:spatialBatches.length,farCulledBatches:spatialBatches.length-visible}},dispose(){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose()}};
 }
