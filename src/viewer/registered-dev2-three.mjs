@@ -104,6 +104,8 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
    for(let j=0;j<sub;j++)for(let i=0;i<sub;i++){const a=offset+j*(sub+1)+i,b=a+1,c=a+sub+1,d=c+1;ind.push(a,c,b,b,c,d)}
   }
   const roadBatches=new Map(),worldProfile=gameplay?.worldProfile??await fetch(url("design/dev2-world-runtime-profile.json")).then(r=>{if(!r.ok)throw Error("world runtime profile missing");return r.json()});
+  const roadGeometry=policy.roadGeometry;
+  if(!roadGeometry?.id||!['segmentLengthMeters','shoulderWidthFactor','minShoulderMeters','maxShoulderMeters','edgeOffsetFactor','maxEdgeOffsetMeters','uvRepeatMeters'].every(k=>Number.isFinite(roadGeometry[k])&&roadGeometry[k]>0)||roadGeometry.maxShoulderMeters<roadGeometry.minShoulderMeters)throw Error('Registered road geometry master invalid');
   for(const r of plan.roads){
    if(!roadBatches.has(r.material.id))roadBatches.set(r.material.id,{mat:r.material,positions:[],uvs:[],indices:[]});
    const b=roadBatches.get(r.material.id);
@@ -111,17 +113,17 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
     const a=r.centerline[i-1],q=r.centerline[i],dx=q.x-a.x,dz=q.z-a.z,len=Math.hypot(dx,dz);if(!len)continue;
     // Cross-section uses shared saved centerline, with tapered shoulders following actual L1.
     // Five vertices per slice: shoulders blend into the base without changing saved geography.
-    const nx=-dz/len,nz=dx/len,steps=Math.max(1,Math.ceil(len/4)),off=b.positions.length/3;
-    const shoulder=Math.min(2,Math.max(.35,r.width*.16));
+    const nx=-dz/len,nz=dx/len,steps=Math.max(1,Math.ceil(len/roadGeometry.segmentLengthMeters)),off=b.positions.length/3;
+    const shoulder=Math.min(roadGeometry.maxShoulderMeters,Math.max(roadGeometry.minShoulderMeters,r.width*roadGeometry.shoulderWidthFactor));
     const cross=[-r.width/2-shoulder,-r.width/2,0,r.width/2,r.width/2+shoulder];
     for(let j=0;j<=steps;j++){
      const t=j/steps,cx=a.x+dx*t,cz=a.z+dz*t;
      for(let k=0;k<cross.length;k++){
       const x=cx+nx*cross[k],z=cz+nz*cross[k],ground=h(x,z);
       const inner=k>0&&k<cross.length-1;
-      const lift=inner?policy.roadVerticalOffsetMeters:Math.min(.015,policy.roadVerticalOffsetMeters*.2);
+      const lift=inner?policy.roadVerticalOffsetMeters:Math.min(roadGeometry.maxEdgeOffsetMeters,policy.roadVerticalOffsetMeters*roadGeometry.edgeOffsetFactor);
       b.positions.push(x,(ground??seaLevel)+lift,z);
-      b.uvs.push(len*t/4,(cross[k]+r.width/2+shoulder)/4);
+      b.uvs.push(len*t/roadGeometry.uvRepeatMeters,(cross[k]+r.width/2+shoulder)/roadGeometry.uvRepeatMeters);
      }
     }
     for(let j=0;j<steps;j++)for(let k=0;k<cross.length-1;k++){
