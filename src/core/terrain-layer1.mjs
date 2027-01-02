@@ -8,7 +8,12 @@ export function buildTerrainLayer1({baseMaster, heightfield, revision, policy = 
   if (!(cellSizeMeters > 0) || !Number.isFinite(cellSizeMeters) || !Number.isFinite(originX) || !Number.isFinite(originZ)) throw new Error("Invalid terrain scale");
   // Optional visual-quality replacement: refine the saved surface without moving its source vertices.
   // The collider uses the identical refined heightfield, so physics and mesh cannot diverge.
-  const subdivisions = policy.refineTerrain === true ? 2 : 1;
+  const refinement = policy.terrainRefinement ?? {};
+  const subdivisions = policy.refineTerrain === true ? (refinement.subdivisions ?? 2) : 1;
+  const amplitudeLimit = refinement.amplitudeMeters ?? 0.18;
+  const amplitudeRatio = refinement.amplitudeCellRatio ?? 0.025;
+  const frequencies = refinement.noiseFrequencies ?? [0.37,0.19,0.29,0.13];
+  if (!Number.isSafeInteger(subdivisions) || subdivisions < 1 || subdivisions > 4 || !Number.isFinite(amplitudeLimit) || amplitudeLimit < 0 || amplitudeLimit > 1 || !Number.isFinite(amplitudeRatio) || amplitudeRatio < 0 || amplitudeRatio > 0.1 || !Array.isArray(frequencies) || frequencies.length !== 4 || !frequencies.every(v => Number.isFinite(v) && v >= 0 && v <= 2)) throw new Error('Invalid registered terrain refinement policy');
   if (subdivisions > 1) {
     const newWidth = (width - 1) * subdivisions + 1;
     const newDepth = (depth - 1) * subdivisions + 1;
@@ -24,9 +29,9 @@ export function buildTerrainLayer1({baseMaster, heightfield, revision, policy = 
       // Zero displacement on original samples and along outer edges: preserved boundaries.
       const interior = Math.sin(Math.PI*tx)*Math.sin(Math.PI*tz);
       const edge = x===0||z===0||x===newWidth-1||z===newDepth-1 ? 0 : 1;
-      const noise = Math.sin((originX + fx*cellSizeMeters)*0.37 + (originZ+fz*cellSizeMeters)*0.19)
-        * Math.cos((originZ+fz*cellSizeMeters)*0.29 - (originX+fx*cellSizeMeters)*0.13);
-      const amplitude = Math.min(0.18, cellSizeMeters*0.025);
+      const noise = Math.sin((originX + fx*cellSizeMeters)*frequencies[0] + (originZ+fz*cellSizeMeters)*frequencies[1])
+        * Math.cos((originZ+fz*cellSizeMeters)*frequencies[2] - (originX+fx*cellSizeMeters)*frequencies[3]);
+      const amplitude = Math.min(amplitudeLimit, cellSizeMeters*amplitudeRatio);
       refined.push(base + edge*interior*noise*amplitude);
     }
     return buildTerrainLayer1({baseMaster,revision,
