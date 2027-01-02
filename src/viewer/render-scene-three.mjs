@@ -1,3 +1,4 @@
+import {createRegisteredWaterMaterial} from "./registered-water-material.mjs";
 // DD-08/09: Three.js adapter; import a Three namespace and GLTFLoader constructor from the host.
 // No object-specific branching; caller must supply the saved-stage-derived render plan.
 function cloneFixtureNode(node,seen=new WeakMap()){
@@ -61,6 +62,22 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
      });
      ownedMaterials.push(material);
      model.traverse?.(node=>{if(node.isMesh)node.material=material});
+    }
+    // Water optics are applied only to explicitly registered water meshes whose
+    // saved bathymetry attribute is present. No implicit water substitution.
+    if(object.waterOpticsMaster){
+     const waterMaster=object.waterOpticsMaster;
+     if(waterMaster.sourceRevision!==plan.sourceRevision)throw Error("Water optics revision mismatch");
+     let waterMeshes=0;
+     model.traverse?.(node=>{
+      if(!node.isMesh)return;
+      const depth=node.geometry?.getAttribute?.("registeredWaterDepth");
+      if(!depth||depth.count!==node.geometry?.getAttribute?.("position")?.count)throw Error("Registered water bathymetry missing");
+      const waterMaterial=createRegisteredWaterMaterial(THREE,waterMaster);
+      ownedMaterials.push(waterMaterial);node.material=waterMaterial;
+      node.renderOrder=waterMaster.renderOrder??1;waterMeshes++;
+     });
+     if(!waterMeshes)throw Error("Registered water mesh missing");
     }
     root.add(model);
    }
