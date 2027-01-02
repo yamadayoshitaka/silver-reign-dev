@@ -91,7 +91,8 @@
       "maxEdgeOffsetMeters": 0.015,
       "uvRepeatMeters": 4,
       "maxSegmentsPerCenterlineEdge": 4096
-    }
+    },
+    "detailDensityMultiplier": 3
   },
   "sourcePaths": {
     "masterAssets": "data/migration/dev2-erindor/runtime-asset-manifest.json",
