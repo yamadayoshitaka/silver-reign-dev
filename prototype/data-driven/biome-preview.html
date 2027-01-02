@@ -1,13 +1,18 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SILVER REIGN 地形植生・2D海面プレビュー</title>
-<style>body{margin:0;background:#10151c;color:#eef2f7;font:14px system-ui}header{padding:12px}main{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;height:calc(100dvh - 115px);box-sizing:border-box}section{min-width:0;position:relative;background:#18212c;border:1px solid #354252}canvas{display:block;width:100%;height:100%}#three{width:100%;height:100%}h2{position:absolute;top:5px;left:10px;font-size:13px;margin:0;pointer-events:none}#status{font-size:12px;color:#cbd5e1} @media(max-width:680px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}</style></head>
-<body><header><strong>保存済み2D 海面・植生プレビュー（開発専用）</strong><div id="status" role="status">保存リビジョンを確認中</div></header><main><section><h2>2D海面</h2><canvas id="map" aria-label="保存済み海面2D表示"></canvas></section><section><h2>3D植生候補（正式配置不可）</h2><div id="three"></div></section></main>
+<style>body{margin:0;background:#10151c;color:#eef2f7;font:14px system-ui}header{padding:12px}main{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;height:calc(100dvh - 115px);box-sizing:border-box}section{min-width:0;position:relative;background:#18212c;border:1px solid #354252}canvas{display:block;width:100%;height:100%}#three{width:100%;height:100%}h2{position:absolute;top:5px;left:10px;font-size:13px;margin:0;pointer-events:none}#status{font-size:12px;color:#cbd5e1} @media(max-width:680px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}body[data-view=map] main,body[data-view=three] main{display:block;height:calc(100dvh - 105px)}body[data-view=map] #three-section,body[data-view=three] #map-section{display:none}body[data-view=map] #map-section,body[data-view=three] #three-section{height:100%}}.view-controls{display:flex;gap:8px;margin-top:5px}.view-controls button{background:#24374c;border:1px solid #67839f;border-radius:6px;color:white;padding:6px 12px;cursor:pointer}.view-controls button[aria-pressed=true]{background:#456e91}@media(min-width:681px){.view-controls{display:none}}</style></head>
+<body><header><strong>保存済み2D 海面・植生プレビュー（開発専用）</strong><div id="status" role="status">保存リビジョンを確認中</div><nav class="view-controls" aria-label="保存済み地形の表示切替"><button id="show-map" type="button" aria-pressed="true">2D地形</button><button id="show-three" type="button" aria-pressed="false">3D表示</button></nav></header><main><section id="map-section"><h2>2D海面</h2><canvas id="map" aria-label="保存済み海面2D表示"></canvas></section><section id="three-section"><h2>3D植生候補（正式配置不可）</h2><div id="three"></div></section></main>
 <script type="module">
 import * as THREE from '../../vendor/three/build/three.module.js';
 import {GLTFLoader} from '../../vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import {deriveRegisteredOcean2D,paintRegisteredOcean2D} from '../../src/core/registered-ocean2d.mjs';
 import {mountRegisteredBiomePreview} from '../../src/viewer/registered-biome-preview-three.mjs';
 const status=document.getElementById('status'),params=new URLSearchParams(location.search),stageUrl=params.get('stage');
+// Mobile review follows the user's normal saved-2D to 3D sequence.
+// Switching views never writes to or regenerates the saved map.
+const mapButton=document.getElementById('show-map'),threeButton=document.getElementById('show-three');
+function showView(view){document.body.dataset.view=view;mapButton.setAttribute('aria-pressed',String(view==='map'));threeButton.setAttribute('aria-pressed',String(view==='three'));window.dispatchEvent(new Event('resize'))}
+mapButton.addEventListener('click',()=>showView('map'));threeButton.addEventListener('click',()=>showView('three'));showView('map');
 const registryUrl=params.get('registry')??'../../design/biome-nature-ocean-candidates.json';
 if(!stageUrl){status.textContent='保存済み2D JSONのURLを ?stage= に指定してください。未保存データや自動デモは使用しません。'}
 else{

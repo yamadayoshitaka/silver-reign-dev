@@ -4190,8 +4190,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "233bb4c8185cfb057bdc927829ea20e20e647079",
-      "contentLength": 12141,
+      "blobSha": "da4bebe1611dc54366726627c2546bde70fe7a90",
+      "contentLength": 13549,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -27235,9 +27235,9 @@
           "note": "Render master-colored saved 2D terrain cells in both 2D and 3D candidate preview, report omitted GLBs"
         }
       ],
-      "blobSha": "233bb4c8185cfb057bdc927829ea20e20e647079",
+      "blobSha": "da4bebe1611dc54366726627c2546bde70fe7a90",
       "contentMetadata": {
-        "contentLength": 12141
+        "contentLength": 13549
       },
       "history": [
         {
