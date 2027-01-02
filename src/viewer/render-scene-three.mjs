@@ -24,7 +24,15 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
  const cleanup=()=>{for(const root of created)scene.remove(root);for(const material of ownedMaterials)material.dispose?.()};
  const load=(url)=>new Promise((resolve,reject)=>loader.load(url,resolve,undefined,reject));
  try{
-  for(const object of plan.objects??[]){
+  const placements=[
+   ...(plan.terrain??[]).filter(t=>t.geometry?.length).map(t=>({
+    instanceId:JSON.stringify(["terrain",t.masterId,t.x,t.z]),
+    transform:{x:t.x,z:t.z,rotation:0,elevation:0},
+    geometry:t.geometry,materials:t.materials
+   })),
+   ...(plan.objects??[])
+  ];
+  for(const object of placements){
    const root=new THREE.Group();
    created.push(root);
    root.name=object.instanceId;

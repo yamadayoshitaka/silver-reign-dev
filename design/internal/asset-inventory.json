@@ -295,12 +295,12 @@
     },
     {
       "path": "src/core/scene-render-plan.mjs",
-      "blobSha": "649676112312c3e330f68c9facc0b403dda30dd8",
+      "blobSha": "ccc66e329984f37370f001542dc884dd80263fdc",
       "exists": true,
       "kind": "code",
       "references": [],
-      "verifiedBy": "GitHub fetch_file",
-      "contentLength": 2232
+      "verifiedBy": "exact local Git blob hash",
+      "contentLength": 2868
     },
     {
       "path": "tests/scene-render-plan.test.mjs",
@@ -315,12 +315,12 @@
     },
     {
       "path": "src/viewer/render-scene-three.mjs",
-      "blobSha": "5a74d8b00da55f96f9e5486402a37af8d66d5c82",
+      "blobSha": "5b7bb648caba8c04b402cd68641f32f9e1683668",
       "exists": true,
       "kind": "code",
       "references": [],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 4123
+      "contentLength": 4402
     },
     {
       "path": "tests/render-scene-three.test.mjs",
@@ -5400,8 +5400,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/scene-render-plan.mjs",
       "exists": true,
-      "blobSha": "649676112312c3e330f68c9facc0b403dda30dd8",
-      "version": 1,
+      "blobSha": "ccc66e329984f37370f001542dc884dd80263fdc",
+      "version": 2,
       "dependencies": [],
       "dependents": [
         {
@@ -5426,9 +5426,17 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2232
+        "contentLength": 2868
       },
-      "changeHistory": [],
+      "changeHistory": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "649676112312c3e330f68c9facc0b403dda30dd8",
+          "blobSha": "ccc66e329984f37370f001542dc884dd80263fdc",
+          "note": "Render saved 2D terrain cells using registered geometry and material masters without hardcoded assets"
+        }
+      ],
       "ciEvidence": {
         "commitSha": "18233a51f51508b3ed07e773249a2fdc966853d7",
         "runId": 53034704524,
@@ -5482,8 +5490,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/render-scene-three.mjs",
       "exists": true,
-      "blobSha": "5a74d8b00da55f96f9e5486402a37af8d66d5c82",
-      "version": 6,
+      "blobSha": "5b7bb648caba8c04b402cd68641f32f9e1683668",
+      "version": 7,
       "dependencies": [],
       "dependents": [
         {
@@ -5507,7 +5515,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4123
+        "contentLength": 4402
       },
       "changeHistory": [
         {
@@ -5544,6 +5552,13 @@
           "previousBlobSha": "a455dfe13e729e9b10db5c1058e860b4650981c5",
           "blobSha": "5a74d8b00da55f96f9e5486402a37af8d66d5c82",
           "note": "Preserve methods and prototypes for plain GLTF fixture clones while keeping instance independence"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "5a74d8b00da55f96f9e5486402a37af8d66d5c82",
+          "blobSha": "5b7bb648caba8c04b402cd68641f32f9e1683668",
+          "note": "Render saved 2D terrain cells using registered geometry and material masters without hardcoded assets"
         }
       ],
       "ciEvidence": {

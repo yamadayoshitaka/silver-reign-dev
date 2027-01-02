@@ -25,6 +25,15 @@ export function buildSceneRenderPlan(scene,registry){
   if(!geometry.length||geometry.some(g=>typeof g.assetPath!=="string"||!g.assetPath.endsWith(".glb")))fail("MISSING_GLB",object.id);
   return {instanceId:p.instanceId,masterId:object.id,transform:structuredClone(p.transform),geometry:geometry.map(g=>({id:g.id,assetPath:g.assetPath})),materials:materials.map(m=>({id:m.id,pbr:m.pbr??{}}))};
  });
- const terrain=(scene.terrain??[]).map(t=>({x:t.x,z:t.z,masterId:resolveMaster(t.masterId,"terrain").id}));
+ const terrain=(scene.terrain??[]).map(t=>{
+  const master=resolveMaster(t.masterId,"terrain");
+  if(!Number.isFinite(t.x)||!Number.isFinite(t.z))fail("INVALID_TERRAIN","saved terrain coordinates required");
+  const refs=(master.references??[]).map(r=>records.get(typeof r==="string"?r:r.targetId));
+  if(refs.some(x=>!x))fail("BROKEN_REFERENCE",master.id);
+  const geometry=refs.filter(x=>x.kind==="geometry");
+  if(geometry.some(g=>typeof g.assetPath!=="string"||!g.assetPath.endsWith(".glb")))fail("MISSING_GLB",master.id);
+  const materials=refs.filter(x=>x.kind==="material");
+  return {x:t.x,z:t.z,masterId:master.id,geometry:geometry.map(g=>({id:g.id,assetPath:g.assetPath})),materials:materials.map(m=>({id:m.id,pbr:m.pbr??{}}))};
+ });
  return {stageId:scene.stageId,sourceRevision:scene.sourceRevision,terrain,objects};
 }
