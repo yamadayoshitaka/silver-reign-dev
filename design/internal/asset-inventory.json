@@ -3746,8 +3746,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "afd7d83b4fc23758494fb7da544fc373644fff32",
-      "contentLength": 2834,
+      "blobSha": "80d9183156ae599a37d6fd008cc0a4d40a1a9ebf",
+      "contentLength": 2995,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -22535,7 +22535,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-nature-flow-browser.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -22554,11 +22554,17 @@
           "previousBlobSha": "91df270f7169a366fc9807acdd961c7f290df01c",
           "blobSha": "afd7d83b4fc23758494fb7da544fc373644fff32",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "afd7d83b4fc23758494fb7da544fc373644fff32",
+          "blobSha": "80d9183156ae599a37d6fd008cc0a4d40a1a9ebf"
         }
       ],
-      "blobSha": "afd7d83b4fc23758494fb7da544fc373644fff32",
+      "blobSha": "80d9183156ae599a37d6fd008cc0a4d40a1a9ebf",
       "contentMetadata": {
-        "contentLength": 2834
+        "contentLength": 2995
       }
     },
     {
