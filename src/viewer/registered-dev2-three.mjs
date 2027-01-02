@@ -109,9 +109,25 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
    const b=roadBatches.get(r.material.id);
    for(let i=1;i<r.centerline.length;i++){
     const a=r.centerline[i-1],q=r.centerline[i],dx=q.x-a.x,dz=q.z-a.z,len=Math.hypot(dx,dz);if(!len)continue;
-    const nx=-dz/len*r.width/2,nz=dx/len*r.width/2,steps=Math.ceil(len/8),off=b.positions.length/3;
-    for(let j=0;j<=steps;j++)for(const side of [-1,1]){const t=j/steps,x=a.x+dx*t+nx*side,z=a.z+dz*t+nz*side,y=h(x,z);b.positions.push(x,(y??seaLevel)+policy.roadVerticalOffsetMeters,z);b.uvs.push(len*t/4,(side+1)/2)}
-    for(let j=0;j<steps;j++){const n=off+j*2;b.indices.push(n,n+1,n+2,n+1,n+3,n+2)}
+    // Cross-section uses shared saved centerline, with tapered shoulders following actual L1.
+    // Five vertices per slice: shoulders blend into the base without changing saved geography.
+    const nx=-dz/len,nz=dx/len,steps=Math.max(1,Math.ceil(len/4)),off=b.positions.length/3;
+    const shoulder=Math.min(2,Math.max(.35,r.width*.16));
+    const cross=[-r.width/2-shoulder,-r.width/2,0,r.width/2,r.width/2+shoulder];
+    for(let j=0;j<=steps;j++){
+     const t=j/steps,cx=a.x+dx*t,cz=a.z+dz*t;
+     for(let k=0;k<cross.length;k++){
+      const x=cx+nx*cross[k],z=cz+nz*cross[k],ground=h(x,z);
+      const inner=k>0&&k<cross.length-1;
+      const lift=inner?policy.roadVerticalOffsetMeters:Math.min(.015,policy.roadVerticalOffsetMeters*.2);
+      b.positions.push(x,(ground??seaLevel)+lift,z);
+      b.uvs.push(len*t/4,(cross[k]+r.width/2+shoulder)/4);
+     }
+    }
+    for(let j=0;j<steps;j++)for(let k=0;k<cross.length-1;k++){
+     const n=off+j*cross.length+k;
+     b.indices.push(n,n+cross.length,n+1,n+1,n+cross.length,n+cross.length+1);
+    }
 
    }
   }
