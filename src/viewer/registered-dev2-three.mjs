@@ -84,8 +84,10 @@ function foliage(THREE,recipe){
   const len=grass?15+rnd()*22:6+rnd()*10,wide=grass?2+rnd()*2:3+rnd()*5;c.save();c.translate(x,y);c.rotate(a+rnd());c.fillStyle=palette[Math.floor(rnd()*palette.length)];c.beginPath();c.ellipse(0,0,len,wide,0,0,Math.PI*2);c.fill();c.restore()
  }
  if(flower)for(let i=0;i<42;i++){const x=45+rnd()*420,y=80+rnd()*270,r=5+rnd()*5;c.strokeStyle='#426b3a';c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x+(rnd()-.5)*25,490);c.stroke();for(let p=0;p<5;p++){const a=p*Math.PI*2/5;c.fillStyle=['#f8e8ef','#f2d47e','#e4b8e2'][i%3];c.beginPath();c.arc(x+Math.cos(a)*r,y+Math.sin(a)*r,r*.65,0,Math.PI*2);c.fill()}c.fillStyle='#dfb24d';c.beginPath();c.arc(x,y,r*.35,0,Math.PI*2);c.fill()}
- const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=2;
+ const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;tex.generateMipmaps=true;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;
  const mat=new THREE.MeshStandardMaterial({map:tex,alphaTest:.43,side:THREE.DoubleSide,roughness:.87,depthWrite:true});
+ // Alpha-tested foliage should fade with distance rather than flicker as cards shrink.
+ mat.alphaToCoverage=true;
  const crown=new THREE.PlaneGeometry(w,tree?h*.75:h);crown.translate(0,tree?h*.625:h/2,0);
  // Multiple intersecting vertical leaf sheets improve near-field volume without
  // introducing one draw call per plant. Quality is bounded for mobile budgets.
@@ -99,7 +101,8 @@ function foliage(THREE,recipe){
   const lobes=quality.canopyLobes??3,segments=quality.canopySegments??6,volume=quality.canopyVolumeFactor??.72;
   if(!Number.isSafeInteger(lobes)||lobes<0||lobes>5||!Number.isSafeInteger(segments)||segments<4||segments>10||!Number.isFinite(volume)||volume<.25||volume>1.2)throw Error('Invalid registered canopy volume quality');
   if(lobes){
-   const canopyMat=new THREE.MeshStandardMaterial({color:quality.canopyColor??'#52734c',roughness:.96,flatShading:true,side:THREE.FrontSide});
+   const canopyMat=new THREE.MeshStandardMaterial({map:tex,color:quality.canopyColor??'#a9c5a0',roughness:.94,flatShading:true,side:THREE.FrontSide,alphaTest:.22});
+   canopyMat.alphaToCoverage=true;
    for(let i=0;i<lobes;i++){
     const angle=i*2.399963229728653,spread=i===0?0:w*.19,scale=i===0?1:.67;
     const blob=new THREE.IcosahedronGeometry(1,Math.max(0,Math.floor((segments-4)/3)));
@@ -114,6 +117,7 @@ function foliage(THREE,recipe){
 function instanced(THREE,scene,geometry,material,rows,transform){
  if(!rows.length)return;
  const mesh=new THREE.InstancedMesh(geometry,material,rows.length),o=new THREE.Object3D();
+ mesh.userData.registeredDetailInstances=rows.length;
  rows.forEach((row,i)=>{transform(o,row);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);if(row.color)mesh.setColorAt(i,new THREE.Color(row.color))});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();scene.add(mesh);return mesh;
 }
 export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}){
@@ -129,7 +133,8 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
    const maps=await Promise.all(['baseColor','normal','roughness'].map(k=>texLoader.loadAsync(url(m.paths[k]))));
    for(const t of maps){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(4,v.renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true}
    maps[0].colorSpace=THREE.SRGBColorSpace;
-   const mat=new THREE.MeshStandardMaterial({map:maps[0],normalMap:maps[1],roughnessMap:maps[2],roughness:1});matCache.set(m.id,mat);return mat;
+   const mat=new THREE.MeshStandardMaterial({map:maps[0],normalMap:maps[1],roughnessMap:maps[2],roughness:1});
+   mat.userData.registeredPbrMasterId=m.id;matCache.set(m.id,mat);return mat;
   };
   const h=(x,z)=>sampleTerrainHeight(collider,x,z);
   const terrain=buildRegisteredTerrainBatches(plan);
