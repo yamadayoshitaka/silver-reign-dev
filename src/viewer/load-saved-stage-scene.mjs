@@ -18,8 +18,10 @@ export async function displaySavedStage({stageFile,masters,registry,THREE,GLTFLo
  */
 export function createSavedStageRenderHandler({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl=""}){
  let active=null,revision=null;
- return async ({payload})=>{
+ let pending=Promise.resolve();
+ const apply=async ({payload})=>{
   if(!payload||typeof payload.stageId!=="string"||!Number.isSafeInteger(payload.sourceRevision)||payload.sourceRevision<1)throw Error("Registered saved stage event requires revision");
+  if(revision!==null&&payload.sourceRevision<=revision)throw Error('Stale saved stage render event');
   const next=await displaySavedStage({stageFile,masters,registry,THREE,GLTFLoader,scene,assetBaseUrl});
   if(next.stageId!==payload.stageId||next.sourceRevision!==payload.sourceRevision){
    next.rendered.dispose();
@@ -30,6 +32,11 @@ export function createSavedStageRenderHandler({stageFile,masters,registry,THREE,
   revision=next.sourceRevision;
   previous?.rendered.dispose();
   return {stageId:next.stageId,sourceRevision:revision,plan:next.plan};
+ };
+ return event=>{
+  const job=pending.catch(()=>{}).then(()=>apply(event));
+  pending=job;
+  return job;
  };
 }
 
