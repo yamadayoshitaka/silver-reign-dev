@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {loadRegisteredDev2Catalog} from '../src/core/load-dev2-registered-catalog.mjs';
-import {createMockStore} from '../mock30/runtime.mjs';
+import {createMockStore,registeredTestStorageKey} from '../mock30/runtime.mjs';
 import {planRegisteredDev2Scene,generateDetailInstances,partitionRegisteredRailLods,validateRegisteredRailLodBounds,releaseRegisteredDetailRegion} from '../src/core/registered-dev2-scene-plan.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(read(p));
 const catalog=await loadRegisteredDev2Catalog(json),master=json('design/internal/mock30-component-master.json'),schema=json('schemas/mock30-registry.schema.json');
@@ -162,4 +162,21 @@ test('registered actor physics actions resolve exact P245 clip masters without p
  for(const role of ['fall','land','down','recover','swim','tread','dive','drown']){
   assert.ok(actor.actions.some(a=>a.role===role),'missing required physics role '+role);
  }
+});
+
+test('actual Erindor saved revision survives registered delta reload and rebuilds only from saved placements',async()=>{
+ const data=Object.fromEntries(Object.keys(master.records).map(k=>[k,catalog.data[k]||[]])),map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)},options={storageKey:await registeredTestStorageKey(data),deltaStorage:true};
+ const initial=createMockStore(master,schema,data,storage,options),old=initial.latestMap('continent',catalog.continentId);
+ const before=planRegisteredDev2Scene({store:initial,catalog,revision:old});
+ const v=initial.list('placement').find(r=>r.layer===3&&r.conditions&&JSON.parse(r.conditions).countCandidates);
+ const changed=initial.save('placement',{...v,scale:[1.4,1.4,1.4],rotation:[0,.35,0]},v.version);
+ assert.equal(initial.latestMap('continent',catalog.continentId).revisionId,old.revisionId);
+ const saved=initial.saveMap('continent',catalog.continentId);
+ const restored=createMockStore(master,schema,data,storage,options),latest=restored.latestMap('continent',catalog.continentId);
+ assert.equal(latest.revisionId,saved.revisionId);assert.deepEqual(restored.find('placement',v.instanceId),changed);
+ const current=planRegisteredDev2Scene({store:restored,catalog,revision:latest});
+ assert.deepEqual(current.counts,before.counts);assert.notEqual(current.revisionId,before.revisionId);
+ assert.ok(current.vegetation.filter(x=>x.id===v.instanceId).length);
+ for(const row of current.vegetation.filter(x=>x.id===v.instanceId)){assert.equal(row.scale,1.4);assert.equal(row.rotation,.35)}
+ for(const row of before.vegetation.filter(x=>x.id===v.instanceId))assert.equal(row.scale,v.scale[0]);
 });

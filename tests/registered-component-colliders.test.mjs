@@ -116,3 +116,16 @@ test('placement update with invalid ownership leaves original collider untouched
  assert.throws(()=>i.replacePlacement(instance.baseInstanceId,instance.placementId,[{...original,placementId:'wrong'}]),/replacement owner mismatch/);
  assert.equal(i.list().length,1);assert.equal(i.list()[0].id,original.id);
 });
+
+test('repeated saved placement edits preserve canonical component identity and reject duplicate rows atomically',()=>{
+ const instance={...row,masterId:'registered-components-test',rotation:0,scale:1};
+ const part={componentId:'wall',materialId:'registered-wall',shape:'registered_box',halfExtentsM:[.5,1,.5],centerHeightM:1};
+ const i=build({collisionComponents:[part]},instance),original=i.list()[0];
+ const edit={...original,x:8};
+ assert.deepEqual(i.replacePlacement(instance.baseInstanceId,instance.placementId,[edit]),[original.id]);
+ assert.deepEqual(i.replacePlacement(instance.baseInstanceId,instance.placementId,[{...edit,x:12}]),[original.id]);
+ assert.equal(i.list()[0].x,12);
+ assert.throws(()=>i.replacePlacement(instance.baseInstanceId,instance.placementId,[edit,edit]),/duplicate collider/);
+ assert.equal(i.list()[0].x,12);assert.equal(i.list()[0].childIndex,original.childIndex);
+ assert.equal(i.removeComponent(original.id),true);
+});

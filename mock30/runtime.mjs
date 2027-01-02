@@ -3,11 +3,40 @@ import {transact,inspectDelete,validateRegistryState} from '../src/core/registry
 const copy=x=>structuredClone(x);
 export const STORAGE_KEY='silver-reign:mock30:test:v1';
 const fail=x=>{throw Error(x)};
-export function createMockStore(master,schema,fixtures,storage){
- let data=copy(fixtures),history=[],tombstones=[];
- try{const raw=storage?.getItem(STORAGE_KEY);if(raw){const saved=JSON.parse(raw);if(saved.environment==='test'){data=saved.data;history=saved.history||[];tombstones=saved.tombstones||[]}}}catch{}
+// Registered DEV2 copies are immutable source inputs. A versioned, test-only
+// delta journal preserves user changes across reload without replacing the source.
+export async function registeredTestStorageKey(data,cryptoImpl=globalThis.crypto){
+ if(!cryptoImpl?.subtle)throw Error('テスト保存用のソース署名が利用できません');
+ const bytes=new TextEncoder().encode(JSON.stringify(data));
+ const digest=Array.from(new Uint8Array(await cryptoImpl.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ return 'silver-reign:mock30:registered-test:v1:'+digest;
+}
+export function createMockStore(master,schema,fixtures,storage,{storageKey=STORAGE_KEY,deltaStorage=false}={}){
+ if(deltaStorage&&!/^silver-reign:mock30:registered-test:v1:[0-9a-f]{64}$/.test(storageKey))fail('登録データ保存先のスコープ不正');
+ let data=copy(fixtures),history=[],tombstones=[],lastStored=storage?.getItem(storageKey)??null;
  const kindDef=k=>master.records[k]||fail('未定義マスタ '+k);
  const rid=(k,r)=>r[kindDef(k).idField];
+ const kinds=Object.keys(master.records),baseline=new Map(kinds.map(k=>[k,new Map((fixtures[k]||[]).map(r=>[rid(k,r),r]))]));
+ const encodeDelta=next=>{
+  const result={};
+  for(const k of kinds){const base=baseline.get(k),rows=next[k]||[],ids=new Set(rows.map(r=>rid(k,r))),removed=[...base.keys()].filter(id=>!ids.has(id)),upsert=rows.filter(r=>!base.has(rid(k,r))||JSON.stringify(base.get(rid(k,r)))!==JSON.stringify(r));
+   if(removed.length||upsert.length)result[k]={removed,upsert};
+  }return result;
+ };
+ const restoreDelta=delta=>{
+  if(!delta||typeof delta!=='object'||Array.isArray(delta))fail('登録テスト差分形式不正');
+  for(const [k,d] of Object.entries(delta)){if(!baseline.has(k)||!Array.isArray(d?.removed)||!Array.isArray(d?.upsert))fail('登録テスト差分種別不正');
+   const base=baseline.get(k),removed=new Set(d.removed);if(removed.size!==d.removed.length||[...removed].some(id=>!base.has(id)))fail('登録テスト差分削除ID不正');
+   const updates=new Map();for(const r of d.upsert){const id=rid(k,r);if(typeof id!=='string'||!id||r.environment!=='test'||updates.has(id)||removed.has(id))fail('登録テスト差分ID不正');updates.set(id,r)}
+   const prior=(fixtures[k]||[]).filter(r=>!removed.has(rid(k,r))).map(r=>updates.get(rid(k,r))||r);
+   const additions=d.upsert.filter(r=>!base.has(rid(k,r)));data[k]=copy([...prior,...additions]);
+  }
+ };
+ if(lastStored){try{const saved=JSON.parse(lastStored);if(saved.environment!=='test')fail('テスト以外の保存値は禁止');
+  if(deltaStorage){if(saved.format!=='registered-delta-v1')fail('登録テスト差分形式不正');restoreDelta(saved.delta)}
+  else data=saved.data;
+  history=saved.history||[];tombstones=saved.tombstones||[];
+ }catch(e){if(deltaStorage)throw Error('登録テスト保存データを復元できません: '+e.message);data=copy(fixtures);history=[];tombstones=[];}}
  const list=k=>copy(data[k]||[]);
  const find=(k,id)=>data[k]?.find(r=>rid(k,r)===id);
  const references=(kind,r)=>{
@@ -27,7 +56,16 @@ export function createMockStore(master,schema,fixtures,storage){
   if(kind==='map-revision'&&r.snapshot.some(x=>x.scopeKind!==r.scopeKind||x.scopeId!==r.scopeId))fail('保存スコープ不整合');
   return true;
  }
- function sync(state,before,after,kind){const next={};for(const k of Object.keys(master.records))next[k]=[];for(const r of state.records){const k=r.kind.slice(5);next[k].push({...r.record,version:r.version});}data=next;tombstones=state.tombstones||[];history.push({kind,before,after,at:new Date().toISOString()});storage?.setItem(STORAGE_KEY,JSON.stringify({environment:'test',data,history,tombstones}));}
+ function sync(state,before,after,kind){const next={};for(const k of kinds)next[k]=[];for(const r of state.records){const k=r.kind.slice(5);next[k].push({...r.record,version:r.version});}
+  const summarize=r=>deltaStorage&&kind==='map-revision'&&r?{...r,snapshot:undefined,snapshotCount:r.snapshot?.length??0}:r;
+  const nextHistory=[...history,{kind,before:summarize(before),after:summarize(after),at:new Date().toISOString()}],nextTombstones=state.tombstones||[];
+  if(storage){if((storage.getItem(storageKey)??null)!==lastStored)fail('REGISTRY_CONFLICT: 別タブでテストデータが更新されました。再読込してください');
+   const record={environment:'test',history:nextHistory,tombstones:nextTombstones,...(deltaStorage?{format:'registered-delta-v1',delta:encodeDelta(next)}:{data:next})},serialized=JSON.stringify(record);
+   // A quota or storage failure must not change in-memory records or report success.
+   storage.setItem(storageKey,serialized);lastStored=serialized;
+  }
+  data=next;tombstones=nextTombstones;history=nextHistory;
+ }
  function fresh(kind){const def=kindDef(kind), id='TEST-'+kind.toUpperCase()+'-'+(globalThis.crypto?.randomUUID?.()??Date.now()+'-'+Math.random().toString(36).slice(2));return {[def.idField]:id,version:1,environment:'test'};}
  function save(kind,r,expectedVersion){const key=rid(kind,r),before=find(kind,key);validate(kind,r);if(kind==='map-revision'&&before)fail('保存済み2Dスナップショットの変更禁止');const entry={id:key,version:r.version,kind:'mock-'+kind,record:copy(r),references:references(kind,r).map(x=>x.id)};const result=transact(normalized(),before?{type:'update',id:key,expectedVersion,patch:{record:entry.record,references:entry.references}}:{type:'create',record:entry});sync(result.state,before?copy(before):null,copy(r),kind);return copy(find(kind,key));}
  function impacts(kind,key){const n=normalized();return inspectDelete(n,key).dependents;}
@@ -35,6 +73,7 @@ export function createMockStore(master,schema,fixtures,storage){
  function saveMap(scopeKind,scopeId){const snapshot=list('placement').filter(x=>x.scopeKind===scopeKind&&x.scopeId===scopeId);for(const p of snapshot)validate('placement',p);const revision=fresh('map-revision');Object.assign(revision,{scopeKind,scopeId,state:'saved',snapshot,sourceVersion:Math.max(1,...snapshot.map(x=>x.version))});return save('map-revision',revision);}
  function latestMap(scopeKind,scopeId){return list('map-revision').filter(r=>r.scopeKind===scopeKind&&r.scopeId===scopeId).at(-1)||null}
  validateRegistryState(normalized());
+ if(deltaStorage&&lastStored)for(const [k,rows] of Object.entries(data))for(const r of rows)if(!baseline.get(k)?.has(rid(k,r))||JSON.stringify(baseline.get(k).get(rid(k,r)))!==JSON.stringify(r))validate(k,r);
  return {list,find:(k,id)=>copy(find(k,id)),rid,fresh,save,remove,impacts,validate,saveMap,latestMap,history:()=>copy(history),references};
 }
 export function createMockDispatcher(master,handlers){

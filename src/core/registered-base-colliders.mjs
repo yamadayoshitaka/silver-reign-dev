@@ -97,14 +97,19 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
   require(nonempty(baseInstanceId)&&nonempty(placementId)&&Array.isArray(replacements),'invalid placement replacement');
   const previous=forPlacement(baseInstanceId,placementId);
   require(replacements.every(r=>r&&r.baseInstanceId===baseInstanceId&&r.placementId===placementId),'replacement owner mismatch');
+  const staged=createRegisteredColliderIndex({revisionId,cells:cells.filter(c=>c.instanceId===baseInstanceId),policy,terrain});
+  // Validate dimensions, ownership and duplicate canonical component IDs in isolation.
+  // Keep childIndex unchanged so editing does not invalidate action/component references.
+  for(const row of replacements)staged.register(row);
   const inserted=[];
-  try{
-   for(const row of replacements){
-    require(row?.baseInstanceId===baseInstanceId&&row?.placementId===placementId,'replacement owner mismatch');
-    inserted.push(register({...row,childIndex:JSON.stringify(['replacement',row.childIndex])}));
-   }
-  }catch(error){for(const id of inserted)removeComponent(id);throw error}
   for(const row of previous)removeComponent(row.id);
+  try{
+   for(const row of staged.list())inserted.push(register(row));
+  }catch(error){
+   for(const id of inserted)removeComponent(id);
+   for(const row of previous)register(row);
+   throw error;
+  }
   return inserted;
  }
  function nearby(x,z,radius){
