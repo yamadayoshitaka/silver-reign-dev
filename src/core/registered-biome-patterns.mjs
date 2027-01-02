@@ -45,6 +45,7 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
   for(let i=0;i<density;i++){
    let threshold=rng()*total,selected=pattern.objects.at(-1);
    for(const o of pattern.objects){threshold-=o.weight;if(threshold<=0){selected=o;break}}
+   const placement=pattern.placement??{};
    const tiers=selected.scaleTiers??[1];assert(Array.isArray(tiers)&&tiers.length>0&&tiers.length<=8&&tiers.every(v=>Number.isFinite(v)&&v>0&&v<=40),'invalid scale tiers');
    const scale=tiers[Math.floor(rng()*tiers.length)];
    const inset=placement.cellEdgeInset??0.08;
@@ -62,7 +63,12 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
     if(blocked(0,-1))z=Math.max(z,cell.z+shoreInset);
     if(blocked(0,1))z=Math.min(z,cell.z+1-shoreInset);
    }
-   out.push({candidateId:pattern.id+':'+cell.x+':'+cell.z+':'+i,patternId:pattern.id,masterId:selected.masterId,x,z,scale:finalScale,yawRadians,sourceRevision:savedMap.revision,sourceSurfaceMasterId:cell.surfaceMasterId,slopeReviewRequired:cell.slopeDegrees===undefined,status:'preview-only',formalPlacementAllowed:false});
+   // Select only variants explicitly present in the registered asset master.
+   // Cycle deterministically and avoid adjacent repeated variants where possible.
+   const variantIds=(registry.modelAssets??[]).filter(a=>a.variantOf===selected.masterId&&a.lod===0&&a.qualityStatus==='test-only'&&a.formalPlacementAllowed===false).map(a=>a.id).sort();
+   let resolvedMasterId=selected.masterId;
+   if(variantIds.length){const offset=hash(pattern.id+':'+cell.x+':'+cell.z+':'+selected.masterId)%variantIds.length;resolvedMasterId=variantIds[(offset+i)%variantIds.length]}
+   out.push({candidateId:pattern.id+':'+cell.x+':'+cell.z+':'+i,patternId:pattern.id,masterId:resolvedMasterId,variantOf:resolvedMasterId===selected.masterId?null:selected.masterId,x,z,scale:finalScale,yawRadians,sourceRevision:savedMap.revision,sourceSurfaceMasterId:cell.surfaceMasterId,slopeReviewRequired:cell.slopeDegrees===undefined,status:'preview-only',formalPlacementAllowed:false});
   }
  }
  return out;
