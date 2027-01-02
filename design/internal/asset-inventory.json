@@ -4200,8 +4200,8 @@
       "kind": "python",
       "references": [],
       "verifiedBy": "GitHub fetch_file blob SHA",
-      "contentLength": 3631,
-      "blobSha": "e1301f964e036e644e27657a9b09550e1a16a31d"
+      "contentLength": 4663,
+      "blobSha": "08bd6ff8048e9f555f38fdc69b267117ecef9a5c"
     },
     {
       "path": ".github/workflows/layer3-blender-candidates.yml",
@@ -4209,8 +4209,8 @@
       "kind": "yaml",
       "references": [],
       "verifiedBy": "GitHub fetch_file blob SHA",
-      "contentLength": 1469,
-      "blobSha": "59b17afdf3614ccc84b08a3545e96619881e89d6"
+      "contentLength": 2473,
+      "blobSha": "94355d4ee8b6591488c3393998f19b04431877f0"
     },
     {
       "path": "design/internal/layer3-blender-lowpoly-quality.md",
@@ -4218,8 +4218,8 @@
       "kind": "markdown",
       "references": [],
       "verifiedBy": "GitHub fetch_file blob SHA",
-      "contentLength": 1897,
-      "blobSha": "54c2a93466d327199a47c96de0a93331aaa9002b"
+      "contentLength": 2406,
+      "blobSha": "8c4b5ce090f0ca315cc43dd2e951d6fe483352ad"
     }
   ],
   "notVerified": [
@@ -25795,8 +25795,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/blender-layer3-candidates.py",
       "exists": true,
-      "blobSha": "e1301f964e036e644e27657a9b09550e1a16a31d",
-      "version": 1,
+      "blobSha": "08bd6ff8048e9f555f38fdc69b267117ecef9a5c",
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -25804,7 +25804,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3631
+        "contentLength": 4663
       },
       "changeHistory": [
         {
@@ -25812,6 +25812,13 @@
           "date": "2027-01-02",
           "blobSha": "e1301f964e036e644e27657a9b09550e1a16a31d",
           "note": "Blender GLB candidate generation; CI acceptance pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "e1301f964e036e644e27657a9b09550e1a16a31d",
+          "blobSha": "08bd6ff8048e9f555f38fdc69b267117ecef9a5c",
+          "note": "GLB embedded texture and LOD validation"
         }
       ],
       "ciRunId": null,
@@ -25825,8 +25832,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/layer3-blender-candidates.yml",
       "exists": true,
-      "blobSha": "59b17afdf3614ccc84b08a3545e96619881e89d6",
-      "version": 1,
+      "blobSha": "94355d4ee8b6591488c3393998f19b04431877f0",
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -25834,7 +25841,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1469
+        "contentLength": 2473
       },
       "changeHistory": [
         {
@@ -25842,6 +25849,13 @@
           "date": "2027-01-02",
           "blobSha": "59b17afdf3614ccc84b08a3545e96619881e89d6",
           "note": "Blender GLB candidate generation; CI acceptance pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "59b17afdf3614ccc84b08a3545e96619881e89d6",
+          "blobSha": "94355d4ee8b6591488c3393998f19b04431877f0",
+          "note": "GLB embedded texture and LOD validation"
         }
       ],
       "ciRunId": null,
@@ -25855,8 +25869,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/layer3-blender-lowpoly-quality.md",
       "exists": true,
-      "blobSha": "54c2a93466d327199a47c96de0a93331aaa9002b",
-      "version": 1,
+      "blobSha": "8c4b5ce090f0ca315cc43dd2e951d6fe483352ad",
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [
@@ -25864,7 +25878,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 1897
+        "contentLength": 2406
       },
       "changeHistory": [
         {
@@ -25872,6 +25886,13 @@
           "date": "2027-01-02",
           "blobSha": "54c2a93466d327199a47c96de0a93331aaa9002b",
           "note": "Blender GLB candidate generation; CI acceptance pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "54c2a93466d327199a47c96de0a93331aaa9002b",
+          "blobSha": "8c4b5ce090f0ca315cc43dd2e951d6fe483352ad",
+          "note": "GLB embedded texture and LOD validation"
         }
       ],
       "ciRunId": null,
