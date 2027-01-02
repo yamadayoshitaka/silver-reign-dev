@@ -2272,7 +2272,7 @@
     },
     {
       "path": ".github/workflows/p245-dev-viewer.yml",
-      "blobSha": "677315b72ed90aa3b7931036c42e58246fdb0f74",
+      "blobSha": "0edd3cb299afc005e8c5faed450b991f58b5fe0d",
       "exists": true,
       "kind": "workflow",
       "references": [
@@ -15029,7 +15029,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/p245-dev-viewer.yml",
       "exists": true,
-      "version": 10,
+      "version": 11,
       "dependencies": [
         {
           "targetId": "FILE-207",
@@ -15122,11 +15122,17 @@
           "previousBlobSha": "e84745883eb3e7b6747b5660faa1e92fd10812f0",
           "blobSha": "677315b72ed90aa3b7931036c42e58246fdb0f74",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "677315b72ed90aa3b7931036c42e58246fdb0f74",
+          "blobSha": "0edd3cb299afc005e8c5faed450b991f58b5fe0d"
         }
       ],
-      "blobSha": "677315b72ed90aa3b7931036c42e58246fdb0f74",
+      "blobSha": "0edd3cb299afc005e8c5faed450b991f58b5fe0d",
       "contentMetadata": {
-        "contentLength": 13251
+        "contentLength": 13434
       }
     },
     {
