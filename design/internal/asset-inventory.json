@@ -1218,7 +1218,7 @@
     },
     {
       "path": "src/core/terrain-layer1.mjs",
-      "blobSha": "62ed2c87b97e052c3c4556a2e117c6bd3b627ebe",
+      "blobSha": "37bef7dd18b5e26a3c7cb29c9429f5f5fe3e8e84",
       "exists": true,
       "kind": "code",
       "references": [],
@@ -1261,7 +1261,7 @@
     },
     {
       "path": "src/viewer/walk3d-preview.mjs",
-      "blobSha": "ebb19cd392ab2ce04713a7fd42b9317de3dcb6be",
+      "blobSha": "91276566d918ec94dbfb517a930ada0fa91a7c90",
       "exists": true,
       "kind": "code",
       "references": [
@@ -1338,7 +1338,7 @@
     },
     {
       "path": "tests/terrain-layer1.test.mjs",
-      "blobSha": "7643244bac8d9261063f181a0c179bd80650066a",
+      "blobSha": "c1524bbb945db351e84e8712dca0146831c9ec47",
       "exists": true,
       "kind": "code",
       "references": [
@@ -2792,7 +2792,7 @@
         "src/viewer/dev2-environment-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs"
       ],
-      "blobSha": "a912ee976bb1c3c25cde56c64068cdc50e697bd5",
+      "blobSha": "a5fd5640366dc9f65fef859f2ea13801b2f7ea93",
       "contentLength": 30556,
       "verifiedBy": "exact local Git blob hash"
     },
