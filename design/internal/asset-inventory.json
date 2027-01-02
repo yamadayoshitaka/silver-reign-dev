@@ -2743,8 +2743,8 @@
         "design/character-management-registry.json",
         "design/p245-dev-viewer-character.json"
       ],
-      "blobSha": "feba4a0ca6f8f076b459d5e9836748379f27d5b2",
-      "contentLength": 3359,
+      "blobSha": "ec70212200c0d4e3417d80da126d80e5e5985227",
+      "contentLength": 4062,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2777,8 +2777,8 @@
       "references": [
         "src/core/terrain-layer1.mjs"
       ],
-      "blobSha": "c42c0d58599502217aba9639382b1f7e373b1d1a",
-      "contentLength": 23428,
+      "blobSha": "bf1fdad63147e304b320b4243feaea6d2eed724f",
+      "contentLength": 24067,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17203,7 +17203,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/dev2-registered-test-profile.json",
       "exists": true,
-      "version": 7,
+      "version": 8,
       "dependencies": [
         {
           "targetId": "FILE-249",
@@ -17301,11 +17301,18 @@
           "previousBlobSha": "661f1a161364227d2e5e84525064d1c60d99ab30",
           "blobSha": "feba4a0ca6f8f076b459d5e9836748379f27d5b2",
           "note": "Registered L3 density multiplier 3; CI inventory synchronization"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "feba4a0ca6f8f076b459d5e9836748379f27d5b2",
+          "blobSha": "ec70212200c0d4e3417d80da126d80e5e5985227",
+          "note": "L3 saved terrain surface eligibility integration; pending CI"
         }
       ],
-      "blobSha": "feba4a0ca6f8f076b459d5e9836748379f27d5b2",
+      "blobSha": "ec70212200c0d4e3417d80da126d80e5e5985227",
       "contentMetadata": {
-        "contentLength": 3359
+        "contentLength": 4062
       }
     },
     {
@@ -17448,7 +17455,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-dev2-scene-plan.mjs",
       "exists": true,
-      "version": 18,
+      "version": 19,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -17621,11 +17628,18 @@
           "previousBlobSha": "191b4b1e1d706e142d76740c94529f1db921c9e3",
           "blobSha": "c42c0d58599502217aba9639382b1f7e373b1d1a",
           "note": "Registered biome eligibility runtime; CI inventory synchronization"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "c42c0d58599502217aba9639382b1f7e373b1d1a",
+          "blobSha": "bf1fdad63147e304b320b4243feaea6d2eed724f",
+          "note": "L3 saved terrain surface eligibility integration; pending CI"
         }
       ],
-      "blobSha": "c42c0d58599502217aba9639382b1f7e373b1d1a",
+      "blobSha": "bf1fdad63147e304b320b4243feaea6d2eed724f",
       "contentMetadata": {
-        "contentLength": 23428
+        "contentLength": 24067
       }
     },
     {
