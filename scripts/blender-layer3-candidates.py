@@ -84,7 +84,7 @@ def build(kind,lod,variant):
  assert all('uri' not in image for image in doc['images']), (kind,lod,'external image reference')
  assert all('bufferView' in image for image in doc['images']), (kind,lod,'unpacked image')
  assert all(mat.get('pbrMetallicRoughness',{}).get('baseColorTexture') is not None for mat in doc.get('materials',[])), (kind,lod,'untextured material')
- return dict(masterId=path.stem,kind=kind,variant=variant+1,lod=lod,path=str(path),bytes=len(data),triangleCount=triangles,imageCount=len(doc['images']),sha256=hashlib.sha256(data).hexdigest(),gitBlobSha=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\\0'+data).hexdigest(),formalPlacementAllowed=False,qualityStatus='test-only',texturePolicy='embedded-albedo',roughnessSourceStatus='Blender image generated, GLB ORM export pending')
+ return dict(masterId=path.stem,kind=kind,variant=variant+1,lod=lod,path=str(path),bytes=len(data),triangleCount=triangles,imageCount=len(doc['images']),sha256=hashlib.sha256(data).hexdigest(),gitBlobSha=hashlib.sha1(b'blob '+str(len(data)).encode()+bytes([0])+data).hexdigest(),formalPlacementAllowed=False,qualityStatus='test-only',texturePolicy='embedded-albedo',roughnessSourceStatus='Blender image generated, GLB ORM export pending')
 assets=[build(k,l,v) for k in ("BROADLEAF","CONIFER","PALM","CACTUS","ROCK","SHRUB","GRASS","FLOWER") for v in range(10) for l in (0,1)]
 (out/"candidate-manifest.json").write_text(json.dumps(dict(assets=assets,textureStatus="packed 64x64 albedo texture; normal, roughness and AO texture baking pending",formalPlacementAllowed=False),indent=2))
 # The generated registry is test-only and can be imported only after its GLBs are installed.
