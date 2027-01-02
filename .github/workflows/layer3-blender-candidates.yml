@@ -15,10 +15,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender
-        run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy && /usr/bin/python3 -c 'import numpy; print(numpy.__version__)' python3-numpy
+        run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy && /usr/bin/python3 -c 'import numpy; print(numpy.__version__)'
       - name: Check Blender exporter dependency
         run: blender -b --factory-startup --python-expr 'import numpy; print("Blender NumPy:", numpy.__version__)'
-      - name: Generate 16 candidate GLBs
+      - name: Generate 160 candidate GLBs
         run: /usr/bin/python3 -c 'import numpy' && blender -b --factory-startup --python scripts/blender-layer3-candidates.py
       - name: Verify generated files
         run: |
@@ -26,13 +26,13 @@ jobs:
           import json,pathlib
           root=pathlib.Path('assets/generated/layer3-candidates')
           data=json.loads((root/'candidate-manifest.json').read_text())
-          assert len(data['assets'])==16
+          assert len(data['assets'])==160
           for row in data['assets']:
               p=pathlib.Path(row['path'])
               assert p.is_file() and p.stat().st_size==row['bytes'] and p.read_bytes()[:4]==b'glTF'
               assert row['triangleCount']<= (400 if 'LOD0' in row['masterId'] else 200)
               assert row['imageCount']>0
-          print('Verified 16 GLB candidates')
+          print('Verified 160 GLB candidates')
           PY
       - name: Verify LOD triangle ordering and unique asset IDs
         run: |
@@ -40,12 +40,14 @@ jobs:
           import json,pathlib
           rows=json.loads(pathlib.Path('assets/generated/layer3-candidates/candidate-manifest.json').read_text())['assets']
           ids=[r['masterId'] for r in rows]
-          assert len(ids)==len(set(ids))==16
+          assert len(ids)==len(set(ids))==160
           byid={r['masterId']:r for r in rows}
           for name in ('BROADLEAF','CONIFER','PALM','CACTUS','ROCK','SHRUB','GRASS','FLOWER'):
-              a=byid['ERD_'+name+'_LOD0_CANDIDATE']
-              b=byid['ERD_'+name+'_LOD1_CANDIDATE']
-              assert b['triangleCount']<=a['triangleCount'], (name,a,b)
+              for v in range(1,11):
+                  key='ERD_'+name+'_V'+str(v).zfill(2)
+                  a=byid[key+'_LOD0_CANDIDATE']
+                  b=byid[key+'_LOD1_CANDIDATE']
+                  assert b['triangleCount']<=a['triangleCount'], (name,v,a,b)
           print('Verified unique candidate masters and LOD budgets')
           PY
       - uses: actions/upload-artifact@v4
