@@ -7,6 +7,7 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
  assert(registry?.status==='test-only'&&registry.formalPlacementAllowed===false&&registry.sourceOfTruth==='persisted-2d-stage-map','isolated candidate registry required');
  assert(Number.isSafeInteger(densityPerCell)&&densityPerCell>=0&&densityPerCell<=12,'invalid density');
  assert(Array.isArray(savedMap.cells)&&Array.isArray(registry.biomePatterns),'invalid saved cells or patterns');
+ assert(Array.isArray(registry.modelAssets),'registered model assets required');
  const registered=new Set(registry.modelAssets.map(a=>a.id));
  const existingIds=registry.existingRegisteredMasterIds??[];
  assert(Array.isArray(existingIds)&&existingIds.every(id=>typeof id==='string'&&id.length>0),'invalid registered master IDs');
@@ -16,7 +17,7 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
   const pattern=registry.biomePatterns.find(p=>p.surfaceMasterIds.includes(cell.surfaceMasterId));
   if(!pattern)continue;
   assert(Number.isSafeInteger(cell.x)&&Number.isSafeInteger(cell.z),'invalid cell coordinate');
-  assert(pattern.objects.length>0&&pattern.objects.every(o=>(registered.has(o.masterId)||knownLegacy.has(o.masterId))&&Number.isFinite(o.weight)&&o.weight>0),'unregistered object or invalid weight');
+  assert(Array.isArray(pattern.objects)&&pattern.objects.length>0&&pattern.objects.every(o=>(registered.has(o.masterId)||knownLegacy.has(o.masterId))&&Number.isFinite(o.weight)&&o.weight>0),'unregistered object or invalid weight');
   const total=pattern.objects.reduce((s,o)=>s+o.weight,0),rng=rand(hash([savedMap.revision,cell.x,cell.z,pattern.id].join(':')));
   const density=pattern.densityPerCell??densityPerCell;
   assert(Number.isSafeInteger(density)&&density>=0&&density<=12,'invalid biome density');

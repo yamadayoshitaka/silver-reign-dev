@@ -12,7 +12,12 @@
       "bytes": 3136,
       "qualityStatus": "test-only",
       "formalPlacementAllowed": false,
-      "materialStrategy": "low-poly vertex color; registered PBR texture upgrade required"
+      "materialStrategy": "low-poly vertex color; registered PBR texture upgrade required",
+      "pbrPreview": {
+        "roughness": 0.87,
+        "metalness": 0
+      },
+      "pbrPreviewStatus": "material roughness only; texture maps pending"
     },
     {
       "id": "ERD_COAST_PALM_LOW_V1",
@@ -22,7 +27,12 @@
       "bytes": 2496,
       "qualityStatus": "test-only",
       "formalPlacementAllowed": false,
-      "materialStrategy": "low-poly vertex color; registered PBR texture upgrade required"
+      "materialStrategy": "low-poly vertex color; registered PBR texture upgrade required",
+      "pbrPreview": {
+        "roughness": 0.78,
+        "metalness": 0
+      },
+      "pbrPreviewStatus": "material roughness only; texture maps pending"
     }
   ],
   "biomePatterns": [
@@ -211,6 +221,73 @@
           ]
         }
       ]
+    },
+    {
+      "id": "BIOME-RIVERBANK-NATURE-V1",
+      "surfaceMasterIds": [
+        "riverbank",
+        "river_shore"
+      ],
+      "densityPerCell": 8,
+      "objects": [
+        {
+          "masterId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "weight": 0.45,
+          "scaleTiers": [
+            0.4,
+            0.7,
+            1.2
+          ]
+        },
+        {
+          "masterId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "weight": 0.3,
+          "scaleTiers": [
+            0.5,
+            1,
+            1.6
+          ]
+        },
+        {
+          "masterId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "weight": 0.25,
+          "scaleTiers": [
+            0.2,
+            0.5,
+            1.5,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BIOME-SNOW-NATURE-V1",
+      "surfaceMasterIds": [
+        "snowfield",
+        "snow"
+      ],
+      "densityPerCell": 4,
+      "objects": [
+        {
+          "masterId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "weight": 0.75,
+          "scaleTiers": [
+            0.3,
+            0.8,
+            2,
+            4
+          ]
+        },
+        {
+          "masterId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "weight": 0.25,
+          "scaleTiers": [
+            0.3,
+            0.7,
+            1.1
+          ]
+        }
+      ]
     }
   ],
   "ocean2D": {
@@ -265,5 +342,14 @@
       "CI success"
     ],
     "note": "Candidate terrain IDs must be reconciled against saved 2D surface master IDs before formal placement. No tree master registered yet."
+  },
+  "previewRenderPolicy": {
+    "maxInstances": 12000,
+    "lodNearMeters": 60,
+    "lodFarMeters": 180,
+    "frustumCulling": true,
+    "geometrySharing": "per-master instanced",
+    "lodStatus": "distance policy only; actual geometry decimation pending",
+    "pixel8aReview": "pending"
   }
 }

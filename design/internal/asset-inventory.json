@@ -4118,8 +4118,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "357b0c9da0c5647592f47b7c65dddba7c8d7d130",
-      "contentLength": 6467,
+      "blobSha": "b7f6f838b78705195b4aeed631fe2660c209e3d6",
+      "contentLength": 8396,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4136,8 +4136,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "465f6ae7c57fedee934ebf37da76cc2abf7c441b",
-      "contentLength": 2698,
+      "blobSha": "afc6b3130ebf6bae65ca7e7b34bf2c56ab3ec27c",
+      "contentLength": 2811,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4181,8 +4181,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "ad42f9e952d441aae228473d80e8f0d31e7c158f",
-      "contentLength": 3029,
+      "blobSha": "2c3f1a50ec04b6876a79b183dd77cd3f70ca80e1",
+      "contentLength": 4363,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -25269,7 +25269,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/biome-nature-ocean-candidates.json",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25302,11 +25302,18 @@
           "previousBlobSha": "fb55c7b7289da0802c98256a14102c6149c41b37",
           "blobSha": "357b0c9da0c5647592f47b7c65dddba7c8d7d130",
           "note": "L3 biome variation and registered density"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "357b0c9da0c5647592f47b7c65dddba7c8d7d130",
+          "blobSha": "b7f6f838b78705195b4aeed631fe2660c209e3d6",
+          "note": "L3 batched biome and mobile rendering policy"
         }
       ],
-      "blobSha": "357b0c9da0c5647592f47b7c65dddba7c8d7d130",
+      "blobSha": "b7f6f838b78705195b4aeed631fe2660c209e3d6",
       "contentMetadata": {
-        "contentLength": 6467
+        "contentLength": 8396
       }
     },
     {
@@ -25340,7 +25347,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-biome-patterns.mjs",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25373,11 +25380,18 @@
           "previousBlobSha": "61d2070ad9ff71764d696522fce7415b8c232a9e",
           "blobSha": "465f6ae7c57fedee934ebf37da76cc2abf7c441b",
           "note": "L3 biome variation and registered density"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "465f6ae7c57fedee934ebf37da76cc2abf7c441b",
+          "blobSha": "afc6b3130ebf6bae65ca7e7b34bf2c56ab3ec27c",
+          "note": "L3 batched biome and mobile rendering policy"
         }
       ],
-      "blobSha": "465f6ae7c57fedee934ebf37da76cc2abf7c441b",
+      "blobSha": "afc6b3130ebf6bae65ca7e7b34bf2c56ab3ec27c",
       "contentMetadata": {
-        "contentLength": 2698
+        "contentLength": 2811
       }
     },
     {
@@ -25493,7 +25507,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-biome-preview-three.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25512,11 +25526,18 @@
           "previousBlobSha": "88085826dc33004927dd58bc1b78c87b34022034",
           "blobSha": "ad42f9e952d441aae228473d80e8f0d31e7c158f",
           "note": "L3 biome variation and registered density"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "ad42f9e952d441aae228473d80e8f0d31e7c158f",
+          "blobSha": "2c3f1a50ec04b6876a79b183dd77cd3f70ca80e1",
+          "note": "L3 batched biome and mobile rendering policy"
         }
       ],
-      "blobSha": "ad42f9e952d441aae228473d80e8f0d31e7c158f",
+      "blobSha": "2c3f1a50ec04b6876a79b183dd77cd3f70ca80e1",
       "contentMetadata": {
-        "contentLength": 3029
+        "contentLength": 4363
       }
     },
     {
