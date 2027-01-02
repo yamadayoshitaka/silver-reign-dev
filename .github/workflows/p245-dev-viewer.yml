@@ -116,6 +116,43 @@ jobs:
           PY
           node scripts/sync-dev-inventory.mjs "$model" "$report" design/p245-dev-viewer-character.json design/character-management-registry.json design/registered-motion-reference-audit.json
           node scripts/validate-internal-inventory.mjs
+      - name: Import uploaded layer 2 PBR pack using existing material IDs
+        if: hashFiles('erindor-layer2-pbr.zip') != ''
+        run: |
+          python3 - <<'PY'
+          import json,zipfile,pathlib
+          root=pathlib.Path('assets/migration/dev2-erindor')
+          registry=pathlib.Path('data/migration/dev2-erindor/source/object-registry.json')
+          data=json.loads(registry.read_text())
+          paths=[]
+          with zipfile.ZipFile('erindor-layer2-pbr.zip') as z:
+            names=[n for n in z.namelist() if n.startswith('map-tiles/terrain-pbr/erindor-v1/') and n.endswith('.webp')]
+            assert len(names)==33
+            for n in names:
+              assert '..' not in pathlib.PurePosixPath(n).parts
+              p=root/n
+              p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_bytes(z.read(n))
+              paths.append(str(p))
+            count=0
+            for item in data['items']:
+              if not item.get('pbrMaps'): continue
+              maps=item['pbrMaps']
+              if item['id']=='ERD_SURFACE_SAND':
+                maps={k:v.replace('coast_inland','desert_sand') for k,v in maps.items()}
+              maps={k:v.replace('terrain-pbr/grass_','terrain-pbr/erindor-v1/grass_').replace('.png','.webp') for k,v in maps.items()}
+              assert all(v in names for v in maps.values()),item['id']
+              item['pbrMaps']=maps
+              item['textureResolution']=1024
+              item['source']='ImageGen derived mobile PBR; visual approval pending'
+              count+=1
+            assert count==14
+          registry.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          paths.extend([str(registry),'erindor-layer2-pbr.zip','.github/workflows/p245-dev-viewer.yml'])
+          pathlib.Path('/tmp/layer2-paths').write_text('\n'.join(paths)+'\n')
+          PY
+          mapfile -t paths < /tmp/layer2-paths
+          node scripts/sync-dev-inventory.mjs "${paths[@]}"
       - name: Integrated saved-map and registered gameplay gate on actual persistent bytes
         run: |
           node scripts/validate-internal-inventory.mjs
@@ -128,12 +165,16 @@ jobs:
           node tests/mock30-browser.e2e.mjs
           node tests/registered-gameplay-browser.e2e.mjs
       - name: Persist only after all actual development browser gates pass
-        if: github.ref == 'refs/heads/dev-walk3d' && (steps.existing.outputs.reuse != 'true' || steps.physics.outputs.changed == 'true')
+        if: github.ref == 'refs/heads/dev-walk3d' && (steps.existing.outputs.reuse != 'true' || steps.physics.outputs.changed == 'true' || hashFiles('erindor-layer2-pbr.zip') != '')
         run: |
           set -euo pipefail
           model=assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb
           report=data/migration/dev2-character-audio/p245-merged-build-report.json
           git add -- "$model" "$report" design/p245-dev-viewer-character.json design/character-management-registry.json design/registered-motion-reference-audit.json design/internal/asset-inventory.json
+          if test -f /tmp/layer2-paths; then
+            mapfile -t paths < /tmp/layer2-paths
+            git add -- "${paths[@]}"
+          fi
           # Never replace concurrent edits. A normal push enforces fast-forward.
           git fetch origin dev-walk3d
           test "$(git rev-parse origin/dev-walk3d)" = "$GITHUB_SHA"
