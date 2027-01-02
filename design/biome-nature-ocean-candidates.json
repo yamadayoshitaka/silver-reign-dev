@@ -73,7 +73,11 @@
           ]
         }
       ],
-      "densityPerCell": 5
+      "densityPerCell": 5,
+      "placement": {
+        "cellEdgeInset": 0.08,
+        "scaleJitter": 0.12
+      }
     },
     {
       "id": "BIOME-COAST-NATURE-V1",
@@ -111,7 +115,11 @@
           ]
         }
       ],
-      "densityPerCell": 7
+      "densityPerCell": 7,
+      "placement": {
+        "cellEdgeInset": 0.08,
+        "scaleJitter": 0.12
+      }
     },
     {
       "id": "BIOME-GRASSLAND-NATURE-V1",
@@ -150,7 +158,11 @@
             3
           ]
         }
-      ]
+      ],
+      "placement": {
+        "cellEdgeInset": 0.08,
+        "scaleJitter": 0.12
+      }
     },
     {
       "id": "BIOME-FOREST-NATURE-V1",
@@ -189,7 +201,11 @@
             4
           ]
         }
-      ]
+      ],
+      "placement": {
+        "cellEdgeInset": 0.08,
+        "scaleJitter": 0.12
+      }
     },
     {
       "id": "BIOME-ROCKY-NATURE-V1",
@@ -220,7 +236,11 @@
             1.2
           ]
         }
-      ]
+      ],
+      "placement": {
+        "cellEdgeInset": 0.08,
+        "scaleJitter": 0.12
+      }
     },
     {
       "id": "BIOME-RIVERBANK-NATURE-V1",
@@ -258,7 +278,11 @@
             3
           ]
         }
-      ]
+      ],
+      "placement": {
+        "cellEdgeInset": 0.08,
+        "scaleJitter": 0.12
+      }
     },
     {
       "id": "BIOME-SNOW-NATURE-V1",
@@ -287,7 +311,11 @@
             1.1
           ]
         }
-      ]
+      ],
+      "placement": {
+        "cellEdgeInset": 0.08,
+        "scaleJitter": 0.12
+      }
     }
   ],
   "ocean2D": {
@@ -356,6 +384,7 @@
     "spatialBatchMeters": 24,
     "distanceCulling": "active spatial cluster culling beyond lodFarMeters; near/far mesh LOD geometry still pending",
     "resourceDisposal": "dispose shared geometries/materials once per asset; detach all spatial batches",
-    "errorHandling": "cleanup loaded resources on GLB mismatch or incomplete batch"
+    "errorHandling": "cleanup loaded resources on GLB mismatch or incomplete batch",
+    "maxCandidates": 120000
   }
 }

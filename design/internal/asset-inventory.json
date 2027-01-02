@@ -4118,8 +4118,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "56ebd2bec7343ab1fd5610bd23f204b8f1d2adab",
-      "contentLength": 8929,
+      "blobSha": "464b8e28ad712d22406ada48e1cf34e4f63cfaf9",
+      "contentLength": 9581,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4136,8 +4136,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "d06f5427ebf10b85631b6a3afed1ef0f6c4f43ef",
-      "contentLength": 3145,
+      "blobSha": "829fb420a9819728ca95cf0144adb56104e53144",
+      "contentLength": 3983,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4163,8 +4163,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "bcb1f9c8e5b44ebb5fb68261e2b813fcc6431328",
-      "contentLength": 1548,
+      "blobSha": "6b55cc33599b62634cf3f063d60d48327ae32100",
+      "contentLength": 2370,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -25269,7 +25269,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/biome-nature-ocean-candidates.json",
       "exists": true,
-      "version": 8,
+      "version": 9,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25330,11 +25330,18 @@
           "previousBlobSha": "5641114a4609e1dadee7efe3f6029cbc80db9d21",
           "blobSha": "56ebd2bec7343ab1fd5610bd23f204b8f1d2adab",
           "note": "Fail closed on ambiguous surface-to-biome mappings and index master lookup"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "56ebd2bec7343ab1fd5610bd23f204b8f1d2adab",
+          "blobSha": "464b8e28ad712d22406ada48e1cf34e4f63cfaf9",
+          "note": "Biome edge inset, scale jitter, candidate cap and duplicate saved cell rejection"
         }
       ],
-      "blobSha": "56ebd2bec7343ab1fd5610bd23f204b8f1d2adab",
+      "blobSha": "464b8e28ad712d22406ada48e1cf34e4f63cfaf9",
       "contentMetadata": {
-        "contentLength": 8929
+        "contentLength": 9581
       }
     },
     {
@@ -25368,7 +25375,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-biome-patterns.mjs",
       "exists": true,
-      "version": 6,
+      "version": 7,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25415,11 +25422,18 @@
           "previousBlobSha": "afc6b3130ebf6bae65ca7e7b34bf2c56ab3ec27c",
           "blobSha": "d06f5427ebf10b85631b6a3afed1ef0f6c4f43ef",
           "note": "Fail closed on ambiguous surface-to-biome mappings and index master lookup"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "d06f5427ebf10b85631b6a3afed1ef0f6c4f43ef",
+          "blobSha": "829fb420a9819728ca95cf0144adb56104e53144",
+          "note": "Biome edge inset, scale jitter, candidate cap and duplicate saved cell rejection"
         }
       ],
-      "blobSha": "d06f5427ebf10b85631b6a3afed1ef0f6c4f43ef",
+      "blobSha": "829fb420a9819728ca95cf0144adb56104e53144",
       "contentMetadata": {
-        "contentLength": 3145
+        "contentLength": 3983
       }
     },
     {
@@ -25478,7 +25492,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-biome-patterns.test.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25497,11 +25511,18 @@
           "previousBlobSha": "dabcb9c85256ae6696fe3453212b8abf5bf77620",
           "blobSha": "bcb1f9c8e5b44ebb5fb68261e2b813fcc6431328",
           "note": "L3 biome variation and registered density"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "bcb1f9c8e5b44ebb5fb68261e2b813fcc6431328",
+          "blobSha": "6b55cc33599b62634cf3f063d60d48327ae32100",
+          "note": "Biome edge inset, scale jitter, candidate cap and duplicate saved cell rejection"
         }
       ],
-      "blobSha": "bcb1f9c8e5b44ebb5fb68261e2b813fcc6431328",
+      "blobSha": "6b55cc33599b62634cf3f063d60d48327ae32100",
       "contentMetadata": {
-        "contentLength": 1548
+        "contentLength": 2370
       }
     },
     {
