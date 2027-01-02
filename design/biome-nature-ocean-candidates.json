@@ -387,6 +387,7 @@
     "distanceCulling": "active spatial cluster culling beyond lodFarMeters; near/far mesh LOD geometry still pending",
     "resourceDisposal": "dispose shared geometries/materials once per asset; detach all spatial batches",
     "errorHandling": "cleanup loaded resources on GLB mismatch or incomplete batch",
-    "maxCandidates": 120000
+    "maxCandidates": 120000,
+    "distanceBounds": "3D camera distance to actual instance world-space centers plus transformed GLB bounding-sphere radius; terrain height included"
   }
 }

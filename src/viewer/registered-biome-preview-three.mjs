@@ -48,7 +48,7 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
    const clusters=new Map();
    for(const row of rows){const key=Math.floor(row.x/tileMeters)+':'+Math.floor(row.z/tileMeters);if(!clusters.has(key))clusters.set(key,[]);clusters.get(key).push(row)}
    for(const {geometry,material} of meshes){
-    ownedGeometries.add(geometry);
+    ownedGeometries.add(geometry);geometry.computeBoundingSphere();
     // Material policy is master-owned; GLB geometry stays minimal and is shared across instances.
     const pbr=asset.pbrPreview;
     let drawMaterial=material;
@@ -58,12 +58,14 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
     }
     for(const clusterRows of clusters.values()){
      const mesh=new THREE.InstancedMesh(geometry,drawMaterial,clusterRows.length),obj=new THREE.Object3D();
-     const center=new THREE.Vector3();
-     clusterRows.forEach((r,i)=>{const y=terrainHeight(r.x,r.z);if(!Number.isFinite(y))throw Error('Invalid preview terrain height');obj.position.set(r.x,y,r.z);obj.scale.setScalar(r.scale);obj.rotation.set(0,r.yawRadians??0,0);obj.updateMatrix();mesh.setMatrixAt(i,obj.matrix);center.add(obj.position)});
+     const center=new THREE.Vector3();const worldPositions=[];
+     clusterRows.forEach((r,i)=>{const y=terrainHeight(r.x,r.z);if(!Number.isFinite(y))throw Error('Invalid preview terrain height');obj.position.set(r.x,y,r.z);obj.scale.setScalar(r.scale);obj.rotation.set(0,r.yawRadians??0,0);obj.updateMatrix();mesh.setMatrixAt(i,obj.matrix);center.add(obj.position);worldPositions.push({position:obj.position.clone(),scale:r.scale})});
      center.multiplyScalar(1/clusterRows.length);
      mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.userData={registeredPreviewMasterId:id,sourceRevision:savedMap.revision,formalPlacementAllowed:false,lodNearMeters:lodNear,lodFarMeters:lodFar};
      mesh.frustumCulled=true;group.add(mesh);resources.push({mesh});
-     const radius=Math.max(...clusterRows.map(r=>Math.hypot(r.x-center.x,r.z-center.z)+r.scale*3));spatialBatches.push({mesh,center,radius});
+     const geometryRadius=geometry.boundingSphere?.radius??0;
+     const radius=Math.max(...worldPositions.map(r=>r.position.distanceTo(center)+r.scale*geometryRadius));
+     spatialBatches.push({mesh,center,radius});
     }
     audit.push({masterId:id,instances:rows.length,trianglesPerInstance:triangles,drawCalls:clusters.size,renderedTriangles:triangles*rows.length});
    }

@@ -4118,8 +4118,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "d5899a970d6ffc8f183e3187705cccf47a7a714f",
-      "contentLength": 9674,
+      "blobSha": "36244f2b81a9fa2ecfd1bbd45f096646d4b26fb3",
+      "contentLength": 9826,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4181,8 +4181,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "4727736f588fd6d98b6a917bb227c9435bf012d0",
-      "contentLength": 6531,
+      "blobSha": "7f5e98edc8f94531153b29ec2825d5ff7fe54ab1",
+      "contentLength": 6731,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -25269,7 +25269,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/biome-nature-ocean-candidates.json",
       "exists": true,
-      "version": 10,
+      "version": 11,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25344,11 +25344,18 @@
           "previousBlobSha": "464b8e28ad712d22406ada48e1cf34e4f63cfaf9",
           "blobSha": "d5899a970d6ffc8f183e3187705cccf47a7a714f",
           "note": "Verify exact registered GLB Git blob SHA and report unrendered legacy candidates"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "d5899a970d6ffc8f183e3187705cccf47a7a714f",
+          "blobSha": "36244f2b81a9fa2ecfd1bbd45f096646d4b26fb3",
+          "note": "Use real 3D terrain elevation and geometry bounds for spatial instance culling"
         }
       ],
-      "blobSha": "d5899a970d6ffc8f183e3187705cccf47a7a714f",
+      "blobSha": "36244f2b81a9fa2ecfd1bbd45f096646d4b26fb3",
       "contentMetadata": {
-        "contentLength": 9674
+        "contentLength": 9826
       }
     },
     {
@@ -25563,7 +25570,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-biome-preview-three.mjs",
       "exists": true,
-      "version": 6,
+      "version": 7,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25610,11 +25617,18 @@
           "previousBlobSha": "f7bc3fe6f67027d4269967ab024c3ef20267e275",
           "blobSha": "4727736f588fd6d98b6a917bb227c9435bf012d0",
           "note": "Verify exact registered GLB Git blob SHA and report unrendered legacy candidates"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "4727736f588fd6d98b6a917bb227c9435bf012d0",
+          "blobSha": "7f5e98edc8f94531153b29ec2825d5ff7fe54ab1",
+          "note": "Use real 3D terrain elevation and geometry bounds for spatial instance culling"
         }
       ],
-      "blobSha": "4727736f588fd6d98b6a917bb227c9435bf012d0",
+      "blobSha": "7f5e98edc8f94531153b29ec2825d5ff7fe54ab1",
       "contentMetadata": {
-        "contentLength": 6531
+        "contentLength": 6731
       }
     },
     {
