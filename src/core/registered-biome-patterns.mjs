@@ -8,9 +8,9 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
  assert(Number.isSafeInteger(densityPerCell)&&densityPerCell>=0&&densityPerCell<=12,'invalid density');
  assert(Array.isArray(savedMap.cells)&&Array.isArray(registry.biomePatterns),'invalid saved cells or patterns');
  const registered=new Set(registry.modelAssets.map(a=>a.id));
- assert(Array.isArray(registry.existingRegisteredMasterIds),'existing master registry required');
- const knownLegacy=new Set(registry.existingRegisteredMasterIds);
- assert(registry.existingRegisteredMasterIds.every(id=>typeof id==='string'&&id.length>0),'invalid registered master ID');
+ const existingIds=registry.existingRegisteredMasterIds??[];
+ assert(Array.isArray(existingIds)&&existingIds.every(id=>typeof id==='string'&&id.length>0),'invalid registered master IDs');
+ const knownLegacy=new Set(existingIds);
  const out=[];
  for(const cell of savedMap.cells){
   const pattern=registry.biomePatterns.find(p=>p.surfaceMasterIds.includes(cell.surfaceMasterId));

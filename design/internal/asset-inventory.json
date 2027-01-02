@@ -4136,8 +4136,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "daaf6755e02f0f50de9d639f3cd8ab0222fec836",
-      "contentLength": 2569,
+      "blobSha": "61d2070ad9ff71764d696522fce7415b8c232a9e",
+      "contentLength": 2511,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -25333,7 +25333,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-biome-patterns.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25352,11 +25352,18 @@
           "previousBlobSha": "85a6b678c270f351097f421a9975d32d7e08cc32",
           "blobSha": "daaf6755e02f0f50de9d639f3cd8ab0222fec836",
           "note": "Freeze L3 deployment and move legacy master IDs into registry"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "daaf6755e02f0f50de9d639f3cd8ab0222fec836",
+          "blobSha": "61d2070ad9ff71764d696522fce7415b8c232a9e",
+          "note": "Support registries with no pre-existing master IDs"
         }
       ],
-      "blobSha": "daaf6755e02f0f50de9d639f3cd8ab0222fec836",
+      "blobSha": "61d2070ad9ff71764d696522fce7415b8c232a9e",
       "contentMetadata": {
-        "contentLength": 2569
+        "contentLength": 2511
       }
     },
     {
