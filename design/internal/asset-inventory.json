@@ -2777,8 +2777,8 @@
       "references": [
         "src/core/terrain-layer1.mjs"
       ],
-      "blobSha": "a83bea14b079b50fd0f7b28c595b6ef89314409d",
-      "contentLength": 21221,
+      "blobSha": "f7bba460dc6c68d5d26c44c535a22e72bdc05383",
+      "contentLength": 21326,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3443,8 +3443,8 @@
       "references": [
         "src/core/registered-dev2-scene-plan.mjs"
       ],
-      "blobSha": "bc81a2e7795143f7176f516ceaddf9a7b08cbb55",
-      "contentLength": 7632,
+      "blobSha": "1dbea8629055e50265d346810a6a04cdf2a65458",
+      "contentLength": 8437,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -16967,7 +16967,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-dev2-scene-plan.mjs",
       "exists": true,
-      "version": 15,
+      "version": 16,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -17121,11 +17121,17 @@
           "date": "2027-01-02",
           "previousBlobSha": "dabf7d6bc8f26dbf3fe13bdd5de67be5641ab9a0",
           "blobSha": "a83bea14b079b50fd0f7b28c595b6ef89314409d"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "a83bea14b079b50fd0f7b28c595b6ef89314409d",
+          "blobSha": "f7bba460dc6c68d5d26c44c535a22e72bdc05383"
         }
       ],
-      "blobSha": "a83bea14b079b50fd0f7b28c595b6ef89314409d",
+      "blobSha": "f7bba460dc6c68d5d26c44c535a22e72bdc05383",
       "contentMetadata": {
-        "contentLength": 21221
+        "contentLength": 21326
       }
     },
     {
@@ -21691,7 +21697,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-detail-stream.test.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-262",
@@ -21734,11 +21740,17 @@
           "date": "2027-01-02",
           "previousBlobSha": "27919e259446482ebf691624c7faf3b48a659e35",
           "blobSha": "bc81a2e7795143f7176f516ceaddf9a7b08cbb55"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "bc81a2e7795143f7176f516ceaddf9a7b08cbb55",
+          "blobSha": "1dbea8629055e50265d346810a6a04cdf2a65458"
         }
       ],
-      "blobSha": "bc81a2e7795143f7176f516ceaddf9a7b08cbb55",
+      "blobSha": "1dbea8629055e50265d346810a6a04cdf2a65458",
       "contentMetadata": {
-        "contentLength": 7632
+        "contentLength": 8437
       }
     },
     {

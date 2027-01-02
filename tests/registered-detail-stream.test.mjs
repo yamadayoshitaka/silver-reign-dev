@@ -76,3 +76,10 @@ test('wide registered roads exclude vegetation even when their centerline is bey
  const road={id:'wide-road',width:50,centerline:[{x:35,z:0},{x:35,z:40}]};
  assert.equal(generateDetailInstances({...source,roads:[road]}).count,0);
 });
+
+test('registered vegetation slope limit uses physical metres on fine saved heightfields',()=>{
+ const collider={type:'heightfield',width:81,depth:81,cellSizeMeters:.25,originX:0,originZ:0,heights:Array.from({length:81*81},(_,i)=>(i%81)*.25)};
+ const source={...plan,collider,geometry:{...plan.geometry,sectorSizeMeters:10},focus:{x:15,z:15},vegetation:[{id:'slope-rock',masterId:'registered-rock',recipe:{renderProfile:'lowpoly_rock_instanced_v1',visualVariants:[{scale:1}]},cell:{sx:1,sz:1,instanceId:'base-1-1',baseId:'base-master'},count:30,region:[.4,.4,.6,.6],seed:9,scale:1,rotation:0,slopeLimit:40,componentIndex:0}]};
+ assert.equal(generateDetailInstances(source).count,0);
+ assert.ok(generateDetailInstances({...source,vegetation:source.vegetation.map(v=>({...v,slopeLimit:50}))}).count>0);
+});

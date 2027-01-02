@@ -86,7 +86,7 @@ export function generateDetailInstances(plan){
  const {focus,policy,geometry,vegetation,roads,collider,seaLevel}=plan;
  const size=geometry.sectorSizeMeters,originX=geometry.originX??0,originZ=geometry.originZ??0,dist=(x,z)=>Math.hypot(x-focus.x,z-focus.z),radius=policy.detailRadiusMeters;
  const h=(x,z)=>sampleTerrainHeight(collider,x,z);
- const segments=roads.flatMap(r=>r.centerline.slice(1).map((b,i)=>({a:r.centerline[i],b,width:r.width,id:r.id}))).filter(s=>segmentDistance(focus.x,focus.z,s.a,s.b)<radius+size+s.width/2+policy.roadClearanceMarginMeters);
+ const segments=roads.flatMap(r=>r.centerline.slice(1).map((b,i)=>({a:r.centerline[i],b,width:r.width,id:r.id}))).filter(s=>segmentDistance(focus.x,focus.z,s.a,s.b)<=radius+size+s.width/2+policy.roadClearanceMarginMeters);
  const entries=new Map();let count=0,skipped=0;
  // A conservative per-cell road index avoids scanning every road for every foliage instance.
  // The half-diagonal bound guarantees no candidate inside the cell loses a road exclusion.
@@ -108,7 +108,7 @@ export function generateDetailInstances(plan){
    else{u=r[0]+(r[2]-r[0])*random();t=r[1]+(r[3]-r[1])*random()}
    const x=originX+(sx+u)*size,z=originZ+(sz+t)*size, y=h(x,z),scale=(isTree?.78+.44*random():1)*v.scale,rotation=v.rotation+random()*Math.PI*2;
    if(y===null||y<=seaLevel||dist(x,z)>radius||localRoadSegments.some(s=>segmentDistance(x,z,s.a,s.b)<s.width/2+policy.roadClearanceMarginMeters))continue;
-   const probes=[h(x+1,z),h(x-1,z),h(x,z+1),h(x,z-1)];if(probes.some(p=>p===null)||Math.atan(Math.hypot((probes[0]-probes[1])/2,(probes[2]-probes[3])/2))*180/Math.PI>v.slopeLimit)continue;
+   const probeStep=Math.min(1,collider.cellSizeMeters/2),probes=[h(x+probeStep,z),h(x-probeStep,z),h(x,z+probeStep),h(x,z-probeStep)];if(probes.some(p=>p===null)||Math.atan(Math.hypot((probes[0]-probes[1])/(2*probeStep),(probes[2]-probes[3])/(2*probeStep)))*180/Math.PI>v.slopeLimit)continue;
    if(count>=policy.maxVegetationInstances){skipped++;continue}
    if(!entries.has(v.masterId))entries.set(v.masterId,{recipe:v.recipe,instances:[]});
    const variant=v.recipe.visualVariants?.[i%v.recipe.visualVariants.length];entries.get(v.masterId).instances.push({x,y,z,scale:scale*(variant?.scale??1),rotation:rotation+(variant?.rotationY??0),color:variant?.color??'#ffffff',baseId:v.cell.baseId,baseInstanceId:v.cell.instanceId,placementId:v.id,childIndex:JSON.stringify([v.componentIndex,i]),masterId:v.masterId});count++;
