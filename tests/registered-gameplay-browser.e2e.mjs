@@ -9,63 +9,6 @@ const root=process.env.REGISTERED_BROWSER_ORIGIN??'http://127.0.0.1:8769';
 const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try{
 
- // Real saved Erindor shoreline: no synthetic terrain, dummy actor, or clip bypass.
- const shorePage=await browser.newPage({viewport:{width:393,height:873},deviceScaleFactor:1});
- try{
-  await shorePage.goto((process.env.REGISTERED_BROWSER_ORIGIN??'http://127.0.0.1:8769')+'/mock30/?registeredShoreTest=1#/ex-01-map2d-edit');
-  await shorePage.waitForSelector('.erindor-grid .tile');
-  await shorePage.locator('.erindor-grid .tile').nth(379).click();
-  await shorePage.getByRole('button',{name:'3Dプレビュー',exact:true}).click();
-  const shoreBox=shorePage.locator('[data-gameplay-ready="true"]');
-  await shoreBox.waitFor({timeout:180000});
-  const result=await shoreBox.evaluate(async node=>{
-   const shore=JSON.parse(node.dataset.shoreline);
-   if(shore.source!=='registered-saved-L1'||!(shore.landY>shore.seaLevel)||!(shore.waterTerrainY<shore.seaLevel))throw Error('Not a real saved shoreline');
-   const step=node.__registeredShoreStep;if(typeof step!=='function')throw Error('Real registered actor driver unavailable');
-   const dx=shore.water.x-shore.land.x,dz=shore.water.z-shore.land.z,d=Math.hypot(dx,dz);
-   const direction={x:dx/d,z:dz/d};
-   let entered=null,swam=null,dived=null,surfaced=null,exited=null;
-   for(let i=0;i<1200;i++){
-    const s=await step({...direction,dt:1/30});
-    if(s.swimming&&!entered)entered={...s};
-    if(s.swimming&&s.moving&&s.clipName==='swim'&&s.motionSource==='embedded-glb'){swam={...s};break}
-    if(s.hp<=0)throw Error('Actor died before swimming');
-   }
-   if(!entered||!swam)throw Error('Saved shoreline did not trigger embedded GLB swim');
-   // Swim to the registered sea-side sample, not a fixed number of frames: a
-   // long unconditional advance can cross the opposite shoreline on real L1.
-   let deepWater=swam;
-   const distanceToWater=st=>Math.hypot(st.x-shore.water.x,st.z-shore.water.z);
-   const firstDistance=distanceToWater(swam);
-   for(let i=0;i<180&&distanceToWater(deepWater)>0.75;i++){
-    const st=await step({...direction,dt:1/30});
-    if(!st.swimming)throw Error('Left registered water before reaching the sea-side sample: '+JSON.stringify({shore,firstDistance,current:{x:st.x,z:st.z},distance:distanceToWater(st)}));
-    if(distanceToWater(st)>=distanceToWater(deepWater))break;
-    deepWater=st;
-   }
-   if(!deepWater?.swimming)throw Error('No registered water at dive position');
-   for(let i=0;i<300;i++){
-    const s=await step({x:0,z:0,dive:true,dt:1/30});
-    if(s.swimming&&s.submerged&&s.clipName==='dive'&&s.motionSource==='embedded-glb'){dived={...s};break}
-   }
-   if(!dived)throw Error('Real water dive/face immersion failed');
-   let lastSurfaceState=null;
-   for(let i=0;i<360;i++){
-    const s=await step({x:0,z:0,dive:false,dt:1/30});
-    lastSurfaceState={swimming:s.swimming,submerged:s.submerged,footY:s.footY,measuredFaceOffsetM:s.measuredFaceOffsetM,velocityY:s.velocityY,hp:s.hp,clipName:s.clipName};
-    if(s.swimming&&!s.submerged){surfaced={...s};break}
-   }
-   if(!surfaced)throw Error('Surface transition failed: '+JSON.stringify(lastSurfaceState));
-   for(let i=0;i<1200;i++){
-    const s=await step({x:-direction.x,z:-direction.z,dt:1/30});
-    if(!s.swimming&&s.grounded&&s.hp>0){exited={...s};break}
-   }
-   if(!exited)throw Error('Shore exit and landing failed');
-   return {shore,entered:entered.clipName,swam:swam.clipName,dived:dived.clipName,surfaced:surfaced.clipName,exited:exited.clipName,health:exited.hp};
-  });
-  assert.equal(result.swam,'swim');assert.equal(result.dived,'dive');assert.ok(result.health>0);
-  console.log('REGISTERED_REAL_ERINDOR_SHORE_SWIM_DIVE_LAND_PASS',JSON.stringify(result));
- }finally{await shorePage.close()}
  const p=await browser.newPage({viewport:{width:393,height:873},deviceScaleFactor:2,isMobile:true,hasTouch:true});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto(root+'/mock30/#/ex-01-map2d-edit');
@@ -233,4 +176,64 @@ try{
  await p.screenshot({path:'registered-p245-management.png'});
  assert.deepEqual(errors,[]);
  console.log('REGISTERED_GAMEPLAY_REAL_PASS',JSON.stringify({before,after:await asset.evaluate(e=>({...e.dataset}))}));
+ await p.close();
+ // Independent UI, GPU and audio checks must complete before shoreline physics regression.
+ // Real saved Erindor shoreline: no synthetic terrain, dummy actor, or clip bypass.
+ const shorePage=await browser.newPage({viewport:{width:393,height:873},deviceScaleFactor:1});
+ try{
+  await shorePage.goto((process.env.REGISTERED_BROWSER_ORIGIN??'http://127.0.0.1:8769')+'/mock30/?registeredShoreTest=1#/ex-01-map2d-edit');
+  await shorePage.waitForSelector('.erindor-grid .tile');
+  await shorePage.locator('.erindor-grid .tile').nth(379).click();
+  await shorePage.getByRole('button',{name:'3Dプレビュー',exact:true}).click();
+  const shoreBox=shorePage.locator('[data-gameplay-ready="true"]');
+  await shoreBox.waitFor({timeout:180000});
+  const result=await shoreBox.evaluate(async node=>{
+   const shore=JSON.parse(node.dataset.shoreline);
+   if(shore.source!=='registered-saved-L1'||!(shore.landY>shore.seaLevel)||!(shore.waterTerrainY<shore.seaLevel))throw Error('Not a real saved shoreline');
+   const step=node.__registeredShoreStep;if(typeof step!=='function')throw Error('Real registered actor driver unavailable');
+   const dx=shore.water.x-shore.land.x,dz=shore.water.z-shore.land.z,d=Math.hypot(dx,dz);
+   const direction={x:dx/d,z:dz/d};
+   let entered=null,swam=null,dived=null,surfaced=null,exited=null;
+   for(let i=0;i<1200;i++){
+    const s=await step({...direction,dt:1/30});
+    if(s.swimming&&!entered)entered={...s};
+    if(s.swimming&&s.moving&&s.clipName==='swim'&&s.motionSource==='embedded-glb'){swam={...s};break}
+    if(s.hp<=0)throw Error('Actor died before swimming');
+   }
+   if(!entered||!swam)throw Error('Saved shoreline did not trigger embedded GLB swim');
+   // Swim to the registered sea-side sample, not a fixed number of frames: a
+   // long unconditional advance can cross the opposite shoreline on real L1.
+   let deepWater=swam;
+   const distanceToWater=st=>Math.hypot(st.x-shore.water.x,st.z-shore.water.z);
+   const firstDistance=distanceToWater(swam);
+   for(let i=0;i<180&&distanceToWater(deepWater)>0.75;i++){
+    const st=await step({...direction,dt:1/30});
+    if(!st.swimming)throw Error('Left registered water before reaching the sea-side sample: '+JSON.stringify({shore,firstDistance,current:{x:st.x,z:st.z},distance:distanceToWater(st)}));
+    if(distanceToWater(st)>=distanceToWater(deepWater))break;
+    deepWater=st;
+   }
+   if(!deepWater?.swimming)throw Error('No registered water at dive position');
+   for(let i=0;i<300;i++){
+    const s=await step({x:0,z:0,dive:true,dt:1/30});
+    if(s.swimming&&s.submerged&&s.clipName==='dive'&&s.motionSource==='embedded-glb'){dived={...s};break}
+   }
+   if(!dived)throw Error('Real water dive/face immersion failed');
+   let lastSurfaceState=null;
+   for(let i=0;i<360;i++){
+    const s=await step({x:0,z:0,dive:false,dt:1/30});
+    lastSurfaceState={swimming:s.swimming,submerged:s.submerged,footY:s.footY,measuredFaceOffsetM:s.measuredFaceOffsetM,velocityY:s.velocityY,hp:s.hp,clipName:s.clipName};
+    if(s.swimming&&!s.submerged){surfaced={...s};break}
+   }
+   if(!surfaced)throw Error('Surface transition failed: '+JSON.stringify(lastSurfaceState));
+   for(let i=0;i<1200;i++){
+    const s=await step({x:-direction.x,z:-direction.z,dt:1/30});
+    if(!s.swimming&&s.grounded&&s.hp>0){exited={...s};break}
+   }
+   if(!exited)throw Error('Shore exit and landing failed');
+   return {shore,entered:entered.clipName,swam:swam.clipName,dived:dived.clipName,surfaced:surfaced.clipName,exited:exited.clipName,health:exited.hp};
+  });
+  assert.equal(result.swam,'swim');assert.equal(result.dived,'dive');assert.ok(result.health>0);
+  console.log('REGISTERED_REAL_ERINDOR_SHORE_SWIM_DIVE_LAND_PASS',JSON.stringify(result));
+ }finally{await shorePage.close()}
+
 }finally{await browser.close()}

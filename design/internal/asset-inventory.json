@@ -3152,8 +3152,8 @@
         "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
         "tests/registered-gameplay-hud-browser.mjs"
       ],
-      "blobSha": "51eb49af33dee38bb4241806ff40ee283375f600",
-      "contentLength": 18962,
+      "blobSha": "8a75856b23c51620896dc4290236d59fdef2ae5a",
+      "contentLength": 19073,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -19535,9 +19535,9 @@
           "note": "Batch: deep-water shoreline acceptance and registered audio action-ID integrity"
         }
       ],
-      "blobSha": "51eb49af33dee38bb4241806ff40ee283375f600",
+      "blobSha": "8a75856b23c51620896dc4290236d59fdef2ae5a",
       "contentMetadata": {
-        "contentLength": 18962
+        "contentLength": 19073
       }
     },
     {
