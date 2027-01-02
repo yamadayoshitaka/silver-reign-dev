@@ -22,7 +22,21 @@ else{
   const surfacePalette=registry.previewSurfacePalette??{};
   for(const [id,color] of Object.entries(surfacePalette)){if(!/^#[0-9a-fA-F]{6}$/.test(color))throw Error('不正な地形パレット: '+id)}
   const tile=16;canvas.width=Math.min(4096,(bounds.maxX-bounds.minX+1)*tile);canvas.height=Math.min(4096,(bounds.maxZ-bounds.minZ+1)*tile);
-  for(const cell of cells){if(!Number.isSafeInteger(cell.x)||!Number.isSafeInteger(cell.z))throw Error('不正な2D区画座標');const color=surfacePalette[cell.surfaceMasterId];if(color){ctx.fillStyle=color;ctx.fillRect((cell.x-bounds.minX)*tile,(cell.z-bounds.minZ)*tile,tile,tile)}}
+  const cellIndex=new Map();for(const cell of cells){if(!Number.isSafeInteger(cell.x)||!Number.isSafeInteger(cell.z))throw Error('不正な2D区画座標');const key=cell.x+','+cell.z;if(cellIndex.has(key))throw Error('重複した保存2D区画: '+key);cellIndex.set(key,cell)}
+  for(const cell of cells){const color=surfacePalette[cell.surfaceMasterId];if(color){ctx.fillStyle=color;ctx.fillRect((cell.x-bounds.minX)*tile,(cell.z-bounds.minZ)*tile,tile,tile)}}
+  // Saved 2D cells remain authoritative. Blend only registered adjacent land surfaces,
+  // never paint across water, roads, missing cells or unknown master IDs.
+  const boundaryWidth=Math.max(0,Math.min(tile/3,Number(registry.previewBoundaryBlendPixels??3)));
+  if(!Number.isFinite(boundaryWidth))throw Error('不正な境界ブレンド幅');
+  if(boundaryWidth>0)for(const cell of cells){const a=surfacePalette[cell.surfaceMasterId];if(!a)continue;const x=(cell.x-bounds.minX)*tile,z=(cell.z-bounds.minZ)*tile;
+    for(const [dx,dz] of [[1,0],[0,1]]){const other=cellIndex.get((cell.x+dx)+','+(cell.z+dz));const b=other&&surfacePalette[other.surfaceMasterId];if(!b||a===b)continue;
+      const horizontal=dx===1,edgeX=x+(horizontal?tile:0),edgeZ=z+(horizontal?0:tile);
+      const grad=horizontal?ctx.createLinearGradient(edgeX-boundaryWidth,0,edgeX+boundaryWidth,0):ctx.createLinearGradient(0,edgeZ-boundaryWidth,0,edgeZ+boundaryWidth);
+      grad.addColorStop(0,a);grad.addColorStop(1,b);ctx.fillStyle=grad;
+      if(horizontal)ctx.fillRect(edgeX-boundaryWidth,z,boundaryWidth*2,tile);
+      else ctx.fillRect(x,edgeZ-boundaryWidth,tile,boundaryWidth*2);
+    }
+  }
   paintRegisteredOcean2D(ctx,ocean,{tilePixels:tile,offsetX:-bounds.minX*tile,offsetY:-bounds.minZ*tile});
   const target=document.getElementById('three'),scene=new THREE.Scene();scene.background=new THREE.Color('#a4bdc4');
   scene.add(new THREE.HemisphereLight(0xffffff,0x60766b,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(12,25,15);scene.add(sun);
