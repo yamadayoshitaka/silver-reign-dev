@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 76,
+  "completedChildren": 98,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -2173,8 +2173,29 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "src/core/registered-actor-runtime.mjs",
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            "design/registered-actor-runtime.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Registered transition/periodic audio events; actual browser Audio.play land, footstep, three water effects, attack, all full CI."
+        }
+      ],
       "externalDesignIds": [
         "EX-04-AUDIO-LIST",
         "EX-01-MAP3D-PREVIEW"
@@ -2221,8 +2242,29 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "src/core/registered-actor-runtime.mjs",
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            "design/registered-actor-runtime.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Registered transition/periodic audio events; actual browser Audio.play land, footstep, three water effects, attack, all full CI."
+        }
+      ],
       "externalDesignIds": [
         "EX-04-AUDIO-LIST",
         "EX-01-MAP3D-PREVIEW"
@@ -4035,8 +4077,29 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "design/registered-test-props.json",
+            "src/core/registered-test-props.mjs",
+            "tests/registered-dev2-scene.test.mjs",
+            "tests/registered-adopted-props-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "User-approved development-only seven-component original GLB; explicit saved 2D placement, entrance passage and wall obstruction; actual loaded component IDs, fixed 800/105/3010 and 2468 exact rock bounds/actual local approach. No canonical placement."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
@@ -4089,8 +4152,29 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "design/registered-test-props.json",
+            "src/core/registered-test-props.mjs",
+            "tests/registered-dev2-scene.test.mjs",
+            "tests/registered-adopted-props-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "User-approved development-only seven-component original GLB; explicit saved 2D placement, entrance passage and wall obstruction; actual loaded component IDs, fixed 800/105/3010 and 2468 exact rock bounds/actual local approach. No canonical placement."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
@@ -4140,8 +4224,29 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "design/registered-test-props.json",
+            "src/core/registered-test-props.mjs",
+            "tests/registered-dev2-scene.test.mjs",
+            "tests/registered-adopted-props-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "User-approved development-only seven-component original GLB; explicit saved 2D placement, entrance passage and wall obstruction; actual loaded component IDs, fixed 800/105/3010 and 2468 exact rock bounds/actual local approach. No canonical placement."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
@@ -4189,8 +4294,29 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "design/registered-test-props.json",
+            "src/core/registered-test-props.mjs",
+            "tests/registered-dev2-scene.test.mjs",
+            "tests/registered-adopted-props-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "User-approved development-only seven-component original GLB; explicit saved 2D placement, entrance passage and wall obstruction; actual loaded component IDs, fixed 800/105/3010 and 2468 exact rock bounds/actual local approach. No canonical placement."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
@@ -4614,8 +4740,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "design/registered-test-props.json",
+            "src/core/registered-test-props.mjs",
+            "src/viewer/registered-test-prop-three.mjs",
+            "src/viewer/registered-dev2-three.mjs",
+            "tests/registered-adopted-assets.test.mjs",
+            "tests/registered-adopted-props-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Approved development-only exact six CC0-declared source LOD GLBs, registered event/program flow, actual saved 2D placements, UV flow, actual looping original ambience, distance start/stop. No inland physical swimming or formal placement claimed."
+        }
+      ],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
       ],
@@ -4659,8 +4808,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "design/registered-test-props.json",
+            "src/core/registered-test-props.mjs",
+            "src/viewer/registered-test-prop-three.mjs",
+            "src/viewer/registered-dev2-three.mjs",
+            "tests/registered-adopted-assets.test.mjs",
+            "tests/registered-adopted-props-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Approved development-only exact six CC0-declared source LOD GLBs, registered event/program flow, actual saved 2D placements, UV flow, actual looping original ambience, distance start/stop. No inland physical swimming or formal placement claimed."
+        }
+      ],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
       ],
@@ -4713,8 +4885,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "design/registered-test-props.json",
+            "src/core/registered-test-props.mjs",
+            "src/viewer/registered-test-prop-three.mjs",
+            "src/viewer/registered-dev2-three.mjs",
+            "tests/registered-adopted-assets.test.mjs",
+            "tests/registered-adopted-props-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Approved development-only exact six CC0-declared source LOD GLBs, registered event/program flow, actual saved 2D placements, UV flow, actual looping original ambience, distance start/stop. No inland physical swimming or formal placement claimed."
+        }
+      ],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
       ]
@@ -4763,8 +4958,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "design/registered-test-props.json",
+            "src/core/registered-test-props.mjs",
+            "src/viewer/registered-test-prop-three.mjs",
+            "src/viewer/registered-dev2-three.mjs",
+            "tests/registered-adopted-assets.test.mjs",
+            "tests/registered-adopted-props-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Approved development-only exact six CC0-declared source LOD GLBs, registered event/program flow, actual saved 2D placements, UV flow, actual looping original ambience, distance start/stop. No inland physical swimming or formal placement claimed."
+        }
+      ],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
       ]
@@ -4814,8 +5032,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "design/registered-test-props.json",
+            "src/core/registered-test-props.mjs",
+            "src/viewer/registered-test-prop-three.mjs",
+            "src/viewer/registered-dev2-three.mjs",
+            "tests/registered-adopted-assets.test.mjs",
+            "tests/registered-adopted-props-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Approved development-only exact six CC0-declared source LOD GLBs, registered event/program flow, actual saved 2D placements, UV flow, actual looping original ambience, distance start/stop. No inland physical swimming or formal placement claimed."
+        }
+      ],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
       ]
@@ -4863,8 +5104,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "design/registered-test-props.json",
+            "src/core/registered-test-props.mjs",
+            "src/viewer/registered-test-prop-three.mjs",
+            "src/viewer/registered-dev2-three.mjs",
+            "tests/registered-adopted-assets.test.mjs",
+            "tests/registered-adopted-props-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Approved development-only exact six CC0-declared source LOD GLBs, registered event/program flow, actual saved 2D placements, UV flow, actual looping original ambience, distance start/stop. No inland physical swimming or formal placement claimed."
+        }
+      ],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
       ]
@@ -5454,8 +5718,30 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "src/core/registered-gameplay-master-resolution.mjs",
+            "mock30/views.mjs",
+            "mock30/runtime.mjs",
+            "tests/registered-dev2-scene.test.mjs",
+            "tests/registered-master-rebind-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Actual registry CRUD/version/impact and deletion protection, source and ID resolution, saved delta reload, different verified audio in real walking and scope isolation. Browser context only; default asset unchanged."
+        }
+      ],
       "externalDesignIds": [
         "EX-07-EVENT-PROGRAM-STUDIO",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -5509,8 +5795,30 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "src/core/registered-gameplay-master-resolution.mjs",
+            "mock30/views.mjs",
+            "mock30/runtime.mjs",
+            "tests/registered-dev2-scene.test.mjs",
+            "tests/registered-master-rebind-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Actual registry CRUD/version/impact and deletion protection, source and ID resolution, saved delta reload, different verified audio in real walking and scope isolation. Browser context only; default asset unchanged."
+        }
+      ],
       "externalDesignIds": [
         "EX-07-EVENT-PROGRAM-STUDIO",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -5567,8 +5875,30 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "src/core/registered-gameplay-master-resolution.mjs",
+            "mock30/views.mjs",
+            "mock30/runtime.mjs",
+            "tests/registered-dev2-scene.test.mjs",
+            "tests/registered-master-rebind-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Actual registry CRUD/version/impact and deletion protection, source and ID resolution, saved delta reload, different verified audio in real walking and scope isolation. Browser context only; default asset unchanged."
+        }
+      ],
       "externalDesignIds": [
         "EX-07-EVENT-PROGRAM-STUDIO",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -5620,8 +5950,30 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "src/core/registered-gameplay-master-resolution.mjs",
+            "mock30/views.mjs",
+            "mock30/runtime.mjs",
+            "tests/registered-dev2-scene.test.mjs",
+            "tests/registered-master-rebind-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Actual registry CRUD/version/impact and deletion protection, source and ID resolution, saved delta reload, different verified audio in real walking and scope isolation. Browser context only; default asset unchanged."
+        }
+      ],
       "externalDesignIds": [
         "EX-07-EVENT-PROGRAM-STUDIO",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -6338,8 +6690,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "src/core/registered-actor-runtime.mjs",
+            "src/core/registered-gameplay-master-resolution.mjs",
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "design/registered-actor-runtime.json",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            "tests/registered-master-rebind-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Registered event/program/action/motion and audio dispatcher; actual embedded motion, land/water/attack and successful Audio.play, duplicate/lifecycle/ID regression and validated runtime binding."
+        }
+      ],
       "externalDesignIds": [
         "EX-07-EVENT-PROGRAM-STUDIO",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -6386,8 +6761,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "src/core/registered-actor-runtime.mjs",
+            "src/core/registered-gameplay-master-resolution.mjs",
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "design/registered-actor-runtime.json",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            "tests/registered-master-rebind-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Registered event/program/action/motion and audio dispatcher; actual embedded motion, land/water/attack and successful Audio.play, duplicate/lifecycle/ID regression and validated runtime binding."
+        }
+      ],
       "externalDesignIds": [
         "EX-07-EVENT-PROGRAM-STUDIO",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -6434,8 +6832,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "src/core/registered-actor-runtime.mjs",
+            "src/core/registered-gameplay-master-resolution.mjs",
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "design/registered-actor-runtime.json",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            "tests/registered-master-rebind-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Registered event/program/action/motion and audio dispatcher; actual embedded motion, land/water/attack and successful Audio.play, duplicate/lifecycle/ID regression and validated runtime binding."
+        }
+      ],
       "externalDesignIds": [
         "EX-07-EVENT-PROGRAM-STUDIO",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -6484,8 +6905,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "src/core/registered-actor-runtime.mjs",
+            "src/core/registered-gameplay-master-resolution.mjs",
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "design/registered-actor-runtime.json",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            "tests/registered-master-rebind-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Registered event/program/action/motion and audio dispatcher; actual embedded motion, land/water/attack and successful Audio.play, duplicate/lifecycle/ID regression and validated runtime binding."
+        }
+      ],
       "externalDesignIds": [
         "EX-07-EVENT-PROGRAM-STUDIO",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -6537,8 +6981,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "src/core/registered-actor-runtime.mjs",
+            "src/core/registered-gameplay-master-resolution.mjs",
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "design/registered-actor-runtime.json",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            "tests/registered-master-rebind-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Registered event/program/action/motion and audio dispatcher; actual embedded motion, land/water/attack and successful Audio.play, duplicate/lifecycle/ID regression and validated runtime binding."
+        }
+      ],
       "externalDesignIds": [
         "EX-07-EVENT-PROGRAM-STUDIO",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -6587,8 +7054,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "01e27dfdeb8b7e595336a7eef178f689f241c12e",
+          "changedFiles": [
+            "src/core/registered-actor-runtime.mjs",
+            "src/core/registered-gameplay-master-resolution.mjs",
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "design/registered-actor-runtime.json",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            "tests/registered-master-rebind-browser.mjs"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53257127192,
+          "ciCommit": "0cb93c4e0b2f521ceddf77e1ad156718d9ddb263",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json"
+          ],
+          "acceptanceDetails": "Registered event/program/action/motion and audio dispatcher; actual embedded motion, land/water/attack and successful Audio.play, duplicate/lifecycle/ID regression and validated runtime binding."
+        }
+      ],
       "externalDesignIds": [
         "EX-07-EVENT-PROGRAM-STUDIO",
         "EX-09-ACTION-MASTER-STUDIO",

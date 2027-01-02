@@ -2880,8 +2880,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "e0c0807f420417bb1c2cf913e0fed7354f123ad0",
-      "contentLength": 69154,
+      "blobSha": "4c2d3a88785015f7969ee43826cf14ffe56f5e4e",
+      "contentLength": 70764,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2898,8 +2898,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "51fd41edf17a6e7e829be3b690aa0a7f8068e303",
-      "contentLength": 96169,
+      "blobSha": "485a75496972ddb01f01ee9b3438e2f02d0cac56",
+      "contentLength": 102568,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3211,9 +3211,9 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "contentLength": 284555,
+      "contentLength": 308943,
       "verifiedBy": "exact local Git blob hash",
-      "blobSha": "f4a317f6816c53a37f28a529b3fae1ab0ef808ac"
+      "blobSha": "b50073c5290fe5cc53768eeca7274800395f56bd"
     },
     {
       "path": "scripts/instant-dev-ledger.mjs",
@@ -18505,7 +18505,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 89,
+      "version": 90,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -19133,11 +19133,18 @@
           "previousBlobSha": "e8666cf3a3c4582d7de8d9b02b437822ea22a18d",
           "blobSha": "e0c0807f420417bb1c2cf913e0fed7354f123ad0",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "e0c0807f420417bb1c2cf913e0fed7354f123ad0",
+          "blobSha": "4c2d3a88785015f7969ee43826cf14ffe56f5e4e",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "e0c0807f420417bb1c2cf913e0fed7354f123ad0",
+      "blobSha": "4c2d3a88785015f7969ee43826cf14ffe56f5e4e",
       "contentMetadata": {
-        "contentLength": 69154
+        "contentLength": 70764
       }
     },
     {
@@ -19171,7 +19178,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-batch-ledger.json",
       "exists": true,
-      "version": 7,
+      "version": 8,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -19225,11 +19232,18 @@
           "previousBlobSha": "7bcead0e460f38da96a8d3bf9597c8081acd9301",
           "blobSha": "51fd41edf17a6e7e829be3b690aa0a7f8068e303",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "51fd41edf17a6e7e829be3b690aa0a7f8068e303",
+          "blobSha": "485a75496972ddb01f01ee9b3438e2f02d0cac56",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "51fd41edf17a6e7e829be3b690aa0a7f8068e303",
+      "blobSha": "485a75496972ddb01f01ee9b3438e2f02d0cac56",
       "contentMetadata": {
-        "contentLength": 96169
+        "contentLength": 102568
       }
     },
     {
@@ -21344,7 +21358,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 47,
+      "version": 48,
       "dependencies": [],
       "dependents": [
         {
@@ -21684,12 +21698,19 @@
           "previousBlobSha": "440946e1530ddeedbf847b9f2cd7678c7795a148",
           "blobSha": "f4a317f6816c53a37f28a529b3fae1ab0ef808ac",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "f4a317f6816c53a37f28a529b3fae1ab0ef808ac",
+          "blobSha": "b50073c5290fe5cc53768eeca7274800395f56bd",
+          "note": "New DEV change; CI verification pending"
         }
       ],
       "contentMetadata": {
-        "contentLength": 284555
+        "contentLength": 308943
       },
-      "blobSha": "f4a317f6816c53a37f28a529b3fae1ab0ef808ac"
+      "blobSha": "b50073c5290fe5cc53768eeca7274800395f56bd"
     },
     {
       "assetId": "FILE-303",
