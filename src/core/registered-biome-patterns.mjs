@@ -19,6 +19,8 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
  const knownLegacy=new Set(existingIds);
  const out=[];
  const seenCells=new Set();
+ const savedCellsByPosition=new Map();
+ for(const cell of savedMap.cells){assert(Number.isSafeInteger(cell?.x)&&Number.isSafeInteger(cell?.z),'invalid cell coordinate');const key=cell.x+':'+cell.z;assert(!savedCellsByPosition.has(key),'duplicate saved cell');savedCellsByPosition.set(key,cell)}
  const exclusions=new Set(registry.placementExclusions?.surfaceMasterIds??[]);
  assert([...exclusions].every(id=>typeof id==='string'&&id.length>0),'invalid exclusion master');
  const maximumSlope=registry.placementExclusions?.maxSlopeDegrees??45;
@@ -35,7 +37,8 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
   const pattern=patternsBySurface.get(cell.surfaceMasterId);
   if(!pattern)continue;
   assert(Array.isArray(pattern.objects)&&pattern.objects.length>0&&pattern.objects.every(o=>(registered.has(o.masterId)||knownLegacy.has(o.masterId))&&Number.isFinite(o.weight)&&o.weight>0),'unregistered object or invalid weight');
-  const total=pattern.objects.reduce((s,o)=>s+o.weight,0),rng=rand(hash([savedMap.revision,cell.x,cell.z,pattern.id].join(':')));
+  // Unchanged saved 2D cells keep their candidate placements across revision bumps.
+  const total=pattern.objects.reduce((s,o)=>s+o.weight,0),rng=rand(hash([cell.x,cell.z,cell.surfaceMasterId,pattern.id].join(':')));
   const density=pattern.densityPerCell??densityPerCell;
   assert(Number.isSafeInteger(density)&&density>=0&&density<=12,'invalid biome density');
   assert(out.length+density<=maxCandidates,'candidate budget exceeded');
@@ -50,7 +53,16 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
    assert(Number.isFinite(scaleVariation)&&scaleVariation>=0&&scaleVariation<=0.5,'invalid scale jitter');
    const finalScale=scale*(1+(rng()*2-1)*scaleVariation);
    const yawRadians=rng()*Math.PI*2;
-   out.push({candidateId:pattern.id+':'+cell.x+':'+cell.z+':'+i,patternId:pattern.id,masterId:selected.masterId,x:cell.x+inset+rng()*(1-2*inset),z:cell.z+inset+rng()*(1-2*inset),scale:finalScale,yawRadians,sourceRevision:savedMap.revision,sourceSurfaceMasterId:cell.surfaceMasterId,slopeReviewRequired:cell.slopeDegrees===undefined,status:'preview-only',formalPlacementAllowed:false});
+   let x=cell.x+inset+rng()*(1-2*inset),z=cell.z+inset+rng()*(1-2*inset);
+   const shoreInset=registry.previewRenderPolicy?.waterRoadEdgeInsetFraction??0;
+   assert(Number.isFinite(shoreInset)&&shoreInset>=0&&shoreInset<.5,'invalid water/road edge inset');
+   if(shoreInset>0){const blocked=(dx,dz)=>{const n=savedCellsByPosition.get((cell.x+dx)+':'+(cell.z+dz));return n&&(exclusions.has(n.surfaceMasterId)||n.placementBlocked===true)};
+    if(blocked(-1,0))x=Math.max(x,cell.x+shoreInset);
+    if(blocked(1,0))x=Math.min(x,cell.x+1-shoreInset);
+    if(blocked(0,-1))z=Math.max(z,cell.z+shoreInset);
+    if(blocked(0,1))z=Math.min(z,cell.z+1-shoreInset);
+   }
+   out.push({candidateId:pattern.id+':'+cell.x+':'+cell.z+':'+i,patternId:pattern.id,masterId:selected.masterId,x,z,scale:finalScale,yawRadians,sourceRevision:savedMap.revision,sourceSurfaceMasterId:cell.surfaceMasterId,slopeReviewRequired:cell.slopeDegrees===undefined,status:'preview-only',formalPlacementAllowed:false});
   }
  }
  return out;
