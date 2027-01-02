@@ -28,7 +28,7 @@ export function paintRegisteredOcean2D(ctx,tiles,{tilePixels,offsetX=0,offsetY=0
   for(const [dx,dz,x0,x1,y0,y1] of neighbors){
    if(occupied.has((tile.x+dx)+','+(tile.z+dz)))continue;
    const gradient=ctx.createLinearGradient(x0,y0,x1,y1);
-   gradient.addColorStop(0,shoreColor);gradient.addColorStop(1,tile.color);
+   const coastAtStart=dx<0||dz<0;gradient.addColorStop(0,coastAtStart?shoreColor:tile.color);gradient.addColorStop(1,coastAtStart?tile.color:shoreColor);
    ctx.fillStyle=gradient;
    if(dx<0)ctx.fillRect(x,y,edge,tilePixels);
    else if(dx>0)ctx.fillRect(x+tilePixels-edge,y,edge,tilePixels);
