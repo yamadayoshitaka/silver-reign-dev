@@ -162,5 +162,19 @@
     "未登録IDを配置・保存・3D生成に通さない",
     "保存失敗時に旧revisionを維持"
   ],
-  "mockLimitations": "ブラウザ内の一時状態のみ。永続保存・マスタ接続・実3D生成は未実装"
+  "mockLimitations": "ブラウザ内の一時状態のみ。永続保存・マスタ接続・実3D生成は未実装",
+  "oceanSurface": {
+    "masterId": "SURFACE-OCEAN-2D-V1",
+    "masterRegistry": "design/biome-nature-ocean-candidates.json",
+    "sourceOfTruth": "saved 2D stage map revision",
+    "paintProgram": "src/core/registered-ocean2d.mjs",
+    "status": "test-only",
+    "requiredFields": [
+      "surfaceMasterId",
+      "x",
+      "z",
+      "waterDepthMeters"
+    ],
+    "derived3D": "saved revision only; no direct 3D placement"
+  }
 }
