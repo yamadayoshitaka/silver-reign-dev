@@ -1,0 +1,37 @@
+name: Layer 3 Blender GLB candidates
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev-walk3d]
+    paths:
+      - scripts/blender-layer3-candidates.py
+      - .github/workflows/layer3-blender-candidates.yml
+permissions:
+  contents: read
+jobs:
+  blender-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: sudo apt-get update -qq && sudo apt-get install -y blender
+      - name: Generate 16 candidate GLBs
+        run: blender -b --factory-startup --python scripts/blender-layer3-candidates.py
+      - name: Verify generated files
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('assets/generated/layer3-candidates')
+          data=json.loads((root/'candidate-manifest.json').read_text())
+          assert len(data['assets'])==16
+          for row in data['assets']:
+              p=pathlib.Path(row['path'])
+              assert p.is_file() and p.stat().st_size>100 and p.read_bytes()[:4]==b'glTF'
+          print('Verified 16 GLB candidates')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: layer3-blender-candidate-glbs
+          path: assets/generated/layer3-candidates/
+          retention-days: 14
