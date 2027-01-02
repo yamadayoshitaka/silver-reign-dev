@@ -17068,7 +17068,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-dev2-three.mjs",
       "exists": true,
-      "version": 13,
+      "version": 14,
       "dependencies": [
         {
           "targetId": "FILE-262",
@@ -17200,11 +17200,17 @@
           "previousBlobSha": "bdf67becdd481aa247703c50ad7f329d2e847e8f",
           "blobSha": "a912ee976bb1c3c25cde56c64068cdc50e697bd5",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "a912ee976bb1c3c25cde56c64068cdc50e697bd5",
+          "blobSha": "a5fd5640366dc9f65fef859f2ea13801b2f7ea93"
         }
       ],
-      "blobSha": "a912ee976bb1c3c25cde56c64068cdc50e697bd5",
+      "blobSha": "a5fd5640366dc9f65fef859f2ea13801b2f7ea93",
       "contentMetadata": {
-        "contentLength": 30556
+        "contentLength": 31153
       }
     },
     {
