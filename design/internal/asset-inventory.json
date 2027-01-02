@@ -335,7 +335,7 @@
     },
     {
       "path": "src/viewer/load-saved-stage-scene.mjs",
-      "blobSha": "007704e64c182948d2969e09c4c48df851b34880",
+      "blobSha": "79bd3c9e0ab03825608ed49050db805a68a47bf2",
       "exists": true,
       "kind": "code",
       "references": [
@@ -344,7 +344,7 @@
         "src/viewer/render-scene-three.mjs"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 4528
+      "contentLength": 4724
     },
     {
       "path": "tests/load-saved-stage-scene.test.mjs",
@@ -5584,8 +5584,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/load-saved-stage-scene.mjs",
       "exists": true,
-      "blobSha": "007704e64c182948d2969e09c4c48df851b34880",
-      "version": 8,
+      "blobSha": "79bd3c9e0ab03825608ed49050db805a68a47bf2",
+      "version": 9,
       "dependencies": [
         {
           "targetId": "FILE-024",
@@ -5616,7 +5616,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4528
+        "contentLength": 4724
       },
       "changeHistory": [
         {
@@ -5667,6 +5667,13 @@
           "previousBlobSha": "eb3fa384838c1481302db73726e88051bf66e68b",
           "blobSha": "007704e64c182948d2969e09c4c48df851b34880",
           "note": "Serialize saved 2D commit and registered 3D event, guard render activation failure"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "007704e64c182948d2969e09c4c48df851b34880",
+          "blobSha": "79bd3c9e0ab03825608ed49050db805a68a47bf2",
+          "note": "Wire revision-shared registered GLB cache and skinned clone adapter through saved-stage pipeline"
         }
       ],
       "ciEvidence": {
