@@ -2743,8 +2743,8 @@
         "design/character-management-registry.json",
         "design/p245-dev-viewer-character.json"
       ],
-      "blobSha": "33f0ca453c09647311d86e0a1e89397f719d7fd7",
-      "contentLength": 4602,
+      "blobSha": "f5d5cc54f385abaf0f9d6b5a6657005fc2863c26",
+      "contentLength": 4640,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2777,8 +2777,8 @@
       "references": [
         "src/core/terrain-layer1.mjs"
       ],
-      "blobSha": "9f3e28a58e25aa6f67fbe56c77e47d37956cf3b8",
-      "contentLength": 24757,
+      "blobSha": "aa8dddd4004a9e03473bb478b39e1a7dae3d8d41",
+      "contentLength": 24987,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17203,7 +17203,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/dev2-registered-test-profile.json",
       "exists": true,
-      "version": 9,
+      "version": 10,
       "dependencies": [
         {
           "targetId": "FILE-249",
@@ -17315,11 +17315,18 @@
           "previousBlobSha": "ec70212200c0d4e3417d80da126d80e5e5985227",
           "blobSha": "33f0ca453c09647311d86e0a1e89397f719d7fd7",
           "note": "Data-driven L3 clustering and scale; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "33f0ca453c09647311d86e0a1e89397f719d7fd7",
+          "blobSha": "f5d5cc54f385abaf0f9d6b5a6657005fc2863c26",
+          "note": "L3 cluster center and scale validation; CI pending"
         }
       ],
-      "blobSha": "33f0ca453c09647311d86e0a1e89397f719d7fd7",
+      "blobSha": "f5d5cc54f385abaf0f9d6b5a6657005fc2863c26",
       "contentMetadata": {
-        "contentLength": 4602
+        "contentLength": 4640
       }
     },
     {
@@ -17462,7 +17469,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-dev2-scene-plan.mjs",
       "exists": true,
-      "version": 20,
+      "version": 21,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -17649,11 +17656,18 @@
           "previousBlobSha": "bf1fdad63147e304b320b4243feaea6d2eed724f",
           "blobSha": "9f3e28a58e25aa6f67fbe56c77e47d37956cf3b8",
           "note": "Data-driven L3 clustering and scale; CI pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "9f3e28a58e25aa6f67fbe56c77e47d37956cf3b8",
+          "blobSha": "aa8dddd4004a9e03473bb478b39e1a7dae3d8d41",
+          "note": "L3 cluster center and scale validation; CI pending"
         }
       ],
-      "blobSha": "9f3e28a58e25aa6f67fbe56c77e47d37956cf3b8",
+      "blobSha": "aa8dddd4004a9e03473bb478b39e1a7dae3d8d41",
       "contentMetadata": {
-        "contentLength": 24757
+        "contentLength": 24987
       }
     },
     {
