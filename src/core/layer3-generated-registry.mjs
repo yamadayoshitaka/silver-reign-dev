@@ -25,5 +25,15 @@ export function mergeLayer3CandidateMasters(registry,generated){
   if(!seenVariants.has(id))throw Error('Missing generated variant: '+id);
  }
  if(seenVariants.size!==160)throw Error('Expected exactly 160 generated masters');
- return {...registry,modelAssets:assets,generatedCandidateCount:160,formalPlacementAllowed:false};
+ // Add tree families only to the forest biome, never to roads, water or other surfaces.
+ // This is an opt-in preview overlay; the persisted 2D map and approved masters remain untouched.
+ const biomePatterns=(registry.biomePatterns??[]).map(pattern=>{
+  if(!pattern.surfaceMasterIds?.some(id=>id==='forest'||id==='forest_floor'))return pattern;
+  const trees=[
+   {masterId:'ERD_BROADLEAF_V01_LOD0_CANDIDATE',weight:.22,scaleTiers:[.65,.9,1.15]},
+   {masterId:'ERD_CONIFER_V01_LOD0_CANDIDATE',weight:.18,scaleTiers:[.7,1,1.2]}
+  ];
+  return {...pattern,objects:[...pattern.objects,...trees]};
+ });
+ return {...registry,modelAssets:assets,biomePatterns,generatedCandidateCount:160,formalPlacementAllowed:false};
 }
