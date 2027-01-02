@@ -4118,8 +4118,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "a590ff6a1b5ba7e87f32bc793098960a3e398e0b",
-      "contentLength": 10827,
+      "blobSha": "e5898841617d783f77cad9631a2b4ee540689540",
+      "contentLength": 11130,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4136,8 +4136,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "ea9ced88d4d6889a0eb51b524898f319f87cf4a1",
-      "contentLength": 4740,
+      "blobSha": "4a83451626f998dcdbf44d478fc5cf3f7b937d67",
+      "contentLength": 5722,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -25269,7 +25269,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/biome-nature-ocean-candidates.json",
       "exists": true,
-      "version": 13,
+      "version": 14,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25367,10 +25367,19 @@
           "note": "Render master-colored saved 2D terrain cells in both 2D and 3D candidate preview, report omitted GLBs"
         }
       ],
-      "blobSha": "a590ff6a1b5ba7e87f32bc793098960a3e398e0b",
+      "blobSha": "e5898841617d783f77cad9631a2b4ee540689540",
       "contentMetadata": {
-        "contentLength": 10827
-      }
+        "contentLength": 11130
+      },
+      "history": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "a590ff6a1b5ba7e87f32bc793098960a3e398e0b",
+          "blobSha": "e5898841617d783f77cad9631a2b4ee540689540",
+          "note": "Stable 2D biome preview candidates and water-road edge setbacks"
+        }
+      ]
     },
     {
       "assetId": "FILE-396",
@@ -25403,7 +25412,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-biome-patterns.mjs",
       "exists": true,
-      "version": 9,
+      "version": 10,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25466,9 +25475,9 @@
           "note": "Master-driven water road slope and blocked-cell exclusion for layer-3 placement"
         }
       ],
-      "blobSha": "ea9ced88d4d6889a0eb51b524898f319f87cf4a1",
+      "blobSha": "4a83451626f998dcdbf44d478fc5cf3f7b937d67",
       "contentMetadata": {
-        "contentLength": 4740
+        "contentLength": 5722
       },
       "history": [
         {
@@ -25477,6 +25486,13 @@
           "previousBlobSha": "62e7fc60193f560a179d2b0718bf8aaa55ed4385",
           "blobSha": "ea9ced88d4d6889a0eb51b524898f319f87cf4a1",
           "note": "Candidate slope review audit and preview status"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "ea9ced88d4d6889a0eb51b524898f319f87cf4a1",
+          "blobSha": "4a83451626f998dcdbf44d478fc5cf3f7b937d67",
+          "note": "Stable 2D biome preview candidates and water-road edge setbacks"
         }
       ]
     },
