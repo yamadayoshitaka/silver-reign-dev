@@ -21,3 +21,18 @@ test('registered delta storage failure leaves local transaction unchanged',async
  const key=await registeredTestStorageKey(fixtures),storage={getItem:()=>null,setItem:()=>{throw Error('quota')}};
  const store=createMockStore(master,schema,fixtures,storage,{storageKey:key,deltaStorage:true}),p=store.list('placement')[0];assert.throws(()=>store.save('placement',{...p,position:[9,0,9]},p.version),/quota/);assert.deepEqual(store.find('placement',p.instanceId),p);assert.equal(store.history().length,0);
 });
+
+test('revision journal stores compact independently restorable snapshots; old full snapshots remain readable',async()=>{
+ const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
+ const key=await registeredTestStorageKey(fixtures),opts={storageKey:key,deltaStorage:true},s=createMockStore(master,schema,fixtures,storage,opts);
+ const p=s.list('placement')[0],first=s.saveMap(p.scopeKind,p.scopeId);
+ s.save('placement',{...p,position:[9,0,9]},p.version);const second=s.saveMap(p.scopeKind,p.scopeId);
+ const raw=JSON.parse(map.get(key)),rows=raw.delta['map-revision'].upsert;
+ assert.equal(rows[0].snapshot,undefined);assert.equal(rows[0].snapshotPatch.upsert.length,0);assert.equal(rows[1].snapshotPatch.upsert.length,1);
+ const restored=createMockStore(master,schema,fixtures,storage,opts);
+ assert.deepEqual(restored.find('map-revision',first.revisionId),first);assert.deepEqual(restored.find('map-revision',second.revisionId),second);
+ raw.delta['map-revision'].upsert[0]=first;map.set(key,JSON.stringify(raw));
+ assert.deepEqual(createMockStore(master,schema,fixtures,storage,opts).find('map-revision',first.revisionId),first);
+ raw.delta['map-revision'].upsert[1].snapshotPatch.baselineKey='not-this-source';map.set(key,JSON.stringify(raw));
+ assert.throws(()=>createMockStore(master,schema,fixtures,storage,opts),/差分不正/);
+});

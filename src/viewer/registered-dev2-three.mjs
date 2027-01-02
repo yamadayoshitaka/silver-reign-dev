@@ -3,23 +3,27 @@ import {buildRegisteredTerrainBatches,registeredRoadCrossSections} from '../core
 import {createRegisteredTerrainBlendMaterial} from './registered-terrain-material.mjs';
 import {sampleTerrainHeight} from '../core/terrain-layer1.mjs';
 import {generateDetailInstances,createRegisteredDetailStream,prefetchRegisteredSceneRegion,validateRegisteredDetailOwnership,partitionRegisteredRailLods,validateRegisteredRailLodBounds,releaseRegisteredDetailRegion} from '../core/registered-dev2-scene-plan.mjs';
-import {generateRegisteredRailInstances,buildRegisteredBaseColliders} from '../core/registered-base-colliders.mjs';
+import {generateRegisteredRailInstances} from '../core/registered-base-colliders.mjs';
+import {createRegisteredColliderStorage,deriveRegisteredRegionColliders,registeredRailAccessorBounds,verifyRegisteredRailBytes} from '../core/registered-collider-derivation.mjs';
 import {mountDev2Environment} from './dev2-environment-three.mjs';
 import {mountRegisteredGameplay} from './registered-gameplay-runtime.mjs';
 // Access the mounted registered environment for studio integration; lifecycle follows its viewport.
-const environments=new WeakMap();
+const environments=new WeakMap(),streamTelemetry=new WeakMap(),sceneInspection=new WeakMap();
+export function inspectRegisteredScene(container,placementId,probe){const get=sceneInspection.get(container);if(!get)throw Error('No live registered scene');return structuredClone(get(placementId,probe))}
+export function getRegisteredStreamTelemetry(container){return structuredClone(streamTelemetry.get(container)?.()??[])}
 export function getRegisteredEnvironment(container){return environments.get(container)}
 const url=path=>new URL('../../'+path,import.meta.url).href;
 const modules=async()=>Promise.all([import('../../vendor/three/build/three.module.js'),import('../../vendor/three/examples/jsm/loaders/GLTFLoader.js'),import('../../vendor/three/examples/jsm/controls/OrbitControls.js')]);
-function viewport(THREE,OrbitControls,container,{pixelRatio=1.5,background='#b8cbd2',far=30000}={}){
+function viewport(THREE,OrbitControls,container,{pixelRatio=1.5,background='#b8cbd2',far=30000,telemetryPolicy=null}={}){
  const scene=new THREE.Scene();scene.background=new THREE.Color(background);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,pixelRatio));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(background);container.append(renderer.domElement);
  const camera=new THREE.PerspectiveCamera(55,1,.05,far),controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.495;
  const ambient=new THREE.HemisphereLight(0xf5f7ff,0x768075,2.0);scene.add(ambient);const sun=new THREE.DirectionalLight(0xfff0d3,2.2);sun.position.set(150,300,100);scene.add(sun);
  const fit=()=>{const w=container.clientWidth,h=container.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}};
  const observer=new ResizeObserver(fit);observer.observe(container);fit();
- const clock=new THREE.Clock();let frame=0,disposed=false,lastSample=-Infinity,lastPhase='',frameElapsedMs=0,frameCount=0;const cleanup=[];
- function start(update=()=>{}){function loop(){if(disposed||!container.isConnected){dispose();return}frame=requestAnimationFrame(loop);const frameSeconds=clock.getDelta(),dt=Math.min(frameSeconds,.1);frameElapsedMs+=frameSeconds*1000;frameCount++;if(controls.enabled)controls.update();update(dt);renderer.render(scene,camera);container.dataset.drawCalls=String(renderer.info.render.calls);container.dataset.triangles=String(renderer.info.render.triangles);
+ const clock=new THREE.Clock();let frame=0,disposed=false,lastSample=-Infinity,lastPhase='',frameElapsedMs=0,frameCount=0;const cleanup=[],telemetry=[];let lastTelemetry=-Infinity;const frameTimes=[];
+ if(telemetryPolicy){streamTelemetry.set(container,()=>telemetry);cleanup.push(()=>streamTelemetry.delete(container))}
+ function start(update=()=>{}){function loop(){if(disposed||!container.isConnected){dispose();return}frame=requestAnimationFrame(loop);const frameSeconds=clock.getDelta(),dt=Math.min(frameSeconds,.1);frameElapsedMs+=frameSeconds*1000;frameCount++;if(telemetryPolicy&&container.dataset.gameplayReady==='true'&&frameSeconds>0)frameTimes.push(frameSeconds*1000);if(controls.enabled)controls.update();update(dt);renderer.render(scene,camera);container.dataset.drawCalls=String(renderer.info.render.calls);container.dataset.triangles=String(renderer.info.render.triangles);
   if(container.dataset.gameplayReady==='true'){
    const action=container.dataset.actionId??'',motion=container.dataset.motionId??'';
    const phase=action.includes('slash')||motion.toLowerCase().includes('attack')?'attack':container.dataset.actorMoving==='true'?'walk':'idle';
@@ -29,7 +33,13 @@ function viewport(THREE,OrbitControls,container,{pixelRatio=1.5,background='#b8c
    // Require a real positive frame window; preserve the last valid snapshot otherwise.
    if((now-lastSample>=500||phase!==lastPhase)&&frameCount>0&&frameElapsedMs>0){
     const snapshot={revisionId:container.dataset.revisionId,phase,cameraKey:[camera.position.toArray().map(v=>v.toFixed(4)).join(','),camera.quaternion.toArray().map(v=>v.toFixed(5)).join(',')].join('|'),qualitySignature:[renderer.getPixelRatio(),renderer.getSize(new THREE.Vector2()).toArray().join('x'),renderer.outputColorSpace,renderer.toneMapping].join('|'),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,frameTimeMs:frameElapsedMs/frameCount,frameSampleCount:frameCount,geometryCount:renderer.info.memory.geometries,textureCount:renderer.info.memory.textures,resources:estimateSceneResources(scene),detailRegionSerial:Number(container.dataset.detailRegionSerial??0),source:'actual-three-renderer-info'};
-    container.dataset[key]=JSON.stringify(snapshot);lastPhase=phase;lastSample=now;frameElapsedMs=0;frameCount=0;
+    container.dataset[key]=JSON.stringify(snapshot);
+    if(telemetryPolicy&&now-lastTelemetry>=telemetryPolicy.sampleIntervalMs){
+     const times=frameTimes.splice(0);telemetry.push({...snapshot,frameTimesMs:times,wallTimeMs:now,physicsElapsedSeconds:Number(container.dataset.physicsElapsedSeconds||0),actorX:Number(container.dataset.actorX),actorZ:Number(container.dataset.actorZ),regionAudit:JSON.parse(container.dataset.detailResourceAudit||'null')});
+     if(telemetry.length>telemetryPolicy.maxSamples)telemetry.shift();lastTelemetry=now;
+     container.dataset.streamMetricSamples=String(telemetry.length);
+    }
+    lastPhase=phase;lastSample=now;frameElapsedMs=0;frameCount=0;
    }
   }}loop()}
  function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);observer.disconnect();for(const fn of cleanup)fn();controls.dispose();const seen=new Set(),release=x=>{if(x&&typeof x.dispose==='function'&&!seen.has(x)){seen.add(x);x.dispose()}};scene.traverse(o=>{release(o.geometry);for(const m of [].concat(o.material??[])){for(const v of Object.values(m))if(v?.isTexture)release(v);release(m)}});renderer.dispose();renderer.domElement.remove()}
@@ -89,7 +99,8 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
  const [THREE,{GLTFLoader},{OrbitControls}]=await modules();
  if(!container.isConnected)return;
  const {policy,geometry,collider,focus,seaLevel}=plan,size=geometry.sectorSizeMeters,sub=geometry.runtimeSubdivisionsPerSector;
- const v=viewport(THREE,OrbitControls,container,{pixelRatio:policy.maxPixelRatio,background:policy.backgroundColor});const {scene,camera,controls}=v;
+ const diagnostics=policy.streamDiagnostics;if(diagnostics?.status!=='test-only'||!Number.isFinite(diagnostics.sampleIntervalMs)||diagnostics.sampleIntervalMs<=0||!Number.isSafeInteger(diagnostics.maxSamples)||diagnostics.maxSamples<=0||diagnostics.maxLiveRegions!==2)throw Error('Invalid registered diagnostics policy');
+ const v=viewport(THREE,OrbitControls,container,{pixelRatio:policy.maxPixelRatio,background:policy.backgroundColor,telemetryPolicy:diagnostics});const {scene,camera,controls}=v;
  try{
   const texLoader=new THREE.TextureLoader(),matCache=new Map();
   const loadMat=async m=>{
@@ -159,10 +170,13 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
   // The full terrain/road meshes stay mounted; no duplicate terrain on a switch.
   const foliageCache=new Map(),railCache=new Map(),released=new Set();
   let detailDisposed=false,stream=null,initialRegion=null;
+  const colliderStorage=createRegisteredColliderStorage();
   const release=x=>{if(x&&typeof x.dispose==='function'&&!released.has(x)){released.add(x);x.dispose()}};
   const releaseMaterial=m=>{for(const a of [].concat(m??[])){for(const t of Object.values(a))if(t?.isTexture)release(t);release(a)}};
   const releasePieces=parts=>{for(const p of parts){release(p.geometry);releaseMaterial(p.material)}};
-  const releaseRegion=region=>{for(const p of region.propResources??[])p.dispose();region.propResources=[];return releaseRegisteredDetailRegion(region)};
+  const liveRegions=new Set();let createdRegions=0,releasedRegions=0,peakLiveRegions=0,releasedInstanceMeshes=0;
+  const publishRegionAudit=()=>{container.dataset.detailResourceAudit=JSON.stringify({created:createdRegions,released:releasedRegions,live:liveRegions.size,peakLive:peakLiveRegions,releasedInstanceMeshes,masterGeometryCache:foliageCache.size,railAssetCache:railCache.size})};
+  const releaseRegion=region=>{if(!region||!liveRegions.delete(region))return;for(const p of region.propResources??[])p.dispose();region.propResources=[];const result=releaseRegisteredDetailRegion(region);releasedRegions++;releasedInstanceMeshes+=result.releasedInstances;publishRegionAudit();return result};
   // Every level owns its instance buffers only. Cached actual GLB geometry/material
   // is shared across region transitions. Repartition only when membership changes.
   function prepareRailLodBatch(group,rows,levels){
@@ -192,19 +206,20 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
    for(const b of region.railLodBatches){const partial=b.update(position,options);for(const level of Object.keys(counts))counts[level]+=partial[level]}
    container.dataset.railLodCounts=JSON.stringify(counts);return counts;
   }
-  v.cleanup.push(()=>{detailDisposed=true;if(stream)stream.dispose();else if(initialRegion)releaseRegion(initialRegion);for(const parts of foliageCache.values())releasePieces(parts);for(const job of railCache.values())job.then(r=>releasePieces(r.parts),()=>{});foliageCache.clear();railCache.clear()});
-  const railAsset=path=>{
-   if(!railCache.has(path)){
-    const job=new GLTFLoader().loadAsync(url(path)).then(gltf=>{
+  v.cleanup.push(()=>{detailDisposed=true;void colliderStorage?.close();if(stream)stream.dispose();else if(initialRegion)releaseRegion(initialRegion);for(const parts of foliageCache.values())releasePieces(parts);for(const job of railCache.values())job.then(r=>releasePieces(r.parts),()=>{});foliageCache.clear();railCache.clear()});
+  const railAsset=({path,hash})=>{
+   const cacheKey=JSON.stringify([path,hash]);
+   if(!railCache.has(cacheKey)){
+    const job=fetch(url(path)).then(async response=>{if(!response.ok)throw Error('Rail GLB '+response.status);const bytes=await response.arrayBuffer();await verifyRegisteredRailBytes(bytes,hash);return {gltf:await new GLTFLoader().parseAsync(bytes,new URL('.',url(path)).href),dimensions:registeredRailAccessorBounds(bytes)}}).then(({gltf,dimensions})=>{
      gltf.scene.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(gltf.scene),size=bounds.getSize(new THREE.Vector3());
-     const dimensions={spanX:size.x,spanY:size.y,spanZ:size.z};const parts=[];
+     const parts=[];if([size.x,size.y,size.z].some((v,i)=>Math.abs(v-Object.values(dimensions)[i])>1e-5))throw Error('Registered rail accessor/loaded geometry mismatch '+path);
      if(![size.x,size.y,size.z].every(v=>Number.isFinite(v)&&v>0)){gltf.scene.traverse(m=>{release(m.geometry);releaseMaterial(m.material)});throw Error('ガードレール寸法不正: '+path)}
      gltf.scene.traverse(m=>{if(!m.isMesh)return;const g=m.geometry.clone();g.applyMatrix4(m.matrixWorld);g.translate(-(bounds.min.x+bounds.max.x)/2,-bounds.min.y,-(bounds.min.z+bounds.max.z)/2);parts.push({geometry:g,material:m.material});release(m.geometry)});
      if(detailDisposed){releasePieces(parts);throw Error('Detail viewport disposed')}
      return {parts,dimensions};
-    });railCache.set(path,job);
+    });railCache.set(cacheKey,job);
    }
-   return railCache.get(path);
+   return railCache.get(cacheKey);
   };
   // A single registration-driven loader for every authored GLB detail master.
   // Procedural legacy foliage remains test-only until it has a real registered asset.
@@ -236,7 +251,9 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
   async function buildRegion(regionPlan,ticket=prefetchRegisteredSceneRegion(regionPlan,{...regionPlan.focus,radiusMeters:regionPlan.policy.detailRadiusMeters})){
    if(detailDisposed)throw Error('Detail viewport disposed');
    const group=new THREE.Group(),region={group,revisionId:regionPlan.revisionId,focus:regionPlan.focus,railLodBatches:[],propResources:[]};
+   liveRegions.add(region);createdRegions++;peakLiveRegions=Math.max(peakLiveRegions,liveRegions.size);publishRegionAudit();
    try{
+    if(liveRegions.size>diagnostics.maxLiveRegions)throw Error('Registered region lifecycle exceeded registered limit');
     const detail=generateDetailInstances(regionPlan),rails=generateRegisteredRailInstances(regionPlan,worldProfile.collision),railBoundsByPath=new Map();
     const ownership=validateRegisteredDetailOwnership(regionPlan,ticket,detail,rails);
     for(const [id,{recipe,instances}] of detail.entries){
@@ -255,21 +272,28 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
     for(const [path,rows] of rails){if(!rows.length)continue;
      const owners=regionPlan.roads.filter(r=>r.railPath===path),lods=owners[0]?.railLods;
      if(!lods||lods.length!==3||owners.some(r=>JSON.stringify(r.railLods)!==JSON.stringify(lods)))throw Error('Inconsistent registered guardrail LOD references: '+path);
-     const levels=await Promise.all(lods.map(async lod=>({...lod,...await railAsset(lod.path)})));
+     const levels=await Promise.all(lods.map(async lod=>({...lod,...await railAsset(lod)})));
      if(detailDisposed)throw Error('Detail viewport disposed');
      const canonical=validateRegisteredRailLodBounds(Object.fromEntries(levels.map(l=>[l.level,l.dimensions])),policy.guardrailLod);
      railBoundsByPath.set(path,canonical);
      region.railLodBatches.push(prepareRailLodBatch(group,rows,levels));railCount+=rows.length;
     }
-    region.colliderIndex=buildRegisteredBaseColliders({plan:regionPlan,detail,rails,policy:worldProfile.collision,materialIds:new Set(regionPlan.materialIds),railBoundsByPath});
+    const derived=await deriveRegisteredRegionColliders({plan:regionPlan,detail,rails,policy:worldProfile.collision,materialIds:new Set(regionPlan.materialIds),railBoundsByPath,storage:colliderStorage});
+    if(detailDisposed)throw Error('Detail viewport disposed');region.colliderIndex=derived.index;region.colliderDerivation=derived.stats;publishRegionAudit();
     Object.assign(region,{vegetationInstances:detail.count,railInstances:railCount,budgetSkipped:detail.skipped,baseCount:ownership.baseCount});
     return region;
    }catch(e){releaseRegion(region);throw e}
   }
   let activeRegion=null;
+  sceneInspection.set(container,(placementId,probe)=>{
+   if(!activeRegion)throw Error('No active registered region');
+   const index=activeRegion.colliderIndex,prop=activeRegion.propResources.map(p=>p.getState()).find(p=>p.placementId===placementId)??null;
+   return {revisionId:index.revisionId,prop,components:index.list().filter(r=>r.placementId===placementId),probe:probe?index.sweep(probe.from,probe.to,probe.actor):null};
+  });
+  v.cleanup.push(()=>sceneInspection.delete(container));
   function showRegion(region){
    activeRegion=region;v.colliderIndex=region.colliderIndex;
-   Object.assign(container.dataset,{colliderCount:String(region.colliderIndex.list().length),vegetationInstances:String(region.vegetationInstances),railInstances:String(region.railInstances),budgetSkipped:String(region.budgetSkipped),detailFocusX:String(region.focus.x),detailFocusZ:String(region.focus.z),detailRevision:region.revisionId,detailRegisteredBases:String(region.baseCount),registeredPropCount:String(region.propResources.length)});
+   Object.assign(container.dataset,{colliderCount:String(region.colliderIndex.list().length),vegetationInstances:String(region.vegetationInstances),railInstances:String(region.railInstances),budgetSkipped:String(region.budgetSkipped),detailFocusX:String(region.focus.x),detailFocusZ:String(region.focus.z),detailRevision:region.revisionId,detailRegisteredBases:String(region.baseCount),registeredPropCount:String(region.propResources.length),colliderDerivation:JSON.stringify(region.colliderDerivation)});
   }
   initialRegion=await buildRegion(plan);
   if(detailDisposed||!container.isConnected){releaseRegion(initialRegion);initialRegion=null;v.dispose();return}

@@ -143,6 +143,22 @@
       "transition": "shared-grid-vertex",
       "maxMaterialsPerTriangle": 4,
       "source": "saved L1 heightfield and adjacent saved L2 material IDs; one existing physics grid interval on either side"
+    },
+    "streamDiagnostics": {
+      "id": "NEWDEV-STREAM-DIAGNOSTICS-V1",
+      "status": "test-only",
+      "sampleIntervalMs": 500,
+      "maxSamples": 240,
+      "maxLiveRegions": 2,
+      "continuousTestSimulationSeconds": 60,
+      "minimumWallDurationMs": 10000,
+      "export": {
+        "uiId": "UI-DEV-STREAM-LOG-EXPORT",
+        "eventId": "EVT-DEV-STREAM-LOG-EXPORT",
+        "programId": "PRG-DEV-STREAM-LOG-EXPORT",
+        "handlerKey": "diagnostics.export",
+        "label": "実測ログ保存"
+      }
     }
   },
   "sourcePaths": {

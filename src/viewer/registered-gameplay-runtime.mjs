@@ -26,11 +26,11 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
     if(typeof viewport.ensureDetailForMove==='function'){
      const next=viewport.ensureDetailForMove({x,z,targetX,targetZ,radius});
      container.dataset.prefetchReady=String(!!next);container.dataset.detailBoundary=String(!next);
-     if(!next)return {x,z};
+     if(!next){container.dataset.contactCount='0';container.dataset.contactIds='[]';return {x,z}};
      container.dataset.prefetchRevision=plan.revisionId;
      if(!container.dataset.prefetchCells)container.dataset.prefetchCells=String(prefetchRegisteredSceneRegion(plan,{x:targetX,z:targetZ,radiusMeters:Math.max(radius,1)}).cells.length);
      const result=next.sweep({x,z,footY},{x:targetX,z:targetZ},{radius,height});
-     container.dataset.contactCount=String(result.contacts.length);return result;
+     container.dataset.contactCount=String(result.contacts.length);container.dataset.contactIds=JSON.stringify(result.contacts.map(c=>({id:c.id,masterId:c.masterId,placementId:c.placementId,componentId:c.componentId})));return result;
     }
     // Standalone fallback remains bounded by its original loaded region.
     const limit=plan.policy.detailRadiusMeters-radius-2;
@@ -45,7 +45,7 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
      container.dataset.prefetchReady='true';
     }catch(e){container.dataset.prefetchReady='false';container.dataset.prefetchError=e.message;return {x,z}}
     const result=colliderIndex.sweep({x,z,footY},{x:targetX,z:targetZ},{radius,height});
-    container.dataset.contactCount=String(result.contacts.length);return result;
+    container.dataset.contactCount=String(result.contacts.length);container.dataset.contactIds=JSON.stringify(result.contacts.map(c=>({id:c.id,masterId:c.masterId,placementId:c.placementId,componentId:c.componentId})));return result;
    }});
   controls.enabled=false;
   // Publish the actual media promise result independently of the physics clock (also

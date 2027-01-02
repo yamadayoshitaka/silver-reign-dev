@@ -32,19 +32,40 @@ export function createMockStore(master,schema,fixtures,storage,{storageKey=STORA
  const kindDef=k=>master.records[k]||fail('未定義マスタ '+k);
  const rid=(k,r)=>r[kindDef(k).idField];
  const kinds=Object.keys(master.records),baseline=new Map(kinds.map(k=>[k,new Map((fixtures[k]||[]).map(r=>[rid(k,r),r]))]));
+ // Saved revisions retain immutable full snapshots in RAM, but store only
+ // their differences from the signed source placement set (not a prior revision).
+ const sourceSnapshot=r=>(fixtures.placement||[]).filter(p=>p.scopeKind===r.scopeKind&&p.scopeId===r.scopeId);
+ const compactRevision=r=>{
+  const source=sourceSnapshot(r),base=new Map(source.map(p=>[rid('placement',p),p])),ids=new Set(r.snapshot.map(p=>rid('placement',p)));
+  const removed=source.filter(p=>!ids.has(rid('placement',p))).map(p=>rid('placement',p)),upsert=r.snapshot.filter(p=>JSON.stringify(base.get(rid('placement',p)))!==JSON.stringify(p));
+  const natural=[...source.filter(p=>ids.has(rid('placement',p))).map(p=>rid('placement',p)),...upsert.filter(p=>!base.has(rid('placement',p))).map(p=>rid('placement',p))],order=r.snapshot.map(p=>rid('placement',p));
+  const {snapshot,...head}=r;
+  return {...head,snapshotPatch:{baselineKey:storageKey,removed,upsert,...(natural.every((id,i)=>id===order[i])&&natural.length===order.length?{}:{order})}};
+ };
+ const expandRevision=r=>{
+  if(!Object.hasOwn(r,'snapshotPatch'))return r; // legacy v1 full snapshots
+  const {snapshotPatch:d,...head}=r;
+  if(Object.hasOwn(head,'snapshot')||d?.baselineKey!==storageKey||!Array.isArray(d?.removed)||!Array.isArray(d?.upsert))fail('保存スナップショット差分不正');
+  const source=sourceSnapshot(r),base=new Map(source.map(p=>[rid('placement',p),p])),removed=new Set(d.removed),updates=new Map();
+  if(removed.size!==d.removed.length||[...removed].some(id=>!base.has(id)))fail('保存スナップショット削除ID不正');
+  for(const p of d.upsert){const id=rid('placement',p);if(typeof id!=='string'||!id||updates.has(id)||removed.has(id)||p.scopeKind!==r.scopeKind||p.scopeId!==r.scopeId||p.environment!=='test')fail('保存スナップショット差分ID不正');updates.set(id,p)}
+  let snapshot=[...source.filter(p=>!removed.has(rid('placement',p))).map(p=>updates.get(rid('placement',p))||p),...d.upsert.filter(p=>!base.has(rid('placement',p)))];
+  if(Object.hasOwn(d,'order')){const rows=new Map(snapshot.map(p=>[rid('placement',p),p]));if(!Array.isArray(d.order)||d.order.length!==rows.size||new Set(d.order).size!==d.order.length||d.order.some(id=>!rows.has(id)))fail('保存スナップショット順序不正');snapshot=d.order.map(id=>rows.get(id))}
+  return {...head,snapshot};
+ };
  const encodeDelta=next=>{
   const result={};
   for(const k of kinds){const base=baseline.get(k),rows=next[k]||[],ids=new Set(rows.map(r=>rid(k,r))),removed=[...base.keys()].filter(id=>!ids.has(id)),upsert=rows.filter(r=>!base.has(rid(k,r))||JSON.stringify(base.get(rid(k,r)))!==JSON.stringify(r));
-   if(removed.length||upsert.length)result[k]={removed,upsert};
+   if(removed.length||upsert.length)result[k]={removed,upsert:k==='map-revision'?upsert.map(compactRevision):upsert};
   }return result;
  };
  const restoreDelta=delta=>{
   if(!delta||typeof delta!=='object'||Array.isArray(delta))fail('登録テスト差分形式不正');
   for(const [k,d] of Object.entries(delta)){if(!baseline.has(k)||!Array.isArray(d?.removed)||!Array.isArray(d?.upsert))fail('登録テスト差分種別不正');
    const base=baseline.get(k),removed=new Set(d.removed);if(removed.size!==d.removed.length||[...removed].some(id=>!base.has(id)))fail('登録テスト差分削除ID不正');
-   const updates=new Map();for(const r of d.upsert){const id=rid(k,r);if(typeof id!=='string'||!id||r.environment!=='test'||updates.has(id)||removed.has(id))fail('登録テスト差分ID不正');updates.set(id,r)}
+   const updates=new Map();for(const raw of d.upsert){const r=k==='map-revision'?expandRevision(raw):raw;const id=rid(k,r);if(typeof id!=='string'||!id||r.environment!=='test'||updates.has(id)||removed.has(id))fail('登録テスト差分ID不正');updates.set(id,r)}
    const prior=(fixtures[k]||[]).filter(r=>!removed.has(rid(k,r))).map(r=>updates.get(rid(k,r))||r);
-   const additions=d.upsert.filter(r=>!base.has(rid(k,r)));data[k]=copy([...prior,...additions]);
+   const additions=[...updates.values()].filter(r=>!base.has(rid(k,r)));data[k]=copy([...prior,...additions]);
   }
  };
  if(lastStored){try{const saved=JSON.parse(lastStored);if(saved.environment!=='test')fail('テスト以外の保存値は禁止');

@@ -44,7 +44,7 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
    const rail=object(d.guardrailAssetId);need(o.parts?.includes(rail.objectId)&&rail.geometryRef,'街道ASSY参照不正');
    const railDefinition=parse(rail),levels=['near','mid','far'];
    need(Array.isArray(rail.lodAssetIds)&&rail.lodAssetIds.length===3&&new Set(rail.lodAssetIds).size===3&&rail.lodAssetIds[2]===rail.geometryRef,'街道LOD参照不足: '+rail.objectId);
-   const railLods=levels.map((level,i)=>{const a=asset(rail.lodAssetIds[i]),source=railDefinition.lodModels?.[level];need(typeof source==='string'&&a.path.endsWith('/'+source.replace(/^dev2-modules\/objects\//,''))&&a.path.endsWith('.glb'),'街道LOD実体不正: '+rail.objectId+'/'+level);return {level,assetId:a.assetId,path:a.path}});
+   const railLods=levels.map((level,i)=>{const a=asset(rail.lodAssetIds[i]),source=railDefinition.lodModels?.[level];need(typeof source==='string'&&a.path.endsWith('/'+source.replace(/^dev2-modules\/objects\//,''))&&a.path.endsWith('.glb'),'街道LOD実体不正: '+rail.objectId+'/'+level);return {level,assetId:a.assetId,path:a.path,hash:a.hash}});
    const origin=d.centerline[0],dx=p.position[0]-origin.x,dz=p.position[2]-origin.z;
    const line=d.centerline.map(v=>({x:v.x+dx,z:v.z+dz}));
    need(line.every(v=>cells.has(Math.floor((v.x-geometry.originX)/size)+','+Math.floor((v.z-geometry.originZ)/size))),'街道の接続ベースなし');
@@ -77,7 +77,7 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
  need(Number.isFinite(catalog.renderPolicy?.detailRadiusMeters)&&catalog.renderPolicy.detailRadiusMeters>0&&Number.isInteger(catalog.renderPolicy?.maxVegetationInstances)&&catalog.renderPolicy.maxVegetationInstances>0,'詳細描画の半径・配置上限不正');
  validateRegisteredRailLodPolicy(catalog.renderPolicy.guardrailLod);
  const sample=(x,z)=>sampleTerrainHeight(collider,x,z);
- return {revisionId:revision.revisionId,cells:[...cells.values()],surfaces,vegetation,roads,props,materialIds:[...materials.keys()],geometry,collider,seaLevel:catalog.imported.seaLevelMeters,focus:{x:center.x,z:center.z,y:sample(center.x,center.z)},policy:catalog.renderPolicy,
+ return {scopeId:scope,revisionId:revision.revisionId,cells:[...cells.values()],surfaces,vegetation,roads,props,materialIds:[...materials.keys()],geometry,collider,seaLevel:catalog.imported.seaLevelMeters,focus:{x:center.x,z:center.z,y:sample(center.x,center.z)},policy:catalog.renderPolicy,
   counts:{bases:cells.size,surfaces:surfaces.size,layer3:layers.filter(p=>p.layer===3).length-roads.length,roads:roads.length,registered:layers.length}};
 }
 export function segmentDistance(x,z,a,b){

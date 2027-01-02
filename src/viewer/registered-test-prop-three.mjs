@@ -45,6 +45,6 @@ export async function mountRegisteredTestProp({THREE,GLTFLoader,recipe,instance,
    }
   }
   scene.position.set(instance.x,instance.y,instance.z);scene.rotation.y=instance.rotation;scene.scale.setScalar(instance.scale);
-  return {scene,update(dt,listener){if(closed)return;flow?.update(dt);soundDispatch?.(master.audioRuntime.updateEventId,listener).catch(onError)},getState(){return {placementId:instance.placementId,masterId:instance.masterId,level,flow:flow?.getState()??null,ambient:ambient?.getState()??null}},dispose(){if(closed)return;closed=true;ambient?.dispose();flow?.dispose();scene.removeFromParent();for(const x of release)x.dispose?.()}};
+  return {scene,update(dt,listener){if(closed)return;flow?.update(dt);soundDispatch?.(master.audioRuntime.updateEventId,listener).catch(onError)},getState(){return {placementId:instance.placementId,masterId:instance.masterId,level,position:scene.position.toArray(),rotation:scene.rotation.y,scale:scene.scale.toArray(),flow:flow?.getState()??null,ambient:ambient?.getState()??null}},dispose(){if(closed)return;closed=true;ambient?.dispose();flow?.dispose();scene.removeFromParent();for(const x of release)x.dispose?.()}};
  }catch(error){ambient?.dispose();flow?.dispose();scene?.removeFromParent();for(const x of release)x.dispose?.();throw error}
 }
