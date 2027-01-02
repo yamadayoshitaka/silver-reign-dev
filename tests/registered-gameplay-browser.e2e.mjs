@@ -225,12 +225,40 @@ try{
     if(s.swimming&&!s.submerged){surfaced={...s};break}
    }
    if(!surfaced)throw Error('Surface transition failed: '+JSON.stringify(lastSurfaceState));
+   if(surfaced.underwaterSeconds!==0||surfaced.air!==30||surfaced.hp!==100)throw Error('Actual GLB surface must restore uninterrupted breath');
    for(let i=0;i<1200;i++){
     const s=await step({x:-direction.x,z:-direction.z,dt:1/30});
     if(!s.swimming&&s.grounded&&s.hp>0){exited={...s};break}
    }
    if(!exited)throw Error('Shore exit and landing failed');
-   return {shore,entered:entered.clipName,swam:swam.clipName,dived:dived.clipName,surfaced:surfaced.clipName,exited:exited.clipName,health:exited.hp};
+   // Independent fatal dive after a successful surfacing and shore exit. Re-enter
+   // the same registered sea-side sample, then measure the actual actor clock.
+   let again=exited;
+   for(let i=0;i<1400&&(!again.swimming||distanceToWater(again)>.75);i++){
+    const next=await step({...direction,dt:1/30});
+    if(next.hp!==100)throw Error('HP changed during re-entry');
+    if(again.swimming&&next.swimming&&distanceToWater(next)>=distanceToWater(again))break;
+    again=next;
+   }
+   if(!again.swimming)throw Error('Fatal dive scenario not in registered water');
+   let before25=null,after25=null,dead=null;
+   for(let i=0;i<1200;i++){
+    const next=await step({x:0,z:0,dive:true,dt:1/30});
+    if(next.underwaterSeconds>0&&next.underwaterSeconds<25){
+     if(next.hp!==100)throw Error('HP depleted before continuous 25-second immersion');
+     before25={time:next.underwaterSeconds,hp:next.hp};
+    }
+    if(!after25&&next.underwaterSeconds>25&&next.underwaterSeconds<30){
+     if(!(next.hp<100&&next.hp>0))throw Error('HP must decrease after 25 seconds');
+     after25={time:next.underwaterSeconds,hp:next.hp};
+    }
+    if(next.underwaterSeconds<30&&next.hp<=0)throw Error('Drowned before 30 seconds');
+    if(next.drowned){dead=next;break}
+   }
+   if(!before25||!after25||!dead||dead.underwaterSeconds!==30||dead.hp!==0||dead.clipName!=='drown'||dead.motionSource!=='embedded-glb')throw Error('Fatal dive acceptance incomplete '+JSON.stringify({before25,after25,dead}));
+   const terminal=await step({...direction,dive:true,dt:1/30,attack:true});
+   if(terminal.moving||terminal.x!==dead.x||terminal.z!==dead.z||terminal.attackAccepted!==false||terminal.hp!==0)throw Error('Drowned actor accepted movement or combat');
+   return {shore,entered:entered.clipName,swam:swam.clipName,dived:dived.clipName,surfaced:surfaced.clipName,restoredAir:surfaced.air,exited:exited.clipName,health:exited.hp,fatalDive:{before25,after25,time:dead.underwaterSeconds,hp:dead.hp,clip:dead.clipName,attackAccepted:terminal.attackAccepted,moving:terminal.moving}};
   });
   assert.equal(result.swam,'swim');assert.equal(result.dived,'dive');assert.ok(result.health>0);
   console.log('REGISTERED_REAL_ERINDOR_SHORE_SWIM_DIVE_LAND_PASS',JSON.stringify(result));

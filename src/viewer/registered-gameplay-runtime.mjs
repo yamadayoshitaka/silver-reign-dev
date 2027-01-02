@@ -68,10 +68,10 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
   };
   if(new URLSearchParams(container.ownerDocument.defaultView.location.search).get('registeredShoreTest')==='1'){
    // Test-only real physics + real embedded GLB driver; never installed in normal gameplay.
-   container.__registeredShoreStep=async ({x,z,dive=false,dt=1/30})=>{
+   container.__registeredShoreStep=async ({x,z,dive=false,dt=1/30,attack=false})=>{
     if(disposed)throw Error('Gameplay disposed');
     const state=await actor.tick({x,z,dive,speedMode:'human',dt});
-    character.update(state,dt);show(state);return {...state,motionSource:character.getActiveMotionSource?.()};
+    character.update(state,dt);show(state);const attackAccepted=attack?await actor.attack():null;return {...state,motionSource:character.getActiveMotionSource?.(),attackAccepted};
    };
   }
   const initial=actor.getState();character.update(initial,0);show(initial);

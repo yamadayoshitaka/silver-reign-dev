@@ -144,10 +144,22 @@ jobs:
       - name: Package only development viewer after gates
         run: |
           mkdir -p "$RUNNER_TEMP/dev-viewer/candidate-inspection"
-          cp -a prototype src vendor design data assets mock30 "$RUNNER_TEMP/dev-viewer/"
+          cp -a prototype src vendor design data assets mock30 schemas "$RUNNER_TEMP/dev-viewer/"
           cp index.html "$RUNNER_TEMP/dev-viewer/"
           cp candidate-inspection/optimization.json candidate-inspection/blender-neck-report.json candidate-inspection/physics-bake.json candidate-inspection/p245-fall-pose-report.json "$RUNNER_TEMP/dev-viewer/candidate-inspection/"
           printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/dev-viewer/DEV-COMMIT.txt"
+          PACKAGE_DIR="$RUNNER_TEMP/dev-viewer" node --input-type=module <<'NODE'
+          import {existsSync,readFileSync} from 'node:fs';
+          import {join} from 'node:path';
+          const root=process.env.PACKAGE_DIR;
+          const required=['index.html','prototype/data-driven/walk3d-test.html','mock30/index.html','schemas/mock30-registry.schema.json','data/migration/erindor-test-stage.json','data/migration/dev2-erindor/source-manifest.json'];
+          for(const p of required)if(!existsSync(join(root,p)))throw Error('Missing Android HTTP test entrypoint: '+p);
+          const read=p=>JSON.parse(readFileSync(join(root,p)));
+          const stage=read('data/migration/erindor-test-stage.json'),manifest=read('data/migration/dev2-erindor/source-manifest.json');
+          for(const p of Object.values(stage.sourceFiles))if(!existsSync(join(root,p)))throw Error('Missing imported source '+p);
+          if(read(stage.sourceFiles.sectors).sectors.length!==manifest.worldGeometry.columns*manifest.worldGeometry.rows)throw Error('Sector count mismatch');
+          console.log('ANDROID_HTTP_TEST_PACKAGE_PASS');
+          NODE
       - uses: actions/upload-artifact@v4
         with:
           name: p245-erindor-dev-viewer

@@ -7568,5 +7568,177 @@
       "node --test tests/plan-newdev-batches.test.mjs"
     ],
     "scope": "dev-walk3d only; old DEV/DEV2/mannequin and production protected"
+  },
+  "dependencyBatchReplan": {
+    "sourceCommit": "89852371073399f9c4992a933da744ec027f0fee",
+    "verifiedCiRun": 53222073644,
+    "childBaseline": 62,
+    "remaining": 58,
+    "groups": [
+      {
+        "group": "C",
+        "title": "BGM・効果音",
+        "count": 4,
+        "ids": [
+          "NEWDEV-021-S03",
+          "NEWDEV-021-S04",
+          "NEWDEV-021-S05",
+          "NEWDEV-021-S06"
+        ],
+        "blockingRootIds": [
+          "NEWDEV-021-S03"
+        ],
+        "readyIds": []
+      },
+      {
+        "group": "D",
+        "title": "陸水物理",
+        "count": 8,
+        "ids": [
+          "NEWDEV-024-S05",
+          "NEWDEV-024-S06",
+          "NEWDEV-025-S01",
+          "NEWDEV-025-S02",
+          "NEWDEV-025-S03",
+          "NEWDEV-025-S04",
+          "NEWDEV-025-S05",
+          "NEWDEV-025-S06"
+        ],
+        "blockingRootIds": [],
+        "readyIds": [
+          "NEWDEV-024-S05"
+        ]
+      },
+      {
+        "group": "E",
+        "title": "ベース・保存・全域移動",
+        "count": 14,
+        "ids": [
+          "NEWDEV-026-S01",
+          "NEWDEV-026-S02",
+          "NEWDEV-026-S03",
+          "NEWDEV-026-S04",
+          "NEWDEV-026-S05",
+          "NEWDEV-026-S06",
+          "NEWDEV-035-S03",
+          "NEWDEV-035-S04",
+          "NEWDEV-035-S05",
+          "NEWDEV-035-S06",
+          "NEWDEV-037-S03",
+          "NEWDEV-037-S04",
+          "NEWDEV-037-S05",
+          "NEWDEV-037-S06"
+        ],
+        "blockingRootIds": [
+          "NEWDEV-026-S01",
+          "NEWDEV-026-S03"
+        ],
+        "readyIds": []
+      },
+      {
+        "group": "F",
+        "title": "環境",
+        "count": 6,
+        "ids": [
+          "NEWDEV-030-S01",
+          "NEWDEV-030-S02",
+          "NEWDEV-030-S03",
+          "NEWDEV-030-S04",
+          "NEWDEV-030-S05",
+          "NEWDEV-030-S06"
+        ],
+        "blockingRootIds": [
+          "NEWDEV-030-S01",
+          "NEWDEV-030-S02",
+          "NEWDEV-021-S03"
+        ],
+        "readyIds": []
+      },
+      {
+        "group": "G",
+        "title": "描画最適化・実機",
+        "count": 5,
+        "ids": [
+          "NEWDEV-031-S05",
+          "NEWDEV-031-S06",
+          "NEWDEV-043-S04",
+          "NEWDEV-043-S05",
+          "NEWDEV-043-S06"
+        ],
+        "blockingRootIds": [
+          "NEWDEV-026-S03",
+          "NEWDEV-043-S05"
+        ],
+        "readyIds": [
+          "NEWDEV-031-S05"
+        ]
+      },
+      {
+        "group": "H",
+        "title": "登録・イベント統合",
+        "count": 10,
+        "ids": [
+          "NEWDEV-033-S03",
+          "NEWDEV-033-S04",
+          "NEWDEV-033-S05",
+          "NEWDEV-033-S06",
+          "NEWDEV-038-S01",
+          "NEWDEV-038-S02",
+          "NEWDEV-038-S03",
+          "NEWDEV-038-S04",
+          "NEWDEV-038-S05",
+          "NEWDEV-038-S06"
+        ],
+        "blockingRootIds": [
+          "NEWDEV-021-S03",
+          "NEWDEV-030-S02"
+        ],
+        "readyIds": []
+      },
+      {
+        "group": "I",
+        "title": "最終品質・開発反映",
+        "count": 11,
+        "ids": [
+          "NEWDEV-044-S02",
+          "NEWDEV-044-S03",
+          "NEWDEV-044-S04",
+          "NEWDEV-044-S05",
+          "NEWDEV-044-S06",
+          "NEWDEV-045-S01",
+          "NEWDEV-045-S02",
+          "NEWDEV-045-S03",
+          "NEWDEV-045-S04",
+          "NEWDEV-045-S05",
+          "NEWDEV-045-S06"
+        ],
+        "blockingRootIds": [
+          "NEWDEV-044-S02",
+          "NEWDEV-044-S03",
+          "NEWDEV-021-S03",
+          "NEWDEV-026-S03",
+          "NEWDEV-030-S02",
+          "NEWDEV-043-S05",
+          "NEWDEV-045-S03",
+          "NEWDEV-045-S04",
+          "NEWDEV-045-S05"
+        ],
+        "readyIds": [
+          "NEWDEV-044-S02"
+        ]
+      }
+    ],
+    "ciVerifiedPendingPromotion": [
+      "NEWDEV-024-S05",
+      "NEWDEV-024-S06"
+    ],
+    "note": "Existing 395 Core tests and actual saved shoreline browser/GLB pass; exact target Android HTTP package CI not yet recorded. No promotion until mandatory evidence. One integrated CI produces browser, Core, and Android HTTP package checks; Pixel device quality remains manual. Workstream records preserve all 120 IDs.",
+    "testPreview": {
+      "site": "https://silver-reign-erindor-p245-dev3d.nativecarp4.chatgpt.site",
+      "sourceArtifactId": 18435150290,
+      "sourceArtifactSha256": "051052867ee4805c3c7bb67758fa73458dee21a8223c55bf5a9ba07262d34b5c",
+      "formalDevelopmentRelease": false,
+      "production": false
+    }
   }
 }
