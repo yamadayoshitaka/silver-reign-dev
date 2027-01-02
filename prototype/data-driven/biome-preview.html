@@ -37,8 +37,9 @@ else{
   // never paint across water, roads, missing cells or unknown master IDs.
   const boundaryWidth=Math.max(0,Math.min(tile/3,Number(registry.previewBoundaryBlendPixels??3)));
   if(!Number.isFinite(boundaryWidth))throw Error('不正な境界ブレンド幅');
-  if(boundaryWidth>0)for(const cell of cells){const a=surfacePalette[cell.surfaceMasterId];if(!a)continue;const x=(cell.x-bounds.minX)*tile,z=(cell.z-bounds.minZ)*tile;
-    for(const [dx,dz] of [[1,0],[0,1]]){const other=cellIndex.get((cell.x+dx)+','+(cell.z+dz));const b=other&&surfacePalette[other.surfaceMasterId];if(!b||a===b)continue;
+  const blendExcluded=new Set(registry.placementExclusions?.surfaceMasterIds??[]);
+  if(boundaryWidth>0)for(const cell of cells){const a=surfacePalette[cell.surfaceMasterId];if(!a||blendExcluded.has(cell.surfaceMasterId))continue;const x=(cell.x-bounds.minX)*tile,z=(cell.z-bounds.minZ)*tile;
+    for(const [dx,dz] of [[1,0],[0,1]]){const other=cellIndex.get((cell.x+dx)+','+(cell.z+dz));const b=other&&surfacePalette[other.surfaceMasterId];if(!b||a===b||blendExcluded.has(other.surfaceMasterId))continue;
       const horizontal=dx===1,edgeX=x+(horizontal?tile:0),edgeZ=z+(horizontal?0:tile);
       const grad=horizontal?ctx.createLinearGradient(edgeX-boundaryWidth,0,edgeX+boundaryWidth,0):ctx.createLinearGradient(0,edgeZ-boundaryWidth,0,edgeZ+boundaryWidth);
       grad.addColorStop(0,a);grad.addColorStop(1,b);ctx.fillStyle=grad;
