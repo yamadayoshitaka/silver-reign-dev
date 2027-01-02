@@ -31,11 +31,15 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
   assert(!seenCells.has(cellKey),'duplicate saved cell');seenCells.add(cellKey);
   if(exclusions.has(cell.surfaceMasterId)||cell.placementBlocked===true)continue;
   if(cell.slopeDegrees!==undefined){assert(Number.isFinite(cell.slopeDegrees)&&cell.slopeDegrees>=0&&cell.slopeDegrees<=90,'invalid saved slope');if(cell.slopeDegrees>maximumSlope)continue}
+  // Unmeasured slopes cannot pass the eventual formal placement gate. Preview only.
   const pattern=patternsBySurface.get(cell.surfaceMasterId);
   if(!pattern)continue;
   assert(Array.isArray(pattern.objects)&&pattern.objects.length>0&&pattern.objects.every(o=>(registered.has(o.masterId)||knownLegacy.has(o.masterId))&&Number.isFinite(o.weight)&&o.weight>0),'unregistered object or invalid weight');
   const total=pattern.objects.reduce((s,o)=>s+o.weight,0),rng=rand(hash([savedMap.revision,cell.x,cell.z,pattern.id].join(':')));
   const density=pattern.densityPerCell??densityPerCell;
+  const placement=pattern.placement??{};
+  const edgeExclusion=placement.excludeAdjacentSurfaceMasterIds??[];
+  assert(Array.isArray(edgeExclusion)&&edgeExclusion.every(id=>typeof id==='string'&&id.length>0),'invalid edge exclusion masters');
   assert(Number.isSafeInteger(density)&&density>=0&&density<=12,'invalid biome density');
   assert(out.length+density<=maxCandidates,'candidate budget exceeded');
   for(let i=0;i<density;i++){
@@ -43,14 +47,13 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
    for(const o of pattern.objects){threshold-=o.weight;if(threshold<=0){selected=o;break}}
    const tiers=selected.scaleTiers??[1];assert(Array.isArray(tiers)&&tiers.length>0&&tiers.length<=8&&tiers.every(v=>Number.isFinite(v)&&v>0&&v<=40),'invalid scale tiers');
    const scale=tiers[Math.floor(rng()*tiers.length)];
-   const placement=pattern.placement??{};
    const inset=placement.cellEdgeInset??0.08;
    assert(Number.isFinite(inset)&&inset>=0&&inset<0.5,'invalid cell edge inset');
    const scaleVariation=placement.scaleJitter??0;
    assert(Number.isFinite(scaleVariation)&&scaleVariation>=0&&scaleVariation<=0.5,'invalid scale jitter');
    const finalScale=scale*(1+(rng()*2-1)*scaleVariation);
    const yawRadians=rng()*Math.PI*2;
-   out.push({candidateId:pattern.id+':'+cell.x+':'+cell.z+':'+i,patternId:pattern.id,masterId:selected.masterId,x:cell.x+inset+rng()*(1-2*inset),z:cell.z+inset+rng()*(1-2*inset),scale:finalScale,yawRadians,sourceRevision:savedMap.revision,sourceSurfaceMasterId:cell.surfaceMasterId,status:'preview-only',formalPlacementAllowed:false});
+   out.push({candidateId:pattern.id+':'+cell.x+':'+cell.z+':'+i,patternId:pattern.id,masterId:selected.masterId,x:cell.x+inset+rng()*(1-2*inset),z:cell.z+inset+rng()*(1-2*inset),scale:finalScale,yawRadians,sourceRevision:savedMap.revision,sourceSurfaceMasterId:cell.surfaceMasterId,slopeReviewRequired:cell.slopeDegrees===undefined,status:'preview-only',formalPlacementAllowed:false});
   }
  }
  return out;
