@@ -349,7 +349,8 @@
     "qualityGate": "actual GLB bytes and triangle count",
     "formalPlacementAllowed": false,
     "integrityGate": "registered Git blob SHA-1 of exact GLB bytes and triangle count",
-    "omittedLegacyIdsReported": true
+    "omittedLegacyIdsReported": true,
+    "groundPlane": "saved 2D cells drawn as color-coded instanced terrain patches in dev-only preview; no terrain GLB replacement"
   },
   "existingRegisteredMasterIds": [
     "ERD_FIELD_ROCK_INSTANCED_V1",
@@ -372,7 +373,7 @@
       "CI success"
     ],
     "note": "Unrendered legacy candidates explicitly reported; formal integration and visual acceptance pending.",
-    "surfaceMasterReconciliation": "blocked: candidate surface IDs must be validated against persisted stage master IDs before formal placement",
+    "surfaceMasterReconciliation": "blocked: preview palette is candidate-only, not validated against authoritative 800-sector region codes",
     "noAmbiguousBiomeSurfaces": true,
     "terrainPlacement": "candidate preview excludes registered water/road surfaces, saved blocked cells and slopes above 35 degrees; formal saved map integration pending"
   },
@@ -401,5 +402,19 @@
     "maxSlopeDegrees": 35,
     "requiresSavedCellSlopeForSlopeGate": true,
     "note": "Only apply saved cell slope when present; unknown slope must be reviewed before formal placement"
+  },
+  "previewSurfacePalette": {
+    "desert_sand": "#c9aa70",
+    "coast_inland": "#d8bf90",
+    "grassland": "#67834b",
+    "grass_plain": "#6c894d",
+    "forest_floor": "#415d3a",
+    "forest": "#405a37",
+    "rocky": "#777773",
+    "mountain_rock": "#686b69",
+    "riverbank": "#849879",
+    "river_shore": "#9ca28c",
+    "snowfield": "#d8e3e6",
+    "snow": "#e1e9eb"
   }
 }

@@ -4118,8 +4118,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "2d2d8713f99b171776580486969a2fb442ccaaab",
-      "contentLength": 10326,
+      "blobSha": "a590ff6a1b5ba7e87f32bc793098960a3e398e0b",
+      "contentLength": 10827,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4190,8 +4190,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "4e9d95073cca2d0bca4463671d8dab1501d2aaba",
-      "contentLength": 4831,
+      "blobSha": "51b7a943e6bb373a9e72ab136e62c2c0afe44e02",
+      "contentLength": 6439,
       "verifiedBy": "exact local Git blob hash"
     }
   ],
@@ -25269,7 +25269,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/biome-nature-ocean-candidates.json",
       "exists": true,
-      "version": 12,
+      "version": 13,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25358,11 +25358,18 @@
           "previousBlobSha": "36244f2b81a9fa2ecfd1bbd45f096646d4b26fb3",
           "blobSha": "2d2d8713f99b171776580486969a2fb442ccaaab",
           "note": "Master-driven water road slope and blocked-cell exclusion for layer-3 placement"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "2d2d8713f99b171776580486969a2fb442ccaaab",
+          "blobSha": "a590ff6a1b5ba7e87f32bc793098960a3e398e0b",
+          "note": "Render master-colored saved 2D terrain cells in both 2D and 3D candidate preview, report omitted GLBs"
         }
       ],
-      "blobSha": "2d2d8713f99b171776580486969a2fb442ccaaab",
+      "blobSha": "a590ff6a1b5ba7e87f32bc793098960a3e398e0b",
       "contentMetadata": {
-        "contentLength": 10326
+        "contentLength": 10827
       }
     },
     {
@@ -25658,7 +25665,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "prototype/data-driven/biome-preview.html",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25677,11 +25684,18 @@
           "previousBlobSha": "a0c42d401ebb5df3474bbcc0520b349c40a2e7f3",
           "blobSha": "4e9d95073cca2d0bca4463671d8dab1501d2aaba",
           "note": "Actual camera-driven distance culling by registered spatial instance batches"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "4e9d95073cca2d0bca4463671d8dab1501d2aaba",
+          "blobSha": "51b7a943e6bb373a9e72ab136e62c2c0afe44e02",
+          "note": "Render master-colored saved 2D terrain cells in both 2D and 3D candidate preview, report omitted GLBs"
         }
       ],
-      "blobSha": "4e9d95073cca2d0bca4463671d8dab1501d2aaba",
+      "blobSha": "51b7a943e6bb373a9e72ab136e62c2c0afe44e02",
       "contentMetadata": {
-        "contentLength": 4831
+        "contentLength": 6439
       }
     }
   ]

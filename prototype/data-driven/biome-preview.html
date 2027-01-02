@@ -19,11 +19,17 @@ else{
   const canvas=document.getElementById('map'),ctx=canvas.getContext('2d');if(!ctx)throw Error('2D canvasが利用できません');
   const cells=savedMap.cells??[];const bounds=cells.reduce((b,c)=>({minX:Math.min(b.minX,c.x),minZ:Math.min(b.minZ,c.z),maxX:Math.max(b.maxX,c.x),maxZ:Math.max(b.maxZ,c.z)}),{minX:0,minZ:0,maxX:0,maxZ:0});
   const ocean=deriveRegisteredOcean2D(savedMap,registry.ocean2D);
+  const surfacePalette=registry.previewSurfacePalette??{};
+  for(const [id,color] of Object.entries(surfacePalette)){if(!/^#[0-9a-fA-F]{6}$/.test(color))throw Error('不正な地形パレット: '+id)}
   const tile=16;canvas.width=Math.min(4096,(bounds.maxX-bounds.minX+1)*tile);canvas.height=Math.min(4096,(bounds.maxZ-bounds.minZ+1)*tile);
+  for(const cell of cells){if(!Number.isSafeInteger(cell.x)||!Number.isSafeInteger(cell.z))throw Error('不正な2D区画座標');const color=surfacePalette[cell.surfaceMasterId];if(color){ctx.fillStyle=color;ctx.fillRect((cell.x-bounds.minX)*tile,(cell.z-bounds.minZ)*tile,tile,tile)}}
   paintRegisteredOcean2D(ctx,ocean,{tilePixels:tile,offsetX:-bounds.minX*tile,offsetY:-bounds.minZ*tile});
   const target=document.getElementById('three'),scene=new THREE.Scene();scene.background=new THREE.Color('#a4bdc4');
   scene.add(new THREE.HemisphereLight(0xffffff,0x60766b,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(12,25,15);scene.add(sun);
   const group=new THREE.Group();scene.add(group);
+  const groundMaterialCache=new Map(),groundGeometry=new THREE.PlaneGeometry(1,1);
+  const surfaceGroups=new Map();for(const cell of cells){const color=surfacePalette[cell.surfaceMasterId];if(!color||cell.surfaceMasterId===registry.ocean2D.id)continue;if(!surfaceGroups.has(color))surfaceGroups.set(color,[]);surfaceGroups.get(color).push(cell)}
+  for(const [color,rows] of surfaceGroups){const material=new THREE.MeshStandardMaterial({color,roughness:1,metalness:0,side:THREE.DoubleSide});groundMaterialCache.set(color,material);const mesh=new THREE.InstancedMesh(groundGeometry,material,rows.length),obj=new THREE.Object3D();rows.forEach((cell,i)=>{obj.position.set(cell.x+.5,Number.isFinite(cell.centerHeightM)?cell.centerHeightM:-.03,cell.z+.5);obj.rotation.set(-Math.PI/2,0,0);obj.scale.set(1,1,1);obj.updateMatrix();mesh.setMatrixAt(i,obj.matrix)});mesh.instanceMatrix.needsUpdate=true;group.add(mesh)}
   const camera=new THREE.PerspectiveCamera(55,1,.1,3000),renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));target.append(renderer.domElement);
   const {OrbitControls}=await import('../../vendor/three/examples/jsm/controls/OrbitControls.js');
@@ -32,8 +38,8 @@ else{
   const preview=await mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedMap,registry,assetBaseUrl:p=>new URL('../../'+p,import.meta.url).href});
   const resize=()=>{const w=target.clientWidth,h=target.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}};
   new ResizeObserver(resize).observe(target);resize();
-  const animate=()=>{if(!target.isConnected){preview.dispose();renderer.dispose();return}requestAnimationFrame(animate);controls.update();preview.update(camera);renderer.render(scene,camera)};animate();
-  status.textContent='保存リビジョン '+savedMap.revision+' / 海セル '+ocean.length+' / 植生候補 '+preview.candidateCount+' / GLB '+preview.audit.map(a=>a.masterId+':'+a.instances).join(', ');
+  const animate=()=>{if(!target.isConnected){preview.dispose();groundGeometry.dispose();for(const m of groundMaterialCache.values())m.dispose();renderer.dispose();return}requestAnimationFrame(animate);controls.update();preview.update(camera);renderer.render(scene,camera)};animate();
+  status.textContent='保存リビジョン '+savedMap.revision+' / 海セル '+ocean.length+' / 地形 '+[...surfaceGroups.values()].reduce((n,a)=>n+a.length,0)+' / 植生候補 '+preview.candidateCount+' / GLB描画候補 '+preview.renderedCandidateCount+' / 未描画マスタ '+(preview.omittedRegisteredIds.join(', ')||'なし');
  }catch(error){status.textContent='プレビュー失敗: '+error.message;console.error(error)}
 }
 </script></body></html>
