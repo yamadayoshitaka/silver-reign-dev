@@ -2743,8 +2743,8 @@
         "design/character-management-registry.json",
         "design/p245-dev-viewer-character.json"
       ],
-      "blobSha": "0182b71aec8fc0cdf1ae6f27f4fff970f065ee4a",
-      "contentLength": 3177,
+      "blobSha": "661f1a161364227d2e5e84525064d1c60d99ab30",
+      "contentLength": 3325,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2754,8 +2754,8 @@
       "references": [
         "src/core/erindor-candidate-catalog.mjs"
       ],
-      "blobSha": "e08870a9ca5168f1cbdabd30de729903b42f4e08",
-      "contentLength": 13213,
+      "blobSha": "aff6a6c442e9f7a3898ed0d309cd75ca719877be",
+      "contentLength": 13509,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17203,7 +17203,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/dev2-registered-test-profile.json",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-249",
@@ -17287,11 +17287,18 @@
           "date": "2027-01-02",
           "previousBlobSha": "7b5f3bc4176e723db22e572d4049b21ac18c321b",
           "blobSha": "0182b71aec8fc0cdf1ae6f27f4fff970f065ee4a"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "0182b71aec8fc0cdf1ae6f27f4fff970f065ee4a",
+          "blobSha": "661f1a161364227d2e5e84525064d1c60d99ab30",
+          "note": "Terrain UV scale correction; CI verification pending"
         }
       ],
-      "blobSha": "0182b71aec8fc0cdf1ae6f27f4fff970f065ee4a",
+      "blobSha": "661f1a161364227d2e5e84525064d1c60d99ab30",
       "contentMetadata": {
-        "contentLength": 3177
+        "contentLength": 3325
       }
     },
     {
@@ -17300,7 +17307,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/dev2-registered-catalog.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [
         {
           "targetId": "FILE-197",
@@ -17351,11 +17358,18 @@
           "previousBlobSha": "516975828ce19e59ec87852ceecb5c4b07e56042",
           "blobSha": "e08870a9ca5168f1cbdabd30de729903b42f4e08",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "e08870a9ca5168f1cbdabd30de729903b42f4e08",
+          "blobSha": "aff6a6c442e9f7a3898ed0d309cd75ca719877be",
+          "note": "Terrain UV scale correction; CI verification pending"
         }
       ],
-      "blobSha": "e08870a9ca5168f1cbdabd30de729903b42f4e08",
+      "blobSha": "aff6a6c442e9f7a3898ed0d309cd75ca719877be",
       "contentMetadata": {
-        "contentLength": 13213
+        "contentLength": 13509
       }
     },
     {
