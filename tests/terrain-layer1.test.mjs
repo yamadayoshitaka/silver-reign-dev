@@ -16,3 +16,14 @@ test("L1 rejects corrupt heightfields and out of bounds contact",()=>{
  assert.equal(sampleTerrainHeight(l.collider,100,100),null);
  assert.equal(resolveGroundContact({collider:l.collider,x:100,z:100,footY:0}).grounded,false);
 });
+
+test("refined L1 preserves source samples and edge continuity with collider parity",()=>{
+ const h={width:3,depth:3,heights:[0,0,0,0,1,0,0,0,0],cellSizeMeters:4};
+ const l=buildTerrainLayer1({baseMaster:{id:"BASE-R"},revision:4,heightfield:h,policy:{refineTerrain:true}});
+ assert.equal(l.vertices.length,25);
+ assert.equal(l.collider.width,5);
+ assert.equal(l.collider.cellSizeMeters,2);
+ for(let z=0;z<3;z++)for(let x=0;x<3;x++)
+   assert.equal(sampleTerrainHeight(l.collider,x*4,z*4),h.heights[z*3+x]);
+ for(const v of l.vertices) assert.ok(Math.abs(sampleTerrainHeight(l.collider,v[0],v[2])-v[1])<1e-9);
+});
