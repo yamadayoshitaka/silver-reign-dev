@@ -72,7 +72,7 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
      mesh.frustumCulled=true;group.add(mesh);resources.push({mesh});
      const geometryRadius=geometry.boundingSphere?.radius??0;
      let radius=0;for(const r of worldPositions)radius=Math.max(radius,r.position.distanceTo(center)+r.scale*geometryRadius);
-     spatialBatches.push({mesh,center,radius,nearId:id});
+     spatialBatches.push({mesh,center,radius,nearId:id,submeshIndex:meshes.findIndex(m=>m.geometry===geometry)});
     }
     audit.push({masterId:id,instances:rows.length,trianglesPerInstance:triangles,drawCalls:clusters.size,renderedTriangles:triangles*rows.length});
    }
@@ -80,12 +80,12 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
  }catch(error){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();for(const m of sourceMaterials)m.dispose();throw error}
  // LOD1 geometry is loaded only for a registered pair with the exact same 2D-derived instances.
  // A missing or unverified LOD1 must never replace a valid near mesh.
- const lodSwitches=[];
+ const lodSwitches=new Map();
  try{
   for(const batch of [...spatialBatches]){
    const farAsset=lodPairs.get(batch.nearId);
    if(!farAsset)continue;
-   let entry=lodSwitches.find(e=>e.nearId===batch.nearId);
+   let entry=lodSwitches.get(batch.nearId);
    if(!entry){
     const response=await fetch(assetBaseUrl(farAsset.path));if(!response.ok)throw Error('Missing LOD1 GLB: '+farAsset.id);
     const bytes=await response.arrayBuffer();if(bytes.byteLength!==farAsset.bytes)throw Error('LOD1 GLB bytes mismatch: '+farAsset.id);
@@ -99,11 +99,15 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
     gltf.scene.traverse(node=>{if(node.isMesh){const geometry=node.geometry.clone();geometry.applyMatrix4(node.matrixWorld);ownedGeometries.add(geometry);meshes.push({geometry,material:node.material});for(const m of (Array.isArray(node.material)?node.material:[node.material]))if(m)sourceMaterials.add(m)}});
     const count=meshes.reduce((n,m)=>n+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0);
     if(count!==farAsset.triangleCount)throw Error('LOD1 triangle mismatch: '+farAsset.id);
-    entry={nearId:batch.nearId,meshes};lodSwitches.push(entry);
+    entry={nearId:batch.nearId,meshes};lodSwitches.set(batch.nearId,entry);
    }
    // GLBs generated for this layer use one material per mesh; preserve each source material.
    const near=batch.mesh;
-   for(const {geometry,material} of entry.meshes){
+   // One far replacement per near draw batch; avoid duplicating the whole LOD1 model for every near submesh.
+   const farGeometry=entry.meshes[batch.submeshIndex??0]?.geometry;
+   const farMaterial=entry.meshes[batch.submeshIndex??0]?.material;
+   if(!farGeometry)continue;
+   for(const {geometry,material} of [{geometry:farGeometry,material:farMaterial}]){
     const far=new THREE.InstancedMesh(geometry,material,near.count);
     far.instanceMatrix.copy(near.instanceMatrix);far.instanceMatrix.needsUpdate=true;
     far.visible=false;far.frustumCulled=true;far.userData={...near.userData,registeredPreviewMasterId:farAsset.id};
