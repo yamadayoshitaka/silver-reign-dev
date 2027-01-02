@@ -3,6 +3,10 @@ export function mergeLayer3CandidateMasters(registry,generated){
  if(registry?.status!=='test-only'||registry.formalPlacementAllowed!==false)throw Error('Preview registry required');
  if(generated?.status!=='test-only'||generated.formalPlacementAllowed!==false||!Array.isArray(generated.modelAssets))throw Error('Unapproved generated registry');
  const assets=[...(registry.modelAssets??[])],ids=new Set(assets.map(a=>a.id));
+ const aliases={CACTUS:'ERD_DESERT_CACTUS_LOW_V1',PALM:'ERD_COAST_PALM_LOW_V1',ROCK:'ERD_FIELD_ROCK_INSTANCED_V1',SHRUB:'ERD_LOW_SHRUB_INSTANCED_V1',GRASS:'ERD_GRASS_TUFT_INSTANCED_V1',FLOWER:'ERD_WILDFLOWER_INSTANCED_V1'};
+ const patternMasters=new Set((registry.biomePatterns??[]).flatMap(p=>(p.objects??[]).map(o=>o.masterId)));
+ const reverse=new Map(Object.entries(aliases));
+ const seenVariants=new Set();
  for(let a of generated.modelAssets){
   if(typeof a.id!=='string'||!/^[A-Z0-9_]+_V(0[1-9]|10)_LOD[01]_CANDIDATE$/.test(a.id)||typeof a.variantOf!=='string'||a.qualityStatus!=='test-only'||a.formalPlacementAllowed!==false||!a.path?.endsWith('.glb')||!/^[a-f0-9]{40}$/.test(a.gitBlobSha)||!Number.isSafeInteger(a.bytes)||a.bytes<100||!Number.isSafeInteger(a.triangleCount)||a.triangleCount<1||a.triangleCount>400)throw Error('Invalid generated candidate master: '+a.id);
   if(ids.has(a.id))throw Error('Duplicate candidate master: '+a.id);
