@@ -106,7 +106,7 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
    // One far replacement per near draw batch; avoid duplicating the whole LOD1 model for every near submesh.
    const farGeometry=entry.meshes[batch.submeshIndex??0]?.geometry;
    const farMaterial=entry.meshes[batch.submeshIndex??0]?.material;
-   if(!farGeometry)continue;
+   if(!farGeometry)throw Error('Missing matching LOD1 submesh: '+farAsset.id+' index '+batch.submeshIndex);
    for(const {geometry,material} of [{geometry:farGeometry,material:farMaterial}]){
     const far=new THREE.InstancedMesh(geometry,material,near.count);
     far.instanceMatrix.copy(near.instanceMatrix);far.instanceMatrix.needsUpdate=true;
