@@ -1,4 +1,5 @@
 import {deriveRegisteredBiomeCandidates} from '../core/registered-biome-patterns.mjs';
+import {mergeLayer3CandidateMasters} from '../core/layer3-generated-registry.mjs';
 // Test-only preview adapter: never writes to a saved map or gameplay placement registry.
 export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedMap,registry,assetBaseUrl,terrainHeight=()=>0,densityPerCell=3,generatedRegistry=null}){
  if(!THREE||!GLTFLoader||!group||typeof assetBaseUrl!=='function')throw Error('Registered preview renderer dependencies required');
