@@ -34,3 +34,10 @@ test("L1 contact rejects nonfinite coordinates and parameters, even outside terr
   assert.throws(()=>resolveGroundContact({collider:l.collider,x:100,z:100,footY:0,...overrides}),/Invalid contact parameters/);
  assert.equal(resolveGroundContact({collider:l.collider,x:100,z:100,footY:0}).reason,"outside-heightfield");
 });
+
+test("L1 contact validates movement input before attempting collider sampling",()=>{
+ assert.throws(()=>resolveGroundContact({collider:null,x:NaN,z:0,footY:0}),/Invalid contact parameters/);
+ assert.throws(()=>resolveGroundContact({collider:null,x:0,z:0,footY:Infinity}),/Invalid contact parameters/);
+ assert.throws(()=>resolveGroundContact({collider:null,x:0,z:0,footY:0,maxSnapDown:-.1}),/Invalid contact parameters/);
+ assert.throws(()=>resolveGroundContact({collider:null,x:0,z:0,footY:0}),/Missing heightfield collider/);
+});

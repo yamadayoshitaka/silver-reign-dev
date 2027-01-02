@@ -1218,7 +1218,7 @@
     },
     {
       "path": "src/core/terrain-layer1.mjs",
-      "blobSha": "687c2628451f5ac1a2ee880a9334de1710b6f9fb",
+      "blobSha": "d43ec61a4d40c78fe37a32feaf9741bc2a0a4e6b",
       "exists": true,
       "kind": "code",
       "references": [],
@@ -1338,14 +1338,14 @@
     },
     {
       "path": "tests/terrain-layer1.test.mjs",
-      "blobSha": "1c80d3db70f675ee842a674536101dc29b9768ac",
+      "blobSha": "44ce125203e8e0cdcf79bf1b9c0e9857ded124db",
       "exists": true,
       "kind": "code",
       "references": [
         "src/core/terrain-layer1.mjs"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 2442
+      "contentLength": 2975
     },
     {
       "path": "tests/terrain-locomotion.test.mjs",
@@ -9840,8 +9840,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/terrain-layer1.mjs",
       "exists": true,
-      "blobSha": "687c2628451f5ac1a2ee880a9334de1710b6f9fb",
-      "version": 3,
+      "blobSha": "d43ec61a4d40c78fe37a32feaf9741bc2a0a4e6b",
+      "version": 4,
       "dependencies": [],
       "dependents": [
         {
@@ -9930,6 +9930,12 @@
           "date": "2027-01-02",
           "previousBlobSha": "37bef7dd18b5e26a3c7cb29c9429f5f5fe3e8e84",
           "blobSha": "687c2628451f5ac1a2ee880a9334de1710b6f9fb"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "687c2628451f5ac1a2ee880a9334de1710b6f9fb",
+          "blobSha": "d43ec61a4d40c78fe37a32feaf9741bc2a0a4e6b"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
@@ -10632,8 +10638,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/terrain-layer1.test.mjs",
       "exists": true,
-      "blobSha": "1c80d3db70f675ee842a674536101dc29b9768ac",
-      "version": 3,
+      "blobSha": "44ce125203e8e0cdcf79bf1b9c0e9857ded124db",
+      "version": 4,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -10654,7 +10660,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2442
+        "contentLength": 2975
       },
       "changeHistory": [
         {
@@ -10673,6 +10679,12 @@
           "date": "2027-01-02",
           "previousBlobSha": "c1524bbb945db351e84e8712dca0146831c9ec47",
           "blobSha": "1c80d3db70f675ee842a674536101dc29b9768ac"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "1c80d3db70f675ee842a674536101dc29b9768ac",
+          "blobSha": "44ce125203e8e0cdcf79bf1b9c0e9857ded124db"
         }
       ],
       "license": "project-code-or-design; no new third-party asset",
