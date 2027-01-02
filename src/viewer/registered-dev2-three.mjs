@@ -92,7 +92,23 @@ function foliage(THREE,recipe){
  const quality=recipe.visualQuality??{},sheetCount=quality.crossedPlaneCount??(tree?5:4);
  if(!Number.isSafeInteger(sheetCount)||sheetCount<2||sheetCount>6)throw Error('Invalid registered foliage plane count');
  const pieces=Array.from({length:sheetCount},(_,i)=>({geometry:crown,material:mat,yaw:i*Math.PI/sheetCount}));
- if(tree){const trunk=new THREE.CylinderGeometry(recipe.dimensions.trunk_diameter_m*.35,recipe.dimensions.trunk_diameter_m*.6,h*.42,6);trunk.translate(0,h*.21,0);pieces.push({geometry:trunk,material:new THREE.MeshStandardMaterial({color:0x655141,roughness:.97}),yaw:0})}
+ if(tree){
+  const trunk=new THREE.CylinderGeometry(recipe.dimensions.trunk_diameter_m*.35,recipe.dimensions.trunk_diameter_m*.6,h*.42,6);trunk.translate(0,h*.21,0);
+  pieces.push({geometry:trunk,material:new THREE.MeshStandardMaterial({color:0x655141,roughness:.97}),yaw:0});
+  // Registered quality settings add actual 3D canopy volume, not only crossed cards.
+  const lobes=quality.canopyLobes??3,segments=quality.canopySegments??6,volume=quality.canopyVolumeFactor??.72;
+  if(!Number.isSafeInteger(lobes)||lobes<0||lobes>5||!Number.isSafeInteger(segments)||segments<4||segments>10||!Number.isFinite(volume)||volume<.25||volume>1.2)throw Error('Invalid registered canopy volume quality');
+  if(lobes){
+   const canopyMat=new THREE.MeshStandardMaterial({color:quality.canopyColor??'#52734c',roughness:.96,flatShading:true,side:THREE.FrontSide});
+   for(let i=0;i<lobes;i++){
+    const angle=i*2.399963229728653,spread=i===0?0:w*.19,scale=i===0?1:.67;
+    const blob=new THREE.IcosahedronGeometry(1,Math.max(0,Math.floor((segments-4)/3)));
+    blob.scale(w*.34*scale,h*.23*volume*scale,w*.34*scale);
+    blob.translate(Math.cos(angle)*spread,h*(.66+(i%2)*.11),Math.sin(angle)*spread);
+    pieces.push({geometry:blob,material:canopyMat,yaw:0});
+   }
+  }
+ }
  return pieces;
 }
 function instanced(THREE,scene,geometry,material,rows,transform){
