@@ -7,6 +7,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
+  id-token: write
 jobs:
   dev-viewer:
     if: github.ref == 'refs/heads/dev-walk3d'
@@ -252,3 +254,36 @@ jobs:
             data/migration/dev2-character-audio/p245-merged-build-report.json
           retention-days: 7
 
+
+  deploy-development-pages:
+    if: github.ref == 'refs/heads/dev-walk3d'
+    needs: dev-viewer
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}dev/prototype/data-driven/walk3d-test.html
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: formal-root
+      - uses: actions/download-artifact@v4
+        with:
+          name: p245-erindor-dev-viewer
+          path: formal-root/dev
+      - name: Verify development entry
+        run: |
+          test -s formal-root/index.html
+          test -s formal-root/dev/prototype/data-driven/walk3d-test.html
+          test -s formal-root/dev/DEV-COMMIT.txt
+          rm -rf formal-root/.git formal-root/.github
+          touch formal-root/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: formal-root
+      - id: deployment
+        uses: actions/deploy-pages@v4
