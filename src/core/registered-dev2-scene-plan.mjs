@@ -89,6 +89,8 @@ export function generateDetailInstances(plan){
  const h=(x,z)=>sampleTerrainHeight(collider,x,z);
  const segments=roads.flatMap(r=>r.centerline.slice(1).map((b,i)=>({a:r.centerline[i],b,width:r.width,id:r.id}))).filter(s=>segmentDistance(focus.x,focus.z,s.a,s.b)<=radius+size+s.width/2+policy.roadClearanceMarginMeters);
  const biomePolicy=policy.vegetationBiomePolicy;
+ const surfacePolicy=policy.vegetationSurfacePolicy;
+ if(surfacePolicy&&(!surfacePolicy.allowedSurfaceIdsByMasterId||typeof surfacePolicy.allowedSurfaceIdsByMasterId!=='object'||Array.isArray(surfacePolicy.allowedSurfaceIdsByMasterId)))throw Error('Invalid registered vegetation surface policy');
  if(biomePolicy){
   if(!biomePolicy.cellBiomes||typeof biomePolicy.cellBiomes!=='object'||Array.isArray(biomePolicy.cellBiomes)||!biomePolicy.allowedBiomesByMasterId||typeof biomePolicy.allowedBiomesByMasterId!=='object'||Array.isArray(biomePolicy.allowedBiomesByMasterId))throw Error('Invalid registered vegetation biome policy');
  }
@@ -97,6 +99,12 @@ export function generateDetailInstances(plan){
  // The half-diagonal bound guarantees no candidate inside the cell loses a road exclusion.
  const roadSegmentsByCell=new Map(),halfDiagonal=size*Math.SQRT2/2;
  for(const v of vegetation){
+  // Use saved L2 surface masters as the biome source of truth; never infer a region from coordinates.
+  if(surfacePolicy){
+   const surface=plan.surfaces.get(v.cell.sx+','+v.cell.sz);
+   const allowed=surfacePolicy.allowedSurfaceIdsByMasterId[v.masterId];
+   if(!surface||!Array.isArray(allowed)||!allowed.includes(surface.sourceId))continue;
+  }
   // Biome eligibility is data-driven; unknown cells fail closed when a biome policy is registered.
   const biomePolicy=policy.vegetationBiomePolicy;
   if(biomePolicy){
