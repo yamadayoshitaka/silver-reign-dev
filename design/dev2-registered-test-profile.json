@@ -112,6 +112,27 @@
           "MAT-DEV2-PBR-ERD_SURFACE_SAND"
         ]
       }
+    },
+    "vegetationDistributionByMasterId": {
+      "ERD_FOREST_TEXTURE_CLUSTER_V1": {
+        "mode": "clustered",
+        "minClusters": 3,
+        "maxClusters": 8,
+        "candidatesPerCluster": 22,
+        "clusterRadiusUV": 0.115,
+        "scaleMin": 0.78,
+        "scaleMax": 1.22
+      },
+      "ERD_GRASS_TUFT_INSTANCED_V1": {
+        "mode": "uniform",
+        "scaleMin": 1,
+        "scaleMax": 1
+      },
+      "ERD_FIELD_ROCK_INSTANCED_V1": {
+        "mode": "uniform",
+        "scaleMin": 1,
+        "scaleMax": 1
+      }
     }
   },
   "sourcePaths": {
