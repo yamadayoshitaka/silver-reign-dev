@@ -88,11 +88,23 @@ export function generateDetailInstances(plan){
  if(!Number.isFinite(size)||size<=0||![originX,originZ,focus.x,focus.z,radius,policy.roadClearanceMarginMeters,policy.maxVegetationInstances].every(Number.isFinite)||radius<=0||policy.roadClearanceMarginMeters<0||!Number.isSafeInteger(policy.maxVegetationInstances)||policy.maxVegetationInstances<=0||!Number.isFinite(collider?.cellSizeMeters)||collider.cellSizeMeters<=0)throw Error('Invalid saved detail geometry or budget');
  const h=(x,z)=>sampleTerrainHeight(collider,x,z);
  const segments=roads.flatMap(r=>r.centerline.slice(1).map((b,i)=>({a:r.centerline[i],b,width:r.width,id:r.id}))).filter(s=>segmentDistance(focus.x,focus.z,s.a,s.b)<=radius+size+s.width/2+policy.roadClearanceMarginMeters);
+ const biomePolicy=policy.vegetationBiomePolicy;
+ if(biomePolicy){
+  if(!biomePolicy.cellBiomes||typeof biomePolicy.cellBiomes!=='object'||Array.isArray(biomePolicy.cellBiomes)||!biomePolicy.allowedBiomesByMasterId||typeof biomePolicy.allowedBiomesByMasterId!=='object'||Array.isArray(biomePolicy.allowedBiomesByMasterId))throw Error('Invalid registered vegetation biome policy');
+ }
  const entries=new Map();let count=0,skipped=0;
  // A conservative per-cell road index avoids scanning every road for every foliage instance.
  // The half-diagonal bound guarantees no candidate inside the cell loses a road exclusion.
  const roadSegmentsByCell=new Map(),halfDiagonal=size*Math.SQRT2/2;
  for(const v of vegetation){
+  // Biome eligibility is data-driven; unknown cells fail closed when a biome policy is registered.
+  const biomePolicy=policy.vegetationBiomePolicy;
+  if(biomePolicy){
+   const cellKey=v.cell.sx+','+v.cell.sz;
+   const biome=biomePolicy.cellBiomes?.[cellKey];
+   const allowed=biomePolicy.allowedBiomesByMasterId?.[v.masterId];
+   if(typeof biome!=='string'||!Array.isArray(allowed)||!allowed.includes(biome))continue;
+  }
   const {sx,sz}=v.cell,nearX=Math.max(originX+sx*size,Math.min(focus.x,originX+(sx+1)*size)),nearZ=Math.max(originZ+sz*size,Math.min(focus.z,originZ+(sz+1)*size));
   if(dist(nearX,nearZ)>radius)continue;
   const cellKey=sx+','+sz;
