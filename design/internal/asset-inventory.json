@@ -295,7 +295,7 @@
     },
     {
       "path": "src/core/scene-render-plan.mjs",
-      "blobSha": "ccc66e329984f37370f001542dc884dd80263fdc",
+      "blobSha": "f7fc0e327c283dc951042fcdca5c3aebb2765b33",
       "exists": true,
       "kind": "code",
       "references": [],
@@ -315,7 +315,7 @@
     },
     {
       "path": "src/viewer/render-scene-three.mjs",
-      "blobSha": "5b7bb648caba8c04b402cd68641f32f9e1683668",
+      "blobSha": "893c60df3e287fdecce48d6d636fb74097b4538e",
       "exists": true,
       "kind": "code",
       "references": [],
@@ -2785,7 +2785,7 @@
         "src/core/terrain-layer1.mjs",
         "src/core/registered-test-props.mjs"
       ],
-      "blobSha": "5aa7cfc7bf7812338de4eb43ad6038b4660a1cbc",
+      "blobSha": "9f3bc663223b5358b21f4ca34006483d506000ad",
       "contentLength": 25624,
       "verifiedBy": "exact local Git blob hash"
     },
@@ -2804,7 +2804,7 @@
         "src/viewer/registered-terrain-material.mjs",
         "src/core/registered-collider-derivation.mjs"
       ],
-      "blobSha": "230e36a536bfe23d22244ac45fb7237ea9356031",
+      "blobSha": "8b277f29c7556581c63575894f3904b949c8e1ac",
       "contentLength": 38890,
       "verifiedBy": "exact local Git blob hash"
     },
@@ -5736,7 +5736,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/scene-render-plan.mjs",
       "exists": true,
-      "blobSha": "ccc66e329984f37370f001542dc884dd80263fdc",
+      "blobSha": "f7fc0e327c283dc951042fcdca5c3aebb2765b33",
       "version": 2,
       "dependencies": [],
       "dependents": [
@@ -5826,7 +5826,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/render-scene-three.mjs",
       "exists": true,
-      "blobSha": "5b7bb648caba8c04b402cd68641f32f9e1683668",
+      "blobSha": "893c60df3e287fdecce48d6d636fb74097b4538e",
       "version": 7,
       "dependencies": [],
       "dependents": [
@@ -18150,7 +18150,7 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "5aa7cfc7bf7812338de4eb43ad6038b4660a1cbc",
+      "blobSha": "9f3bc663223b5358b21f4ca34006483d506000ad",
       "contentMetadata": {
         "contentLength": 25624
       }
@@ -18385,7 +18385,7 @@
           "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "230e36a536bfe23d22244ac45fb7237ea9356031",
+      "blobSha": "8b277f29c7556581c63575894f3904b949c8e1ac",
       "contentMetadata": {
         "contentLength": 38890
       }
