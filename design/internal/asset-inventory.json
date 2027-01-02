@@ -4200,8 +4200,8 @@
       "kind": "python",
       "references": [],
       "verifiedBy": "GitHub fetch_file blob SHA",
-      "contentLength": 6732,
-      "blobSha": "6e3de31489a5b06bbb6d9b22a554e816fcbfabb9"
+      "contentLength": 7009,
+      "blobSha": "6da076cc6ef99354b3b26fb04fe113d7a158d087"
     },
     {
       "path": ".github/workflows/layer3-blender-candidates.yml",
@@ -25795,7 +25795,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/blender-layer3-candidates.py",
       "exists": true,
-      "blobSha": "6e3de31489a5b06bbb6d9b22a554e816fcbfabb9",
+      "blobSha": "6da076cc6ef99354b3b26fb04fe113d7a158d087",
       "version": 2,
       "dependencies": [],
       "dependents": [],
@@ -25804,7 +25804,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 6732
+        "contentLength": 7009
       },
       "changeHistory": [
         {
