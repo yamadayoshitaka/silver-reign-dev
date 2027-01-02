@@ -2285,7 +2285,7 @@
     },
     {
       "path": "design/character-management-registry.json",
-      "blobSha": "ed41c2def371a89cffc7a2431141d057bceb44f2",
+      "blobSha": "905ab75116f73f5b2873ba36b22ceb9579b6999d",
       "exists": true,
       "kind": "json",
       "references": [],
@@ -3173,7 +3173,7 @@
       "kind": "glb",
       "exists": true,
       "references": [],
-      "blobSha": "6cac2f23c921b73f0b8dc7ea397445045de8c04d",
+      "blobSha": "3973a7b231534a7eab759627b9d05319eb57d6d9",
       "contentLength": 38748100,
       "verifiedBy": "exact local Git blob hash"
     },
@@ -3182,8 +3182,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "563ace1b26433c4b6af75df775d03103c315487e",
-      "contentLength": 3424,
+      "blobSha": "83478026e559d6520a83fbb2b82e20d3c927f6b7",
+      "contentLength": 3425,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -14896,7 +14896,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/character-management-registry.json",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [],
       "dependents": [
         {
@@ -14934,9 +14934,16 @@
           "previousBlobSha": "8455ed837c4cfc3d9d29c2caa9b049d9c7ece3f9",
           "blobSha": "ed41c2def371a89cffc7a2431141d057bceb44f2",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "ed41c2def371a89cffc7a2431141d057bceb44f2",
+          "blobSha": "905ab75116f73f5b2873ba36b22ceb9579b6999d",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "ed41c2def371a89cffc7a2431141d057bceb44f2",
+      "blobSha": "905ab75116f73f5b2873ba36b22ceb9579b6999d",
       "contentMetadata": {
         "contentLength": 4297
       }
@@ -19694,7 +19701,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [
         {
@@ -19719,9 +19726,16 @@
           "previousBlobSha": "9851fe46d99ddb2490bc3ea7dd4218ee654adc9a",
           "blobSha": "6cac2f23c921b73f0b8dc7ea397445045de8c04d",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "6cac2f23c921b73f0b8dc7ea397445045de8c04d",
+          "blobSha": "3973a7b231534a7eab759627b9d05319eb57d6d9",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "6cac2f23c921b73f0b8dc7ea397445045de8c04d",
+      "blobSha": "3973a7b231534a7eab759627b9d05319eb57d6d9",
       "contentMetadata": {
         "contentLength": 38748100
       }
@@ -19732,7 +19746,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "data/migration/dev2-character-audio/p245-merged-build-report.json",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -19751,11 +19765,18 @@
           "previousBlobSha": "d3769eb47c59076d4c758dfb5051be662408de1c",
           "blobSha": "563ace1b26433c4b6af75df775d03103c315487e",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "563ace1b26433c4b6af75df775d03103c315487e",
+          "blobSha": "83478026e559d6520a83fbb2b82e20d3c927f6b7",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "563ace1b26433c4b6af75df775d03103c315487e",
+      "blobSha": "83478026e559d6520a83fbb2b82e20d3c927f6b7",
       "contentMetadata": {
-        "contentLength": 3424
+        "contentLength": 3425
       }
     },
     {
