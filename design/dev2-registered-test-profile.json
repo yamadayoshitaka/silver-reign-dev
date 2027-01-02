@@ -92,7 +92,27 @@
       "uvRepeatMeters": 4,
       "maxSegmentsPerCenterlineEdge": 4096
     },
-    "detailDensityMultiplier": 3
+    "detailDensityMultiplier": 3,
+    "vegetationSurfacePolicy": {
+      "id": "L3-SAVED-L2-SURFACE-ELIGIBILITY-V1",
+      "status": "test-only",
+      "allowedSurfaceIdsByMasterId": {
+        "ERD_FOREST_TEXTURE_CLUSTER_V1": [
+          "MAT-DEV2-PBR-ERD_SURFACE_FOREST_FLOOR",
+          "MAT-DEV2-PBR-ERD_SURFACE_GRASSLAND"
+        ],
+        "ERD_GRASS_TUFT_INSTANCED_V1": [
+          "MAT-DEV2-PBR-ERD_SURFACE_FOREST_FLOOR",
+          "MAT-DEV2-PBR-ERD_SURFACE_GRASSLAND"
+        ],
+        "ERD_FIELD_ROCK_INSTANCED_V1": [
+          "MAT-DEV2-PBR-ERD_SURFACE_ROCK",
+          "MAT-DEV2-PBR-ERD_SURFACE_FOREST_FLOOR",
+          "MAT-DEV2-PBR-ERD_SURFACE_GRASSLAND",
+          "MAT-DEV2-PBR-ERD_SURFACE_SAND"
+        ]
+      }
+    }
   },
   "sourcePaths": {
     "masterAssets": "data/migration/dev2-erindor/runtime-asset-manifest.json",
