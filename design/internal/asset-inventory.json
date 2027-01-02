@@ -2777,8 +2777,8 @@
       "references": [
         "src/core/terrain-layer1.mjs"
       ],
-      "blobSha": "191b4b1e1d706e142d76740c94529f1db921c9e3",
-      "contentLength": 21754,
+      "blobSha": "c42c0d58599502217aba9639382b1f7e373b1d1a",
+      "contentLength": 23428,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17441,7 +17441,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-dev2-scene-plan.mjs",
       "exists": true,
-      "version": 17,
+      "version": 18,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -17607,11 +17607,18 @@
           "date": "2027-01-02",
           "previousBlobSha": "f7bba460dc6c68d5d26c44c535a22e72bdc05383",
           "blobSha": "191b4b1e1d706e142d76740c94529f1db921c9e3"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "191b4b1e1d706e142d76740c94529f1db921c9e3",
+          "blobSha": "c42c0d58599502217aba9639382b1f7e373b1d1a",
+          "note": "Registered biome eligibility runtime; CI inventory synchronization"
         }
       ],
-      "blobSha": "191b4b1e1d706e142d76740c94529f1db921c9e3",
+      "blobSha": "c42c0d58599502217aba9639382b1f7e373b1d1a",
       "contentMetadata": {
-        "contentLength": 21754
+        "contentLength": 23428
       }
     },
     {
