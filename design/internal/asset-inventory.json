@@ -25799,9 +25799,7 @@
       "version": 2,
       "dependencies": [],
       "dependents": [],
-      "externalDesignIds": [
-        "L3-AST-2027-01-02"
-      ],
+      "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 7009
@@ -25824,7 +25822,8 @@
       "ciRunId": null,
       "license": "project-generated",
       "qualityStatus": "test-stage-or-design",
-      "testResult": "pending"
+      "testResult": "pending",
+      "internalDesignRef": "design/internal/layer3-blender-lowpoly-quality.md"
     },
     {
       "assetId": "L3-CAND-2",
@@ -25836,9 +25835,7 @@
       "version": 2,
       "dependencies": [],
       "dependents": [],
-      "externalDesignIds": [
-        "L3-AST-2027-01-02"
-      ],
+      "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 3049
@@ -25861,7 +25858,8 @@
       "ciRunId": null,
       "license": "project-generated",
       "qualityStatus": "test-stage-or-design",
-      "testResult": "pending"
+      "testResult": "pending",
+      "internalDesignRef": "design/internal/layer3-blender-lowpoly-quality.md"
     },
     {
       "assetId": "L3-CAND-3",
@@ -25873,9 +25871,7 @@
       "version": 2,
       "dependencies": [],
       "dependents": [],
-      "externalDesignIds": [
-        "L3-AST-2027-01-02"
-      ],
+      "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
         "contentLength": 4297
@@ -25898,7 +25894,8 @@
       "ciRunId": null,
       "license": "project-generated",
       "qualityStatus": "test-stage-or-design",
-      "testResult": "pending"
+      "testResult": "pending",
+      "internalDesignRef": "design/internal/layer3-blender-lowpoly-quality.md"
     }
   ]
 }
