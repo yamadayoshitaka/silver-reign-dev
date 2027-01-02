@@ -4220,6 +4220,13 @@
       "verifiedBy": "GitHub fetch_file blob SHA",
       "contentLength": 4297,
       "blobSha": "a606c182b473ba916912b4a6148f38c46369250e"
+    },
+    {
+      "path": "src/core/layer3-generated-registry.mjs",
+      "kind": "javascript",
+      "exists": true,
+      "blobSha": "f9b0b1d7a15f2c81ca0e9b35f37bcdffaf9f6e87",
+      "contentLength": 2410
     }
   ],
   "notVerified": [
@@ -25896,6 +25903,34 @@
       "qualityStatus": "test-stage-or-design",
       "testResult": "pending",
       "internalDesignRef": "design/internal/layer3-blender-lowpoly-quality.md"
+    },
+    {
+      "assetId": "L3-GEN-REGISTRY-001",
+      "kind": "javascript",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/core/layer3-generated-registry.mjs",
+      "exists": true,
+      "blobSha": "f9b0b1d7a15f2c81ca0e9b35f37bcdffaf9f6e87",
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "contentMetadata": {
+        "contentLength": 2410
+      },
+      "changeHistory": [
+        {
+          "event": "created",
+          "date": "2027-01-02",
+          "blobSha": "f9b0b1d7a15f2c81ca0e9b35f37bcdffaf9f6e87",
+          "note": "Candidate overlay registry validation"
+        }
+      ],
+      "ciRunId": null,
+      "license": "project-generated",
+      "qualityStatus": "test-stage-or-design",
+      "testResult": "pending"
     }
   ]
 }
