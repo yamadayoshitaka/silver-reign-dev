@@ -103,7 +103,10 @@ export function generateDetailInstances(plan){
   const localRoadSegments=roadSegmentsByCell.get(cellKey);
   let seed=v.seed;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   const isTree=v.recipe.renderProfile==='crossed_alpha_foliage_instanced_v1',r=v.region,groves=isTree?Array.from({length:Math.max(3,Math.min(8,Math.ceil(v.count/22)))},()=>[r[0]+(r[2]-r[0])*(.12+.76*random()),r[1]+(r[3]-r[1])*(.12+.76*random())]):[];
-  for(let i=0;i<v.count;i++){
+  const density=policy.detailDensityMultiplier??1;
+  if(!Number.isFinite(density)||density<1||density>3)throw Error('Invalid registered detail density multiplier');
+  const candidateCount=Math.min(10000,Math.round(v.count*density));
+  for(let i=0;i<candidateCount;i++){
    let u,t;
    if(groves.length){const g=groves[i%groves.length],a=random()*Math.PI*2,radius=Math.sqrt(random())*.115;u=Math.max(r[0],Math.min(r[2],g[0]+Math.cos(a)*radius));t=Math.max(r[1],Math.min(r[3],g[1]+Math.sin(a)*radius))}
    else{u=r[0]+(r[2]-r[0])*random();t=r[1]+(r[3]-r[1])*random()}
