@@ -33,7 +33,10 @@ export function buildRegisteredDev2Catalog(input){
    const maps=Object.fromEntries(Object.entries(a.pbrMaps).map(([k,p])=>[k,files.get(sourceRel(p))?.id]));
    need(Object.values(maps).every(Boolean),'missing copied PBR map '+a.id);
    const mid='MAT-DEV2-PBR-'+a.id;
-   d.material.push(row('materialId',mid,{name:a.name+' / PBR',assetId:maps.baseColor,pbrAssetIds:Object.values(maps),sourceDefinition:serial({maps,profile:a.hdPbrProfile,sourceId:a.id})}));
+   const scale=input.terrainMaterialScale;
+   if(scale)need(scale.status==='test-only'&&Number.isFinite(scale.repeatMeters)&&scale.repeatMeters>0,'terrain material scale invalid');
+   const profile=scale&&a.hdPbrProfile?{...a.hdPbrProfile,repeatMeters:scale.repeatMeters,scaleMasterId:scale.id}:a.hdPbrProfile;
+   d.material.push(row('materialId',mid,{name:a.name+' / PBR',assetId:maps.baseColor,pbrAssetIds:Object.values(maps),sourceDefinition:serial({maps,profile,sourceId:a.id})}));
    obj.materialMasterId=mid;obj.renderStatus='test-ready';
   }else if(a.renderProfile&&a.placementReady){obj.renderStatus='test-ready'}
   else if(a.assetType==='composite_assy'&&a.compositeDefinition&&files.has(sourceRel(a.compositeDefinition))){
