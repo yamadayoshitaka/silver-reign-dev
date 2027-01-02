@@ -67,6 +67,9 @@ def build(kind,lod):
  assert triangles <= (400 if lod==0 else 200), (kind,lod,triangles)
  assert len(data)<=262144, (kind,lod,len(data))
  assert doc.get('images'), (kind,lod,'missing packed image')
+ assert all('uri' not in image for image in doc['images']), (kind,lod,'external image reference')
+ assert all('bufferView' in image for image in doc['images']), (kind,lod,'unpacked image')
+ assert all(mat.get('pbrMetallicRoughness',{}).get('baseColorTexture') is not None for mat in doc.get('materials',[])), (kind,lod,'untextured material')
  return dict(masterId=path.stem,path=str(path),bytes=len(data),triangleCount=triangles,imageCount=len(doc['images']),sha256=hashlib.sha256(data).hexdigest(),formalPlacementAllowed=False,qualityStatus='test-only')
 assets=[build(k,l) for k in ("BROADLEAF","CONIFER","PALM","CACTUS","ROCK","SHRUB","GRASS","FLOWER") for l in (0,1)]
 (out/"candidate-manifest.json").write_text(json.dumps(dict(assets=assets,textureStatus="packed 64x64 albedo texture; normal, roughness and AO texture baking pending",formalPlacementAllowed=False),indent=2))
