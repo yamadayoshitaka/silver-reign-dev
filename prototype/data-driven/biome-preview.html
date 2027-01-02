@@ -50,7 +50,7 @@ else{
   const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
   camera.position.set((bounds.minX+bounds.maxX)/2,Math.max(15,bounds.maxX-bounds.minX),bounds.maxZ+25);controls.target.set((bounds.minX+bounds.maxX)/2,0,(bounds.minZ+bounds.maxZ)/2);controls.update();
   const savedHeight=(x,z)=>{const cell=cellIndex.get(Math.floor(x)+','+Math.floor(z));return Number.isFinite(cell?.centerHeightM)?cell.centerHeightM:0};
-  const preview=await mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedMap,registry,terrainHeight:savedHeight,assetBaseUrl:p=>new URL('../../'+p,import.meta.url).href});
+  const preview=await mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedMap,registry,generatedRegistry,terrainHeight:savedHeight,assetBaseUrl:p=>new URL('../../'+p,import.meta.url).href});
   const resize=()=>{const w=target.clientWidth,h=target.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}};
   new ResizeObserver(resize).observe(target);resize();
   const animate=()=>{if(!target.isConnected){preview.dispose();groundGeometry.dispose();for(const m of groundMaterialCache.values())m.dispose();renderer.dispose();return}requestAnimationFrame(animate);controls.update();preview.update(camera);renderer.render(scene,camera)};animate();
