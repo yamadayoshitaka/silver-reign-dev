@@ -21,6 +21,20 @@ export async function mountWalk3D({container,THREE,stage,runtime,uiMaster,eventB
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(c.fov,1,c.near,c.far);
  const renderer=new THREE.WebGLRenderer({antialias:true});
  const terrain=makeTerrainMesh(THREE,layer,layer1Master);scene.add(terrain.mesh);
+ // Ocean surface is derived exclusively from the imported saved-2D coastline.
+ // It is a visual test-only layer, not a walkable collider or a formal placement.
+ let ocean=null;
+ if(Number.isFinite(stage.seaLevelMeters)){
+  const hf=stage.heightfield;
+  if(!Number.isFinite(hf?.width)||!Number.isFinite(hf?.depth)||!Number.isFinite(hf?.cellSizeMeters)||hf.width<2||hf.depth<2||hf.cellSizeMeters<=0||!Number.isFinite(hf.originX)||!Number.isFinite(hf.originZ))throw Error('Invalid saved coastline heightfield');
+  const width=(hf.width-1)*hf.cellSizeMeters,depth=(hf.depth-1)*hf.cellSizeMeters;
+  const geometry=new THREE.PlaneGeometry(width,depth);
+  const material=new THREE.MeshStandardMaterial({color:0x236b86,roughness:0.23,metalness:0.08,transparent:true,opacity:0.78,depthWrite:false,side:THREE.DoubleSide});
+  const mesh=new THREE.Mesh(geometry,material);mesh.rotation.x=-Math.PI/2;
+  mesh.position.set(hf.originX+width/2,stage.seaLevelMeters,hf.originZ+depth/2);
+  mesh.renderOrder=1;mesh.userData={sourceRevision:stage.revision,sourceOfTruth:'persisted-2d-stage-map',formalPlacementAllowed:false};
+  scene.add(mesh);ocean={mesh,geometry,material};
+ }
  const actorGeo=new THREE.CapsuleGeometry(p.radius,p.height-2*p.radius,4,8);
  const actorMat=new THREE.MeshStandardMaterial({color:testActor.color});
  const actor=new THREE.Mesh(actorGeo,actorMat);
@@ -55,7 +69,7 @@ export async function mountWalk3D({container,THREE,stage,runtime,uiMaster,eventB
    renderer.render(scene,camera);onState({state,attackImplemented:!!registeredCharacter,motionId:registeredCharacter?.getActiveMotionId()??null});frame=requestFrame(loop);
   }catch(e){dispose();onError(e);}
  };
- function dispose(){if(disposed)return;disposed=true;if(frame!==null)cancelFrame(frame);observer?.disconnect();overlay.dispose();registeredCharacter?.dispose();bgmPlayer?.dispose();terrain.dispose();actorGeo.dispose();actorMat.dispose();renderer.dispose();renderer.domElement.remove()}
+ function dispose(){if(disposed)return;disposed=true;if(frame!==null)cancelFrame(frame);observer?.disconnect();overlay.dispose();registeredCharacter?.dispose();bgmPlayer?.dispose();if(ocean){scene.remove(ocean.mesh);ocean.geometry.dispose();ocean.material.dispose()}terrain.dispose();actorGeo.dispose();actorMat.dispose();renderer.dispose();renderer.domElement.remove()}
  eventDispatch(runtime.events.optimization).then(()=>{if(!disposed)frame=requestFrame(loop)}).catch(e=>{dispose();onError(e)});
  return {sourceRevision:stage.revision,getState:()=>({...state}),dispose};
 }
