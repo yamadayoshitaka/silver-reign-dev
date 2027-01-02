@@ -2777,8 +2777,8 @@
       "references": [
         "src/core/terrain-layer1.mjs"
       ],
-      "blobSha": "a0b194ff8f415ac1861a36b2354ee2112b3d22e2",
-      "contentLength": 21041,
+      "blobSha": "547d640b34fa84dab01afe0667725f5b870c4a95",
+      "contentLength": 21161,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3443,8 +3443,8 @@
       "references": [
         "src/core/registered-dev2-scene-plan.mjs"
       ],
-      "blobSha": "2d8b7cc25df371977c6a2ed75a12170de771a3a2",
-      "contentLength": 6062,
+      "blobSha": "0b2ad738fb8ca30a17d764f18c28fdbc4c19d389",
+      "contentLength": 6901,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -16967,7 +16967,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-dev2-scene-plan.mjs",
       "exists": true,
-      "version": 11,
+      "version": 12,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -17097,11 +17097,17 @@
           "date": "2027-01-02",
           "previousBlobSha": "034bf32c358f5f6f22d9e58ccba053cebd47fecf",
           "blobSha": "a0b194ff8f415ac1861a36b2354ee2112b3d22e2"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "a0b194ff8f415ac1861a36b2354ee2112b3d22e2",
+          "blobSha": "547d640b34fa84dab01afe0667725f5b870c4a95"
         }
       ],
-      "blobSha": "a0b194ff8f415ac1861a36b2354ee2112b3d22e2",
+      "blobSha": "547d640b34fa84dab01afe0667725f5b870c4a95",
       "contentMetadata": {
-        "contentLength": 21041
+        "contentLength": 21161
       }
     },
     {
@@ -21667,7 +21673,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-detail-stream.test.mjs",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-262",
@@ -21692,11 +21698,17 @@
           "previousBlobSha": "ec8c0f5624fac0374344b78d821517109575472a",
           "blobSha": "2d8b7cc25df371977c6a2ed75a12170de771a3a2",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "2d8b7cc25df371977c6a2ed75a12170de771a3a2",
+          "blobSha": "0b2ad738fb8ca30a17d764f18c28fdbc4c19d389"
         }
       ],
-      "blobSha": "2d8b7cc25df371977c6a2ed75a12170de771a3a2",
+      "blobSha": "0b2ad738fb8ca30a17d764f18c28fdbc4c19d389",
       "contentMetadata": {
-        "contentLength": 6062
+        "contentLength": 6901
       }
     },
     {

@@ -60,3 +60,11 @@ test('reject foreign owner and altered prefetch ticket before region payload rea
  assert.throws(()=>validateRegisteredDetailOwnership(registered,ticket,{entries:new Map([['object',{instances:[{...row,baseInstanceId:'foreign'}]}]])},new Map()),/領域外の植生所有者/);
  assert.throws(()=>validateRegisteredDetailOwnership(registered,ticket,detail,new Map([['rail',[{...row,baseId:'foreign'}]]])),/領域外の街道柵所有者/);
 });
+
+test('saved vegetation coordinates respect nonzero continent origin and road exclusion',()=>{
+ const shifted={...plan,geometry:{...plan.geometry,originX:100,originZ:200},collider:{...plan.collider,originX:100,originZ:200},focus:{x:115,z:215},vegetation:[{id:'saved-offset-rock',masterId:'registered-rock',recipe:{renderProfile:'lowpoly_rock_instanced_v1',visualVariants:[{scale:1}]},cell:{sx:1,sz:1,instanceId:'offset-cell',baseId:'base-master'},count:30,region:[0,0,1,1],seed:123,scale:1,rotation:0,slopeLimit:40,componentIndex:0}]};
+ const first=generateDetailInstances(shifted).entries.get('registered-rock')?.instances??[];
+ assert.ok(first.length>0);assert.ok(first.every(v=>v.x>=110&&v.x<=120&&v.z>=210&&v.z<=220));
+ const excluded=generateDetailInstances({...shifted,roads:[{id:'saved-road',width:20,centerline:[{x:110,z:210},{x:120,z:220}]}]});
+ assert.equal(excluded.count,0);
+});
