@@ -1,4 +1,4 @@
-import {createRegisteredWaterMaterial} from "./registered-water-material.mjs";
+import {createRegisteredWaterMaterial,attachRegisteredWaterDepth} from "./registered-water-material.mjs";
 // DD-08/09: Three.js adapter; import a Three namespace and GLTFLoader constructor from the host.
 // No object-specific branching; caller must supply the saved-stage-derived render plan.
 function cloneFixtureNode(node,seen=new WeakMap()){
@@ -71,6 +71,10 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
      let waterMeshes=0;
      model.traverse?.(node=>{
       if(!node.isMesh)return;
+      if(!node.geometry?.getAttribute?.("registeredWaterDepth")){
+       node.geometry=node.geometry.clone();
+       attachRegisteredWaterDepth(THREE,node.geometry,waterMaster.depthMeters);
+      }
       const depth=node.geometry?.getAttribute?.("registeredWaterDepth");
       if(!depth||depth.count!==node.geometry?.getAttribute?.("position")?.count)throw Error("Registered water bathymetry missing");
       const waterMaterial=createRegisteredWaterMaterial(THREE,waterMaster);
