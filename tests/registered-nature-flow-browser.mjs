@@ -20,7 +20,7 @@ try{
   }
  }
  await p.goto((process.env.NATURE_REVIEW_ORIGIN??'http://127.0.0.1:8772')+'/tests/fixtures/building-review.html');
- await p.waitForFunction(()=>{const s=document.querySelector('#state');if(s?.dataset.ready!=='true'||!s.dataset.result||!(+s.dataset.triangles>0))return false;try{return typeof JSON.parse(s.dataset.result).blocked==='boolean'}catch{return false}},{},{timeout:30000});
+ await p.waitForFunction(()=>{const s=document.querySelector('#state');return s?.dataset.ready==='true'&&+s.dataset.triangles>0},{},{timeout:30000});
  const result=()=>p.locator('#state').evaluate(s=>JSON.parse(s.dataset.result));
  await p.getByRole('button',{name:'入口へ'}).click();assert.equal((await result()).blocked,false);
  await p.getByRole('button',{name:'壁へ'}).click();assert.equal((await result()).blocked,true);
