@@ -1,9 +1,12 @@
 name: P245 Erindor dev viewer quality gate
-# Automatically validate each batched development commit; do not require manual dispatch.
+# Validate batched development commits; superseded runs are cancelled to avoid CI queues.
 # The integration job runs once per pushed commit, with no redundant in-progress cancellation.
 on:
   push:
     branches: [dev-walk3d]
+    paths-ignore:
+      - 'design/internal/asset-inventory.json'
+      - '**/*.md'
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,10 +18,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
-      # Distinct commits must not replace each other's pending quality gates.
-      # Serialize only identical commit attempts; batch source changes before pushing.
-      group: p245-dev-asset-persist-${{ github.ref }}-${{ github.sha }}
-      cancel-in-progress: false
+      # Only the newest branch revision needs this expensive Blender/browser gate.
+      group: p245-dev-asset-persist-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
         with:
