@@ -41,7 +41,8 @@
   "eventIds": {
     "tick": "EVT-ACTOR-FRAME",
     "attack": "EVT-ACTOR-ATTACK",
-    "motionFinished": "EVT-ACTOR-MOTION-FINISHED"
+    "motionFinished": "EVT-ACTOR-MOTION-FINISHED",
+    "audio": "EVT-ACTOR-AUDIO"
   },
   "programs": [
     {
@@ -59,6 +60,10 @@
     {
       "id": "PGM-ACTOR-ACTION",
       "handlerKey": "actor.action"
+    },
+    {
+      "id": "PGM-ACTOR-AUDIO",
+      "handlerKey": "actor.audio"
     }
   ],
   "events": [
@@ -206,6 +211,10 @@
       "parameters": {
         "actionId": "ACT-NEWDEV-WATERDAMAGE"
       }
+    },
+    {
+      "id": "EVT-ACTOR-AUDIO",
+      "programId": "PGM-ACTOR-AUDIO"
     }
   ],
   "actions": [
@@ -423,7 +432,8 @@
     "Requested motion ID is not an admission: use an exact registered skeletal clip on the selected model or report missing and stop motion.",
     "Land/down/recover duration uses DEV2 fallback physical state durations; motion completion can complete those transitions only when that exact clip is playing.",
     "Fall damage and water integration use copied DEV2 source functions.",
-    "New DEV event-only entry/surface/exit/damage roles have no invented motion."
+    "New DEV event-only entry/surface/exit/damage roles have no invented motion.",
+    "All sound requests pass through registered EVT-ACTOR-AUDIO with a registered action ID and event type; periodic cues use physical movement only."
   ],
   "faceWaterSensor": {
     "attachmentName": "P245_DockingCandidate_HeadAttachment",
@@ -431,5 +441,13 @@
     "minMeters": 0.25,
     "maxMeters": 2.4,
     "source": "DEV2 erindor-walk-prototype.html: measured head/neck world Y + .08 clamped .25..2.4"
+  },
+  "audioEventTypes": [
+    "start",
+    "footstep",
+    "stroke"
+  ],
+  "testScenarios": {
+    "fallProbeHeightMeters": 4
   }
 }

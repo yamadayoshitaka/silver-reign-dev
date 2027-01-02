@@ -25,6 +25,7 @@ export function createRegisteredActorRuntime({
   if(!a.transitionOnly&&(!a.clipName||!a.requestedMotionId||typeof a.loop!=='boolean'))throw Error('Invalid actor motion request');
   actions.set(a.role,a);byId.set(a.actionId,a);
  }
+ if(!m.eventIds?.audio||!Array.isArray(m.audioEventTypes)||!['start','footstep','stroke'].every(e=>m.audioEventTypes.includes(e))||new Set(m.audioEventTypes).size!==m.audioEventTypes.length||!m.events.some(e=>e.id===m.eventIds.audio&&m.programs.some(p=>p.id===e.programId&&p.handlerKey==='actor.audio')))throw Error('Missing actor audio event registration');
  const required=['idle','walk','fast','fall','land','down','recover','swim','tread','dive','drown','enterWater','surface','exitWater','fallDamage','waterDamage',...m.attack.roles];
  if(required.some(role=>!actions.has(role)))throw Error('Missing actor action role');
  const start=terrainSupport(collider,spawn.x,spawn.z,p);
@@ -37,7 +38,8 @@ export function createRegisteredActorRuntime({
  if(!finite(state.footY))throw Error('Invalid foot elevation');
  let attackQueue=[],attackStage=0,deferred=false,footstepClock=0,closed=false;
  const snapshot=()=>({...state,groundPoseSupportActive:state.grounded&&!state.swimming&&state.hp>0&&['down','recover'].some(role=>state.actionId===actions.get(role)?.actionId),attackQueued:attackQueue.length+(deferred?1:0)});
- const sound=(actionId,event)=>{try{Promise.resolve(emitAudio(actionId,event)).catch(onError)}catch(e){onError(e)}};
+ const sound=(actionId,event)=>{if(!closed)dispatch(m.eventIds.audio,{actionId,event}).catch(onError)};
+ function applyAudio({payload:{actionId,event}}){if(closed)return false;if(!byId.has(actionId)||!m.audioEventTypes.includes(event))throw Error('Unregistered actor audio event');return emitAudio(actionId,event);}
  const face=()=>{const f=typeof faceOffsetM==='function'?faceOffsetM():faceOffsetM;if(!finite(f)||f<=0)throw Error('Invalid measured face offset');return f;};
  const soundEvent='start';
  async function activate(role,{restart=false,event=soundEvent}={}){
@@ -179,7 +181,7 @@ export function createRegisteredActorRuntime({
   return snapshot();
  }
  const dispatch=createEventDispatcher({events:m.events,programs:m.programs,handlers:{
-  'actor.physics':physicsHandler,'actor.attack':attackHandler,'actor.finished':finishHandler,'actor.action':applyAction
+  'actor.physics':physicsHandler,'actor.attack':attackHandler,'actor.finished':finishHandler,'actor.action':applyAction,'actor.audio':applyAudio
  }});
  return {
   tick(payload){if(closed)throw Error('Actor runtime disposed');return dispatch(m.eventIds.tick,payload);},

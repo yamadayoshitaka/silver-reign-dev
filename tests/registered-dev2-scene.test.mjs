@@ -14,7 +14,7 @@ test('DEV2 exact copies, test-only IDs and reference integrity',()=>{
  assert.equal(new Set(manifest.files.map(f=>f.localPath)).size,manifest.files.length);
  for(const f of manifest.files){const b=read(f.localPath);assert.equal(b.length,f.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),f.sha256);assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),f.blobSha)}
  const s=store();for(const k of Object.keys(master.records))for(const r of s.list(k))assert.equal(s.validate(k,r),true);
- assert.equal(s.list('object').length,36);assert.equal(s.list('stage').length,86);assert.equal(s.list('placement').length,4724);
+ assert.equal(s.list('object').length,36+catalog.testProps.objects.length);assert.equal(s.list('stage').length,86);assert.equal(s.list('placement').length,4724);
  assert.ok(s.find('character','CHAR-P245-DOCKED-DEV'));assert.ok(s.list('audio').some(a=>a.targetId===catalog.continentId));
  for(const id of ['idle','walk','slash_down'])assert.equal(s.find('motion','MOT-DEV2-'+id).clipName,id);
 });
@@ -180,4 +180,30 @@ test('actual Erindor saved revision survives registered delta reload and rebuild
  assert.ok(current.vegetation.filter(x=>x.id===v.instanceId).length);
  for(const row of current.vegetation.filter(x=>x.id===v.instanceId)){assert.equal(row.scale,1.4);assert.equal(row.rotation,.35)}
  for(const row of before.vegetation.filter(x=>x.id===v.instanceId))assert.equal(row.scale,v.scale[0]);
+});
+
+test('adopted GLB props only appear after explicit saved 2D placement, with exact master IDs and transforms',async()=>{
+ const {resolveRegisteredGameplay}=await import('../src/core/registered-gameplay-master-resolution.mjs');
+ const {buildRegisteredBaseColliders}=await import('../src/core/registered-base-colliders.mjs');
+ const s=store(),original=s.latestMap('continent',catalog.continentId);
+ const focus=catalog.imported.spawn;
+ const initial=planRegisteredDev2Scene({store:s,catalog,revision:original,focus});assert.equal(initial.props.length,0);
+ for(const [i,object] of catalog.testProps.objects.entries()){
+  const p={...s.fresh('placement'),scopeKind:'continent',scopeId:catalog.continentId,layer:3,masterKind:'object',masterId:object.id,position:[focus.x+10+i*8,0,focus.z+4],rotation:[0,Math.PI/2,0],scale:[2,2,2]};s.save('placement',p);
+ }
+ assert.equal(planRegisteredDev2Scene({store:s,catalog,revision:original,focus}).props.length,0);
+ const saved=s.saveMap('continent',catalog.continentId),p=planRegisteredDev2Scene({store:s,catalog,revision:saved,focus}),detail=generateDetailInstances(p);
+ assert.equal(p.props.length,3);assert.equal(p.counts.bases,800);assert.equal(p.counts.roads,105);
+ const propEntries=new Map([...detail.entries].filter(([,v])=>v.recipe.renderProfile==='registered_test_prop_v1'));
+ assert.equal(propEntries.size,3);
+ const building=p.props.find(x=>x.recipe.kind==='solid'),index=buildRegisteredBaseColliders({plan:p,detail:{entries:propEntries},rails:new Map(),policy:catalog.gameplay.worldProfile.collision,materialIds:new Set(p.materialIds),railBoundsByPath:new Map()});
+ assert.equal(index.forPlacement(building.instance.baseInstanceId,building.instance.placementId).length,7);
+ const b=building.instance;assert.equal(index.sweep({x:b.x+8,z:b.z,footY:b.y},{x:b.x,z:b.z},{radius:.32,height:1.75}).blocked,false);
+ assert.equal(index.sweep({x:b.x+8,z:b.z-2.6,footY:b.y},{x:b.x,z:b.z-2.6},{radius:.32,height:1.75}).blocked,true);
+ // Rebind an existing registered action to a different already verified sound via the same CRUD.
+ const effect=s.list('audio').find(r=>r.targetId==='ACT-DEV2-walk'&&r.context==='footstep'),other=s.list('audio').find(r=>r.targetId==='ACT-DEV2-run'&&r.context==='footstep');
+ s.save('audio',{...effect,assetId:other.assetId},effect.version);
+ const runtime=resolveRegisteredGameplay(s,catalog.gameplay);
+ assert.equal(runtime.audioMaster.bindings.find(r=>r.actionId==='ACT-DEV2-walk'&&r.event==='footstep').audioId,other.name);
+ assert.throws(()=>s.remove('asset',other.assetId,s.find('asset',other.assetId).version,true),/参照中/);
 });

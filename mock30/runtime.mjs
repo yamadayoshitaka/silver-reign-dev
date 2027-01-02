@@ -11,6 +11,21 @@ export async function registeredTestStorageKey(data,cryptoImpl=globalThis.crypto
  const digest=Array.from(new Uint8Array(await cryptoImpl.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
  return 'silver-reign:mock30:registered-test:v1:'+digest;
 }
+// Copy only a declared previous registered test scope, after the full new
+// registry validates the delta. The old bytes remain available for recovery.
+export function migrateRegisteredTestStorage({master,schema,fixtures,storage,storageKey,compatibleKeys=[]}){
+ if(storage.getItem(storageKey)!==null)return false;
+ for(const old of compatibleKeys){
+  if(!/^silver-reign:mock30:registered-test:v1:[0-9a-f]{64}$/.test(old)||old===storageKey)throw Error('Invalid prior registered scope');
+ }
+ const found=compatibleKeys.map(key=>({key,value:storage.getItem(key)})).filter(r=>r.value!==null);
+ if(!found.length)return false;
+ if(found.length!==1)throw Error('複数の旧テスト保存があります。自動統合はしません');
+ const raw=found[0].value,probe={getItem:()=>raw,setItem(){throw Error('Read-only migration validation')}};
+ createMockStore(master,schema,fixtures,probe,{storageKey,deltaStorage:true});
+ if(storage.getItem(storageKey)!==null)throw Error('REGISTRY_CONFLICT: 新しい保存が作成されました');
+ storage.setItem(storageKey,raw);return true;
+}
 export function createMockStore(master,schema,fixtures,storage,{storageKey=STORAGE_KEY,deltaStorage=false}={}){
  if(deltaStorage&&!/^silver-reign:mock30:registered-test:v1:[0-9a-f]{64}$/.test(storageKey))fail('登録データ保存先のスコープ不正');
  let data=copy(fixtures),history=[],tombstones=[],lastStored=storage?.getItem(storageKey)??null;

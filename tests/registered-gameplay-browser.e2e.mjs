@@ -10,7 +10,7 @@ const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use
 try{
 
  const p=await browser.newPage({viewport:{width:393,height:873},deviceScaleFactor:2,isMobile:true,hasTouch:true});
- const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'&&/shader error|VALIDATE_STATUS|THREE.WebGLProgram/i.test(m.text()))errors.push(m.text())});
  await p.goto(root+'/mock30/?registeredLodAudit=1#/ex-01-map2d-edit');
  await p.waitForSelector('.erindor-grid .tile');
  await p.locator('.erindor-grid .tile').nth(379).click();
@@ -20,6 +20,10 @@ try{
  const get=()=>box.evaluate(e=>({...e.dataset}));
  let state=await get();
  assert.equal(state.registeredRockAsset,'ASSET-ERD-FIELD-ROCK-EXACT-GLB-DEV');
+ const seam=JSON.parse(state.terrainSeamStats);
+ assert.equal(seam.policyId,'TERRAIN-SAVED-GRID-SEAM-PBR-V1');assert.equal(seam.triangles,800*8*8*2);
+ assert.equal(seam.sharedVertices,321*161);assert.ok(seam.mixedTriangles>0&&seam.batches>1);
+ console.log('REGISTERED_TERRAIN_SEAM_REAL_PASS',JSON.stringify(seam));
  assert.equal(state.characterId,'CHAR-P245-DOCKED-DEV');assert.equal(state.bases,'800');assert.equal(state.roads,'105');assert.equal(state.layer3,'3019');assert.ok(+state.colliderCount>0);
  // The real GLB gameplay adapter must expose water/face/air state even on dry spawn.
  assert.equal(state.swimming,'false');assert.equal(state.submerged,'false');
@@ -136,7 +140,10 @@ try{
    return {weather:f.weather,daylight:f.daylight,stars:f.starVisible,moon:f.moonVisible,fogFar:f.fogFar,sun:f.sunIntensity,ambient:f.ambientIntensity,precipitation:!precipitation.hidden,drawCalls:+container.dataset.drawCalls,triangles:+container.dataset.triangles};
   },preset);
   assert.equal(frame.weather,preset.weather);assert.ok(frame.drawCalls>0&&frame.triangles>0);
-  const png=await box.screenshot({path:'registered-environment-'+preset.name+'.png',timeout:30000});
+  // QA captures the real WebGL backbuffer synchronously; DOM precipitation is
+   // asserted separately. Avoid locator stability timeouts on software WebGL.
+   const encoded=await box.evaluate(container=>container.querySelector('canvas').toDataURL('image/png'));
+   const png=Buffer.from(encoded.split(',')[1],'base64');assert.ok(png.length>1000);writeFileSync('registered-environment-'+preset.name+'.png',png);
   environmentFrames.push({...frame,name:preset.name,sha256:createHash('sha256').update(png).digest('hex')});
  }
  const [day,night,storm]=environmentFrames;
@@ -310,5 +317,28 @@ try{
   await shorePage.waitForFunction(()=>['SPLASH','STROKE','DIVE'].every(k=>window.__waterAudioPlayed.includes('NEWDEV-SFX-WATER-'+k+'.ogg')),null,{timeout:30000});
   console.log('REGISTERED_ORIGINAL_WATER_AUDIO_REAL_PASS',JSON.stringify(await shorePage.evaluate(()=>window.__waterAudioPlayed)));
  }finally{await shorePage.close()}
+
+ // Real saved land fall/landing and movement playback through the same registry dispatcher.
+ const fallPage=await browser.newPage({viewport:{width:393,height:873},deviceScaleFactor:1});
+ try{
+  await fallPage.addInitScript(()=>{const play=HTMLMediaElement.prototype.play;window.__landPlayed=[];HTMLMediaElement.prototype.play=function(){const src=this.src;return play.call(this).then(()=>{window.__landPlayed.push(src.split('/').at(-1))})}});
+  await fallPage.goto(root+'/mock30/?registeredFallTest=1#/ex-01-map2d-edit');
+  await fallPage.waitForSelector('.erindor-grid .tile');await fallPage.locator('.erindor-grid .tile').nth(379).click();
+  await fallPage.getByRole('button',{name:'3Dプレビュー',exact:true}).click();
+  const land=fallPage.locator('[data-gameplay-ready="true"]');await land.waitFor({timeout:180000});
+  await fallPage.locator('button[data-ui-master-id="UI-GAME-DIVE"]').click();
+  await fallPage.waitForFunction(()=>document.querySelector('[data-gameplay-ready="true"]')?.dataset.audioUnlocked==='true',null,{timeout:30000});
+  const evidence=await land.evaluate(async node=>{
+   let fallen=false,landed=false,state;
+   for(let i=0;i<120;i++){state=await node.__registeredShoreStep({x:0,z:0,dt:1/30});fallen||=state.clipName==='fall';landed||=state.clipName==='land';if(landed&&state.clipName==='idle')break}
+   if(!fallen||!landed||!state.grounded)throw Error('Real fall/land transition missing '+JSON.stringify(state));
+   const start={x:state.x,z:state.z};
+   for(let i=0;i<90;i++)state=await node.__registeredShoreStep({x:0,z:1,dt:1/30});
+   if(Math.hypot(state.x-start.x,state.z-start.z)<1)throw Error('Actual registered footstep movement blocked');
+   return {fallen,landed,grounded:state.grounded,clip:state.clipName,distance:Math.hypot(state.x-start.x,state.z-start.z)};
+  });
+  await fallPage.waitForFunction(()=>['kenney_impact_impactSoft_medium_000.ogg','kenney_impact_footstep_grass_000.ogg'].every(k=>window.__landPlayed.includes(k)),null,{timeout:30000});
+  console.log('REGISTERED_LAND_AUDIO_REAL_PASS',JSON.stringify({...evidence,played:await fallPage.evaluate(()=>window.__landPlayed)}));
+ }finally{await fallPage.close()}
 
 }finally{await browser.close()}

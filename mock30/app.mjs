@@ -1,4 +1,4 @@
-import {createMockStore,createMockDispatcher,registeredTestStorageKey} from './runtime.mjs';
+import {createMockStore,createMockDispatcher,registeredTestStorageKey,migrateRegisteredTestStorage} from './runtime.mjs';
 import {createViews} from './views.mjs';
 import {loadRegisteredDev2Catalog} from '../src/core/load-dev2-registered-catalog.mjs';
 const json=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p+' '+r.status);return r.json()};
@@ -8,7 +8,9 @@ const fixtureMode=new URLSearchParams(location.search).get('data')==='fixture';
 const catalog=fixtureMode?null:await loadRegisteredDev2Catalog(p=>json('../'+p));
 const catalogData=catalog?Object.fromEntries(Object.keys(master.records).map(k=>[k,catalog.data[k]||[]])):fixtures;
 // The canonical data preview has its own test-only registry. Never reuse a synthetic-fixture save.
-const store=createMockStore(master,schema,catalogData,localStorage,catalog?{storageKey:await registeredTestStorageKey(catalogData),deltaStorage:true}:{}),byId=new Map(master.screens.map(s=>[s.screenId,s])),byUi=new Map(master.components.map(x=>[x.id,x])),byEvent=new Map(master.events.map(e=>[e.id,e]));
+const storageKey=catalog?await registeredTestStorageKey(catalogData):null;
+if(catalog)try{migrateRegisteredTestStorage({master,schema,fixtures:catalogData,storage:localStorage,storageKey,compatibleKeys:catalog.testProps?.compatiblePriorTestStorageKeys??[]})}catch(e){document.querySelector('#app').textContent='旧テスト保存データを保護しました。移行できません: '+e.message;throw e}
+const store=createMockStore(master,schema,catalogData,localStorage,catalog?{storageKey,deltaStorage:true}:{}),byId=new Map(master.screens.map(s=>[s.screenId,s])),byUi=new Map(master.components.map(x=>[x.id,x])),byEvent=new Map(master.events.map(e=>[e.id,e]));
 const app=document.querySelector('#app'),home=roster.screens[0].id;
 let active=home,ctx={},draft=null,selected=null,dirty=false,message='',error=false,filter='',toolsOpen=false,debug=false,chosenTile=null,tab='',placementDraft=null,lastHash='',historyStack=[],masterTarget='world',category='',paletteKind='base',paletteId='',activeLayer=1,player=[3,2],attack=false,jobStatus='',roomSelection=null;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};

@@ -31,7 +31,7 @@ export function buildRegisteredActorAudio({master,sourceManifest,sourceBindings,
  }
  for(const b of master.bindings??[]){
   const k=b.actionId+'::'+b.event;
-  if(!validId(b.actionId)||!validId(b.event)||bindings.has(k)||!effects.has(b.audioId)||registeredActions&&!registeredActions.has(b.actionId))throw Error('Invalid action audio binding');
+  if(!validId(b.actionId)||!validId(b.event)||bindings.has(k)||!effects.has(b.audioId)||registeredActions&&(!registeredActions.has(b.actionId)||!actorMaster.audioEventTypes?.includes(b.event)))throw Error('Invalid action audio binding');
   bindings.set(k,b.audioId);
  }
  return {

@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 73,
+  "completedChildren": 76,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -2003,8 +2003,8 @@
         "NEWDEV-Q077"
       ],
       "group": "C",
-      "title": "水音の許諾済みDEV2実体を探索",
-      "implementation": "水音の許諾済みDEV2実体を探索",
+      "title": "水音のDEV2原本監査と承認済み新DEV代替素材の出所確定",
+      "implementation": "水音のDEV2原本監査と承認済み新DEV代替素材の出所確定",
       "targetFiles": [
         "design/registered-actor-audio.json",
         "src/core/registered-actor-audio.mjs",
@@ -2020,7 +2020,7 @@
       "workflows": [
         "data-driven-core-tests.yml"
       ],
-      "acceptance": "元ID、ライセンス、再配布可、元SHA記録。なければblocked",
+      "acceptance": "DEV2原本探索結果・代替承認・オリジナル素材ID・権利・SHAを記録。原本移植とは扱わない",
       "evidenceRequired": [
         "implementationCommit",
         "changedFiles",
@@ -2031,13 +2031,34 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "blocked",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "1a83dfe6cb14bdee087ec1ae18be2e00b43e4a37",
+          "changedFiles": [
+            "design/internal/dev2-runtime-source-candidate-audit.json",
+            "design/registered-actor-audio.json",
+            "scripts/generate-newdev-water-sfx.py"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53253775097,
+          "ciCommit": "46a35b7be05cc9f5b8f99c0f26ce7dc117a65b40",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "No eligible pinned DEV2 water audio; user approved original test-only replacements 2027-01-02. Three original project assets with generator, license, SHA-256 and Git blob SHA verified by integrated CI."
+        }
+      ],
       "externalDesignIds": [
         "EX-04-AUDIO-LIST",
         "EX-01-MAP3D-PREVIEW"
       ],
-      "blockedReason": "Pinned DEV2 tree has 184 audio files, but no water-specific file by path and fixture action master is not approved or runtime enabled. No replacement BGM or fixture allowed. Evidence: design/internal/dev2-runtime-source-candidate-audit.json"
+      "previousAcceptance": "元ID、ライセンス、再配布可、元SHA記録。なければblocked",
+      "approvalScope": "testAssetAdoptionApproval",
+      "previousBlockedReason": "Pinned DEV2 tree has 184 audio files, but no water-specific file by path and fixture action master is not approved or runtime enabled. No replacement BGM or fixture allowed. Evidence: design/internal/dev2-runtime-source-candidate-audit.json"
     },
     {
       "id": "NEWDEV-021-S04",
@@ -2046,8 +2067,8 @@
         "NEWDEV-Q077"
       ],
       "group": "C",
-      "title": "水音を一括移植しdecode検証",
-      "implementation": "水音を一括移植しdecode検証",
+      "title": "承認済み水音実体を登録しdecode検証",
+      "implementation": "承認済み水音実体を登録しdecode検証",
       "targetFiles": [
         "design/registered-actor-audio.json",
         "src/core/registered-actor-audio.mjs",
@@ -2069,7 +2090,7 @@
       "workflows": [
         "data-driven-core-tests.yml"
       ],
-      "acceptance": "実体のみ、ffmpeg全デコード成功、未取得なら未完",
+      "acceptance": "実OGG・生成SHA・ffmpeg全デコード成功、登録イベントで参照可能。正式配置禁止",
       "evidenceRequired": [
         "implementationCommit",
         "changedFiles",
@@ -2080,12 +2101,35 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "1a83dfe6cb14bdee087ec1ae18be2e00b43e4a37",
+          "changedFiles": [
+            "design/registered-actor-audio.json",
+            "scripts/generate-newdev-water-sfx.py",
+            "assets/migration/dev2-character-audio/effects/NEWDEV-SFX-WATER-SPLASH.ogg",
+            "assets/migration/dev2-character-audio/effects/NEWDEV-SFX-WATER-STROKE.ogg",
+            "assets/migration/dev2-character-audio/effects/NEWDEV-SFX-WATER-DIVE.ogg"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53253775097,
+          "ciCommit": "46a35b7be05cc9f5b8f99c0f26ce7dc117a65b40",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Original generated OGGs exact-byte and full-decode verified by generator; integrated CI 408/408 and REGISTERED_ORIGINAL_WATER_AUDIO_REAL_PASS logged all three real Audio.play promises."
+        }
+      ],
       "externalDesignIds": [
         "EX-04-AUDIO-LIST",
         "EX-01-MAP3D-PREVIEW"
-      ]
+      ],
+      "previousAcceptance": "実体のみ、ffmpeg全デコード成功、未取得なら未完",
+      "approvalScope": "testAssetAdoptionApproval"
     },
     {
       "id": "NEWDEV-021-S05",
@@ -3923,8 +3967,27 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "6a4d5d967b3be43310074ea01fd0f60aba9cae9a",
+          "changedFiles": [
+            "scripts/build-dev2-collider-cache.mjs",
+            "tests/registered-component-colliders.test.mjs",
+            "design/dev2-world-runtime-profile.json"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53253775097,
+          "ciCommit": "46a35b7be05cc9f5b8f99c0f26ce7dc117a65b40",
+          "ciConclusion": "success",
+          "designPaths": [
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
+            "design/internal/new-dev-instant-ledger.json"
+          ],
+          "acceptanceDetails": "Actual registered rock GLB: 2468 full-world instances, master bounds error 0, max collider bounds error 0.014470832515485199m within 0.02m (ground clamp), exact saved yaw/scale checked. Integrated browser and Core 408/408 passed."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
@@ -3938,8 +4001,8 @@
         "NEWDEV-Q097"
       ],
       "group": "E",
-      "title": "登録建物実体と配置データを探索",
-      "implementation": "登録建物実体と配置データを探索",
+      "title": "承認済み新DEV建物実体と保存2D配置の登録",
+      "implementation": "承認済み新DEV建物実体と保存2D配置の登録",
       "targetFiles": [
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json",
@@ -3961,7 +4024,7 @@
       "workflows": [
         "data-driven-core-tests.yml"
       ],
-      "acceptance": "実登録GLB・材質・base IDあり、なければblocked",
+      "acceptance": "実登録GLB・材質・部材ID・保存2Dからbase IDを解決。既存DEV2地図へ自動配置しない",
       "evidenceRequired": [
         "implementationCommit",
         "changedFiles",
@@ -3972,14 +4035,16 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "blocked",
+      "status": "pending",
       "evidence": [],
       "externalDesignIds": [
         "EX-01-MAP2D-EDIT",
         "EX-01-MAP3D-PREVIEW",
         "EX-11-MATERIAL-PHYSICS-STUDIO"
       ],
-      "blockedReason": "Pinned building candidate GLBs exist but both manifests require review, registrationReady=false and publicationAllowed=false. No saved registered building placement. Evidence: design/internal/dev2-runtime-source-candidate-audit.json"
+      "previousAcceptance": "実登録GLB・材質・base IDあり、なければblocked",
+      "approvalScope": "testAssetAdoptionApproval",
+      "previousBlockedReason": "Pinned building candidate GLBs exist but both manifests require review, registrationReady=false and publicationAllowed=false. No saved registered building placement. Evidence: design/internal/dev2-runtime-source-candidate-audit.json"
     },
     {
       "id": "NEWDEV-026-S04",
@@ -4522,8 +4587,8 @@
         "NEWDEV-Q110"
       ],
       "group": "F",
-      "title": "川の実資産・アクション原本を精査",
-      "implementation": "川の実資産・アクション原本を精査",
+      "title": "承認済み既存CC0候補の川実体と流水仕様を照合",
+      "implementation": "承認済み既存CC0候補の川実体と流水仕様を照合",
       "targetFiles": [
         "design/dev2-world-runtime-profile.json",
         "src/viewer/dev2-environment-three.mjs",
@@ -4538,7 +4603,7 @@
       "workflows": [
         "data-driven-core-tests.yml"
       ],
-      "acceptance": "実体GLBと登録ID、fixtureのみならblocked",
+      "acceptance": "固定DEV2元SHA・GLB実体・登録ID・許諾・開発検証限定。元候補の正式承認とは別",
       "evidenceRequired": [
         "implementationCommit",
         "changedFiles",
@@ -4549,12 +4614,14 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "blocked",
+      "status": "pending",
       "evidence": [],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
       ],
-      "blockedReason": "Pinned river GLBs are candidates; approved=false, registryMutation=false, no registered placement, action binding fixture-only and runtime disabled. Evidence: design/internal/dev2-runtime-source-candidate-audit.json"
+      "previousAcceptance": "実体GLBと登録ID、fixtureのみならblocked",
+      "approvalScope": "testAssetAdoptionApproval",
+      "previousBlockedReason": "Pinned river GLBs are candidates; approved=false, registryMutation=false, no registered placement, action binding fixture-only and runtime disabled. Evidence: design/internal/dev2-runtime-source-candidate-audit.json"
     },
     {
       "id": "NEWDEV-030-S02",
@@ -4563,8 +4630,8 @@
         "NEWDEV-Q111"
       ],
       "group": "F",
-      "title": "滝の実資産・モーション原本を精査",
-      "implementation": "滝の実資産・モーション原本を精査",
+      "title": "承認済み既存CC0候補の滝実体と流水仕様を照合",
+      "implementation": "承認済み既存CC0候補の滝実体と流水仕様を照合",
       "targetFiles": [
         "design/dev2-world-runtime-profile.json",
         "src/viewer/dev2-environment-three.mjs",
@@ -4581,7 +4648,7 @@
       "workflows": [
         "data-driven-core-tests.yml"
       ],
-      "acceptance": "実体GLBと登録ID、fixtureのみならblocked",
+      "acceptance": "固定DEV2元SHA・GLB実体・登録ID・許諾・開発検証限定。元候補の正式承認とは別",
       "evidenceRequired": [
         "implementationCommit",
         "changedFiles",
@@ -4592,12 +4659,14 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "blocked",
+      "status": "pending",
       "evidence": [],
       "externalDesignIds": [
         "EX-17-ENVIRONMENT-STUDIO"
       ],
-      "blockedReason": "Pinned waterfall GLBs are candidates; approved=false, registryMutation=false, no registered placement, action binding fixture-only and runtime disabled. Evidence: design/internal/dev2-runtime-source-candidate-audit.json"
+      "previousAcceptance": "実体GLBと登録ID、fixtureのみならblocked",
+      "approvalScope": "testAssetAdoptionApproval",
+      "previousBlockedReason": "Pinned waterfall GLBs are candidates; approved=false, registryMutation=false, no registered placement, action binding fixture-only and runtime disabled. Evidence: design/internal/dev2-runtime-source-candidate-audit.json"
     },
     {
       "id": "NEWDEV-030-S03",
@@ -7954,5 +8023,17 @@
       "NEWDEV-031-S05",
       "NEWDEV-031-S06"
     ]
+  },
+  "testAssetAdoptionApproval": {
+    "date": "2027-01-02",
+    "scope": "development-test-only",
+    "decision": "ユーザー承認: 開発検証用として採用可",
+    "alternatives": [
+      "New DEV original water SFX",
+      "New DEV original building",
+      "pinned CC0-declared river and waterfall candidates"
+    ],
+    "formalPlacementAllowed": false,
+    "sourceRepoWriteAllowed": false
   }
 }

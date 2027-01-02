@@ -1,3 +1,6 @@
+import {mountRegisteredTestProp} from './registered-test-prop-three.mjs';
+import {buildRegisteredTerrainBatches,registeredRoadCrossSections} from '../core/registered-terrain-seams.mjs';
+import {createRegisteredTerrainBlendMaterial} from './registered-terrain-material.mjs';
 import {sampleTerrainHeight} from '../core/terrain-layer1.mjs';
 import {generateDetailInstances,createRegisteredDetailStream,prefetchRegisteredSceneRegion,validateRegisteredDetailOwnership,partitionRegisteredRailLods,validateRegisteredRailLodBounds,releaseRegisteredDetailRegion} from '../core/registered-dev2-scene-plan.mjs';
 import {generateRegisteredRailInstances,buildRegisteredBaseColliders} from '../core/registered-base-colliders.mjs';
@@ -55,7 +58,7 @@ function viewport(THREE,OrbitControls,container,{pixelRatio=1.5,background='#b8c
   });
   return {geometryBytes,instanceBytes,textureBaseBytes,textureEstimatedMipBytes,estimatedTotalBytes:geometryBytes+instanceBytes+textureEstimatedMipBytes,unknownTextureCount,method:'unique-array-byte-length + image RGBA8 fallback with approximate mip chain; mounted resources only, not measured GPU usage'};
  }
-function meshFrom(THREE,positions,uvs,indices,mat){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeVertexNormals();return new THREE.Mesh(g,mat)}
+function meshFrom(THREE,positions,uvs,indices,mat,normals){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(indices);if(normals)g.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));else g.computeVertexNormals();return new THREE.Mesh(g,mat)}
 function foliage(THREE,recipe){
  const profile=recipe.renderProfile,tree=profile==='crossed_alpha_foliage_instanced_v1',grass=profile.includes('grass'),flower=profile.includes('flower'),rock=profile==='lowpoly_rock_instanced_v1';
  const h=recipe.dimensions.height_m,w=recipe.dimensions.crown_width_m??(grass?h*.7:flower?h:h*1.1);
@@ -96,31 +99,39 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
    maps[0].colorSpace=THREE.SRGBColorSpace;
    const mat=new THREE.MeshStandardMaterial({map:maps[0],normalMap:maps[1],roughnessMap:maps[2],roughness:1});matCache.set(m.id,mat);return mat;
   };
-  const batches=new Map(),h=(x,z)=>sampleTerrainHeight(collider,x,z);
-  const add=(key,mat)=>{if(!batches.has(key))batches.set(key,{mat,positions:[],uvs:[],indices:[]});return batches.get(key)};
-  for(const cell of plan.cells){
-   const surface=plan.surfaces.get(cell.key),batch=add(surface?.id??cell.baseId,surface??null),p=batch.positions,u=batch.uvs,ind=batch.indices,offset=p.length/3,repeat=surface?.profile?.repeatMeters??16;
-   for(let j=0;j<=sub;j++)for(let i=0;i<=sub;i++){const x=(cell.sx+i/sub)*size,z=(cell.sz+j/sub)*size;p.push(x,h(x,z),z);u.push(x/repeat,z/repeat)}
-   for(let j=0;j<sub;j++)for(let i=0;i<sub;i++){const a=offset+j*(sub+1)+i,b=a+1,c=a+sub+1,d=c+1;ind.push(a,c,b,b,c,d)}
+  const h=(x,z)=>sampleTerrainHeight(collider,x,z);
+  const terrain=buildRegisteredTerrainBatches(plan);
+  for(const batch of terrain.batches){
+   const materials=[];
+   for(const definition of batch.materials)materials.push(await loadMat(definition));
+   const mat=materials.length>1?createRegisteredTerrainBlendMaterial(THREE,materials,batch.materials):materials[0]??new THREE.MeshStandardMaterial({color:batch.debugColor,roughness:1});
+   if(materials.length>1)matCache.set('seam:'+JSON.stringify(batch.materials.map(m=>m.id)),mat);
+   const mesh=meshFrom(THREE,batch.positions,batch.uvs,batch.indices,mat,batch.normals);
+   if(materials.length>1)mesh.geometry.setAttribute('registeredSeamWeights',new THREE.Float32BufferAttribute(batch.weights,4));
+   scene.add(mesh);
   }
+  container.dataset.terrainSeamStats=JSON.stringify(terrain.stats);
   const roadBatches=new Map(),worldProfile=gameplay?.worldProfile??await fetch(url("design/dev2-world-runtime-profile.json")).then(r=>{if(!r.ok)throw Error("world runtime profile missing");return r.json()});
   const roadGeometry=policy.roadGeometry;
-  if(!roadGeometry?.id||!['segmentLengthMeters','shoulderWidthFactor','minShoulderMeters','maxShoulderMeters','edgeOffsetFactor','maxEdgeOffsetMeters','uvRepeatMeters'].every(k=>Number.isFinite(roadGeometry[k])&&roadGeometry[k]>0)||!Number.isSafeInteger(roadGeometry.maxSegmentsPerCenterlineEdge)||roadGeometry.maxSegmentsPerCenterlineEdge<1||roadGeometry.maxShoulderMeters<roadGeometry.minShoulderMeters)throw Error('Registered road geometry master invalid');
+  if(!roadGeometry?.id||!['segmentLengthMeters','shoulderWidthFactor','minShoulderMeters','maxShoulderMeters','edgeOffsetFactor','maxEdgeOffsetMeters','uvRepeatMeters','joinBlendMeters'].every(k=>Number.isFinite(roadGeometry[k])&&roadGeometry[k]>0)||!Number.isSafeInteger(roadGeometry.maxSegmentsPerCenterlineEdge)||roadGeometry.maxSegmentsPerCenterlineEdge<1||roadGeometry.maxShoulderMeters<roadGeometry.minShoulderMeters)throw Error('Registered road geometry master invalid');
   for(const r of plan.roads){
    let roadDistanceMeters=0;
+   const joins=registeredRoadCrossSections(r.centerline,roadGeometry.maxMiterFactor);
    if(!roadBatches.has(r.material.id))roadBatches.set(r.material.id,{mat:r.material,positions:[],uvs:[],indices:[]});
    const b=roadBatches.get(r.material.id);
    for(let i=1;i<r.centerline.length;i++){
     const a=r.centerline[i-1],q=r.centerline[i],dx=q.x-a.x,dz=q.z-a.z,len=Math.hypot(dx,dz);if(!len)continue;
     // Cross-section uses shared saved centerline, with tapered shoulders following actual L1.
     // Five vertices per slice: shoulders blend into the base without changing saved geography.
-    const nx=-dz/len,nz=dx/len,steps=Math.max(1,Math.ceil(len/roadGeometry.segmentLengthMeters)),off=b.positions.length/3;
+    const steps=Math.max(1,Math.ceil(len/roadGeometry.segmentLengthMeters)),off=b.positions.length/3;
     if(steps>roadGeometry.maxSegmentsPerCenterlineEdge)throw Error('Registered road segment budget exceeded: '+r.id);
     if(!Number.isFinite(r.width)||r.width<=0||!Number.isFinite(policy.roadVerticalOffsetMeters)||policy.roadVerticalOffsetMeters<0)throw Error('Registered road width/offset invalid: '+r.id);
     const shoulder=Math.min(roadGeometry.maxShoulderMeters,Math.max(roadGeometry.minShoulderMeters,r.width*roadGeometry.shoulderWidthFactor));
     const cross=[-r.width/2-shoulder,-r.width/2,0,r.width/2,r.width/2+shoulder];
     for(let j=0;j<=steps;j++){
      const t=j/steps,cx=a.x+dx*t,cz=a.z+dz*t;
+     const join=Math.min(roadGeometry.joinBlendMeters,len/2),left=Math.max(0,1-len*t/join),right=Math.max(0,1-len*(1-t)/join);
+     const nx=-dz/len*(1-left-right)+joins[i-1].x*left+joins[i].x*right,nz=dx/len*(1-left-right)+joins[i-1].z*left+joins[i].z*right;
      for(let k=0;k<cross.length;k++){
       const x=cx+nx*cross[k],z=cz+nz*cross[k],ground=h(x,z);
       const inner=k>0&&k<cross.length-1;
@@ -138,7 +149,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
 
    }
   }
-  for(const batch of [...batches.values(),...roadBatches.values()]){
+  for(const batch of roadBatches.values()){
    const mat=batch.mat?await loadMat(batch.mat):new THREE.MeshStandardMaterial({color:plan.cells[0].debugMaterial.color,roughness:1});
    scene.add(meshFrom(THREE,batch.positions,batch.uvs,batch.indices,mat));
   }
@@ -151,7 +162,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
   const release=x=>{if(x&&typeof x.dispose==='function'&&!released.has(x)){released.add(x);x.dispose()}};
   const releaseMaterial=m=>{for(const a of [].concat(m??[])){for(const t of Object.values(a))if(t?.isTexture)release(t);release(a)}};
   const releasePieces=parts=>{for(const p of parts){release(p.geometry);releaseMaterial(p.material)}};
-  const releaseRegion=region=>releaseRegisteredDetailRegion(region);
+  const releaseRegion=region=>{for(const p of region.propResources??[])p.dispose();region.propResources=[];return releaseRegisteredDetailRegion(region)};
   // Every level owns its instance buffers only. Cached actual GLB geometry/material
   // is shared across region transitions. Repartition only when membership changes.
   function prepareRailLodBatch(group,rows,levels){
@@ -224,11 +235,19 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
   }
   async function buildRegion(regionPlan,ticket=prefetchRegisteredSceneRegion(regionPlan,{...regionPlan.focus,radiusMeters:regionPlan.policy.detailRadiusMeters})){
    if(detailDisposed)throw Error('Detail viewport disposed');
-   const group=new THREE.Group(),region={group,revisionId:regionPlan.revisionId,focus:regionPlan.focus,railLodBatches:[]};
+   const group=new THREE.Group(),region={group,revisionId:regionPlan.revisionId,focus:regionPlan.focus,railLodBatches:[],propResources:[]};
    try{
     const detail=generateDetailInstances(regionPlan),rails=generateRegisteredRailInstances(regionPlan,worldProfile.collision),railBoundsByPath=new Map();
     const ownership=validateRegisteredDetailOwnership(regionPlan,ticket,detail,rails);
     for(const [id,{recipe,instances}] of detail.entries){
+     if(recipe.renderProfile==='registered_test_prop_v1'){
+      const [master,natureMaster]=await Promise.all([gameplay?.testProps??fetch(url('design/registered-test-props.json')).then(r=>r.json()),gameplay?.natureMaster??fetch(url('design/registered-nature-review.json')).then(r=>r.json())]);
+      for(const instance of instances){
+       const prop=await mountRegisteredTestProp({THREE,GLTFLoader,recipe,instance,focus:regionPlan.focus,master,natureMaster,onError:e=>{container.dataset.propAudioError=e.message}});
+       region.propResources.push(prop);group.add(prop.scene);
+      }
+      continue;
+     }
      if(!foliageCache.has(id)){if(recipe.registeredGlb)await registeredGeometry(id,recipe);else if(recipe.renderProfile==='lowpoly_rock_instanced_v1')throw Error('Registered rock requires a GLB master: '+id);else foliageCache.set(id,foliage(THREE,recipe));}
      for(const p of foliageCache.get(id))instanced(THREE,group,p.geometry,p.material,instances,(o,r)=>{o.position.set(r.x,r.y,r.z);o.rotation.set(0,r.rotation+p.yaw,0);o.scale.setScalar(r.scale)});
     }
@@ -250,7 +269,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
   let activeRegion=null;
   function showRegion(region){
    activeRegion=region;v.colliderIndex=region.colliderIndex;
-   Object.assign(container.dataset,{colliderCount:String(region.colliderIndex.list().length),vegetationInstances:String(region.vegetationInstances),railInstances:String(region.railInstances),budgetSkipped:String(region.budgetSkipped),detailFocusX:String(region.focus.x),detailFocusZ:String(region.focus.z),detailRevision:region.revisionId,detailRegisteredBases:String(region.baseCount)});
+   Object.assign(container.dataset,{colliderCount:String(region.colliderIndex.list().length),vegetationInstances:String(region.vegetationInstances),railInstances:String(region.railInstances),budgetSkipped:String(region.budgetSkipped),detailFocusX:String(region.focus.x),detailFocusZ:String(region.focus.z),detailRevision:region.revisionId,detailRegisteredBases:String(region.baseCount),registeredPropCount:String(region.propResources.length)});
   }
   initialRegion=await buildRegion(plan);
   if(detailDisposed||!container.isConnected){releaseRegion(initialRegion);initialRegion=null;v.dispose();return}
@@ -291,7 +310,12 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
    v.cleanup.push(()=>{delete container.__registeredRailLodFrames});
    container.dataset.railLodAudit=JSON.stringify({source:'actual-three-renderer-info',revisionId:plan.revisionId,serial,cameraKey,before,after,delta:{drawCalls:after.drawCalls-before.drawCalls,triangles:after.triangles-before.triangles},visualQualityVerified:false});
   }
-  v.start(dt=>{if(env){env.update(dt);container.dataset.environmentHour=String(env.getState().displayHour)}player?.update(dt);if(activeRegion)updateRailLods(activeRegion,camera.position)});return v;
+  v.start(dt=>{if(env){env.update(dt);container.dataset.environmentHour=String(env.getState().displayHour)}player?.update(dt);if(activeRegion){
+   updateRailLods(activeRegion,camera.position);
+   const listener={x:Number(container.dataset.actorX??camera.position.x),z:Number(container.dataset.actorZ??camera.position.z),unlocked:container.dataset.audioUnlocked==='true'};
+   for(const prop of activeRegion.propResources)prop.update(dt,listener);
+   if(activeRegion.propResources.length)container.dataset.registeredProps=JSON.stringify(activeRegion.propResources.map(p=>p.getState()));
+  }});return v;
  }catch(e){v.dispose();throw e}
 }
 export async function mountRegisteredAsset(container,{asset,motions=[]}){

@@ -1,3 +1,4 @@
+import {registerTestProps} from './registered-test-props.mjs';
 // Import the pinned DEV2 copy into the NEW DEV test master registry.
 // Source records remain immutable; no source branch write or production approval.
 import {buildErindorCatalog} from './erindor-candidate-catalog.mjs';
@@ -155,6 +156,7 @@ export function buildRegisteredDev2Catalog(input){
   // Preserve the explicit source stage audio map without inventing stage placement.
   need(d.continent.some(x=>x.continentId===input.sourceBindings.continent.instanceId),'continent audio binding unresolved');
  }
+ registerTestProps(d,input.testProps,input.natureMaster);
  catalog.runtimeRegistered=true;catalog.data=d;
  return catalog;
 }

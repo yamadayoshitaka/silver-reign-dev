@@ -1,3 +1,4 @@
+import {resolveTestProp} from './registered-test-props.mjs';
 // Resolve a saved test map ONLY through registered masters and asset references.
 import {sampleTerrainHeight} from './terrain-layer1.mjs';
 const need=(ok,s)=>{if(!ok)throw Error('登録済み3D: '+s)};
@@ -15,7 +16,7 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
   return {id,profile:d.profile,paths:Object.fromEntries(Object.entries(d.maps).map(([k,v])=>[k,asset(v).path]))};
  };
  const geometry=catalog.geometry,size=geometry.sectorSizeMeters,collider={type:'heightfield',...catalog.imported.heightfield};
- const cells=new Map(),surfaces=new Map(),vegetation=[],roads=[],seen=new Set();
+ const cells=new Map(),surfaces=new Map(),vegetation=[],roads=[],props=[],seen=new Set();
  const key=(p)=>Math.floor((p.position[0]-geometry.originX)/size)+','+Math.floor((p.position[2]-geometry.originZ)/size);
  const layers=revision.snapshot;
  need(Array.isArray(layers),'2D配置なし');
@@ -55,6 +56,7 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
    surfaces.set(k,material(o.materialMasterId)); continue;
   }
   if(p.layer===3){
+   if(def.kind==='registered-test-prop'){props.push(resolveTestProp({definition:def,object:o,asset,placement:p,cell:cells.get(k),master:catalog.testProps,collider,sampleHeight:sampleTerrainHeight}));continue}
    const count=d.countCandidates??1,region=d.placementRegionUV??[0,0,1,1],seed=d.seed??0;
    need(Number.isInteger(count)&&count>0&&count<=10000&&Number.isInteger(seed)&&region.length===4&&region.every(x=>Number.isFinite(x)&&x>=0&&x<=1)&&region[0]<=region[2]&&region[1]<=region[3],'第3層配置条件不正 '+p.instanceId);
    const source=def.components??[{assetId:o.objectId,weight:1}];
@@ -75,7 +77,7 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
  need(Number.isFinite(catalog.renderPolicy?.detailRadiusMeters)&&catalog.renderPolicy.detailRadiusMeters>0&&Number.isInteger(catalog.renderPolicy?.maxVegetationInstances)&&catalog.renderPolicy.maxVegetationInstances>0,'詳細描画の半径・配置上限不正');
  validateRegisteredRailLodPolicy(catalog.renderPolicy.guardrailLod);
  const sample=(x,z)=>sampleTerrainHeight(collider,x,z);
- return {revisionId:revision.revisionId,cells:[...cells.values()],surfaces,vegetation,roads,materialIds:[...materials.keys()],geometry,collider,seaLevel:catalog.imported.seaLevelMeters,focus:{x:center.x,z:center.z,y:sample(center.x,center.z)},policy:catalog.renderPolicy,
+ return {revisionId:revision.revisionId,cells:[...cells.values()],surfaces,vegetation,roads,props,materialIds:[...materials.keys()],geometry,collider,seaLevel:catalog.imported.seaLevelMeters,focus:{x:center.x,z:center.z,y:sample(center.x,center.z)},policy:catalog.renderPolicy,
   counts:{bases:cells.size,surfaces:surfaces.size,layer3:layers.filter(p=>p.layer===3).length-roads.length,roads:roads.length,registered:layers.length}};
 }
 export function segmentDistance(x,z,a,b){
@@ -141,6 +143,12 @@ export function generateDetailInstances(plan){
    if(!entries.has(v.masterId))entries.set(v.masterId,{recipe:v.recipe,instances:[]});
    const variant=v.recipe.visualVariants?.[i%v.recipe.visualVariants.length];entries.get(v.masterId).instances.push({x,y,z,scale:scale*(variant?.scale??1),rotation:rotation+(variant?.rotationY??0),color:variant?.color??'#ffffff',baseId:v.cell.baseId,baseInstanceId:v.cell.instanceId,placementId:v.id,childIndex:JSON.stringify([v.componentIndex,i]),masterId:v.masterId});count++;
   }
+ }
+ // Explicit test props are not randomized or density-multiplied.
+ for(const {recipe,instance} of plan.props??[]){
+  if(dist(instance.x,instance.z)>radius)continue;
+  if(!entries.has(instance.masterId))entries.set(instance.masterId,{recipe,instances:[]});
+  entries.get(instance.masterId).instances.push(instance);count++;
  }
  return {entries,count,skipped};
 }

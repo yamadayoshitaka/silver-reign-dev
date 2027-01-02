@@ -90,7 +90,9 @@
       "edgeOffsetFactor": 0.2,
       "maxEdgeOffsetMeters": 0.015,
       "uvRepeatMeters": 4,
-      "maxSegmentsPerCenterlineEdge": 4096
+      "maxSegmentsPerCenterlineEdge": 4096,
+      "maxMiterFactor": 2,
+      "joinBlendMeters": 8
     },
     "detailDensityMultiplier": 3,
     "vegetationSurfacePolicy": {
@@ -134,6 +136,13 @@
         "scaleMin": 1,
         "scaleMax": 1
       }
+    },
+    "terrainSeams": {
+      "id": "TERRAIN-SAVED-GRID-SEAM-PBR-V1",
+      "status": "test-only",
+      "transition": "shared-grid-vertex",
+      "maxMaterialsPerTriangle": 4,
+      "source": "saved L1 heightfield and adjacent saved L2 material IDs; one existing physics grid interval on either side"
     }
   },
   "sourcePaths": {

@@ -14,12 +14,13 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
  const {scene,camera,controls,renderer}=viewport,cp=viewMaster.camera;
  let actor=null,character=null,overlay=null,viewControls=null,disposed=false,pending=false,audioPending=false,input={x:0,y:0},speedMode=viewMaster.profiles.test.defaultSpeed,dive=false,angle=cp.initialYawRadians;
  const settings=container.ownerDocument.defaultView?.localStorage;
+ const qaParams=new URLSearchParams(container.ownerDocument.defaultView.location.search),fallTest=qaParams.get('registeredFallTest')==='1';
  const onError=e=>{container.dataset.gameplayError=e?.message??String(e)};
  try{
   if(!audio){const catalog=buildRegisteredActorAudio({master:gameplay.audioMaster,sourceManifest:gameplay.audioManifest,sourceBindings:gameplay.sourceBindings,actorMaster:gameplay.actorMaster});audio=createRegisteredActorAudio({catalog,rootUrl:new URL('../../',import.meta.url).href,onError});}
   character=await loadRegisteredWalkCharacter({THREE,GLTFLoader,scene,...characterProfile,assetBaseUrl:'../',externalActionRuntime:true,sampleGroundY:(x,z)=>sampleTerrainHeight(plan.collider,x,z),candidateMotionRequests:actorMaster.actions,onMotionFinished:clip=>{if(actor&&!disposed)Promise.resolve(actor.motionFinished(clip)).catch(onError)}});
   // No silently fabricated fallback actor/action. Missing named clips remain visible in state.
-  actor=createRegisteredActorRuntime({collider:plan.collider,policy:physicsPolicy,master:actorMaster,spawn:{x:plan.focus.x,z:plan.focus.z},waterAt:()=>plan.seaLevel,faceOffsetM:()=>character.getFaceOffsetM(actorMaster.faceWaterSensor),hasMotion:name=>character.hasClip(name),playMotion:(name,opts)=>character.playClip(name,opts),stopMotion:()=>character.stopClip(),emitAudio:(actionId,event)=>audio?.emit(actionId,event),onError,
+  actor=createRegisteredActorRuntime({collider:plan.collider,policy:physicsPolicy,master:actorMaster,spawn:{x:plan.focus.x,z:plan.focus.z,...(fallTest?{footY:sampleTerrainHeight(plan.collider,plan.focus.x,plan.focus.z)+actorMaster.testScenarios.fallProbeHeightMeters}:{})},waterAt:()=>plan.seaLevel,faceOffsetM:()=>character.getFaceOffsetM(actorMaster.faceWaterSensor),hasMotion:name=>character.hasClip(name),playMotion:(name,opts)=>character.playClip(name,opts),stopMotion:()=>character.stopClip(),emitAudio:(actionId,event)=>audio?.emit(actionId,event),onError,
    sweepHorizontal:({x,z,targetX,targetZ,footY,radius,height})=>{
     // Streamed collider indices and visible instance groups switch atomically.
     if(typeof viewport.ensureDetailForMove==='function'){
@@ -69,11 +70,11 @@ export async function mountRegisteredGameplay({THREE,GLTFLoader,container,viewpo
    camera.position.set(tx,state.footY+cp.heightMeters,tz);camera.lookAt(state.x,state.footY+cp.targetHeightMeters,state.z);
    Object.assign(container.dataset,{actorX:String(state.x),actorZ:String(state.z),actorMoving:String(state.moving===true),footY:String(state.footY),grounded:String(state.grounded),speedMode,characterId:record.id,motionId:character.getActiveMotionId()??'',clipName:state.clipName??'',activeAttack:state.activeAttack??'',motionSource:character.getActiveMotionSource?.()??'',bonePoseSignature:character.getBonePoseSignature?.()??'',physicsElapsedSeconds:String(state.elapsedSeconds??0),poseGroundCorrection:String(character.getGroundCorrectionM?.()??0),actionId:state.actionId??'',motionMissing:String(state.motionMissing??false),hp:String(state.hp),swimming:String(state.swimming),submerged:String(state.submerged),diving:String(state.diving===true),airSeconds:String(state.air),underwaterSeconds:String(state.underwaterSeconds),measuredFaceOffsetM:String(state.measuredFaceOffsetM??character.getFaceOffsetM(actorMaster.faceWaterSensor)),drowned:String(state.drowned===true),deathCause:state.deathCause??'',attackQueued:String(state.attackQueued??0),cameraYaw:String(angle),bgmId:audio?.getState?.().current??"",audioUnlocked:String(audio?.getState?.().unlocked??false),lastEffectId:audio?.getState?.().lastEffectId??''});
   };
-  if(new URLSearchParams(container.ownerDocument.defaultView.location.search).get('registeredShoreTest')==='1'){
+  if(qaParams.get('registeredShoreTest')==='1'||fallTest){
    // Test-only real physics + real embedded GLB driver; never installed in normal gameplay.
-   container.__registeredShoreStep=async ({x,z,dive=false,dt=1/30,attack=false})=>{
+   container.__registeredShoreStep=async ({x,z,dive=false,dt=1/30,attack=false,speedMode='human'})=>{
     if(disposed)throw Error('Gameplay disposed');
-    const state=await actor.tick({x,z,dive,speedMode:'human',dt});
+    const state=await actor.tick({x,z,dive,speedMode,dt});
     character.update(state,dt);show(state);const attackAccepted=attack?await actor.attack():null;return {...state,motionSource:character.getActiveMotionSource?.(),attackAccepted};
    };
   }

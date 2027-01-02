@@ -1,0 +1,21 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>登録済み開発資産統合検証</title>
+<style>body{margin:0}#view{width:100vw;height:80vh}</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js"}}</script>
+<button id="sound">試験音源開始</button><div id="view"></div>
+<script type="module">
+import {loadRegisteredDev2Catalog} from '/src/core/load-dev2-registered-catalog.mjs';
+import {createMockStore} from '/mock30/runtime.mjs';
+import {planRegisteredDev2Scene} from '/src/core/registered-dev2-scene-plan.mjs';
+import {mountRegisteredDev2Scene} from '/src/viewer/registered-dev2-three.mjs';
+const json=p=>fetch('/'+p).then(r=>{if(!r.ok)throw Error(p);return r.json()});
+const catalog=await loadRegisteredDev2Catalog(json),master=await json('design/internal/mock30-component-master.json'),schema=await json('schemas/mock30-registry.schema.json'),store=createMockStore(master,schema,Object.fromEntries(Object.keys(master.records).map(k=>[k,catalog.data[k]||[]])));
+const focus=catalog.imported.spawn,box=document.querySelector('#view');
+for(const [i,object] of catalog.testProps.objects.entries()){
+ const p={...store.fresh('placement'),scopeKind:'continent',scopeId:catalog.continentId,layer:3,masterKind:'object',masterId:object.id,position:[focus.x+6+i*8,0,focus.z+4],rotation:[0,Math.PI/2,0],scale:[2,2,2]};store.save('placement',p);
+}
+const revision=store.saveMap('continent',catalog.continentId),plan=planRegisteredDev2Scene({store,catalog,revision,focus});
+const v=await mountRegisteredDev2Scene(box,plan);
+document.querySelector('#sound').onclick=()=>{box.dataset.actorX=String(focus.x+6);box.dataset.actorZ=String(focus.z+4);box.dataset.audioUnlocked='true'};
+window.qa={focus,plan,v,dispose:()=>v.dispose()};
+box.dataset.testReady='true';
+</script></html>
