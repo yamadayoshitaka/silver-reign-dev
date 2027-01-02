@@ -15,11 +15,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender
-        run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy
+        run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy && /usr/bin/python3 -c 'import numpy; print(numpy.__version__)' python3-numpy
       - name: Check Blender exporter dependency
         run: blender -b --factory-startup --python-expr 'import numpy; print("Blender NumPy:", numpy.__version__)'
       - name: Generate 16 candidate GLBs
-        run: blender -b --factory-startup --python scripts/blender-layer3-candidates.py
+        run: /usr/bin/python3 -c 'import numpy' && blender -b --factory-startup --python scripts/blender-layer3-candidates.py
       - name: Verify generated files
         run: |
           python3 - <<'PY'
