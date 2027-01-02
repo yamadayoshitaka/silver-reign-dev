@@ -33,7 +33,7 @@ jobs:
           if test -s "$model" && test -s "$report"; then
             source=$(python3 -c 'import json;print(json.load(open("data/migration/dev2-character-audio/p245-merged-build-report.json"))["sourceCommit"])')
             if git cat-file -e "$source^{commit}" 2>/dev/null || git fetch --depth=1 origin "$source"; then
-              if git diff --quiet "$source" HEAD -- assets/migration/dev2-character-audio/commander-female_P245_ACTION_REVIEW.glb assets/migration/dev2-character-audio/dev2-inspection-body.glb scripts/build-p245-docking-candidate.py scripts/blender-p245-neck-merge.py scripts/optimize-p245-dev.mjs; then
+              if git diff --quiet "$source" HEAD -- assets/migration/dev2-character-audio/commander-female_P245_ACTION_REVIEW.glb assets/migration/dev2-character-audio/dev2-inspection-body.glb design/p245-docking-candidate.json scripts/build-p245-docking-candidate.py scripts/blender-p245-neck-merge.py scripts/optimize-p245-dev.mjs; then
                 python3 - "$model" "$report" <<'PY_CHECK'
           import hashlib,json,sys
           from pathlib import Path

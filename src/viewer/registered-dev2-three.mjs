@@ -137,8 +137,8 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
     const meshes=parts.map(p=>{const mesh=new THREE.InstancedMesh(p.geometry,p.material,rows.length);mesh.count=0;mesh.visible=false;group.add(mesh);return mesh});
     batches[level]={meshes,dimensions,selected:null};
    }
-   return {rows,batches,update(cameraPosition){
-    const groups=partitionRegisteredRailLods(rows,cameraPosition,policy.guardrailLod),counts={};
+   return {rows,batches,update(cameraPosition,{forceNear=false}={}){
+    const groups=forceNear?{near:rows,mid:[],far:[]}:partitionRegisteredRailLods(rows,cameraPosition,policy.guardrailLod),counts={};
     for(const [level,selected] of Object.entries(groups)){
      const batch=batches[level];counts[level]=selected.length;
      if(batch.selected?.length===selected.length&&selected.every((r,i)=>batch.selected[i]===r))continue;
@@ -153,10 +153,10 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
     return counts;
    }};
   }
-  function updateRailLods(region,position){
+  function updateRailLods(region,position,options){
    const counts={near:0,mid:0,far:0};
-   for(const b of region.railLodBatches){const partial=b.update(position);for(const level of Object.keys(counts))counts[level]+=partial[level]}
-   container.dataset.railLodCounts=JSON.stringify(counts);
+   for(const b of region.railLodBatches){const partial=b.update(position,options);for(const level of Object.keys(counts))counts[level]+=partial[level]}
+   container.dataset.railLodCounts=JSON.stringify(counts);return counts;
   }
   v.cleanup.push(()=>{detailDisposed=true;if(stream)stream.dispose();else if(initialRegion)releaseRegion(initialRegion);for(const parts of foliageCache.values())releasePieces(parts);for(const job of railCache.values())job.then(r=>releasePieces(r.parts),()=>{});foliageCache.clear();railCache.clear()});
   const railAsset=path=>{
@@ -223,6 +223,18 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
   if(env){v.environment=env;environments.set(container,env);v.cleanup.push(()=>{environments.delete(container);env.dispose()})}
   let player=null;
   if(gameplay){try{player=await mountRegisteredGameplay({THREE,GLTFLoader,container,viewport:v,plan,gameplay,colliderIndex:v.colliderIndex});v.cleanup.push(()=>player.dispose())}catch(e){container.dataset.gameplayError=e.message}}
+  // Explicit QA-only same-frame A/B: only rail LOD selection changes. Keep
+  // the camera, active saved revision, actor, weather, and collider identical.
+  if(new URLSearchParams(container.ownerDocument.defaultView.location.search).get('registeredLodAudit')==='1'&&activeRegion){
+   const region=activeRegion,serial=container.dataset.detailRegionSerial,cameraKey=JSON.stringify([camera.position.toArray(),camera.quaternion.toArray()]);
+   const sample=(options)=>{const counts=updateRailLods(region,camera.position,options);v.renderer.render(scene,camera);
+    return {counts,drawCalls:v.renderer.info.render.calls,triangles:v.renderer.info.render.triangles,colliders:region.colliderIndex.list().length};};
+   let before,after;
+   try{before=sample({forceNear:true});after=sample({forceNear:false})}
+   finally{updateRailLods(region,camera.position)}
+   if(!before||!after||before.colliders!==after.colliders||Object.values(before.counts).reduce((a,b)=>a+b,0)!==Object.values(after.counts).reduce((a,b)=>a+b,0))throw Error('Rail LOD A/B changed placement or collision');
+   container.dataset.railLodAudit=JSON.stringify({source:'actual-three-renderer-info',revisionId:plan.revisionId,serial,cameraKey,before,after,delta:{drawCalls:after.drawCalls-before.drawCalls,triangles:after.triangles-before.triangles},visualQualityVerified:false});
+  }
   v.start(dt=>{if(env){env.update(dt);container.dataset.environmentHour=String(env.getState().displayHour)}player?.update(dt);if(activeRegion)updateRailLods(activeRegion,camera.position)});return v;
  }catch(e){v.dispose();throw e}
 }

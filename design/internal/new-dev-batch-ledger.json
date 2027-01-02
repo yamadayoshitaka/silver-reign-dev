@@ -11,8 +11,8 @@
     "successful Actions run ID and commit",
     "design/inventory synchronized"
   ],
-  "completedWorkItems": 28,
-  "completedQualityChecks": 114,
+  "completedWorkItems": 30,
+  "completedQualityChecks": 122,
   "qualityTotal": 150,
   "workTotal": 45,
   "phases": [
@@ -528,8 +528,15 @@
         "NEWDEV-Q088",
         "NEWDEV-Q089"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "runId": "53224027813",
+          "result": "success",
+          "scope": "Actual saved Erindor shoreline, embedded GLB surfacing/fatal dive, Core and Android HTTP package gates"
+        }
+      ]
     },
     {
       "id": "NEWDEV-025",
@@ -541,8 +548,15 @@
         "NEWDEV-Q092",
         "NEWDEV-Q093"
       ],
-      "status": "pending",
-      "evidence": []
+      "status": "complete",
+      "evidence": [
+        {
+          "commit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "runId": "53224027813",
+          "result": "success",
+          "scope": "Actual saved Erindor shoreline, embedded GLB surfacing/fatal dive, Core and Android HTTP package gates"
+        }
+      ]
     },
     {
       "id": "NEWDEV-026",
@@ -2148,57 +2162,113 @@
       "id": "NEWDEV-Q086",
       "workId": "NEWDEV-024",
       "acceptance": "水面判定",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "runId": "53224027813",
+          "result": "success",
+          "scope": "Real saved L1 shore, land (1536,2304) -> embedded swim -> dive, confirmed in #53222073644 and #53224027813. Real shore recorded; P245_FALL_RECOVER_REAL_PASS; 395/395 Core and Android HTTP test package pass in one integration run."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q087",
       "workId": "NEWDEV-024",
       "acceptance": "入水",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "runId": "53224027813",
+          "result": "success",
+          "scope": "Real saved L1 shore, land (1536,2304) -> embedded swim -> dive, confirmed in #53222073644 and #53224027813. Real shore recorded; P245_FALL_RECOVER_REAL_PASS; 395/395 Core and Android HTTP test package pass in one integration run."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q088",
       "workId": "NEWDEV-024",
       "acceptance": "泳ぎ",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "runId": "53224027813",
+          "result": "success",
+          "scope": "Real saved L1 shore, land (1536,2304) -> embedded swim -> dive, confirmed in #53222073644 and #53224027813. Real shore recorded; P245_FALL_RECOVER_REAL_PASS; 395/395 Core and Android HTTP test package pass in one integration run."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q089",
       "workId": "NEWDEV-024",
       "acceptance": "潜水",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "runId": "53224027813",
+          "result": "success",
+          "scope": "Real saved L1 shore, land (1536,2304) -> embedded swim -> dive, confirmed in #53222073644 and #53224027813. Real shore recorded; P245_FALL_RECOVER_REAL_PASS; 395/395 Core and Android HTTP test package pass in one integration run."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q090",
       "workId": "NEWDEV-025",
       "acceptance": "浮上",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "runId": "53224027813",
+          "result": "success",
+          "scope": "Real dive surfaced to swim_tread, underwater clock reset to 0, air restored to 30, HP100. Same actual registered world and GLB with separate healthy surface/exit and fatal re-entry scenario; no fixture fallback. All threshold, terminal controls and recovery real browser acceptance; 395/395 Core, fall and Android HTTP package gates successful."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q091",
       "workId": "NEWDEV-025",
       "acceptance": "25秒HP減少",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "runId": "53224027813",
+          "result": "success",
+          "scope": "Real actor at 24.977777777779128s HP100, at 25.011111111112466s HP99.77777777775067. Same actual registered world and GLB with separate healthy surface/exit and fatal re-entry scenario; no fixture fallback. All threshold, terminal controls and recovery real browser acceptance; 395/395 Core, fall and Android HTTP package gates successful."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q092",
       "workId": "NEWDEV-025",
       "acceptance": "30秒溺死",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "runId": "53224027813",
+          "result": "success",
+          "scope": "At 30s HP0 with embedded drown clip; movement false, attackAccepted false. Same actual registered world and GLB with separate healthy surface/exit and fatal re-entry scenario; no fixture fallback. All threshold, terminal controls and recovery real browser acceptance; 395/395 Core, fall and Android HTTP package gates successful."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q093",
       "workId": "NEWDEV-025",
       "acceptance": "陸上復帰",
-      "status": "unverified",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        {
+          "commit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "runId": "53224027813",
+          "result": "success",
+          "scope": "Returned from actual sea to saved L1 support, grounded, land clip and HP100. Same actual registered world and GLB with separate healthy surface/exit and fatal re-entry scenario; no fixture fallback. All threshold, terminal controls and recovery real browser acceptance; 395/395 Core, fall and Android HTTP package gates successful."
+        }
+      ]
     },
     {
       "id": "NEWDEV-Q094",
@@ -2948,25 +3018,44 @@
     "androidBuildRun": "53116137451"
   },
   "latestExecution": {
-    "commit": "0a4b4ce8579717d31ef255265433833145627e40",
+    "commit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
     "runs": {
-      "core": 53116699065,
-      "mockBrowser": 53116698941,
-      "walkBrowser": 53116698946,
-      "androidPackage": 53116698987,
-      "p245Integrated": 53116698996
+      "integratedCoreBrowserAndroidHttp": 53224027813
     },
     "allRunsSuccessful": true,
-    "developmentArtifact": 18392478600,
-    "reviewArtifact": 18393155765,
-    "deployment": "not-performed; unresolved mandatory gates",
+    "developmentArtifact": 18436215000,
+    "reviewArtifact": 18434034356,
+    "deployment": "test-only prior successful artifact deployed; formal development release and production prohibited",
     "remaining": [
-      "manual seam and motion quality on Pixel 8a",
-      "water SFX and executable river/waterfall source assets",
-      "authoritative stage BGM bindings and day/night verification",
-      "all-world streaming and persistent editor invalidation",
-      "actual building collision fixture and physical gameplay water/fall regression",
-      "runtime-wide authoring persistence and optimization validation"
+      "water SFX/built assets source approval",
+      "physical Pixel 8a",
+      "visual seam and motion review",
+      "LOD actual A/B and quality comparison",
+      "master persistence, broad region traversal and final gates"
     ]
-  }
+  },
+  "previousExecutionHistory": [
+    {
+      "commit": "0a4b4ce8579717d31ef255265433833145627e40",
+      "runs": {
+        "core": 53116699065,
+        "mockBrowser": 53116698941,
+        "walkBrowser": 53116698946,
+        "androidPackage": 53116698987,
+        "p245Integrated": 53116698996
+      },
+      "allRunsSuccessful": true,
+      "developmentArtifact": 18392478600,
+      "reviewArtifact": 18393155765,
+      "deployment": "not-performed; unresolved mandatory gates",
+      "remaining": [
+        "manual seam and motion quality on Pixel 8a",
+        "water SFX and executable river/waterfall source assets",
+        "authoritative stage BGM bindings and day/night verification",
+        "all-world streaming and persistent editor invalidation",
+        "actual building collision fixture and physical gameplay water/fall regression",
+        "runtime-wide authoring persistence and optimization validation"
+      ]
+    }
+  ]
 }

@@ -11,7 +11,7 @@ try{
 
  const p=await browser.newPage({viewport:{width:393,height:873},deviceScaleFactor:2,isMobile:true,hasTouch:true});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.goto(root+'/mock30/#/ex-01-map2d-edit');
+ await p.goto(root+'/mock30/?registeredLodAudit=1#/ex-01-map2d-edit');
  await p.waitForSelector('.erindor-grid .tile');
  await p.locator('.erindor-grid .tile').nth(379).click();
  await p.getByRole('button',{name:'3Dプレビュー',exact:true}).click();
@@ -83,6 +83,16 @@ try{
  assert.equal(railLod.near+railLod.mid+railLod.far,+(await get()).railInstances);
  assert.ok(railLod.near+railLod.mid+railLod.far>0);
  console.log('REGISTERED_RAIL_LOD_REAL_PASS',JSON.stringify(railLod));
+ const lodAudit=JSON.parse((await get()).railLodAudit);
+ assert.equal(lodAudit.source,'actual-three-renderer-info');
+ assert.equal(lodAudit.revisionId,(await get()).revisionId);
+ assert.equal(lodAudit.before.counts.mid+lodAudit.before.counts.far,0);
+ assert.equal(lodAudit.before.counts.near,Object.values(lodAudit.after.counts).reduce((a,b)=>a+b,0));
+ assert.equal(lodAudit.before.colliders,lodAudit.after.colliders);
+ assert.ok(lodAudit.before.drawCalls>0&&lodAudit.after.drawCalls>0);
+ assert.ok(lodAudit.before.triangles>0&&lodAudit.after.triangles>0);
+ assert.equal(lodAudit.visualQualityVerified,false);
+ console.log('REGISTERED_RAIL_LOD_REAL_AB',JSON.stringify(lodAudit));
 
  // Actual gameplay scene, same camera and terrain: exercise registered environment presets.
  const environmentFrames=[];

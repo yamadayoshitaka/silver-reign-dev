@@ -1,15 +1,12 @@
 name: Isolated P245 docking candidate
 on:
-  push:
-    branches: [dev-walk3d]
-    paths:
-      - 'scripts/build-p245-docking-candidate.py'
-      - 'design/p245-docking-candidate.json'
-      - '.github/workflows/p245-docking-candidate.yml'
+  # Integrated P245 CI already regenerates this candidate when inputs change.
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   candidate:
+    if: github.ref == 'refs/heads/dev-walk3d'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

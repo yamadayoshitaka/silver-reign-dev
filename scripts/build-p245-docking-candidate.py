@@ -152,9 +152,26 @@ def build(out):
     scale=abs(bcent[0][0]-bcent[1][0])/abs(hcent[0][0]-hcent[1][0]);assert .5<scale<1.5
     ha=[sum(v)/2 for v in zip(*hcent)];ba=[sum(v)/2 for v in zip(*bcent)]
     offset=[b-scale*a for a,b in zip(ha,ba)]
+    # Test-only fit revision: preserve source eye spacing and orientation while
+    # reducing the exposed neck using actual collar/skin vertices in bind world.
+    fit=profile['candidateFit'];target=fit['targetNeckGapMeters'];limit=fit['maximumHeadLoweringMeters']
+    assert .02 < target < .06 and 0 < limit <= .05
+    collars=[i for i,n in enumerate(body['nodes']) if n.get('name')==profile['bodyCollarNode'] and 'mesh' in n]
+    assert len(collars)==1,('registered collar mesh',collars)
+    collar=collars[0];skin_node=one(head,profile['sourceSkinNode'])
+    def measured_y(g,blob,node,world):
+        return [point(world(node),v)[1] for p in g['meshes'][g['nodes'][node]['mesh']]['primitives']
+                for v in accessor(g,blob,p['attributes']['POSITION'])]
+    collar_y=max(measured_y(body,bb,collar,bw));skin_y=min(measured_y(head,hb,skin_node,hw))
+    previous_gap=skin_y*scale+offset[1]-collar_y
+    lowering=max(0,previous_gap-target)
+    assert lowering<=limit,('reviewed head lowering limit',previous_gap,lowering)
+    offset[1]-=lowering
+    measured_gap=skin_y*scale+offset[1]-collar_y
+    assert .02 < measured_gap <= target+.00001
     m=eye()
     for k in range(3):m[k][k]=scale;m[k][3]=offset[k]
-    hbound=bounds(head,one(head,profile['sourceSkinNode']),hw)
+    hbound=bounds(head,skin_node,hw)
     # The old implementation kept the R53 neck up to the P245 face's lower bound,
     # leaving two unrelated neck surfaces and a visibly floating P245 bust.
     # Remove the R53 head/neck mesh entirely. The armor collar is independent.
@@ -189,7 +206,7 @@ def build(out):
     assert len(body['animations'])==len(bodyClips)+headClips
     out.mkdir(parents=True,exist_ok=True);file=out/'P245_DOCKED_CANDIDATE.glb'
     sha,size=serialize(body,bb,file)
-    report={'status':'unapproved-docking-candidate','formalPlacementAllowed':False,'file':file.name,'sha256':sha,'bytes':size,'bodyClips':bodyClips,'faceClips':headClips,'removedObsoleteR53FaceWeightChannels':removed_face_tracks,'retainedNeckTriangles':triangles,'oldBodyNeckRemoved':True,'seamWelded':False,'headJointIndex':joint,'headJointName':body['nodes'][joint]['name'],'scale':scale,'translation':offset,'neckCutoffWorldY':cut,'hiddenOldFaceMeshes':hidden,'headAttachmentMode':'rigid bone parent, original facial morph targets','limitations':['Body neck is removed, but head/body seam is NOT welded; visual inspection and a skinned transition mesh are required before registration as a finished character.','Pixel 8a performance, texture memory and locomotion visual acceptance not performed.','This artifact is not registered as a playable character and not for publication.']}
+    report={'status':'unapproved-docking-candidate','formalPlacementAllowed':False,'file':file.name,'sha256':sha,'bytes':size,'bodyClips':bodyClips,'faceClips':headClips,'removedObsoleteR53FaceWeightChannels':removed_face_tracks,'retainedNeckTriangles':triangles,'oldBodyNeckRemoved':True,'seamWelded':False,'headJointIndex':joint,'headJointName':body['nodes'][joint]['name'],'scale':scale,'translation':offset,'fitReview':{'oldGapMeters':previous_gap,'newGapMeters':measured_gap,'headLoweringMeters':lowering,'collarWorldY':collar_y,'sourceEyeSeparationPreserved':True,'visualApproved':False},'neckCutoffWorldY':cut,'hiddenOldFaceMeshes':hidden,'headAttachmentMode':'rigid bone parent, original facial morph targets','limitations':['Body neck is removed, but head/body seam is NOT welded; visual inspection and a skinned transition mesh are required before registration as a finished character.','Pixel 8a performance, texture memory and locomotion visual acceptance not performed.','This artifact is not registered as a playable character and not for publication.']}
     (out/'candidate-report.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report))
 if __name__=='__main__':

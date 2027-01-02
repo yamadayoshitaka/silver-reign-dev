@@ -152,7 +152,7 @@
     ]
   },
   "childTotal": 120,
-  "completedChildren": 62,
+  "completedChildren": 70,
   "groups": {
     "A": "資産差分バッチ",
     "B": "UI・実モーション",
@@ -3282,8 +3282,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "changedFiles": [
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            ".github/workflows/p245-dev-viewer.yml"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53224027813,
+          "ciCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53222073644
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+          ],
+          "acceptanceDetails": "Real saved L1 shore, land (1536,2304) -> embedded swim -> dive, confirmed in #53222073644 and #53224027813. Android gate is an HTTP test package, not APK or physical device signoff."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -3334,8 +3357,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "changedFiles": [
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            ".github/workflows/p245-dev-viewer.yml"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53224027813,
+          "ciCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53222073644
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+          ],
+          "acceptanceDetails": "Real shore recorded; P245_FALL_RECOVER_REAL_PASS; 395/395 Core and Android HTTP test package pass in one integration run. Android gate is an HTTP test package, not APK or physical device signoff."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -3377,8 +3423,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "changedFiles": [
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            ".github/workflows/p245-dev-viewer.yml"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53224027813,
+          "ciCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53222073644
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+          ],
+          "acceptanceDetails": "Real dive surfaced to swim_tread, underwater clock reset to 0, air restored to 30, HP100. Android gate is an HTTP test package, not APK or physical device signoff."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -3425,8 +3494,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "changedFiles": [
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            ".github/workflows/p245-dev-viewer.yml"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53224027813,
+          "ciCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53222073644
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+          ],
+          "acceptanceDetails": "Real actor at 24.977777777779128s HP100, at 25.011111111112466s HP99.77777777775067. Android gate is an HTTP test package, not APK or physical device signoff."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -3473,8 +3565,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "changedFiles": [
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            ".github/workflows/p245-dev-viewer.yml"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53224027813,
+          "ciCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53222073644
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+          ],
+          "acceptanceDetails": "At 30s HP0 with embedded drown clip; movement false, attackAccepted false. Android gate is an HTTP test package, not APK or physical device signoff."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -3521,8 +3636,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "changedFiles": [
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            ".github/workflows/p245-dev-viewer.yml"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53224027813,
+          "ciCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53222073644
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+          ],
+          "acceptanceDetails": "Returned from actual sea to saved L1 support, grounded, land clip and HP100. Android gate is an HTTP test package, not APK or physical device signoff."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -3575,8 +3713,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "changedFiles": [
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            ".github/workflows/p245-dev-viewer.yml"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53224027813,
+          "ciCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53222073644
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+          ],
+          "acceptanceDetails": "Same actual registered world and GLB with separate healthy surface/exit and fatal re-entry scenario; no fixture fallback. Android gate is an HTTP test package, not APK or physical device signoff."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -3627,8 +3788,31 @@
         "designPaths"
       ],
       "manualRequired": false,
-      "status": "pending",
-      "evidence": [],
+      "status": "complete",
+      "evidence": [
+        {
+          "implementationCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "changedFiles": [
+            "src/viewer/registered-gameplay-runtime.mjs",
+            "tests/registered-gameplay-browser.e2e.mjs",
+            ".github/workflows/p245-dev-viewer.yml"
+          ],
+          "acceptanceResult": "passed",
+          "testResult": "passed",
+          "ciRunId": 53224027813,
+          "ciCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+          "ciConclusion": "success",
+          "additionalCiRunIds": [
+            53222073644
+          ],
+          "designPaths": [
+            "design/internal/new-dev-instant-ledger.json",
+            "design/internal/new-dev-batch-ledger.json",
+            "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md"
+          ],
+          "acceptanceDetails": "All threshold, terminal controls and recovery real browser acceptance; 395/395 Core, fall and Android HTTP package gates successful. Android gate is an HTTP test package, not APK or physical device signoff."
+        }
+      ],
       "externalDesignIds": [
         "EX-01-MAP3D-PREVIEW",
         "EX-09-ACTION-MASTER-STUDIO",
@@ -6735,14 +6919,15 @@
         "artifactOrScreenshot"
       ],
       "manualRequired": true,
-      "status": "pending",
+      "status": "blocked",
       "evidence": [],
       "externalDesignIds": [
         "EX-13-QUALITY-TEST-STUDIO",
         "EX-23-RELEASE-MANAGEMENT",
         "EX-08-CHARACTER-STUDIO",
         "EX-01-MAP3D-PREVIEW"
-      ]
+      ],
+      "blockedReason": "Reviewed actual #53222073644 artifact 18434097824: neck visually overlong and collar gap visible. Local candidate lowers measured gap from 0.05734m to 0.027m; 71 source clips, exact head rim contact and 960 bridge vertices structurally verified, visual approval and integrated browser CI still pending."
     },
     {
       "id": "NEWDEV-044-S03",
@@ -7570,10 +7755,10 @@
     "scope": "dev-walk3d only; old DEV/DEV2/mannequin and production protected"
   },
   "dependencyBatchReplan": {
-    "sourceCommit": "89852371073399f9c4992a933da744ec027f0fee",
-    "verifiedCiRun": 53222073644,
-    "childBaseline": 62,
-    "remaining": 58,
+    "sourceCommit": "433e359cfc718847a1d3b6b0aa6d0573b7c3f8d8",
+    "verifiedCiRun": 53224027813,
+    "childBaseline": 70,
+    "remaining": 50,
     "groups": [
       {
         "group": "C",
@@ -7589,25 +7774,6 @@
           "NEWDEV-021-S03"
         ],
         "readyIds": []
-      },
-      {
-        "group": "D",
-        "title": "陸水物理",
-        "count": 8,
-        "ids": [
-          "NEWDEV-024-S05",
-          "NEWDEV-024-S06",
-          "NEWDEV-025-S01",
-          "NEWDEV-025-S02",
-          "NEWDEV-025-S03",
-          "NEWDEV-025-S04",
-          "NEWDEV-025-S05",
-          "NEWDEV-025-S06"
-        ],
-        "blockingRootIds": [],
-        "readyIds": [
-          "NEWDEV-024-S05"
-        ]
       },
       {
         "group": "E",
@@ -7723,22 +7889,27 @@
           "NEWDEV-045-S04",
           "NEWDEV-045-S05"
         ],
-        "readyIds": [
-          "NEWDEV-044-S02"
-        ]
+        "readyIds": []
       }
     ],
-    "ciVerifiedPendingPromotion": [
-      "NEWDEV-024-S05",
-      "NEWDEV-024-S06"
-    ],
-    "note": "Existing 395 Core tests and actual saved shoreline browser/GLB pass; exact target Android HTTP package CI not yet recorded. No promotion until mandatory evidence. One integrated CI produces browser, Core, and Android HTTP package checks; Pixel device quality remains manual. Workstream records preserve all 120 IDs.",
+    "ciVerifiedPendingPromotion": [],
+    "note": "One integrated CI passed actual 25/30-second GLB water physics, 395 Core tests and existing Android-equivalent HTTP package checks. 8 verified rows promoted. Next combined work: actual rail LOD before/after renderer A/B + measured neck fit candidate; no new quality promotion until proof.",
     "testPreview": {
       "site": "https://silver-reign-erindor-p245-dev3d.nativecarp4.chatgpt.site",
       "sourceArtifactId": 18435150290,
       "sourceArtifactSha256": "051052867ee4805c3c7bb67758fa73458dee21a8223c55bf5a9ba07262d34b5c",
       "formalDevelopmentRelease": false,
       "production": false
-    }
+    },
+    "promotedIds": [
+      "NEWDEV-024-S05",
+      "NEWDEV-024-S06",
+      "NEWDEV-025-S01",
+      "NEWDEV-025-S02",
+      "NEWDEV-025-S03",
+      "NEWDEV-025-S04",
+      "NEWDEV-025-S05",
+      "NEWDEV-025-S06"
+    ]
   }
 }

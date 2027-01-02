@@ -2152,9 +2152,9 @@
         "data/migration/dev2-character-audio/source-manifest.json",
         "tests/p245-docking-source-inspection.test.mjs"
       ],
-      "blobSha": "d64181a4126d31e7ac082dce7ecdb073701d0b32",
-      "contentLength": 598,
-      "verifiedBy": "local exact Git blob hash"
+      "blobSha": "16dc5d8205f31dd54b3c1f943c1e8dc8d533b5b8",
+      "contentLength": 961,
+      "verifiedBy": "exact local Git blob hash"
     },
     {
       "path": "scripts/build-p245-docking-candidate.py",
@@ -2166,9 +2166,9 @@
         "assets/migration/dev2-character-audio/commander-female_P245_ACTION_REVIEW.glb",
         "assets/migration/dev2-character-audio/dev2-inspection-body.glb"
       ],
-      "blobSha": "811cb35ff77f3efa4b28dd281d0be0ff0996e17e",
-      "contentLength": 11801,
-      "verifiedBy": "local exact Git blob hash"
+      "blobSha": "67989ffcbbd3d674ca4ddabb23015386f391822d",
+      "contentLength": 13659,
+      "verifiedBy": "exact local Git blob hash"
     },
     {
       "path": ".github/workflows/p245-docking-candidate.yml",
@@ -2177,9 +2177,9 @@
       "references": [
         "scripts/build-p245-docking-candidate.py"
       ],
-      "blobSha": "2fb9abe9ed8b58bc87d31472fa2d6ea789503dd8",
-      "contentLength": 745,
-      "verifiedBy": "local exact Git blob hash"
+      "blobSha": "0ab29895034cdc3dd0fab3f9bde2b492ffa6ed04",
+      "contentLength": 694,
+      "verifiedBy": "exact local Git blob hash"
     },
     {
       "path": "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json",
@@ -2190,9 +2190,9 @@
         "design/p245-docking-candidate.json",
         "data/migration/dev2-character-audio/source-manifest.json"
       ],
-      "blobSha": "0404ab483454ffaa7d3e9136e9f131e72457325a",
-      "contentLength": 4421,
-      "verifiedBy": "local exact Git blob hash"
+      "blobSha": "eba6f08904c0e60f205c29fdd10933fb60acf4e7",
+      "contentLength": 8762,
+      "verifiedBy": "exact local Git blob hash"
     },
     {
       "path": "tests/p245-candidate-browser.e2e.mjs",
@@ -2272,7 +2272,7 @@
     },
     {
       "path": ".github/workflows/p245-dev-viewer.yml",
-      "blobSha": "1b1dbaa7be77c57c6739d772745a728c9b52b17f",
+      "blobSha": "60e05aac7424790a5943667154b27cadf24c35b6",
       "exists": true,
       "kind": "workflow",
       "references": [
@@ -2281,7 +2281,7 @@
         "prototype/data-driven/erindor-p245-dev.html"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 12207
+      "contentLength": 12242
     },
     {
       "path": "design/character-management-registry.json",
@@ -2792,8 +2792,8 @@
         "src/viewer/dev2-environment-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs"
       ],
-      "blobSha": "2fb9adb8efbda2b521f99fec0f888cba258f929d",
-      "contentLength": 27067,
+      "blobSha": "f9e12dca63996885079b54ff5c8df937a5690796",
+      "contentLength": 28499,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2869,8 +2869,8 @@
       "kind": "document",
       "exists": true,
       "references": [],
-      "blobSha": "93ed11772f45a8e728e8738ac24b3972d9c8b4ee",
-      "contentLength": 55292,
+      "blobSha": "fac4c4722a76bc79ae4c84c5d946ccf89880aa57",
+      "contentLength": 56949,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2887,8 +2887,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "f5036dc33c3e1ed12c61b2f1b81c9c735d2079b8",
-      "contentLength": 88162,
+      "blobSha": "7bcead0e460f38da96a8d3bf9597c8081acd9301",
+      "contentLength": 93076,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3152,8 +3152,8 @@
         "assets/migration/dev2-character-audio/P245_SWORDSWOMAN_MERGED.glb",
         "tests/registered-gameplay-hud-browser.mjs"
       ],
-      "blobSha": "e243010e56b07142cc88d1000d48db4151fc6fc7",
-      "contentLength": 21120,
+      "blobSha": "b63a2c4670e577c10d2216d509f5d22b409c950b",
+      "contentLength": 21821,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -3200,9 +3200,9 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "contentLength": 268749,
+      "contentLength": 276929,
       "verifiedBy": "exact local Git blob hash",
-      "blobSha": "8c705914af388fc732b17adbc9c3a41ca9229a52"
+      "blobSha": "0514b89d2fb76b7d35fbb032df6facee6e832320"
     },
     {
       "path": "scripts/instant-dev-ledger.mjs",
@@ -14162,7 +14162,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/p245-docking-candidate.json",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-089",
@@ -14198,11 +14198,18 @@
           "previousBlobSha": null,
           "blobSha": "d64181a4126d31e7ac082dce7ecdb073701d0b32",
           "note": "Isolated candidate generation, no admission or publication"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "d64181a4126d31e7ac082dce7ecdb073701d0b32",
+          "blobSha": "16dc5d8205f31dd54b3c1f943c1e8dc8d533b5b8",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "d64181a4126d31e7ac082dce7ecdb073701d0b32",
+      "blobSha": "16dc5d8205f31dd54b3c1f943c1e8dc8d533b5b8",
       "contentMetadata": {
-        "contentLength": 598
+        "contentLength": 961
       },
       "ciRunId": null,
       "testResult": "generation CI pending"
@@ -14213,7 +14220,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "scripts/build-p245-docking-candidate.py",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-201",
@@ -14281,11 +14288,18 @@
           "previousBlobSha": "babc3acccaf84d9bfc9d43c25b9caaa3f90d8e50",
           "blobSha": "d420ece4de7d9b4e399d59424dc3babec7057cdf",
           "note": "CI 53098908780 detected obsolete R53 face weight channels; remove only channels targeting explicitly removed old face meshes, preserve skeletal channels"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "811cb35ff77f3efa4b28dd281d0be0ff0996e17e",
+          "blobSha": "67989ffcbbd3d674ca4ddabb23015386f391822d",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "811cb35ff77f3efa4b28dd281d0be0ff0996e17e",
+      "blobSha": "67989ffcbbd3d674ca4ddabb23015386f391822d",
       "contentMetadata": {
-        "contentLength": 11801
+        "contentLength": 13659
       },
       "ciRunId": 53098996205,
       "testResult": "CI success; candidate-only, not visual/device acceptance"
@@ -14296,7 +14310,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/p245-docking-candidate.yml",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [
         {
           "targetId": "FILE-202",
@@ -14322,11 +14336,18 @@
           "previousBlobSha": null,
           "blobSha": "2fb9abe9ed8b58bc87d31472fa2d6ea789503dd8",
           "note": "Isolated candidate generation, no admission or publication"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "2fb9abe9ed8b58bc87d31472fa2d6ea789503dd8",
+          "blobSha": "0ab29895034cdc3dd0fab3f9bde2b492ffa6ed04",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "2fb9abe9ed8b58bc87d31472fa2d6ea789503dd8",
+      "blobSha": "0ab29895034cdc3dd0fab3f9bde2b492ffa6ed04",
       "contentMetadata": {
-        "contentLength": 745
+        "contentLength": 694
       },
       "ciRunId": null,
       "testResult": "generation CI pending"
@@ -14337,7 +14358,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "data/migration/dev2-character-audio/p245-docking-candidate-manifest.json",
       "exists": true,
-      "version": 2,
+      "version": 3,
       "dependencies": [
         {
           "targetId": "FILE-202",
@@ -14415,11 +14436,18 @@
           "previousBlobSha": "620d11b96a4012737f579306bef753219c6b6e5a",
           "blobSha": "0404ab483454ffaa7d3e9136e9f131e72457325a",
           "note": "Record actual candidate desktop WebGL/grounded walk CI and performance measurements; no mobile acceptance or admission"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "0404ab483454ffaa7d3e9136e9f131e72457325a",
+          "blobSha": "eba6f08904c0e60f205c29fdd10933fb60acf4e7",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "0404ab483454ffaa7d3e9136e9f131e72457325a",
+      "blobSha": "eba6f08904c0e60f205c29fdd10933fb60acf4e7",
       "contentMetadata": {
-        "contentLength": 4421
+        "contentLength": 8762
       },
       "ciRunId": 53099404536,
       "testResult": "desktop candidate render/walk CI success; formal gate incomplete"
@@ -14783,7 +14811,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/p245-dev-viewer.yml",
       "exists": true,
-      "version": 6,
+      "version": 7,
       "dependencies": [
         {
           "targetId": "FILE-207",
@@ -14848,11 +14876,18 @@
           "previousBlobSha": "33eee3e4492bc6ee9ed2b9ee3086304ea216b515",
           "blobSha": "1b1dbaa7be77c57c6739d772745a728c9b52b17f",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "1b1dbaa7be77c57c6739d772745a728c9b52b17f",
+          "blobSha": "60e05aac7424790a5943667154b27cadf24c35b6",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "1b1dbaa7be77c57c6739d772745a728c9b52b17f",
+      "blobSha": "60e05aac7424790a5943667154b27cadf24c35b6",
       "contentMetadata": {
-        "contentLength": 12207
+        "contentLength": 12242
       }
     },
     {
@@ -16773,7 +16808,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-dev2-three.mjs",
       "exists": true,
-      "version": 9,
+      "version": 10,
       "dependencies": [
         {
           "targetId": "FILE-262",
@@ -16872,11 +16907,18 @@
           "previousBlobSha": "0e01b35ee90756d1d4901607b921c2795bc2c653",
           "blobSha": "2fb9adb8efbda2b521f99fec0f888cba258f929d",
           "note": "Prevent initial zero-duration real WebGL snapshot and verify actual positive sample"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "2fb9adb8efbda2b521f99fec0f888cba258f929d",
+          "blobSha": "f9e12dca63996885079b54ff5c8df937a5690796",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "2fb9adb8efbda2b521f99fec0f888cba258f929d",
+      "blobSha": "f9e12dca63996885079b54ff5c8df937a5690796",
       "contentMetadata": {
-        "contentLength": 27067
+        "contentLength": 28499
       }
     },
     {
@@ -17114,7 +17156,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/NEW-DEV-BATCH-IMPLEMENTATION.md",
       "exists": true,
-      "version": 81,
+      "version": 82,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17686,11 +17728,18 @@
           "previousBlobSha": "d48ab4ec80948099499aee61a526f617bc893f11",
           "blobSha": "93ed11772f45a8e728e8738ac24b3972d9c8b4ee",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "93ed11772f45a8e728e8738ac24b3972d9c8b4ee",
+          "blobSha": "fac4c4722a76bc79ae4c84c5d946ccf89880aa57",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "93ed11772f45a8e728e8738ac24b3972d9c8b4ee",
+      "blobSha": "fac4c4722a76bc79ae4c84c5d946ccf89880aa57",
       "contentMetadata": {
-        "contentLength": 55292
+        "contentLength": 56949
       }
     },
     {
@@ -17724,7 +17773,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-batch-ledger.json",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -17764,11 +17813,18 @@
           "previousBlobSha": "652d95d28849f422285df49b54aaea0f97fff743",
           "blobSha": "f5036dc33c3e1ed12c61b2f1b81c9c735d2079b8",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "f5036dc33c3e1ed12c61b2f1b81c9c735d2079b8",
+          "blobSha": "7bcead0e460f38da96a8d3bf9597c8081acd9301",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "f5036dc33c3e1ed12c61b2f1b81c9c735d2079b8",
+      "blobSha": "7bcead0e460f38da96a8d3bf9597c8081acd9301",
       "contentMetadata": {
-        "contentLength": 88162
+        "contentLength": 93076
       }
     },
     {
@@ -19461,7 +19517,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-gameplay-browser.e2e.mjs",
       "exists": true,
-      "version": 14,
+      "version": 15,
       "dependencies": [
         {
           "targetId": "FILE-299",
@@ -19575,11 +19631,18 @@
           "previousBlobSha": "8a75856b23c51620896dc4290236d59fdef2ae5a",
           "blobSha": "e243010e56b07142cc88d1000d48db4151fc6fc7",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "e243010e56b07142cc88d1000d48db4151fc6fc7",
+          "blobSha": "b63a2c4670e577c10d2216d509f5d22b409c950b",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "e243010e56b07142cc88d1000d48db4151fc6fc7",
+      "blobSha": "b63a2c4670e577c10d2216d509f5d22b409c950b",
       "contentMetadata": {
-        "contentLength": 21120
+        "contentLength": 21821
       }
     },
     {
@@ -19726,7 +19789,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/internal/new-dev-instant-ledger.json",
       "exists": true,
-      "version": 42,
+      "version": 43,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -20025,12 +20088,19 @@
           "previousBlobSha": "c33bbc531ecaf2cf9aa4356b1d8cef8e1a239b1e",
           "blobSha": "8c705914af388fc732b17adbc9c3a41ca9229a52",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "8c705914af388fc732b17adbc9c3a41ca9229a52",
+          "blobSha": "0514b89d2fb76b7d35fbb032df6facee6e832320",
+          "note": "New DEV change; CI verification pending"
         }
       ],
       "contentMetadata": {
-        "contentLength": 268749
+        "contentLength": 276929
       },
-      "blobSha": "8c705914af388fc732b17adbc9c3a41ca9229a52"
+      "blobSha": "0514b89d2fb76b7d35fbb032df6facee6e832320"
     },
     {
       "assetId": "FILE-303",

@@ -6,11 +6,23 @@
   "bodyHeadNode": "R53_MasterHead",
   "headBoneName": "head",
   "sourceSkinNode": "Head_skin",
-  "headEyeNodes": ["Independent_eyeball_L", "Independent_eyeball_R"],
-  "bodyEyeNodes": ["R53_Master_sclera_L", "R53_Master_sclera_R"],
+  "headEyeNodes": [
+    "Independent_eyeball_L",
+    "Independent_eyeball_R"
+  ],
+  "bodyEyeNodes": [
+    "R53_Master_sclera_L",
+    "R53_Master_sclera_R"
+  ],
   "oldFacePrefix": "R53_",
   "neckOverlapMeters": 0.01,
   "orientation": "+Z (source verified)",
   "sourceEvidence": "CI 53098632998, job 164426285630",
-  "approval": "visual neck seam, skin/weights, texture and mobile review required"
+  "approval": "visual neck seam, skin/weights, texture and mobile review required",
+  "bodyCollarNode": "gorget",
+  "candidateFit": {
+    "targetNeckGapMeters": 0.027,
+    "maximumHeadLoweringMeters": 0.04,
+    "reason": "Review artifact 18434097824: visible overly long neck; preserve actual eye-spacing scale and lower only against measured collar rim. Candidate requires new human visual and actor physics review."
+  }
 }
