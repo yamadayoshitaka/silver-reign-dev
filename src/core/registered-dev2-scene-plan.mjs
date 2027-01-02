@@ -46,7 +46,7 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
    const railLods=levels.map((level,i)=>{const a=asset(rail.lodAssetIds[i]),source=railDefinition.lodModels?.[level];need(typeof source==='string'&&a.path.endsWith('/'+source.replace(/^dev2-modules\/objects\//,''))&&a.path.endsWith('.glb'),'街道LOD実体不正: '+rail.objectId+'/'+level);return {level,assetId:a.assetId,path:a.path}});
    const origin=d.centerline[0],dx=p.position[0]-origin.x,dz=p.position[2]-origin.z;
    const line=d.centerline.map(v=>({x:v.x+dx,z:v.z+dz}));
-   need(line.every(v=>cells.has(Math.min(geometry.columns-1,Math.floor((v.x-geometry.originX)/size))+','+Math.min(geometry.rows-1,Math.floor((v.z-geometry.originZ)/size)))),'街道の接続ベースなし');
+   need(line.every(v=>cells.has(Math.floor((v.x-geometry.originX)/size)+','+Math.floor((v.z-geometry.originZ)/size))),'街道の接続ベースなし');
    roads.push({id:p.instanceId,centerline:line,width:d.widthM,pitch:d.guardrailPitchM,material:material(o.materialMasterId),railPath:railLods[2].path,railLods,railMasterId:rail.objectId,railDefinition,railPitch:railDefinition.designPitchM});continue;
   }
   const k=key(p);need(cells.has(k),'配置先ベースなし '+p.instanceId);

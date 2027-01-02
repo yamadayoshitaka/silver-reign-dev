@@ -2777,8 +2777,8 @@
       "references": [
         "src/core/terrain-layer1.mjs"
       ],
-      "blobSha": "f11167150d057cf712c54ee37563bf3ae39ea384",
-      "contentLength": 21233,
+      "blobSha": "dabf7d6bc8f26dbf3fe13bdd5de67be5641ab9a0",
+      "contentLength": 21178,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -16967,7 +16967,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-dev2-scene-plan.mjs",
       "exists": true,
-      "version": 13,
+      "version": 14,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -17109,11 +17109,17 @@
           "date": "2027-01-02",
           "previousBlobSha": "547d640b34fa84dab01afe0667725f5b870c4a95",
           "blobSha": "f11167150d057cf712c54ee37563bf3ae39ea384"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "f11167150d057cf712c54ee37563bf3ae39ea384",
+          "blobSha": "dabf7d6bc8f26dbf3fe13bdd5de67be5641ab9a0"
         }
       ],
-      "blobSha": "f11167150d057cf712c54ee37563bf3ae39ea384",
+      "blobSha": "dabf7d6bc8f26dbf3fe13bdd5de67be5641ab9a0",
       "contentMetadata": {
-        "contentLength": 21233
+        "contentLength": 21178
       }
     },
     {
