@@ -2792,8 +2792,8 @@
         "src/viewer/dev2-environment-three.mjs",
         "src/viewer/registered-gameplay-runtime.mjs"
       ],
-      "blobSha": "9c491dc934d01a94d7edc6c5d4d75c36d8570c0d",
-      "contentLength": 32373,
+      "blobSha": "65c6243249faa9d5415ffbb30c0e407843ed6521",
+      "contentLength": 33053,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17158,7 +17158,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-dev2-three.mjs",
       "exists": true,
-      "version": 18,
+      "version": 19,
       "dependencies": [
         {
           "targetId": "FILE-262",
@@ -17320,11 +17320,18 @@
           "date": "2027-01-02",
           "previousBlobSha": "f880da0b0c7c9127ee35750bb3c0ab0a144f8103",
           "blobSha": "9c491dc934d01a94d7edc6c5d4d75c36d8570c0d"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "9c491dc934d01a94d7edc6c5d4d75c36d8570c0d",
+          "blobSha": "65c6243249faa9d5415ffbb30c0e407843ed6521",
+          "note": "Shared registered detail GLB loader; exact inventory sync; CI pending"
         }
       ],
-      "blobSha": "9c491dc934d01a94d7edc6c5d4d75c36d8570c0d",
+      "blobSha": "65c6243249faa9d5415ffbb30c0e407843ed6521",
       "contentMetadata": {
-        "contentLength": 32373
+        "contentLength": 33053
       }
     },
     {
