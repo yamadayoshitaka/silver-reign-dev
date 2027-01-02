@@ -126,7 +126,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
     }
     for(let j=0;j<steps;j++)for(let k=0;k<cross.length-1;k++){
      const n=off+j*cross.length+k;
-     b.indices.push(n,n+cross.length,n+1,n+1,n+cross.length,n+cross.length+1);
+     b.indices.push(n,n+1,n+cross.length,n+1,n+cross.length+1,n+cross.length);
     }
 
    }
