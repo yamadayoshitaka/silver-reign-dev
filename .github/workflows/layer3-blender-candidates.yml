@@ -58,8 +58,28 @@ jobs:
                   assert b['triangleCount']<=a['triangleCount'], (name,v,a,b)
           print('Verified unique candidate masters and LOD budgets')
           PY
+      - name: Prepare deployable 160-GLB bundle
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,zipfile
+          root=pathlib.Path('assets/generated/layer3-candidates')
+          registry=json.loads((root/'registered-model-candidates.json').read_text())
+          expected={pathlib.Path(x['path']).name for x in registry['modelAssets']}
+          actual={p.name for p in root.glob('*.glb')}
+          assert len(expected)==160 and actual==expected, (len(expected),len(actual))
+          with zipfile.ZipFile('layer3-deployable-bundle.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+              for p in sorted(root.iterdir()):
+                  if p.is_file(): z.write(p,p.as_posix())
+          print('Packaged 160 GLBs and their verified registry under their expected asset URLs')
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: layer3-blender-candidate-glbs
           path: assets/generated/layer3-candidates/
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: layer3-deployable-bundle
+          path: layer3-deployable-bundle.zip
           retention-days: 14
