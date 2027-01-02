@@ -2272,7 +2272,7 @@
     },
     {
       "path": ".github/workflows/p245-dev-viewer.yml",
-      "blobSha": "b742b1be21bbb96213bf883d70f6a203e57390ee",
+      "blobSha": "16f50b114ed8972ba4902968d7f1f67898b5b15f",
       "exists": true,
       "kind": "workflow",
       "references": [
@@ -2281,7 +2281,7 @@
         "prototype/data-driven/erindor-p245-dev.html"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 16576
+      "contentLength": 17673
     },
     {
       "path": "design/character-management-registry.json",
@@ -15284,7 +15284,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/p245-dev-viewer.yml",
       "exists": true,
-      "version": 12,
+      "version": 13,
       "dependencies": [
         {
           "targetId": "FILE-207",
@@ -15390,11 +15390,18 @@
           "previousBlobSha": "0edd3cb299afc005e8c5faed450b991f58b5fe0d",
           "blobSha": "b742b1be21bbb96213bf883d70f6a203e57390ee",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "b742b1be21bbb96213bf883d70f6a203e57390ee",
+          "blobSha": "16f50b114ed8972ba4902968d7f1f67898b5b15f",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "b742b1be21bbb96213bf883d70f6a203e57390ee",
+      "blobSha": "16f50b114ed8972ba4902968d7f1f67898b5b15f",
       "contentMetadata": {
-        "contentLength": 16576
+        "contentLength": 17673
       }
     },
     {
