@@ -2743,8 +2743,8 @@
         "design/character-management-registry.json",
         "design/p245-dev-viewer-character.json"
       ],
-      "blobSha": "ec70212200c0d4e3417d80da126d80e5e5985227",
-      "contentLength": 4062,
+      "blobSha": "33f0ca453c09647311d86e0a1e89397f719d7fd7",
+      "contentLength": 4602,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2777,8 +2777,8 @@
       "references": [
         "src/core/terrain-layer1.mjs"
       ],
-      "blobSha": "bf1fdad63147e304b320b4243feaea6d2eed724f",
-      "contentLength": 24067,
+      "blobSha": "9f3e28a58e25aa6f67fbe56c77e47d37956cf3b8",
+      "contentLength": 24757,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17203,7 +17203,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/dev2-registered-test-profile.json",
       "exists": true,
-      "version": 8,
+      "version": 9,
       "dependencies": [
         {
           "targetId": "FILE-249",
@@ -17308,11 +17308,18 @@
           "previousBlobSha": "feba4a0ca6f8f076b459d5e9836748379f27d5b2",
           "blobSha": "ec70212200c0d4e3417d80da126d80e5e5985227",
           "note": "L3 saved terrain surface eligibility integration; pending CI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "ec70212200c0d4e3417d80da126d80e5e5985227",
+          "blobSha": "33f0ca453c09647311d86e0a1e89397f719d7fd7",
+          "note": "Data-driven L3 clustering and scale; CI pending"
         }
       ],
-      "blobSha": "ec70212200c0d4e3417d80da126d80e5e5985227",
+      "blobSha": "33f0ca453c09647311d86e0a1e89397f719d7fd7",
       "contentMetadata": {
-        "contentLength": 4062
+        "contentLength": 4602
       }
     },
     {
@@ -17455,7 +17462,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-dev2-scene-plan.mjs",
       "exists": true,
-      "version": 19,
+      "version": 20,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -17635,11 +17642,18 @@
           "previousBlobSha": "c42c0d58599502217aba9639382b1f7e373b1d1a",
           "blobSha": "bf1fdad63147e304b320b4243feaea6d2eed724f",
           "note": "L3 saved terrain surface eligibility integration; pending CI"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "bf1fdad63147e304b320b4243feaea6d2eed724f",
+          "blobSha": "9f3e28a58e25aa6f67fbe56c77e47d37956cf3b8",
+          "note": "Data-driven L3 clustering and scale; CI pending"
         }
       ],
-      "blobSha": "bf1fdad63147e304b320b4243feaea6d2eed724f",
+      "blobSha": "9f3e28a58e25aa6f67fbe56c77e47d37956cf3b8",
       "contentMetadata": {
-        "contentLength": 24067
+        "contentLength": 24757
       }
     },
     {
