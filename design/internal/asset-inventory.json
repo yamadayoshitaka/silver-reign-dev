@@ -37,7 +37,7 @@
     },
     {
       "path": "design/map2d.json",
-      "blobSha": "edb989f0d7c03219a3b6ff5bef4ffb9f645663f4",
+      "blobSha": "f48f6d60d2b1619aad0455df9d056c9d467388d5",
       "exists": true,
       "kind": "json",
       "references": [],
@@ -4348,7 +4348,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/map2d.json",
       "exists": true,
-      "blobSha": "edb989f0d7c03219a3b6ff5bef4ffb9f645663f4",
+      "blobSha": "f48f6d60d2b1619aad0455df9d056c9d467388d5",
       "version": 1,
       "dependencies": [],
       "dependents": [
