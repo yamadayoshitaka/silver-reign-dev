@@ -2285,12 +2285,12 @@
     },
     {
       "path": "design/character-management-registry.json",
-      "blobSha": "905ab75116f73f5b2873ba36b22ceb9579b6999d",
+      "blobSha": "1274192965b477d591daf88fce112857fb3d2c75",
       "exists": true,
       "kind": "json",
       "references": [],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 4297
+      "contentLength": 7102
     },
     {
       "path": "scripts/blender-p245-neck-merge.py",
@@ -15165,7 +15165,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/character-management-registry.json",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [],
       "dependents": [
         {
@@ -15210,11 +15210,18 @@
           "previousBlobSha": "ed41c2def371a89cffc7a2431141d057bceb44f2",
           "blobSha": "905ab75116f73f5b2873ba36b22ceb9579b6999d",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "905ab75116f73f5b2873ba36b22ceb9579b6999d",
+          "blobSha": "1274192965b477d591daf88fce112857fb3d2c75",
+          "note": "Reusable action set master and explicit rig compatibility; CI pending"
         }
       ],
-      "blobSha": "905ab75116f73f5b2873ba36b22ceb9579b6999d",
+      "blobSha": "1274192965b477d591daf88fce112857fb3d2c75",
       "contentMetadata": {
-        "contentLength": 4297
+        "contentLength": 7102
       }
     },
     {
