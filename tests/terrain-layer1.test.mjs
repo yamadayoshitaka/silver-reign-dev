@@ -27,3 +27,10 @@ test("refined L1 preserves source samples and edge continuity with collider pari
    assert.equal(sampleTerrainHeight(l.collider,x*4,z*4),h.heights[z*3+x]);
  for(const v of l.vertices) assert.ok(Math.abs(sampleTerrainHeight(l.collider,v[0],v[2])-v[1])<1e-9);
 });
+
+test("L1 contact rejects nonfinite coordinates and parameters, even outside terrain",()=>{
+ const l=buildTerrainLayer1({baseMaster:{id:"BASE-SAFE"},revision:1,heightfield:{width:2,depth:2,heights:[0,0,0,0]}});
+ for(const overrides of [{x:NaN},{z:Infinity},{footY:NaN},{footY:Infinity},{skinWidth:-1},{maxSnapDown:-1}])
+  assert.throws(()=>resolveGroundContact({collider:l.collider,x:100,z:100,footY:0,...overrides}),/Invalid contact parameters/);
+ assert.equal(resolveGroundContact({collider:l.collider,x:100,z:100,footY:0}).reason,"outside-heightfield");
+});

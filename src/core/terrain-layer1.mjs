@@ -56,8 +56,8 @@ export function sampleTerrainHeight(collider,x,z) {
 }
 export function resolveGroundContact({collider,x,z,footY,skinWidth=0.02,maxSnapDown=0.2}) {
   const groundY=sampleTerrainHeight(collider,x,z);
+  if (![x,z,footY,skinWidth,maxSnapDown].every(Number.isFinite)||skinWidth<0||maxSnapDown<0) throw new Error("Invalid contact parameters");
   if(groundY===null) return {grounded:false,footY,reason:"outside-heightfield"};
-  if (![footY,skinWidth,maxSnapDown].every(Number.isFinite)||skinWidth<0||maxSnapDown<0) throw new Error("Invalid contact parameters");
   if(footY<groundY+skinWidth) return {grounded:true,footY:groundY+skinWidth,penetrationResolved:true};
   if(footY-groundY<=maxSnapDown+skinWidth) return {grounded:true,footY:groundY+skinWidth,penetrationResolved:false};
   return {grounded:false,footY,reason:"airborne"};
