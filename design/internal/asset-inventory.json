@@ -273,14 +273,14 @@
     },
     {
       "path": "src/core/stage-store.mjs",
-      "blobSha": "91dc8e1062fadc359c1a5c48145626b2d20fd82e",
+      "blobSha": "2bf562003e4f2e3e495ea081914081a10d87ccfa",
       "exists": true,
       "kind": "code",
       "references": [
         "prototype/data-driven/stage-core.mjs"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 5679
+      "contentLength": 5670
     },
     {
       "path": "tests/stage-store.test.mjs",
@@ -335,7 +335,7 @@
     },
     {
       "path": "src/viewer/load-saved-stage-scene.mjs",
-      "blobSha": "eb3fa384838c1481302db73726e88051bf66e68b",
+      "blobSha": "007704e64c182948d2969e09c4c48df851b34880",
       "exists": true,
       "kind": "code",
       "references": [
@@ -344,7 +344,7 @@
         "src/viewer/render-scene-three.mjs"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 4470
+      "contentLength": 4528
     },
     {
       "path": "tests/load-saved-stage-scene.test.mjs",
@@ -5233,8 +5233,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/stage-store.mjs",
       "exists": true,
-      "blobSha": "91dc8e1062fadc359c1a5c48145626b2d20fd82e",
-      "version": 7,
+      "blobSha": "2bf562003e4f2e3e495ea081914081a10d87ccfa",
+      "version": 8,
       "dependencies": [
         {
           "targetId": "FILE-003",
@@ -5265,7 +5265,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 5679
+        "contentLength": 5670
       },
       "changeHistory": [
         {
@@ -5309,6 +5309,13 @@
           "previousBlobSha": "a0ab4253bfa6e5e120df5bb069a88fe6b990b15e",
           "blobSha": "91dc8e1062fadc359c1a5c48145626b2d20fd82e",
           "note": "Dispatch registered event after persisted stage save without hardcoded event/program IDs"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "91dc8e1062fadc359c1a5c48145626b2d20fd82e",
+          "blobSha": "2bf562003e4f2e3e495ea081914081a10d87ccfa",
+          "note": "Serialize saved 2D commit and registered 3D event, guard render activation failure"
         }
       ],
       "ciEvidence": {
@@ -5563,8 +5570,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/load-saved-stage-scene.mjs",
       "exists": true,
-      "blobSha": "eb3fa384838c1481302db73726e88051bf66e68b",
-      "version": 7,
+      "blobSha": "007704e64c182948d2969e09c4c48df851b34880",
+      "version": 8,
       "dependencies": [
         {
           "targetId": "FILE-024",
@@ -5595,7 +5602,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 4470
+        "contentLength": 4528
       },
       "changeHistory": [
         {
@@ -5639,6 +5646,13 @@
           "previousBlobSha": "9159868d1a1d0fe42f69ef11ae0683d9d23eb58d",
           "blobSha": "eb3fa384838c1481302db73726e88051bf66e68b",
           "note": "Stage 3D render activation only after registered collider update succeeds"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "eb3fa384838c1481302db73726e88051bf66e68b",
+          "blobSha": "007704e64c182948d2969e09c4c48df851b34880",
+          "note": "Serialize saved 2D commit and registered 3D event, guard render activation failure"
         }
       ],
       "ciEvidence": {

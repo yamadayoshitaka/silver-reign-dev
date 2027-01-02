@@ -29,7 +29,8 @@ export function createSavedStageRenderHandler({stageFile,masters,registry,THREE,
   }
   try{if(beforeActivate)await beforeActivate({payload,plan:next.plan});}
   catch(error){next.rendered.dispose();throw error;}
-  next.rendered.activate();
+  try{next.rendered.activate();}
+  catch(error){next.rendered.dispose();throw error;}
   const previous=active;
   active=next;
   revision=next.sourceRevision;

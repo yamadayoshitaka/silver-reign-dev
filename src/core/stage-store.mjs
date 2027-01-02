@@ -23,7 +23,8 @@ export async function commitStage(path,draft,masters,{dispatch,eventId}={}){
  if(dispatch!==undefined&&(typeof dispatch!=='function'||typeof eventId!=='string'||!eventId.trim()))throw Error('Invalid stage save event binding');
  const key=resolve(path);
  const prior=queues.get(key)??Promise.resolve();
- const job=prior.catch(()=>{}).then(()=>withFileLock(key,async()=>{
+ const job=prior.catch(()=>{}).then(async()=>{
+  const result=await withFileLock(key,async()=>{
   const previous=await loadSavedStage(path);
   const saved=saveStage(draft,previous,masters);
   const scene=derive3D(saved,masters);
@@ -33,15 +34,14 @@ export async function commitStage(path,draft,masters,{dispatch,eventId}={}){
   try{await writeFile(tmp,JSON.stringify(saved,null,2)+"\n",{flag:"wx"});await rename(tmp,path)}
   catch(e){await unlink(tmp).catch(()=>{});throw e}
   return {saved,scene,derivationJobs};
- }));
- queues.set(key,job);
- try{
-  const result=await job;
-  // The saved revision is authoritative; event/program IDs come from the caller's registry.
-  // Dispatch only after persistence and outside the file lock to avoid reentrant deadlocks.
+  });
+  // Serialize persistence and its registered event together. A second save must
+  // never dispatch revision N+1 before revision N has finished rendering.
   if(dispatch)await dispatch(eventId,{stageId:result.saved.stageId,sourceRevision:result.saved.revision,derivationJobs:result.derivationJobs,saved:result.saved,scene:result.scene});
   return result;
- }finally{if(queues.get(key)===job)queues.delete(key)}
+ });
+ queues.set(key,job);
+ try{return await job}finally{if(queues.get(key)===job)queues.delete(key)}
 }
 export async function loadSceneFromSavedStage(path,masters){
  return withFileLock(resolve(path),async()=>{
