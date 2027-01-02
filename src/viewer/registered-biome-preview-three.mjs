@@ -3,6 +3,7 @@ import {deriveRegisteredBiomeCandidates} from '../core/registered-biome-patterns
 export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedMap,registry,assetBaseUrl,terrainHeight=()=>0,densityPerCell=3}){
  if(!THREE||!GLTFLoader||!group||typeof assetBaseUrl!=='function')throw Error('Registered preview renderer dependencies required');
  const candidates=deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCell});
+ const slopeReviewCandidateCount=candidates.filter(row=>row.slopeReviewRequired).length;
  const assets=new Map(registry.modelAssets.map(a=>[a.id,a]));
  const batches=new Map();
  const omittedRegisteredIds=new Set();
@@ -72,5 +73,5 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
    }
   }
  }catch(error){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();for(const m of sourceMaterials)m.dispose();throw error}
- return {audit,candidateCount:candidates.length,renderedCandidateCount:registeredCandidateCount,omittedRegisteredIds:[...omittedRegisteredIds],update(camera){if(!camera?.position)throw Error('Preview camera required');let visible=0;for(const batch of spatialBatches){const distance=batch.center.distanceTo(camera.position);batch.mesh.visible=distance-batch.radius<=lodFar;if(batch.mesh.visible)visible++}return {visibleBatches:visible,totalBatches:spatialBatches.length,farCulledBatches:spatialBatches.length-visible}},dispose(){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();for(const m of sourceMaterials)m.dispose()}};
+ return {audit,candidateCount:candidates.length,slopeReviewCandidateCount,renderedCandidateCount:registeredCandidateCount,omittedRegisteredIds:[...omittedRegisteredIds],update(camera){if(!camera?.position)throw Error('Preview camera required');let visible=0;for(const batch of spatialBatches){const distance=batch.center.distanceTo(camera.position);batch.mesh.visible=distance-batch.radius<=lodFar;if(batch.mesh.visible)visible++}return {visibleBatches:visible,totalBatches:spatialBatches.length,farCulledBatches:spatialBatches.length-visible}},dispose(){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();for(const m of sourceMaterials)m.dispose()}};
 }
