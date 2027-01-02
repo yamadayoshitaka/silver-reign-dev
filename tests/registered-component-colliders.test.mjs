@@ -129,3 +129,18 @@ test('repeated saved placement edits preserve canonical component identity and r
  assert.equal(i.list()[0].x,12);assert.equal(i.list()[0].childIndex,original.childIndex);
  assert.equal(i.removeComponent(original.id),true);
 });
+
+test('registered rock collider follows saved scale and rotation without rock-specific runtime code',()=>{
+ const recipe={dimensions:{height_m:1.1},collisionComponents:[]};
+ for(const scale of [.5,1,2.75])for(const rotation of [0,Math.PI/4,Math.PI/2,Math.PI]){
+  const instance={...row,scale,rotation};
+  const hit=build(recipe,instance).list()[0];
+  const reference=build(recipe,{...instance,scale:1,rotation:0}).list()[0];
+  near(hit.halfX,reference.halfX*scale);
+  near(hit.halfZ,reference.halfZ*scale);
+  near(hit.maxY-instance.y,(reference.maxY-instance.y)*scale);
+  near(hit.minY-instance.y,(reference.minY-instance.y)*scale);
+  near(hit.yaw,rotation);
+  assert.equal(hit.baseInstanceId,instance.baseInstanceId);
+ }
+});

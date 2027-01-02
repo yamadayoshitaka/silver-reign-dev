@@ -3432,8 +3432,8 @@
         "src/core/registered-base-colliders.mjs",
         "design/dev2-world-runtime-profile.json"
       ],
-      "blobSha": "bff72b0ce21f1983235417e417c0edd6cfd1ea80",
-      "contentLength": 9759,
+      "blobSha": "e8c686868c7c5165919f7e2548a0dcdd86b48cf3",
+      "contentLength": 10485,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -21679,7 +21679,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-component-colliders.test.mjs",
       "exists": true,
-      "version": 6,
+      "version": 7,
       "dependencies": [
         {
           "targetId": "FILE-289",
@@ -21737,11 +21737,18 @@
           "previousBlobSha": "021b9868066c851ac406e5b64e20b0c6820286a2",
           "blobSha": "bff72b0ce21f1983235417e417c0edd6cfd1ea80",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "bff72b0ce21f1983235417e417c0edd6cfd1ea80",
+          "blobSha": "e8c686868c7c5165919f7e2548a0dcdd86b48cf3",
+          "note": "Verify registered rock collider scales and rotates through shared base runtime"
         }
       ],
-      "blobSha": "bff72b0ce21f1983235417e417c0edd6cfd1ea80",
+      "blobSha": "e8c686868c7c5165919f7e2548a0dcdd86b48cf3",
       "contentMetadata": {
-        "contentLength": 9759
+        "contentLength": 10485
       }
     },
     {
