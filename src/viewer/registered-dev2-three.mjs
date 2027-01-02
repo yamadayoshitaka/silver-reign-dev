@@ -1,3 +1,4 @@
+import {createRegisteredWaterMaterial,attachRegisteredWaterDepth} from './registered-water-material.mjs';
 import {mountRegisteredTestProp} from './registered-test-prop-three.mjs';
 import {buildRegisteredTerrainBatches,registeredRoadCrossSections} from '../core/registered-terrain-seams.mjs';
 import {createRegisteredTerrainBlendMaterial} from './registered-terrain-material.mjs';
@@ -164,7 +165,26 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
    const mat=batch.mat?await loadMat(batch.mat):new THREE.MeshStandardMaterial({color:plan.cells[0].debugMaterial.color,roughness:1});
    scene.add(meshFrom(THREE,batch.positions,batch.uvs,batch.indices,mat));
   }
-  const water=new THREE.Mesh(new THREE.PlaneGeometry(geometry.columns*size,geometry.rows*size),new THREE.MeshStandardMaterial({color:policy.seaColor,roughness:.5,metalness:.05}));water.rotation.x=-Math.PI/2;water.position.set(geometry.columns*size/2,seaLevel,geometry.rows*size/2);scene.add(water);
+  // Saved collider is the only bathymetry source. Water optics must be approved
+  // in the registered world policy; never silently substitute unregistered shaders.
+  const waterOptics=policy.waterOpticsMaster;
+  const waterSegments=waterOptics?.segmentsPerAxis??64;
+  if(!Number.isSafeInteger(waterSegments)||waterSegments<8||waterSegments>128)throw Error('Invalid registered water segment budget');
+  const waterGeometry=new THREE.PlaneGeometry(geometry.columns*size,geometry.rows*size,waterSegments,waterSegments);
+  let waterMaterial;
+  if(waterOptics){
+   if(waterOptics.sourceRevision!==plan.sourceRevision||waterOptics.approval!=='approved')throw Error('Water optics must match approved saved scene');
+   const positions=waterGeometry.getAttribute('position'),depths=[];
+   for(let i=0;i<positions.count;i++){
+    const x=positions.getX(i)+geometry.columns*size/2,z=geometry.rows*size/2-positions.getY(i);
+    const ground=h(x,z);
+    depths.push(ground===null?waterOptics.optics.depthMeters:Math.max(0,seaLevel-ground));
+   }
+   attachRegisteredWaterDepth(THREE,waterGeometry,depths);
+   waterMaterial=createRegisteredWaterMaterial(THREE,waterOptics);
+  }else waterMaterial=new THREE.MeshStandardMaterial({color:policy.seaColor,roughness:.5,metalness:.05});
+  const water=new THREE.Mesh(waterGeometry,waterMaterial);water.rotation.x=-Math.PI/2;water.position.set(geometry.columns*size/2,seaLevel,geometry.rows*size/2);scene.add(water);
+  let waterElapsed=0;
   // Detail regions own only instance buffers. Registered master geometry/material
   // is retained in a bounded cache (one entry per registered master or rail path).
   // The full terrain/road meshes stay mounted; no duplicate terrain on a switch.
@@ -334,7 +354,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
    v.cleanup.push(()=>{delete container.__registeredRailLodFrames});
    container.dataset.railLodAudit=JSON.stringify({source:'actual-three-renderer-info',revisionId:plan.revisionId,serial,cameraKey,before,after,delta:{drawCalls:after.drawCalls-before.drawCalls,triangles:after.triangles-before.triangles},visualQualityVerified:false});
   }
-  v.start(dt=>{if(env){env.update(dt);container.dataset.environmentHour=String(env.getState().displayHour)}player?.update(dt);if(activeRegion){
+  v.start(dt=>{if(waterMaterial.userData.updateWaterTime){waterElapsed+=dt;waterMaterial.userData.updateWaterTime(waterElapsed)}if(env){env.update(dt);container.dataset.environmentHour=String(env.getState().displayHour)}player?.update(dt);if(activeRegion){
    updateRailLods(activeRegion,camera.position);
    const listener={x:Number(container.dataset.actorX??camera.position.x),z:Number(container.dataset.actorZ??camera.position.z),unlocked:container.dataset.audioUnlocked==='true'};
    for(const prop of activeRegion.propResources)prop.update(dt,listener);
