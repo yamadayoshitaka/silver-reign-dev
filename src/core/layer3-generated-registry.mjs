@@ -7,7 +7,6 @@ export function mergeLayer3CandidateMasters(registry,generated){
  const patternMasters=new Set((registry.biomePatterns??[]).flatMap(p=>(p.objects??[]).map(o=>o.masterId)));
  // Each approved preview pattern selects a legacy master; all ten generated
  // LOD0 variants must share that parent so deterministic placement can use them.
- const reverse=new Map(Object.entries(aliases));
  const seenVariants=new Set();
  const triangleBudgets=new Map();
  for(let a of generated.modelAssets){
@@ -15,7 +14,7 @@ export function mergeLayer3CandidateMasters(registry,generated){
   if(ids.has(a.id))throw Error('Duplicate candidate master: '+a.id);
   const match=/^ERD_([A-Z]+)_V(0[1-9]|10)_LOD([01])_CANDIDATE$/.exec(a.id);
   if(!match||Number(match[2])!==a.variant||Number(match[3])!==a.lod)throw Error('Candidate ID metadata mismatch: '+a.id);
-  const legacy=reverse.get(match[1]);
+  const legacy=aliases[match[1]];
   if(a.lod===0&&legacy&&(patternMasters.has(legacy)||match[1]==='BROADLEAF'||match[1]==='CONIFER')){
    a={...a,variantOf:legacy};
   }

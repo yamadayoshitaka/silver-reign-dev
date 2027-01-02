@@ -4225,8 +4225,8 @@
       "path": "src/core/layer3-generated-registry.mjs",
       "kind": "javascript",
       "exists": true,
-      "blobSha": "442540f9c101bbb0b946589627d280ebbf5933ee",
-      "contentLength": 3618
+      "blobSha": "ffc1b2a82e93ac3bfc6508edcd9061e325712981",
+      "contentLength": 3565
     },
     {
       "path": ".github/workflows/layer3-asset-persist.yml",
@@ -27377,14 +27377,14 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/layer3-generated-registry.mjs",
       "exists": true,
-      "blobSha": "442540f9c101bbb0b946589627d280ebbf5933ee",
+      "blobSha": "ffc1b2a82e93ac3bfc6508edcd9061e325712981",
       "version": 1,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3618
+        "contentLength": 3565
       },
       "changeHistory": [
         {
