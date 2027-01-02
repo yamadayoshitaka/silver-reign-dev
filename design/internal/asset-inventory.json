@@ -4094,6 +4094,87 @@
       "blobSha": "26fb329a5b7f59a30c00b7d59bfcc38cd71beab8",
       "contentLength": 6084,
       "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/derived/ERD_COAST_PALM_LOW_V1.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "f640bcfcc15faedf9617ea413e71b396ed0d72e9",
+      "contentLength": 2496,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "assets/migration/dev2-erindor/derived/ERD_DESERT_CACTUS_LOW_V1.glb",
+      "kind": "glb",
+      "exists": true,
+      "references": [],
+      "blobSha": "43b0a4a969c73d0e5dfdc7f4a09156a4ace75d34",
+      "contentLength": 3136,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "design/biome-nature-ocean-candidates.json",
+      "kind": "json",
+      "exists": true,
+      "references": [],
+      "blobSha": "d4bf65ee76859ff7b48c7f168cab477525652406",
+      "contentLength": 2632,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "design/water-optics-quality.json",
+      "kind": "json",
+      "exists": true,
+      "references": [],
+      "blobSha": "3394234d46c5d3f4b9d5c0001dd6b096647246c8",
+      "contentLength": 1073,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "src/core/registered-biome-patterns.mjs",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "85a6b678c270f351097f421a9975d32d7e08cc32",
+      "contentLength": 2432,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "src/core/registered-ocean2d.mjs",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "f20983b6a0f6f41f1f7007c0d434a1874d273773",
+      "contentLength": 2716,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "src/viewer/registered-water-material.mjs",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "dcf0e18b79b7d6a82600ccc4d16559cef12560d0",
+      "contentLength": 3480,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "tests/registered-biome-patterns.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [],
+      "blobSha": "dabcb9c85256ae6696fe3453212b8abf5bf77620",
+      "contentLength": 1150,
+      "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "tests/registered-ocean2d.test.mjs",
+      "kind": "test",
+      "exists": true,
+      "references": [],
+      "blobSha": "583321cb7f7c80386558572bd2edf3d01f0599bd",
+      "contentLength": 1444,
+      "verifiedBy": "exact local Git blob hash"
     }
   ],
   "notVerified": [
@@ -25105,6 +25186,231 @@
       "blobSha": "26fb329a5b7f59a30c00b7d59bfcc38cd71beab8",
       "contentMetadata": {
         "contentLength": 6084
+      }
+    },
+    {
+      "assetId": "FILE-393",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/derived/ERD_COAST_PALM_LOW_V1.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "f640bcfcc15faedf9617ea413e71b396ed0d72e9",
+          "note": "DD-01 registered existing asset"
+        }
+      ],
+      "blobSha": "f640bcfcc15faedf9617ea413e71b396ed0d72e9",
+      "contentMetadata": {
+        "contentLength": 2496
+      }
+    },
+    {
+      "assetId": "FILE-394",
+      "kind": "glb",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "assets/migration/dev2-erindor/derived/ERD_DESERT_CACTUS_LOW_V1.glb",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "43b0a4a969c73d0e5dfdc7f4a09156a4ace75d34",
+          "note": "DD-01 registered existing asset"
+        }
+      ],
+      "blobSha": "43b0a4a969c73d0e5dfdc7f4a09156a4ace75d34",
+      "contentMetadata": {
+        "contentLength": 3136
+      }
+    },
+    {
+      "assetId": "FILE-395",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/biome-nature-ocean-candidates.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "d4bf65ee76859ff7b48c7f168cab477525652406",
+          "note": "DD-01 registered existing asset"
+        }
+      ],
+      "blobSha": "d4bf65ee76859ff7b48c7f168cab477525652406",
+      "contentMetadata": {
+        "contentLength": 2632
+      }
+    },
+    {
+      "assetId": "FILE-396",
+      "kind": "json",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "design/water-optics-quality.json",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "3394234d46c5d3f4b9d5c0001dd6b096647246c8",
+          "note": "DD-01 registered existing asset"
+        }
+      ],
+      "blobSha": "3394234d46c5d3f4b9d5c0001dd6b096647246c8",
+      "contentMetadata": {
+        "contentLength": 1073
+      }
+    },
+    {
+      "assetId": "FILE-397",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/core/registered-biome-patterns.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "85a6b678c270f351097f421a9975d32d7e08cc32",
+          "note": "DD-01 registered existing asset"
+        }
+      ],
+      "blobSha": "85a6b678c270f351097f421a9975d32d7e08cc32",
+      "contentMetadata": {
+        "contentLength": 2432
+      }
+    },
+    {
+      "assetId": "FILE-398",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/core/registered-ocean2d.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "f20983b6a0f6f41f1f7007c0d434a1874d273773",
+          "note": "DD-01 registered existing asset"
+        }
+      ],
+      "blobSha": "f20983b6a0f6f41f1f7007c0d434a1874d273773",
+      "contentMetadata": {
+        "contentLength": 2716
+      }
+    },
+    {
+      "assetId": "FILE-399",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "src/viewer/registered-water-material.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "dcf0e18b79b7d6a82600ccc4d16559cef12560d0",
+          "note": "DD-01 registered existing asset"
+        }
+      ],
+      "blobSha": "dcf0e18b79b7d6a82600ccc4d16559cef12560d0",
+      "contentMetadata": {
+        "contentLength": 3480
+      }
+    },
+    {
+      "assetId": "FILE-400",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/registered-biome-patterns.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "dabcb9c85256ae6696fe3453212b8abf5bf77620",
+          "note": "DD-01 registered existing asset"
+        }
+      ],
+      "blobSha": "dabcb9c85256ae6696fe3453212b8abf5bf77620",
+      "contentMetadata": {
+        "contentLength": 1150
+      }
+    },
+    {
+      "assetId": "FILE-401",
+      "kind": "test",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "tests/registered-ocean2d.test.mjs",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "583321cb7f7c80386558572bd2edf3d01f0599bd",
+          "note": "DD-01 registered existing asset"
+        }
+      ],
+      "blobSha": "583321cb7f7c80386558572bd2edf3d01f0599bd",
+      "contentMetadata": {
+        "contentLength": 1444
       }
     }
   ]
