@@ -25,7 +25,7 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
   const b=bases.get(p.masterId);need(p.masterKind==='base'&&b,'ベース未登録 '+p.masterId);asset(b.assetId);const def=parse(b);
   need(def.kind==='heightfield'&&def.coordinateSystem===geometry.coordinateSystem,'ベース形状未対応');
   const k=key(p),[sx,sz]=k.split(',').map(Number);
-  need(sx>=0&&sx<geometry.columns&&sz>=0&&sz<geometry.rows&&!cells.has(k)&&p.position[0]===sx*size&&p.position[2]===sz*size&&p.position[1]===0,'共有地形の座標・重複不正 '+k);
+  need(sx>=0&&sx<geometry.columns&&sz>=0&&sz<geometry.rows&&!cells.has(k)&&p.position[0]===geometry.originX+sx*size&&p.position[2]===geometry.originZ+sz*size&&p.position[1]===0,'共有地形の座標・重複不正 '+k);
   cells.set(k,{key:k,sx,sz,baseId:b.baseId,instanceId:p.instanceId,debugMaterial:def.debugMaterial});
  }
  for(const p of layers){
@@ -46,7 +46,7 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
    const railLods=levels.map((level,i)=>{const a=asset(rail.lodAssetIds[i]),source=railDefinition.lodModels?.[level];need(typeof source==='string'&&a.path.endsWith('/'+source.replace(/^dev2-modules\/objects\//,''))&&a.path.endsWith('.glb'),'街道LOD実体不正: '+rail.objectId+'/'+level);return {level,assetId:a.assetId,path:a.path}});
    const origin=d.centerline[0],dx=p.position[0]-origin.x,dz=p.position[2]-origin.z;
    const line=d.centerline.map(v=>({x:v.x+dx,z:v.z+dz}));
-   need(line.every(v=>cells.has(Math.min(geometry.columns-1,Math.floor(v.x/size))+','+Math.min(geometry.rows-1,Math.floor(v.z/size)))),'街道の接続ベースなし');
+   need(line.every(v=>cells.has(Math.min(geometry.columns-1,Math.floor((v.x-geometry.originX)/size))+','+Math.min(geometry.rows-1,Math.floor((v.z-geometry.originZ)/size)))),'街道の接続ベースなし');
    roads.push({id:p.instanceId,centerline:line,width:d.widthM,pitch:d.guardrailPitchM,material:material(o.materialMasterId),railPath:railLods[2].path,railLods,railMasterId:rail.objectId,railDefinition,railPitch:railDefinition.designPitchM});continue;
   }
   const k=key(p);need(cells.has(k),'配置先ベースなし '+p.instanceId);
