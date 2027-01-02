@@ -100,7 +100,16 @@ export function generateDetailInstances(plan){
  // A conservative per-cell road index avoids scanning every road for every foliage instance.
  // The half-diagonal bound guarantees no candidate inside the cell loses a road exclusion.
  const roadSegmentsByCell=new Map(),halfDiagonal=size*Math.SQRT2/2;
- for(const v of vegetation){
+ // Allocate the finite GPU instance budget to the nearest saved cells first.
+ // This prevents distant forest entries from exhausting the cap before nearby grass.
+ const orderedVegetation=[...vegetation].sort((a,b)=>{
+  const distanceToCell=v=>{
+   const minX=originX+v.cell.sx*size,maxX=minX+size,minZ=originZ+v.cell.sz*size,maxZ=minZ+size;
+   return Math.hypot(Math.max(minX-focus.x,0,focus.x-maxX),Math.max(minZ-focus.z,0,focus.z-maxZ));
+  };
+  return distanceToCell(a)-distanceToCell(b)||String(a.id).localeCompare(String(b.id))||a.componentIndex-b.componentIndex;
+ });
+ for(const v of orderedVegetation){
   // Use saved L2 surface masters as the biome source of truth; never infer a region from coordinates.
   if(surfacePolicy){
    const surface=plan.surfaces.get(v.cell.sx+','+v.cell.sz);
