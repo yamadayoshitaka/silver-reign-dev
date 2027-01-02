@@ -17,6 +17,15 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
  const existingIds=registry.existingRegisteredMasterIds??[];
  assert(Array.isArray(existingIds)&&existingIds.every(id=>typeof id==='string'&&id.length>0),'invalid registered master IDs');
  const knownLegacy=new Set(existingIds);
+ // Index validated LOD0 variants once; avoid scanning 160 GLB masters per instance.
+ const variantsByMaster=new Map();
+ for(const asset of registry.modelAssets){
+  if(asset.variantOf&&asset.lod===0&&asset.qualityStatus==='test-only'&&asset.formalPlacementAllowed===false){
+   if(!variantsByMaster.has(asset.variantOf))variantsByMaster.set(asset.variantOf,[]);
+   variantsByMaster.get(asset.variantOf).push(asset.id);
+  }
+ }
+ for(const ids of variantsByMaster.values())ids.sort();
  const out=[];
  const seenCells=new Set();
  const savedCellsByPosition=new Map();
@@ -65,7 +74,7 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
    }
    // Select only variants explicitly present in the registered asset master.
    // Cycle deterministically and avoid adjacent repeated variants where possible.
-   const variantIds=(registry.modelAssets??[]).filter(a=>a.variantOf===selected.masterId&&a.lod===0&&a.qualityStatus==='test-only'&&a.formalPlacementAllowed===false).map(a=>a.id).sort();
+   const variantIds=variantsByMaster.get(selected.masterId)??[];
    let resolvedMasterId=selected.masterId;
    if(variantIds.length){const offset=((hash(pattern.id+':'+selected.masterId)%variantIds.length)+cell.x+3*cell.z+variantIds.length*100000)%variantIds.length;resolvedMasterId=variantIds[(offset+i)%variantIds.length]}
    out.push({candidateId:pattern.id+':'+cell.x+':'+cell.z+':'+i,patternId:pattern.id,masterId:resolvedMasterId,variantOf:resolvedMasterId===selected.masterId?null:selected.masterId,x,z,scale:finalScale,yawRadians,sourceRevision:savedMap.revision,sourceSurfaceMasterId:cell.surfaceMasterId,slopeReviewRequired:cell.slopeDegrees===undefined,status:'preview-only',formalPlacementAllowed:false});
