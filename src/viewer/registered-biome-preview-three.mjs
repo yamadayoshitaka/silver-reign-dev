@@ -84,6 +84,7 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
  // LOD1 geometry is loaded only for a registered pair with the exact same 2D-derived instances.
  // A missing or unverified LOD1 must never replace a valid near mesh.
  const lodSwitches=new Map();
+ const farMeshesByCluster=new Map();
  try{
   for(const batch of [...spatialBatches]){
    const farAsset=lodPairs.get(batch.nearId);
@@ -98,18 +99,20 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
     if(count!==farAsset.triangleCount)throw Error('LOD1 triangle mismatch: '+farAsset.id);
     entry={nearId:batch.nearId,meshes};lodSwitches.set(batch.nearId,entry);
    }
-   // GLBs generated for this layer use one material per mesh; preserve each source material.
+   // Generated LODs intentionally have different submesh counts (e.g. five crown meshes
+   // near versus two far). Create the complete far model once per spatial cluster,
+   // not one far submesh for every near submesh.
    const near=batch.mesh;
-   // One far replacement per near draw batch; avoid duplicating the whole LOD1 model for every near submesh.
-   const farGeometry=entry.meshes[batch.submeshIndex??0]?.geometry;
-   const farMaterial=entry.meshes[batch.submeshIndex??0]?.material;
-   if(!farGeometry)throw Error('Missing matching LOD1 submesh: '+farAsset.id+' index '+batch.submeshIndex);
-   for(const {geometry,material} of [{geometry:farGeometry,material:farMaterial}]){
+   const clusterKey=batch.nearId+':'+batch.center.x+':'+batch.center.z;
+   if(batch.submeshIndex!==0){batch.farMeshes=farMeshesByCluster.get(clusterKey)??[];continue;}
+   for(const {geometry,material} of entry.meshes){
     const far=new THREE.InstancedMesh(geometry,material,near.count);
     far.instanceMatrix.copy(near.instanceMatrix);far.instanceMatrix.needsUpdate=true;
     far.visible=false;far.frustumCulled=true;far.userData={...near.userData,registeredPreviewMasterId:farAsset.id};
     group.add(far);resources.push({mesh:far});batch.farMeshes??=[];batch.farMeshes.push(far);
    }
+   farMeshesByCluster.set(clusterKey,batch.farMeshes??[]);
+
   }
  }catch(error){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();for(const m of sourceMaterials)m.dispose();throw error}
  return {audit,candidateCount:candidates.length,slopeReviewCandidateCount,renderedCandidateCount:registeredCandidateCount,omittedRegisteredIds:[...omittedRegisteredIds],update(camera){if(!camera?.position)throw Error('Preview camera required');let visible=0;for(const batch of spatialBatches){const distance=batch.center.distanceTo(camera.position);const within=distance-batch.radius<=lodFar;const useFar=within&&!!batch.farMeshes&&distance-batch.radius>lodNear;batch.mesh.visible=within&&!useFar;for(const mesh of batch.farMeshes??[])mesh.visible=useFar;if(within)visible++}return {visibleBatches:visible,totalBatches:spatialBatches.length,farCulledBatches:spatialBatches.length-visible}},dispose(){for(const r of resources)group.remove(r.mesh);for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();for(const m of sourceMaterials)m.dispose()}};
