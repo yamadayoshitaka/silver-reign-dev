@@ -16,7 +16,7 @@ export async function mountWalk3D({container,THREE,stage,runtime,uiMaster,eventB
  if(runtime?.status!=="test-only"||runtime.testActor?.qualityStatus!=="test-only"||stage?.qualityStatus!=="test-only"||!Number.isSafeInteger(stage.revision)||stage.revision<1)throw Error("Only a saved test stage may enter the isolated preview");
  const {baseMaster,layer1Master,physicsPolicy:p,optimizationPolicy:o,cameraPolicy:c,testActor}=runtime;
  if(baseMaster.layer1MasterId!==layer1Master.id||baseMaster.physicsPolicyId!==p.id||baseMaster.optimizationPolicyId!==o.id||stage.baseMasterId!==baseMaster.id)throw Error("Missing base master reference");
- const layer=buildTerrainLayer1({baseMaster,heightfield:stage.heightfield,revision:stage.revision,policy:{physicsPolicyId:p.id}});
+ const layer=buildTerrainLayer1({baseMaster,heightfield:stage.heightfield,revision:stage.revision,policy:{physicsPolicyId:p.id,refineTerrain:true}});
  let state=spawnTerrainActor(layer.collider,stage.spawn,p),input={x:0,y:0},disposed=false,frame=null,previous=null;
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(c.fov,1,c.near,c.far);
  const renderer=new THREE.WebGLRenderer({antialias:true});
