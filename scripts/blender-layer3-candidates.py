@@ -1,5 +1,5 @@
 # Blender-only low-poly candidate exporter. No formal placement or deployment.
-import bpy, math, json, os
+import bpy, math, json, os, struct, hashlib
 from pathlib import Path
 out=Path("assets/generated/layer3-candidates");out.mkdir(parents=True,exist_ok=True)
 def mat(name,rgb):
@@ -55,7 +55,19 @@ def build(kind,lod):
    a=i*math.tau/(5 if lod==0 else 3);blade("petal",(math.cos(a)*.15,math.sin(a)*.15,.72),(.3,.2,1),a,petal)
  path=out/("ERD_"+kind+"_LOD"+str(lod)+"_CANDIDATE.glb")
  bpy.ops.export_scene.gltf(filepath=str(path),export_format="GLB",export_apply=True)
- return dict(masterId=path.stem,path=str(path),bytes=path.stat().st_size,formalPlacementAllowed=False,qualityStatus="test-only")
+ data=path.read_bytes()
+ assert data[:4]==b'glTF' and len(data)>100
+ json_length=struct.unpack_from('<I',data,12)[0]
+ doc=json.loads(data[20:20+json_length].decode('utf-8'))
+ triangles=0
+ for mesh in doc.get('meshes',[]):
+  for primitive in mesh['primitives']:
+   accessor=doc['accessors'][primitive.get('indices',primitive['attributes']['POSITION'])]
+   triangles+=accessor['count']//3
+ assert triangles <= (400 if lod==0 else 200), (kind,lod,triangles)
+ assert len(data)<=262144, (kind,lod,len(data))
+ assert doc.get('images'), (kind,lod,'missing packed image')
+ return dict(masterId=path.stem,path=str(path),bytes=len(data),triangleCount=triangles,imageCount=len(doc['images']),sha256=hashlib.sha256(data).hexdigest(),formalPlacementAllowed=False,qualityStatus='test-only')
 assets=[build(k,l) for k in ("BROADLEAF","CONIFER","PALM","CACTUS","ROCK","SHRUB","GRASS","FLOWER") for l in (0,1)]
-(out/"candidate-manifest.json").write_text(json.dumps(dict(assets=assets,textureStatus="procedural Blender material; baked PBR maps pending",formalPlacementAllowed=False),indent=2))
+(out/"candidate-manifest.json").write_text(json.dumps(dict(assets=assets,textureStatus="packed 64x64 albedo texture; normal, roughness and AO texture baking pending",formalPlacementAllowed=False),indent=2))
 print("GLB candidates generated:",len(assets))
