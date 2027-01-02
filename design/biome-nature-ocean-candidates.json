@@ -43,13 +43,27 @@
         },
         {
           "masterId": "ERD_FIELD_ROCK_INSTANCED_V1",
-          "weight": 0.3
+          "weight": 0.3,
+          "scaleTiers": [
+            0.2,
+            0.5,
+            1,
+            2.5,
+            5
+          ]
         },
         {
           "masterId": "ERD_GRASS_TUFT_INSTANCED_V1",
-          "weight": 0.54
+          "weight": 0.54,
+          "scaleTiers": [
+            0.35,
+            0.7,
+            1,
+            1.3
+          ]
         }
-      ]
+      ],
+      "densityPerCell": 5
     },
     {
       "id": "BIOME-COAST-NATURE-V1",
@@ -68,11 +82,133 @@
         },
         {
           "masterId": "ERD_LOW_SHRUB_INSTANCED_V1",
-          "weight": 0.25
+          "weight": 0.25,
+          "scaleTiers": [
+            0.45,
+            0.8,
+            1.3,
+            1.9
+          ]
         },
         {
           "masterId": "ERD_GRASS_TUFT_INSTANCED_V1",
-          "weight": 0.55
+          "weight": 0.55,
+          "scaleTiers": [
+            0.35,
+            0.7,
+            1,
+            1.3
+          ]
+        }
+      ],
+      "densityPerCell": 7
+    },
+    {
+      "id": "BIOME-GRASSLAND-NATURE-V1",
+      "surfaceMasterIds": [
+        "grassland",
+        "grass_plain"
+      ],
+      "densityPerCell": 10,
+      "objects": [
+        {
+          "masterId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "weight": 0.65,
+          "scaleTiers": [
+            0.35,
+            0.6,
+            1,
+            1.35
+          ]
+        },
+        {
+          "masterId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "weight": 0.2,
+          "scaleTiers": [
+            0.5,
+            1,
+            1.4
+          ]
+        },
+        {
+          "masterId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "weight": 0.15,
+          "scaleTiers": [
+            0.2,
+            0.5,
+            1.5,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BIOME-FOREST-NATURE-V1",
+      "surfaceMasterIds": [
+        "forest_floor",
+        "forest"
+      ],
+      "densityPerCell": 9,
+      "objects": [
+        {
+          "masterId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "weight": 0.45,
+          "scaleTiers": [
+            0.6,
+            1,
+            1.5,
+            2
+          ]
+        },
+        {
+          "masterId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "weight": 0.3,
+          "scaleTiers": [
+            0.4,
+            0.8,
+            1.2
+          ]
+        },
+        {
+          "masterId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "weight": 0.25,
+          "scaleTiers": [
+            0.25,
+            0.8,
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BIOME-ROCKY-NATURE-V1",
+      "surfaceMasterIds": [
+        "rocky",
+        "mountain_rock"
+      ],
+      "densityPerCell": 6,
+      "objects": [
+        {
+          "masterId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "weight": 0.8,
+          "scaleTiers": [
+            0.15,
+            0.35,
+            0.75,
+            1.5,
+            3,
+            6
+          ]
+        },
+        {
+          "masterId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "weight": 0.2,
+          "scaleTiers": [
+            0.4,
+            0.8,
+            1.2
+          ]
         }
       ]
     }
@@ -127,6 +263,7 @@
       "no floating or buried placements",
       "Pixel 8a visual and performance review",
       "CI success"
-    ]
+    ],
+    "note": "Candidate terrain IDs must be reconciled against saved 2D surface master IDs before formal placement. No tree master registered yet."
   }
 }

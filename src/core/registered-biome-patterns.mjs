@@ -18,12 +18,15 @@ export function deriveRegisteredBiomeCandidates(savedMap,registry,{densityPerCel
   assert(Number.isSafeInteger(cell.x)&&Number.isSafeInteger(cell.z),'invalid cell coordinate');
   assert(pattern.objects.length>0&&pattern.objects.every(o=>(registered.has(o.masterId)||knownLegacy.has(o.masterId))&&Number.isFinite(o.weight)&&o.weight>0),'unregistered object or invalid weight');
   const total=pattern.objects.reduce((s,o)=>s+o.weight,0),rng=rand(hash([savedMap.revision,cell.x,cell.z,pattern.id].join(':')));
-  for(let i=0;i<densityPerCell;i++){
+  const density=pattern.densityPerCell??densityPerCell;
+  assert(Number.isSafeInteger(density)&&density>=0&&density<=12,'invalid biome density');
+  for(let i=0;i<density;i++){
    let threshold=rng()*total,selected=pattern.objects.at(-1);
    for(const o of pattern.objects){threshold-=o.weight;if(threshold<=0){selected=o;break}}
    const tiers=selected.scaleTiers??[1];assert(Array.isArray(tiers)&&tiers.length>0&&tiers.length<=8&&tiers.every(v=>Number.isFinite(v)&&v>0&&v<=40),'invalid scale tiers');
    const scale=tiers[Math.floor(rng()*tiers.length)];
-   out.push({candidateId:pattern.id+':'+cell.x+':'+cell.z+':'+i,patternId:pattern.id,masterId:selected.masterId,x:cell.x+rng(),z:cell.z+rng(),scale,sourceRevision:savedMap.revision,status:'preview-only',formalPlacementAllowed:false});
+   const yawRadians=rng()*Math.PI*2;
+   out.push({candidateId:pattern.id+':'+cell.x+':'+cell.z+':'+i,patternId:pattern.id,masterId:selected.masterId,x:cell.x+rng(),z:cell.z+rng(),scale,yawRadians,sourceRevision:savedMap.revision,status:'preview-only',formalPlacementAllowed:false});
   }
  }
  return out;

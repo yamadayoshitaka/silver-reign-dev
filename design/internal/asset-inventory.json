@@ -4118,8 +4118,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "fb55c7b7289da0802c98256a14102c6149c41b37",
-      "contentLength": 3673,
+      "blobSha": "357b0c9da0c5647592f47b7c65dddba7c8d7d130",
+      "contentLength": 6467,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4136,8 +4136,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "61d2070ad9ff71764d696522fce7415b8c232a9e",
-      "contentLength": 2511,
+      "blobSha": "465f6ae7c57fedee934ebf37da76cc2abf7c441b",
+      "contentLength": 2698,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4163,8 +4163,8 @@
       "kind": "test",
       "exists": true,
       "references": [],
-      "blobSha": "dabcb9c85256ae6696fe3453212b8abf5bf77620",
-      "contentLength": 1150,
+      "blobSha": "bcb1f9c8e5b44ebb5fb68261e2b813fcc6431328",
+      "contentLength": 1548,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4181,8 +4181,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "88085826dc33004927dd58bc1b78c87b34022034",
-      "contentLength": 3015,
+      "blobSha": "ad42f9e952d441aae228473d80e8f0d31e7c158f",
+      "contentLength": 3029,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -25269,7 +25269,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/biome-nature-ocean-candidates.json",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25295,11 +25295,18 @@
           "previousBlobSha": "980822bb41d5fe0b7bdae062c6bd43ab2e1a362a",
           "blobSha": "fb55c7b7289da0802c98256a14102c6149c41b37",
           "note": "Freeze L3 deployment and move legacy master IDs into registry"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "fb55c7b7289da0802c98256a14102c6149c41b37",
+          "blobSha": "357b0c9da0c5647592f47b7c65dddba7c8d7d130",
+          "note": "L3 biome variation and registered density"
         }
       ],
-      "blobSha": "fb55c7b7289da0802c98256a14102c6149c41b37",
+      "blobSha": "357b0c9da0c5647592f47b7c65dddba7c8d7d130",
       "contentMetadata": {
-        "contentLength": 3673
+        "contentLength": 6467
       }
     },
     {
@@ -25333,7 +25340,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-biome-patterns.mjs",
       "exists": true,
-      "version": 3,
+      "version": 4,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25359,11 +25366,18 @@
           "previousBlobSha": "daaf6755e02f0f50de9d639f3cd8ab0222fec836",
           "blobSha": "61d2070ad9ff71764d696522fce7415b8c232a9e",
           "note": "Support registries with no pre-existing master IDs"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "61d2070ad9ff71764d696522fce7415b8c232a9e",
+          "blobSha": "465f6ae7c57fedee934ebf37da76cc2abf7c441b",
+          "note": "L3 biome variation and registered density"
         }
       ],
-      "blobSha": "61d2070ad9ff71764d696522fce7415b8c232a9e",
+      "blobSha": "465f6ae7c57fedee934ebf37da76cc2abf7c441b",
       "contentMetadata": {
-        "contentLength": 2511
+        "contentLength": 2698
       }
     },
     {
@@ -25422,7 +25436,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "tests/registered-biome-patterns.test.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25434,11 +25448,18 @@
           "previousBlobSha": null,
           "blobSha": "dabcb9c85256ae6696fe3453212b8abf5bf77620",
           "note": "DD-01 registered existing asset"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "dabcb9c85256ae6696fe3453212b8abf5bf77620",
+          "blobSha": "bcb1f9c8e5b44ebb5fb68261e2b813fcc6431328",
+          "note": "L3 biome variation and registered density"
         }
       ],
-      "blobSha": "dabcb9c85256ae6696fe3453212b8abf5bf77620",
+      "blobSha": "bcb1f9c8e5b44ebb5fb68261e2b813fcc6431328",
       "contentMetadata": {
-        "contentLength": 1150
+        "contentLength": 1548
       }
     },
     {
@@ -25472,7 +25493,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-biome-preview-three.mjs",
       "exists": true,
-      "version": 1,
+      "version": 2,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25484,11 +25505,18 @@
           "previousBlobSha": null,
           "blobSha": "88085826dc33004927dd58bc1b78c87b34022034",
           "note": "Registered preview adapter"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "88085826dc33004927dd58bc1b78c87b34022034",
+          "blobSha": "ad42f9e952d441aae228473d80e8f0d31e7c158f",
+          "note": "L3 biome variation and registered density"
         }
       ],
-      "blobSha": "88085826dc33004927dd58bc1b78c87b34022034",
+      "blobSha": "ad42f9e952d441aae228473d80e8f0d31e7c158f",
       "contentMetadata": {
-        "contentLength": 3015
+        "contentLength": 3029
       }
     },
     {

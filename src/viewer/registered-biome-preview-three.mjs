@@ -25,7 +25,7 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
    if(triangles!==asset.triangleCount){for(const m of meshes)m.geometry.dispose();throw Error('Preview GLB triangle count mismatch: '+id)}
    for(const {geometry,material} of meshes){
     const mesh=new THREE.InstancedMesh(geometry,material,rows.length),obj=new THREE.Object3D();
-    rows.forEach((r,i)=>{const y=terrainHeight(r.x,r.z);if(!Number.isFinite(y))throw Error('Invalid preview terrain height');obj.position.set(r.x,y,r.z);obj.scale.setScalar(r.scale);obj.rotation.set(0,0,0);obj.updateMatrix();mesh.setMatrixAt(i,obj.matrix)});
+    rows.forEach((r,i)=>{const y=terrainHeight(r.x,r.z);if(!Number.isFinite(y))throw Error('Invalid preview terrain height');obj.position.set(r.x,y,r.z);obj.scale.setScalar(r.scale);obj.rotation.set(0,r.yawRadians??0,0);obj.updateMatrix();mesh.setMatrixAt(i,obj.matrix)});
     mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.userData={registeredPreviewMasterId:id,sourceRevision:savedMap.revision,formalPlacementAllowed:false};
     group.add(mesh);resources.push({mesh,geometry});audit.push({masterId:id,instances:rows.length,trianglesPerInstance:triangles});
    }
