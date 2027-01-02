@@ -315,12 +315,12 @@
     },
     {
       "path": "src/viewer/render-scene-three.mjs",
-      "blobSha": "a455dfe13e729e9b10db5c1058e860b4650981c5",
+      "blobSha": "5a74d8b00da55f96f9e5486402a37af8d66d5c82",
       "exists": true,
       "kind": "code",
       "references": [],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 3620
+      "contentLength": 4123
     },
     {
       "path": "tests/render-scene-three.test.mjs",
@@ -5482,8 +5482,8 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/render-scene-three.mjs",
       "exists": true,
-      "blobSha": "a455dfe13e729e9b10db5c1058e860b4650981c5",
-      "version": 5,
+      "blobSha": "5a74d8b00da55f96f9e5486402a37af8d66d5c82",
+      "version": 6,
       "dependencies": [],
       "dependents": [
         {
@@ -5507,7 +5507,7 @@
       ],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 3620
+        "contentLength": 4123
       },
       "changeHistory": [
         {
@@ -5537,6 +5537,13 @@
           "previousBlobSha": "e92871fcd9b83e08a29988370375b59c08a1c1c0",
           "blobSha": "a455dfe13e729e9b10db5c1058e860b4650981c5",
           "note": "Wire browser registered GLB cache and skeleton adapter; support independent plain fixture scene cloning"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "a455dfe13e729e9b10db5c1058e860b4650981c5",
+          "blobSha": "5a74d8b00da55f96f9e5486402a37af8d66d5c82",
+          "note": "Preserve methods and prototypes for plain GLTF fixture clones while keeping instance independence"
         }
       ],
       "ciEvidence": {

@@ -1,5 +1,17 @@
 // DD-08/09: Three.js adapter; import a Three namespace and GLTFLoader constructor from the host.
 // No object-specific branching; caller must supply the saved-stage-derived render plan.
+function cloneFixtureNode(node,seen=new WeakMap()){
+ if(node===null||typeof node!=="object")return node;
+ if(seen.has(node))return seen.get(node);
+ const copy=Array.isArray(node)?[]:Object.create(Object.getPrototypeOf(node));
+ seen.set(node,copy);
+ for(const key of Reflect.ownKeys(node)){
+  const descriptor=Object.getOwnPropertyDescriptor(node,key);
+  if("value" in descriptor)descriptor.value=cloneFixtureNode(descriptor.value,seen);
+  Object.defineProperty(copy,key,descriptor);
+ }
+ return copy;
+}
 export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBaseUrl="",deferActivation=false,assetCache,cloneSkinnedScene}){
  if(!THREE||!GLTFLoader||!scene||!plan||plan.sourceRevision<1)throw Error("valid saved scene and Three.js adapter required");
  const loader=new GLTFLoader();
@@ -28,7 +40,7 @@ export async function renderRegisteredScene({THREE,GLTFLoader,scene,plan,assetBa
     try{gltf=await pending;}catch(error){if(loadedGeometry.get(path)===pending)loadedGeometry.delete(path);throw error;}
     const hasSkinnedMesh=(()=>{let found=false;gltf.scene.traverse?.(node=>{if(node.isSkinnedMesh)found=true});return found})();
     if(hasSkinnedMesh&&typeof cloneSkinnedScene!=="function")throw Error("Skinned registered GLB requires skeleton-safe clone adapter: "+path);
-    const model=hasSkinnedMesh?cloneSkinnedScene(gltf.scene):typeof gltf.scene.clone==="function"?gltf.scene.clone(true):structuredClone(gltf.scene);
+    const model=hasSkinnedMesh?cloneSkinnedScene(gltf.scene):typeof gltf.scene.clone==="function"?gltf.scene.clone(true):cloneFixtureNode(gltf.scene);
     if(!model||model===gltf.scene)throw Error("Registered GLB clone must be independent: "+path);
     if(object.materials?.length){
      const pbr=object.materials[0].pbr??{};
