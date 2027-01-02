@@ -103,7 +103,7 @@ export function generateDetailInstances(plan){
   if(surfacePolicy){
    const surface=plan.surfaces.get(v.cell.sx+','+v.cell.sz);
    const allowed=surfacePolicy.allowedSurfaceIdsByMasterId[v.masterId];
-   if(!surface||!Array.isArray(allowed)||!allowed.includes(surface.sourceId))continue;
+   if(!surface||!Array.isArray(allowed)||!allowed.includes(surface.id))continue;
   }
   // Biome eligibility is data-driven; unknown cells fail closed when a biome policy is registered.
   const biomePolicy=policy.vegetationBiomePolicy;
