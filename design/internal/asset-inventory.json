@@ -4225,8 +4225,8 @@
       "path": "src/core/layer3-generated-registry.mjs",
       "kind": "javascript",
       "exists": true,
-      "blobSha": "f9b0b1d7a15f2c81ca0e9b35f37bcdffaf9f6e87",
-      "contentLength": 2410
+      "blobSha": "4a596a32e3c85bdb8ed5816a2dcbcbf47f307c6f",
+      "contentLength": 3157
     }
   ],
   "notVerified": [
@@ -25910,14 +25910,14 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/layer3-generated-registry.mjs",
       "exists": true,
-      "blobSha": "f9b0b1d7a15f2c81ca0e9b35f37bcdffaf9f6e87",
+      "blobSha": "4a596a32e3c85bdb8ed5816a2dcbcbf47f307c6f",
       "version": 1,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
       "lifecycleStatus": "active",
       "contentMetadata": {
-        "contentLength": 2410
+        "contentLength": 3157
       },
       "changeHistory": [
         {
