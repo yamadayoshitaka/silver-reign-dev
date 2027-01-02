@@ -341,7 +341,9 @@
       "Pixel 8a visual and performance review",
       "CI success"
     ],
-    "note": "Candidate terrain IDs must be reconciled against saved 2D surface master IDs before formal placement. No tree master registered yet."
+    "note": "Candidate terrain IDs must be reconciled against saved 2D surface master IDs before formal placement. No tree master registered yet.",
+    "surfaceMasterReconciliation": "blocked: candidate surface IDs must be validated against persisted stage master IDs before formal placement",
+    "noAmbiguousBiomeSurfaces": true
   },
   "previewRenderPolicy": {
     "maxInstances": 12000,

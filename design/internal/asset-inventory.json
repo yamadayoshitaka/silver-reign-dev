@@ -4118,8 +4118,8 @@
       "kind": "json",
       "exists": true,
       "references": [],
-      "blobSha": "5641114a4609e1dadee7efe3f6029cbc80db9d21",
-      "contentLength": 8745,
+      "blobSha": "56ebd2bec7343ab1fd5610bd23f204b8f1d2adab",
+      "contentLength": 8929,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4136,8 +4136,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "afc6b3130ebf6bae65ca7e7b34bf2c56ab3ec27c",
-      "contentLength": 2811,
+      "blobSha": "d06f5427ebf10b85631b6a3afed1ef0f6c4f43ef",
+      "contentLength": 3145,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -25269,7 +25269,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/biome-nature-ocean-candidates.json",
       "exists": true,
-      "version": 7,
+      "version": 8,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25323,11 +25323,18 @@
           "previousBlobSha": "d898363e515b35009cbc7e5af2814bea3aeb3167",
           "blobSha": "5641114a4609e1dadee7efe3f6029cbc80db9d21",
           "note": "Fix instanced preview shared GPU resource lifetime and failed load cleanup"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "5641114a4609e1dadee7efe3f6029cbc80db9d21",
+          "blobSha": "56ebd2bec7343ab1fd5610bd23f204b8f1d2adab",
+          "note": "Fail closed on ambiguous surface-to-biome mappings and index master lookup"
         }
       ],
-      "blobSha": "5641114a4609e1dadee7efe3f6029cbc80db9d21",
+      "blobSha": "56ebd2bec7343ab1fd5610bd23f204b8f1d2adab",
       "contentMetadata": {
-        "contentLength": 8745
+        "contentLength": 8929
       }
     },
     {
@@ -25361,7 +25368,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-biome-patterns.mjs",
       "exists": true,
-      "version": 5,
+      "version": 6,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25401,11 +25408,18 @@
           "previousBlobSha": "465f6ae7c57fedee934ebf37da76cc2abf7c441b",
           "blobSha": "afc6b3130ebf6bae65ca7e7b34bf2c56ab3ec27c",
           "note": "L3 batched biome and mobile rendering policy"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "afc6b3130ebf6bae65ca7e7b34bf2c56ab3ec27c",
+          "blobSha": "d06f5427ebf10b85631b6a3afed1ef0f6c4f43ef",
+          "note": "Fail closed on ambiguous surface-to-biome mappings and index master lookup"
         }
       ],
-      "blobSha": "afc6b3130ebf6bae65ca7e7b34bf2c56ab3ec27c",
+      "blobSha": "d06f5427ebf10b85631b6a3afed1ef0f6c4f43ef",
       "contentMetadata": {
-        "contentLength": 2811
+        "contentLength": 3145
       }
     },
     {
