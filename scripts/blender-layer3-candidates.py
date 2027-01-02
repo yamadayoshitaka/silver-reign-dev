@@ -4,10 +4,17 @@ from pathlib import Path
 out=Path("assets/generated/layer3-candidates");out.mkdir(parents=True,exist_ok=True)
 def mat(name,rgb):
  m=bpy.data.materials.new(name);m.use_nodes=True
- p=m.node_tree.nodes.get("Principled BSDF");p.inputs["Base Color"].default_value=(*rgb,1);p.inputs["Roughness"].default_value=.88
- noise=m.node_tree.nodes.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=14
- bump=m.node_tree.nodes.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.12;bump.inputs["Distance"].default_value=.025
- m.node_tree.links.new(noise.outputs["Fac"],bump.inputs["Height"]);m.node_tree.links.new(bump.outputs["Normal"],p.inputs["Normal"])
+ p=m.node_tree.nodes.get("Principled BSDF");p.inputs["Roughness"].default_value=.88
+ # Exportable image texture rather than Blender-only procedural nodes.
+ image=bpy.data.images.new(name+"_albedo",width=64,height=64,alpha=True)
+ pixels=[]
+ for y in range(64):
+  for x in range(64):
+   grain=.82+.18*(math.sin(x*.53+y*.27)*math.cos(y*.47-x*.13)+1)/2
+   pixels.extend((min(1,rgb[0]*grain),min(1,rgb[1]*grain),min(1,rgb[2]*grain),1))
+ image.pixels[:]=pixels;image.pack()
+ tex=m.node_tree.nodes.new("ShaderNodeTexImage");tex.image=image
+ m.node_tree.links.new(tex.outputs["Color"],p.inputs["Base Color"])
  return m
 def cone(name,r1,r2,h,xyz,segments,m):
  bpy.ops.mesh.primitive_cone_add(vertices=segments,radius1=r1,radius2=r2,depth=h,location=xyz)
