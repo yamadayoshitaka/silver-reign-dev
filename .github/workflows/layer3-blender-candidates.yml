@@ -33,7 +33,7 @@ jobs:
           import hashlib
           for model in registry['modelAssets']:
               payload=pathlib.Path(model['path']).read_bytes()
-              actual=hashlib.sha1(b'blob '+str(len(payload)).encode()+b'\\0'+payload).hexdigest()
+              actual=hashlib.sha1(b'blob '+str(len(payload)).encode()+bytes([0])+payload).hexdigest()
               assert actual==model['gitBlobSha'], model['id']
           for row in data['assets']:
               p=pathlib.Path(row['path'])
