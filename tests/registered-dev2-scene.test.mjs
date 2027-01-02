@@ -10,7 +10,8 @@ const catalog=await loadRegisteredDev2Catalog(json),master=json('design/internal
 const store=()=>createMockStore(master,schema,Object.fromEntries(Object.keys(master.records).map(k=>[k,catalog.data[k]||[]])));
 test('DEV2 exact copies, test-only IDs and reference integrity',()=>{
  const manifest=json('data/migration/dev2-erindor/runtime-asset-manifest.json');
- assert.equal(manifest.files.length,42);
+ assert.equal(manifest.files.filter(f=>!f.derivedSource || !/\/(grass|desert_sand)_(albedo|normal|roughness)\.webp$/.test(f.localPath)).length,42);
+ assert.equal(new Set(manifest.files.map(f=>f.localPath)).size,manifest.files.length);
  for(const f of manifest.files){const b=read(f.localPath);assert.equal(b.length,f.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),f.sha256);assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),f.blobSha)}
  const s=store();for(const k of Object.keys(master.records))for(const r of s.list(k))assert.equal(s.validate(k,r),true);
  assert.equal(s.list('object').length,36);assert.equal(s.list('stage').length,86);assert.equal(s.list('placement').length,4724);

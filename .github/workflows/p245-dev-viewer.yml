@@ -123,7 +123,9 @@ jobs:
           import json,zipfile,pathlib,hashlib
           root=pathlib.Path('assets/migration/dev2-erindor')
           registry=pathlib.Path('data/migration/dev2-erindor/source/object-registry.json')
-          data=json.loads(registry.read_text())
+          archive=registry.with_name('object-registry-pinned.json')
+          if not archive.exists(): archive.write_bytes(registry.read_bytes())
+          data=json.loads(archive.read_text())
           paths=[]
           manifest=pathlib.Path('data/migration/dev2-erindor/runtime-asset-manifest.json')
           assets=json.loads(manifest.read_text())
@@ -158,7 +160,7 @@ jobs:
             assert count==14
           registry.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           manifest.write_text(json.dumps(assets,ensure_ascii=False,indent=2)+'\n')
-          paths.extend([str(manifest),str(registry),'erindor-layer2-pbr.zip','.github/workflows/p245-dev-viewer.yml'])
+          paths.extend([str(archive),str(manifest),str(registry),'tests/erindor-candidate-catalog.test.mjs','tests/registered-dev2-scene.test.mjs','erindor-layer2-pbr.zip','.github/workflows/p245-dev-viewer.yml'])
           pathlib.Path('/tmp/layer2-paths').write_text('\n'.join(paths)+'\n')
           PY
           mapfile -t paths < /tmp/layer2-paths

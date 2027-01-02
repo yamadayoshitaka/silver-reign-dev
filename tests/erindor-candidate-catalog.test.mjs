@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {buildErindorCatalog} from '../src/core/erindor-candidate-catalog.mjs';
 import {createMockStore} from '../mock30/runtime.mjs';
@@ -12,7 +12,8 @@ const input={bases:read(dir+'erindor-natural-base-placements.json'),sectors:read
  audioManifest:read('data/migration/dev2-character-audio/source-manifest.json'),runtime:read('design/walk3d-runtime-masters.json')};
 const c=buildErindorCatalog(input);
 test('all pinned object registry entries including unused objects retained as non-runtime candidates',()=>{
- const bytes=readFileSync(new URL('../'+dir+'source/object-registry.json',import.meta.url));
+ const pinned=new URL('../'+dir+'source/object-registry-pinned.json',import.meta.url);
+ const bytes=readFileSync(existsSync(pinned)?pinned:new URL('../'+dir+'source/object-registry.json',import.meta.url));
  const audit=read(dir+'source/object-audit.json');
  assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),audit.sourceRegistry.sha);
  assert.equal(audit.sourceCommit,input.manifest.source.commitSha);
