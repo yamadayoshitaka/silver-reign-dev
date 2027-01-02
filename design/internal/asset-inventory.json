@@ -1223,7 +1223,7 @@
       "kind": "code",
       "references": [],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 3041
+      "contentLength": 4810
     },
     {
       "path": "src/core/terrain-locomotion.mjs",
@@ -1273,7 +1273,7 @@
         "src/viewer/registered-walk-character.mjs"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 5648
+      "contentLength": 5667
     },
     {
       "path": "tests/atomic-gameplay-overlay.test.mjs",
@@ -1345,7 +1345,7 @@
         "src/core/terrain-layer1.mjs"
       ],
       "verifiedBy": "local Git blob hash",
-      "contentLength": 1268
+      "contentLength": 1881
     },
     {
       "path": "tests/terrain-locomotion.test.mjs",
@@ -2281,7 +2281,7 @@
         "prototype/data-driven/erindor-p245-dev.html"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 13251
+      "contentLength": 13434
     },
     {
       "path": "design/character-management-registry.json",
@@ -2744,7 +2744,7 @@
         "design/p245-dev-viewer-character.json"
       ],
       "blobSha": "0182b71aec8fc0cdf1ae6f27f4fff970f065ee4a",
-      "contentLength": 2832,
+      "contentLength": 3177,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -2793,7 +2793,7 @@
         "src/viewer/registered-gameplay-runtime.mjs"
       ],
       "blobSha": "f880da0b0c7c9127ee35750bb3c0ab0a144f8103",
-      "contentLength": 30556,
+      "contentLength": 32436,
       "verifiedBy": "exact local Git blob hash"
     },
     {
