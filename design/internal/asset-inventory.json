@@ -3049,8 +3049,8 @@
         "src/core/terrain-layer1.mjs",
         "src/core/registered-dev2-scene-plan.mjs"
       ],
-      "blobSha": "f463dd83acb81c6ba8ba12a33f03abf26c613751",
-      "contentLength": 15065,
+      "blobSha": "9ba3c7ab1673771b1cd289155d58dc47b9b2701a",
+      "contentLength": 16118,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -19223,7 +19223,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/core/registered-base-colliders.mjs",
       "exists": true,
-      "version": 7,
+      "version": 8,
       "dependencies": [
         {
           "targetId": "FILE-117",
@@ -19314,11 +19314,18 @@
           "previousBlobSha": "8927c680a3c9e4054226d7d4e16b1f0f6ff4a318",
           "blobSha": "f463dd83acb81c6ba8ba12a33f03abf26c613751",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "f463dd83acb81c6ba8ba12a33f03abf26c613751",
+          "blobSha": "9ba3c7ab1673771b1cd289155d58dc47b9b2701a",
+          "note": "Implement atomic base-wide collider replacement for saved 2D edits"
         }
       ],
-      "blobSha": "f463dd83acb81c6ba8ba12a33f03abf26c613751",
+      "blobSha": "9ba3c7ab1673771b1cd289155d58dc47b9b2701a",
       "contentMetadata": {
-        "contentLength": 15065
+        "contentLength": 16118
       }
     },
     {

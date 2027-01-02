@@ -112,6 +112,25 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
   }
   return inserted;
  }
+ // Atomically refresh every registered collider on a saved base after a 2D edit.
+ // Stage and validate the entire replacement before mutating the live spatial grid.
+ function replaceBase(baseInstanceId,replacements){
+  require(nonempty(baseInstanceId)&&byBase.has(baseInstanceId)&&Array.isArray(replacements),'invalid base replacement');
+  require(replacements.every(r=>r&&r.baseInstanceId===baseInstanceId&&r.baseId===baseMasters.get(baseInstanceId)),'base replacement owner mismatch');
+  const staged=createRegisteredColliderIndex({revisionId,cells:cells.filter(c=>c.instanceId===baseInstanceId),policy,terrain});
+  for(const row of replacements)staged.register(row);
+  const previous=[...byBase.get(baseInstanceId)].map(id=>rows.get(id));
+  const inserted=[];
+  for(const row of previous)removeComponent(row.id);
+  try{
+   for(const row of staged.list())inserted.push(register(row));
+  }catch(error){
+   for(const id of inserted)removeComponent(id);
+   for(const row of previous)register(row);
+   throw error;
+  }
+  return inserted;
+ }
  function nearby(x,z,radius){
   require([x,z,radius].every(finite)&&radius>=0&&radius<=policy.maxSweepMeters,'invalid nearby query');
   const ids=new Set();
@@ -138,7 +157,7 @@ export function createRegisteredColliderIndex({revisionId,cells,policy,terrain})
   for(let j=0;j<n;j++){const yy=from.footY+(endY-from.footY)*(j+1)/n;if(!canMove(x+sx,z+sz,yy)){if(sx)canMove(x+sx,z,yy);if(sz)canMove(x,z+sz,yy)}}
   return {x,z,contacts:[...hits].map(id=>rows.get(id)),blocked:hits.size>0};
  }
- return {revisionId,terrain,register,removeComponent,removePlacement,clearBase,forPlacement,replacePlacement,sweep,list:()=>[...rows.values()],forBase:id=>[...(byBase.get(id)??[])].map(k=>rows.get(k)),nearby};
+ return {revisionId,terrain,register,removeComponent,removePlacement,clearBase,forPlacement,replacePlacement,replaceBase,sweep,list:()=>[...rows.values()],forBase:id=>[...(byBase.get(id)??[])].map(k=>rows.get(k)),nearby};
 }
 // Three.js Y rotation maps local (x,z) to (cos*x+sin*z, -sin*x+cos*z).
 function componentTransform(r,c,unit){
