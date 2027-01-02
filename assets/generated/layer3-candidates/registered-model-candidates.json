@@ -1,0 +1,2727 @@
+{
+  "status": "test-only",
+  "formalPlacementAllowed": false,
+  "sourceOfTruth": "persisted-2d-stage-map",
+  "modelAssets": [
+    {
+      "id": "ERD_BROADLEAF_V01_LOD0_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V01_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "7d8c643b74538308dfd7dad29b955bcc30ff23f8",
+      "bytes": 29928,
+      "triangleCount": 168,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V01_LOD1_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V01_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "276c00fd879c5f153261e4487800d4b68535752c",
+      "bytes": 21260,
+      "triangleCount": 48,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V02_LOD0_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V02_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "ee2b4c1fcb67e10acbcc24ab7634280a0cda4120",
+      "bytes": 30064,
+      "triangleCount": 168,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V02_LOD1_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V02_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "1ca5fbddd0d1aa02d17cdbf482d41cb90ab8e2c7",
+      "bytes": 21392,
+      "triangleCount": 48,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V03_LOD0_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V03_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "80f2d513d47d4221af62f4b659dd10492b8706b9",
+      "bytes": 29992,
+      "triangleCount": 168,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V03_LOD1_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V03_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "af90d5b30178a1d207e1a136c22a72e51587a606",
+      "bytes": 21328,
+      "triangleCount": 48,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V04_LOD0_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V04_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "24f92cc1ce6b9feed7b6ae254c3810df71bd6cc5",
+      "bytes": 30216,
+      "triangleCount": 168,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V04_LOD1_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V04_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "a27ca6dc524709a580e1c1d2c7be3b98a6f3e417",
+      "bytes": 21544,
+      "triangleCount": 48,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V05_LOD0_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V05_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "45017bc52897d73c0643e67657946b0878a999c6",
+      "bytes": 30152,
+      "triangleCount": 168,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V05_LOD1_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V05_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "c3906da11bb2024b763691efba601471c98246fc",
+      "bytes": 21492,
+      "triangleCount": 48,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V06_LOD0_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V06_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "7a986a06ab9f4db454525c711c4d2eba7f544343",
+      "bytes": 30292,
+      "triangleCount": 168,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V06_LOD1_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V06_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "bbe4079471b245a41a09716109e7cb09f08fdeca",
+      "bytes": 21628,
+      "triangleCount": 48,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V07_LOD0_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V07_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "bb40483546c93ce2b0eb5511a79d44eb5e0dc5f6",
+      "bytes": 30352,
+      "triangleCount": 168,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V07_LOD1_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V07_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "453b124d036f1e6b015987adff99bb9830946ef7",
+      "bytes": 21684,
+      "triangleCount": 48,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V08_LOD0_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V08_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "fdf8db3f045bcc73182130da8db124adcd2ec522",
+      "bytes": 30364,
+      "triangleCount": 168,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V08_LOD1_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V08_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "6182aff129fbb800342a13c3ea3f3f095d046213",
+      "bytes": 21696,
+      "triangleCount": 48,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V09_LOD0_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V09_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "e8cd64ec7bbaafaa8a9037db3949d81f3a0331d7",
+      "bytes": 30504,
+      "triangleCount": 168,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V09_LOD1_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V09_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "9efde7a920fba216e51aa2a51cb5b63ca0314cce",
+      "bytes": 21832,
+      "triangleCount": 48,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V10_LOD0_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V10_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "d8e828bed4bed7812a13ee8ea4e12e70e28c5f49",
+      "bytes": 30544,
+      "triangleCount": 168,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_BROADLEAF_V10_LOD1_CANDIDATE",
+      "variantOf": "ERD_BROADLEAF_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_BROADLEAF_V10_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "3506a6a981f2c2980747b44f10764963a8e82b14",
+      "bytes": 21872,
+      "triangleCount": 48,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V01_LOD0_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V01_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "eab1f1ad9e480eba3d2075c5eb0f1b48ce8929dd",
+      "bytes": 23952,
+      "triangleCount": 70,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V01_LOD1_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V01_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "1a64583ea497b746a762c527f5f390ca0dc26d25",
+      "bytes": 20752,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V02_LOD0_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V02_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "a6c6a8a81dbb332e69c21a8064cec9bb00b2df84",
+      "bytes": 24052,
+      "triangleCount": 70,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V02_LOD1_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V02_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "848e0b5c2f3014764ce537b4ecc9b80d11b6f96b",
+      "bytes": 20856,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V03_LOD0_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V03_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "41f5018a64547ee0916a8f344479d6e8efba961c",
+      "bytes": 23984,
+      "triangleCount": 70,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V03_LOD1_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V03_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "9d35f7651113c0ced1895bc8bd9128d74e00826f",
+      "bytes": 20784,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V04_LOD0_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V04_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "33bd554303065f27b6d501671a13116ce64aceda",
+      "bytes": 24200,
+      "triangleCount": 70,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V04_LOD1_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V04_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "4b65e5bd0377227801cbfc553cbf71bd32ecb90e",
+      "bytes": 21004,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V05_LOD0_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V05_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "de0481206bbe16afd6881a0cf35af8bc4a6a64a0",
+      "bytes": 24152,
+      "triangleCount": 70,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V05_LOD1_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V05_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "13febf51241405a107003b7a169b59ab03cce81f",
+      "bytes": 20960,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V06_LOD0_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V06_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "98570e48c7f454e0980e6d23bde783633cdaf527",
+      "bytes": 24280,
+      "triangleCount": 70,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V06_LOD1_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V06_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "95fab3b239a57ebe73eed5b4b52b5db98db64eed",
+      "bytes": 21080,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V07_LOD0_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V07_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "8b4d4a87c6e22a5f2dcdb12180e327ee3e944ea8",
+      "bytes": 24340,
+      "triangleCount": 70,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V07_LOD1_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V07_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "c0c273f597b152fa233af9b5f25a6a58dbec1bac",
+      "bytes": 21148,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V08_LOD0_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V08_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "59bff9e30b1c339cdfbfc200238b9854545ebafc",
+      "bytes": 24356,
+      "triangleCount": 70,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V08_LOD1_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V08_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "a631a817a95d2e40da95325608da2e775127de7d",
+      "bytes": 21152,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V09_LOD0_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V09_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "685d7b954cbd418d8f342cd7b790f4585c102372",
+      "bytes": 24496,
+      "triangleCount": 70,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V09_LOD1_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V09_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "4e05a014afeb537a7716a8284c39a33cf056ca70",
+      "bytes": 21300,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V10_LOD0_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V10_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "2497dbc0059bb9c28bb329458c5d32585ec9a493",
+      "bytes": 24532,
+      "triangleCount": 70,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CONIFER_V10_LOD1_CANDIDATE",
+      "variantOf": "ERD_CONIFER_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CONIFER_V10_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "d9c4d350fb2ab1e6dd4099b9f8857df4851e7779",
+      "bytes": 21332,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V01_LOD0_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V01_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "e8bfead5b7602f8e24aa75c83e2efbce6861c84e",
+      "bytes": 25856,
+      "triangleCount": 44,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V01_LOD1_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V01_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "a4eced5486678b0e0061eba4857450e6e9cf0aa0",
+      "bytes": 21544,
+      "triangleCount": 24,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V02_LOD0_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V02_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "c3bd1dd80e1777516123bbec18a72dfe2448aae3",
+      "bytes": 26108,
+      "triangleCount": 44,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V02_LOD1_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V02_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "daa371df9e8fbb6486fd55f5b4feb29f04d67e68",
+      "bytes": 21780,
+      "triangleCount": 24,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V03_LOD0_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V03_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "dbb7c26941b8ac4fff35fbef4c4312422670dbf0",
+      "bytes": 26024,
+      "triangleCount": 44,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V03_LOD1_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V03_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "c72675c998c49b303a2930d74537742e7d355ac1",
+      "bytes": 21712,
+      "triangleCount": 24,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V04_LOD0_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V04_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "95a90a59b7f098e588e5065e72635769f5d0832e",
+      "bytes": 26232,
+      "triangleCount": 44,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V04_LOD1_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V04_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "d317d4b4a701c40d418a8a736c20b462a5f9e604",
+      "bytes": 21916,
+      "triangleCount": 24,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V05_LOD0_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V05_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "6824676e3734be58ebd7e19abc691ed6d5b394e3",
+      "bytes": 26184,
+      "triangleCount": 44,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V05_LOD1_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V05_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "6d2a46aef3623986bd8371046fabd5798ecc9521",
+      "bytes": 21880,
+      "triangleCount": 24,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V06_LOD0_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V06_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "dbb8cfbe8c17b416f08a82dbd10784e80327fbb5",
+      "bytes": 26304,
+      "triangleCount": 44,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V06_LOD1_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V06_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "bf6297fcf8e4d99f50b2c8aeb6716b2d448f2ea3",
+      "bytes": 21996,
+      "triangleCount": 24,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V07_LOD0_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V07_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "f32bec36f7d864eddeea93d38989a1ca831965f0",
+      "bytes": 26380,
+      "triangleCount": 44,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V07_LOD1_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V07_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "6f239b5913f382a8777b8e25b3eb17bfd7a9cb09",
+      "bytes": 22064,
+      "triangleCount": 24,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V08_LOD0_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V08_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "e507b39c8148e2bba21dbcc1596f41d7e4d0cfa5",
+      "bytes": 26384,
+      "triangleCount": 44,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V08_LOD1_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V08_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "2c164829a06bb58c34a9b41efd3c691d2fb68f0e",
+      "bytes": 22072,
+      "triangleCount": 24,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V09_LOD0_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V09_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "efd0152b836d0456ea46787922ddb01605a504b7",
+      "bytes": 26524,
+      "triangleCount": 44,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V09_LOD1_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V09_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "0e9dcf83505e7a105fb82f39b32574d606d20610",
+      "bytes": 22212,
+      "triangleCount": 24,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V10_LOD0_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V10_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "66ecefa1b2bfafe75fb55ade89f9effecaaf01af",
+      "bytes": 26484,
+      "triangleCount": 44,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_PALM_V10_LOD1_CANDIDATE",
+      "variantOf": "ERD_PALM_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_PALM_V10_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "75f476910b1965df0f9fc12dcfc8752a1963ac8d",
+      "bytes": 22188,
+      "triangleCount": 24,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V01_LOD0_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V01_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "3a62254110ebb43cd25c3ecc4a3d116257436c6b",
+      "bytes": 13296,
+      "triangleCount": 56,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V01_LOD1_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V01_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "a359917dc3470036924d55702dfef7328db1f392",
+      "bytes": 12108,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V02_LOD0_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V02_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "b09b3072486e08cf706787564272e5eb85e0a601",
+      "bytes": 15652,
+      "triangleCount": 84,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V02_LOD1_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V02_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "10650b0db98eb5fa603b13790e62dc56e4712358",
+      "bytes": 12144,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V03_LOD0_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V03_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "a3424eecd412cf9b063716bc8ba90a8cad7c3a49",
+      "bytes": 17940,
+      "triangleCount": 112,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V03_LOD1_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V03_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "fd1abbe6d0da30d254dfb266bc4b11403c389c08",
+      "bytes": 12148,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V04_LOD0_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V04_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "43094e6e1a5f22bd364a256790bb91ccda2b0daa",
+      "bytes": 13324,
+      "triangleCount": 56,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V04_LOD1_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V04_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "de64e6e7bf09364fa87e12efae85b4ba9a759504",
+      "bytes": 12092,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V05_LOD0_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V05_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "181a986320962798a12d3ebed24a7b1769af112c",
+      "bytes": 15596,
+      "triangleCount": 84,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V05_LOD1_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V05_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "18a862d0d1d253bbd41a3bc9621459d6f3ffbde4",
+      "bytes": 12128,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V06_LOD0_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V06_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "d35662e40b9bead4f456708b6331073677e36833",
+      "bytes": 17936,
+      "triangleCount": 112,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V06_LOD1_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V06_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "7bbc8f83692509240a43fcc6c1310261a1f2c9dd",
+      "bytes": 12144,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V07_LOD0_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V07_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "7dae87327c528df8b61402a86840093465985d5f",
+      "bytes": 13356,
+      "triangleCount": 56,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V07_LOD1_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V07_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "ab2f3c21345babc9cee090626f3e289069d0e4df",
+      "bytes": 12128,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V08_LOD0_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V08_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "34cce9f91af09a97237c4c1d37e1df6817abe4b6",
+      "bytes": 15592,
+      "triangleCount": 84,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V08_LOD1_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V08_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "ff573a217721ac009dcf8b1874a8b24e14dff6f7",
+      "bytes": 12112,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V09_LOD0_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V09_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "dfe9d3261095a8690fb935344e34d9982df0d564",
+      "bytes": 17880,
+      "triangleCount": 112,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V09_LOD1_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V09_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "b2ad189c65d308de5f2d8b90f302d6d34be5b6f0",
+      "bytes": 12128,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V10_LOD0_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V10_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "016451bb16757e77ad3b04ef1a7eb4403b9142a1",
+      "bytes": 13356,
+      "triangleCount": 56,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_CACTUS_V10_LOD1_CANDIDATE",
+      "variantOf": "ERD_CACTUS_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_CACTUS_V10_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "40a8ae51ecfa749356d22e80fad6a55822895702",
+      "bytes": 12128,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V01_LOD0_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V01_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "17ebfc245af072da8bcce6d97eaab23bd5368d99",
+      "bytes": 11868,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V01_LOD1_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V01_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "684a5b0c547b57d2b498df22fcc31ec68925708f",
+      "bytes": 11872,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V02_LOD0_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V02_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "db53e93e27d4d53323d02a2cf3e842efcf609885",
+      "bytes": 11888,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V02_LOD1_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V02_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "e9767f70e51a05830c45fcdbc5ec477825becb6b",
+      "bytes": 11888,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V03_LOD0_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V03_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "44a4b30a54b7e429afabf9f3464e4d915a232ae8",
+      "bytes": 11572,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V03_LOD1_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V03_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "b5d6da208a2005992a6712ab1dc7781717755215",
+      "bytes": 11572,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V04_LOD0_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V04_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "4eadff44e48d035a9455d2531cc7edfe0dd27ed7",
+      "bytes": 11804,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V04_LOD1_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V04_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "dd4a9d4800a9512f61fbb5834ec01b87473e7e0c",
+      "bytes": 11804,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V05_LOD0_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V05_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "00378c979f31bda56e2d8e617944626099317bd4",
+      "bytes": 11860,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V05_LOD1_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V05_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "c89ffb644725a8364426fb78a6958fbc8efcb8fe",
+      "bytes": 11860,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V06_LOD0_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V06_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "ea9da0b438c12a94ec5dac6c3f71e6937b0626dc",
+      "bytes": 11936,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V06_LOD1_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V06_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "53d77827aa37903a50d45de8ed71d6cde7c5ac98",
+      "bytes": 11936,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V07_LOD0_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V07_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "b712053d021423e4170fbdc5c3fbb589f3cdaf18",
+      "bytes": 11836,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V07_LOD1_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V07_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "def240ea24a5ac401656d2b67e2540aa0fb22614",
+      "bytes": 11836,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V08_LOD0_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V08_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "cc3eb674034fc4bf03427f311e73f11e0afefd3f",
+      "bytes": 11736,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V08_LOD1_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V08_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "fe84ed4bce709a473e4c4111aa1e95940c2b42a7",
+      "bytes": 11736,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V09_LOD0_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V09_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "55a4bda2efa50a949b3930c97dc972ade844a383",
+      "bytes": 12004,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V09_LOD1_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V09_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "c806df824c24568bbaf12acb876ed3eb2992d6f2",
+      "bytes": 12004,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V10_LOD0_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V10_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "32ec2c7d0992e2752aa7549723ea05b5b549ccc6",
+      "bytes": 11968,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_ROCK_V10_LOD1_CANDIDATE",
+      "variantOf": "ERD_ROCK_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_ROCK_V10_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "d5506a15f8bc696c8d6772415953092d006a11b1",
+      "bytes": 11968,
+      "triangleCount": 20,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V01_LOD0_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V01_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "4e759101a0265cf91169d7a1a8a8afcc384683ab",
+      "bytes": 19852,
+      "triangleCount": 140,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V01_LOD1_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V01_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "d390ab154ef55fb2a771eaa21bc5fd9ebd5986fc",
+      "bytes": 11756,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V02_LOD0_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V02_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "8cc37427444b507501e5b2ae7f88cfc20b5f1575",
+      "bytes": 19832,
+      "triangleCount": 140,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V02_LOD1_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V02_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "999d768f67d551665ed77a9936fc134be2234e88",
+      "bytes": 11776,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V03_LOD0_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V03_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "a759f92797980f701ade3abc7f17c1616c18c85c",
+      "bytes": 19868,
+      "triangleCount": 140,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V03_LOD1_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V03_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "2d1fc91c8b3de8aeabe86890bee64dcb192c33b6",
+      "bytes": 11808,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V04_LOD0_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V04_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "7e1f4580fd5681eb57ce378802bad9bebd3306b9",
+      "bytes": 20052,
+      "triangleCount": 140,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V04_LOD1_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V04_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "73699ab4b687eb1a8aeddfb3ab02eaebf0d27126",
+      "bytes": 11968,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V05_LOD0_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V05_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "88281d2f8aaf4d0060d34dc357eaab09ec24c268",
+      "bytes": 19996,
+      "triangleCount": 140,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V05_LOD1_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V05_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "e8a01145f45a47f655b0633158bde6588c4b0b7e",
+      "bytes": 11932,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V06_LOD0_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V06_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "c92de89f6ed96b27b687563cb7d9f81af0664036",
+      "bytes": 20068,
+      "triangleCount": 140,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V06_LOD1_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V06_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "c9840e98ff28d0192e2d4a676b6cca01bee79350",
+      "bytes": 12004,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V07_LOD0_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V07_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "9f373560d92ce73d3652e5bf233321e4889f9a70",
+      "bytes": 20180,
+      "triangleCount": 140,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V07_LOD1_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V07_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "493b8d4810d677b20320935c95b95b786c1b8b1b",
+      "bytes": 12092,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V08_LOD0_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V08_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "7beb1f3bea1acb806996754e7b414824e58829b5",
+      "bytes": 20092,
+      "triangleCount": 140,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V08_LOD1_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V08_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "a5d2ba5503ef8cc770ac363aa7979a8dfe51a5bc",
+      "bytes": 12016,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V09_LOD0_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V09_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "c284740fcce778ea5a2b8d884ce8c39796faa491",
+      "bytes": 20184,
+      "triangleCount": 140,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V09_LOD1_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V09_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "edbff19185baaf17aaf2d595940c04fddf7aaf11",
+      "bytes": 12120,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V10_LOD0_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V10_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "c8e2b7b22ec6f29e58c70e7ce88e7213d3fc975f",
+      "bytes": 20272,
+      "triangleCount": 140,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_SHRUB_V10_LOD1_CANDIDATE",
+      "variantOf": "ERD_SHRUB_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_SHRUB_V10_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "b6283dd664fa33d3e8a91de0aa2e7f9837fe4e96",
+      "bytes": 12192,
+      "triangleCount": 32,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V01_LOD0_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V01_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "023947efd4d1fd433058b52105e4c720f0d8dc7b",
+      "bytes": 13680,
+      "triangleCount": 12,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V01_LOD1_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V01_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "b619535fb2ddbe9f6e586f6985b59f7592935a72",
+      "bytes": 10976,
+      "triangleCount": 6,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V02_LOD0_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V02_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "25c8f45a7277adcf0b689d06ce3e19196655294c",
+      "bytes": 13756,
+      "triangleCount": 12,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V02_LOD1_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V02_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "336e4d04330cb28f3960f219d27612af351e681c",
+      "bytes": 11020,
+      "triangleCount": 6,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V03_LOD0_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V03_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "acbfbb748fd9beadfa8d6ccc8350397760bc1ab1",
+      "bytes": 13780,
+      "triangleCount": 12,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V03_LOD1_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V03_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "fc90b24bd13532fcba568e3acdef55a60d6099dc",
+      "bytes": 11044,
+      "triangleCount": 6,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V04_LOD0_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V04_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "61d275d0eaf2482fffb98da0c8e61ce0b4109540",
+      "bytes": 13936,
+      "triangleCount": 12,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V04_LOD1_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V04_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "c6bcfee18b5a404a35bc538488535bb862b08c6a",
+      "bytes": 11200,
+      "triangleCount": 6,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V05_LOD0_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V05_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "14ac5b809a174c2ee9931090a986ff8a2488469c",
+      "bytes": 13924,
+      "triangleCount": 12,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V05_LOD1_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V05_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "d6267665bf0dcf1de5083eac93e2a8c155925274",
+      "bytes": 11180,
+      "triangleCount": 6,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V06_LOD0_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V06_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "b0a4c78c5f51eaf285281aed2b309514ccb1aa0d",
+      "bytes": 13980,
+      "triangleCount": 12,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V06_LOD1_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V06_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "eb915de12ec579bac60d291b0660566ece33a992",
+      "bytes": 11248,
+      "triangleCount": 6,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V07_LOD0_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V07_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "c3ebbfb7606a9f27dee912aca651d76f5abc9712",
+      "bytes": 14068,
+      "triangleCount": 12,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V07_LOD1_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V07_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "42a124739600a4048a4b1ed176cf3a75c2acb2b1",
+      "bytes": 11332,
+      "triangleCount": 6,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V08_LOD0_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V08_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "35b1a1f61121e0b0bd94956c5f75481905bfd186",
+      "bytes": 14008,
+      "triangleCount": 12,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V08_LOD1_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V08_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "aa122ddf9c8dc6b4b0797a8fbbd5b0c47132f97c",
+      "bytes": 11268,
+      "triangleCount": 6,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V09_LOD0_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V09_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "c7b6e55d3a3c01ef073c23529508c1ce17029033",
+      "bytes": 14104,
+      "triangleCount": 12,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V09_LOD1_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V09_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "9aea76eb3ebee5c8ea8014e6339415efaddf9ac8",
+      "bytes": 11364,
+      "triangleCount": 6,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V10_LOD0_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V10_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "cfc0d41b00f108f49dfbcb4ebcb0980e46bd791a",
+      "bytes": 14180,
+      "triangleCount": 12,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_GRASS_V10_LOD1_CANDIDATE",
+      "variantOf": "ERD_GRASS_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_GRASS_V10_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "0385698dc2f48d1e1d5560b737a0331e9798b95d",
+      "bytes": 11440,
+      "triangleCount": 6,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V01_LOD0_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V01_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "a42dc197674cb7b6705da71b8db5cdbe373d27e8",
+      "bytes": 23904,
+      "triangleCount": 26,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V01_LOD1_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 1,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V01_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "47996746bff91ba05082bb013c81defac0357ffb",
+      "bytes": 22076,
+      "triangleCount": 22,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V02_LOD0_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V02_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "e9b312818e21d70320510b5862a7b8d89da85990",
+      "bytes": 23944,
+      "triangleCount": 26,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V02_LOD1_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 2,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V02_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "d8d93b15ec1b2423714f3b9c73f29fc19749e108",
+      "bytes": 22112,
+      "triangleCount": 22,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V03_LOD0_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V03_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "76d615f79563bd58530897f33fbb38a7c7ff04a9",
+      "bytes": 23900,
+      "triangleCount": 26,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V03_LOD1_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 3,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V03_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "fc8bc49dd94a758062d3a742bf545bdb56765179",
+      "bytes": 22124,
+      "triangleCount": 22,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V04_LOD0_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V04_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "abb9a6ba5f26d916147c4a26512a035a6aaea215",
+      "bytes": 24124,
+      "triangleCount": 26,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V04_LOD1_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 4,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V04_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "c510e32a334b2b8c059db3455eecebeeb0efc391",
+      "bytes": 22296,
+      "triangleCount": 22,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V05_LOD0_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V05_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "e1faa4f30c07fabb0d53b090cea879f3a64a5b36",
+      "bytes": 24108,
+      "triangleCount": 26,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V05_LOD1_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 5,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V05_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "706ce52df6a920c6d2a32418964663b5a7335014",
+      "bytes": 22280,
+      "triangleCount": 22,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V06_LOD0_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V06_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "7feb6b81a3078414f6b167419080272ae6b6f3a5",
+      "bytes": 24180,
+      "triangleCount": 26,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V06_LOD1_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 6,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V06_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "85e838bcda4d04d0f12bd3be8ebeff48f30a4e8a",
+      "bytes": 22344,
+      "triangleCount": 22,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V07_LOD0_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V07_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "d08c351d2939cdbd8b481600194827c66e1e182b",
+      "bytes": 24260,
+      "triangleCount": 26,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V07_LOD1_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 7,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V07_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "640ada4ba6194b8e6cd922be127e8b81da3b7c44",
+      "bytes": 22428,
+      "triangleCount": 22,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V08_LOD0_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V08_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "8c1109ce3bd6df5da581df17526bff92d8d0eb9a",
+      "bytes": 24152,
+      "triangleCount": 26,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V08_LOD1_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 8,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V08_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "175302949d6f8c550dcb03c40e853d054e062cef",
+      "bytes": 22320,
+      "triangleCount": 22,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V09_LOD0_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V09_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "ab2013b12a2afe9eb2f2705bf27cc6f0eff23335",
+      "bytes": 24292,
+      "triangleCount": 26,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V09_LOD1_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 9,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V09_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "89d329faafaadbe99190e91f5f3661eec6ea9b22",
+      "bytes": 22460,
+      "triangleCount": 22,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V10_LOD0_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 0,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V10_LOD0_CANDIDATE.glb",
+      "gitBlobSha": "72ba9d38921a94765de7343cf77bab201d59dafc",
+      "bytes": 24364,
+      "triangleCount": 26,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    },
+    {
+      "id": "ERD_FLOWER_V10_LOD1_CANDIDATE",
+      "variantOf": "ERD_FLOWER_CANDIDATE_BASE",
+      "variant": 10,
+      "lod": 1,
+      "path": "assets/generated/layer3-candidates/ERD_FLOWER_V10_LOD1_CANDIDATE.glb",
+      "gitBlobSha": "9f897fa64b0eb4bb2e05da9bbdadb06860335cbb",
+      "bytes": 22536,
+      "triangleCount": 22,
+      "qualityStatus": "test-only",
+      "formalPlacementAllowed": false,
+      "materialStrategy": "embedded albedo and metallicRoughness textures",
+      "pbrPreview": {
+        "roughness": 0.88,
+        "metalness": 0
+      }
+    }
+  ]
+}
