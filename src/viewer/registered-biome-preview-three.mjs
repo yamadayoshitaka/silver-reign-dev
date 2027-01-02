@@ -88,6 +88,11 @@ export async function mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedM
    if(!entry){
     const response=await fetch(assetBaseUrl(farAsset.path));if(!response.ok)throw Error('Missing LOD1 GLB: '+farAsset.id);
     const bytes=await response.arrayBuffer();if(bytes.byteLength!==farAsset.bytes)throw Error('LOD1 GLB bytes mismatch: '+farAsset.id);
+    if(!/^[a-f0-9]{40}$/.test(farAsset.gitBlobSha)||!globalThis.crypto?.subtle)throw Error('LOD1 integrity unavailable: '+farAsset.id);
+    const prefix=new TextEncoder().encode('blob '+bytes.byteLength+'\\0'.replace('\\0','\u0000'));
+    const raw=new Uint8Array(prefix.byteLength+bytes.byteLength);raw.set(prefix);raw.set(new Uint8Array(bytes),prefix.byteLength);
+    const digest=new Uint8Array(await crypto.subtle.digest('SHA-1',raw));
+    if(Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('')!==farAsset.gitBlobSha)throw Error('LOD1 SHA mismatch: '+farAsset.id);
     const gltf=await new Promise((resolve,reject)=>new GLTFLoader().parse(bytes,'',resolve,reject));
     gltf.scene.updateMatrixWorld(true);const meshes=[];
     gltf.scene.traverse(node=>{if(node.isMesh){const geometry=node.geometry.clone();geometry.applyMatrix4(node.matrixWorld);ownedGeometries.add(geometry);meshes.push({geometry,material:node.material});for(const m of (Array.isArray(node.material)?node.material:[node.material]))if(m)sourceMaterials.add(m)}});
