@@ -4184,6 +4184,15 @@
       "blobSha": "88085826dc33004927dd58bc1b78c87b34022034",
       "contentLength": 3015,
       "verifiedBy": "exact local Git blob hash"
+    },
+    {
+      "path": "prototype/data-driven/biome-preview.html",
+      "kind": "code",
+      "exists": true,
+      "references": [],
+      "blobSha": "a0c42d401ebb5df3474bbcc0520b349c40a2e7f3",
+      "contentLength": 4808,
+      "verifiedBy": "exact local Git blob hash"
     }
   ],
   "notVerified": [
@@ -25452,6 +25461,31 @@
       "blobSha": "88085826dc33004927dd58bc1b78c87b34022034",
       "contentMetadata": {
         "contentLength": 3015
+      }
+    },
+    {
+      "assetId": "FILE-403",
+      "kind": "code",
+      "repository": "yamadayoshitaka/silver-reign-dev",
+      "path": "prototype/data-driven/biome-preview.html",
+      "exists": true,
+      "version": 1,
+      "dependencies": [],
+      "dependents": [],
+      "externalDesignIds": [],
+      "lifecycleStatus": "active",
+      "changeHistory": [
+        {
+          "event": "added-file",
+          "date": "2027-01-02",
+          "previousBlobSha": null,
+          "blobSha": "a0c42d401ebb5df3474bbcc0520b349c40a2e7f3",
+          "note": "Saved 2D biome and ocean preview"
+        }
+      ],
+      "blobSha": "a0c42d401ebb5df3474bbcc0520b349c40a2e7f3",
+      "contentMetadata": {
+        "contentLength": 4808
       }
     }
   ]

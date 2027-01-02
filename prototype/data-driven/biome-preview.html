@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SILVER REIGN 地形植生・2D海面プレビュー</title>
+<style>body{margin:0;background:#10151c;color:#eef2f7;font:14px system-ui}header{padding:12px}main{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;height:calc(100dvh - 115px);box-sizing:border-box}section{min-width:0;position:relative;background:#18212c;border:1px solid #354252}canvas{display:block;width:100%;height:100%}#three{width:100%;height:100%}h2{position:absolute;top:5px;left:10px;font-size:13px;margin:0;pointer-events:none}#status{font-size:12px;color:#cbd5e1} @media(max-width:680px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}</style></head>
+<body><header><strong>保存済み2D 海面・植生プレビュー（開発専用）</strong><div id="status" role="status">保存リビジョンを確認中</div></header><main><section><h2>2D海面</h2><canvas id="map" aria-label="保存済み海面2D表示"></canvas></section><section><h2>3D植生候補（正式配置不可）</h2><div id="three"></div></section></main>
+<script type="module">
+import * as THREE from '../../vendor/three/build/three.module.js';
+import {GLTFLoader} from '../../vendor/three/examples/jsm/loaders/GLTFLoader.js';
+import {deriveRegisteredOcean2D,paintRegisteredOcean2D} from '../../src/core/registered-ocean2d.mjs';
+import {mountRegisteredBiomePreview} from '../../src/viewer/registered-biome-preview-three.mjs';
+const status=document.getElementById('status'),params=new URLSearchParams(location.search),stageUrl=params.get('stage');
+const registryUrl=params.get('registry')??'../../design/biome-nature-ocean-candidates.json';
+if(!stageUrl){status.textContent='保存済み2D JSONのURLを ?stage= に指定してください。未保存データや自動デモは使用しません。'}
+else{
+ try{
+  const [stageResponse,registryResponse]=await Promise.all([fetch(stageUrl),fetch(registryUrl)]);
+  if(!stageResponse.ok||!registryResponse.ok)throw Error('保存マップまたは登録マスタが取得できません');
+  const [savedMap,registry]=await Promise.all([stageResponse.json(),registryResponse.json()]);
+  if(!Number.isSafeInteger(savedMap.revision)||savedMap.revision<1)throw Error('保存済み2Dリビジョンが必要です');
+  const canvas=document.getElementById('map'),ctx=canvas.getContext('2d');if(!ctx)throw Error('2D canvasが利用できません');
+  const cells=savedMap.cells??[];const bounds=cells.reduce((b,c)=>({minX:Math.min(b.minX,c.x),minZ:Math.min(b.minZ,c.z),maxX:Math.max(b.maxX,c.x),maxZ:Math.max(b.maxZ,c.z)}),{minX:0,minZ:0,maxX:0,maxZ:0});
+  const ocean=deriveRegisteredOcean2D(savedMap,registry.ocean2D);
+  const tile=16;canvas.width=Math.min(4096,(bounds.maxX-bounds.minX+1)*tile);canvas.height=Math.min(4096,(bounds.maxZ-bounds.minZ+1)*tile);
+  paintRegisteredOcean2D(ctx,ocean,{tilePixels:tile,offsetX:-bounds.minX*tile,offsetY:-bounds.minZ*tile});
+  const target=document.getElementById('three'),scene=new THREE.Scene();scene.background=new THREE.Color('#a4bdc4');
+  scene.add(new THREE.HemisphereLight(0xffffff,0x60766b,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(12,25,15);scene.add(sun);
+  const group=new THREE.Group();scene.add(group);
+  const camera=new THREE.PerspectiveCamera(55,1,.1,3000),renderer=new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));target.append(renderer.domElement);
+  const {OrbitControls}=await import('../../vendor/three/examples/jsm/controls/OrbitControls.js');
+  const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
+  camera.position.set((bounds.minX+bounds.maxX)/2,Math.max(15,bounds.maxX-bounds.minX),bounds.maxZ+25);controls.target.set((bounds.minX+bounds.maxX)/2,0,(bounds.minZ+bounds.maxZ)/2);controls.update();
+  const preview=await mountRegisteredBiomePreview({THREE,GLTFLoader,group,savedMap,registry,assetBaseUrl:p=>new URL('../../'+p,import.meta.url).href});
+  const resize=()=>{const w=target.clientWidth,h=target.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}};
+  new ResizeObserver(resize).observe(target);resize();
+  const animate=()=>{if(!target.isConnected){preview.dispose();renderer.dispose();return}requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)};animate();
+  status.textContent='保存リビジョン '+savedMap.revision+' / 海セル '+ocean.length+' / 植生候補 '+preview.candidateCount+' / GLB '+preview.audit.map(a=>a.masterId+':'+a.instances).join(', ');
+ }catch(error){status.textContent='プレビュー失敗: '+error.message;console.error(error)}
+}
+</script></body></html>
