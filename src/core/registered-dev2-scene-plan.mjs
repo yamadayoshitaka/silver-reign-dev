@@ -85,6 +85,7 @@ export function segmentDistance(x,z,a,b){
 export function generateDetailInstances(plan){
  const {focus,policy,geometry,vegetation,roads,collider,seaLevel}=plan;
  const size=geometry.sectorSizeMeters,originX=geometry.originX??0,originZ=geometry.originZ??0,dist=(x,z)=>Math.hypot(x-focus.x,z-focus.z),radius=policy.detailRadiusMeters;
+ if(!Number.isFinite(size)||size<=0||![originX,originZ,focus.x,focus.z,radius,policy.roadClearanceMarginMeters,policy.maxVegetationInstances].every(Number.isFinite)||radius<=0||policy.roadClearanceMarginMeters<0||!Number.isSafeInteger(policy.maxVegetationInstances)||policy.maxVegetationInstances<=0||!Number.isFinite(collider?.cellSizeMeters)||collider.cellSizeMeters<=0)throw Error('Invalid saved detail geometry or budget');
  const h=(x,z)=>sampleTerrainHeight(collider,x,z);
  const segments=roads.flatMap(r=>r.centerline.slice(1).map((b,i)=>({a:r.centerline[i],b,width:r.width,id:r.id}))).filter(s=>segmentDistance(focus.x,focus.z,s.a,s.b)<=radius+size+s.width/2+policy.roadClearanceMarginMeters);
  const entries=new Map();let count=0,skipped=0;
