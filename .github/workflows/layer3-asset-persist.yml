@@ -1,0 +1,64 @@
+name: Persist verified Layer 3 candidate GLBs to development branch
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev-walk3d]
+    paths:
+      - .github/workflows/layer3-asset-persist.yml
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: layer3-asset-persist-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  persist:
+    if: github.ref == 'refs/heads/dev-walk3d'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev-walk3d
+          persist-credentials: true
+      - name: Reuse existing successful Blender artifact without rerunning Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 53282055525 --repo "${{ github.repository }}" --name layer3-blender-candidate-glbs --dir assets/generated/layer3-candidates
+      - name: Verify every binary and registered master before committing
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          root=pathlib.Path('assets/generated/layer3-candidates')
+          registry=json.loads((root/'registered-model-candidates.json').read_text())
+          manifest=json.loads((root/'candidate-manifest.json').read_text())
+          assert registry['formalPlacementAllowed'] is False
+          assert len(registry['modelAssets'])==len(manifest['assets'])==160
+          assert len({x['id'] for x in registry['modelAssets']})==160
+          for row in registry['modelAssets']:
+              p=pathlib.Path(row['path'])
+              assert p.is_file() and p.read_bytes()[:4]==b'glTF',row['id']
+              raw=p.read_bytes()
+              sha=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+              assert sha==row['gitBlobSha'],row['id']
+          for row in manifest['assets']:
+              p=pathlib.Path(row['path'])
+              assert p.stat().st_size==row['bytes']
+              assert row['triangleCount']<=(400 if 'LOD0' in row['masterId'] else 200)
+          print('LAYER3_160_GLB_SHA_AND_LOD_PASS')
+          PY
+      - name: Commit generated development-only assets once
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/generated/layer3-candidates
+          if git diff --cached --quiet; then
+            echo 'All 160 assets already persisted'
+            exit 0
+          fi
+          git commit -m 'assets(dev): persist 160 verified Layer 3 GLB candidates'
+          git pull --rebase origin dev-walk3d
+          git push origin HEAD:dev-walk3d
