@@ -1,4 +1,6 @@
 import {chromium} from 'playwright';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+import {loadRegisteredDev2Catalog} from '../src/core/load-dev2-registered-catalog.mjs';
+const registeredCatalog=await loadRegisteredDev2Catalog(path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8')));
 const roster=JSON.parse(readFileSync(new URL('../design/screen-integration-30.json',import.meta.url),'utf8'));
 const pres=JSON.parse(readFileSync(new URL('../mock30/presentation.json',import.meta.url),'utf8'));
 const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{
@@ -29,7 +31,11 @@ const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use
  console.log('registered scene',await scene.evaluate(e=>({...e.dataset})));
  await real.screenshot({path:'registered-scene.png'});
  await real.goto('http://127.0.0.1:8769/mock30/#/ex-02-object-list');
- await real.waitForSelector('.record');assert.equal(await real.locator('.record').count(),36);
+ await real.waitForSelector('.record');
+ const objectIds=registeredCatalog.data.object.map(o=>o.objectId);
+ assert.equal(await real.locator('.record').count(),objectIds.length);
+ for(const id of objectIds)assert.equal(await real.locator('.record').getByText(id,{exact:true}).count(),1,'Registered object missing: '+id);
+ for(const prop of registeredCatalog.testProps.objects)assert.ok(objectIds.includes(prop.id));
  await real.goto('http://127.0.0.1:8769/mock30/#/ex-08-character-studio');
  await real.waitForSelector('.record:has-text("CHAR-P245-DOCKED-DEV")');assert.ok(await real.locator('.record').getByText('CHAR-P245-DOCKED-DEV',{exact:true}).count());
  await real.locator('.record').filter({hasText:'DEV2 R53'}).click();

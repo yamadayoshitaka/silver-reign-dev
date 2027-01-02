@@ -190,6 +190,8 @@ jobs:
           node tests/mock30-browser.e2e.mjs
           node tests/registered-gameplay-browser.e2e.mjs
           node tests/registered-adopted-props-browser.mjs
+          node tests/registered-master-rebind-browser.mjs
+          node tests/registered-long-stream-browser.mjs
       - name: Persist only after all actual development browser gates pass
         if: github.ref == 'refs/heads/dev-walk3d' && (steps.existing.outputs.reuse != 'true' || steps.physics.outputs.changed == 'true' || hashFiles('erindor-layer2-pbr.zip') != '')
         run: |

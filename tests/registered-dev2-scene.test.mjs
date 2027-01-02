@@ -201,7 +201,8 @@ test('adopted GLB props only appear after explicit saved 2D placement, with exac
  const b=building.instance;assert.equal(index.sweep({x:b.x+8,z:b.z,footY:b.y},{x:b.x,z:b.z},{radius:.32,height:1.75}).blocked,false);
  assert.equal(index.sweep({x:b.x+8,z:b.z-2.6,footY:b.y},{x:b.x,z:b.z-2.6},{radius:.32,height:1.75}).blocked,true);
  // Rebind an existing registered action to a different already verified sound via the same CRUD.
- const effect=s.list('audio').find(r=>r.targetId==='ACT-DEV2-walk'&&r.context==='footstep'),other=s.list('audio').find(r=>r.targetId==='ACT-DEV2-run'&&r.context==='footstep');
+ const effect=s.list('audio').find(r=>r.targetId==='ACT-DEV2-walk'&&r.context==='footstep'),other=s.list('audio').find(r=>r.targetId==='ACT-DEV2-land'&&r.context==='start');
+ assert.notEqual(effect.assetId,other.assetId);
  s.save('audio',{...effect,assetId:other.assetId},effect.version);
  const runtime=resolveRegisteredGameplay(s,catalog.gameplay);
  assert.equal(runtime.audioMaster.bindings.find(r=>r.actionId==='ACT-DEV2-walk'&&r.event==='footstep').audioId,other.name);
