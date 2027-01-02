@@ -195,24 +195,32 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
    }
    return railCache.get(path);
   };
-  let rockJob=null;
-  async function registeredRock(id,recipe){
-   const a=worldProfile.registeredGeometryAssets?.[id];
-   if(!a||recipe.registeredGlb?.assetId!==a.assetId||recipe.registeredGlb?.path!==a.path||recipe.registeredGlb?.hash!==a.sha256||a.sourceMasterId!==id||a.sourceRenderProfile!==recipe.renderProfile||a.sourceHeightM!==recipe.dimensions.height_m||a.formalPlacementAllowed!==false||a.qualityStatus!=='test-only')throw Error('Rock GLB registration missing');
-   if(!rockJob)rockJob=(async()=>{
-    const resp=await fetch(url(a.path));if(!resp.ok)throw Error('Rock GLB unavailable');
+  // A single registration-driven loader for every authored GLB detail master.
+  // Procedural legacy foliage remains test-only until it has a real registered asset.
+  const registeredGeometryJobs=new Map();
+  async function registeredGeometry(id,recipe){
+   const a=worldProfile.registeredGeometryAssets?.[id],ref=recipe.registeredGlb;
+   if(!a||!ref||ref.assetId!==a.assetId||ref.path!==a.path||ref.hash!==a.sha256||a.sourceMasterId!==id||a.sourceRenderProfile!==recipe.renderProfile||a.sourceHeightM!==recipe.dimensions.height_m||a.formalPlacementAllowed!==false||a.qualityStatus!=='test-only')throw Error('Registered GLB master reference mismatch: '+id);
+   if(!registeredGeometryJobs.has(id))registeredGeometryJobs.set(id,(async()=>{
+    const resp=await fetch(url(a.path));if(!resp.ok)throw Error('Registered GLB unavailable: '+id);
     const bytes=await resp.arrayBuffer();
     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-    if(bytes.byteLength!==a.bytes||hash!==a.sha256)throw Error('Rock GLB integrity mismatch');
+    if(bytes.byteLength!==a.bytes||hash!==a.sha256)throw Error('Registered GLB integrity mismatch: '+id);
     const gltf=await new Promise((resolve,reject)=>new GLTFLoader().parse(bytes,'',resolve,reject));
     gltf.scene.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(gltf.scene);
-    for(const [actual,expected] of [[bounds.min.toArray(),a.bounds.min],[bounds.max.toArray(),a.bounds.max]])if(actual.some((v,i)=>Math.abs(v-expected[i])>1e-6))throw Error('Rock GLB bounds drift');
-    const parts=[];gltf.scene.traverse(m=>{if(m.isMesh){m.material.flatShading=true;parts.push({geometry:m.geometry,material:m.material,yaw:0})}});
-    if(parts.length!==1||parts[0].geometry.attributes.position.count/3!==a.triangles)throw Error('Rock geometry mismatch');
+    if(a.bounds)for(const [actual,expected] of [[bounds.min.toArray(),a.bounds.min],[bounds.max.toArray(),a.bounds.max]])if(actual.some((v,i)=>Math.abs(v-expected[i])>1e-6))throw Error('Registered GLB bounds drift: '+id);
+    const parts=[];gltf.scene.traverse(m=>{if(m.isMesh){
+     const geometry=m.geometry.clone();geometry.applyMatrix4(m.matrixWorld);
+     const material=m.material;
+     parts.push({geometry,material,yaw:0});
+    }});
+    if(!parts.length||a.triangles!==undefined&&parts.reduce((n,p)=>n+(p.geometry.index?p.geometry.index.count/3:p.geometry.attributes.position.count/3),0)!==a.triangles)throw Error('Registered GLB mesh count mismatch: '+id);
     if(detailDisposed){releasePieces(parts);throw Error('Detail viewport disposed')}
-    foliageCache.set(id,parts);container.dataset.registeredRockAsset=a.assetId;return parts;
-   })();
-   return rockJob;
+    foliageCache.set(id,parts);
+    if(recipe.renderProfile==='lowpoly_rock_instanced_v1')container.dataset.registeredRockAsset=a.assetId;
+    return parts;
+   })());
+   return registeredGeometryJobs.get(id);
   }
   async function buildRegion(regionPlan,ticket=prefetchRegisteredSceneRegion(regionPlan,{...regionPlan.focus,radiusMeters:regionPlan.policy.detailRadiusMeters})){
    if(detailDisposed)throw Error('Detail viewport disposed');
@@ -221,7 +229,7 @@ export async function mountRegisteredDev2Scene(container,plan,{gameplay=null}={}
     const detail=generateDetailInstances(regionPlan),rails=generateRegisteredRailInstances(regionPlan,worldProfile.collision),railBoundsByPath=new Map();
     const ownership=validateRegisteredDetailOwnership(regionPlan,ticket,detail,rails);
     for(const [id,{recipe,instances}] of detail.entries){
-     if(!foliageCache.has(id)){if(recipe.renderProfile==='lowpoly_rock_instanced_v1')await registeredRock(id,recipe);else foliageCache.set(id,foliage(THREE,recipe));}
+     if(!foliageCache.has(id)){if(recipe.registeredGlb)await registeredGeometry(id,recipe);else if(recipe.renderProfile==='lowpoly_rock_instanced_v1')throw Error('Registered rock requires a GLB master: '+id);else foliageCache.set(id,foliage(THREE,recipe));}
      for(const p of foliageCache.get(id))instanced(THREE,group,p.geometry,p.material,instances,(o,r)=>{o.position.set(r.x,r.y,r.z);o.rotation.set(0,r.rotation+p.yaw,0);o.scale.setScalar(r.scale)});
     }
     let railCount=0;
