@@ -489,3 +489,39 @@ test('water breathing rejects corrupt saved air budget rather than silently norm
 });
 
 test('releasing dive clears downward momentum and starts buoyant surfacing',()=>{const initial={y:-3,velocity:-4,terrainY:-10,waterY:0,neckHeightM:1.6,dt:.1,diving:false,swimming:true};const next=stepDive(initial);assert.ok(next.y>initial.y,'surfacing must move upward');assert.ok(next.velocity>0,'stale dive velocity must be cleared');});
+
+test('registered dive release restores breathable face state without carrying an underwater clock',async()=>{
+ const {actor}=create({collider:field(-25),spawn:{x:2,z:4,footY:-1.6},waterAt:()=>0});
+ let s;
+ for(let i=0;i<70;i++)s=await frame(actor,{dive:true});
+ assert.equal(s.swimming,true);assert.equal(s.submerged,true);assert.ok(s.underwaterSeconds>0);
+ for(let i=0;i<150;i++){s=await frame(actor,{dive:false});if(!s.submerged)break}
+ assert.equal(s.swimming,true);assert.equal(s.submerged,false);
+ assert.equal(s.underwaterSeconds,0);assert.equal(s.air,30);assert.equal(s.hp,100);
+ actor.dispose();
+});
+
+test('registered drowned actor cannot translate or attack after the thirty-second threshold',async()=>{
+ const {actor}=create({collider:field(-25),spawn:{x:2,z:4,footY:-1.6},waterAt:()=>0});
+ let s;
+ for(let i=0;i<300;i++)s=await frame(actor,{dive:true});
+ assert.equal(s.hp,0);assert.equal(s.deathCause,'drown');
+ const at={x:s.x,z:s.z};
+ s=await frame(actor,{x:1,z:0,dive:true});
+ assert.equal(s.x,at.x);assert.equal(s.z,at.z);assert.equal(s.moving,false);
+ assert.equal(s.clipName,'drown');assert.equal(await actor.attack(),false);
+ actor.dispose();
+});
+
+test('water damage boundaries are exact at 25 and 30 seconds, and surfacing clears breath debt',async()=>{
+ const {stepWaterVitals}=await import('../src/core/dev2-physics/water-vitals.mjs');
+ const s={stamina:100,hp:100,underwaterSeconds:24.95,air:5.05};
+ const at25=stepWaterVitals(s,{dt:.05,swimming:true,submerged:true});
+ assert.equal(at25.hp,100);assert.ok(Math.abs(at25.underwaterSeconds-25)<1e-8);
+ const after25=stepWaterVitals(at25,{dt:.1,swimming:true,submerged:true});
+ assert.ok(after25.hp<100&&after25.hp>97);
+ const near30=stepWaterVitals({...after25,underwaterSeconds:29.95,air:.05},{dt:.05,swimming:true,submerged:true});
+ assert.equal(near30.hp,0);assert.equal(near30.drowned,true);
+ const surfaced=stepWaterVitals({...after25,underwaterSeconds:29.95,air:.05},{dt:0,swimming:true,submerged:false});
+ assert.equal(surfaced.underwaterSeconds,0);assert.equal(surfaced.air,30);assert.equal(surfaced.drowned,false);
+});
