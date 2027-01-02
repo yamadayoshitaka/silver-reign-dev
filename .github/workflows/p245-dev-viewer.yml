@@ -167,6 +167,14 @@ jobs:
           PY
           mapfile -t paths < /tmp/layer2-paths
           node scripts/sync-dev-inventory.mjs "${paths[@]}"
+      - name: Ensure full audio decoder is available
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | sed -n '1p'
       - name: Integrated saved-map and registered gameplay gate on actual persistent bytes
         run: |
           node scripts/validate-internal-inventory.mjs

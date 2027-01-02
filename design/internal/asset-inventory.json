@@ -2273,7 +2273,7 @@
     },
     {
       "path": ".github/workflows/p245-dev-viewer.yml",
-      "blobSha": "2763d41c91a7150b1c6bdf931c73e661e0212197",
+      "blobSha": "d75d00b84499e7d88b906d8c1c6342fa9faab29c",
       "exists": true,
       "kind": "workflow",
       "references": [
@@ -2282,7 +2282,7 @@
         "prototype/data-driven/erindor-p245-dev.html"
       ],
       "verifiedBy": "exact local Git blob hash",
-      "contentLength": 18774
+      "contentLength": 19081
     },
     {
       "path": "design/character-management-registry.json",
@@ -15524,7 +15524,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": ".github/workflows/p245-dev-viewer.yml",
       "exists": true,
-      "version": 14,
+      "version": 15,
       "dependencies": [
         {
           "targetId": "FILE-207",
@@ -15644,11 +15644,18 @@
           "previousBlobSha": "16f50b114ed8972ba4902968d7f1f67898b5b15f",
           "blobSha": "2763d41c91a7150b1c6bdf931c73e661e0212197",
           "note": "New DEV change; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "2763d41c91a7150b1c6bdf931c73e661e0212197",
+          "blobSha": "d75d00b84499e7d88b906d8c1c6342fa9faab29c",
+          "note": "New DEV change; CI verification pending"
         }
       ],
-      "blobSha": "2763d41c91a7150b1c6bdf931c73e661e0212197",
+      "blobSha": "d75d00b84499e7d88b906d8c1c6342fa9faab29c",
       "contentMetadata": {
-        "contentLength": 18774
+        "contentLength": 19081
       }
     },
     {
@@ -23352,7 +23359,7 @@
       "dependents": [
         {
           "targetId": "FILE-376",
-          "relation": "referenced-by-file",
+          "relation": "registered-test-reference",
           "required": true
         }
       ],
@@ -23383,7 +23390,7 @@
       "dependents": [
         {
           "targetId": "FILE-376",
-          "relation": "referenced-by-file",
+          "relation": "registered-test-reference",
           "required": true
         }
       ],
@@ -23414,7 +23421,7 @@
       "dependents": [
         {
           "targetId": "FILE-376",
-          "relation": "referenced-by-file",
+          "relation": "registered-test-reference",
           "required": true
         }
       ],
@@ -23869,7 +23876,7 @@
       "dependents": [
         {
           "targetId": "FILE-376",
-          "relation": "referenced-by-file",
+          "relation": "registered-test-reference",
           "required": true
         }
       ],
@@ -23900,7 +23907,7 @@
       "dependents": [
         {
           "targetId": "FILE-376",
-          "relation": "referenced-by-file",
+          "relation": "registered-test-reference",
           "required": true
         }
       ],
@@ -23931,7 +23938,7 @@
       "dependents": [
         {
           "targetId": "FILE-376",
-          "relation": "referenced-by-file",
+          "relation": "registered-test-reference",
           "required": true
         }
       ],
@@ -23962,7 +23969,7 @@
       "dependents": [
         {
           "targetId": "FILE-376",
-          "relation": "referenced-by-file",
+          "relation": "registered-test-reference",
           "required": true
         }
       ],
@@ -23993,7 +24000,7 @@
       "dependents": [
         {
           "targetId": "FILE-376",
-          "relation": "referenced-by-file",
+          "relation": "registered-test-reference",
           "required": true
         }
       ],
@@ -24024,7 +24031,7 @@
       "dependents": [
         {
           "targetId": "FILE-376",
-          "relation": "referenced-by-file",
+          "relation": "registered-test-reference",
           "required": true
         }
       ],
@@ -24055,7 +24062,7 @@
       "dependents": [
         {
           "targetId": "FILE-376",
-          "relation": "referenced-by-file",
+          "relation": "registered-test-reference",
           "required": true
         }
       ],
