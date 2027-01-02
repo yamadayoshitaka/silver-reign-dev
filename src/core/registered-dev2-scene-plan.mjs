@@ -34,6 +34,7 @@ export function planRegisteredDev2Scene({store,catalog,revision,focus}){
   if(def.kind==='road-network'){
    need(p.layer===3&&Array.isArray(d.centerline)&&d.centerline.length>=2&&d.centerline.every(point)&&d.widthM>0&&d.guardrailPitchM>0,'街道定義不正');
    need(Number.isFinite(d.widthM)&&Number.isFinite(d.guardrailPitchM)&&d.centerline.every(v=>Number.isFinite(v.x)&&Number.isFinite(v.z)),'街道寸法不正');
+   need(d.centerline.slice(1).every((v,i)=>Math.hypot(v.x-d.centerline[i].x,v.z-d.centerline[i].z)>0),'街道中心線にゼロ長区間');
    const roadGeometry=catalog.renderPolicy?.roadGeometry;
    if(roadGeometry){
     need(Number.isFinite(roadGeometry.segmentLengthMeters)&&roadGeometry.segmentLengthMeters>0&&Number.isSafeInteger(roadGeometry.maxSegmentsPerCenterlineEdge)&&roadGeometry.maxSegmentsPerCenterlineEdge>0,'街道分割マスタ不正');
