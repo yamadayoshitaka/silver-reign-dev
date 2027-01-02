@@ -2743,8 +2743,8 @@
         "design/character-management-registry.json",
         "design/p245-dev-viewer-character.json"
       ],
-      "blobSha": "661f1a161364227d2e5e84525064d1c60d99ab30",
-      "contentLength": 3325,
+      "blobSha": "feba4a0ca6f8f076b459d5e9836748379f27d5b2",
+      "contentLength": 3359,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -17203,7 +17203,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "design/dev2-registered-test-profile.json",
       "exists": true,
-      "version": 6,
+      "version": 7,
       "dependencies": [
         {
           "targetId": "FILE-249",
@@ -17294,11 +17294,18 @@
           "previousBlobSha": "0182b71aec8fc0cdf1ae6f27f4fff970f065ee4a",
           "blobSha": "661f1a161364227d2e5e84525064d1c60d99ab30",
           "note": "Terrain UV scale correction; CI verification pending"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "661f1a161364227d2e5e84525064d1c60d99ab30",
+          "blobSha": "feba4a0ca6f8f076b459d5e9836748379f27d5b2",
+          "note": "Registered L3 density multiplier 3; CI inventory synchronization"
         }
       ],
-      "blobSha": "661f1a161364227d2e5e84525064d1c60d99ab30",
+      "blobSha": "feba4a0ca6f8f076b459d5e9836748379f27d5b2",
       "contentMetadata": {
-        "contentLength": 3325
+        "contentLength": 3359
       }
     },
     {
