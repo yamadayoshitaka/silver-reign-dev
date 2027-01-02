@@ -4181,8 +4181,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "7f5e98edc8f94531153b29ec2825d5ff7fe54ab1",
-      "contentLength": 6731,
+      "blobSha": "d31b7da802f0b68d3a0790349642e99f75acc659",
+      "contentLength": 6973,
       "verifiedBy": "exact local Git blob hash"
     },
     {
@@ -4190,8 +4190,8 @@
       "kind": "code",
       "exists": true,
       "references": [],
-      "blobSha": "45671074924b58d8ab8341583a5d8e127efaa15b",
-      "contentLength": 7786,
+      "blobSha": "bd0377f3472a5be72501175f4c748f7639953cf1",
+      "contentLength": 7965,
       "verifiedBy": "exact local Git blob hash"
     }
   ],
@@ -25598,7 +25598,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "src/viewer/registered-biome-preview-three.mjs",
       "exists": true,
-      "version": 7,
+      "version": 8,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25654,10 +25654,19 @@
           "note": "Use real 3D terrain elevation and geometry bounds for spatial instance culling"
         }
       ],
-      "blobSha": "7f5e98edc8f94531153b29ec2825d5ff7fe54ab1",
+      "blobSha": "d31b7da802f0b68d3a0790349642e99f75acc659",
       "contentMetadata": {
-        "contentLength": 6731
-      }
+        "contentLength": 6973
+      },
+      "history": [
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "7f5e98edc8f94531153b29ec2825d5ff7fe54ab1",
+          "blobSha": "d31b7da802f0b68d3a0790349642e99f75acc659",
+          "note": "Layer3 preview height grounding / GLB batch memory safety"
+        }
+      ]
     },
     {
       "assetId": "FILE-403",
@@ -25665,7 +25674,7 @@
       "repository": "yamadayoshitaka/silver-reign-dev",
       "path": "prototype/data-driven/biome-preview.html",
       "exists": true,
-      "version": 4,
+      "version": 5,
       "dependencies": [],
       "dependents": [],
       "externalDesignIds": [],
@@ -25693,9 +25702,9 @@
           "note": "Render master-colored saved 2D terrain cells in both 2D and 3D candidate preview, report omitted GLBs"
         }
       ],
-      "blobSha": "45671074924b58d8ab8341583a5d8e127efaa15b",
+      "blobSha": "bd0377f3472a5be72501175f4c748f7639953cf1",
       "contentMetadata": {
-        "contentLength": 7786
+        "contentLength": 7965
       },
       "history": [
         {
@@ -25704,6 +25713,13 @@
           "previousBlobSha": "51b7a943e6bb373a9e72ab136e62c2c0afe44e02",
           "blobSha": "45671074924b58d8ab8341583a5d8e127efaa15b",
           "note": "Saved 2D master-driven land-only boundary blending; no formal placement"
+        },
+        {
+          "event": "updated-file",
+          "date": "2027-01-02",
+          "previousBlobSha": "45671074924b58d8ab8341583a5d8e127efaa15b",
+          "blobSha": "bd0377f3472a5be72501175f4c748f7639953cf1",
+          "note": "Layer3 preview height grounding / GLB batch memory safety"
         }
       ]
     }
