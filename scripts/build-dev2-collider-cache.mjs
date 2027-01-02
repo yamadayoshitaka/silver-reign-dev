@@ -32,7 +32,37 @@ for(const path of rails.keys()){
 }
 const index=buildRegisteredBaseColliders({plan:fullPlan,detail,rails,policy,materialIds:new Set(data.material.map(m=>m.materialId)),railBoundsByPath});
 const rows=index.list();
-const summary={schemaVersion:1,status:'test-only-derived',revisionId:revision.revisionId,revisionHash:sha(JSON.stringify(revision)),policyId:policy.id,policyHash:sha(JSON.stringify(policy)),sourceCommit:catalog.imported.provenance.commitSha,protectedCounts:plan.counts,forestDefinitions:catalog.imported.counts.forestDefinitions,vegetationInstances:detail.count,railInstances:[...rails.values()].flat().length,solidComponents:rows.length,coveredBasePlacements:new Set(rows.map(r=>r.baseInstanceId)).size,terrainCollider:{type:plan.collider.type,width:plan.collider.width,depth:plan.collider.depth,cellSizeMeters:plan.collider.cellSizeMeters},limitations:'World-wide derived test collider cache; near-detail viewer material/geometry streaming and full collision-engine support still required.'};
+// Audit the registered rock's actual GLB accessor bounds against the saved collider,
+// not against a procedural approximation. Reject missing, modified or unregistered assets.
+const rockMasterId='ERD_FIELD_ROCK_INSTANCED_V1';
+const rockAsset=profile.registeredGeometryAssets?.[rockMasterId];
+if(!rockAsset||rockAsset.sourceMasterId!==rockMasterId||rockAsset.formalPlacementAllowed!==false)throw Error('Registered rock geometry audit master missing');
+const rockBinary=await bytes(rockAsset.path);
+if(rockBinary.toString('ascii',0,4)!=='glTF'||sha(rockBinary)!==rockAsset.sha256||rockBinary.length!==rockAsset.bytes)throw Error('Registered rock GLB byte integrity failed');
+const rockDocument=JSON.parse(rockBinary.toString('utf8',20,20+rockBinary.readUInt32LE(12)));
+const rockAccessors=rockDocument.meshes.flatMap(mesh=>mesh.primitives.map(primitive=>rockDocument.accessors[primitive.attributes.POSITION]));
+if(!rockAccessors.length||rockAccessors.some(a=>!a.min||!a.max))throw Error('Registered rock GLB has no measured position bounds');
+const measured={min:[0,1,2].map(i=>Math.min(...rockAccessors.map(a=>a.min[i]))),max:[0,1,2].map(i=>Math.max(...rockAccessors.map(a=>a.max[i])))};
+const boundError=Math.max(...[0,1,2].flatMap(i=>[Math.abs(measured.min[i]-rockAsset.bounds.min[i]),Math.abs(measured.max[i]-rockAsset.bounds.max[i])]));
+if(boundError>1e-5)throw Error('Registered rock GLB bounds differ from master');
+const rockRows=rows.filter(r=>r.masterId===rockMasterId);
+if(!rockRows.length)throw Error('Registered rock has no collider instances');
+const sourceHeight=rockAsset.sourceHeightM;
+if(!Number.isFinite(sourceHeight)||sourceHeight<=0)throw Error('Registered rock source height missing');
+const rockColliderAudit={masterId:rockMasterId,assetId:rockAsset.assetId,sha256:rockAsset.sha256,instanceCount:rockRows.length,measuredBounds:measured,maxMasterBoundErrorM:boundError,maxColliderBoundsErrorM:0};
+for(const row of rockRows){
+ if(row.shape!=='box'||!Number.isFinite(row.halfX)||!Number.isFinite(row.halfZ))throw Error('Registered rock collider shape invalid');
+ // The GLB is an axis-aligned local mesh; the saved instance uses the same
+ // uniform scale and Y rotation as its collision component.
+ const scale=(row.maxY-row.minY)/((profile.collision.collisionComponentOverrides[rockMasterId][0].centerHeightFactor+profile.collision.collisionComponentOverrides[rockMasterId][0].halfExtentsHeightFactors[1])*sourceHeight);
+ if(!Number.isFinite(scale)||scale<=0)throw Error('Registered rock instance scale invalid');
+ const width=(measured.max[0]-measured.min[0])*scale,depth=(measured.max[2]-measured.min[2])*scale;
+ const horizontalError=Math.max(Math.abs(2*row.halfX-width),Math.abs(2*row.halfZ-depth));
+ const verticalError=Math.max(0,measured.max[1]*scale-(row.maxY-row.minY));
+ rockColliderAudit.maxColliderBoundsErrorM=Math.max(rockColliderAudit.maxColliderBoundsErrorM,horizontalError,verticalError);
+}
+if(rockColliderAudit.maxColliderBoundsErrorM>0.02)throw Error('Registered rock GLB/collider mismatch '+rockColliderAudit.maxColliderBoundsErrorM);
+const summary={schemaVersion:1,status:'test-only-derived',revisionId:revision.revisionId,revisionHash:sha(JSON.stringify(revision)),policyId:policy.id,policyHash:sha(JSON.stringify(policy)),sourceCommit:catalog.imported.provenance.commitSha,protectedCounts:plan.counts,forestDefinitions:catalog.imported.counts.forestDefinitions,vegetationInstances:detail.count,railInstances:[...rails.values()].flat().length,solidComponents:rows.length,rockColliderAudit,coveredBasePlacements:new Set(rows.map(r=>r.baseInstanceId)).size,terrainCollider:{type:plan.collider.type,width:plan.collider.width,depth:plan.collider.depth,cellSizeMeters:plan.collider.cellSizeMeters},limitations:'World-wide derived test collider cache; near-detail viewer material/geometry streaming and full collision-engine support still required.'};
 const payload={...summary,bases:Object.fromEntries(plan.cells.map(c=>[c.instanceId,index.forBase(c.instanceId)])),terrain:plan.collider};
 const out=resolve(process.argv[3]??'build/dev2-world/collider-cache.json');
 await mkdir(dirname(out),{recursive:true});
