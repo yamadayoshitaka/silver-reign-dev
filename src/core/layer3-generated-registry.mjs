@@ -5,7 +5,9 @@ export function mergeLayer3CandidateMasters(registry,generated){
  const assets=[...(registry.modelAssets??[])],ids=new Set(assets.map(a=>a.id));
  const aliases={CACTUS:'ERD_DESERT_CACTUS_LOW_V1',PALM:'ERD_COAST_PALM_LOW_V1',ROCK:'ERD_FIELD_ROCK_INSTANCED_V1',SHRUB:'ERD_LOW_SHRUB_INSTANCED_V1',GRASS:'ERD_GRASS_TUFT_INSTANCED_V1',FLOWER:'ERD_WILDFLOWER_INSTANCED_V1',BROADLEAF:'ERD_BROADLEAF_V01_LOD0_CANDIDATE',CONIFER:'ERD_CONIFER_V01_LOD0_CANDIDATE'};
  const patternMasters=new Set((registry.biomePatterns??[]).flatMap(p=>(p.objects??[]).map(o=>o.masterId)));
- // Each approved preview pattern selects a legacy master; all ten generated\n // LOD0 variants must share that parent so deterministic placement can use them.\n const reverse=new Map(Object.entries(aliases));
+ // Each approved preview pattern selects a legacy master; all ten generated
+ // LOD0 variants must share that parent so deterministic placement can use them.
+ const reverse=new Map(Object.entries(aliases));
  const seenVariants=new Set();
  const triangleBudgets=new Map();
  for(let a of generated.modelAssets){
