@@ -28,6 +28,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # The toolchain versions are pinned below; cache downloads across CI commits.
+      - name: Cache pinned Node toolchain and Chromium browser
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: p245-toolchain-${{ runner.os }}-node22-playwright1.51.1-three0.170.0-v1
+          restore-keys: |
+            p245-toolchain-${{ runner.os }}-node22-
       - name: Reuse SHA-verified persistent merged bytes when generation inputs are unchanged
         id: existing
         run: |
